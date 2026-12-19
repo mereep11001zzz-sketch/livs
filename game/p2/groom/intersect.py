@@ -19,7 +19,6 @@ def bvh(p,tri):
  return BVHTree.FromPolygons(p.tolist(),tri,all_triangles=True)
 def measure(out,folder,tag):
  lod=int(tag[1])
- segments=8 if lod else 16
  styles=[groom(folder/(tag+str(i)+'.hair')) for i in range(1,4)]
  for option in [-1,0,1]:
   with (folder/(tag+'_'+str(option)+'.skin')).open('rb') as f:
@@ -32,6 +31,9 @@ def measure(out,folder,tag):
     body=read(f)
     tree=bvh(body,skin)
     for style,(v,tri,deltas,p,cap) in enumerate(styles,1):
+     count=314 if lod else 720
+     segments=len(v)//(count*2)-1
+     assert len(tri)==2*segments*count and segments in ([8,12] if lod else [16,24])
      points=v.copy()
      assert len(deltas)==len(meta)-17
      for value,d in zip(meta[17:],deltas):

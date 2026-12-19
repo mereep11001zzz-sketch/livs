@@ -660,17 +660,17 @@ static func fiber_texture():
     for i in 512:
         var width=(i%128)/127.
         var spread=smoothstep(.34,.5,absf(width-.5))
-        strands.append([rng.randf_range(.50,1.),rng.randf_range(.86,1.05)-.17*spread,rng.randf_range(.15,1.),rng.randf_range(.0,1.)])
+        strands.append([rng.randf_range(.55,1.),rng.randf_range(.78,1.04)-.19*spread,rng.randf_range(.15,1.),rng.randf_range(.0,1.)])
     for x in 512:
         var u=(x%128)/127.
         for y in 256:
             var v=y/255.
             var idx=clampi(x+roundi(1.2*sin(v*6.+u*6.)+1.7*sin(3.*v+u*18.)*v),0,511)
             var item=strands[idx]
-            var edge=smoothstep(.0,.18,minf(u,1.-u))
+            var edge=smoothstep(.0,.24,minf(u,1.-u))
             var a=edge*(1.-smoothstep(item[1]-.12,item[1],v))
-            var value=item[0]*lerpf(.50,1.,smoothstep(.0,.44,v))*(.85+.15*item[3])
-            im.set_pixel(x,y,Color(value,value*.97,value*.89,a*(.79+item[2]*.21)))
+            var value=item[0]*lerpf(.68,1.,smoothstep(.0,.38,v))*(.94+.06*sin(27.*u+3.*v))
+            im.set_pixel(x,y,Color(value,item[3],item[2],a*(.68+item[2]*.32)))
     im.generate_mipmaps()
     atlas=ImageTexture.create_from_image(im)
     return atlas
@@ -693,14 +693,18 @@ static func gloss(mode):
     shader.code="""
 shader_type spatial;
 render_mode cull_disabled;
-uniform sampler2D fibers : source_color,filter_linear_mipmap,repeat_disable;
+uniform sampler2D fibers : filter_linear_mipmap,repeat_disable;
 varying vec3 flow;
+varying float offset;
+varying float glint;
 void vertex(){
     flow=normalize((MODELVIEW_MATRIX*vec4(TANGENT,0.)).xyz);
 }
 void fragment(){
     vec4 tex=texture(fibers,UV);
-    ALBEDO=tex.rgb*COLOR.rgb;
+    offset=(tex.g-.5)*.14+.018*sin(26.*UV.y+8.*UV.x);
+    glint=tex.b;
+    ALBEDO=tex.r*COLOR.rgb*mix(vec3(.76,.67,.65),vec3(1.12,1.08,.98),smoothstep(.0,.67,UV.y));
     ROUGHNESS=.52;
     SPECULAR=.42;
     ALPHA=tex.a;
@@ -709,14 +713,14 @@ void fragment(){
 void light(){
     vec3 T=normalize(flow);
     vec3 H=normalize(VIEW+LIGHT);
-    float t=dot(H,T);
-    float facing=max(0.0,dot(NORMAL,LIGHT));
-    float broad=exp(-14.*(t+.14)*(t+.14));
-    float fine=exp(-55.*(t-.065)*(t-.065));
+    float t=dot(H,T)+offset;
+    float facing=abs(dot(NORMAL,LIGHT));
+    float broad=exp(-26.*(t+.14)*(t+.14));
+    float fine=exp(-108.*(t-.065)*(t-.065));
     float scatter=sqrt(max(.0,1.-pow(abs(dot(T,LIGHT)),2.)));
     vec3 energy=LIGHT_COLOR*ATTENUATION/PI;
-    DIFFUSE_LIGHT+=energy*(.57*facing+.18*scatter);
-    SPECULAR_LIGHT+=energy*(.20+.80*facing)*(vec3(.50,.42,.37)*fine+ALBEDO*broad*.62);
+    DIFFUSE_LIGHT+=energy*(.42*facing+.34*scatter);
+    SPECULAR_LIGHT+=energy*(.19+.81*facing)*(.32+.68*glint)*(vec3(.31,.30,.29)*fine+ALBEDO*broad*.63);
 }
 """.replace("COVERAGE",coverage)
     var mat=ShaderMaterial.new()
@@ -739,31 +743,44 @@ func hair_mesh(style,low,reverse_order=false):
     var rng=RandomNumberGenerator.new()
     var center=Vector3(0,meta.eye[1]+.017,.014)
     for i in 720:
-        if low and i>=112 and i%3!=0:continue
+        if low and i>=112:
+            if i<184:
+                if (i-112)%3!=1:continue
+            else:
+                var member=(i-184)%8
+                var group=floori((i-184)/8.)
+                if member!=1 and member!=6 and (member!=4 or group%3==0):continue
         rng.seed=i*933+5
-        var strand=Color("634031").lerp(Color("c58251"),rng.randf()*.68)
-        var width=(.007 if i<112 else rng.randf_range(.0035,.0088))*(1.32 if low else 1.)
-        if i>=112 and i%9==0:width*=.39
+        var strand=Color("482b22").lerp(Color("ac6c42"),rng.randf()*.74)
+        var width=(.007 if i<112 else rng.randf_range(.0048,.0095))*(1.32 if low else 1.)
+        if i>=184 and (i-184)%8 in [0,7]:width*=.39
         if i>=112 and i<184:width*=.52
-        if i<112:width*=.82
+        if i<112:width*=.79
         var last_dir=Vector3.ZERO
         var step=2 if low else 1
-        for j in range(0,17,step):
+        var path=PackedVector3Array()
+        var knots=24 if style==3 else 16
+        for j in 17:
             var k=i*17+j
-            var distance=center.y-guides[k].y
-            if low and j==0:guides[k]=guides[720*17+i]
-            var n=(guides[k]-center).normalized()
+            if j>=9 and knots==24:
+                # Catmull-Rom half step in the descending helix.
+                path.append(guides[k-1].cubic_interpolate(guides[k],guides[k-2],guides[mini(k+1,i*17+16)],.5))
+            path.append(guides[k])
+        if low:path[0]=guides[720*17+i]
+        for j in range(0,knots+1,step):
+            var distance=center.y-path[j].y
+            var n=(path[j]-center).normalized()
             if distance>.04:n.y*=.14
             n=n.normalized()
-            var forward=(guides[k+mini(16-j,1)]-guides[k-mini(j,1)]).normalized()
+            var forward=(path[mini(j+1,knots)]-path[maxi(j-1,0)]).normalized()
             var edge=forward.cross(n).normalized()
             if edge.dot(last_dir)<0:edge=-edge
             last_dir=edge
-            var time=j/16.0
-            var size=width*(.008+.992*smoothstep(.0,.18,time))*(1.-.92*pow(time,4.1))
+            var time=(8.+.5*(j-8))/16. if j>8 and knots==24 else j/16.0
+            var size=width*(.008+.992*smoothstep(.0,.18,time))*(1.-.81*pow(time,4.3))
             var u=vert.size()
             for d in [-1,1]:
-                var point=guides[k]-standard.Head+edge*size*d
+                var point=path[j]-standard.Head+edge*size*d
                 vert.append(point)
                 var lag=pow(time,2)*smoothstep(.04,.24,distance)
                 var shift=Vector3(.036,0,-n.x*.009)*lag
@@ -775,7 +792,7 @@ func hair_mesh(style,low,reverse_order=false):
                 modes[3].append(point.rotated(Vector3.UP,-.63*reduction))
                 # Leave the scalp attached. Only the locks falling in front of
                 # the shoulders need clearance when the chest wall changes.
-                var curtain=smoothstep(.085,.15,point.z)*smoothstep(.108,.224,distance) if j>0 else 0.
+                var curtain=smoothstep(.040,.118,point.z)*smoothstep(.082,.202,distance) if j>0 else 0.
                 modes[4].append(point+Vector3(0,0,.085*curtain))
                 normal.append((n+edge*.14*d).normalized())
                 tangents.append_array(PackedFloat32Array([forward.x,forward.y,forward.z,1.]))

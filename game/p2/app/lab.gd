@@ -1,7 +1,7 @@
 extends Node3D
 
 const Actor=preload("res://actor.gd")
-const BUILD="P2.29"
+const BUILD="P2.30"
 const VIEWS=["FRONT","PROFILE","BACK","3/4","FACE","HAND","FEET","EAR","GRIP","CROWN","TORSO"]
 const LAYERS=["Surface","Bone","Muscle","Support"]
 var people=[]
@@ -620,12 +620,18 @@ func groom_suite():
         for lod in 2:
             var tag=str(style)+"-"+str(lod)
             tap(KEY_O)
+            zoom=1.36
             await record("crown-"+tag,3)
             tap(KEY_F6)
             zoom=.86
             for bearing in [0.,.86,1.56,3.14]:
                 orbit=bearing-.08
                 await record("shape-"+tag+"-"+str(bearing),3)
+            zoom=1.56
+            for bearing in [0.,.86,1.56,3.14]:
+                orbit=bearing-.08
+                await record("tips-"+tag+"-"+str(bearing),3)
+            zoom=.86
             orbit=0.
             for mode in 3:
                 for j in 16:
@@ -641,6 +647,7 @@ func groom_suite():
                     tap(KEY_0)
                     if size:
                         change("Skull",size)
+                        change("SkullDepth",size)
                         change("Ear",size)
                     tap(KEY_TAB)
                 for a in people:
@@ -662,6 +669,9 @@ func groom_suite():
             change("Brow",amount);change("Lid",amount)
             tap(KEY_TAB)
         await record("brow-"+str(amount),5)
+    both(KEY_0)
+    tap(KEY_S);tap(KEY_R)
+    await record("shoulder-check",30)
 func run_suite():
     await get_tree().process_frame
     if capture=="shoulder":await preload("res://shoulder_run.gd").sample(self)
