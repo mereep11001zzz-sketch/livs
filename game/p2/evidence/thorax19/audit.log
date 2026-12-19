@@ -1,0 +1,73 @@
+PASS masters, ZIP, contents {'bytes': 41687743, 'sha256': 'e306c0276af7138e7f3b0d7a929dbd9e57e19cce86c2344b99f960653d2ab6d8'}
+PASS thorax 31200 D:/LIVS-P2-bb2e74f/trial/Playtest/LIVS.exe 2703 ms
+PASS reload 19656 D:/LIVS-P2-bb2e74f/trial/Playtest/LIVS.exe 3219 ms
+PASS full 18864 D:/LIVS-P2-bb2e74f/trial/Playtest/LIVS.exe 3016 ms
+PASS restore 32752 D:/LIVS-P2-bb2e74f/trial/Playtest/LIVS.exe 3562 ms
+PASS bench 32656 D:/LIVS-P2-bb2e74f/trial/Playtest/LIVS.exe 3797 ms
+PASS supporting sole minimum, control inputs and comparison state
+PASS measured hand faces M 0 380 411 441 max gap mm 0.00031
+PASS measured hand faces M 1 466 497 527 max gap mm 0.00033
+PASS measured hand faces F 0 552 583 613 max gap mm 0.00015
+PASS measured hand faces F 1 638 669 699 max gap mm 0.00015
+PASS profile roundtrip, rejection and idle restart
+scenario     median   p95    max   edit    RAM MiB  GPU MiB
+near          2.08   2.37   2.58   0.00   319.79   118.89
+short         2.32   2.63   2.96   0.00   324.94   124.83
+long          2.11   2.41   3.52   0.00   328.67   128.83
+dither        2.15   2.40   2.67   0.00   332.41   130.83
+blend         2.12   2.39   2.72   0.00   334.20   130.83
+far-bare      1.30   1.61   1.85   0.00   335.05   132.83
+far           1.39   1.79   1.91   0.00   335.55   132.83
+same4         6.23   7.71  10.88   0.00   341.70   140.83
+mixed4        6.17   6.44   6.64   0.00   352.33   156.83
+outside4     11.21  11.54  12.36   0.00   365.39   156.83
+edit1         6.16   6.44  23.82  17.61   368.23   156.83
+region p05/p95 187 {'axilla': [1.0, 1.0], 'elbow': [1.0, 1.0], 'hip': [0.871, 1.147], 'knee': [0.807, 1.119], 'wrist': [1.0, 1.0]}
+region p05/p95 205 {'axilla': [1.0, 1.0], 'elbow': [1.0, 1.0], 'hip': [1.0, 1.0], 'knee': [1.0, 1.0], 'wrist': [1.0, 1.0]}
+region p05/p95 223 {'axilla': [0.897, 1.586], 'elbow': [1.0, 1.0], 'hip': [1.0, 1.0], 'knee': [1.0, 1.0], 'wrist': [1.0, 1.0]}
+region p05/p95 241 {'axilla': [0.897, 1.586], 'elbow': [0.704, 1.383], 'hip': [1.0, 1.0], 'knee': [1.0, 1.0], 'wrist': [1.0, 1.0]}
+region p05/p95 259 {'axilla': [0.897, 1.586], 'elbow': [1.0, 1.0], 'hip': [1.0, 1.0], 'knee': [1.0, 1.0], 'wrist': [1.0, 1.0]}
+region p05/p95 277 {'axilla': [1.0, 1.0], 'elbow': [1.0, 1.0], 'hip': [1.0, 1.0], 'knee': [1.0, 1.0], 'wrist': [1.0, 1.0]}
+region p05/p95 411 {'axilla': [0.871, 1.76], 'elbow': [0.692, 1.45], 'hip': [1.0, 1.0], 'knee': [1.0, 1.0], 'wrist': [0.734, 1.229]}
+region p05/p95 497 {'axilla': [0.859, 1.782], 'elbow': [0.687, 1.505], 'hip': [1.0, 1.0], 'knee': [1.0, 1.0], 'wrist': [0.734, 1.23]}
+region p05/p95 583 {'axilla': [0.958, 1.544], 'elbow': [0.671, 1.281], 'hip': [1.0, 1.0], 'knee': [1.0, 1.0], 'wrist': [0.77, 1.173]}
+region p05/p95 669 {'axilla': [0.943, 1.476], 'elbow': [0.723, 1.282], 'hip': [1.0, 1.0], 'knee': [1.0, 1.0], 'wrist': [0.747, 1.165]}
+region p05/p95 717 {'axilla': [1.0, 1.0], 'elbow': [1.0, 1.0], 'hip': [0.871, 1.147], 'knee': [0.807, 1.119], 'wrist': [1.0, 1.0]}
+PASS motion inputs, topology switch, hair controls and matching camera sweeps
+turn swing max, last 0.499 0.29283
+settle swing max, last 0.43483 0.00082
+PASS 88 arm lift samples including attachment fan vs bone, skin, support
+PASS 2130 anterior and skin cases, 1512 regional tests and 244 baseline full-body poses
+PASS 0 attachment excursion mm [79.4  79.4  93.12 88.45 83.88 93.12 88.45 83.88]
+PASS 1 attachment excursion mm [64.83 64.83 72.14 69.69 67.25 72.14 69.69 67.25]
+PASS paired skin buffers after separate process restore and isolation
+PASS 226 recovered buffers; 10 controls with layer-specific changes
+PASS hair-base 432 excluding root segment; max attachment distance mm 0.00013
+PASS hair-large 432 excluding root segment; max attachment distance mm 0.00013
+PASS hair-replay 2592 excluding root segment; max attachment distance mm 0.00013
+PASS hair-win 2592 excluding root segment; max attachment distance mm 0.00013
+PASS long-hair movement linked to both LOD records
+M RibDepth depth_skin -1 0 +0.5 +1 mm 145.449 162.335 170.778 179.222
+M RibWidth ribwidth -1 0 +0.5 +1 mm 236.4004 258.3611 269.3415 280.3218
+M Pectoral depth_pec -1 0 +0.5 +1 mm 114.703 117.749 120.795 123.841
+M Chest depth_skin -1 0 +0.5 +1 mm 153.865 162.335 174.792 187.248
+M ChestWidth supportwidth -1 0 +0.5 +1 mm 79.3805 90.0 95.3097 100.6195
+M ChestHeight supporty -1 0 +0.5 +1 mm 1284.5439 1294.0 1298.728 1303.4561
+M ChestSet supportx -1 0 +0.5 +1 mm 57.5689 62.0 64.2155 66.4311
+M ChestProfile front_bias -1 0 +0.5 +1 mm -10.415 -2.484 1.481 5.447
+M Abdominal belly -1 0 +0.5 +1 mm 117.406 131.326 138.286 145.246
+M Waist waist -1 0 +0.5 +1 mm 223.0197 251.8727 266.2992 280.7257
+F RibDepth depth_skin -1 0 +0.5 +1 mm 133.499 147.907 155.11 162.314
+F RibWidth ribwidth -1 0 +0.5 +1 mm 171.2807 187.1921 195.1477 203.1034
+F Pectoral depth_pec -1 0 +0.5 +1 mm 88.309 91.486 94.663 97.841
+F Chest depth_skin -1 0 +0.5 +1 mm 137.841 147.907 162.709 177.511
+F ChestWidth supportwidth -1 0 +0.5 +1 mm 60.869 70.0 74.5655 79.131
+F ChestHeight supporty -1 0 +0.5 +1 mm 1224.916 1235.0 1240.0419 1245.0839
+F ChestSet supportx -1 0 +0.5 +1 mm 49.0243 54.0 56.4878 58.9757
+F ChestProfile front_bias -1 0 +0.5 +1 mm -17.916 -8.874 -4.353 0.168
+F Abdominal belly -1 0 +0.5 +1 mm 96.564 110.488 117.449 124.411
+F Waist waist -1 0 +0.5 +1 mm 261.994 271.2593 275.892 280.5246
+PASS all Win64 stages, anterior material order and direction of ten controls
+PASS media 1233 decoded frames, 31 paired stills. Maximum luma MAE 0.5978
+PASS media 851 decoded frames, 76 paired stills. Maximum luma MAE 0.5386
+PASS checksums 127
