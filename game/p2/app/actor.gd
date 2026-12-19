@@ -453,6 +453,8 @@ func pose(walk,bend,up,twist,close,blink,jaw,turn,wrist=null,reaching=0.0,cleara
         body.set_blend_shape_value(4,pressure)
         body.set_blend_shape_value(5,elbow_amount.x)
         body.set_blend_shape_value(6,elbow_amount.y)
+        if layer>=2 and sex=="F":
+            meshes[3].set_blend_shape_value(0,minf(1.,elbow_amount.x+elbow_amount.y))
         if layer==3 and not special:
             meshes[4].set_blend_shape_value(0,up)
             meshes[4].set_blend_shape_value(1,elbow_amount.x)
@@ -476,6 +478,24 @@ func fibre_index(band):
     return band-before
 
 var support_offsets=[]
+var tendon_offsets=PackedVector3Array()
+func flex_tendon(verts,mesh,ar):
+    # Slide the short head over brachialis as the left elbow flexes.
+    tendon_offsets.resize(verts.size())
+    for path in meta.arm_paths.Muscle:
+        if path[0]!="BicepsShort" or path[1]!="L":continue
+        for i in 3:
+            var shift=[Vector3(-.096,-.068,.16),Vector3(-.2875,-.0625,.675),Vector3.ZERO][i]*.001
+            for j in 16:tendon_offsets[int(path[3])+16*(11+i)+j]=shift
+    var bent=verts.duplicate()
+    for j in bent.size():bent[j]+=tendon_offsets[j]
+    var shape=[]
+    shape.resize(Mesh.ARRAY_MAX)
+    shape[0]=bent
+    shape[1]=ar[1]
+    mesh.blend_shape_mode=Mesh.BLEND_SHAPE_MODE_NORMALIZED
+    mesh.add_blend_shape("Flexion")
+    mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,ar,[shape])
 func ensure_tissues():
     if special or not tissues_dirty:return
     tissues_dirty=false
@@ -506,7 +526,8 @@ func ensure_tissues():
             for j in edit[0].size():verts[edit[0][j]]+=edit[1][j]*amount
         ar[0]=verts
         var m=ArrayMesh.new()
-        if i!=4:
+        if i==3 and sex=="F":flex_tendon(verts,m,ar)
+        elif i!=4:
             m.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,ar)
         else:
             # Bind this debug layer once to the full-resolution authoring surface.

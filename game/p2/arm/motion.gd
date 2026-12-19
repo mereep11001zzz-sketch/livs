@@ -26,6 +26,8 @@ func run():
                         for j in pos.size():
                             if i<2:pos[j]=a.deform(j,fk)
                             else:
+                                if i==3 and tag=="F":
+                                    pos[j]+=a.tendon_offsets[j]*minf(1.,a.elbow_amount.x+a.elbow_amount.y)
                                 if i==4:
                                     pos[j]+=a.support_offsets[0][j]*a.lifted+a.support_offsets[1][j]*a.elbow_amount.x+a.support_offsets[2][j]*a.elbow_amount.y
                                 var p=Vector3.ZERO

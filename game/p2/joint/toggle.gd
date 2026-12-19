@@ -1,0 +1,30 @@
+extends SceneTree
+func _initialize():call_deferred("run")
+func run():
+    assert(OS.get_environment("LIVS_P2_CAPTURE")!="")
+    var lab=load("res://lab.gd").new()
+    root.add_child(lab)
+    await process_frame
+    lab.set_process(false)
+    for tag in ["M","F"]:
+        var a=lab.people[lab.who]
+        assert(a.sex==tag)
+        lab.tap(KEY_G)
+        lab.tap(KEY_F)
+        for i in 30:lab._process(1./30.)
+        assert(lab.grasp==2 and lab.joint.enabled and not a.body.visible)
+        lab.tap(KEY_K)
+        for i in 26:lab._process(1./30.)
+        lab.tap(KEY_L)
+        lab._process(1./30.)
+        assert(a.layer==2 and a.meshes[3].visible and lab.joint.display.mesh.get_surface_count()==3)
+        lab.tap(KEY_L)
+        lab.tap(KEY_F)
+        assert(a.body.visible and not lab.joint.enabled and a.layer==0)
+        lab.tap(KEY_G)
+        for i in 28:lab._process(1./30.)
+        assert(lab.grasp==4)
+        lab.tap(KEY_G)
+        lab.tap(KEY_TAB)
+        print(tag," grip, carry, three bone surfaces, muscles, skin and release")
+    quit()

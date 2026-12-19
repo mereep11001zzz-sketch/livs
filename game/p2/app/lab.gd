@@ -1,7 +1,7 @@
 extends Node3D
 
 const Actor=preload("res://actor.gd")
-const BUILD="P2.24"
+const BUILD="P2.25"
 const VIEWS=["FRONT","PROFILE","BACK","3/4","FACE","HAND","FEET","EAR","GRIP","CROWN","TORSO"]
 const LAYERS=["Surface","Bone","Muscle","Support"]
 var people=[]
@@ -19,6 +19,7 @@ var measured=false
 var arm_view=false
 var elbow_view=false
 var chart=preload("res://section.gd").new()
+var joint=preload("res://joint.gd").new()
 var room_title
 var status
 var active
@@ -67,6 +68,7 @@ func _ready():
         people.append(a)
         a.setup(tag)
     build_panel()
+    joint.setup(self)
     markers.room=self
     markers.hide()
     markers.mouse_filter=Control.MOUSE_FILTER_IGNORE
@@ -185,10 +187,19 @@ func layout():
         if elbow_view:
             active.text="ELBOW   /   "+people[who].sex+"    •    LOD "+str(int(people[who].far_view))
             status.text="D  Arm     E  Grip     Drag  Orbit"
-        action.text="Z   Compare     /     "+mode
+        action.text="Z  "+mode+"     F  Bones"
+        if joint.enabled:joint.layout(self)
         return
     action.text="Sole   %+.1f    %+.1f mm"%[people[who].support[0]*1000,people[who].support[1]*1000]
 func command(k):
+    if joint.enabled and k==KEY_L:
+        joint.tissue(self)
+        return
+    if grasp and k==KEY_F:
+        if joint.enabled:joint.close(self)
+        else:joint.open(self)
+        return
+    if joint.enabled and k in [KEY_G,KEY_E,KEY_M,KEY_N,KEY_F5,KEY_D,KEY_F11]:joint.close(self)
     if k in [KEY_Z,KEY_F] and not adult and not grasp and not people[0].special and not people[1].special:
         chart.visible=not chart.visible or chart.arm_mode!=(k==KEY_F)
         chart.arm_mode=k==KEY_F
@@ -375,6 +386,7 @@ func save_profile(x):
     if DirAccess.rename_absolute(profile+".next",profile)!=OK:return false
     return true
 func neutral():
+    joint.close(self)
     elbow_view=false
     arm_view=false
     measured=false
@@ -546,6 +558,7 @@ func record(stage,n):
             for j in 2:
                 if people[j].visible and people[j].sex!="Growth":
                     models[j].expression=people[j].expression.capture(people[j])
+        if capture=="joint":preload("res://joint.gd").snapshot(self,event)
         if capture=="arm" and i==n-1:preload("res://arm_run.gd").capture(self,event)
         if capture=="thorax":
             event.turn=blend[KEY_Q]*sin(t*5)*.63
@@ -630,7 +643,8 @@ func groom_suite():
         await record("brow-"+str(amount),5)
 func run_suite():
     await get_tree().process_frame
-    if capture=="arm":await preload("res://arm_run.gd").sample(self)
+    if capture=="joint":await preload("res://joint.gd").sample(self)
+    elif capture=="arm":await preload("res://arm_run.gd").sample(self)
     elif capture=="wrist":await preload("res://wrist.gd").sample(self)
     elif capture=="measure":await preload("res://measure_run.gd").sample(self)
     elif capture=="thorax":await preload("res://thorax_run.gd").sample(self)
