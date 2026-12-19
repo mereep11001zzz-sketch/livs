@@ -4,7 +4,7 @@ import shutil,sys,json,itertools,subprocess,hashlib,numpy as np
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'thorax'))
 from layers import parts
 root=Path(__file__).resolve().parents[1]
-out=root/'evidence/shoulder28'
+out=root/'evidence/shoulder29'
 runs=Path(sys.argv[1])
 body=runs/'body'
 bake=Path(sys.argv[3])
@@ -24,7 +24,7 @@ for name,rows in itertools.groupby(frames,key=lambda r:r['stage']):
   stills[name]=n
   shutil.copyfile(runs/'full'/f'{n:04d}.jpg',out/(name+'.jpg'))
 (out/'stills.json').write_text(json.dumps(stills,indent=2)+'\n')
-manifest=json.loads((root/'dist/LIVS-P2.28-Win64.json').read_bytes())
+manifest=json.loads((root/'dist/LIVS-P2.29-Win64.json').read_bytes())
 batch={}
 shots={}
 for sex in 'MF':
@@ -54,5 +54,5 @@ def encode(output,sets):
  filt=''.join('[%d:v]'%j for j in range(len(sets)))+'concat=n=%d:v=1:a=0[out]'%len(sets)
  subprocess.run(cmd+['-filter_complex',filt,'-map','[out]','-an','-pix_fmt','yuv420p','-c:v','libx264','-threads','4','-crf','19','-movflags','+faststart',str(out/output)],check=True)
 encode('shoulder.mp4',['shoulder'])
-encode('P2.28.mp4',['full','restore'])
+encode('P2.29.mp4',['full','restore'])
 (out/'media.sha256').write_text(''.join(f'{hashlib.sha256(f.read_bytes()).hexdigest()}  {f.relative_to(out).as_posix()}\n' for f in sorted(out.rglob('*')) if f.suffix in ['.jpg','.npz','.png','.mp4','.json','.jsonl','.txt','.csv']))

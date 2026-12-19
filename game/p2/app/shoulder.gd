@@ -1,5 +1,6 @@
 extends Control
 # Shoulder inspection, projected from the same deformed edge endpoints as the measurements.
+var lift_deg=0.
 var room
 var edges=false
 var lines=[]
@@ -32,7 +33,10 @@ func layout():
     room.room_title.hide()
     if not room.grasp:room.piece.hide()
     room.markers.hide()
-    var center=a.to_global(a.pivot("ArmL").origin)+Vector3(.02,-.075,0)
+    var shoulder=a.to_global(a.pivot("ArmL").origin)
+    var elbow=a.to_global(a.pivot("ForeL").origin)
+    lift_deg=rad_to_deg((elbow-shoulder).angle_to(Vector3.DOWN))
+    var center=shoulder+Vector3(.02,-.075,0)
     var angle=.24+room.orbit
     room.cam.position=center+Vector3(sin(angle),.025,cos(angle))*3.
     room.cam.look_at(center)
@@ -68,6 +72,8 @@ func _draw():
         var color=WARM if seg[2]>1.15 else COOL if seg[2]<.85 else MINT
         draw_line(seg[0],seg[1],Color(color,.83),1.35,true)
     if values.is_empty():return
+    draw_rect(Rect2(20,45,206,35),PAPER)
+    ink(32,68,"LEFT ARM    /    %5.1f°"%lift_deg,16,MINT)
     draw_rect(Rect2(20,457,293,171),PAPER)
     draw_rect(Rect2(20,457,3,171),MINT)
     ink(36,481,"AXILLA    /    EDGE LENGTH",14,MINT)
@@ -87,6 +93,9 @@ func _draw():
     ink(36,615,"Rest  1.00×         Last 144 frames",13)
 func capture(event):
     event.edges=edges
+    event.lift_deg=lift_deg
+    var a=room.people[room.who]
+    event.elbow=room.triple(a.to_global(a.pivot("ForeL").origin))
     event.axilla=metrics
     event.gait=room.people[room.who].gait
     event.shoulder=true

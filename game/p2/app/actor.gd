@@ -406,6 +406,18 @@ func facial_pose(blink,jaw):
     rotate_joint("Mandible",Vector3.RIGHT,deg_to_rad(meta.face.degrees)*jaw)
     translate_joint("Mandible",Vector3(0,-.0016,.003)*jaw)
     expression.articulate(self,jaw)
+func elevation_arc(side,d,stride,up):
+    # Solve vertical displacement of the upper arm after the clavicle
+    # finishes its share of elevation. The origin follows the current rig.
+    if up<=0.:return .95
+    var parent=pivot("Clavicle"+side).basis*Basis(Vector3.BACK,d*(1.-up)*.19)
+    var vertical=parent.transposed()*Vector3.UP
+    var axis=Quaternion(Vector3.RIGHT,.41*stride)*(rest["Fore"+side]-rest["Arm"+side])
+    var a=axis.x*vertical.x+axis.y*vertical.y
+    var b=d*(axis.x*vertical.y-axis.y*vertical.x)
+    var c=axis.z*vertical.z
+    var radius=maxf(.00001,sqrt(a*a+b*b))
+    return atan2(-a,b)-asin(clampf(c/radius,-1.,1.))
 func pose(walk,bend,up,twist,close,blink,jaw,turn,wrist=null,reaching=0.0,clearance=0.):
     rig.reset_bone_poses()
     rotate_joint("Spine",Vector3.RIGHT,.27*bend+val("Posture")*.13)
@@ -422,7 +434,7 @@ func pose(walk,bend,up,twist,close,blink,jaw,turn,wrist=null,reaching=0.0,cleara
         rotate_joint("Shin"+side,Vector3.RIGHT,maxf(0,-stride)*.39+1.48*bend)
         rotate_joint("Foot"+side,Vector3.RIGHT,.26*stride-.70*bend)
         rotate_joint("Clavicle"+side,Vector3.BACK,d*up*.19)
-        rig.set_bone_pose_rotation(rig.find_bone("Arm"+side),Quaternion(Vector3.BACK,d*up*.95)*Quaternion(Vector3.RIGHT,.41*stride))
+        rig.set_bone_pose_rotation(rig.find_bone("Arm"+side),Quaternion(Vector3.BACK,d*up*elevation_arc(side,d,stride,up))*Quaternion(Vector3.RIGHT,.41*stride))
         if sex.ends_with("X") and side=="R":
             rotate_joint("ForeR",(rest.ForeR-rest.ArmR).normalized(),twist*d*.42)
             continue
