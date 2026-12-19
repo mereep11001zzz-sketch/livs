@@ -33,8 +33,9 @@ def verify(args):
    script=here/'replay.py'
    godot=[args.godot,'--headless','--path',stage]
    params=[stage,source,out]
-   if label in ['live','foot']:
-    n='knee' if label=='live' else 'foot'
+   if label in ['live','foot','strain']:
+    n='knee' if label!='foot' else 'foot'
+    if label=='strain':script=here/'strain.py'
     if n=='foot':script=root/'toes/replay.py'
     params=[stage,ev/(n+'-run.jsonl'),ev/(n+'.npz'),out]
    elif label.startswith('stride-'):
@@ -46,7 +47,7 @@ def verify(args):
    run([args.blender,'--factory-startup','-b','-Y','--python-exit-code','1','--python',script,'--',*params])
    assert out.read_bytes().replace(b'\r\n',b'\n')==(ev/out.name).read_bytes().replace(b'\r\n',b'\n'),label
    return 'MATCH '+out.name+' '+digest(out)
-  jobs=['live','foot','pose','edge','extra']
+  jobs=['live','foot','pose','edge','extra','strain']
   if args.gait:jobs+=['stride-'+k for k in ['timing','base','variant','bounds','bend']]
   with cf.ThreadPoolExecutor(args.jobs)as pool:
    for result in pool.map(job,jobs):print(result,flush=True)

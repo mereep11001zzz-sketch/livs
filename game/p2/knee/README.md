@@ -39,3 +39,57 @@ python build.py --godot $godot --out $export
 [P2.38の実行](trial/result.json)で交差を防げても、[しゃがみの735画面目（0始まり）](trial/0735.jpg)で男性の膝の辺長比p05が0.721となり、従来の0.75超という基準を外れた。[同じフレームの計測](trial/full-frame.json)。[この版](trial/LIVS-P2.38-Win64.json)は試行記録のみ。比較できるよう画面IDも修正版と区別する。
 
 修正版では外皮の厚み補正後に48回の局所的な辺長調整を加えた。3.8 mmまで動かす初回調整では細身のM軽量版で骨頂点と外皮の最短距離が1.886 mmに縮んだ。比較の余裕を2 mm超に取るため、前方のみ移動量を最大半分にする。これは造形上の検査値で、人体の皮膚厚基準ではない。角度の検証には、最終行列から下腿の3次元回転の軸と角度を取り直す。矢状面に投影したときの差を別に報告する。
+
+## 同じ膝を同じ姿勢で比較する
+
+| 状態 | 皮膚 | 骨 | 伸展機構 |
+|---|---|---|---|
+| 安静 | ![安静時の皮膚](../evidence/knee38/knee-rest-skin.jpg) | ![安静時の骨](../evidence/knee38/knee-rest-bone.jpg) | ![大腿四頭筋腱と膝蓋靱帯](../evidence/knee38/knee-rest-tendon.jpg) |
+| 中間 | ![屈曲途中](../evidence/knee38/knee-mid-skin.jpg) | ![膝蓋骨の角度](../evidence/knee38/knee-mid-bone.jpg) | ![屈曲途中の腱と靱帯](../evidence/knee38/knee-mid-tendon.jpg) |
+| しゃがみ | ![しゃがみ](../evidence/knee38/knee-deep-skin.jpg) | ![屈曲時の骨](../evidence/knee38/knee-deep-bone.jpg) | ![屈曲時の腱と靱帯](../evidence/knee38/knee-deep-tendon.jpg) |
+| 斜め | ![斜め](../evidence/knee38/knee-oblique-skin.jpg) | ![斜めの骨](../evidence/knee38/knee-oblique-bone.jpg) | ![斜めの腱と靱帯](../evidence/knee38/knee-oblique-tendon.jpg) |
+| 正面 | ![正面](../evidence/knee38/knee-front-skin.jpg) | ![正面の骨](../evidence/knee38/knee-front-bone.jpg) | ![正面の腱と靱帯](../evidence/knee38/knee-front-tendon.jpg) |
+| 歩行中に一時停止 | ![一時停止](../evidence/knee38/knee-frozen-skin.jpg) | ![一時停止の骨](../evidence/knee38/knee-frozen-bone.jpg) | ![一時停止の腱と靱帯](../evidence/knee38/knee-frozen-tendon.jpg) |
+
+各行は層を切り替えた27画面で、外皮と姿勢行列のハッシュが一致。[実行ログ](../evidence/knee38/knee-run.jsonl)・[対応表](../evidence/knee38/knee-stills.json)。しゃがみ約84.8度に対し両者とも膝蓋骨は約56.0度。旧版は同じ角度だけ下腿と共に回っていた。
+
+[基本664膝](../evidence/knee38/pose.csv)・[体型変更1,496膝](../evidence/knee38/edge.csv)・[固定後12組480膝](../evidence/knee38/extra.csv)・[Win64の623画面2,492膝](../evidence/knee38/live.csv)で、対象の内部同士、外皮との交差、外皮の非隣接面同士の交差は0。膝蓋骨の中心が外に出た例も0。実機の骨頂点から皮膚まで最小2.673 mm、付着のずれ最大0.227 mm未満。両膝の最終姿勢から算出。左右の膝が同時に映っているわけではなく、画面はMとFの左膝を並べる。
+
+**伸び縮みは未達。** [辺長の再計算](strain.py)では、同じ体型・解像度で膝中心から80 mm以内に中点がある安静時1 mm以上の辺を追跡する。全身のしゃがみで下位5％点は男性0.863、女性0.886に改善。上位95％点は男性1.322、女性1.300で、P2.37の1.119、1.126より伸びが強い。[全画面の記録](../evidence/knee38/strain.csv)では通常歩行の3件が下位5％点で0.75以下。最も縮む辺は0.416倍、最大に伸びる辺は1.554倍。姿勢ごとの辺長比で、実在する皮膚のひずみを表す値ではない。
+
+| 276　左 | 291　右 | 292　右 | 338　局所最小 | 511　局所最大 |
+|---|---|---|---|---|
+| ![左膝](../evidence/knee38/motion-276.jpg) | ![右膝の計測と同時刻](../evidence/knee38/motion-291.jpg) | ![同・次の画面](../evidence/knee38/motion-292.jpg) | ![しゃがみ途中](../evidence/knee38/motion-338.jpg) | ![軽量版](../evidence/knee38/motion-511.jpg) |
+
+次は膝裏・内側・前面でひずみの大きい辺を特定し、歩行としゃがみ途中の補正を分ける。軽量版の拡大表示では切断端のぎざつきも残る。膝の断面と発達段階、全身の組織層、頭髪の生え際・艶・毛先は引き続き別の検証が必要。
+
+## 同じ検査を繰り返す
+
+試験前のカーソルの実描画と終了後の画像を確認。P1と同じ検査で矢印・文字選択が異常なら画面操作はしない。実際に使った先は D ドライブの LIVS-P2-bb2e74f 内にある trial 専用。常設のショートカット・保存先と分離している。P2.37、P2.38、P2.38aは同じ試験用リンクで、ZIP内の全5ファイルを照合してフォルダー単位で交換。初回のP2.38は上記の失敗記録だけを残す。P2.38aの実行結果は [試験ごとのPID・パス・ハッシュ](../evidence/knee38/audit.log) と各 result.json に記録。以下はリポジトリ直下から実行する。$godot は 4.5.1 stable の console 版、$ff は ffmpeg 実行ファイル。$link と $exe は展開・照合済みの使い捨て試験先だけを指定する。$run は試験専用の空ディレクトリ。
+
+```powershell
+$g='game/p2'
+$ev="$g/evidence/knee38"
+foreach ($job in 'body/knee','body/restore','leg/foot','full','restore','perf/bench') {
+    $suite=Split-Path -Leaf $job
+    python "$g/play_win.py" $link $exe P2.38a "$run/$job" --suite $suite
+    if ($LASTEXITCODE) {throw $job}
+}
+```
+
+実機は起動、F12、終了をWin32メッセージ、各操作をゲーム内の入力イベントで実行。bench 以外は入力を毎秒30ステップで記録し、動画の1フレームと1対1に対応させた。負荷は画像記録を止めた別プロセスの壁時計時間。Windows操作なしで既存証拠を再検査する場合は次の通り。$bake は空の作業ディレクトリ。
+
+```powershell
+python "$g/knee/audit.py" $ff
+foreach ($s in 'Adults','Forearm','Growth') {
+    blender --factory-startup -b -Y "$g/master/$s.blend" --python-exit-code 1 --python "$g/src/bake.py" -- $bake
+}
+blender --factory-startup -b -Y --python-exit-code 1 --python "$g/src/correct.py" -- $bake
+foreach ($s in 'Hair','Oral') {
+    $script=$s.ToLowerInvariant()+'_bake.py'
+    blender --factory-startup -b -Y "$g/master/$s.blend" --python-exit-code 1 --python "$g/src/$script" -- $bake
+}
+python "$g/knee/check.py" $bake --godot $godot --jobs 3 --gait
+```
+
+[check.py](check.py)は12ファイルを検証し、別の一時プロジェクトで[基本](probe.gd)・[境界と追加体型](bounds.gd)・歩行を再実行。追加の12組には修正版ソースの先頭12桁を種に使用。実機の表面と行列は各フレームのSHA-256をキーに同一データを一度だけ [膝](../evidence/knee38/knee.npz) と [足](../evidence/knee38/foot.npz) に保存。再解析では記録した入力と姿勢行列を使用し、頭から順に11表を照合する。[collect.py](collect.py)は新規記録に対する動画、代表画面、ログの収録用。保存済みの動画は上書きしない。

@@ -6,11 +6,11 @@ version='P2.38a'
 out=root/'evidence/knee38'
 runs=Path(sys.argv[1])
 body=runs/'body'
-suites={'knee':body/'knee','foot':runs/'leg/foot','reload':body/'restore','bench':body/'bench','full':runs/'full','restore':runs/'restore'}
+suites={'knee':body/'knee','foot':runs/'leg/foot','reload':body/'restore','bench':runs/'perf/bench','full':runs/'full','restore':runs/'restore'}
 for label,p in suites.items():
  for n in ['run.jsonl','result.json']:shutil.copyfile(p/n,out/(label+'-'+n))
 shutil.copyfile(body/'p2-person.json',out/'edited.json')
-shutil.copyfile(body/'bench/os.json',out/'os.json')
+shutil.copyfile(runs/'perf/bench/os.json',out/'os.json')
 shutil.copyfile(runs/'p2-person.json',out/'full-saved.json')
 frames=[r for r in map(json.loads,(out/'full-run.jsonl').read_bytes().splitlines()) if r['event']=='frame']
 stills={}
@@ -38,6 +38,7 @@ for label in ('restore','reload'):shutil.copyfile(suites[label]/'0017.jpg',out/(
 knees={}
 for row in map(json.loads,(out/'knee-run.jsonl').read_bytes().splitlines()):
  if row['event']=='frame':knees['knee-'+row['stage']]=row['n']
+for n in (276,291,292,338,511):knees['motion-'+str(n)]=n
 for key,n in knees.items():shutil.copyfile(body/'knee'/f'{n:04d}.jpg',out/(key+'.jpg'))
 (out/'knee-stills.json').write_text(json.dumps(knees,indent=2)+'\n')
 def encode(output,sets):
