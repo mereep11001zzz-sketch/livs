@@ -1,0 +1,65 @@
+**LIVS P1-05（P1-LAB.04）のCodex Cloud再現検証に合格しました。** 指定の全試験、Win64書き出し、ZIP再読込検査が成功しました。
+
+
+実行ログ、コマンド、環境情報、マニフェスト、独立照合結果をUTF-8で収録しています。ビルド本体は含めていません。
+
+## 実行環境
+
+| 項目 | 実測値 |
+|---|---|
+| ブランチ | `codex/hl-00-review` |
+| 固定SHA | `76d864c0a43d5fd198242aa8fb27ede333076b29` |
+| OS | Debian 13 / Linux 6.18.64 x86_64 |
+| Python | 3.12.14 |
+| Godot | 4.5.1.stable.official.f62fdbde1 |
+| 終了コード | 0 |
+| エラー・警告 | 0件 |
+| Git差分 | 実行前後ともなし |
+
+## 実測ログ抜粋
+
+```text
+P1_INVALID_PASS 35 reads, 2 writes, original bytes unchanged
+P1_COMPARE_SMOKE_PASS 8 views, A/B, reset, test-save roundtrip, invalid-save rejection
+P1_ACTION_CONTACT_PASS
+P1_RESTART_PROBE_WRITTEN
+P1_RESTART_PROBE_PASS
+WIN64_EXPORT_ONLY /workspace/work/p105/dist/LIVS-P1-LAB.04-Win64.zip
+BUILD_EXIT=0
+Build diagnostics 0 []
+ZIP_READBACK_PASS 5 members, CRC, bytes and SHA-256 match manifest
+```
+
+## ビルド成果物の実測SHA-256
+
+```text
+LIVS-P1-LAB.04-Win64.zip
+34180773 bytes
+4ebe6c2c6c40a34c777da83ea6a26dfba5142d98efa09f0c062b68f52100709f
+
+LIVS.exe
+96725504 bytes
+78ccc576e8f8bffd7ef6ad6f36ebd72a41e609a1052225a55b3407c96ea84065
+
+LIVS.pck
+294316 bytes
+b4c0a4ea7267259db961f6684c4de95d14118e2ae4f9e64b0598f11d9863618d
+
+COPYRIGHT-Godot.txt
+97253 bytes
+2039020f520ebd55592070ede2ef38dfbc28a6550140008da004143872789e5d
+
+CREDITS.txt
+809 bytes
+e958c950939dadea1700d6bd3598bf060ae00a5e784f63362d20cc1e59662dd1
+
+LICENSE-Godot.txt
+1149 bytes
+b0435e3b3e4e55238f05f4b306f30524a1b2e20147810d436eaa554fa6855c80
+```
+
+元GLB全3件と公式テンプレートのハッシュも `environment.log` に記録済みです。
+
+元コード・人物原本・既存保存先・mainは変更していません。push、PR、外部公開も行っていません。
+
+**Cloud側の判定は再現検証・Win64書き出し合格です。Windows実行試験は未実施です。**

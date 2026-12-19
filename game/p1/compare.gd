@@ -1,10 +1,10 @@
 extends "res://room.gd"
 
 const SCALES := [Vector3.ONE, Vector3(.79,1.13,.85)]
-const NAMES := ["Front","Side","Back","Oblique","Face","Hand","Feet","Contact"]
+const NAMES := ["Front","Side","Back","Oblique","Face","Hands","Feet","Contact"]
 const SIZES := [2.60,2.60,2.60,2.60,1.37,.94,.86,.88]
-const FOCUS := [1.02,1.02,1.02,1.02,1.405,.665,.226,.803]
-const ANGLES := [0.0,PI/2,PI,PI/4,.09,.42,.24,.43]
+const FOCUS := [1.02,1.02,1.02,1.02,1.405,.634,.226,.803]
+const ANGLES := [0.0,PI/2,PI,PI/4,.09,0.0,.24,.43]
 const VIEW_KEYS := [KEY_F2,KEY_F3,KEY_F4,KEY_F5,KEY_F6,KEY_F7,KEY_F8,KEY_F9]
 var comparing := true
 var variant := 0
@@ -31,9 +31,9 @@ func _ready():
     var base := actions.box(Vector3(17,.1,17),"203245")
     base.position.y = -.05
     stage.add_child(base)
-    for i in range(-20,21):
+    for i in range(-16,17):
         for j in 2:
-            var grid := actions.box(Vector3(20,.0004,.004 if i%2==0 else .002),"2c4053")
+            var grid := actions.box(Vector3(16,.0004,.004 if i%2==0 else .002),"2c4053")
             grid.position = Vector3(0,.001,.75+.5*i) if j==0 else Vector3(.5*i,.001,.75)
             grid.rotation.y = j*PI/2
             grid.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
@@ -82,7 +82,7 @@ func sync_compare():
     if preset==4:
         slope = .035
     if preset==5:
-        target += Vector3(.35,0,.04)
+        target += Vector3(0,0,.04)
         slope = .055
     if preset==6:
         slope = .68

@@ -34,7 +34,7 @@ def main():
         parser.error("Use the matching Godot 4.5.1 stable editor and export template")
     p0 = ROOT.parent/"p0"
     args.dist.mkdir(parents=True,exist_ok=True)
-    archive = args.dist/"LIVS-P1-LAB.04-Win64.zip"
+    archive = args.dist/"LIVS-P1-LAB.05-Win64.zip"
     manifest = archive.with_suffix(".json")
     if archive.exists() or manifest.exists():
         parser.error("Use an unused distribution directory")
@@ -83,7 +83,7 @@ def main():
         with zipfile.ZipFile(candidate) as z:
             if {name:digest(z.read(name)) for name in z.namelist()} != files:
                 raise RuntimeError("Archive readback mismatch")
-        info = {"build":"P1-LAB.04","source":args.source,"godot":version,"files":files,"zip":digest(candidate.read_bytes())}
+        info = {"build":"P1-LAB.05","source":args.source,"godot":version,"files":files,"zip":digest(candidate.read_bytes())}
         shutil.move(candidate,archive)
         manifest.write_text(json.dumps(info,indent=2)+"\n")
         print("WIN64_EXPORT_ONLY",archive)

@@ -23,7 +23,7 @@ scene.write_text(scene.read_text().replace('res://room.gd','res://compare.gd'))
 project = args.work/"project.godot"
 project.write_text(project.read_text().replace("msaa_3d=2","msaa_3d=2").replace("directional_shadow/size=4096","directional_shadow/size=2048").replace('config/name="LIVS P0"','config/name="LIVS P1 Lab 04"'))
 build = args.work/"build.gd"
-build.write_text('extends RefCounted\nconst ID = "P1-LAB.04"\nconst COLOR = "3075ff"\n')
+build.write_text('extends RefCounted\nconst ID = "P1-LAB.05"\nconst COLOR = "3075ff"\n')
 # Keep the P0 actor, collision world and movement in the staging directory.
 # Its HUD and capture hook must never run in the P1 profile.
 room = args.work/"room.gd"

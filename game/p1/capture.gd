@@ -138,6 +138,8 @@ func start():
 func run():
     await wait_ticks("opening",24)
     if suite=="full":
+        if app.variant!=0:
+            tap(KEY_TAB)
         for i in 7:
             tap(app.VIEW_KEYS[i])
             await wait_ticks("view-"+str(i),19)
