@@ -1,7 +1,7 @@
 extends Node3D
 
 const Actor=preload("res://actor.gd")
-const BUILD="P2.21"
+const BUILD="P2.22"
 const VIEWS=["FRONT","PROFILE","BACK","3/4","FACE","HAND","FEET","EAR","GRIP","CROWN","TORSO"]
 const LAYERS=["Surface","Bone","Muscle","Support"]
 var people=[]
@@ -16,6 +16,7 @@ var ui=CanvasLayer.new()
 var panel
 var markers=preload("res://measure.gd").new()
 var measured=false
+var arm_view=false
 var chart=preload("res://section.gd").new()
 var room_title
 var status
@@ -116,7 +117,7 @@ func build_panel():
     active=label(906,23,"",19,"75ebca")
     status=label(906,59,"",14)
     var y=108
-    for line in ["01    CAMERA              D   Torso","F2–5    Front · Side · Back · 3/4","F6–9 Face Hand Feet Ear   O Top","Drag R  Orbit     Wheel  Zoom","Space   Reset       V   Pair / Solo","02    FORM    M Joints    Z Slice","L  Layer   N  LOD   A  Growth","[  ]   Parameter       −  +   Edit","0 Reset   Y Hair   U Alpha   P Style","03    MOTION","W   Walk      C   Squat     R   Raise","T   Twist      H   Fist       Q   Turn","B   Blink      J   Jaw        G   Grasp","K Carry   I Slip   F1 Grip   X Limb","04    PROFILE","F10   Save    F11   Load    Esc   Exit"]:
+    for line in ["01    CAMERA              D   Torso","F2–5    Front · Side · Back · 3/4","F6–9 Face Hand Feet Ear   O Top","Drag R  Orbit     Wheel  Zoom","Space   Reset       V   Pair / Solo","02    FORM    M Joints    Z Slice","L  Layer   N  LOD   A  Growth","[  ]   Parameter       −  +   Edit","0 Reset   Y Hair   U Alpha   P Style","03    MOTION            E    Arm","W   Walk      C   Squat     R   Raise","T   Twist      H   Fist       Q   Turn","B   Blink      J   Jaw        G   Grasp","K Carry   I Slip   F1 Grip   X Limb","04    PROFILE","F10   Save    F11   Load    Esc   Exit"]:
         var heading=line.begins_with("0") and line[1]!=" "
         if heading:
             box_ui(906,y-5,222,1,"345062")
@@ -127,7 +128,7 @@ func build_panel():
     action=label(906,619,"",14)
     for i in 2:labels.append(label(100+i*420,605,"",14,"b2cedb"))
 func layout():
-    markers.visible=measured and view<4 and not chart.visible and not adult
+    markers.visible=measured and ((view<4 and not grasp) or (arm_view and view==8)) and not chart.visible and not adult
     if markers.visible:markers.queue_redraw()
     room_title.visible=view!=10
     var angle=[0.0,PI*.5,PI,PI*.25,.08,1.42,.05,1.24,-.39,.23,0.][view]+orbit
@@ -139,6 +140,10 @@ func layout():
     var focal=Vector3(0,focus,0)
     if view==8 and grasp:
         focal=Vector3(.255,.70 if grasp in [3,4] else 1.104,.355)
+        if arm_view:
+            angle=1.02+orbit
+            span=1.02*zoom
+            focal=Vector3(.286,1.18,.208)
     elif view<4 or view==10:focal.z=walk_time
     var axis=Vector3(cos(angle),0,-sin(angle))
     for i in 2:
@@ -166,6 +171,9 @@ func layout():
     status.text=LAYERS[layer]+"    /    "+("Dual" if pair else "Solo")+"    /    %.2fx"%(1/zoom)
     editor.text="EDIT    "+controls[param]+"    %+.2f"%people[who].val(controls[param])+"\n"+note
     if chart.visible:status.text="Rest sections  /  M + F"
+    if arm_view and view==8:
+        active.text="ARM   /   "+people[who].sex+"    •    LOD "+str(int(people[who].far_view))
+        status.text="M  Joints      E  Back to grip"
     action.text="Sole   %+.1f    %+.1f mm"%[people[who].support[0]*1000,people[who].support[1]*1000]
 func command(k):
     if k==KEY_Z and not adult and not grasp and not people[0].special and not people[1].special:
@@ -175,6 +183,17 @@ func command(k):
     if chart.visible:
         if k in [KEY_N,KEY_TAB,KEY_BRACKETLEFT,KEY_BRACKETRIGHT,KEY_EQUAL,KEY_PLUS,KEY_MINUS,KEY_0]:chart.queue_redraw()
         else:chart.hide()
+    if grasp and (k==KEY_E or k==KEY_M):
+        view=8
+        if k==KEY_E:
+            arm_view=not arm_view
+            measured=false
+            zoom=1.
+            orbit=0.
+        else:
+            arm_view=true
+            measured=not measured
+        return
     if k==KEY_M and not adult and not grasp:
         measured=not measured
         if measured and view>=4:view=0;zoom=1.;orbit=0.
@@ -326,6 +345,7 @@ func save_profile(x):
     if DirAccess.rename_absolute(profile+".next",profile)!=OK:return false
     return true
 func neutral():
+    arm_view=false
     measured=false
     modes.clear()
     for a in people:
@@ -489,6 +509,7 @@ func record(stage,n):
             var mu=.015 if slippery else .45
             event.pinch={"area_mm2":hand_model.patch,"depth_mm":hand_model.compression,"mu":mu,"limit_n":hand_model.friction_capacity(mu),"required_n":WEIGHT_N,"press":hand_model.pressure,"stroke":grab_t,"carry":hold_t}
             event.points=[triple(contacts[2][0]),triple(contacts[2][1])]
+        if capture=="wrist" and grasp:preload("res://wrist.gd").capture(self,event,i==n-1)
         if capture=="face" or (capture=="full" and stage in ["blink","jaw","saved"]) or capture=="restore":
             for j in 2:
                 if people[j].visible and people[j].sex!="Growth":
@@ -576,7 +597,8 @@ func groom_suite():
         await record("brow-"+str(amount),5)
 func run_suite():
     await get_tree().process_frame
-    if capture=="measure":await preload("res://measure_run.gd").sample(self)
+    if capture=="wrist":await preload("res://wrist.gd").sample(self)
+    elif capture=="measure":await preload("res://measure_run.gd").sample(self)
     elif capture=="thorax":await preload("res://thorax_run.gd").sample(self)
     elif capture=="volume":await preload("res://volume_run.gd").sample(self)
     elif capture=="face":await preload("res://face_run.gd").sample(self)

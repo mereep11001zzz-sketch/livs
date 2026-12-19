@@ -10,7 +10,28 @@ func link(points,p,q,c):
     if not points.has(p) or not points.has(q):return
     draw_line(points[p],points[q],AXIS,4,true)
     draw_line(points[p],points[q],c,1.6,true)
+func chain():
+    var a=room.people[room.who]
+    var axes=["ArmL","ForeL","HandL","Digit2L"]
+    var p={}
+    var screen={}
+    for n in axes:
+        p[n]=a.to_global(a.pivot(n).origin)
+        screen[n]=room.cam.unproject_position(p[n])
+    var angle=rad_to_deg((p.HandL-p.ForeL).angle_to(p.Digit2L-p.HandL))
+    for j in 3:
+        link(screen,axes[j],axes[j+1],LEG if j==2 else ARM)
+    for n in axes:
+        draw_circle(screen[n],5,AXIS,true,-1,true)
+        draw_circle(screen[n],3,LEG if n=="Digit2L" else ARM,true,-1,true)
+    draw_rect(Rect2(20,555,290,73),Color("0c2032f7"))
+    draw_rect(Rect2(20,555,3,73),LEG)
+    draw_string(font,Vector2(35,580),"FOREARM   /   PALM     %5.1f°"%angle,HORIZONTAL_ALIGNMENT_LEFT,-1,17,LEG)
+    draw_string(font,Vector2(35,609),"ARM   %.1f    FORE   %.1f mm"%[1000*p.ArmL.distance_to(p.ForeL),1000*p.ForeL.distance_to(p.HandL)],HORIZONTAL_ALIGNMENT_LEFT,-1,14,ARM)
 func _draw():
+    if room.grasp:
+        chain()
+        return
     var cam=room.cam
     for i in 2:
         var a=room.people[i]

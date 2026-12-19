@@ -343,33 +343,40 @@ func aim(n,next,target):
     var axis=(rest[next]-rest[n]).normalized()
     var local=rig.get_bone_global_pose(rig.get_bone_parent(k)).basis.inverse()*(target-pivot(n).origin)
     rig.set_bone_pose_rotation(k,Quaternion(axis,local.normalized()))
-func reach(wrist,amount):
+func reach(wrist,amount,clearance):
     var a=pivot("ArmL").origin
     var axis=(wrist-a).normalized()
     var b=rest.ArmL.distance_to(rest.ForeL)
     var c=rest.ForeL.distance_to(rest.HandL)
     var dist=clampf(wrist.distance_to(a),abs(b-c)+.001,b+c-.001)
     var u=(b*b+dist*dist-c*c)/(2*dist)
-    var elbow=a+axis*u+Vector3(1,-.35,-.48).slide(axis).normalized()*sqrt(maxf(0,b*b-u*u))
+    var q=pinch_rotations(0)[0]
+    # The hand direction sets a pole on the circle of reachable elbow positions.
+    var palm=q*((rest.Digit2L-rest.HandL)*hand_scale()).normalized()
+    # While clearing the object keep the elbow behind the wrist. During
+    # descent move toward the pole that reduces the forearm/palm angle.
+    var pole=(-palm).lerp(Vector3(1,-.55,-.68),.14+.8*clearance)
+    var elbow=a+axis*u+pole.slide(axis).normalized()*sqrt(maxf(0,b*b-u*u))
     var before=pivot("HandL").origin
     aim("ArmL","ForeL",pivot("ForeL").origin.lerp(elbow,amount))
     aim("ForeL","HandL",before.lerp(wrist,amount))
-    var q=pinch_rotations(0)[0]
     # Rotate about the forearm's own long axis. Do not add this twist to
     # the final world-space finger orientation or change the reach length.
     var target=pivot("ForeL").basis.get_rotation_quaternion().inverse()*q
     var axis_local=(rest.HandL-rest.ForeL).normalized()
     var rotation=2.*atan2(Vector3(target.x,target.y,target.z).dot(axis_local),target.w)
     rotation=wrapf(rotation,-PI,PI)
-    var twist=Quaternion(axis_local,clampf(rotation*.9,-1.35,1.35)*amount)
+    var twist=Quaternion(axis_local,clampf(rotation*.95,-1.50,1.50)*amount)
     if sex!="Growth":rig.set_bone_pose_rotation(rig.find_bone("RollL"),twist)
-    rig.set_bone_pose_rotation(rig.find_bone("HandL"),Quaternion.IDENTITY.slerp(target,amount))
+    # Let the palm follow the distal forearm until close to the approach point.
+    var align=amount*amount
+    rig.set_bone_pose_rotation(rig.find_bone("HandL"),twist.slerp(target,align))
 func facial_pose(blink,jaw):
     expression.express(body,blink)
     rotate_joint("Mandible",Vector3.RIGHT,deg_to_rad(meta.face.degrees)*jaw)
     translate_joint("Mandible",Vector3(0,-.0016,.003)*jaw)
     expression.articulate(self,jaw)
-func pose(walk,bend,up,twist,close,blink,jaw,turn,wrist=null,reaching=0.0):
+func pose(walk,bend,up,twist,close,blink,jaw,turn,wrist=null,reaching=0.0,clearance=0.):
     rig.reset_bone_poses()
     rotate_joint("Spine",Vector3.RIGHT,.27*bend+val("Posture")*.13)
     rotate_joint("Neck",Vector3.RIGHT,val("Age")*.105)
@@ -399,7 +406,7 @@ func pose(walk,bend,up,twist,close,blink,jaw,turn,wrist=null,reaching=0.0):
             rotate_joint("Tip"+str(j)+side,Vector3.BACK,-d*close*(curl+.06))
     pressure=0.
     if wrist!=null:
-        reach(wrist,reaching)
+        reach(wrist,reaching,clearance)
         var rots=pinch_rotations(1.-close)
         for j in 5:
             for k in 2:
@@ -725,9 +732,20 @@ func hand_scale():
     return Vector3(1+.13*val("Hand"),1+.09*val("Digits"),1+.11*val("Hand"))
 func pinch_rotations(opening):
     var u=pinch_pose
-    return [Quaternion(Vector3.UP,PI)*roll(u[0],u[1],u[2]),
+    # Yaw the palm toward the line of approach. Counter-rotate at the two
+    # digit joints in their parent frames to keep both pad normals opposed.
+    var yaw=.24 if sex.begins_with('M') else .28
+    var proximal=0.5
+    var distal=1.-proximal
+    var base=Quaternion(Vector3.UP,PI)*roll(u[0],u[1],u[2])
+    var out=[Quaternion(Vector3.UP,yaw)*base,
         roll(u[3],u[4],u[5]-.13*opening),roll(0,u[6],0),
         roll(0,u[7],u[8]+.25*opening),roll(0,0,u[9])]
+    var axis=base.inverse()*Vector3.UP
+    for i in [1,3]:
+        out[i+1]=Quaternion(out[i].inverse()*axis,-yaw*distal)*out[i+1]
+        out[i]=Quaternion(axis,-yaw*proximal)*out[i]
+    return out
 func palm_poses():
     var rotations=pinch_rotations(0.)
     var wrist=Basis(rotations[0])*Basis.from_scale(hand_scale())
@@ -878,6 +896,6 @@ func move_hand(prop,t):
     if cannot_reach:t=minf(t,.54)
     var m=smoothstep(.0,.54,t)
     var v=1-smoothstep(.54,.86,t)
-    var wrist=to_local(prop)+wrist_offset+Vector3.UP*.10*v
-    wrist.x+=.20*sin(m*PI)
-    pose(0,0,0,0,smoothstep(.86,1,t),0,0,0,wrist,m)
+    var wrist=to_local(prop)+wrist_offset+Vector3.UP*0.072*v+Vector3.BACK*0.055*v
+    wrist.x+=.16*sin(m*PI)
+    pose(0,0,0,0,smoothstep(.86,1,t),0,0,0,wrist,m,v)
