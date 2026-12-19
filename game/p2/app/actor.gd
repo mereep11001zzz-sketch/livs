@@ -17,7 +17,7 @@ var options={}
 var hair
 var eyes=[]
 var brows=MeshInstance3D.new()
-var cavity
+var expression=preload('res://expression.gd').new()
 var lid=0.0
 var mouth=0.0
 var soles=[[],[]]
@@ -53,6 +53,7 @@ static func load_data(tag):
         var keys={}
         for k in info(f):
             keys[k]=[bytes(f).to_int32_array(),bytes(f).to_vector3_array()]
+        if keys.has("Pigment"):preload("res://expression.gd").tint(ar,keys.Pigment)
         data.append([ar,keys])
     assert(f.get_position()==f.get_length())
     library[tag]=data
@@ -85,6 +86,7 @@ func setup(tag):
         m.skeleton=NodePath("..")
         m.skin=sk
         m.material_override=material(["e1bda5","e1bda5","f1ddbb","ba5748","ecac54"][i])
+        if i<2 and tag!='Growth':m.material_override.vertex_color_use_as_albedo=true
         meshes.append(m)
         var ar=data[i+1][0]
         orig.append(ar[0])
@@ -108,19 +110,15 @@ func setup(tag):
     tint.vertex_color_use_as_albedo=true
     brows.material_override=tint
     for d in [-1,1]:
-        var e=vec(meta.eye)-rest.Head
+        var e=vec(meta.eye if sex=="Growth" else meta.face.center)-rest.Head
         e.x*=d
-        var eye=orb(e,Vector3(.032,.032,.032),"fff6e7")
+        var radius=.029 if sex=="Growth" else meta.face.radius
+        var eye=orb(e,Vector3.ONE*radius,"fff6e7")
+        eye.mesh.radial_segments=48
+        eye.mesh.rings=28
+        eye.material_override=expression.eye_material()
         eyes.append(eye)
-        orb(Vector3(-d*.003,0,.029),Vector3(.013,.014,.005),"36575a",eye)
-        orb(Vector3(-d*.003,0,.033),Vector3(.007,.009,.002),"142832",eye)
-        orb(Vector3(-d*.003-.003,.005,.035),Vector3(.0025,.0025,.001),"fffdfa",eye)
-    cavity=orb(Vector3(0,vec(meta.eye).y-rest.Head.y-(.082 if sex.begins_with("F") else .087),(.123 if sex.begins_with("F") else .131)-rest.Head.z),Vector3(.031,.008,.004),"542e32")
-    if sex=="Growth":
-        brows.hide()
-        for eye in eyes:
-            eye.scale.x=.029
-            eye.scale.z=.029
+    if sex=="Growth":brows.hide()
     top=vec(meta.crown)
     update_body({})
     set_layer(0)
@@ -211,9 +209,10 @@ func update_body(values):
         var bs=[]
         var am=ArrayMesh.new()
         am.blend_shape_mode=Mesh.BLEND_SHAPE_MODE_NORMALIZED
+        if sex!="Growth":expression.fit(i,src[1],val("Lid"))
         for k in src[1]:
             var key=src[1][k]
-            if k in ["Blink","Open","Raise","Squat"]:
+            if k in ["Blink","HalfBlink","Raise","Squat"]:
                 if k=="Squat":
                     for j in key[0].size():knee[i][key[0][j]]=key[1][j]
                 if k=="Raise":
@@ -222,10 +221,8 @@ func update_body(values):
                 for n in key[0].size():d[key[0][n]]+=key[1][n]
                 var shape=[]
                 shape.resize(Mesh.ARRAY_MAX)
-                shape[0]=d
-                var normals=PackedVector3Array()
-                normals.resize(verts.size())
-                shape[1]=ar[1]
+                shape[0]=expression.adjust(k,src[1],d)
+                shape[1]=expression.normals(ar[1],src[1][k+"Normal"]) if src[1].has(k+"Normal") else ar[1]
                 bs.append(shape)
                 am.add_blend_shape(k)
             elif val(k)!=0:
@@ -252,6 +249,7 @@ func resize_joint(n,v):rig.set_bone_pose_scale(rig.find_bone(n),v)
 func deform(j,trans):
     var a=int(far_view)
     var v=orig[a][j]
+    if expression.deltas[a].has(j):v+=expression.at(a,j)
     if pressure>0 and pressed[a].has(j):v+=pressure*pressed[a][j]
     if lifted>0. and corr[a].has(j):v+=lifted*corr[a][j]
     if crouched>0. and knee[a].has(j):v+=crouched*knee[a][j]
@@ -292,6 +290,10 @@ func reach(wrist,amount):
     aim("ForeL","HandL",before.lerp(wrist,amount))
     var q=pinch_rotations(0)[0]
     rig.set_bone_pose_rotation(rig.find_bone("HandL"),Quaternion.IDENTITY.slerp(pivot("ForeL").basis.get_rotation_quaternion().inverse()*q,amount))
+func facial_pose(blink,jaw):
+    expression.express(body,blink)
+    rotate_joint("Mandible",Vector3.RIGHT,deg_to_rad(meta.face.degrees)*jaw)
+    translate_joint("Mandible",Vector3(0,-.0016,.003)*jaw)
 func pose(walk,bend,up,twist,close,blink,jaw,turn,wrist=null,reaching=0.0):
     rig.reset_bone_poses()
     rotate_joint("Spine",Vector3.RIGHT,.27*bend+val("Posture")*.13)
@@ -335,14 +337,8 @@ func pose(walk,bend,up,twist,close,blink,jaw,turn,wrist=null,reaching=0.0):
     if sex!="Growth":body.set_blend_shape_value(4,pressure)
     follow(turn)
     face_root.transform=pivot("Head")
-    for eye in eyes:
-        eye.scale.y=.032*maxf(.03,1-blink)
-        eye.visible=blink<.91
-    cavity.scale.y=.001+.008*jaw
-    cavity.visible=jaw>.1
     if sex!="Growth":
-        body.set_blend_shape_value(0,blink)
-        body.set_blend_shape_value(1,jaw*(1-blink))
+        facial_pose(blink,jaw)
         lifted=up
         body.set_blend_shape_value(2,lifted)
         crouched=bend

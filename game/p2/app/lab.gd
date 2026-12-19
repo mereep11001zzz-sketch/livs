@@ -1,7 +1,7 @@
 extends Node3D
 
 const Actor=preload("res://actor.gd")
-const BUILD="P2.13"
+const BUILD="P2.14"
 const VIEWS=["FRONT","PROFILE","BACK","3/4","FACE","HAND","FEET","EAR","GRIP","CROWN"]
 const LAYERS=["Surface","Bone","Muscle","Support"]
 var people=[]
@@ -209,7 +209,7 @@ func _process(dt):
         a.pose(blend[KEY_W]*sin(t*6),blend[KEY_C],blend[KEY_R],blend[KEY_T],blend[KEY_H],sin(PI*blink/.46),blend[KEY_J],blend[KEY_Q]*sin(t*5)*.63)
     if grasp:
         grip_step(dt)
-        people[who].body.set_blend_shape_value(0,sin(PI*blink/.46))
+        people[who].facial_pose(sin(PI*blink/.46),blend[KEY_J])
     layout()
     if folder!="" and not announced:
         announced=true

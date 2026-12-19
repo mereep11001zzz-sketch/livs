@@ -72,16 +72,6 @@ func go():
                     var p=PackedVector3Array()
                     var tr=a.transforms()
                     for j in a.orig[lod].size():p.append(a.to_global(a.deform(j,tr)))
-                    for k in ["Blink","Open"]:
-                        var shape=a.library[sex][1+lod][1][k]
-                        var amount=blink if k=="Blink" else jaw*(1.-blink)
-                        if amount<=0:continue
-                        for j in shape[0].size():
-                            var idx=shape[0][j]
-                            var delta=Vector3.ZERO
-                            for r in range(idx*4,idx*4+4):
-                                delta+=tr[a.idx[lod][r]].basis*shape[1][j]*a.wts[lod][r]
-                            p[idx]+=a.global_basis*delta*amount
                     buf(f,p)
                 f.close()
             print(sex,lod," captured")

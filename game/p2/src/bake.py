@@ -20,13 +20,14 @@ def emit(o,small=False):
  mesh=src
  if small:
   proxy=bpy.data.objects.new('test',src);bpy.context.scene.collection.objects.link(proxy)
-  mod=proxy.modifiers.new('Budget','DECIMATE');mod.ratio=.47
+  mod=proxy.modifiers.new('Budget','DECIMATE');mod.ratio=.535 if pinch else .47
   if pinch and o.name.startswith('Skin'):
    # Preserve topology of the contact hand while decimating the rest.
    proxy.data=src.copy()
    for g in o.vertex_groups:proxy.vertex_groups.new(name=g.name)
    mask=proxy.vertex_groups.new(name='BudgetMask')
-   mask.add([v.index for v in src.vertices if (abs(v.co.x)<.204 or v.co.z>1.29) and not (abs(v.co.x)<.065 and .75<v.co.z<.99)],1.,'REPLACE')
+   keep=src.attributes['ProtectedFace'].data
+   mask.add([v.index for v in src.vertices if not keep[v.index].value and v.index!=802 and (abs(v.co.x)<.204 or v.co.z>1.29) and not (abs(v.co.x)<.065 and .75<v.co.z<.99)],1.,'REPLACE')
    mod.vertex_group=mask.name
    mod.vertex_group_factor=1.
   deps=bpy.context.evaluated_depsgraph_get()
@@ -63,13 +64,25 @@ def emit(o,small=False):
  write(bones,'i');write(weights)
  write([list(t.vertices)[::-1] for t in mesh.loop_triangles],'i')
  keys=list(src.shape_keys.key_blocks)[1:] if src.shape_keys else []
- meta([k.name for k in keys])
+ keys=[k for k in keys if k.name!="Open"] # Blender preview only. The runtime hinge drives the jaw.
+ face=not growth and o.name.startswith('Skin')
+ meta([k.name for k in keys]+(['Pigment','Points'] if face else []))
  if keys:
   base=np.array([coord(v.co) for v in src.vertices])
   for k in keys:
    delta=(np.array([coord(v.co) for v in k.data])-base)[mapping]
    ii=np.flatnonzero(np.linalg.norm(delta,axis=1)>1.e-6)
    write(ii,'i');write(delta[ii])
+ if face:
+  paint=src.color_attributes['Pigment'].data
+  colors=np.array([list(v.color)[:3] for v in paint])[mapping]
+  active=np.flatnonzero(colors.min(1)<.999)
+  write(active,'i');write(colors[active])
+  target=list(arm['landmarks'])
+  inverse=dict(zip(mapping,range(len(mapping))))
+  assert all(i in inverse for i in target),[i for i in target if i not in inverse]
+  write([inverse[i] for i in target],'i')
+  write(np.zeros((len(target),3)))
  print(o.name,'far' if small else 'near',len(mapping),len(mesh.loop_triangles),len(keys))
  if small:bpy.data.objects.remove(proxy,do_unlink=True)
 growth=Path(bpy.data.filepath).stem=='Growth'
@@ -85,7 +98,8 @@ for sex in ('M' if growth else 'MF'):
    skin.calc_loop_triangles()
    pinch,extra=opposition(sex,np.array([coord(v.co) for v in skin.vertices]),
     np.array([list(t.vertices)[::-1] for t in skin.loop_triangles]),bones)
-  meta(dict(bones=bones,pinch=extra,eye=coord(arm['eye']),crown=coord(arm['crown'])))
+  face={} if growth else dict(center=coord(arm['socket']),radius=arm['radius'],hinge=coord(arm['hinge']),degrees=arm['degrees'])
+  meta(dict(bones=bones,pinch=extra,face=face,eye=coord(arm['eye']),crown=coord(arm['crown'])))
   for small in [False,True]:emit(bpy.data.objects['Skin'+sex],small)
   if alt:continue
   for name in ['Structure','Muscle','Support']:emit(bpy.data.objects[name+sex])

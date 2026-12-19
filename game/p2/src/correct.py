@@ -102,8 +102,24 @@ def fix(path):
   send(nn.tobytes());send(bone.tobytes());send(w.tobytes());send(faces.tobytes())
   keys=json.loads(fetch(False))
   assert 'Raise' not in keys
-  send(json.dumps(keys+['Raise','Squat']).encode())
-  for k in keys:fetch();fetch()
+  names=['Blink','HalfBlink']
+  send(json.dumps(keys+[k+'Normal' for k in names]+['Raise','Squat']).encode())
+  normals={}
+  for k in keys:
+   ii=np.frombuffer(fetch(),'<i')
+   offsets=np.frombuffer(fetch(),'<f').reshape(-1,3)
+   if k not in names:continue
+   shaped=pos.copy();shaped[ii]+=offsets
+   def vertex_normals(x):
+    a,b,c=faces.T
+    n=np.cross(x[c]-x[a],x[b]-x[a])
+    sums=np.zeros_like(x)
+    for j in [a,b,c]:np.add.at(sums,j,n)
+    return sums/np.maximum(1.e-10,np.linalg.norm(sums,axis=1)[:,None])
+   normals[k]=vertex_normals(shaped)-vertex_normals(pos)
+  for k in names:
+   mask=np.where(np.linalg.norm(normals[k],axis=1)>1e-6)[0]
+   send(mask.astype('<i').tobytes());send(normals[k][mask].astype('<f').tobytes())
   for bend in [False,True]:
    result=compute(meta,pos,bone,w,faces,bend)
    idx=np.flatnonzero(np.linalg.norm(result,axis=1)>1.e-6)
