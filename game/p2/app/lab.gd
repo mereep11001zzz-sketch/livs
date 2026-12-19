@@ -1,16 +1,19 @@
 extends Node3D
 
 const Actor=preload("res://actor.gd")
-const BUILD="P2.35"
+const BUILD="P2.36"
 const VIEWS=["FRONT","PROFILE","BACK","3/4","FACE","HAND","FEET","EAR","GRIP","CROWN","TORSO"]
 const LAYERS=["Surface","Bone","Muscle","Support"]
 var people=[]
 var gait_test=preload("res://gait_run.gd").new()
 var digit_test=preload("res://digit_run.gd").new()
+var foot_test=preload("res://foot_run.gd").new()
+var plantar=preload("res://foot_panel.gd").new()
 var fingers=preload("res://digit_panel.gd").new()
 var curl_hold=-1.
 var motion=preload("res://gait_panel.gd").new()
 var stride=preload("res://stride.gd").new()
+var bounce=DirectionalLight3D.new()
 var grid=Node3D.new()
 var cam=Camera3D.new()
 var view=0
@@ -67,6 +70,11 @@ func _ready():
         lamp.light_energy=.68 if i==0 else .40
         lamp.light_color=Color("ffeddc" if i==0 else "a7ddff")
         add_child(lamp)
+    add_child(bounce)
+    bounce.rotation_degrees=Vector3(31,-68,0)
+    bounce.light_energy=.53
+    bounce.light_color=Color("d7e7fa")
+    bounce.hide()
     add_child(grid)
     for i in range(-24,25):
         for n in 2:
@@ -84,6 +92,12 @@ func _ready():
     motion.mouse_filter=Control.MOUSE_FILTER_IGNORE
     motion.hide()
     ui.add_child(motion)
+    plantar.room=self
+    plantar.position=motion.position
+    plantar.size=motion.size
+    plantar.mouse_filter=Control.MOUSE_FILTER_IGNORE
+    plantar.hide()
+    ui.add_child(plantar)
     fingers.room=self
     fingers.position=motion.position
     fingers.size=motion.size
@@ -154,7 +168,7 @@ func build_panel():
             y+=3
         label(906,y,line,14 if not heading else 13,"76dfc5" if heading else "d3e0ea")
         y+=25
-    label(906,519,"1 Hand   2 Foot   3 Gait   4 Curl",13,"75ebca")
+    label(906,519,"1 Hand  2 Foot  3 Gait  4 Curl  5 Sole",13,"75ebca")
     editor=label(906,542,"",15,"ffca83")
     action=label(906,619,"",14)
     for i in 2:labels.append(label(100+i*420,605,"",14,"b2cedb"))
@@ -182,12 +196,21 @@ func layout():
                 span=.33*zoom
                 focal=actor.to_global(actor.pivot("ForeL").origin)
     elif view<4 or view==10 or view==6:focal.z=walk_time
+    bounce.visible=plantar.visible
+    grid.visible=not plantar.visible
+    if plantar.visible:
+        angle=[-1.28,.29,1.16][plantar.angle_id]+orbit
+        span=[.46,.39,.46][plantar.angle_id]*zoom
+        focal=Vector3(0,.079,0)
+        plantar.queue_redraw()
     grid.position.z=roundf(focal.z)
     var axis=Vector3(cos(angle),0,-sin(angle))
     for i in 2:
         var a=people[i]
         a.visible=pair or i==who
-        a.hand_detail(fingers.visible)
+        if not fingers.visible:a.hand_detail(false)
+        a.sole_detail(plantar.visible)
+        if fingers.visible:a.hand_detail(true)
         a.position.x=0;a.position.z=.08 if grasp else walk_time
         var center=Vector3.ZERO
         if view==6:a.position.z=walk_time-.048
@@ -198,12 +221,20 @@ func layout():
         if view==8:center=Vector3(.25,1.04,.40)
         if view in [4,5,7,9]:
             a.position+=focal-center
+        if plantar.visible:
+            var ankle=a.to_global(a.pivot("FootL").origin)
+            var shift=Vector3(-ankle.x-.018,0,-ankle.z-.064)
+            a.position+=shift
+            plantar.origin[i]=shift
         if pair:a.position+=axis*span*(i-.5)*(.66 if view==4 else .618)
-        labels[i].visible=a.visible and view<4 and not markers.visible
+        labels[i].visible=a.visible and (view<4 or plantar.visible) and not markers.visible
         labels[i].position.x=(164+400*i) if pair else 353
         labels[i].text=("M" if i==0 else ("Growth" if adult else "F"))+"    /    "+LAYERS[layer]+("    LOD 1" if a.far_view else "    LOD 0")
     cam.position=focal+Vector3(sin(angle),.035 if view!=6 else .36,cos(angle))*3.1
     if view==9:cam.position=focal+Vector3(sin(angle)*.22,1.,cos(angle)*.22)*3.1
+    if plantar.visible:
+        var pitch=[.09,-1.52,.81][plantar.angle_id]
+        cam.position=focal+Vector3(sin(angle)*cos(pitch),sin(pitch),cos(angle)*cos(pitch))*3.1
     cam.look_at(focal)
     cam.size=span
     cam.h_offset=span*134/648
@@ -229,6 +260,34 @@ func layout():
         return
     action.text="Sole   %+.1f    %+.1f mm"%[people[who].support[0]*1000,people[who].support[1]*1000]
 func command(k):
+    if plantar.visible and k==KEY_T:
+        plantar.angle_id=(plantar.angle_id+1)%3
+        zoom=1.;orbit=0.
+        return
+    if plantar.visible and (k in [KEY_1,KEY_2,KEY_3,KEY_4,KEY_5,KEY_A,KEY_G,KEY_Z,KEY_D,KEY_O,KEY_F,KEY_M,KEY_X,KEY_S,KEY_F11] or (k>=KEY_F1 and k<=KEY_F9)):
+        plantar.hide()
+        layer=0
+        for a in people:a.set_layer(0)
+        note="Controls"
+        if k==KEY_5:return
+    if k==KEY_5 and not adult and not grasp:
+        if people[0].special or people[1].special:
+            note="X   /   Return to base"
+            return
+        fingers.hide()
+        curl_hold=-1.
+        motion.hide()
+        chart.hide()
+        shoulder.hide()
+        measured=false
+        view=6;orbit=0.;zoom=1.
+        layer=0
+        for a in people:a.set_layer(0)
+        param=controls.find("FootWidth")
+        note="Left foot   /   skin distances"
+        plantar.angle_id=0
+        plantar.show()
+        return
     if k==KEY_4 and not adult and not grasp:
         fingers.visible=not fingers.visible
         motion.hide()
@@ -497,6 +556,7 @@ func save_profile(x):
     if DirAccess.rename_absolute(profile+".next",profile)!=OK:return false
     return true
 func neutral():
+    plantar.hide()
     fingers.hide()
     curl_hold=-1.
     shoulder.hide()
@@ -671,6 +731,7 @@ func record(stage,n):
             event.pinch={"area_mm2":hand_model.patch,"depth_mm":hand_model.compression,"mu":mu,"limit_n":hand_model.friction_capacity(mu),"required_n":WEIGHT_N,"press":hand_model.pressure,"stroke":grab_t,"carry":hold_t}
             event.points=[triple(contacts[2][0]),triple(contacts[2][1])]
         if capture=="gait":gait_test.save(people,stride,folder.path_join("%04d.surface"%rig_frame),event)
+        if capture=="foot":foot_test.capture(self,event)
         if capture=="digits":digit_test.capture(self,event)
         if capture=="extremities":distal.capture(self,event)
         if capture=="wrist" and grasp:preload("res://wrist.gd").capture(self,event,i==n-1)
@@ -777,6 +838,7 @@ func groom_suite():
 func run_suite():
     await get_tree().process_frame
     if capture=="gait":await gait_test.sample(self)
+    elif capture=="foot":await foot_test.sample(self)
     elif capture=="digits":await digit_test.sample(self)
     elif capture=="extremities":await distal.sample(self)
     elif capture=="shoulder":await preload("res://shoulder_run.gd").sample(self)

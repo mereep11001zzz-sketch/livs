@@ -555,10 +555,10 @@ func pose(walk,bend,up,twist,close,blink,jaw,turn,wrist=null,reaching=0.0,cleara
     place()
 # Main fascicles are followed by two sets of 22 secondary paths in author.anatomy.
 # Preserve both end rings and the centre of every intermediate cross section.
-const OLD_ARM_BANDS=[0,1,2,3,12,13,14,15,37,40,59,62]
+const REPLACED_BANDS=[0,1,2,3,12,13,14,15,37,40,45,59,62,67]
 func fibre_index(band):
     var before=0
-    for former in OLD_ARM_BANDS:
+    for former in REPLACED_BANDS:
         if former<band:before+=1
     return band-before
 
@@ -612,7 +612,7 @@ func ensure_tissues():
         var verts=ar[0].duplicate()
         if i==3:
             var paths=primary+primary+secondary+secondary
-            for j in range(OLD_ARM_BANDS.size()-1,-1,-1):paths.remove_at(OLD_ARM_BANDS[j])
+            for j in range(REPLACED_BANDS.size()-1,-1,-1):paths.remove_at(REPLACED_BANDS[j])
             assert(int(meta.arm_paths.Muscle[0][3])==paths.size()*70)
             for k in paths.size():
                 var amount=val(paths[k])
@@ -1197,3 +1197,76 @@ func hand_detail(enabled):
     for m in meshes:m.hide()
     face_root.hide()
     detail_mesh.show()
+
+# Left-foot section of the active mesh. Retain the live skeleton and
+# normalized blend shapes. Each layer references the same rest coordinates.
+var sole_nodes={}
+var sole_sources={}
+var ankle_cut
+func cross_section():
+    if ankle_cut==null:
+        ankle_cut=ShaderMaterial.new()
+        ankle_cut.shader=Shader.new()
+        ankle_cut.shader.code="""
+shader_type spatial;
+uniform vec4 tint : source_color;
+void fragment(){
+    if (COLOR.a > 0.5) discard;
+    ALBEDO=tint.rgb*COLOR.rgb;
+    ROUGHNESS=0.77;
+}
+"""
+    ankle_cut.set_shader_parameter("tint",body.material_override.albedo_color)
+    return ankle_cut
+func sole_detail(enabled):
+    if not enabled:
+        if not sole_nodes.is_empty():
+            for node in sole_nodes.values():node.queue_free()
+            sole_nodes.clear()
+            sole_sources.clear()
+            set_layer(layer)
+        return
+    for node in sole_nodes.values():node.hide()
+    for m in meshes:m.hide()
+    face_root.hide()
+    for k in ([int(far_view)] if layer==0 else range(2,layer+2)):
+        var src=meshes[k]
+        if not sole_nodes.has(k):
+            var node=MeshInstance3D.new()
+            rig.add_child(node)
+            node.skeleton=NodePath("..")
+            sole_nodes[k]=node
+        var section=sole_nodes[k]
+        if sole_sources.get(k)!=src.mesh:
+            var ar=src.mesh.surface_get_arrays(0)
+            var tris=ar[Mesh.ARRAY_INDEX]
+            var keep=PackedInt32Array()
+            var ref=library[sex][k+1][0][0]
+            var domain=PackedByteArray()
+            domain.resize(ref.size())
+            if k<2:
+                # Interpolate the ankle cut inside triangles, including the
+                # sparse lateral edges of the low-resolution cage.
+                var colors=ar[Mesh.ARRAY_COLOR].duplicate()
+                for j in ref.size():
+                    domain[j]=int(ref[j].x>0 and ref[j].y<.31)
+                    colors[j].a=clampf(ref[j].y/.32,0.,1.)
+                ar[Mesh.ARRAY_COLOR]=colors
+            else:
+                for path in meta.foot_paths[["Structure","Muscle","Support"][k-2]]:
+                    if path[1]=="L":
+                        for j in range(int(path[2]),int(path[3])):domain[j]=1
+            for j in range(0,tris.size(),3):
+                if domain[tris[j]] and domain[tris[j+1]] and domain[tris[j+2]]:
+                    keep.append(tris[j]);keep.append(tris[j+1]);keep.append(tris[j+2])
+            ar[Mesh.ARRAY_INDEX]=keep
+            var focused=ArrayMesh.new()
+            focused.blend_shape_mode=src.mesh.blend_shape_mode
+            for j in src.mesh.get_blend_shape_count():focused.add_blend_shape(src.mesh.get_blend_shape_name(j))
+            focused.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,ar,src.mesh.surface_get_blend_shape_arrays(0))
+            section.mesh=focused
+            sole_sources[k]=src.mesh
+        section.skin=src.skin
+        section.material_override=cross_section() if k<2 else src.material_override
+        for j in src.mesh.get_blend_shape_count():section.set_blend_shape_value(j,src.get_blend_shape_value(j))
+        section.show()
