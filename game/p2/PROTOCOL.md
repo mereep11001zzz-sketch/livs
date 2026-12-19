@@ -1,0 +1,27 @@
+# P2 試験計画と資料台帳
+
+2026-12-19 JST。git ls-remote の対象枝 codex/hl-00-review は bb2e74f66a2e0e174a323995937794d650efd16d。後続なし。P1検証コード2f06969・証拠d2809c1を含む。既存の7aeee26のツリーは変更せず新規限定取得。P0・P1のファイル、既存試遊先とセーブを維持。r18・旧Minecraftを生成に使わない。
+
+## 測定前の仮予算
+
+Windows x64、RTX 2070 SUPER 8192 MiB、1152×648、垂直同期なし。フレーム間隔の中央値16.67 ms以下、p95 25 ms以下、1人の変更を含む最大50 ms以下を目標。作業セット上限1536 MiB、専用GPUメモリのプロセス使用量上限1024 MiB。計測器が取れない値は未測定。画像保存を止めて各条件の準備後に120フレーム以上取得する。近・遠、髪なし・あり、同人数で同形・異形、画面外の追加、1人だけ変更、同じ髪で透過方式を比較する。速さと外観は独立判定。
+
+足裏は支持中のずれ±2 mm以内を仮基準とし、遊脚を分ける。固定小物は手より先にワールド位置と寸法を決める。親指と他指の実表面で反対側から接触、隙間±2 mm、保持・運搬・解放時の非追従を要求。表面の潰れと貫通は動画と座標で確認する。手首の近接は合格に使わない。
+
+## 実物の参照範囲と権利
+
+| 出典と版・箇所 | 設計と試験 | 利用区分 |
+|---|---|---|
+| [NLM Visible Human](https://www.nlm.nih.gov/research/visible/full_color_png.html) 男 a_vm1450、1675、1950、女 avf1067a、1588a | 胸郭横断の前後・左右と体表の厚さ、上腕と体側の間隙、男性の大腿断面を観察。男女の画像は同じ高さとは限らない。P2-01、H03〜06 | 標本の参照のみ。転載・平均化なし |
+| [HRA 3D](https://humanatlas.io/3d-reference-library) [女性](https://cdn.humanatlas.io/digital-objects/ref-organ/pelvis-female/v1.3/assets/3d-vh-f-pelvis.glb)・[男性](https://cdn.humanatlas.io/digital-objects/ref-organ/pelvis-male/v1.3/assets/3d-vh-m-pelvis.glb) pelvis v1.3 | マニフェストとGLBのハッシュを照合。仙骨・腸骨・恥骨の別構造を参照し、骨盤と股関節を個別定義。P2-01、H03 | 標本ごとの参照のみ、同梱なし |
+| [Z-Anatomy](https://github.com/Z-Anatomy/Models-of-human-anatomy/) Startup.blend 2023-05-02、男性。大胸筋胸肋部・三角筋肩甲棘部・中殿筋 | 付着部名と独立した筋束を照合。胸と肩、骨盤と大腿の経路を分離。P2-01、03 | CC BY-SA 4.0、例外素材あり。参照のみ。アドオン実行なし |
+| [Human Base Meshes 1.3.0](https://download.blender.org/demo/asset-bundles/human-base-meshes/human-base-meshes-bundle-v1.3.0.zip) Body Male - Stylized、Body Female - Stylized | 各12502頂点の外皮ケージを別々に使用。顔・耳・指の面構成を活用し、局所比率と体積、駆動、頭髪を別途設計。H02〜09 | **試作原本・ゲームに改変同梱**。Julien Kaspar、Blender Studio。各collectionのasset_data.licenseがCC0、READMEもCC0。別テキストのRain Rigは不使用。ZIP SHA-256 52f8784cac3a12e2f53156e61f921eff609bde0d15167b190ddd32130e346a80 |
+| [MPFB2 TargetService](https://github.com/makehumancommunity/mpfb2/blob/232321450cb8f1090efb30dd70465c6749dc94d6/src/mpfb/services/targetservice.py) target stack とベイク処理 | 形態入力、表情、一時動作を別管理。H02〜09、P2-04 | ソースの参照のみ。コード・ターゲット不使用 |
+| [OpenSim Rajagopal2016](https://github.com/opensim-org/opensim-models/tree/master/Models/Rajagopal) osim 40000、hip_r・glmed1_r P1/P2 | 骨盤と大腿の別基準に支点と筋端を置く。P2-03 | 参照のみ。モデルを転用せず、皮膚の根拠にしない |
+| [D-FAUST](https://dfaust.is.tuebingen.mpg.de/) Bogoほか CVPR 2017 [原著](https://openaccess.thecvf.com/content_cvpr_2017/papers/Bogo_Dynamic_FAUST_Registering_CVPR_2017_paper.pdf) 図1・3・8 | 同じ頂点を動作中も追跡する。P2-03。スキャンとの数値対照は未実施 | 論文参照のみ。制限付きデータは取得・同梱しない |
+| [Blender 4.5 Surface UV Map](https://docs.blender.org/manual/en/4.5/modeling/curves_new/properties.html) | 頭皮に対して根を保持し、頭部変形後に追従させる。P2-05 | マニュアル参照のみ |
+| [Godot 4.5 StandardMaterial3D](https://docs.godotengine.org/ja/4.5/tutorials/3d/standard_material_3d.html) TransparencyとAlpha Antialiasing | 透過順、切り抜き、ハッシュの縁と負荷を同じ髪で検査。P2-05、06 | 公式文書参照のみ |
+| [DOGWALK GodotFest 2025](https://media.ccc.de/v/godotfest2025-making-of-dogwalk-blender-studio-s-game-project) 14:50 Requirements、35:20 Export & Import | 公式配信の画面を確認。編集と出力を分けて再取込する。P2-06 | Blender Studio、CC BY 4.0、参照のみ |
+| [Blender公式紹介](https://www.youtube.com/watch?v=qSR-qK2vRQY)、[Live Hair Retopology](https://studio.blender.org/training/stylized-character-workflow/live-hair-retopology/) | 公式ページと埋込先。映像の該当時刻は未確認。髪はシルエットと毛先を別検査。P2-01、05 | 参照先。動画の転載・再配布なし |
+
+初回画面操作前にP0のcursors.pyで標準矢印とI字を白黒背景に実描画し、両方を確認した。[開始前](evidence/before.png)。次は男女の骨・筋束・支持層と外皮を作り、ゲーム内で髪を付ける前の四面を比較する。
