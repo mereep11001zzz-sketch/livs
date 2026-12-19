@@ -197,7 +197,9 @@ func fit_face():
     if shape==brow_key:return
     brow_key=shape
     for i in 2:brow_meshes[i]=fit_brows(i)
+var tissues_dirty=true
 func set_layer(i):
+    if i>0:ensure_tissues()
     layer=i
     for j in meshes.size():meshes[j].visible=(j==int(far_view) if i==0 else j>=2 and j<=i+1)
     face_root.visible=i==0
@@ -321,7 +323,7 @@ func update_body(values):
     if sex=='Growth':
         for i in 2:meshes[i].material_override=material('87afbd')
     fit_face()
-    if not special:update_tissues()
+    tissues_dirty=true
     set_layer(layer)
 func pivot(n):
     return rig.get_bone_global_pose(rig.find_bone(n))
@@ -451,6 +453,10 @@ func pose(walk,bend,up,twist,close,blink,jaw,turn,wrist=null,reaching=0.0,cleara
         body.set_blend_shape_value(4,pressure)
         body.set_blend_shape_value(5,elbow_amount.x)
         body.set_blend_shape_value(6,elbow_amount.y)
+        if layer==3 and not special:
+            meshes[4].set_blend_shape_value(0,up)
+            meshes[4].set_blend_shape_value(1,elbow_amount.x)
+            meshes[4].set_blend_shape_value(2,elbow_amount.y)
     follow(turn)
     face_root.transform=pivot("Head")
     if sex!="Growth":
@@ -462,7 +468,17 @@ func pose(walk,bend,up,twist,close,blink,jaw,turn,wrist=null,reaching=0.0,cleara
     place()
 # Main fascicles are followed by two sets of 22 secondary paths in author.anatomy.
 # Preserve both end rings and the centre of every intermediate cross section.
-func update_tissues():
+const OLD_ARM_BANDS=[0,1,2,3,12,13,14,15,37,40,59,62]
+func fibre_index(band):
+    var before=0
+    for former in OLD_ARM_BANDS:
+        if former<band:before+=1
+    return band-before
+
+var support_offsets=[]
+func ensure_tissues():
+    if special or not tissues_dirty:return
+    tissues_dirty=false
     var primary=["Deltoid","Biceps","Biceps","","","Lat","Abdominal","Glute","Quadriceps","Quadriceps","",""]
     var secondary=["NeckWidth","Deltoid","Lat","","Abdominal","","Abdominal","","Abdominal","Glute","Quadriceps","Quadriceps","","","Quadriceps","","","","","","",""]
     for i in [2,3,4]:
@@ -470,7 +486,8 @@ func update_tissues():
         var verts=ar[0].duplicate()
         if i==3:
             var paths=primary+primary+secondary+secondary
-            assert(verts.size()==paths.size()*70)
+            for j in range(OLD_ARM_BANDS.size()-1,-1,-1):paths.remove_at(OLD_ARM_BANDS[j])
+            assert(int(meta.arm_paths.Muscle[0][3])==paths.size()*70)
             for k in paths.size():
                 var amount=val(paths[k])
                 if amount==0:continue
@@ -489,7 +506,33 @@ func update_tissues():
             for j in edit[0].size():verts[edit[0][j]]+=edit[1][j]*amount
         ar[0]=verts
         var m=ArrayMesh.new()
-        m.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,ar)
+        if i!=4:
+            m.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,ar)
+        else:
+            # Bind this debug layer once to the full-resolution authoring surface.
+            var start=int(meta.arm_paths.Support[0][3])
+            var shapes=[]
+            m.blend_shape_mode=Mesh.BLEND_SHAPE_MODE_NORMALIZED
+            if support_offsets.is_empty():
+                for field in [corr[0],elbow_shape[0][0],elbow_shape[0][1]]:
+                    var delta=PackedVector3Array()
+                    delta.resize(verts.size())
+                    for j in meta.arm_bindings.size():
+                        var binding=meta.arm_bindings[j]
+                        var offset=Vector3.ZERO
+                        for k in 3:offset+=field.get(int(binding[k]),Vector3.ZERO)*binding[k+3]
+                        delta[start+j]=offset
+                    support_offsets.append(delta)
+            for key in 3:
+                var shape=[]
+                shape.resize(Mesh.ARRAY_MAX)
+                var buffer=verts.duplicate()
+                for j in range(start,buffer.size()):buffer[j]+=support_offsets[key][j]
+                shape[0]=buffer
+                shape[1]=ar[1]
+                m.add_blend_shape(["Lift","Reach","Carry"][key])
+                shapes.append(shape)
+            m.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,ar,shapes)
         meshes[i].mesh=m
 # Collect local edge-length ratios on the actual skin after bone deformation.
 # Endpoints share material coordinates. No inference from capsule displacement.

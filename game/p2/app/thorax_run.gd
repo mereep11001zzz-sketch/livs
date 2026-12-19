@@ -92,6 +92,7 @@ static func capture(lab,event):
     for i in 2:
         var a=lab.people[i]
         var lod=int(a.far_view)
+        a.ensure_tissues()
         var measurements=[]
         for index in [lod,2,3,4]:
             var pos=a.meshes[index].mesh.surface_get_arrays(0)[0]
@@ -112,7 +113,7 @@ static func capture(lab,event):
         var ends=[]
         for band in [4,16,27,29,31,49,51,53]:
             for offset in [0,60]:
-                var j=70*band+offset
+                var j=70*a.fibre_index(band)+offset
                 var part=Vector3.ZERO
                 for p in range(j*4,j*4+4):
                     part+=(fk[a.idx[3][p]]*ref[j])*a.wts[3][p]

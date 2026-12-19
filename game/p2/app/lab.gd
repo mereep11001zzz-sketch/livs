@@ -1,7 +1,7 @@
 extends Node3D
 
 const Actor=preload("res://actor.gd")
-const BUILD="P2.23"
+const BUILD="P2.24"
 const VIEWS=["FRONT","PROFILE","BACK","3/4","FACE","HAND","FEET","EAR","GRIP","CROWN","TORSO"]
 const LAYERS=["Surface","Bone","Muscle","Support"]
 var people=[]
@@ -29,7 +29,7 @@ var t=0.0
 var labels=[]
 var folder=OS.get_environment("LIVS_P2_CAPTURE")
 var capture=OS.get_environment("LIVS_P2_SUITE")
-var controls=["Height","HeadHeight","NeckLength","ThoraxLength","TrunkLength","PelvicHeight","UpperArm","Forearm","Femur","Shin","Shoulders","Pelvis","PelvisDepth","Wrist","Ankle","RibDepth","RibWidth","Biceps","Deltoid","Pectoral","Lat","Abdominal","Glute","Quadriceps","NeckWidth","Fat","Distribution","ArmShare","Chest","ChestWidth","ChestHeight","ChestSet","ChestProfile","Waist","Skull","SkullDepth","Jaw","Cheek","Ear","Lid","Brow","Nose","Lip","Hand","Digits","FootWidth","Toes","Posture","Age","Asymmetry"]
+var controls=["Height","HeadHeight","NeckLength","ThoraxLength","TrunkLength","PelvicHeight","UpperArm","Forearm","Femur","Shin","Shoulders","Pelvis","PelvisDepth","Wrist","Ankle","RibDepth","RibWidth","Biceps","Triceps","Flexors","Extensors","Deltoid","Pectoral","Lat","Abdominal","Glute","Quadriceps","NeckWidth","Fat","Distribution","ArmShare","Chest","ChestWidth","ChestHeight","ChestSet","ChestProfile","Waist","Skull","SkullDepth","Jaw","Cheek","Ear","Lid","Brow","Nose","Lip","Hand","Digits","FootWidth","Toes","Posture","Age","Asymmetry"]
 var param=0
 var modes={}
 var blend={}
@@ -118,7 +118,7 @@ func build_panel():
     active=label(906,23,"",19,"75ebca")
     status=label(906,59,"",14)
     var y=108
-    for line in ["01    CAMERA              D   Torso","F2–5    Front · Side · Back · 3/4","F6–9 Face Hand Feet Ear   O Top","Drag R  Orbit     Wheel  Zoom","Space   Reset       V   Pair / Solo","02    FORM    M Joints    Z Slice","L  Layer   N  LOD   A  Growth","[  ]   Parameter       −  +   Edit","0 Reset   Y Hair   U Alpha   P Style","03    MOTION            E    Arm","W   Walk      C   Squat     R   Raise","T   Twist      H   Fist       Q   Turn","B   Blink      J   Jaw        G   Grasp","K Carry   I Slip   F1 Grip   X Limb","04    PROFILE","F10   Save    F11   Load    Esc   Exit"]:
+    for line in ["01    CAMERA    D  Torso  F  Arm","F2–5    Front · Side · Back · 3/4","F6–9 Face Hand Feet Ear   O Top","Drag R  Orbit     Wheel  Zoom","Space   Reset       V   Pair / Solo","02    FORM    M Joints    Z Slice","L  Layer   N  LOD   A  Growth","[  ]   Parameter       −  +   Edit","0 Reset   Y Hair   U Alpha   P Style","03    MOTION            E    Arm","W   Walk      C   Squat     R   Raise","T   Twist      H   Fist       Q   Turn","B   Blink      J   Jaw        G   Grasp","K Carry   I Slip   F1 Grip   X Limb","04    PROFILE","F10   Save    F11   Load    Esc   Exit"]:
         var heading=line.begins_with("0") and line[1]!=" "
         if heading:
             box_ui(906,y-5,222,1,"345062")
@@ -176,7 +176,7 @@ func layout():
     active.text="TAB   /   "+["M","F"][who]+"    •    "+VIEWS[view]
     status.text=LAYERS[layer]+"    /    "+("Dual" if pair else "Solo")+"    /    %.2fx"%(1/zoom)
     editor.text="EDIT    "+controls[param]+"    %+.2f"%people[who].val(controls[param])+"\n"+note
-    if chart.visible:status.text="Rest sections  /  M + F"
+    if chart.visible:status.text="Arm sections    /    F  Exit" if chart.arm_mode else "Rest sections  /  M + F"
     if arm_view and view==8:
         active.text="ARM   /   "+people[who].sex+"    •    LOD "+str(int(people[who].far_view))
         status.text="M  Joints     D  Elbow     E  Grip"
@@ -189,8 +189,9 @@ func layout():
         return
     action.text="Sole   %+.1f    %+.1f mm"%[people[who].support[0]*1000,people[who].support[1]*1000]
 func command(k):
-    if k==KEY_Z and not adult and not grasp and not people[0].special and not people[1].special:
-        chart.visible=not chart.visible
+    if k in [KEY_Z,KEY_F] and not adult and not grasp and not people[0].special and not people[1].special:
+        chart.visible=not chart.visible or chart.arm_mode!=(k==KEY_F)
+        chart.arm_mode=k==KEY_F
         chart.queue_redraw()
         return
     if chart.visible:
@@ -545,6 +546,7 @@ func record(stage,n):
             for j in 2:
                 if people[j].visible and people[j].sex!="Growth":
                     models[j].expression=people[j].expression.capture(people[j])
+        if capture=="arm" and i==n-1:preload("res://arm_run.gd").capture(self,event)
         if capture=="thorax":
             event.turn=blend[KEY_Q]*sin(t*5)*.63
             event.clearance=[people[0].curtain_fit,people[1].curtain_fit]
@@ -628,7 +630,8 @@ func groom_suite():
         await record("brow-"+str(amount),5)
 func run_suite():
     await get_tree().process_frame
-    if capture=="wrist":await preload("res://wrist.gd").sample(self)
+    if capture=="arm":await preload("res://arm_run.gd").sample(self)
+    elif capture=="wrist":await preload("res://wrist.gd").sample(self)
     elif capture=="measure":await preload("res://measure_run.gd").sample(self)
     elif capture=="thorax":await preload("res://thorax_run.gd").sample(self)
     elif capture=="volume":await preload("res://volume_run.gd").sample(self)

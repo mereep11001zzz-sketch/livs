@@ -33,6 +33,7 @@ def emit(o,small=False):
     shoulder=arm.data.bones['ArmL'].head_local
     hip=arm.data.bones['ThighL'].head_local
     x,y,h=abs(v.co.x),v.co.y,v.co.z
+    if not alt and x>shoulder.x-.052 and shoulder.z-.23<h<shoulder.z+.06:return True
     if sex=="M":return x<.194 and -.14<h-z<.185 and y<.036
     if abs(x-shoulder.x)<.063 and -.13<h-shoulder.z<.055:return True
     if abs(x-hip.x)<.045 and .005<h-hip.z<.113 and y<-.035:return True
@@ -155,7 +156,7 @@ for sex in ('M' if growth else 'MF'):
     names.append(helper)
     for changes in offsets.values():
      if parent in changes:changes[helper]=changes[parent]
-  meta(dict(segments=offsets,bones=bones,pinch=extra,face=face,eye=coord(arm['eye']),crown=coord(arm['crown'])))
+  meta(dict(**({"arm_paths":json.loads(arm["arm_paths"]),"arm_bindings":json.loads(arm["arm_bindings"])} if "arm_paths" in arm else {}),segments=offsets,bones=bones,pinch=extra,face=face,eye=coord(arm['eye']),crown=coord(arm['crown'])))
   for small in [False,True]:emit(bpy.data.objects['Skin'+sex],small)
   if alt:continue
   for name in ['Structure','Muscle','Support']:emit(bpy.data.objects[name+sex])

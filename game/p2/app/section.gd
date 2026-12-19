@@ -39,7 +39,12 @@ func traces(mesh,index,cut,origin,box,scale_px,ink,thickness):
         line.append(start)
         line.append(end)
     if not line.is_empty():draw_multiline(line,ink,thickness,true)
+var arm_mode=false
 func _draw():
+    for a in people:a.ensure_tissues()
+    if arm_mode:
+        preload("res://arm_chart.gd").plot(self)
+        return
     var bounds=Rect2(0,0,884,648)
     draw_rect(bounds,PAPER)
     tag(24,35,"L I V S     /     REST SECTIONS",SEA,17)
