@@ -1,7 +1,7 @@
 extends Node3D
 
 const Actor=preload("res://actor.gd")
-const BUILD="P2.33"
+const BUILD="P2.34"
 const VIEWS=["FRONT","PROFILE","BACK","3/4","FACE","HAND","FEET","EAR","GRIP","CROWN","TORSO"]
 const LAYERS=["Surface","Bone","Muscle","Support"]
 var people=[]
@@ -156,12 +156,13 @@ func layout():
     var angle=[0.0,PI*.5,PI,PI*.25,.08,1.42,.05,1.24,-.39,.23,0.][view]+orbit
     var span=[2.32,2.32,2.32,2.32,.62,.48,.66,.5,.53,.61,1.54][view]*zoom
     if pair and view<4:span*=1+.42*blend[KEY_R]
-    if view==8 and grasp in [3,4]:span=1.76*zoom
-    if view==8 and not grasp:span=2.44*zoom
+    # Use the same floor and crown margins as the resting object view.
+    var dropping=grasp in [3,4]
+    if view==8 and (dropping or not grasp):span=2.44*zoom
     var focus=[.91,.91,.91,.91,1.60,.9,.117,1.6,1.04,1.6,1.154][view]
     var focal=Vector3(0,focus,0)
     if view==8 and grasp:
-        focal=Vector3(.255,.70 if grasp in [3,4] else 1.104,.355)
+        if not dropping:focal=Vector3(.255,1.104,.355)
         if arm_view:
             angle=1.02+orbit
             span=1.02*zoom
@@ -519,6 +520,7 @@ func extra(k):
                 neutral()
                 pair=false;view=8;orbit=0;zoom=1;grasp=1
             elif grasp==2:
+                if view==8 and not arm_view:zoom=1.
                 grasp=3
                 anchor=piece.position
             else:neutral()
