@@ -82,6 +82,7 @@ if a.forearm_pair:
     for vk in [ord('X'),ord('Y'),9,ord('X'),ord('Y'),ord('Y'),9,116,121]:
         key(vk,True)
         key(vk,False)
+        time.sleep(.18)
     profile=dest.parent/'p2-person.json'
     wait_for(profile.is_file)
     saved=json.loads(profile.read_bytes())
@@ -108,6 +109,9 @@ assert k.GetExitCodeProcess(proc,c.byref(code))
 atexit.unregister(leave)
 k.CloseHandle(proc)
 log=events()
+if a.forearm_pair:
+    first_frame=next(x for x in log if x["event"]=="frame")
+    assert first_frame["config"]==saved and first_frame["keys"]==["X","Y","Tab","X","Y","Y","Tab","F5","F10","F12"],first_frame["keys"]
 result = dict(link=a.link.name,link_sha256=digest(a.link),exe=str(exe),exe_sha256=digest(exe),
               pck_sha256=digest(exe.with_suffix(".pck")),pid=pid,build=first["build"],
               startup_ms=startup,link_path=str(a.link.resolve()),suite=a.suite,exit=code.value,last_event=log[-1]["event"])
