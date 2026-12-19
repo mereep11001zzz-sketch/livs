@@ -5,6 +5,27 @@ Offsets are baked into the game data, leaving the authored neutral mesh intact.
 import sys, json, struct, io
 from pathlib import Path
 import numpy as np
+def untangle(v,tri):
+ from mathutils.bvhtree import BVHTree
+ pts=v.copy()
+ faces=tri.tolist()
+ neighbors=[set() for _ in range(len(pts))]
+ for a,b,c in faces:
+  neighbors[a].update((b,c));neighbors[b].update((a,c));neighbors[c].update((a,b))
+ for k in range(40):
+  bvh=BVHTree.FromPolygons(pts.tolist(),faces,all_triangles=True)
+  bad=[(i,j) for i,j in bvh.overlap(bvh) if i<j and not set(faces[i]).intersection(faces[j])]
+  if k==0:start=len(bad)
+  if not bad:break
+  active=set(n for pair in bad for face in pair for n in faces[face])
+  ring=set(n for i in active for n in neighbors[i])-active
+  updated=pts.copy()
+  for j in active|ring:
+   delta=pts[list(neighbors[j])].mean(0)-pts[j]
+   updated[j]+=delta*(.52 if j in active else .17)
+  pts=updated
+ print('nonadjacent pairs',start,len(bad),'peak local change',round(np.linalg.norm(v-pts,axis=1).max(),6))
+ return pts
 def rotation(a):
  x,y=np.cos(a),np.sin(a)
  return np.array([[x,-y,0],[y,x,0],[0,0,1]])
@@ -49,6 +70,7 @@ def compute(meta,rest,bone,w,faces,bend=False):
   for axis in range(3):
    q[:,axis]+=1.12*np.bincount(a,weights=diff*delta[:,axis]+.19*(goal[:,axis]-delta[:,axis])*ratio,minlength=len(q))/counts
   q+=.00085*(posed-q)
+ q[sel]=untangle(q,faces)[sel]
  correction=np.linalg.solve(R,(q-posed)[:,:,None])[:,:,0]
  assert np.isfinite(correction).all() and abs(correction).max()<.15
  print('edge ratios 05 95 99',before,describe(),'peak offset',round(np.linalg.norm(correction,axis=1).max(),4))
@@ -63,11 +85,21 @@ def fix(path):
   out.write(struct.pack('<I',len(b)));out.write(b)
  meta=json.loads(fetch())
  for lod in range(2):
-  pos=np.frombuffer(fetch(),'<f').reshape(-1,3).astype(float)
-  fetch()
-  bone=np.frombuffer(fetch(),'<i').reshape(-1,4)
-  w=np.frombuffer(fetch(),'<f').reshape(-1,4)
-  faces=np.frombuffer(fetch(),'<i').reshape(-1,3)
+  pos=np.frombuffer(fetch(False),'<f').reshape(-1,3).astype(float)
+  normal=fetch(False)
+  bone=np.frombuffer(fetch(False),'<i').reshape(-1,4)
+  w=np.frombuffer(fetch(False),'<f').reshape(-1,4)
+  faces=np.frombuffer(fetch(False),'<i').reshape(-1,3)
+  old=pos;pos=untangle(pos,faces)
+  send(pos.astype('<f').tobytes())
+  nn=np.frombuffer(normal,'<f').reshape(-1,3).copy()
+  changed=np.linalg.norm(old-pos,axis=1)>1.e-6
+  raw=np.zeros_like(pos)
+  a,b,c=faces.T
+  normals=np.cross(pos[c]-pos[a],pos[b]-pos[a])
+  for ix in [a,b,c]:np.add.at(raw,ix,normals)
+  nn[changed]=(raw/np.maximum(1.e-10,np.linalg.norm(raw,axis=1)[:,None]))[changed]
+  send(nn.tobytes());send(bone.tobytes());send(w.tobytes());send(faces.tobytes())
   keys=json.loads(fetch(False))
   assert 'Raise' not in keys
   send(json.dumps(keys+['Raise','Squat']).encode())
@@ -81,4 +113,4 @@ def fix(path):
 if __name__=='__main__':
  for name in ['M','F','MX','FX']:
   print(name)
-  fix(Path(sys.argv[1])/(name+'.bin'))
+  fix(Path(sys.argv[-1])/(name+'.bin'))
