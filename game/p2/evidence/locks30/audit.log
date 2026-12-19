@@ -1,0 +1,49 @@
+PASS masters, ZIP, contents {'bytes': 44931767, 'sha256': '0d902ffe5e2f42e2fac4a52940b6934bbe203756d7a6471e4679fcfcf8225a09'}
+PASS groom 32384 D:/LIVS-P2-bb2e74f/trial/Playtest/LIVS.exe 2547 ms
+PASS full 7160 D:/LIVS-P2-bb2e74f/trial/Playtest/LIVS.exe 2672 ms
+PASS restore 9816 D:/LIVS-P2-bb2e74f/trial/Playtest/LIVS.exe 3453 ms
+PASS bench 26512 D:/LIVS-P2-bb2e74f/trial/Playtest/LIVS.exe 3625 ms
+PASS supporting sole minimum, control inputs and comparison state
+PASS measured hand faces M 0 380 411 441 max gap mm 0.00013
+PASS measured hand faces M 1 466 497 527 max gap mm 0.00015
+PASS measured hand faces F 0 552 583 613 max gap mm 0.00025
+PASS measured hand faces F 1 638 669 699 max gap mm 0.00025
+PASS profile roundtrip, rejection and idle restart
+scenario     median   p95    max   edit    RAM MiB  GPU MiB
+near          2.14   2.23   2.39   0.00   377.00   150.83
+short         2.17   2.27   2.44   0.00   398.40   158.83
+long          2.18   2.28   2.95   0.00   406.41   162.83
+dither        2.20   2.37   2.58   0.00   446.30   166.83
+blend         2.21   2.54   2.81   0.00   455.44   166.83
+far-bare      1.27   1.46   1.82   0.00   451.22   166.83
+far           1.24   1.29   1.36   0.00   457.30   166.83
+same4         6.75   7.32   7.80   0.00   463.05   176.84
+mixed4        7.07   7.67  11.15   0.00   477.36   190.84
+outside4     12.81  13.22  13.95   0.00   496.49   194.84
+edit1         6.77   6.99  29.86  22.68   505.66   196.84
+rebind1       6.76   7.09  33.59  26.39   501.74   196.84
+Budget exceptions []
+region p05/p95 187 {'axilla': [1.0, 1.0], 'elbow': [1.0, 1.0], 'hip': [0.871, 1.147], 'knee': [0.807, 1.119], 'wrist': [1.0, 1.0]}
+region p05/p95 205 {'axilla': [1.0, 1.0], 'elbow': [1.0, 1.0], 'hip': [1.0, 1.0], 'knee': [1.0, 1.0], 'wrist': [1.0, 1.0]}
+region p05/p95 223 {'axilla': [0.875, 1.424], 'elbow': [1.0, 1.0], 'hip': [1.0, 1.0], 'knee': [1.0, 1.0], 'wrist': [1.0, 1.0]}
+region p05/p95 241 {'axilla': [0.875, 1.424], 'elbow': [0.984, 1.047], 'hip': [1.0, 1.0], 'knee': [1.0, 1.0], 'wrist': [0.999, 1.003]}
+region p05/p95 259 {'axilla': [0.875, 1.424], 'elbow': [1.0, 1.0], 'hip': [1.0, 1.0], 'knee': [1.0, 1.0], 'wrist': [1.0, 1.0]}
+region p05/p95 277 {'axilla': [1.0, 1.0], 'elbow': [1.0, 1.0], 'hip': [1.0, 1.0], 'knee': [1.0, 1.0], 'wrist': [1.0, 1.0]}
+region p05/p95 411 {'axilla': [0.845, 1.346], 'elbow': [0.738, 1.245], 'hip': [1.0, 1.0], 'knee': [1.0, 1.0], 'wrist': [0.938, 1.035]}
+region p05/p95 497 {'axilla': [0.848, 1.357], 'elbow': [0.741, 1.272], 'hip': [1.0, 1.0], 'knee': [1.0, 1.0], 'wrist': [0.936, 1.033]}
+region p05/p95 583 {'axilla': [0.905, 1.313], 'elbow': [0.751, 1.179], 'hip': [1.0, 1.0], 'knee': [1.0, 1.0], 'wrist': [0.891, 1.059]}
+region p05/p95 669 {'axilla': [0.884, 1.329], 'elbow': [0.729, 1.188], 'hip': [1.0, 1.0], 'knee': [1.0, 1.0], 'wrist': [0.883, 1.056]}
+region p05/p95 717 {'axilla': [1.0, 1.0], 'elbow': [1.0, 1.0], 'hip': [0.871, 1.147], 'knee': [0.807, 1.119], 'wrist': [1.0, 1.0]}
+PASS motion inputs, topology switch, hair controls and matching camera sweeps
+turn swing max, last 0.499 0.29283
+settle swing max, last 0.43483 0.00082
+PASS paired crown, face and tip views, 18 matched 72-frame turns, blink, jaw and settling
+PASS e-0.csv 432 cases, max root mm 0.00014 binding pair range 456 1080
+PASS e-1.csv 432 cases, max root mm 0.00014 binding pair range 456 1080
+PASS replay.csv 2592 cases, max root mm 0.00014 binding pair range 456 1080
+Mode 0 avg d2, missing%, reversed MAE 6.4337 3.9244 0.4043
+Mode 1 avg d2, missing%, reversed MAE 5.7981 4.6733 0.3196
+Mode 2 avg d2, missing%, reversed MAE 1.9133 3.6099 9.4418
+PASS media 1233 decoded frames, 31 paired stills. Maximum luma MAE 0.6558
+PASS media 1829 decoded frames, 58 paired stills. Maximum luma MAE 1.2385
+PASS checksums 143
