@@ -103,3 +103,48 @@ func capture(a,tr=[]):
         lips.append([point.x*1000.,point.y*1000.,point.z*1000.])
     var bone=inv*a.pivot("Mandible")
     return {"eyes":eyes,"lips":lips,"gape":lips[0][1]-lips[1][1],"weights":amounts.duplicate(),"pivot":[bone.origin.x,bone.origin.y,bone.origin.z],"angle":rad_to_deg(bone.basis.get_rotation_quaternion().get_angle())}
+var parts=[]
+static var arches={}
+static func oral_meshes(tag):
+    if not arches:
+        var f=FileAccess.open("res://Oral.bin",FileAccess.READ)
+        for s in ["M","F"]:
+            arches[s]=[]
+            for j in 3:
+                var a=[]
+                a.resize(Mesh.ARRAY_MAX)
+                a[0]=f.get_buffer(f.get_32()).to_vector3_array()
+                a[1]=f.get_buffer(f.get_32()).to_vector3_array()
+                a[Mesh.ARRAY_INDEX]=f.get_buffer(f.get_32()).to_int32_array()
+                var mesh=ArrayMesh.new()
+                mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,a)
+                arches[s].append([mesh,f.get_buffer(f.get_32()).to_float32_array()[0]])
+        assert(f.get_position()==f.get_length())
+    return arches[tag.left(1)]
+func mount(a):
+    var shared=oral_meshes(a.sex)
+    for index in 3:
+        var o=MeshInstance3D.new()
+        a.face_root.add_child(o)
+        o.name=["Maxillary","Mandibular","Tongue"][index]
+        o.mesh=shared[index][0]
+        o.material_override=a.material(["d7c5b1","ba9a88","923d48"][index])
+        parts.append([o,shared[index][1]])
+func articulate(a,jaw):
+    var hinge=a.rest.Mandible-a.rest.Head
+    var level=a.meta.eye[1]-a.rest.Head.y
+    var x=a.val("Jaw")
+    var y=a.val("Age")
+    var z=a.val("Lip")
+    var lower=a.pivot("Head").affine_inverse()*a.pivot("Mandible")
+    for item in parts:
+        var o=item[0]
+        var fraction=item[1]
+        var size=1.+.085*x+.06*z
+        var shift=Vector3(0.,-.004*y,.0027*x+.0026*y+.001*z)
+        if fraction>0. and fraction<1.:
+            size=1.+.06*x
+            shift=Vector3(0.,-.0015*y,.0017*x+.002*y+.0006*z)
+        var neutral=Vector3(0.,level,0.)+shift
+        var joint=Transform3D(Basis.IDENTITY,hinge).interpolate_with(lower,fraction)
+        o.transform=Transform3D(joint.basis*Basis.from_scale(Vector3(size,1.,1.)),joint*(neutral-hinge))

@@ -28,6 +28,11 @@ func go():
                     for d in 3:tri.append(lookup[faces[j+d]])
             buf(raw,tri)
             buf(raw,keep)
+            var pieces=[]
+            for item in a.expression.parts:
+                var ar=item[0].mesh.surface_get_arrays(0)
+                buf(raw,ar[Mesh.ARRAY_INDEX])
+                pieces.append(ar[0])
             for profile in [0,1,-1,2]:
                 var shape={}
                 for k in ["Skull","Lid","Brow","Cheek","Age","Nose","Lip","Ear","Jaw"]:
@@ -48,6 +53,7 @@ func go():
                         var vertices=PackedVector3Array()
                         for j in keep:vertices.append((inv*a.deform(j,tr))*1000.)
                         buf(raw,vertices)
+                        for k in 3:buf(raw,a.expression.parts[k][0].transform*pieces[k])
             raw.close()
             print(sex,lod," captured")
         a.free()

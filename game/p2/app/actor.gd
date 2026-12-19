@@ -119,6 +119,7 @@ func setup(tag):
         eye.material_override=expression.eye_material()
         eyes.append(eye)
     if sex=="Growth":brows.hide()
+    else:expression.mount(self)
     top=vec(meta.crown)
     update_body({})
     set_layer(0)
@@ -294,6 +295,7 @@ func facial_pose(blink,jaw):
     expression.express(body,blink)
     rotate_joint("Mandible",Vector3.RIGHT,deg_to_rad(meta.face.degrees)*jaw)
     translate_joint("Mandible",Vector3(0,-.0016,.003)*jaw)
+    expression.articulate(self,jaw)
 func pose(walk,bend,up,twist,close,blink,jaw,turn,wrist=null,reaching=0.0):
     rig.reset_bone_poses()
     rotate_joint("Spine",Vector3.RIGHT,.27*bend+val("Posture")*.13)

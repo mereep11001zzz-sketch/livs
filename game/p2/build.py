@@ -29,6 +29,7 @@ with tempfile.TemporaryDirectory(dir=out) as tmp:
   run(a.blender,'--factory-startup','-b','-Y',root/'master'/(master+'.blend'),'--python-exit-code','1','--python',root/'src'/(script+'.py'),'--',project)
  run(a.blender,'--factory-startup','-b','-Y','--python-exit-code','1','--python',root/'src/correct.py','--',project)
  run(a.blender,'--factory-startup','-b','-Y',root/'master/Hair.blend','--python-exit-code','1','--python',root/'src/hair_bake.py','--',project)
+ run(a.blender,'--factory-startup','-b','-Y',root/'master/Oral.blend','--python-exit-code','1','--python',root/'src/oral_bake.py','--',project)
  b=[a.godot,'--headless','--path',project]
  os.environ.pop('LIVS_P2_CAPTURE',None)
  run(*b,'--import')

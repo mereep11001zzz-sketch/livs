@@ -453,6 +453,10 @@ func record(stage,n):
             var mu=.015 if slippery else .45
             event.pinch={"area_mm2":hand_model.patch,"depth_mm":hand_model.compression,"mu":mu,"limit_n":hand_model.friction_capacity(mu),"required_n":WEIGHT_N,"press":hand_model.pressure,"stroke":grab_t,"carry":hold_t}
             event.points=[triple(contacts[2][0]),triple(contacts[2][1])]
+        if capture=="face" or (capture=="full" and stage in ["blink","jaw","saved"]) or capture=="restore":
+            for j in 2:
+                if people[j].visible and people[j].sex!="Growth":
+                    models[j].expression=people[j].expression.capture(people[j])
         if capture=="groom":
             event.turn=blend[KEY_Q]*sin(t*5)*.63
             event.uv_mode=alpha
@@ -530,7 +534,8 @@ func groom_suite():
         await record("brow-"+str(amount),5)
 func run_suite():
     await get_tree().process_frame
-    if capture=="bench":await bench()
+    if capture=="face":await preload("res://face_run.gd").sample(self)
+    elif capture=="bench":await bench()
     elif capture=="groom":await groom_suite()
     elif capture=="restore":
         await record("restart",18)
