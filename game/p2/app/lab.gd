@@ -1,7 +1,7 @@
 extends Node3D
 
 const Actor=preload("res://actor.gd")
-const BUILD="P2.03"
+const BUILD="P2.04"
 const VIEWS=["FRONT","PROFILE","BACK","3/4","FACE","HAND","FEET","EAR","GRIP"]
 const LAYERS=["Surface","Bone","Muscle","Support"]
 var people=[]
@@ -112,12 +112,13 @@ func build_panel():
     for i in 2:labels.append(label(100+i*420,605,"",14,"b2cedb"))
 func layout():
     var angle=[0.0,PI*.5,PI,PI*.25,.08,1.42,.05,1.24,-.39][view]+orbit
-    var span=[2.23,2.23,2.23,2.23,.55,.48,.66,.5,.53][view]*zoom
+    var span=[2.32,2.32,2.32,2.32,.55,.48,.66,.5,.53][view]*zoom
     if pair and view<4:span*=1+.42*blend[KEY_R]
     if view==8 and grasp in [3,4]:span=1.76*zoom
+    if view==8 and not grasp:span=2.44*zoom
     var focus=[.91,.91,.91,.91,1.60,.9,.117,1.6,1.04][view]
     var focal=Vector3(0,focus,0)
-    if view==8:
+    if view==8 and grasp:
         focal=Vector3(.255,.70 if grasp in [3,4] else 1.104,.355)
     elif view<4:focal.z=walk_time
     var axis=Vector3(cos(angle),0,-sin(angle))
@@ -149,7 +150,7 @@ func command(k):
     if k==KEY_ESCAPE:
         emit({"event":"escape","n":rig_frame})
         get_tree().quit()
-    elif grasp>0 and k not in [KEY_G,KEY_K,KEY_F10,KEY_F11,KEY_B,KEY_J,KEY_N,KEY_SPACE,KEY_F12]:return
+    elif grasp>0 and k not in [KEY_G,KEY_K,KEY_F5,KEY_F10,KEY_F11,KEY_B,KEY_J,KEY_N,KEY_SPACE,KEY_F12]:return
     elif k==KEY_TAB:who=1-who
     elif k==KEY_V:pair=not pair
     elif k>=KEY_F1 and k<=KEY_F9:
@@ -186,6 +187,7 @@ func _input(ev):
 func _process(dt):
     if measurement:return
     if armed:dt=1./30.
+    if armed and capture!="bench":t=rig_frame/30.
     frame+=1
     t+=dt
     blink=maxf(0,blink-dt)
@@ -196,7 +198,9 @@ func _process(dt):
         if grasp and a==people[who]:continue
         if not pair and a!=people[who] and not a.support.is_empty():continue
         a.pose(blend[KEY_W]*sin(t*6),blend[KEY_C],blend[KEY_R],blend[KEY_T],blend[KEY_H],sin(PI*blink/.46),blend[KEY_J],blend[KEY_Q]*sin(t*5)*.63)
-    if grasp:grip_step(dt)
+    if grasp:
+        grip_step(dt)
+        people[who].body.set_blend_shape_value(0,sin(PI*blink/.46))
     layout()
     if folder!="" and not announced:
         announced=true
@@ -340,5 +344,189 @@ func grip_step(dt):
         grasp=5
     note=["Idle","Approach","Hold","Release","Free","No contact"][grasp]
     if grasp==2:note+="  %.2f / %.2f mm"%[gaps[0]*1000,gaps[1]*1000]
+func tap(k):
+    for down in [true,false]:
+        var e=InputEventKey.new()
+        e.keycode=k
+        e.pressed=down
+        Input.parse_input_event(e)
+        Input.flush_buffered_events()
+func drag():
+    var e=InputEventMouseMotion.new()
+    e.relative=Vector2(-38,0)
+    e.button_mask=MOUSE_BUTTON_MASK_RIGHT
+    Input.parse_input_event(e)
+    for d in [true,false]:
+        var b=InputEventMouseButton.new()
+        b.button_index=MOUSE_BUTTON_WHEEL_UP
+        b.pressed=d
+        Input.parse_input_event(b)
+    Input.flush_buffered_events()
+func triple(q):return [q.x,q.y,q.z]
+func record(stage,n):
+    for i in n:
+        await RenderingServer.frame_pre_draw
+        var models=[]
+        for a in people:
+            var hand=a.to_global(a.pivot("HandL").origin)
+            var shoulder=a.to_global(a.pivot("ArmL").origin)
+            var femur=a.to_global(a.pivot("ThighL").origin)
+            var delta=0.
+            if not a.options.is_empty():
+                var base=a.library[a.sex][int(a.far_view)+1][0][0]
+                for j in range(0,base.size(),11):
+                    delta=maxf(delta,a.orig[int(a.far_view)][j].distance_to(base[j]))
+            models.append({"sole":a.support,"wrist":triple(hand),"arm":triple(shoulder),"hip":triple(femur),"pos":triple(a.position),"shape_delta":delta,"lod":int(a.far_view),"head":triple(a.pivot("Head").basis.z),"visible":a.visible})
+        var event={"event":"frame","n":rig_frame,"stage":stage,"keys":inputs.duplicate(),"config":config(),"models":models,"layer":layer,"grip":grasp,"piece":triple(piece.position),"contact":contacts.slice(0,2),"blink":sin(PI*blink/.46),"pose":blend.duplicate(),"span":cam.size,"ms":Time.get_ticks_msec()}
+        if contacts.size():event.points=[triple(contacts[2][0]),triple(contacts[2][1])]
+        inputs.clear()
+        await RenderingServer.frame_post_draw
+        var err=get_viewport().get_texture().get_image().save_jpg(folder.path_join("%04d.jpg"%rig_frame),.95)
+        if err!=OK:push_error("capture failed")
+        emit(event)
+        rig_frame+=1
+func change(name,value):
+    for i in posmod(controls.find(name)-param,controls.size()):tap(KEY_BRACKETRIGHT)
+    for i in roundi(absf(value-people[who].val(name))*4):tap(KEY_EQUAL if value>people[who].val(name) else KEY_MINUS)
+func both(k):
+    tap(k);tap(KEY_TAB);tap(k);tap(KEY_TAB)
 func run_suite():
-    pass
+    await get_tree().process_frame
+    if capture=="bench":await bench()
+    elif capture=="restore":
+        await record("restart",18)
+        tap(KEY_TAB);tap(KEY_V)
+        await record("other",8)
+        tap(KEY_F11)
+        await record("reload",15)
+    elif capture=="probe":
+        await record("probe",4)
+    else:
+        neutral()
+        pair=true;who=0
+        for i in 8:
+            tap(KEY_F2+i)
+            await record(VIEWS[i],9)
+        tap(KEY_F2)
+        for i in 4:
+            tap(KEY_L);await record(LAYERS[layer],8)
+        drag();await record("orbit",8)
+        tap(KEY_SPACE);await record("reset",4)
+        for k in [KEY_W,KEY_W,KEY_C,KEY_C,KEY_R,KEY_T,KEY_T,KEY_R]:
+            tap(k)
+            await record("motion-"+OS.get_keycode_string(k),18)
+        tap(KEY_F7);tap(KEY_H)
+        await record("close",16)
+        tap(KEY_H);await record("open",16)
+        tap(KEY_F6);tap(KEY_B)
+        await record("blink",17)
+        tap(KEY_J);await record("jaw",16)
+        tap(KEY_J);await record("idle",13)
+        for person in 2:
+            for lod in 2:
+                tap(KEY_G);await record("reach",30)
+                tap(KEY_K);await record("carry",26)
+                tap(KEY_G);await record("release",30)
+                tap(KEY_G);tap(KEY_N)
+            tap(KEY_TAB)
+        tap(KEY_V);tap(KEY_F2)
+        for name in ["Height","Shoulders","Biceps","Fat"]:
+            change(name,.5);await record(name+"-mid",5)
+            change(name,1.);await record(name+"-end",6)
+            tap(KEY_0)
+        for name in ["Biceps","Pectoral","Glute","Quadriceps"]:change(name,1.)
+        await record("muscular",8)
+        change("Fat",1.)
+        await record("muscle-fat",8)
+        change("Distribution",-.75)
+        await record("distribution",8)
+        tap(KEY_0);tap(KEY_TAB)
+        for key in ["Height","Pelvis","Femur","RibDepth","Shoulders","Deltoid","Chest","Abdominal","Fat","FootWidth"]:
+            change(key,-.5 if key in ["RibDepth","Femur","Shoulders"] else .75)
+        await record("heldout",10)
+        tap(KEY_0);tap(KEY_F6)
+        for k in ["Skull","Cheek","Jaw","Ear","Lid","Brow","Nose","Lip"]:
+            change(k,1.);await record(k,4)
+        change("Skull",-1.)
+        await record("face-mix",7)
+        for style in 3:
+            both(KEY_Y)
+            await record("hair-"+str(style+1),10)
+            if style==1:
+                for alpha_mode in 3:
+                    tap(KEY_U)
+                    await record("alpha-"+str(alpha),7)
+                tap(KEY_N);await record("far-hair",8);tap(KEY_N)
+                tap(KEY_B);tap(KEY_J);tap(KEY_Q)
+                await record("turn",34)
+                tap(KEY_Q);tap(KEY_J)
+                await record("settle",15)
+        tap(KEY_F5);await record("curl-body",9)
+        change("Fat",.5)
+        tap(KEY_G)
+        await record("pre-save",27)
+        tap(KEY_F5);tap(KEY_B)
+        await record("closing",4)
+        tap(KEY_F10)
+        await record("saved",6)
+        var x=config()
+        var original=FileAccess.get_file_as_bytes(profile)
+        var bad=x.duplicate(true)
+        bad.hair[0]=42
+        var rejected=not save_profile(bad)
+        bad=x.duplicate(true);bad.models[0]["Height"]=8
+        rejected=rejected and not save_profile(bad)
+        emit({"event":"invalid","rejected":rejected,"unchanged":original==FileAccess.get_file_as_bytes(profile)})
+    FileAccess.open(folder.path_join("finished.txt"),FileAccess.WRITE).store_string(str(rig_frame))
+func bench():
+    measurement=true
+    active.text="BENCH   /   "+BUILD
+    neutral()
+    for a in people:a.hide()
+    var batch=[]
+    for i in 12:
+        var a=Actor.new()
+        add_child(a)
+        a.setup("M" if i<4 or i%2==0 else "F")
+        batch.append(a)
+    cam.h_offset=0
+    cam.position=Vector3(0,1,5)
+    cam.look_at(Vector3(0,1,0))
+    for name in ["near","short","long","hash","blend","far","same4","mixed4","outside4","edit1"]:
+        status.text=name
+        var crowd=name in ["same4","mixed4","outside4","edit1"]
+        var count=8 if name=="outside4" else 4 if crowd else 1
+        cam.size=5.8 if name=="far" else 3.1 if crowd else 2.23
+        var active_set=[]
+        for a in batch:a.hide()
+        for j in count:
+            var diverse=crowd and name!="same4"
+            var a=batch[j+(4 if diverse else 0)]
+            a.show()
+            a.far_view=name=="far"
+            a.update_body({"Biceps":j*.12,"Fat":-.09*j,"Shoulders":.09*j} if diverse else {})
+            a.dress(0 if name=="near" else 1 if name=="short" else 2,1 if name=="hash" else 2 if name=="blend" else 0)
+            a.position.x=(j-1.5)*1.13 if crowd and j<4 else (34+j if j>=4 else 0)
+            active_set.append(a)
+        FileAccess.open(folder.path_join("stage.txt"),FileAccess.WRITE).store_string(name)
+        var times=[]
+        var last_time=Time.get_ticks_usec()
+        var edit_ms=0.
+        for i in 182:
+            for a in active_set:
+                a.pose(.66*sin(i*.061),0.,0.,0.,0.,0.,0.,.28*sin(i*.047))
+            if name=="edit1" and i==110:
+                var start_edit=Time.get_ticks_usec()
+                active_set[0].update_body({"Biceps":.87})
+                edit_ms=(Time.get_ticks_usec()-start_edit)*.001
+            await RenderingServer.frame_post_draw
+            var now=Time.get_ticks_usec()
+            if i>=42:times.append((now-last_time)*.001)
+            last_time=now
+        var sorted=times.duplicate()
+        sorted.sort()
+        emit({"event":"bench","name":name,"count":count,"offscreen":maxi(0,count-4),"size":triple(Vector3(get_viewport().size.x,get_viewport().size.y,0)),"median":(sorted[69]+sorted[70])*.5,"p95":sorted[132],"max":sorted[-1],"edit":edit_ms,"samples":times,"vram_engine":RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_VIDEO_MEM_USED)})
+        get_viewport().get_texture().get_image().save_jpg(folder.path_join(name+".jpg"),.95)
+        for i in 600:
+            if FileAccess.file_exists(folder.path_join(name+".done")):break
+            await get_tree().process_frame
