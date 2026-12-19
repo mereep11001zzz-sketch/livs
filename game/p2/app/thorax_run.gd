@@ -29,7 +29,7 @@ static func sample(lab):
         both(lab,field,0.)
     lab.both(KEY_0)
     lab.orbit=PI*.5
-    lab.zoom=.68
+    lab.zoom=.86
     for value in [-1.,0.,1.]:
         both(lab,"Chest",value)
         await study(lab,"side"+str(roundi(value)),12)
@@ -41,6 +41,30 @@ static func sample(lab):
     lab.tap(KEY_N)
     await study(lab,"maximum-far")
     lab.tap(KEY_N)
+    lab.both(KEY_0)
+    # Maximum anterior edits, smaller head. Compare the same movement at both distances.
+    for field in ["RibDepth","RibWidth","Chest","ChestSet","ChestWidth","ChestHeight","Pectoral","ChestProfile"]:both(lab,field,1.)
+    both(lab,"Skull",-1.)
+    both(lab,"Ear",-1.)
+    lab.both(KEY_Y);lab.both(KEY_Y)
+    lab.tap(KEY_D)
+    for i in 2:
+        var prefix="long"+str(i)
+        lab.head_clock=lab.rig_frame
+        for a in lab.people:
+            a.previous=0.
+            a.swing=0.
+            a.angular=0.
+        lab.tap(KEY_Q)
+        await study(lab,prefix+"-start",12)
+        lab.tap(KEY_B);lab.tap(KEY_J)
+        await study(lab,prefix+"-blink",18)
+        lab.tap(KEY_J)
+        await study(lab,prefix+"-turn",8)
+        lab.tap(KEY_Q)
+        await study(lab,prefix+"-settle",34)
+        lab.tap(KEY_N)
+    lab.both(KEY_Y);lab.both(KEY_Y)
     lab.both(KEY_0)
     # Interior profile separate from the binary corner cases and individual calibration.
     var mix=[-.25,.5,.75,.5,-.75,.25,.5,-.25,.75,-.25]

@@ -19,7 +19,11 @@ func go():
             var row=stream.get_line()
             if row.is_empty():continue
             var r=JSON.parse_string(row)
-            if r.get("stage","").begins_with("swing-1-0-"):groups[int(r.config.models[0].get("Skull",0))].append(r)
+            if OS.get_environment("LIVS_CHEST_TRACE")=="1":
+                if r.get("stage","").begins_with("long0-"):groups[-1].append(r)
+            elif r.get("stage","").begins_with("swing-1-0-"):groups[int(r.config.models[0].get("Skull",0))].append(r)
+        if OS.get_environment("LIVS_CHEST_TRACE")=="1":
+            for p in [0,1]:groups[p]=groups[-1]
         for block in groups.values():assert(block.size()==72)
     for sex in ["M","F"]:
         var a=load("res://actor.gd").new()
@@ -42,7 +46,10 @@ func go():
             # The hair and lining transforms are shared by the three styles.
             for profile in [-1,0,1]:
                 var reference=groups[profile]
-                a.update_body({"Skull":float(profile),"Ear":float(profile)})
+                var config={"Skull":float(profile),"Ear":float(profile)}
+                if OS.get_environment("LIVS_CHEST_STRESS")=="1":
+                    for field in ["RibDepth","RibWidth","Chest","ChestSet","ChestWidth","ChestHeight","Pectoral","ChestProfile"]:config[field]=1.
+                a.update_body(config)
                 a.speed=1./30.
                 a.previous=0.
                 a.angular=0.
@@ -61,7 +68,10 @@ func go():
                     if reference:
                         var expected=reference[frame].models[0]
                         assert(absf(expected.swing-a.swing)<.00001)
-                        assert(absf(expected.head[0]-a.pivot("Head").basis.z.x)<.00001)
+                        if OS.get_environment("LIVS_CHEST_TRACE")!="1" or profile==-1:
+                            assert(absf(expected.head[0]-a.pivot("Head").basis.z.x)<.00001)
+                        if OS.get_environment("LIVS_CHEST_TRACE")=="1":
+                            assert(absf(reference[frame].clearance[0 if sex=="M" else 1]-a.curtain_fit)<.00001)
                     if not reference and not frame in [0,5,9,15,19,24,28,34,38,41,52,71]:continue
                     var tm=a.hair.global_transform
                     assert(tm.is_equal_approx(a.lining.global_transform))

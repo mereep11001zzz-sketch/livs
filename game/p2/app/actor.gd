@@ -209,8 +209,11 @@ func edit_weights():
     if val("Chest")<0:edits.Chest=val("Chest")*.34
     if val("Pectoral")<0:edits.Pectoral=val("Pectoral")*.5
     return edits
+var curtain_fit=0.
 func update_body(values):
     options=values.duplicate()
+    # Use the measured maximum forward excursion inside the long-hair corridor.
+    curtain_fit=0.
     scale.y=1+val("Height")*.1
     for i in 2:
         var src=library[sex][i+1]
@@ -254,6 +257,14 @@ func update_body(values):
                 am.add_blend_shape(k)
         ar[0]=verts
         orig[i]=verts
+        if i==0 and sex!="Growth":
+            var front=0.
+            var base=src[0][0]
+            if not options.is_empty():
+                for j in src[1].RibDepth[0]:
+                    if base[j].z>.047 and base[j].y>rest.Ribs.y-.112 and base[j].y<rest.ArmL.y:
+                        front=maxf(front,verts[j].z-base[j].z)
+            curtain_fit=clampf((.006+front*1.23)/.085,0.,1.)
         if sex!="Growth":pressure_key(i,ar,am,bs)
         am.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,ar,bs)
         meshes[i].mesh=am
@@ -518,7 +529,7 @@ func hair_mesh(style,low,reverse_order=false):
     if coiffures.has(key):return coiffures[key]
     var guides=FileAccess.get_file_as_bytes("res://"+name_key+".bin").to_vector3_array()
     var vert=PackedVector3Array()
-    var modes=[PackedVector3Array(),PackedVector3Array(),PackedVector3Array(),PackedVector3Array()]
+    var modes=[PackedVector3Array(),PackedVector3Array(),PackedVector3Array(),PackedVector3Array(),PackedVector3Array()]
     var normal=PackedVector3Array()
     var tangents=PackedFloat32Array()
     var uv=PackedVector2Array()
@@ -561,6 +572,10 @@ func hair_mesh(style,low,reverse_order=false):
                 modes[1].append(point+shift)
                 modes[2].append(point.rotated(Vector3.UP,.63*reduction))
                 modes[3].append(point.rotated(Vector3.UP,-.63*reduction))
+                # Leave the scalp attached. Only the locks falling in front of
+                # the shoulders need clearance when the chest wall changes.
+                var curtain=smoothstep(.085,.15,point.z)*smoothstep(.108,.224,distance) if j>0 else 0.
+                modes[4].append(point+Vector3(0,0,.085*curtain))
                 normal.append((n+edge*.14*d).normalized())
                 tangents.append_array(PackedFloat32Array([forward.x,forward.y,forward.z,1.]))
                 uv.append(Vector2((float(i%4)+(.01 if d==-1 else .99))*.25,time))
@@ -656,6 +671,7 @@ func follow(turn):
         hair.set_blend_shape_value(1,maxf(0,swing))
         hair.set_blend_shape_value(2,clampf(-turn/.63,0.,1.))
         hair.set_blend_shape_value(3,clampf(turn/.63,0.,1.))
+        hair.set_blend_shape_value(4,curtain_fit)
 var hand_tri=[[],[]]
 # Wrist-local IK for a 32 mm block. Solve only on a profile edit, never per draw.
 var pinch_pose=[]

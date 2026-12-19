@@ -2,7 +2,6 @@
 import sys,struct,json,csv
 from pathlib import Path
 import numpy as np
-from mathutils.bvhtree import BVHTree
 def parts(path):
  with open(path,'rb') as f:
   def part():return f.read(struct.unpack('<I',f.read(4))[0])
@@ -21,7 +20,9 @@ def parts(path):
     sh[k]=(i,d)
    a.append((v,t,sh,ids,w))
   return meta,a
-def tree(v,t):return BVHTree.FromPolygons(v.tolist(),t.tolist(),all_triangles=True)
+def tree(v,t):
+ from mathutils.bvhtree import BVHTree
+ return BVHTree.FromPolygons(v.tolist(),t.tolist(),all_triangles=True)
 def depth(ob,x,y):
  loc=ob.ray_cast((x,y,500.),(0.,0.,-1.))[0]
  return round(loc[2],3) if loc else -999.

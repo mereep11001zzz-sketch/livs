@@ -1,7 +1,7 @@
 extends Node3D
 
 const Actor=preload("res://actor.gd")
-const BUILD="P2.17"
+const BUILD="P2.18"
 const VIEWS=["FRONT","PROFILE","BACK","3/4","FACE","HAND","FEET","EAR","GRIP","CROWN","TORSO"]
 const LAYERS=["Surface","Bone","Muscle","Support"]
 var people=[]
@@ -213,7 +213,7 @@ func _process(dt):
     if armed:dt=1./30.
     for a in people:a.speed=dt
     if armed and capture!="bench":t=rig_frame/30.
-    if armed and capture=="groom":t=(rig_frame-head_clock-1.)/30.
+    if armed and capture in ["groom","thorax"]:t=(rig_frame-head_clock-1.)/30.
     frame+=1
     t+=dt
     blink=maxf(0,blink-dt)
@@ -474,6 +474,9 @@ func record(stage,n):
             for j in 2:
                 if people[j].visible and people[j].sex!="Growth":
                     models[j].expression=people[j].expression.capture(people[j])
+        if capture=="thorax":
+            event.turn=blend[KEY_Q]*sin(t*5)*.63
+            event.clearance=[people[0].curtain_fit,people[1].curtain_fit]
         if capture=="thorax" and i==n-1:preload("res://thorax_run.gd").capture(self,event)
         if capture in ["volume","restore"] and i==n-1:preload("res://volume_run.gd").capture(self,event)
         if capture=="groom":
