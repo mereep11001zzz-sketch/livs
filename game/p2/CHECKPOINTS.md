@@ -33,3 +33,7 @@ $env:LIVS_P2_CAPTURE=(New-Item -ItemType Directory ../pilot).FullName
 ## P2.04
 
 1837a0b で python game/p2/build.py --godot $godot --out ../export04 を実行。Dの専用リンクで full、restore、bench の3プロセスを起動し、いずれもEscで正常終了。[実機の旧記録](evidence/04/)にマニフェストと計測値を残し、旧ZIPは登録しない。再起動の視点不一致を避けるため F5 で保存した。髪が頭と一体で振れる、近景の生え際に不自然な束がある、胸郭・筋量の操作が内部表示と十分に連動しない。次はこれらの修正、専用形状と再取り込み、全条件の再計測を行う。
+
+## P2.05 制作
+
+Adults.blend のコピーから src/variant.py と src/growth.py を別々に実行。専用の前腕では右手末端の面を除き、境界から3周の面を新設。右手と指の骨を除いた。[閉境界検査](evidence/05-variant.log)で非多様体辺0。成長比較用では10個の高さ基準と頭蓋・顎・四肢の別曲線を使用。[専用データの初回失敗](evidence/05-growth-first.log)は存在しない層の読み込みで発生し、表層だけを読む分岐へ直して[再描画](evidence/05-growth-retry.jpg)した。Aは計測用、個体保存の対象外。Xは右前腕の専用切替。Pは人体と毛束の簡略化対照で保存の対象外。顔・髪と個体設定は保存対象。次は4つの編集ファイルから再ビルドしてWin64の全条件を実施する。

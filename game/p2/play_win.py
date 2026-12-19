@@ -74,7 +74,7 @@ key(123,False)
 if a.suite=="bench":
     import subprocess
     stats={}
-    for name in ['near','short','long','hash','blend','far','same4','mixed4','outside4','edit1']:
+    for name in ['near','short','long','hash','blend','far-bare','far','same4','mixed4','outside4','edit1']:
         wait_for(lambda:(dest/'stage.txt').is_file() and (dest/'stage.txt').read_text()==name,40)
         wait_for(lambda:(dest/(name+'.jpg')).is_file(),40)
         sql="""$p=Get-Process -Id PIDNUMBER; $m=Get-CimInstance Win32_PerfFormattedData_GPUPerformanceCounters_GPUProcessMemory -Filter "Name LIKE 'pid_PIDNUMBER[_]%'" | Measure-Object -Property DedicatedUsage -Sum; @{ram=$p.WorkingSet64;gpu=$m.Sum;matches=$m.Count;peak=$p.PeakWorkingSet64} | ConvertTo-Json -Compress"""

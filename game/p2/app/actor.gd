@@ -4,8 +4,10 @@ var rig=Skeleton3D.new()
 var meshes=[]
 var meta
 var rest={}
+var special=false
 var sex
 var layer=0
+var planar=false
 var far_view=false
 var options={}
 var hair
@@ -36,7 +38,7 @@ static func load_data(tag):
     if library.has(tag):return library[tag]
     var f=FileAccess.open("res://"+tag+".bin",FileAccess.READ)
     var data=[info(f)]
-    for n in 5:
+    for n in (2 if (tag.ends_with("X") or tag=="Growth") else 5):
         var ar=[]
         ar.resize(Mesh.ARRAY_MAX)
         ar[0]=bytes(f).to_vector3_array()
@@ -59,6 +61,7 @@ func material(c):
     return m
 func setup(tag):
     sex=tag
+    special=tag.ends_with('X') or tag=='Growth'
     var data=load_data(tag)
     meta=data[0]
     add_child(rig)
@@ -72,7 +75,7 @@ func setup(tag):
         rig.set_bone_rest(i,Transform3D(Basis.IDENTITY,rest[b[0]]-p))
     rig.reset_bone_poses()
     var sk=rig.create_skin_from_rest_transforms()
-    for i in 5:
+    for i in (2 if special else 5):
         var m=MeshInstance3D.new()
         rig.add_child(m)
         m.skeleton=NodePath("..")
@@ -106,7 +109,12 @@ func setup(tag):
         orb(Vector3(-d*.003,0,.029),Vector3(.013,.014,.005),"36575a",eye)
         orb(Vector3(-d*.003,0,.033),Vector3(.007,.009,.002),"142832",eye)
         orb(Vector3(-d*.003-.003,.005,.035),Vector3(.0025,.0025,.001),"fffdfa",eye)
-    cavity=orb(Vector3(0,vec(meta.eye).y-rest.Head.y-(.082 if sex=="F" else .087),(.123 if sex=="F" else .131)-rest.Head.z),Vector3(.031,.008,.004),"542e32")
+    cavity=orb(Vector3(0,vec(meta.eye).y-rest.Head.y-(.082 if sex.begins_with("F") else .087),(.123 if sex.begins_with("F") else .131)-rest.Head.z),Vector3(.031,.008,.004),"542e32")
+    if sex=="Growth":
+        for b in brows:b.hide()
+        for eye in eyes:
+            eye.scale.x=.029
+            eye.scale.z=.029
     top=vec(meta.crown)
     update_body({})
     set_layer(0)
@@ -125,7 +133,7 @@ func orb(pos,radii,col,par=face_root):
     return o
 func set_layer(i):
     layer=i
-    for j in 5:meshes[j].visible=(j==int(far_view) if i==0 else j>=2 and j<=i+1)
+    for j in meshes.size():meshes[j].visible=(j==int(far_view) if i==0 else j>=2 and j<=i+1)
     face_root.visible=i==0
     body=meshes[int(far_view)]
 func val(k):return float(options.get(k,0))
@@ -159,6 +167,9 @@ func update_body(values):
         orig[i]=verts
         am.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,ar,bs)
         meshes[i].mesh=am
+    if sex=='Growth':
+        for i in 2:meshes[i].material_override=material('87afbd')
+    if not special:update_tissues()
     set_layer(layer)
 func pivot(n):
     return rig.get_bone_global_pose(rig.find_bone(n))
@@ -206,28 +217,32 @@ func reach(wrist,amount):
     var before=pivot("HandL").origin
     aim("ArmL","ForeL",pivot("ForeL").origin.lerp(elbow,amount))
     aim("ForeL","HandL",before.lerp(wrist,amount))
-    var e=Vector3(-64.2151,1.0638,.999)/60 if sex=="M" else Vector3(-64.7554,.8729,1.0479)/60
+    var e=Vector3(-64.2151,1.0638,.999)/60 if sex.begins_with("M") else Vector3(-64.7554,.8729,1.0479)/60
     var q=Quaternion(Vector3.BACK,e.z)*Quaternion(Vector3.RIGHT,e.y)*Quaternion(Vector3.UP,e.x)
     rig.set_bone_pose_rotation(rig.find_bone("HandL"),Quaternion.IDENTITY.slerp(pivot("ForeL").basis.get_rotation_quaternion().inverse()*q,amount))
 func pose(walk,bend,up,twist,close,blink,jaw,turn,wrist=null,reaching=0.0):
     rig.reset_bone_poses()
     rotate_joint("Spine",Vector3.RIGHT,.27*bend+val("Posture")*.13)
+    rotate_joint("Neck",Vector3.RIGHT,val("Age")*.105)
     rotate_joint("Head",Vector3.UP,turn)
     resize_joint("Head",Vector3(1+val("Skull")*.12,1,1+val("Skull")*.05))
     for side in ["L","R"]:
         var d=1 if side=="L" else -1
-        translate_joint("Arm"+side,Vector3(d*.055*val("Shoulders"),0,0))
+        translate_joint("Arm"+side,Vector3(d*.055*val("Shoulders"),d*.019*val("Asymmetry"),0))
         translate_joint("Thigh"+side,Vector3(d*.027*val("Pelvis"),0,0))
         translate_joint("Shin"+side,Vector3(0,-.049*val("Femur"),0))
         translate_joint("Foot"+side,Vector3(0,.049*val("Femur"),0))
         resize_joint("Foot"+side,Vector3(1+.16*val("FootWidth"),1,1+.14*val("Toes")))
-        resize_joint("Hand"+side,Vector3(1+.13*val("Hand"),1+.09*val("Digits"),1+.11*val("Hand")))
+        if not sex.ends_with("X") or side=="L":resize_joint("Hand"+side,Vector3(1+.13*val("Hand"),1+.09*val("Digits"),1+.11*val("Hand")))
         var stride=walk*d
         rotate_joint("Thigh"+side,Vector3.RIGHT,-.45*stride-.78*bend)
         rotate_joint("Shin"+side,Vector3.RIGHT,maxf(0,-stride)*.39+1.48*bend)
         rotate_joint("Foot"+side,Vector3.RIGHT,.26*stride-.70*bend)
         rotate_joint("Clavicle"+side,Vector3.BACK,d*up*.19)
         rig.set_bone_pose_rotation(rig.find_bone("Arm"+side),Quaternion(Vector3.BACK,d*up*.95)*Quaternion(Vector3.RIGHT,.41*stride))
+        if sex.ends_with("X") and side=="R":
+            rotate_joint("ForeR",(rest.ForeR-rest.ArmR).normalized(),twist*d*.42)
+            continue
         rotate_joint("Fore"+side,(rest["Hand"+side]-rest["Fore"+side]).normalized(),twist*d*1.3)
         for j in 5:
             rotate_joint("Digit"+str(j)+side,Vector3.BACK,d*close*(.46 if j==0 else -.77))
@@ -239,6 +254,7 @@ func pose(walk,bend,up,twist,close,blink,jaw,turn,wrist=null,reaching=0.0):
             rotate_joint("Digit"+str(j)+"L",Vector3.BACK,.16*(1-close)*reaching)
             rotate_joint("Tip"+str(j)+"L",Vector3.BACK,0)
         rotate_joint("Tip0L",Vector3.BACK,0)
+    follow(turn)
     face_root.transform=pivot("Head")
     for eye in eyes:
         eye.scale.y=.032*maxf(.03,1-blink)
@@ -246,9 +262,70 @@ func pose(walk,bend,up,twist,close,blink,jaw,turn,wrist=null,reaching=0.0):
     for b in brows:b.position.y=vec(meta.eye).y-rest.Head.y+.029+.006*val("Brow")
     cavity.scale.y=.001+.008*jaw
     cavity.visible=jaw>.1
-    body.set_blend_shape_value(0,blink)
-    body.set_blend_shape_value(1,jaw*(1-blink))
+    if sex!="Growth":
+        body.set_blend_shape_value(0,blink)
+        body.set_blend_shape_value(1,jaw*(1-blink))
     place()
+# Source order follows author.anatomy. Every sheet volume has 7 rings.
+func update_tissues():
+    for i in [2,3,4]:
+        var ar=library[sex][i+1][0].duplicate()
+        var verts=ar[0].duplicate()
+        if i==2:
+            for j in verts.size():
+                if idx[i][4*j]==rig.find_bone("Ribs"):
+                    verts[j].z*=1+.16*val("RibDepth")
+        else:
+            var paths=["Deltoid","Biceps","Biceps","Biceps","Pectoral","Lat","Abdominal","Glute","Quadriceps","Quadriceps","Quadriceps",""] if i==3 else ["Fat","Fat","Fat","Chest","Fat"]
+            for k in 2*paths.size():
+                var amount=val(paths[k%paths.size()])
+                if i==4:
+                    amount+=val("Distribution")*[.12,-.12,.54,0.,-.6][k%paths.size()]
+                if amount==0:continue
+                for ring in 7:
+                    var point=70*k+10*ring
+                    var center=Vector3.ZERO
+                    for j in 10:center+=verts[point+j]*.1
+                    for j in 10:verts[point+j]=center+(verts[point+j]-center)*(1+amount*.31)
+        ar[0]=verts
+        var m=ArrayMesh.new()
+        m.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,ar)
+        meshes[i].mesh=m
+# Collect local edge-length ratios on the actual skin after bone deformation.
+# Endpoints share material coordinates. No inference from capsule displacement.
+var test_edges={}
+func strain():
+    var a=int(far_view)
+    if not test_edges.has(a):
+        var ar=library[sex][a+1][0][Mesh.ARRAY_INDEX]
+        var pairs={}
+        var marks={"axilla":rest.ArmL+Vector3(0,-.081,0),"elbow":rest.ForeL,"hip":rest.ThighL,"knee":rest.ShinL,"wrist":rest.HandL}
+        for key in marks:pairs[key]=[]
+        var chosen={}
+        for k in range(0,ar.size(),3):
+            for j in 3:
+                var left=ar[k+j]
+                var right=ar[k+(j+1)%3]
+                if left>=right:continue
+                var x=orig[a][left];var y=orig[a][right]
+                if x.x<0 or x.distance_squared_to(y)<.000001:continue
+                for key in marks:
+                    var point=(x+y)*.5
+                    if point.distance_squared_to(marks[key])<(.0064 if key!="wrist" else .0028):
+                        pairs[key].append(Vector2i(left,right))
+        test_edges[a]=pairs
+    var tr=transforms()
+    var res={}
+    var deformed={}
+    for region in test_edges[a]:
+        var values=[]
+        for pair in test_edges[a][region]:
+            for v in [pair.x,pair.y]:
+                if not deformed.has(v):deformed[v]=deform(v,tr)
+            values.append(deformed[pair.x].distance_to(deformed[pair.y])/orig[a][pair.x].distance_to(orig[a][pair.y]))
+        values.sort()
+        if values.size():res[region]=[values.size(),values[0],values[int(.05*values.size())],values[int(.95*values.size())],values[-1]]
+    return res
 # Ribbons use the same surface-bound guides for all transparency candidates.
 static var coiffures={}
 static var atlas
@@ -270,11 +347,13 @@ static func fiber_texture():
     atlas=ImageTexture.create_from_image(im)
     return atlas
 func hair_mesh(style,low):
-    var name_key=sex+str(style)
+    var name_key=sex.left(1)+str(style)
     var key=name_key+str(low)
     if coiffures.has(key):return coiffures[key]
     var guides=FileAccess.get_file_as_bytes("res://"+name_key+".bin").to_vector3_array()
     var vert=PackedVector3Array()
+    var swing_l=PackedVector3Array()
+    var swing_r=PackedVector3Array()
     var normal=PackedVector3Array()
     var uv=PackedVector2Array()
     var colors=PackedColorArray()
@@ -302,6 +381,10 @@ func hair_mesh(style,low):
             var u=vert.size()
             for d in [-1,1]:
                 vert.append(guides[k]-rest.Head+edge*size*d)
+                var lag=pow(time,3)*smoothstep(.045,.23,center.y-guides[k].y)
+                var shift=Vector3(.058,0,-n.x*.045)*lag
+                swing_l.append(vert[-1]-shift)
+                swing_r.append(vert[-1]+shift)
                 normal.append((n+edge*.26*d).normalized())
                 uv.append(Vector2(0 if d==-1 else 1,time))
                 colors.append(strand)
@@ -310,24 +393,81 @@ func hair_mesh(style,low):
     a.resize(Mesh.ARRAY_MAX)
     a[0]=vert;a[1]=normal;a[Mesh.ARRAY_TEX_UV]=uv;a[Mesh.ARRAY_COLOR]=colors;a[Mesh.ARRAY_INDEX]=tris
     var mesh=ArrayMesh.new()
-    mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,a)
+    var targets=[]
+    mesh.blend_shape_mode=Mesh.BLEND_SHAPE_MODE_NORMALIZED
+    for target in [swing_l,swing_r]:
+        var arrays=[]
+        arrays.resize(Mesh.ARRAY_MAX)
+        arrays[0]=target;arrays[1]=normal
+        mesh.add_blend_shape("lag"+str(targets.size()))
+        targets.append(arrays)
+    mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,a,targets)
     coiffures[key]=mesh
     return mesh
 func dress(style,alpha):
     if not hair:
         hair=MeshInstance3D.new()
         face_root.add_child(hair)
+    if lining:lining.visible=style!=0
     hair.visible=style!=0
     if style==0:return
     hair.mesh=hair_mesh(style,far_view)
     var mat=StandardMaterial3D.new()
-    mat.albedo_texture=fiber_texture()
+    if not planar:mat.albedo_texture=fiber_texture()
     mat.vertex_color_use_as_albedo=true
     mat.cull_mode=BaseMaterial3D.CULL_DISABLED
-    mat.roughness=.51
+    mat.roughness=.44
     mat.transparency=[BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR,BaseMaterial3D.TRANSPARENCY_ALPHA_HASH,BaseMaterial3D.TRANSPARENCY_ALPHA][alpha]
+    if planar:mat.transparency=BaseMaterial3D.TRANSPARENCY_DISABLED
     mat.alpha_scissor_threshold=.33
     hair.material_override=mat
+    undercoat(style,far_view)
+var lining
+static var caps={}
+func undercoat(style,low):
+    if not lining:
+        lining=MeshInstance3D.new()
+        face_root.add_child(lining)
+        lining.material_override=material("402829")
+        lining.material_override.cull_mode=BaseMaterial3D.CULL_DISABLED
+    var key=sex.left(1)+str(style)
+    if not caps.has(key):
+        var d=FileAccess.get_file_as_bytes("res://"+key+".bin").to_vector3_array()
+        var p=PackedVector3Array()
+        var norms=PackedVector3Array()
+        var tri=PackedInt32Array()
+        var center=Vector3(0,meta.eye[1]+.017,.014)
+        for i in 112:
+            for j in 10:
+                var k=17*i+j
+                var n=(d[k]-center).normalized()
+                p.append(d[k]-rest.Head-n*.0018)
+                norms.append(n)
+                if j<9:
+                    var a=i*10+j
+                    var b=((i+1)%112)*10+j
+                    tri.append_array(PackedInt32Array([a,b,b+1,a,b+1,a+1]))
+        var ar=[]
+        ar.resize(Mesh.ARRAY_MAX)
+        ar[0]=p;ar[1]=norms;ar[Mesh.ARRAY_INDEX]=tri
+        var m=ArrayMesh.new()
+        m.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,ar)
+        caps[key]=m
+    lining.mesh=caps[key]
+    lining.visible=true
+var swing=0.
+var angular=0.
+var previous=0.
+var speed=1./60.
+func follow(turn):
+    var dt=clampf(speed,.001,.035)
+    var velocity=(turn-previous)/dt
+    previous=turn
+    angular+=(-112*swing-15*angular-19*velocity)*dt
+    swing=clampf(swing+angular*dt,-1,1)
+    if hair and hair.visible:
+        hair.set_blend_shape_value(0,maxf(0,-swing))
+        hair.set_blend_shape_value(1,maxf(0,swing))
 var hand_tri=[[],[]]
 func cache_triangles():
     for a in 2:
@@ -377,13 +517,13 @@ func contacts(center,half):
             gap[group]=g
             if group<2:contact_pts[group]=center+(right if group==0 else left)
     return [gap,penetrating,contact_pts]
-func offset():return Vector3(.07045,.1327242,.0080666) if sex=="M" else Vector3(.032808,.1023255,.027685)
+func offset():return Vector3(.07045,.1327242,.0080666) if sex.begins_with("M") else Vector3(.032808,.1023255,.027685)
 func move_hand(prop,t):
     var m=smoothstep(.0,.54,t)
     var v=1-smoothstep(.54,.86,t)
     var wrist=to_local(prop)+offset()+Vector3.UP*.136*v
     wrist.x+=.20*sin(m*PI)
     var closure=smoothstep(.85,1,t)
-    if sex=="M":wrist.x+=.013*smoothstep(.0,.19,v)
+    if sex.begins_with("M"):wrist.x+=.013*smoothstep(.0,.19,v)
     else:wrist.x-=.0034*sin(closure*PI)
     pose(0,0,0,0,closure,0,0,0,wrist,m)

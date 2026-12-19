@@ -47,10 +47,13 @@ def emit(o,small=False):
    write(ii,'i');write(delta[ii])
  print(o.name,'far' if small else 'near',len(mapping),len(mesh.loop_triangles),len(keys))
  if small:bpy.data.objects.remove(proxy,do_unlink=True)
-for sex in 'MF':
+growth=Path(bpy.data.filepath).stem=='Growth'
+alt=growth or Path(bpy.data.filepath).stem=='Forearm'
+for sex in ('M' if growth else 'MF'):
  arm=bpy.data.objects['Drive.'+sex]
  names=[b.name for b in arm.data.bones]
- with (out/(sex+'.bin')).open('wb') as file:
+ with (out/('Growth.bin' if growth else sex+('X' if alt else '')+'.bin')).open('wb') as file:
   meta(dict(bones=[[b.name,b.parent.name if b.parent else '',coord(b.head_local)] for b in arm.data.bones],eye=coord(arm['eye']),crown=coord(arm['crown'])))
   for small in [False,True]:emit(bpy.data.objects['Skin'+sex],small)
+  if alt:continue
   for name in ['Structure','Muscle','Support']:emit(bpy.data.objects[name+sex])

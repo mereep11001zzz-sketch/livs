@@ -1,7 +1,7 @@
 extends Node3D
 
 const Actor=preload("res://actor.gd")
-const BUILD="P2.04"
+const BUILD="P2.05"
 const VIEWS=["FRONT","PROFILE","BACK","3/4","FACE","HAND","FEET","EAR","GRIP"]
 const LAYERS=["Surface","Bone","Muscle","Support"]
 var people=[]
@@ -23,7 +23,7 @@ var t=0.0
 var labels=[]
 var folder=OS.get_environment("LIVS_P2_CAPTURE")
 var capture=OS.get_environment("LIVS_P2_SUITE")
-var controls=["Height","Femur","Shoulders","Pelvis","RibDepth","Biceps","Deltoid","Pectoral","Lat","Abdominal","Glute","Quadriceps","NeckWidth","Fat","Distribution","Chest","ChestHeight","Skull","Jaw","Cheek","Ear","Lid","Brow","Nose","Lip","Hand","Digits","FootWidth","Toes","Posture","Age"]
+var controls=["Height","Femur","Shoulders","Pelvis","RibDepth","Biceps","Deltoid","Pectoral","Lat","Abdominal","Glute","Quadriceps","NeckWidth","Fat","Distribution","Chest","ChestHeight","Skull","Jaw","Cheek","Ear","Lid","Brow","Nose","Lip","Hand","Digits","FootWidth","Toes","Posture","Age","Asymmetry"]
 var param=0
 var modes={}
 var blend={}
@@ -100,7 +100,7 @@ func build_panel():
     active=label(906,23,"",19,"75ebca")
     status=label(906,59,"",14)
     var y=108
-    for line in ["01    CAMERA","F2–5    Front · Side · Back · 3/4","F6–9    Face · Hand · Feet · Ear","Drag R  Orbit     Wheel  Zoom","Space   Reset       V   Pair / Solo","02    FORM","L   Layer       N   Near / Far","[  ]   Parameter       −  +   Edit","0   Neutral       Y   Hair     U   Alpha","03    MOTION","W   Walk      C   Squat     R   Raise","T   Twist      H   Fist       Q   Turn","B   Blink      J   Jaw        G   Grasp","K   Carry     F1  Grip view","04    PROFILE","F10   Save    F11   Load    Esc   Exit"]:
+    for line in ["01    CAMERA","F2–5    Front · Side · Back · 3/4","F6–9    Face · Hand · Feet · Ear","Drag R  Orbit     Wheel  Zoom","Space   Reset       V   Pair / Solo","02    FORM","L  Layer   N  LOD   A  Growth","[  ]   Parameter       −  +   Edit","0 Reset   Y Hair   U Alpha   P Style","03    MOTION","W   Walk      C   Squat     R   Raise","T   Twist      H   Fist       Q   Turn","B   Blink      J   Jaw        G   Grasp","K  Carry    F1  Grip    X  Limb","04    PROFILE","F10   Save    F11   Load    Esc   Exit"]:
         var heading=line.begins_with("0") and line[1]!=" "
         if heading:
             box_ui(906,y-5,222,1,"345062")
@@ -136,7 +136,7 @@ func layout():
         if pair:a.position+=axis*span*(i-.5)*.618
         labels[i].visible=a.visible and view<4
         labels[i].position.x=(164+400*i) if pair else 353
-        labels[i].text=("M" if i==0 else "F")+"    /    "+LAYERS[layer]+("    LOD 1" if a.far_view else "    LOD 0")
+        labels[i].text=("M" if i==0 else ("Growth" if adult else "F"))+"    /    "+LAYERS[layer]+("    LOD 1" if a.far_view else "    LOD 0")
     cam.position=focal+Vector3(sin(angle),.035 if view!=6 else .36,cos(angle))*3.1
     cam.look_at(focal)
     cam.size=span
@@ -150,6 +150,7 @@ func command(k):
     if k==KEY_ESCAPE:
         emit({"event":"escape","n":rig_frame})
         get_tree().quit()
+    elif adult and k not in [KEY_A,KEY_N,KEY_F2,KEY_F3,KEY_F4,KEY_F5,KEY_W,KEY_C,KEY_R,KEY_SPACE]:return
     elif grasp>0 and k not in [KEY_G,KEY_K,KEY_F5,KEY_F10,KEY_F11,KEY_B,KEY_J,KEY_N,KEY_SPACE,KEY_F12]:return
     elif k==KEY_TAB:who=1-who
     elif k==KEY_V:pair=not pair
@@ -158,13 +159,16 @@ func command(k):
         orbit=0;zoom=1
     elif k==KEY_SPACE:orbit=0;zoom=1
     elif k==KEY_L:
+        if people[0].special or people[1].special:
+            note="X   /   Return to base"
+            return
         layer=(layer+1)%4
         for a in people:a.set_layer(layer)
     elif k==KEY_N:
         for a in people:
             a.far_view=not a.far_view
             a.set_layer(layer)
-        wardrobe()
+        if not adult:wardrobe()
     elif k in [KEY_BRACKETLEFT,KEY_BRACKETRIGHT]:
         param=posmod(param+(1 if k==KEY_BRACKETRIGHT else -1),controls.size())
     elif k in [KEY_EQUAL,KEY_MINUS,KEY_PLUS,KEY_0]:
@@ -181,12 +185,13 @@ func _input(ev):
         if suite:inputs.append(OS.get_keycode_string(ev.keycode))
         command(ev.keycode)
     if ev is InputEventMouseMotion and ev.button_mask&MOUSE_BUTTON_MASK_RIGHT:orbit-=ev.relative.x*.009
-    if ev is InputEventMouseButton and ev.pressed:
+    if ev is InputEventMouseButton and ev.pressed and not adult:
         if ev.button_index==MOUSE_BUTTON_WHEEL_UP:zoom=maxf(.42,zoom*.88)
         if ev.button_index==MOUSE_BUTTON_WHEEL_DOWN:zoom=minf(2.0,zoom/.88)
 func _process(dt):
     if measurement:return
     if armed:dt=1./30.
+    for a in people:a.speed=dt
     if armed and capture!="bench":t=rig_frame/30.
     frame+=1
     t+=dt
@@ -206,6 +211,27 @@ func _process(dt):
         announced=true
         emit({"event":"draw","build":BUILD,"config":config(),"pid":OS.get_process_id()})
 var announced=false
+var growth
+var adult
+func toggle_growth():
+    neutral()
+    view=0;orbit=0;zoom=1;pair=true;who=0
+    if adult:
+        growth.hide()
+        people[1]=adult
+        adult=null
+        note="Adult comparison"
+    else:
+        if not growth:
+            growth=Actor.new()
+            add_child(growth)
+            growth.setup("Growth")
+        adult=people[1]
+        adult.hide()
+        people[1]=growth
+        growth.far_view=people[0].far_view
+        growth.set_layer(0)
+        note="Growth   /   A to return"
 var alpha=0
 var piece
 var home=Vector3(.255,1.07,.355)
@@ -226,19 +252,31 @@ var armed=false
 func wardrobe():
     for i in 2:people[i].dress(hair_id[i],alpha)
     note=["Bare","Crop","Long","Curl"][hair_id[who]]+"  /  "+["Cutout","Hash","Blend"][alpha]
+func swap_limb(i):
+    var old=people[i]
+    var a=Actor.new()
+    add_child(a)
+    a.setup(["M","F"][i]+("" if old.special else "X"))
+    a.far_view=old.far_view
+    a.update_body(old.options)
+    people[i]=a
+    old.queue_free()
+    a.dress(hair_id[i],alpha)
+    note="Right forearm" if a.special else "Base limb"
 func config():
-    return {"schema":1,"models":[people[0].options,people[1].options],"hair":hair_id,"alpha":alpha,"view":view,"orbit":orbit,"zoom":zoom,"selected":who,"pair":pair}
+    return {"schema":2,"special":[people[0].special,people[1].special],"models":[people[0].options,people[1].options],"hair":hair_id,"alpha":alpha,"view":view,"orbit":orbit,"zoom":zoom,"selected":who,"pair":pair}
 func numeric(x,l,h):return typeof(x) in [TYPE_FLOAT,TYPE_INT] and is_finite(x) and x>=l and x<=h
 func valid(x):
-    if typeof(x)!=TYPE_DICTIONARY or x.size()!=9:return false
+    if typeof(x)!=TYPE_DICTIONARY or x.size()!=10:return false
     for field in config():
         if not x.has(field):return false
     for f in ["view","alpha","selected","schema"]:
-        if not numeric(x[f],0,{"view":8,"alpha":2,"selected":1,"schema":1}[f]) or int(x[f])!=x[f]:return false
-    if x.schema!=1 or typeof(x.pair)!=TYPE_BOOL or not numeric(x.zoom,.42,2.0) or not numeric(x.orbit,-10000,10000):return false
-    for f in ["models","hair"]:
+        if not numeric(x[f],0,{"view":8,"alpha":2,"selected":1,"schema":2}[f]) or int(x[f])!=x[f]:return false
+    if x.schema!=2 or typeof(x.pair)!=TYPE_BOOL or not numeric(x.zoom,.42,2.0) or not numeric(x.orbit,-10000,10000):return false
+    for f in ["models","hair","special"]:
         if typeof(x[f])!=TYPE_ARRAY or x[f].size()!=2:return false
     for i in 2:
+        if typeof(x.special[i])!=TYPE_BOOL:return false
         if not numeric(x.hair[i],0,3) or int(x.hair[i])!=x.hair[i]:return false
         if typeof(x.models[i])!=TYPE_DICTIONARY:return false
         for k in x.models[i]:
@@ -254,6 +292,11 @@ func save_profile(x):
     return true
 func neutral():
     modes.clear()
+    for a in people:
+        if a.planar:
+            a.planar=false
+            a.update_body(a.options)
+    wardrobe()
     blend.clear()
     blink=0
     walk_time=0
@@ -270,6 +313,7 @@ func restore():
     var x=p.data
     neutral()
     for i in 2:
+        if x.special[i]!=people[i].special:swap_limb(i)
         people[i].update_body(x.models[i])
         hair_id[i]=int(x.hair[i])
     alpha=int(x.alpha)
@@ -281,6 +325,16 @@ func restore():
     return true
 func extra(k):
     match k:
+        KEY_A:toggle_growth()
+        KEY_P:
+            for a in people:
+                a.planar=not a.planar
+                a.update_body(a.options)
+            wardrobe()
+            note="Block study" if people[0].planar else "Flow study"
+        KEY_X:
+            neutral()
+            swap_limb(who)
         KEY_Y:
             hair_id[who]=(hair_id[who]+1)%4
             wardrobe()
@@ -376,8 +430,11 @@ func record(stage,n):
                 var base=a.library[a.sex][int(a.far_view)+1][0][0]
                 for j in range(0,base.size(),11):
                     delta=maxf(delta,a.orig[int(a.far_view)][j].distance_to(base[j]))
-            models.append({"sole":a.support,"wrist":triple(hand),"arm":triple(shoulder),"hip":triple(femur),"pos":triple(a.position),"shape_delta":delta,"lod":int(a.far_view),"head":triple(a.pivot("Head").basis.z),"visible":a.visible})
+            models.append({"sole":a.support,"wrist":triple(hand),"arm":triple(shoulder),"hip":triple(femur),"pos":triple(a.position),"shape_delta":delta,"lod":int(a.far_view),"head":triple(a.pivot("Head").basis.z),"visible":a.visible,"sex":a.sex,"swing":a.swing,"bones":a.rig.get_bone_count()})
         var event={"event":"frame","n":rig_frame,"stage":stage,"keys":inputs.duplicate(),"config":config(),"models":models,"layer":layer,"grip":grasp,"piece":triple(piece.position),"contact":contacts.slice(0,2),"blink":sin(PI*blink/.46),"pose":blend.duplicate(),"span":cam.size,"ms":Time.get_ticks_msec()}
+        if i==n-1 or stage=="motion-W" and i==8:
+            for k in 2:
+                if people[k].visible and layer==0:models[k]["strain"]=people[k].strain()
         if contacts.size():event.points=[triple(contacts[2][0]),triple(contacts[2][1])]
         inputs.clear()
         await RenderingServer.frame_post_draw
@@ -430,37 +487,75 @@ func run_suite():
                 tap(KEY_G);tap(KEY_N)
             tap(KEY_TAB)
         tap(KEY_V);tap(KEY_F2)
+        tap(KEY_A);await record("growth",9)
+        tap(KEY_F3);tap(KEY_W);await record("growth-walk",18)
+        tap(KEY_A)
+        both(KEY_X)
+        await record("forearm",10)
+        tap(KEY_R);tap(KEY_T)
+        await record("forearm-raised",14)
+        tap(KEY_N)
+        await record("forearm-far",7)
+        tap(KEY_N);both(KEY_X)
         for name in ["Height","Shoulders","Biceps","Fat"]:
             change(name,.5);await record(name+"-mid",5)
             change(name,1.);await record(name+"-end",6)
             tap(KEY_0)
         for name in ["Biceps","Pectoral","Glute","Quadriceps"]:change(name,1.)
         await record("muscular",8)
+        tap(KEY_L);tap(KEY_L)
+        await record("trained-muscle",6)
+        tap(KEY_L);tap(KEY_L)
         change("Fat",1.)
         await record("muscle-fat",8)
+        tap(KEY_L);tap(KEY_L);tap(KEY_L)
+        await record("adipose",6)
+        tap(KEY_L)
         change("Distribution",-.75)
         await record("distribution",8)
         tap(KEY_0);tap(KEY_TAB)
         for key in ["Height","Pelvis","Femur","RibDepth","Shoulders","Deltoid","Chest","Abdominal","Fat","FootWidth"]:
             change(key,-.5 if key in ["RibDepth","Femur","Shoulders"] else .75)
         await record("heldout",10)
+        tap(KEY_0)
+        change("Age",1.)
+        change("Posture",.75)
+        change("Asymmetry",1.)
+        await record("older",8)
+        tap(KEY_0)
+        tap(KEY_F7)
+        change("Hand",1.)
+        change("Digits",1.)
+        await record("hand-mix",7)
+        tap(KEY_0);tap(KEY_F8)
+        change("FootWidth",1.)
+        change("Toes",1.)
+        await record("foot-mix",7)
         tap(KEY_0);tap(KEY_F6)
         for k in ["Skull","Cheek","Jaw","Ear","Lid","Brow","Nose","Lip"]:
             change(k,1.);await record(k,4)
         change("Skull",-1.)
         await record("face-mix",7)
+        await record("bare",6)
+        both(KEY_Y)
+        tap(KEY_F5);await record("short-body",8)
+        tap(KEY_F6)
+        both(KEY_Y);both(KEY_Y);both(KEY_Y)
         for style in 3:
             both(KEY_Y)
             await record("hair-"+str(style+1),10)
             if style==1:
+                tap(KEY_P);await record("simplified",7)
+                tap(KEY_P);await record("detailed",7)
                 for alpha_mode in 3:
                     tap(KEY_U)
                     await record("alpha-"+str(alpha),7)
                 tap(KEY_N);await record("far-hair",8);tap(KEY_N)
-                tap(KEY_B);tap(KEY_J);tap(KEY_Q)
+                tap(KEY_F5);await record("long-body",8)
+                tap(KEY_F6);tap(KEY_B);tap(KEY_J);tap(KEY_Q)
                 await record("turn",34)
                 tap(KEY_Q);tap(KEY_J)
-                await record("settle",15)
+                await record("settle",26)
         tap(KEY_F5);await record("curl-body",9)
         change("Fat",.5)
         tap(KEY_G)
@@ -492,20 +587,20 @@ func bench():
     cam.h_offset=0
     cam.position=Vector3(0,1,5)
     cam.look_at(Vector3(0,1,0))
-    for name in ["near","short","long","hash","blend","far","same4","mixed4","outside4","edit1"]:
+    for name in ["near","short","long","hash","blend","far-bare","far","same4","mixed4","outside4","edit1"]:
         status.text=name
         var crowd=name in ["same4","mixed4","outside4","edit1"]
         var count=8 if name=="outside4" else 4 if crowd else 1
-        cam.size=5.8 if name=="far" else 3.1 if crowd else 2.23
+        cam.size=5.8 if name.begins_with("far") else 3.1 if crowd else 2.23
         var active_set=[]
         for a in batch:a.hide()
         for j in count:
             var diverse=crowd and name!="same4"
             var a=batch[j+(4 if diverse else 0)]
             a.show()
-            a.far_view=name=="far"
+            a.far_view=name.begins_with("far")
             a.update_body({"Biceps":j*.12,"Fat":-.09*j,"Shoulders":.09*j} if diverse else {})
-            a.dress(0 if name=="near" else 1 if name=="short" else 2,1 if name=="hash" else 2 if name=="blend" else 0)
+            a.dress(0 if name in ["near","far-bare"] else 1 if name=="short" else 2,1 if name=="hash" else 2 if name=="blend" else 0)
             a.position.x=(j-1.5)*1.13 if crowd and j<4 else (34+j if j>=4 else 0)
             active_set.append(a)
         FileAccess.open(folder.path_join("stage.txt"),FileAccess.WRITE).store_string(name)
