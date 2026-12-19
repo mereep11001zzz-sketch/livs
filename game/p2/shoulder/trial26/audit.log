@@ -1,0 +1,55 @@
+PASS masters, ZIP, contents {'bytes': 44865636, 'sha256': 'a51f96999b54e51a1aaeceb5e2ae9f0e86f098730776fc227c7fa1e84e2eb00e'}
+PASS shoulder 33560 D:/LIVS-P2-bb2e74f/trial/Playtest/LIVS.exe 2515 ms
+PASS full 31632 D:/LIVS-P2-bb2e74f/trial/Playtest/LIVS.exe 2579 ms
+PASS restore 33600 D:/LIVS-P2-bb2e74f/trial/Playtest/LIVS.exe 2953 ms
+PASS bench 27992 D:/LIVS-P2-bb2e74f/trial/Playtest/LIVS.exe 2687 ms
+PASS supporting sole minimum, control inputs and comparison state
+PASS measured hand faces M 0 380 411 441 max gap mm 0.00013
+PASS measured hand faces M 1 466 497 527 max gap mm 0.00015
+PASS measured hand faces F 0 552 583 613 max gap mm 0.00025
+PASS measured hand faces F 1 638 669 699 max gap mm 0.00025
+PASS profile roundtrip, rejection and idle restart
+scenario     median   p95    max   edit    RAM MiB  GPU MiB
+near          2.09   2.24   2.81   0.00   364.92   144.89
+short         2.12   2.33   2.51   0.00   375.50   152.83
+long          2.15   2.23   2.50   0.00   384.02   156.83
+dither        2.15   2.31   2.49   0.00   382.54   158.83
+blend         2.19   2.53   2.68   0.00   385.00   160.83
+far-bare      1.22   1.49   1.61   0.00   384.78   160.83
+far           1.24   1.31   1.33   0.00   388.88   160.83
+same4         6.69   7.20   7.47   0.00   393.55   168.83
+mixed4        6.74   7.27   8.80   0.00   407.31   182.83
+outside4     12.54  12.85  13.06   0.00   425.45   186.83
+edit1         6.71   7.01  28.74  21.78   428.09   188.83
+rebind1       6.65   6.85  31.78  24.73   434.82   188.83
+Budget exceptions []
+region p05/p95 187 {'axilla': [1.0, 1.0], 'elbow': [1.0, 1.0], 'hip': [0.871, 1.147], 'knee': [0.807, 1.119], 'wrist': [1.0, 1.0]}
+region p05/p95 205 {'axilla': [1.0, 1.0], 'elbow': [1.0, 1.0], 'hip': [1.0, 1.0], 'knee': [1.0, 1.0], 'wrist': [1.0, 1.0]}
+region p05/p95 223 {'axilla': [0.875, 1.431], 'elbow': [1.0, 1.0], 'hip': [1.0, 1.0], 'knee': [1.0, 1.0], 'wrist': [1.0, 1.0]}
+region p05/p95 241 {'axilla': [0.875, 1.431], 'elbow': [0.984, 1.047], 'hip': [1.0, 1.0], 'knee': [1.0, 1.0], 'wrist': [0.999, 1.003]}
+region p05/p95 259 {'axilla': [0.875, 1.431], 'elbow': [1.0, 1.0], 'hip': [1.0, 1.0], 'knee': [1.0, 1.0], 'wrist': [1.0, 1.0]}
+region p05/p95 277 {'axilla': [1.0, 1.0], 'elbow': [1.0, 1.0], 'hip': [1.0, 1.0], 'knee': [1.0, 1.0], 'wrist': [1.0, 1.0]}
+region p05/p95 411 {'axilla': [0.853, 1.423], 'elbow': [0.738, 1.245], 'hip': [1.0, 1.0], 'knee': [1.0, 1.0], 'wrist': [0.938, 1.035]}
+region p05/p95 497 {'axilla': [0.863, 1.419], 'elbow': [0.741, 1.272], 'hip': [1.0, 1.0], 'knee': [1.0, 1.0], 'wrist': [0.936, 1.033]}
+region p05/p95 583 {'axilla': [0.905, 1.313], 'elbow': [0.751, 1.179], 'hip': [1.0, 1.0], 'knee': [1.0, 1.0], 'wrist': [0.891, 1.059]}
+region p05/p95 669 {'axilla': [0.884, 1.329], 'elbow': [0.729, 1.188], 'hip': [1.0, 1.0], 'knee': [1.0, 1.0], 'wrist': [0.883, 1.056]}
+region p05/p95 717 {'axilla': [1.0, 1.0], 'elbow': [1.0, 1.0], 'hip': [0.871, 1.147], 'knee': [0.807, 1.119], 'wrist': [1.0, 1.0]}
+PASS motion inputs, topology switch, hair controls and matching camera sweeps
+turn swing max, last 0.499 0.29283
+settle swing max, last 0.43483 0.00082
+M0 246 frames 327 edges, p05 min 0.8096 p95 max 1.5532 peak 1.9278
+off-target frames [('M0-release', 223), ('M0-release', 224), ('M0-release', 225), ('M0-release', 226), ('M0-release', 227), ('M0-release', 228)]
+M1 246 frames 327 edges, p05 min 0.7944 p95 max 1.5518 peak 1.9176
+off-target frames [('M1-release', 470), ('M1-release', 471), ('M1-release', 472), ('M1-release', 473), ('M1-release', 474)]
+F0 246 frames 751 edges, p05 min 0.8618 p95 max 1.4135 peak 2.0541
+off-target frames []
+F1 246 frames 750 edges, p05 min 0.8795 p95 max 1.5198 peak 2.0545
+off-target frames [('F1-reach', 886)]
+PASS every recorded edge ratio and frame, full pose transitions and grip
+report 208 cases with overlaps {'bone': 0, 'muscle': 0, 'support': 0, 'bb': 0, 'mm': 0, 'ss': 0, 'mb': 0, 'sb': 0, 'sm': 0, 'self': 0}
+motion 72 cases with overlaps {'bone': 0, 'muscle': 0, 'support': 0, 'bb': 0, 'mm': 0, 'ss': 0, 'mb': 0, 'sb': 0, 'sm': 0}
+sweep 432 cases with overlaps {'bone': 0, 'muscle': 0, 'support': 0, 'bb': 0, 'mm': 0, 'ss': 0, 'mb': 0, 'sb': 0, 'sm': 0, 'self': 0}
+edge range 0.782939 1.470646
+PASS media 1233 decoded frames, 31 paired stills. Maximum luma MAE 0.6379
+PASS media 984 decoded frames, 60 paired stills. Maximum luma MAE 0.3994
+PASS checksums 108
