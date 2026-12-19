@@ -1,0 +1,21 @@
+TRUNCATED: B1863BC8D9304810EE3681E6CB04A453E3AFD5475087D67E5EBC14130F68F066 size=34153148
+Traceback (most recent call last):
+  File "D:\LIVS-P0-568872f\src\build.py", line 85, in <module>
+    verify(a.dist/("LIVS-P0-"+a.version+".02.json"),a.archive,a.folder)
+  File "D:\LIVS-P0-568872f\src\build.py", line 22, in verify
+    raise ValueError("archive size or SHA-256 mismatch")
+ValueError: archive size or SHA-256 mismatch
+First check failed: log[-1].event != escape. Last rendered frame followed Esc. See damaged/run.jsonl. Retest requiring final input escape plus process exit code 0.
+Traceback (most recent call last):
+  File "D:\LIVS-P0-568872f\src\build.py", line 85, in <module>
+    verify(a.dist/("LIVS-P0-"+a.version+".02.json"),a.archive,a.folder)
+  File "D:\LIVS-P0-568872f\src\build.py", line 22, in verify
+    raise ValueError("archive size or SHA-256 mismatch")
+ValueError: archive size or SHA-256 mismatch
+INTERRUPT. Playtest exists=False Prior exists=True Stage exists=True
+VERIFIED P0-A.02 D:\LIVS-P0-568872f\temp\fault\Prior 97090753
+VERIFIED P0-B.02 D:\LIVS-P0-568872f\temp\fault\Stage 97090695
+VERIFIED P0-B.02 D:\LIVS-P0-568872f\temp\fault\Playtest 97090695
+Exclusive lock, CreateProcess D:\LIVS-P0-568872f\temp\fault\Playtest\LIVS.exe => code=32 An error occurred trying to start process 'D:\LIVS-P0-568872f\temp\fault\Playtest\LIVS.exe' with working directory 'D:\LIVS-P0-568872f\temp\fault\Playtest'. プロセスはファイルにアクセスできません。別のプロセスが使用中です。
+VERIFIED P0-A.02 D:\LIVS-P0-568872f\temp\fault\Prior 97090753
+First rename after lock release denied, left Prior untouched. Retrying in a fresh shell.
