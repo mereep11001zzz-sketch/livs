@@ -1,7 +1,7 @@
 extends Node3D
 
 const Actor=preload("res://actor.gd")
-const BUILD="P2.12"
+const BUILD="P2.13"
 const VIEWS=["FRONT","PROFILE","BACK","3/4","FACE","HAND","FEET","EAR","GRIP","CROWN"]
 const LAYERS=["Surface","Bone","Muscle","Support"]
 var people=[]
@@ -236,7 +236,7 @@ func toggle_growth():
         growth.far_view=people[0].far_view
         growth.set_layer(0)
         note="Growth   /   A to return"
-var alpha=0
+var alpha=2
 var piece
 var home=Vector3(.255,1.07,.355)
 var half=Vector3(.016,.018,.0425)
@@ -255,7 +255,7 @@ var inputs=[]
 var armed=false
 func wardrobe():
     for i in 2:people[i].dress(hair_id[i],alpha)
-    note=["Bare","Crop","Long","Curl"][hair_id[who]]+"  /  "+["Cutout","Hash","Blend"][alpha]
+    note=["Bare","Crop","Long","Curl"][hair_id[who]]+"  /  "+["Cutout","Dither","Blend"][alpha]
 func swap_limb(i):
     var old=people[i]
     var a=Actor.new()
@@ -461,7 +461,7 @@ func record(stage,n):
         await RenderingServer.frame_post_draw
         var picture=get_viewport().get_texture().get_image()
         var err=picture.save_jpg(folder.path_join("%04d.jpg"%rig_frame),.95)
-        if stage.begins_with("optic-") and picture.save_png(folder.path_join("%04d.png"%rig_frame))!=OK:push_error("PNG failed")
+        if (stage.begins_with("optic-") or stage.begins_with("reverse-")) and picture.save_png(folder.path_join("%04d.png"%rig_frame))!=OK:push_error("PNG failed")
         if err!=OK:push_error("capture failed")
         emit(event)
         rig_frame+=1
@@ -497,6 +497,9 @@ func groom_suite():
                 for j in 16:
                     orbit=-.024+.003*j
                     await record("optic-"+tag+"-"+str(mode),1)
+                orbit=0.
+                for a in people:a.hair.mesh=a.hair_mesh(style,bool(lod),true)
+                await record("reverse-"+tag+"-"+str(mode),2)
                 tap(KEY_U)
             orbit=0.
             for size in [-1,0,1]:
@@ -709,7 +712,7 @@ func bench():
     cam.h_offset=0
     cam.position=Vector3(0,1,5)
     cam.look_at(Vector3(0,1,0))
-    for name in ["near","short","long","hash","blend","far-bare","far","same4","mixed4","outside4","edit1"]:
+    for name in ["near","short","long","dither","blend","far-bare","far","same4","mixed4","outside4","edit1"]:
         status.text=name
         var crowd=name in ["same4","mixed4","outside4","edit1"]
         var count=8 if name=="outside4" else 4 if crowd else 1
@@ -722,7 +725,7 @@ func bench():
             a.show()
             a.far_view=name.begins_with("far")
             a.update_body({"Biceps":j*.12,"Fat":-.09*j,"Shoulders":.09*j} if diverse else {})
-            a.dress(0 if name in ["near","far-bare"] else 1 if name=="short" else 2,1 if name=="hash" else 2 if name=="blend" else 0)
+            a.dress(0 if name in ["near","far-bare"] else 1 if name=="short" else 2,1 if name=="dither" else 2 if name=="blend" else 0)
             a.position.x=(j-1.5)*1.13 if crowd and j<4 else (34+j if j>=4 else 0)
             active_set.append(a)
         FileAccess.open(folder.path_join("stage.txt"),FileAccess.WRITE).store_string(name)

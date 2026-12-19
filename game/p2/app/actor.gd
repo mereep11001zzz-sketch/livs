@@ -149,7 +149,7 @@ func fit_brows(lod):
         var region=[]
         for n in range(0,ix.size(),3):
             var q=pos[ix[n]]
-            if q.z>.025 and q.y>eye.y-.022 and q.y<eye.y+.087:
+            if q.z>.015 and q.y>eye.y-.033 and q.y<eye.y+.115:
                 region.append([ix[n],ix[n+1],ix[n+2]])
         brow_surfaces[lod]=region
     var vs=PackedVector3Array()
@@ -168,7 +168,7 @@ func fit_brows(lod):
                 var best=-1.
                 for ids in brow_surfaces[lod]:
                     var u=pos[ids[0]]
-                    if absf(u.x-x)>.043 or absf(u.y-y)>.038:continue
+                    if absf(u.x-x)>.066 or absf(u.y-y)>.061:continue
                     var point=Geometry3D.ray_intersects_triangle(ray,Vector3.FORWARD,u,pos[ids[1]],pos[ids[2]])
                     if point!=null:best=maxf(best,point.z)
                 if best<0:
@@ -438,7 +438,19 @@ static func fiber_texture():
 static func gloss(mode):
     if optics.has(mode):return optics[mode]
     var shader=Shader.new()
-    var coverage=["ALPHA_SCISSOR_THRESHOLD=0.37;","ALPHA_HASH_SCALE=1.0;",""][mode]
+    # 8x8 ordered coverage for the GL Compatibility path. Keep depth testing.
+    var ordered="""
+    ivec2 px=ivec2(FRAGCOORD.xy);
+    int rank=0;
+    for(int bit=0;bit<3;bit++){
+        int x=(px.x>>bit)&1;
+        int y=(px.y>>bit)&1;
+        rank=rank*4+2*(x^y)+y;
+    }
+    rank=(rank+int(COLOR.r*809.))%64;
+    ALPHA_SCISSOR_THRESHOLD=(float(rank)+.5)/64.;
+"""
+    var coverage=["ALPHA_SCISSOR_THRESHOLD=0.37;",ordered,""][mode]
     shader.code="""
 shader_type spatial;
 render_mode cull_disabled;
@@ -473,9 +485,9 @@ void light(){
     mat.set_shader_parameter("fibers",fiber_texture())
     optics[mode]=mat
     return mat
-func hair_mesh(style,low):
+func hair_mesh(style,low,reverse_order=false):
     var name_key=sex.left(1)+str(style)
-    var key=name_key+str(low)
+    var key=name_key+str(low)+str(reverse_order)
     if coiffures.has(key):return coiffures[key]
     var guides=FileAccess.get_file_as_bytes("res://"+name_key+".bin").to_vector3_array()
     var vert=PackedVector3Array()
@@ -530,6 +542,12 @@ func hair_mesh(style,low):
     var a=[]
     a.resize(Mesh.ARRAY_MAX)
     a[0]=vert;a[1]=normal;a[Mesh.ARRAY_TANGENT]=tangents
+    if reverse_order:
+        var swapped=PackedInt32Array()
+        swapped.resize(tris.size())
+        for j in range(0,tris.size(),3):
+            for k in 3:swapped[j+k]=tris[tris.size()-3-j+k]
+        tris=swapped
     a[Mesh.ARRAY_TEX_UV]=uv;a[Mesh.ARRAY_COLOR]=colors;a[Mesh.ARRAY_INDEX]=tris
     var mesh=ArrayMesh.new()
     var targets=[]
