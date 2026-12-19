@@ -35,3 +35,25 @@ $env:LIVS_P2_SUITE="groom"
 & $godot --path STAGE -s (Resolve-Path locks/preview.gd) --quit-after 900
 python groom/optics.py RUN/capture RUN
 ```
+
+## Windows P2.31の再試験
+
+- 実機は Core i9-10850K、GeForce RTX 2070 SUPER 8 GiB、1152×648、Compatibility、[4×MSAA](https://docs.godotengine.org/en/4.5/classes/class_viewport.html#enum-viewport-msaa)、VSync無効。Dの試験専用フォルダーに [P2.30](../evidence/locks30/groom-result.json) から5ファイルを一式で更新。原本5点と変換ファイル12点、EXEとリンクは同一。PCKと画面IDは更新。[事前](../evidence/coverage31/before.png)・[事後](../evidence/coverage31/after.png)の矢印とI字の描画も照合。本人が操作したかは未検証。
+- [前回の実行手順](README.md)でバージョンは P2.31、新規記録先は RUN31 に置換。画像と動画の対象ディレクトリは evidence/coverage31。再構成する場合は locks/collect.py、locks/replay.py、locks/audit.py の引数の末尾に `--coverage` を加える。提出内容の照合は `python locks/audit.py FFMPEG --coverage`、交差の再計算は `python locks/replay.py GODOT BAKE CHECK31 --coverage`。GodotとBlenderは前回と同版。試験中は一時プロファイルを使用。初期表示のFringeは保存番号3。0〜2の既存の方式を引き続き復元し、4以上の番号は拒否する。
+- 頭頂・輪郭・毛先までの静止比較はCutoutを維持し、逆順対照を含む4方式を挟んでから、首振りを新しいFringeで撮る。[動画の姿勢](../evidence/coverage31/groom-run.jsonl)と[交差の記録](../evidence/coverage31/replay.csv)は前回と同じ対応。最初の区間の接触を除き、毛幹と下地の対外皮交差0。毛束同士の前後関係や見た目の自然さを保証する値ではない。
+- [過程を含む検算](../evidence/coverage31/audit.log)。[測定ログ](../evidence/coverage31/bench-run.jsonl)と[条件別のメモリ](../evidence/coverage31/os.json)。各140区間、18条件。長髪のp95は1体でCutout 2.38、Dither 2.67、Blend 2.35、Fringe 2.91 ms。異体型4体ではCutout 7.12、Fringe 7.47 ms。カールのFringeは1体で近2.25、遠1.39、異体型4体7.27、画面外4体を加えて12.91 ms。変更試験は長髪のCutout。編集時間は1体の筋量23.05、体節再設定26.97 ms。最も遅いフレームは34.22 ms。いずれも今回の[事前予算](../PROTOCOL.md)内。試行間ばらつきがあるため細かい速度の順位は確定しない。
+### 描画順と初期表示
+
+| [実行版での6条件平均](../evidence/coverage31/optics.csv) | 輝度の二階差分 | 従来領域の欠落 | 逆順で輝度差12超 |
+|---|---:|---:|---:|
+| Cutout | 6.434 | 3.924% | 1.012% |
+| Dither | 5.798 | 4.673% | 0.777% |
+| Blend | 1.913 | 3.610% | 30.640% |
+| Fringe | 3.416 | 0.498% | 1.013% |
+
+| カール近景 | 通常順 | 逆順 |
+|---|---|---|
+| Blend | ![通常](../evidence/coverage31/frames/1333.png) | ![逆順](../evidence/coverage31/frames/1342.png) |
+| Fringe | ![通常](../evidence/coverage31/frames/1351.png) | ![逆順](../evidence/coverage31/frames/1360.png) |
+
+新規試験の初期値はFringe。Blendは視点の動きによる輝度変化が最も小さいが、三角面の順序で前髪やつむじの位置が違って見える。Fringeでは逆順でも前髪の流れを維持できる一方、毛先が太く、角度変化で輝度も動く。特に軽量版ではカールの折れと隙間が目立つ。事前の選定条件を通過したのは描画法の候補。髪の写実感、軽量化後の外観は引き続き未達。

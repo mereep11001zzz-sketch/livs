@@ -2,7 +2,11 @@
 from pathlib import Path
 import shutil,sys,json,itertools,subprocess,hashlib
 root=Path(__file__).resolve().parents[1]
-out=root/'evidence/locks30'
+current='--coverage' in sys.argv
+if current:sys.argv.remove('--coverage')
+version='P2.31' if current else 'P2.30'
+folder='coverage31' if current else 'locks30'
+out=root/'evidence'/folder
 runs=Path(sys.argv[1])
 body=runs/'body'
 suites={'groom':body/'groom','bench':body/'bench','full':runs/'full','restore':runs/'restore'}
@@ -36,5 +40,5 @@ def encode(output,sets):
  filt=''.join('[%d:v]'%j for j in range(len(sets)))+'concat=n=%d:v=1:a=0[out]'%len(sets)
  subprocess.run(cmd+['-filter_complex',filt,'-map','[out]','-an','-pix_fmt','yuv420p','-c:v','libx264','-threads','4','-crf','19','-movflags','+faststart',str(out/output)],check=True)
 encode('groom.mp4',['groom'])
-encode('P2.30.mp4',['full','restore'])
+encode(version+'.mp4',['full','restore'])
 (out/'media.sha256').write_text(''.join(f'{hashlib.sha256(f.read_bytes()).hexdigest()}  {f.relative_to(out).as_posix()}\n' for f in sorted(out.rglob('*')) if f.suffix in ['.jpg','.npz','.png','.mp4','.json','.jsonl','.txt','.csv']))

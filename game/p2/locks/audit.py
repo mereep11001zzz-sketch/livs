@@ -5,7 +5,11 @@ import json,hashlib,math,sys,subprocess,statistics
 from PIL import Image,ImageChops,ImageStat
 if not __debug__:raise RuntimeError('assertions required')
 root=Path(__file__).resolve().parents[1]
-ev=root/'evidence/locks30'
+current='--coverage' in sys.argv
+if current:sys.argv.remove('--coverage')
+version='P2.31' if current else 'P2.30'
+folder='coverage31' if current else 'locks30'
+ev=root/'evidence'/folder
 dist=root/'dist'
 def read(p):return json.loads(p.read_bytes())
 def digest(b):return dict(bytes=len(b),sha256=hashlib.sha256(b).hexdigest())
@@ -13,21 +17,26 @@ def get(s):
  events=[json.loads(l) for l in (ev/(s+'-run.jsonl')).read_bytes().splitlines()]
  assert events[-1]['event']=='escape'
  return events
-m=read(dist/'LIVS-P2.30-Win64.json')
-assert m['source']=='9fdb1898df26badd46dea1b392df4d9e200cb8d3'
+m=read(dist/f'LIVS-{version}-Win64.json')
+assert m['source']==('a2cba304a40db607596f3b0fad6d5024c6896a58' if current else '9fdb1898df26badd46dea1b392df4d9e200cb8d3')
 for f,r in m['masters'].items():assert digest((root/'master'/f).read_bytes())==r
-p=dist/'LIVS-P2.30-Win64.zip'
+p=dist/f'LIVS-{version}-Win64.zip'
 assert digest(p.read_bytes())==m['zip']
 with ZipFile(p) as z:
  assert not z.testzip() and sorted(z.namelist())==sorted(m['files'])
  for k,v in m['files'].items():assert digest(z.read(k))==v
 print('PASS masters, ZIP, contents',m['zip'])
-old=read(ev.parent/'shoulder29/shoulder-result.json')
+old=read(ev.parent/('locks30/groom-result.json' if current else 'shoulder29/shoulder-result.json'))
 
 
-prior=read(dist/'LIVS-P2.29-Win64.json')
-assert {k for k in m['baked'] if m['baked'][k]!=prior['baked'][k]}=={f'{s}{n}.bin' for s in 'MF' for n in (1,2,3)}
-assert {k for k in m['masters'] if m['masters'][k]!=prior['masters'][k]}=={'Hair.blend'}
+if current:
+ prior=read(dist/'LIVS-P2.30-Win64.json')
+ assert m['baked']==prior['baked'] and m['masters']==prior['masters']
+else:
+ prior=read(dist/'LIVS-P2.29-Win64.json')
+ assert {k for k in m['baked'] if m['baked'][k]!=prior['baked'][k]}=={f'{s}{n}.bin' for s in 'MF' for n in (1,2,3)}
+ assert {k for k in m['masters'] if m['masters'][k]!=prior['masters'][k]}=={'Hair.blend'}
+assert old['exe_sha256']==m['files']['LIVS.exe']['sha256']
 assert old['pck_sha256']!=m['files']['LIVS.pck']['sha256']
 pids={old['pid']}
 for s in ['groom','full','restore','bench']:
@@ -75,6 +84,7 @@ for i in range(2):
   assert mx<.002 and all(x['contact'][0][2]>0 for x in held)
   print('PASS measured hand faces','MF'[i],lod,held[0]['n'],held[-1]['n'],dropped['n'],'max gap mm',round(mx*1000,5))
 saved=read(ev/'full-saved.json')
+assert saved['alpha']==(3 if current else 2)
 assert stage('saved')[0]['grip']==2 and stage('saved')[0]['blink']>.5
 assert saved==last('saved')['config']==restart[0]['config']==restart[-1]['config']
 assert not restart[0]['grip'] and not restart[0]['blink'] and not any(restart[0]['pose'].values())
@@ -90,7 +100,7 @@ for row in get('bench'):
  assert abs(statistics.median(a)-row['median'])<1e-5 and sorted(a)[132]==row['p95'] and max(a)==row['max']
  assert v['matches']>0 and v['gpu']>0
  print(f"{k:11s}",*[f"{row[j]:6.2f}" for j in ['median','p95','max','edit']],*[f"{v[j]/2**20:8.2f}" for j in ['ram','gpu']])
-assert len(mem)==12
+assert len(mem)==(18 if current else 12)
 print('Budget exceptions', [r['name'] for r in get('bench') if r['event']=='bench' and (r['median']>16.67 or r['p95']>25 or r['max']>50 or mem[r['name']]['ram']>1536*2**20 or mem[r['name']]['gpu']>1024*2**20)])
 for r in f:
  if r['stage'] in ['squat-side','motion-C','motion-R','motion-T','carry'] and 'strain' in r['models'][r['config']['selected']]:
@@ -111,7 +121,7 @@ for i in range(2):
  assert last('rise-side')['models'][i]['strain']['knee'][2]>.99
  for k,l in [('motion-R','82'),('motion-W','87'),('motion-C','67'),('motion-T','84'),('close','72'),('jaw','74')]:
   assert max(r['pose'][l] for r in stage(k))>.99
-for n in range(3):
+for n in range(4 if current else 3):
  sweep=stage('sweep-'+str(n))
  assert len(sweep)==12 and all(abs(x['config']['orbit']-.018*j)<1e-5 and x['config']['alpha']==n for j,x in enumerate(sweep))
 print('PASS motion inputs, topology switch, hair controls and matching camera sweeps')
@@ -143,7 +153,7 @@ for style,lod in itertools.product([1,2,3],[0,1]):
   assert all(abs(m['swing'])<.02 for m in seq[-1]['models'])
   assert max(abs(x['turn']) for x in seq)>.62
   for v,w in zip(seq,motion(1,0,shape)):
-   assert v['config']['hair']==[style,style]
+   assert v['config']['hair']==[style,style] and v['config']['alpha']==(3 if current else 0)
    for j,model in enumerate(v['config']['models']):
     assert all(model.get(k,0)==shape for k in ['Skull','SkullDepth','Ear'])
     assert abs(v['models'][j]['swing']-w['models'][0]['swing'])<1e-5
@@ -163,7 +173,7 @@ for table in [root/'locks/e-0.csv',root/'locks/e-1.csv',ev/'replay.csv']:
     assert abs(float(r[k])-v)<.0001
  print('PASS',table.name,len(rows),'cases, max root mm',max(float(r['max_root_mm']) for r in rows),'binding pair range',min(int(r['binding_pairs']) for r in rows),max(int(r['binding_pairs']) for r in rows))
 opt=list(csv.DictReader((ev/'optics.csv').open()))
-assert len(opt)==18
+assert len(opt)==(24 if current else 18)
 files={name:sha for sha,name in [x.split('  ') for x in (ev/'png.sha256').read_text().splitlines()]}
 for o in opt:
  key='-'.join(o[k] for k in ['style','lod','mode'])
@@ -172,8 +182,13 @@ for o in opt:
  for n in [int(o['first'])+8,by_stage['reverse-'+key][-1]['n']]:
   image=ev/'frames'/f'{n:04d}.png'
   assert digest(image.read_bytes())['sha256']==files[image.name]
-for i in range(3):
+for i in range(4 if current else 3):
  print('Mode',i,'avg d2, missing%, reversed MAE',*[round(statistics.mean(float(o[k]) for o in opt if int(o['mode'])==i),4) for k in ['mean_abs_d2','vs_union_missing_pct','reversed_mae']])
+if current:
+ def avg(i,k):return statistics.mean(float(o[k]) for o in opt if int(o['mode'])==i)
+ for k in ('mean_abs_d2','absent_pct','reversed_pct_over_12'):
+  print(k,*[round(avg(i,k),4) for i in range(4)])
+ print('Fringe candidate criteria',avg(3,'reversed_pct_over_12')<=2 and avg(3,'absent_pct')<=5 and avg(3,'mean_abs_d2')<avg(0,'mean_abs_d2'))
 for p in ev.rglob('*'):
  if p.suffix in ('.jpg','.png'):
   with Image.open(p) as im:im.load()
@@ -193,7 +208,7 @@ def check_clip(video,count,lookup):
 lookup={n:title+'.jpg' for title,n in read(ev/'stills.json').items()}
 assert all(f[n]['stage'].replace('/','-')+'.jpg'==title for n,title in lookup.items())
 lookup[len(f)+17]='restore.jpg'
-check_clip(ev/'P2.30.mp4',len(f)+len(restart),lookup)
+check_clip(ev/(version+'.mp4'),len(f)+len(restart),lookup)
 lookup={n:title+'.jpg' for title,n in shots.items()}
 check_clip(ev/'groom.mp4',len(series),lookup)
 checked=0

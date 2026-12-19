@@ -15,11 +15,14 @@ p.add_argument('baked',type=Path)
 p.add_argument('output',type=Path)
 p.add_argument('--record',type=Path,help='Win64 groom run.jsonl, defaults to the submitted trace')
 p.add_argument('--blender',default='blender')
+p.add_argument('--coverage',action='store_true',help='use the P2.31 screen recording')
 args=p.parse_args()
+version='P2.31' if args.coverage else 'P2.30'
+folder_id='coverage31' if args.coverage else 'locks30'
 if not __debug__:raise RuntimeError('assertions required')
 root=Path(__file__).resolve().parents[1]
-manifest=json.loads((root/'dist/LIVS-P2.30-Win64.json').read_bytes())
-log=(args.record or (root/'evidence/locks30/groom-run.jsonl')).resolve()
+manifest=json.loads((root/f'dist/LIVS-{version}-Win64.json').read_bytes())
+log=(args.record or (root/f'evidence/{folder_id}/groom-run.jsonl')).resolve()
 assert log.is_file()
 exe=args.godot
 assert subprocess.check_output([exe,'--version']).strip().startswith(b'4.5.1.stable.official.f62fdbde1')
@@ -45,7 +48,7 @@ for label in ('base','chest','replay'):
  assert b'ERROR' not in result.stdout and result.stdout.count(b'captured')==4
  table=out/(label+'.csv')
  subprocess.run([args.blender,'--factory-startup','-b','-Y','--python-exit-code','1','--python',src/'intersect.py','--']+(['--replay'] if replay else [])+[folder,table],check=True)
- expected=[root/'locks/e-0.csv',root/'locks/e-1.csv',root/'evidence/locks30/replay.csv'][('base','chest','replay').index(label)]
+ expected=[root/'locks/e-0.csv',root/'locks/e-1.csv',root/f'evidence/{folder_id}/replay.csv'][('base','chest','replay').index(label)]
  rows=list(csv.DictReader(table.open()))
  assert len(rows)==(2592 if replay else 432)
  print(label,len(rows),'collision cases',sum(int(r['shaft_pairs'])+int(r['lining_pairs'])>0 for r in rows))
