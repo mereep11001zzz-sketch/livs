@@ -1,7 +1,7 @@
 extends Node3D
 
 const Actor=preload("res://actor.gd")
-const BUILD="P2.15"
+const BUILD="P2.16"
 const VIEWS=["FRONT","PROFILE","BACK","3/4","FACE","HAND","FEET","EAR","GRIP","CROWN","TORSO"]
 const LAYERS=["Surface","Bone","Muscle","Support"]
 var people=[]
@@ -14,6 +14,7 @@ var zoom=1.0
 var layer=0
 var ui=CanvasLayer.new()
 var panel
+var room_title
 var status
 var active
 var editor
@@ -95,7 +96,7 @@ func build_panel():
     box_ui(884,0,268,648,"101e2e")
     box_ui(884,0,1,648,"405668")
     box_ui(20,18,5,25,"69e5c1")
-    label(36,18,"L I V S    /    FIGURE ROOM",17)
+    room_title=label(36,18,"L I V S    /    FIGURE ROOM",17)
     box_ui(760,12,98,36,"101e2e")
     label(776,18,BUILD,17,"74e6c6")
     active=label(906,23,"",19,"75ebca")
@@ -112,12 +113,13 @@ func build_panel():
     action=label(906,619,"",14)
     for i in 2:labels.append(label(100+i*420,605,"",14,"b2cedb"))
 func layout():
+    room_title.visible=view!=10
     var angle=[0.0,PI*.5,PI,PI*.25,.08,1.42,.05,1.24,-.39,.23,0.][view]+orbit
     var span=[2.32,2.32,2.32,2.32,.62,.48,.66,.5,.53,.61,1.54][view]*zoom
     if pair and view<4:span*=1+.42*blend[KEY_R]
     if view==8 and grasp in [3,4]:span=1.76*zoom
     if view==8 and not grasp:span=2.44*zoom
-    var focus=[.91,.91,.91,.91,1.60,.9,.117,1.6,1.04,1.6,1.026][view]
+    var focus=[.91,.91,.91,.91,1.60,.9,.117,1.6,1.04,1.6,1.154][view]
     var focal=Vector3(0,focus,0)
     if view==8 and grasp:
         focal=Vector3(.255,.70 if grasp in [3,4] else 1.104,.355)
