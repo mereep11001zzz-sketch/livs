@@ -37,7 +37,7 @@
 | 近景 | ![接地](evidence/distal32/edit-lod0-squat.jpg) | ![M運搬](evidence/distal32/edit-M0-carry.jpg) | ![解放](evidence/distal32/edit-M0-release.jpg) |
 | 軽量 | ![接地](evidence/distal32/edit-lod1-squat.jpg) | ![F運搬](evidence/distal32/edit-F1-carry.jpg) | ![解放](evidence/distal32/edit-F1-release.jpg) |
 
-[検査・修正と再現手順](extremities/README.md)。旧版の軽量男性で最大3.02 mm浮いた後足を修正し、静止としゃがみで左右の後足・前足の高さを最大1.50 mm以内に収めた。歩行の荷重は未検証。[実機の手足](evidence/distal32/live.csv)は動画に合わせて延べ1,267体を検査。手・足それぞれの非隣接面の交差、手と小物の0.05 mmより深い貫通は0件。指の関節と手首の自然さには課題がある。旧版の手幅・指長・足幅・足先の数値は、新しい独立項目に適用するため見た目が変わる。
+[検査・修正と再現手順](extremities/README.md)。旧版の軽量男性で最大3.02 mm浮いた後足を修正し、静止としゃがみで左右の後足・前足の高さを最大1.50 mm以内に収めた。[歩行中の滑り](gait/README.md)は男性の近景で最大148.42 mm/フレームと推定され、歩行は未達。荷重は未検証。[実機の手足](evidence/distal32/live.csv)は動画に合わせて延べ1,267体を検査。手・足それぞれの非隣接面の交差、手と小物の0.05 mmより深い貫通は0件。指の関節と手首の自然さには課題がある。旧版の手幅・指長・足幅・足先の数値は、新しい独立項目に適用するため見た目が変わる。
 
 ## P2.31　髪型と髪の表現を比べる（旧版の記録）
 
@@ -229,7 +229,7 @@ ZIP内の全5ファイルを新規フォルダーへ展開し、`LIVS.exe` を�
 | H06 未達 | [胸郭・胸筋・乳房と腹部の10項目](thorax/README.md)、[断面の実測](thorax/sections.csv) | 2,130件の静止検査と88姿勢の挙上で選定部位の交差0。支持層の幅と位置は少し連動。実際の組織厚、全動作の検証は不足 |
 | H07 未達 | [頭蓋](evidence/views/Skull.jpg)、[頬](evidence/views/Cheek.jpg)、[顎](evidence/views/shape-Jaw.jpg)、[耳](evidence/views/shape-Ear.jpg)、[まぶた](evidence/views/Lid.jpg)、[眉](evidence/views/Brow.jpg)、[鼻](evidence/views/Nose.jpg)、[口](evidence/views/Lip.jpg) | 表情中も入力を維持。顔の変更は順次加算。[眉の形と位置](evidence/face14/h1726.jpg)を外皮から再計算。[まぶたと顎](face/README.md)を別操作。目の配置と横顔の自然さ、目の周囲の厚みに課題。最大幅の[表示余白](evidence/body16/ears.jpg)を修正 |
 | H08 部分合格 | [手と足の10項目](extremities/README.md)。掌の幅と厚み、指長・指腹・親指基部、足幅・甲・足先長と厚み・かかと | 支点と接触の追従、[別プロセスの復元](evidence/distal32/reload-result.json)、[追加8組](extremities/held-out.json)を検査。各指の独立調整、内部層と指関節の自然さは未達 |
-| H09 未達 | Posture と Asymmetry。左右の肩の高さと体幹角度を一時ポーズから分離 | 胸郭と手首は姿勢に追従。左右荷重移動と骨盤制御は不足 |
+| H09 未達 | Posture と Asymmetry。左右の肩の高さと体幹角度を一時ポーズから分離 | 胸郭と手首は姿勢に追従。[支持足の滑り](gait/previous.csv)、左右荷重移動と骨盤制御は未達 |
 | H10 未達 | [専用前腕](evidence/views/forearm.jpg)、[挙上・ひねり](evidence/views/forearm-raised.jpg)、[軽量](evidence/views/forearm-far.jpg) | 右手と指の骨を削除し前腕末端を新設。左手は保持。左手の[接触検査](extremities/32dv-samples.csv)は通過。専用形状の実機での把持・保存・日常動作の網羅は未検証 |
 
 [複合例](evidence/views/heldout.jpg)は造形時に使わなかった入力値の組合せ。調整後の再試験なので独立した被験者評価や未知データでの検証には数えない。
