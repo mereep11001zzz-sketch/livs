@@ -1,7 +1,7 @@
 extends Node3D
 
 const Actor=preload("res://actor.gd")
-const BUILD="P2.31"
+const BUILD="P2.32"
 const VIEWS=["FRONT","PROFILE","BACK","3/4","FACE","HAND","FEET","EAR","GRIP","CROWN","TORSO"]
 const LAYERS=["Surface","Bone","Muscle","Support"]
 var people=[]
@@ -31,7 +31,7 @@ var t=0.0
 var labels=[]
 var folder=OS.get_environment("LIVS_P2_CAPTURE")
 var capture=OS.get_environment("LIVS_P2_SUITE")
-var controls=["Height","HeadHeight","NeckLength","ThoraxLength","TrunkLength","PelvicHeight","UpperArm","Forearm","Femur","Shin","Shoulders","Pelvis","PelvisDepth","Wrist","Ankle","RibDepth","RibWidth","Biceps","Triceps","Flexors","Extensors","Deltoid","Pectoral","Lat","Abdominal","Glute","Quadriceps","NeckWidth","Fat","Distribution","ArmShare","Chest","ChestWidth","ChestHeight","ChestSet","ChestProfile","Waist","Skull","SkullDepth","Jaw","Cheek","Ear","Lid","Brow","Nose","Lip","Hand","Digits","FootWidth","Toes","Posture","Age","Asymmetry"]
+var controls=["Height","HeadHeight","NeckLength","ThoraxLength","TrunkLength","PelvicHeight","UpperArm","Forearm","Femur","Shin","Shoulders","Pelvis","PelvisDepth","Wrist","Ankle","RibDepth","RibWidth","Biceps","Triceps","Flexors","Extensors","Deltoid","Pectoral","Lat","Abdominal","Glute","Quadriceps","NeckWidth","Fat","Distribution","ArmShare","Chest","ChestWidth","ChestHeight","ChestSet","ChestProfile","Waist","Skull","SkullDepth","Jaw","Cheek","Ear","Lid","Brow","Nose","Lip","Hand","PalmDepth","Digits","FingerPad","Thenar","FootWidth","Instep","Toes","ToePad","Heel","Posture","Age","Asymmetry"]
 var param=0
 var modes={}
 var blend={}
@@ -133,7 +133,8 @@ func build_panel():
             y+=3
         label(906,y,line,14 if not heading else 13,"76dfc5" if heading else "d3e0ea")
         y+=25
-    editor=label(906,539,"",15,"ffca83")
+    label(906,519,"1  Hand edit     2  Foot edit",13,"75ebca")
+    editor=label(906,542,"",15,"ffca83")
     action=label(906,619,"",14)
     for i in 2:labels.append(label(100+i*420,605,"",14,"b2cedb"))
 func layout():
@@ -196,6 +197,10 @@ func layout():
         action.text="Z  "+mode+"     F  Bones"
         if joint.enabled:joint.layout(self)
         return
+    if view==6 and people[who].measure_feet:
+        var h=people[who].region_height
+        action.text="L   Heel %.1f    Ball %.1f mm"%[h[2]*1000,h[3]*1000]
+        return
     action.text="Sole   %+.1f    %+.1f mm"%[people[who].support[0]*1000,people[who].support[1]*1000]
 func command(k):
     if k==KEY_S and not adult and not people[0].special and not people[1].special:
@@ -208,7 +213,7 @@ func command(k):
         if k==KEY_M:
             shoulder.edges=not shoulder.edges
             return
-        if k in [KEY_F1,KEY_F2,KEY_F3,KEY_F4,KEY_F5,KEY_F6,KEY_F7,KEY_F8,KEY_F9,KEY_F,KEY_Z,KEY_A,KEY_D,KEY_X,KEY_G,KEY_E,KEY_F11,KEY_O]:shoulder.hide()
+        if k in [KEY_1,KEY_2,KEY_F1,KEY_F2,KEY_F3,KEY_F4,KEY_F5,KEY_F6,KEY_F7,KEY_F8,KEY_F9,KEY_F,KEY_Z,KEY_A,KEY_D,KEY_X,KEY_G,KEY_E,KEY_F11,KEY_O]:shoulder.hide()
         if k in [KEY_TAB,KEY_N]:shoulder.series.clear()
     if joint.enabled and k==KEY_L:
         joint.tissue(self)
@@ -260,6 +265,14 @@ func command(k):
     elif grasp>0 and k not in [KEY_G,KEY_K,KEY_F5,KEY_F10,KEY_F11,KEY_B,KEY_J,KEY_N,KEY_SPACE,KEY_F12]:return
     elif k==KEY_TAB:who=1-who
     elif k==KEY_V:pair=not pair
+    elif k in [KEY_1,KEY_2]:
+        var hands=k==KEY_1
+        view=5 if hands else 6
+        param=controls.find("Hand" if hands else "FootWidth")
+        orbit=0. if hands else 1.43
+        zoom=.86 if hands else 1.06
+        note="Rest   /   [ ] select" if hands else "Heel + ball    /    left foot"
+
     elif k>=KEY_F1 and k<=KEY_F9:
         if grasp:
             elbow_view=false
@@ -315,6 +328,7 @@ func _process(dt):
     for a in people:
         if grasp and a==people[who]:continue
         if not pair and a!=people[who] and not a.support.is_empty():continue
+        a.measure_feet=view==6 or capture=="extremities"
         a.pose(blend[KEY_W]*sin(t*6),blend[KEY_C],blend[KEY_R],blend[KEY_T],blend[KEY_H],sin(PI*blink/.46),blend[KEY_J],blend[KEY_Q]*sin(t*5)*.63)
     if grasp:
         grip_step(dt)
@@ -550,6 +564,7 @@ func drag():
         Input.parse_input_event(b)
     Input.flush_buffered_events()
 func triple(q):return [q.x,q.y,q.z]
+var distal=preload("res://extremities.gd").new()
 func record(stage,n):
     for i in n:
         await RenderingServer.frame_pre_draw
@@ -573,6 +588,7 @@ func record(stage,n):
             var mu=.015 if slippery else .45
             event.pinch={"area_mm2":hand_model.patch,"depth_mm":hand_model.compression,"mu":mu,"limit_n":hand_model.friction_capacity(mu),"required_n":WEIGHT_N,"press":hand_model.pressure,"stroke":grab_t,"carry":hold_t}
             event.points=[triple(contacts[2][0]),triple(contacts[2][1])]
+        if capture=="extremities":distal.capture(self,event)
         if capture=="wrist" and grasp:preload("res://wrist.gd").capture(self,event,i==n-1)
         if capture=="face" or (capture=="full" and stage in ["blink","jaw","saved"]) or capture=="restore":
             for j in 2:
@@ -676,7 +692,8 @@ func groom_suite():
     await record("shoulder-check",30)
 func run_suite():
     await get_tree().process_frame
-    if capture=="shoulder":await preload("res://shoulder_run.gd").sample(self)
+    if capture=="extremities":await distal.sample(self)
+    elif capture=="shoulder":await preload("res://shoulder_run.gd").sample(self)
     elif capture=="joint":await preload("res://joint.gd").sample(self)
     elif capture=="arm":await preload("res://arm_run.gd").sample(self)
     elif capture=="wrist":await preload("res://wrist.gd").sample(self)

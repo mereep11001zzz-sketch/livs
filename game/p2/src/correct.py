@@ -106,13 +106,28 @@ def fix(path):
   keys=json.loads(fetch(False))
   assert 'Raise' not in keys
   names=['Blink','HalfBlink','Chest','ChestWidth','ChestSet','ChestHeight','ChestProfile','Pectoral','Abdominal','Waist','RibWidth','RibDepth','DepotArm','DepotBelly','DepotThigh','Biceps','Quadriceps']
-  names+=[k for k in ('Triceps','Flexors','Extensors') if k in keys]
+  names+=[k for k in ('Triceps','Flexors','Extensors','Hand','PalmDepth','Digits','FingerPad','Thenar','FootWidth','Instep','Toes','ToePad','Heel','HeelSeat') if k in keys]
   send(json.dumps(keys+[k+'Normal' for k in names]+['Raise','Squat']).encode())
   normals={}
   deltas={}
+  foot={}
+  if 'HeelSeat' in keys:
+   from extremities import foot_fields
+   axis=next(np.array(p)*1000 for n,parent,p in meta["bones"] if n=="FootL")
+   def sample(v):return foot_fields(v*1000,path.stem[0],axis[1],axis[0])
+   initial=sample(old)
+   for key,q in sample(pos).items():foot[key]=(q-initial[key])*.001
   for k in keys:
-   ii=np.frombuffer(fetch(),'<i')
-   offsets=np.frombuffer(fetch(),'<f').reshape(-1,3)
+   ii=np.frombuffer(fetch(False),'<i')
+   offsets=np.frombuffer(fetch(False),'<f').reshape(-1,3)
+   if k in foot:
+    # Correct the smooth field on the final untangled surface. Authored
+    # edits beyond that field are retained, including on the reduced LOD.
+    q=foot[k]
+    q[ii]+=offsets
+    ii=np.flatnonzero(np.linalg.norm(q,axis=1)>1.e-6)
+    offsets=q[ii].astype('<f')
+   send(ii.astype('<i').tobytes());send(offsets.tobytes())
    deltas[k]=(ii,offsets)
    if k not in names:continue
    shaped=pos.copy();shaped[ii]+=offsets

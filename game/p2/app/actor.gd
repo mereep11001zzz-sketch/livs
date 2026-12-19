@@ -56,6 +56,17 @@ static func load_data(tag):
         var keys={}
         for k in info(f):
             keys[k]=[bytes(f).to_int32_array(),bytes(f).to_vector3_array()]
+        # Bind the plantar correction once. Edited shapes use the seated
+        # neutral heel as their reference, in both LODs.
+        if keys.has("HeelSeat"):
+            var seat=keys.HeelSeat
+            for j in seat[0].size():ar[0][seat[0][j]]+=seat[1][j]
+            var dn=keys.HeelSeatNormal
+            for j in dn[0].size():
+                var id=dn[0][j]
+                ar[1][id]=(ar[1][id]+dn[1][j]).normalized()
+            keys.erase("HeelSeat")
+            keys.erase("HeelSeatNormal")
         if keys.has("Pigment"):preload("res://expression.gd").tint(ar,keys.Pigment)
         data.append([ar,keys])
     assert(f.get_position()==f.get_length())
@@ -359,14 +370,22 @@ func transforms():
         t.origin-=t.basis*rest[rig.get_bone_name(k)]
         arr.append(t)
     return arr
+var measure_feet=false
+var region_height=[0.,0.,0.,0.]
 func place():
     var low=[9.0,9.0]
+    var split=[9.,9.,9.,9.]
     var tr=transforms()
     for j in soles[int(far_view)]:
         var v=deform(j,tr)
         var i=int(v.x>0)
         low[i]=minf(low[i],v.y)
+        if measure_feet:
+            var k=i*2+int(orig[int(far_view)][j].z>.040)
+            split[k]=minf(split[k],v.y)
     position.y=-minf(low[0],low[1])*scale.y
+    if measure_feet:
+        for j in 4:region_height[j]=split[j]*scale.y+position.y
     support=[low[0]*scale.y+position.y,low[1]*scale.y+position.y]
 func aim(n,next,target):
     var k=rig.find_bone(n)
@@ -382,7 +401,7 @@ func reach(wrist,amount,clearance):
     var u=(b*b+dist*dist-c*c)/(2*dist)
     var q=pinch_rotations(0)[0]
     # The hand direction sets a pole on the circle of reachable elbow positions.
-    var palm=q*((rest.Digit2L-rest.HandL)*hand_scale()).normalized()
+    var palm=q*(rest.Digit2L-rest.HandL).normalized()
     # While clearing the object keep the elbow behind the wrist. During
     # descent move toward the pole that reduces the forearm/palm angle.
     var pole=(-palm).lerp(Vector3(1,-.55,-.68),.14+.8*clearance)
@@ -427,8 +446,6 @@ func pose(walk,bend,up,twist,close,blink,jaw,turn,wrist=null,reaching=0.0,cleara
     for side in ["L","R"]:
         var d=1 if side=="L" else -1
         translate_joint("Arm"+side,Vector3(0,d*.019*val("Asymmetry"),0))
-        resize_joint("Foot"+side,Vector3(1+.16*val("FootWidth"),1,1+.14*val("Toes")))
-        if not sex.ends_with("X") or side=="L":resize_joint("Hand"+side,Vector3(1+.13*val("Hand"),1+.09*val("Digits"),1+.11*val("Hand")))
         var stride=walk*d
         rotate_joint("Thigh"+side,Vector3.RIGHT,-.45*stride-.78*bend)
         rotate_joint("Shin"+side,Vector3.RIGHT,maxf(0,-stride)*.39+1.48*bend)
@@ -444,8 +461,13 @@ func pose(walk,bend,up,twist,close,blink,jaw,turn,wrist=null,reaching=0.0,cleara
         rig.set_bone_pose_rotation(rig.find_bone("Digit0"+side),roll(-.71*d*close,-.30*close,-.25*d*close))
         rotate_joint("Tip0"+side,Vector3.RIGHT,-.32*close)
         for j in range(1,5):
-            rotate_joint("Digit"+str(j)+side,Vector3.BACK,-d*close*curl)
-            rotate_joint("Tip"+str(j)+side,Vector3.BACK,-d*close*(curl+.06))
+            var flex=Quaternion(Vector3.BACK,-d*close*curl)
+            # A small radial deviation keeps the index pad clear of the middle finger.
+            if j==1 and sex.begins_with("M"):flex=Quaternion(Vector3.RIGHT,-.036*close)*flex
+            rig.set_bone_pose_rotation(rig.find_bone("Digit"+str(j)+side),flex)
+            var distal=curl+.06
+            if j==4 and sex.begins_with("M"):distal*=.80
+            rotate_joint("Tip"+str(j)+side,Vector3.BACK,-d*close*distal)
     pressure=0.
     elbow_amount=Vector2.ZERO
     if wrist!=null:
@@ -909,8 +931,6 @@ var opposition_ok=false
 
 func roll(y,x,z):
     return Quaternion(Vector3.BACK,z)*Quaternion(Vector3.RIGHT,x)*Quaternion(Vector3.UP,y)
-func hand_scale():
-    return Vector3(1+.13*val("Hand"),1+.09*val("Digits"),1+.11*val("Hand"))
 func pinch_rotations(opening):
     var u=pinch_pose
     # Yaw the palm toward the line of approach. Counter-rotate at the two
@@ -929,7 +949,7 @@ func pinch_rotations(opening):
     return out
 func palm_poses():
     var rotations=pinch_rotations(0.)
-    var wrist=Basis(rotations[0])*Basis.from_scale(hand_scale())
+    var wrist=Basis(rotations[0])
     var out={rig.find_bone("HandL"):Transform3D(wrist,-(wrist*rest.HandL))}
     for i in 2:
         var parent=out[rig.find_bone("HandL")]
@@ -955,6 +975,13 @@ var tips=[[[],[]],[[],[]]]
 func pinch_fit():
     pinch_pose=meta.pinch.angles.duplicate()
     var seed=pinch_pose.duplicate()
+    # Refit the two pad landmarks on the edited near mesh. The protected
+    # contact vertices are shared with the far mesh.
+    var landmarks=[]
+    for patch_ids in [[5425,4994,5568,4951,5552],[5353,5497,5592,5594,5482,5153]]:
+        var point=Vector3.ZERO
+        for j in patch_ids:point+=orig[0][j]
+        landmarks.append(point/float(patch_ids.size()))
     var lo=-.34
     var hi=.34
     for step in 15:
@@ -966,7 +993,7 @@ func pinch_fit():
         var center=Vector3.ZERO
         for i in 2:
             var tip=fk[rig.find_bone("Tip"+str(i)+"L")]
-            center+=tip*(vec(meta.pinch.anchors[i])+rest.HandL)*.5
+            center+=tip*landmarks[i]*.5
             for j in tips[0][i]:
                 var point=palm_vertex(0,j,fk)*orig[0][j]
                 support_x[i]=minf(support_x[i],point.x*(1-2*i))
@@ -985,7 +1012,12 @@ func pressure_key(lod,ar,am,bs):
             var tr=palm_vertex(lod,j,fk)
             var p=tr*verts[j]+wrist_offset
             var depth=.016-sign_x*p.x
-            if depth<=0 or absf(p.y*scale.y)>.018 or absf(p.z)>.0425:continue
+            # A face can intersect an edge even with a vertex just outside
+            # the contact rectangle. Fade compression across its outer ring.
+            if depth<=0:continue
+            depth*=1.-smoothstep(.021,.028,absf(p.y*scale.y))
+            depth*=1.-smoothstep(.045,.052,absf(p.z))
+            if depth<=0:continue
             var shift=tr.basis.inverse()*Vector3(sign_x*depth,0,0)
             compression[i]=maxf(compression[i],depth*1000)
             pressed[lod][j]=shift

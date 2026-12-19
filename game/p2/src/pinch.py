@@ -59,6 +59,10 @@ def digit_weights(s,p,tri,thumb,ff):
  for it in range(6):
   avg=np.column_stack([np.bincount(a,weights=v[b],minlength=len(ind))/count for v in w.T])
   w+=.77*lam*(avg-w)
+ # Ease the transition at the thenar crease before the thumb opposes.
+ depth=-y[ind]
+ fade=smooth((depth-(28 if male else 17))/(47 if male else 40))
+ w[:,0]*=(.78+.22*fade) if male else (.48+.52*fade)
  w[:,1::2]=np.minimum(w[:,1::2],w[:,::2])
  return ind,w
 

@@ -15,6 +15,22 @@ def write(x,typ='f'):
 def meta(d):
  b=json.dumps(d,separators=(',',':')).encode()
  file.write(struct.pack('<I',len(b)));file.write(b)
+def thenar(tri,choices):
+ # Split each crease quad across the same diagonal at both resolutions.
+ # Preserve winding and all other vertex data including opposition weights.
+ for quad in choices:
+  vertices=set(quad)
+  a,b=quad[:2]
+  selected=[i for i,face in enumerate(tri) if all(v in vertices for v in face)]
+  assert len(selected)==2 and len(set(tri[selected[0]])|set(tri[selected[1]]))==4
+  s,t=selected
+  if a in tri[s] and b in tri[s]:continue
+  edges=[(v,f[(i+1)%3]) for f in (tri[s],tri[t]) for i,v in enumerate(f)]
+  loop={i:j for i,j in edges if (j,i) not in edges}
+  assert loop[loop[a]]==b
+  tri[s]=[a,loop[a],b]
+  tri[t]=[b,loop[b],a]
+ return tri
 def emit(o,small=False):
  src=o.data
  mapping=np.arange(len(src.vertices))
@@ -88,7 +104,12 @@ def emit(o,small=False):
   bones.append([i for w,i in gs]+[0]*(4-len(gs)))
   weights.append([w/a for w,i in gs]+[0.]*(4-len(gs)))
  write(bones,'i');write(weights)
- write([list(t.vertices)[::-1] for t in mesh.loop_triangles],'i')
+ triangles=[list(t.vertices)[::-1] for t in mesh.loop_triangles]
+ if "thenar_diagonals" in o:
+  inverse=dict(zip(mapping,range(len(mapping))))
+  choices=[[inverse[j] for j in face] for face in json.loads(o["thenar_diagonals"])]
+  thenar(triangles,choices)
+ write(triangles,'i')
  keys=list(src.shape_keys.key_blocks)[1:] if src.shape_keys else []
  keys=[k for k in keys if k.name!="Open"] # Blender preview only. The runtime hinge drives the jaw.
  face=not growth and o.name.startswith('Skin')
@@ -102,6 +123,13 @@ def emit(o,small=False):
    model=Blueprint(sex)
    before=model.fields(np.array([v.co[:] for v in src.vertices])*1000)
    after=model.fields(np.array([v.co[:] for v in mesh.vertices])*1000)
+   if src.shape_keys.key_blocks.get("HeelSeat"):
+    from extremities import foot_fields,game
+    foot=game(arm.data.bones['FootL'].head_local)
+    def distal(v):
+     return {k:q[:,[0,2,1]]*[1,-1,1] for k,q in foot_fields(game([x.co[:] for x in v]),sex,foot[1],foot[0]).items()}
+    before.update(distal(src.vertices))
+    after.update(distal(mesh.vertices))
    for name,field in after.items():
     q=(field-before[name][mapping])*.001
     correction[name]=q[:,[0,2,1]]*[1,1,-1]
