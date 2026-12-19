@@ -49,6 +49,15 @@ class Trial(Knee):
    inv=np.linalg.inv(upper[:3])
    mirror=np.array([d,1,1])
    capR=(cap[:3]@inv)*mirror*mirror[:,None]
+   # Compare the entire relative rotation, not the sagittal projection.
+   skew=(r-r.T)*.5
+   sine=np.linalg.norm(skew)/np.sqrt(2)
+   cosine=(np.trace(r)-1.)*.5
+   u=np.arctan2(sine,cosine)*.66
+   axis=skew/max(sine,1e-12)
+   target=np.eye(3)+np.sin(u)*axis+(1.-np.cos(u))*(axis@axis)
+   residual=np.linalg.norm(target-capR)
+   assert residual<.0001,(e['n'],side,residual)
    pat=rest['Patella'+side]
    center=pat@cap[:3]+cap[3]
    flex=np.arctan2(capR[1,2],capR[1,1])
@@ -77,9 +86,9 @@ class Trial(Knee):
    issues=set(hits+['+'.join(pair)for pair in pairs])
    if not inside:issues.add('outside')
    if count:issues.add('fold')
-   yield [e['n'],e['subject'],side,e['stage'],*np.round([np.degrees(angle),np.degrees(flex),*rel,error,length,diff,attach,depth],5),int(inside),len(pairs),len(hits),count,' '.join(sorted(issues))]
+   yield [e['n'],e['subject'],side,e['stage'],*np.round([np.degrees(angle),np.degrees(flex),*rel,error,length,diff,attach,depth],5),round(residual,9),int(inside),len(pairs),len(hits),count,' '.join(sorted(issues))]
 
-HEADER='n subject side stage knee_deg cap_deg lateral up forward joint_error tether_mm tether_error attachment_mm cap_vertex_gap inside internal skin fold issue'.split()
+HEADER='n subject side stage knee_deg cap_deg lateral up forward joint_error tether_mm tether_error attachment_mm cap_vertex_gap rotation_error inside internal skin fold issue'.split()
 def probe(stage,folder,dest):
  bodies={s:Trial(stage,s)for s in 'MF'}
  with dest.open('w',newline='') as f:

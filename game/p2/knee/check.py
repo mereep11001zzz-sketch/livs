@@ -1,0 +1,61 @@
+"""Repeat the archived knee and gait controls in an isolated folder.
+Run from any directory. Source files and game profiles are never written.
+"""
+from pathlib import Path
+import argparse,subprocess,hashlib,shutil,json,os,tempfile,sys
+import concurrent.futures as cf
+
+here=Path(__file__).resolve().parent
+root=here.parent
+ev=root/'evidence/knee38'
+def digest(path):return hashlib.sha256(path.read_bytes()).hexdigest()
+def verify(args):
+ manifest=json.loads((root/'dist/LIVS-P2.38a-Win64.json').read_bytes())
+ for name,entry in manifest['baked'].items():
+  assert digest(args.stage/name)==entry['sha256'],name
+ with tempfile.TemporaryDirectory()as tmp:
+  base=Path(tmp)
+  stage=base/'app'
+  shutil.copytree(root/'app',stage,ignore=shutil.ignore_patterns('*.bin','.godot','*.uid','*.import'))
+  for name in manifest['baked']:shutil.copyfile(args.stage/name,stage/name)
+  env=os.environ.copy()
+  for k in ['LIVS_P2_SUITE','LIVS_P2_CAPTURE','KNEE_SEED']:env.pop(k,None)
+  env['PYTHONDONTWRITEBYTECODE']='1'
+  def run(cmd,**kw):
+   result=subprocess.run(list(map(str,cmd)),stdout=subprocess.PIPE,stderr=subprocess.STDOUT,env=dict(env,**kw))
+   if result.returncode or b'ERROR:' in result.stdout:raise RuntimeError(result.stdout.decode('utf8','replace'))
+   return result.stdout
+  assert run([args.godot,'--version']).decode().strip()==manifest['godot']
+  def job(label):
+   out=base/(label+'.csv')
+   source=base/label
+   source.mkdir()
+   script=here/'replay.py'
+   godot=[args.godot,'--headless','--path',stage]
+   params=[stage,source,out]
+   if label in ['live','foot']:
+    n='knee' if label=='live' else 'foot'
+    if n=='foot':script=root/'toes/replay.py'
+    params=[stage,ev/(n+'-run.jsonl'),ev/(n+'.npz'),out]
+   elif label.startswith('stride-'):
+    script=root/'toes/gait.py'
+    run(godot+['-s',root/'gait/sample.gd'],LIVS_GAIT=str(source),LIVS_GAIT_EXTRA=label[7:])
+   else:
+    g='probe' if label=='pose' else 'bounds'
+    run(godot+['--fixed-fps','30','-s',here/(g+'.gd'),'--quit-after','150'],KNEE_PROBE=str(source),KNEE_SEED=manifest['source'] if label=='extra' else '')
+   run([args.blender,'--factory-startup','-b','-Y','--python-exit-code','1','--python',script,'--',*params])
+   assert out.read_bytes().replace(b'\r\n',b'\n')==(ev/out.name).read_bytes().replace(b'\r\n',b'\n'),label
+   return 'MATCH '+out.name+' '+digest(out)
+  jobs=['live','foot','pose','edge','extra']
+  if args.gait:jobs+=['stride-'+k for k in ['timing','base','variant','bounds','bend']]
+  with cf.ThreadPoolExecutor(args.jobs)as pool:
+   for result in pool.map(job,jobs):print(result,flush=True)
+if __name__=='__main__':
+ if not __debug__:raise RuntimeError("assertions required")
+ p=argparse.ArgumentParser()
+ p.add_argument('stage',type=Path)
+ p.add_argument('--godot',required=True)
+ p.add_argument('--blender',default='blender')
+ p.add_argument('--jobs',type=int,default=1)
+ p.add_argument('--gait',action='store_true')
+ verify(p.parse_args())

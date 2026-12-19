@@ -72,6 +72,28 @@ def compute(meta,rest,bone,w,faces,bend=False):
   q+=.00085*(posed-q)
  q[sel]=untangle(q,faces)[sel]
  correction=np.linalg.solve(R,(q-posed)[:,:,None])[:,:,0]
+ if bend and 'knee' in meta:
+  from knee_form import sleeve,smooth
+  pivot=np.array(bones[mapping['ShinL']][2])
+  local=(rest-pivot)*1000
+  coverage,_=sleeve(local)
+  correction*=1.-coverage[:,None]
+  y,z=local.T[1:]
+  correction[:,2]+=.006*smooth(-105,-46,y)*smooth(52,8,y)*smooth(-2,25,z)
+  # Constrain the second projection to the protected volume instead of
+  # collapsing the extensor path to minimize edge strain.
+  start=posed+(R@correction[:,:,None])[:,:,0]
+  q=start.copy()
+  free=smooth(148,88,abs(y))
+  limit=.0038*free*(1.-.5*smooth(4,25,z))
+  for it in range(48):
+   delta=q[a]-q[b]
+   diff=(length/np.maximum(norms(),1.e-8)-1)*ratio
+   for axis in range(3):
+    q[:,axis]+=1.25*np.bincount(a,weights=diff*delta[:,axis],minlength=len(q))/counts
+   gap=q-start
+   q=start+gap*np.minimum(.985,limit/np.maximum(np.linalg.norm(gap,axis=1),1.e-10))[:,None]
+  correction+=np.linalg.solve(R,(q-start)[:,:,None])[:,:,0]
  assert np.isfinite(correction).all() and abs(correction).max()<.15
  print('edge ratios 05 95 99',before,describe(),'peak offset',round(np.linalg.norm(correction,axis=1).max(),4))
  return correction
@@ -144,15 +166,6 @@ def fix(path):
    send(mask.astype('<i').tobytes());send(normals[k][mask].astype('<f').tobytes())
   for bend in [False,True]:
    result=compute(meta,pos,bone,w,faces,bend)
-   if bend and "knee" in meta:
-    from knee_form import sleeve,smooth
-    pivot=next(np.array(q)for n,_,q in meta['bones']if n=='ShinL')
-    coverage,_=sleeve((pos-pivot)*1000)
-    result*=1.-coverage[:,None]
-    # Restore prepatellar volume lost in linear bending. Keep the posterior
-    # crease, the sides of the calf and the proximal thigh independent.
-    y,z=((pos-pivot)*1000).T[1:]
-    result[:,2]+=.006*smooth(-105,-46,y)*smooth(52,8,y)*smooth(-2,25,z)
    idx=np.flatnonzero(np.linalg.norm(result,axis=1)>1.e-6)
    send(idx.astype('<i').tobytes());send(result[idx].astype('<f').tobytes())
  out.write(src.read())
