@@ -1,5 +1,6 @@
 extends Node3D
 
+var toes=preload("res://toe_roll.gd").new()
 var rig=Skeleton3D.new()
 var meshes=[]
 var meta
@@ -257,6 +258,7 @@ func profile_height(y):
     var u=inverse_lerp(standard.Ribs.y,standard.ArmL.y+.008,y)
     return lerpf(rest.Ribs.y,rest.ArmL.y+.008,u)
 func update_body(values):
+    toes.tables.clear()
     options=values.duplicate()
     rebind()
     # Use the measured maximum forward excursion inside the long-hair corridor.
@@ -329,6 +331,7 @@ func update_body(values):
                 morph[1]=expression.normals(normal,src[1][name_key+"Normal"])
                 am.add_blend_shape(name_key)
                 bs.append(morph)
+            if rest.has("Toe1L"):toes.attach(self,i,am,bs,verts,normal)
         am.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,ar,bs)
         meshes[i].mesh=am
     if sex=='Growth':
@@ -350,6 +353,8 @@ var gait=0.
 func deform(j,trans):
     var a=int(far_view)
     var v=orig[a][j]
+    var side=int(v.x<0.)
+    if toes.amount[side]>0. and toes.pads[a][side].has(j):v+=toes.amount[side]*toes.pads[a][side][j]
     if expression.deltas[a].has(j):v+=expression.at(a,j)
     if pressure>0 and pressed[a].has(j):v+=pressure*pressed[a][j]
     if lifted>0. and corr[a].has(j):v+=lifted*corr[a][j]
@@ -491,6 +496,9 @@ func pose(walk,bend,up,twist,close,blink,jaw,turn,wrist=null,reaching=0.0,cleara
             var distal=curl+.06
             if j==4 and sex.begins_with("M"):distal*=.80
             rotate_joint("Tip"+str(j)+side,Vector3.BACK,-d*close*distal)
+    toes.peak=[0.,0.]
+    if rest.has("Toe1L") and (toes.lift>0. or toes.curl>0.):
+        for d in [1,-1]:toes.joints(self,"L" if d==1 else "R",d,0.)
     if stepper!=null and wrist==null:stepper.apply(self,bend)
     pressure=0.
     elbow_amount=Vector2.ZERO
@@ -533,6 +541,10 @@ func pose(walk,bend,up,twist,close,blink,jaw,turn,wrist=null,reaching=0.0,cleara
             else:
                 advance=smoothstep(.30,.67,shoulder_angle)*(1.-smoothstep(.04,.65,phase))
         body.set_blend_shape_value(9,advance)
+        if rest.has("Toe1L"):
+            for j in 2:
+                toes.amount[j]=rad_to_deg(toes.peak[j])/toes.MAX_ANGLE
+                body.set_blend_shape_value(10+j,toes.amount[j])
         if not special:
             slide_weights=[up,maxf(0.,gait),maxf(0.,-gait),elbow_amount.x,elbow_amount.y,minf(1.,elbow_amount.x+elbow_amount.y)]
             if layer>=2:
@@ -544,6 +556,8 @@ func pose(walk,bend,up,twist,close,blink,jaw,turn,wrist=null,reaching=0.0,cleara
             meshes[4].set_blend_shape_value(3,maxf(0.,gait))
             meshes[4].set_blend_shape_value(4,maxf(0.,-gait))
             meshes[4].set_blend_shape_value(5,advance)
+            if rest.has("Toe1L"):
+                for j in 2:meshes[4].set_blend_shape_value(6+j,toes.amount[j])
     follow(turn)
     face_root.transform=pivot("Head")
     if sex!="Growth":
@@ -659,6 +673,7 @@ func ensure_tissues():
                 shape[1]=ar[1]
                 m.add_blend_shape(["Lift","Reach","Carry","WalkLeft","WalkRight","Advance"][key])
                 shapes.append(shape)
+            if rest.has("Toe1L"):toes.compress(self,m,shapes,verts,ar[1])
             m.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,ar,shapes)
         meshes[i].mesh=m
 # Collect local edge-length ratios on the actual skin after bone deformation.
@@ -1219,6 +1234,7 @@ void fragment(){
     ankle_cut.set_shader_parameter("tint",body.material_override.albedo_color)
     return ankle_cut
 func sole_detail(enabled):
+    if DisplayServer.get_name()=="headless":return
     if not enabled:
         if not sole_nodes.is_empty():
             for node in sole_nodes.values():node.queue_free()

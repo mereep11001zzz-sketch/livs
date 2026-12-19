@@ -39,6 +39,10 @@ def emit(o,small=False):
   proxy=bpy.data.objects.new('test',src);bpy.context.scene.collection.objects.link(proxy)
   mod=proxy.modifiers.new('Budget','DECIMATE');mod.ratio=(.535 if sex=="M" else .59) if pinch else .47
   if pinch and o.name.startswith('Skin'):
+   # Match the P2.36 reduction above 225 mm instead of reallocating
+   # forefoot detail from the shoulders and hips of the reduced cage.
+   if 'Toe1L' in names:
+    mod.ratio={'M':.58867151,'F':.63495278,'MX':.58398944,'FX':.63291073}[sex+('X' if alt else '')]
    # Preserve topology of the contact hand while decimating the rest.
    proxy.data=src.copy()
    for g in o.vertex_groups:proxy.vertex_groups.new(name=g.name)
@@ -49,6 +53,10 @@ def emit(o,small=False):
     shoulder=arm.data.bones['ArmL'].head_local
     hip=arm.data.bones['ThighL'].head_local
     x,y,h=abs(v.co.x),v.co.y,v.co.z
+    # Preserve the five web spaces and plantar contact faces. A coarse
+    # triangle across an MTP joint can cut the moving support pad.
+    if 'Toe1L' in names and h<.079 and -y>.041:return True
+    if sex=="M" and "Toe1L" in names and .071<h<.135 and x<.081 and -.012<y<.048:return True
     if not alt and x>shoulder.x-.052 and shoulder.z-.23<h<shoulder.z+.06:return True
     if sex=="M":return x<.194 and -.14<h-z<.185 and y<.036
     if abs(x-shoulder.x)<.063 and -.13<h-shoulder.z<.055:return True

@@ -100,6 +100,15 @@ func effective(bend):
     # Keep the hips flexed, allowing extra extension as the free leg passes.
     return bend*(1.-.36*weight)
 
+func toe_angle(d):
+    if state==IDLE:return 0.
+    var fraction=0.
+    if d==side:
+        if state!=FINISH:fraction=smoothstep(.58,1.,phase)
+    elif state!=START:
+        fraction=1.-smoothstep(.1,.425,phase)
+    return deg_to_rad(preload("res://toe_roll.gd").MAX_ANGLE)*fraction
+
 func apply(a,bend):
     var r=a.rest
     var yspan=r.ThighL.y-r.FootL.y
@@ -119,11 +128,17 @@ func apply(a,bend):
     var root_shift=Vector3(sway,-drop+squat.y,squat.z)
     var centers=[]
     var goals=[]
+    var angles=[]
     for d in [1,-1]:
         var suffix="L" if d==1 else "R"
         var hip=r.Root+base*(r["Thigh"+suffix]-r.Root)
         var target=r["Foot"+suffix]+Vector3(0,0,station-travel)
         if d!=side:target+=Vector3(0,swing_y*maxf(unit,.82),swing_z)
+        var angle=toe_angle(d) if r.has("Toe1"+suffix) else 0.
+        if angle>0.:
+            var shift=a.toes.offset(a,d,suffix,angle)
+            target+=Quaternion(Vector3.RIGHT,pitch if d!=side else 0.)*shift
+        angles.append(angle)
         centers.append(hip)
         goals.append(target)
         # Both legs constrain the height of the same pelvis.
@@ -171,6 +186,10 @@ func apply(a,bend):
         var first=Quaternion((upper_ref*upper).normalized(),(knee-hip).normalized())*upper_ref
         var second=Quaternion((lower_ref*lower).normalized(),(goal-knee).normalized())*lower_ref
         var sole=Quaternion(Vector3.RIGHT,pitch if d!=side else 0.)
+        if angles[j]>0.:
+            sole=sole*Quaternion(a.toes.axis(a,d),angles[j])
+            a.toes.joints(a,suffix,d,angles[j])
+            a.toes.peak[j]=angles[j]
         a.rig.set_bone_pose_rotation(a.rig.find_bone(thigh),base.inverse()*first)
         a.rig.set_bone_pose_rotation(a.rig.find_bone(shin),first.inverse()*second)
         a.rig.set_bone_pose_rotation(a.rig.find_bone(ankle),second.inverse()*sole)

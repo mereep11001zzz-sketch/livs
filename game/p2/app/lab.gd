@@ -1,12 +1,15 @@
 extends Node3D
 
 const Actor=preload("res://actor.gd")
-const BUILD="P2.36"
+const BUILD="P2.37"
 const VIEWS=["FRONT","PROFILE","BACK","3/4","FACE","HAND","FEET","EAR","GRIP","CROWN","TORSO"]
 const LAYERS=["Surface","Bone","Muscle","Support"]
 var people=[]
 var gait_test=preload("res://gait_run.gd").new()
 var digit_test=preload("res://digit_run.gd").new()
+var digit_selection=0
+var toe_action=0
+var cadence=0
 var foot_test=preload("res://foot_run.gd").new()
 var plantar=preload("res://foot_panel.gd").new()
 var fingers=preload("res://digit_panel.gd").new()
@@ -260,12 +263,26 @@ func layout():
         return
     action.text="Sole   %+.1f    %+.1f mm"%[people[who].support[0]*1000,people[who].support[1]*1000]
 func command(k):
+    if plantar.visible and k==KEY_6:
+        cadence=(cadence+1)%3
+        return
+    if plantar.visible and k in [KEY_LEFT,KEY_RIGHT,KEY_UP,KEY_DOWN]:
+        if stride.state!=stride.IDLE or modes.get(KEY_W,false):return
+        if k==KEY_UP:toe_action=0 if toe_action==1 else 1
+        if k==KEY_DOWN:toe_action=0 if toe_action==2 else 2
+        if k in [KEY_LEFT,KEY_RIGHT]:
+            digit_selection=posmod(digit_selection+(1 if k==KEY_RIGHT else -1),6)
+        return
+    if k==KEY_W:
+        toe_action=0
+        if cadence==2:cadence=0
     if plantar.visible and k==KEY_T:
         plantar.angle_id=(plantar.angle_id+1)%3
         zoom=1.;orbit=0.
         return
     if plantar.visible and (k in [KEY_1,KEY_2,KEY_3,KEY_4,KEY_5,KEY_A,KEY_G,KEY_Z,KEY_D,KEY_O,KEY_F,KEY_M,KEY_X,KEY_S,KEY_F11] or (k>=KEY_F1 and k<=KEY_F9)):
         plantar.hide()
+        clear_toes()
         layer=0
         for a in people:a.set_layer(0)
         note="Controls"
@@ -457,12 +474,16 @@ func _process(dt):
     for k in [KEY_W,KEY_C,KEY_R,KEY_T,KEY_H,KEY_J,KEY_Q]:
         blend[k]=move_toward(float(blend.get(k,0)),float(modes.get(k,false)),dt*(2. if k==KEY_H else 3.))
     if curl_hold>=0.:blend[KEY_H]=curl_hold
-    stride.tick(dt,modes.get(KEY_W,false),adult!=null)
+    if cadence!=2:stride.tick(dt*(.25 if cadence==1 else 1.),modes.get(KEY_W,false),adult!=null)
     walk_time=stride.travel
     for a in people:
         if grasp and a==people[who]:continue
         if not pair and a!=people[who] and not a.support.is_empty():continue
-        a.measure_feet=view==6 or motion.visible or capture in ["extremities","gait","digits"]
+        a.measure_feet=view==6 or motion.visible or capture in ["extremities","gait","digits","foot"]
+        if plantar.visible:
+            a.toes.active=digit_selection
+            a.toes.lift=move_toward(a.toes.lift,1. if toe_action==1 else 0.,dt*4.)
+            a.toes.curl=move_toward(a.toes.curl,1. if toe_action==2 else 0.,dt*4.)
         var walking=stride.state!=stride.IDLE or a.val("WeightShift")!=0. or blend[KEY_C]>0.
         a.pose(stride.signal_arm,blend[KEY_C],blend[KEY_R],blend[KEY_T],blend[KEY_H],sin(PI*blink/.46),blend[KEY_J],blend[KEY_Q]*sin(t*5)*.63,null,0.,0.,stride if walking else null)
     if grasp:
@@ -555,7 +576,15 @@ func save_profile(x):
     f.close()
     if DirAccess.rename_absolute(profile+".next",profile)!=OK:return false
     return true
+func clear_toes():
+    cadence=0
+    digit_selection=0
+    toe_action=0
+    for a in people:
+        a.toes.lift=0.;a.toes.curl=0.;a.toes.active=0
+
 func neutral():
+    clear_toes()
     plantar.hide()
     fingers.hide()
     curl_hold=-1.
@@ -730,6 +759,14 @@ func record(stage,n):
             var mu=.015 if slippery else .45
             event.pinch={"area_mm2":hand_model.patch,"depth_mm":hand_model.compression,"mu":mu,"limit_n":hand_model.friction_capacity(mu),"required_n":WEIGHT_N,"press":hand_model.pressure,"stroke":grab_t,"carry":hold_t}
             event.points=[triple(contacts[2][0]),triple(contacts[2][1])]
+        if capture in ["foot","restore"]:
+            for j in 2:
+                var toes=people[j]
+                var largest=0.
+                for k in toes.rig.get_bone_count():
+                    if toes.rig.get_bone_name(k).begins_with("Toe"):
+                        largest=maxf(largest,rad_to_deg(toes.rig.get_bone_pose_rotation(k).angle_to(Quaternion.IDENTITY)))
+                models[j].max_toe=largest
         if capture=="gait":gait_test.save(people,stride,folder.path_join("%04d.surface"%rig_frame),event)
         if capture=="foot":foot_test.capture(self,event)
         if capture=="digits":digit_test.capture(self,event)
