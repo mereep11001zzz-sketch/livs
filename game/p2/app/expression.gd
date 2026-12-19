@@ -132,7 +132,7 @@ func mount(a):
         parts.append([o,shared[index][1]])
 func articulate(a,jaw):
     var hinge=a.rest.Mandible-a.rest.Head
-    var level=a.meta.eye[1]-a.rest.Head.y
+    var level=a.meta.eye[1]-a.standard.Head.y
     var x=a.val("Jaw")
     var y=a.val("Age")
     var z=a.val("Lip")

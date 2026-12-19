@@ -53,7 +53,7 @@ func _draw():
         var a=people[j]
         var x=20+434*j
         var lod=int(a.far_view)
-        var height=1.294 if j==0 else 1.235
+        var height=a.profile_height(1.294 if j==0 else 1.235)
         var side=.062 if j==0 else .054
         tag(x,72,("M" if j==0 else "F")+"   /   Horizontal     %.0f mm"%(height*1000.),SEA)
         tag(x+339,72,"LOD "+str(lod))

@@ -1,7 +1,7 @@
 extends Node3D
 
 const Actor=preload("res://actor.gd")
-const BUILD="P2.19"
+const BUILD="P2.20"
 const VIEWS=["FRONT","PROFILE","BACK","3/4","FACE","HAND","FEET","EAR","GRIP","CROWN","TORSO"]
 const LAYERS=["Surface","Bone","Muscle","Support"]
 var people=[]
@@ -14,6 +14,8 @@ var zoom=1.0
 var layer=0
 var ui=CanvasLayer.new()
 var panel
+var markers=preload("res://measure.gd").new()
+var measured=false
 var chart=preload("res://section.gd").new()
 var room_title
 var status
@@ -25,7 +27,7 @@ var t=0.0
 var labels=[]
 var folder=OS.get_environment("LIVS_P2_CAPTURE")
 var capture=OS.get_environment("LIVS_P2_SUITE")
-var controls=["Height","Femur","Shoulders","Pelvis","RibDepth","RibWidth","Biceps","Deltoid","Pectoral","Lat","Abdominal","Glute","Quadriceps","NeckWidth","Fat","Distribution","ArmShare","Chest","ChestWidth","ChestHeight","ChestSet","ChestProfile","Waist","Skull","Jaw","Cheek","Ear","Lid","Brow","Nose","Lip","Hand","Digits","FootWidth","Toes","Posture","Age","Asymmetry"]
+var controls=["Height","HeadHeight","NeckLength","ThoraxLength","TrunkLength","PelvicHeight","UpperArm","Forearm","Femur","Shin","Shoulders","Pelvis","PelvisDepth","Wrist","Ankle","RibDepth","RibWidth","Biceps","Deltoid","Pectoral","Lat","Abdominal","Glute","Quadriceps","NeckWidth","Fat","Distribution","ArmShare","Chest","ChestWidth","ChestHeight","ChestSet","ChestProfile","Waist","Skull","SkullDepth","Jaw","Cheek","Ear","Lid","Brow","Nose","Lip","Hand","Digits","FootWidth","Toes","Posture","Age","Asymmetry"]
 var param=0
 var modes={}
 var blend={}
@@ -63,6 +65,12 @@ func _ready():
         people.append(a)
         a.setup(tag)
     build_panel()
+    markers.room=self
+    markers.hide()
+    markers.mouse_filter=Control.MOUSE_FILTER_IGNORE
+    markers.size=Vector2(884,648)
+    markers.clip_contents=true
+    ui.add_child(markers)
     chart.people=people
     chart.build_id=BUILD
     chart.hide()
@@ -108,7 +116,7 @@ func build_panel():
     active=label(906,23,"",19,"75ebca")
     status=label(906,59,"",14)
     var y=108
-    for line in ["01    CAMERA              D   Torso","F2–5    Front · Side · Back · 3/4","F6–9 Face Hand Feet Ear   O Top","Drag R  Orbit     Wheel  Zoom","Space   Reset       V   Pair / Solo","02    FORM            Z   Sections","L  Layer   N  LOD   A  Growth","[  ]   Parameter       −  +   Edit","0 Reset   Y Hair   U Alpha   P Style","03    MOTION","W   Walk      C   Squat     R   Raise","T   Twist      H   Fist       Q   Turn","B   Blink      J   Jaw        G   Grasp","K Carry   I Slip   F1 Grip   X Limb","04    PROFILE","F10   Save    F11   Load    Esc   Exit"]:
+    for line in ["01    CAMERA              D   Torso","F2–5    Front · Side · Back · 3/4","F6–9 Face Hand Feet Ear   O Top","Drag R  Orbit     Wheel  Zoom","Space   Reset       V   Pair / Solo","02    FORM    M Joints    Z Slice","L  Layer   N  LOD   A  Growth","[  ]   Parameter       −  +   Edit","0 Reset   Y Hair   U Alpha   P Style","03    MOTION","W   Walk      C   Squat     R   Raise","T   Twist      H   Fist       Q   Turn","B   Blink      J   Jaw        G   Grasp","K Carry   I Slip   F1 Grip   X Limb","04    PROFILE","F10   Save    F11   Load    Esc   Exit"]:
         var heading=line.begins_with("0") and line[1]!=" "
         if heading:
             box_ui(906,y-5,222,1,"345062")
@@ -119,6 +127,8 @@ func build_panel():
     action=label(906,619,"",14)
     for i in 2:labels.append(label(100+i*420,605,"",14,"b2cedb"))
 func layout():
+    markers.visible=measured and view<4 and not chart.visible and not adult
+    if markers.visible:markers.queue_redraw()
     room_title.visible=view!=10
     var angle=[0.0,PI*.5,PI,PI*.25,.08,1.42,.05,1.24,-.39,.23,0.][view]+orbit
     var span=[2.32,2.32,2.32,2.32,.62,.48,.66,.5,.53,.61,1.54][view]*zoom
@@ -138,12 +148,12 @@ func layout():
         var center=Vector3.ZERO
         if view==6:a.position.z=-.048
         if view==5:center=a.to_global(a.pivot("HandL").origin)+Vector3(0,-.106,0)
-        if view in [4,7,9]:center=a.face_root.to_global(a.vec(a.meta.eye)-a.rest.Head)-Vector3(.037,0,.061)
+        if view in [4,7,9]:center=a.face_root.to_global(a.vec(a.meta.eye)-a.standard.Head)-Vector3(.037,0,.061)
         if view==8:center=Vector3(.25,1.04,.40)
         if view in [4,5,7,9]:
             a.position+=focal-center
         if pair:a.position+=axis*span*(i-.5)*(.66 if view==4 else .618)
-        labels[i].visible=a.visible and view<4
+        labels[i].visible=a.visible and view<4 and not markers.visible
         labels[i].position.x=(164+400*i) if pair else 353
         labels[i].text=("M" if i==0 else ("Growth" if adult else "F"))+"    /    "+LAYERS[layer]+("    LOD 1" if a.far_view else "    LOD 0")
     cam.position=focal+Vector3(sin(angle),.035 if view!=6 else .36,cos(angle))*3.1
@@ -165,6 +175,10 @@ func command(k):
     if chart.visible:
         if k in [KEY_N,KEY_TAB,KEY_BRACKETLEFT,KEY_BRACKETRIGHT,KEY_EQUAL,KEY_PLUS,KEY_MINUS,KEY_0]:chart.queue_redraw()
         else:chart.hide()
+    if k==KEY_M and not adult and not grasp:
+        measured=not measured
+        if measured and view>=4:view=0;zoom=1.;orbit=0.
+        return
     if k==KEY_ESCAPE:
         emit({"event":"escape","n":rig_frame})
         get_tree().quit()
@@ -285,15 +299,15 @@ func swap_limb(i):
     a.dress(hair_id[i],alpha)
     note="Right forearm" if a.special else "Base limb"
 func config():
-    return {"schema":2,"special":[people[0].special,people[1].special],"models":[people[0].options,people[1].options],"hair":hair_id,"alpha":alpha,"view":view,"orbit":orbit,"zoom":zoom,"selected":who,"pair":pair}
+    return {"schema":3,"special":[people[0].special,people[1].special],"models":[people[0].options,people[1].options],"hair":hair_id,"alpha":alpha,"view":view,"orbit":orbit,"zoom":zoom,"selected":who,"pair":pair}
 func numeric(x,l,h):return typeof(x) in [TYPE_FLOAT,TYPE_INT] and is_finite(x) and x>=l and x<=h
 func valid(x):
     if typeof(x)!=TYPE_DICTIONARY or x.size()!=10:return false
     for field in config():
         if not x.has(field):return false
     for f in ["view","alpha","selected","schema"]:
-        if not numeric(x[f],0,{"view":10,"alpha":2,"selected":1,"schema":2}[f]) or int(x[f])!=x[f]:return false
-    if x.schema!=2 or typeof(x.pair)!=TYPE_BOOL or not numeric(x.zoom,.42,2.0) or not numeric(x.orbit,-10000,10000):return false
+        if not numeric(x[f],0,{"view":10,"alpha":2,"selected":1,"schema":3}[f]) or int(x[f])!=x[f]:return false
+    if x.schema not in [2,3] or typeof(x.pair)!=TYPE_BOOL or not numeric(x.zoom,.42,2.0) or not numeric(x.orbit,-10000,10000):return false
     for f in ["models","hair","special"]:
         if typeof(x[f])!=TYPE_ARRAY or x[f].size()!=2:return false
     for i in 2:
@@ -312,6 +326,7 @@ func save_profile(x):
     if DirAccess.rename_absolute(profile+".next",profile)!=OK:return false
     return true
 func neutral():
+    measured=false
     modes.clear()
     for a in people:
         if a.planar:
@@ -332,6 +347,9 @@ func restore():
     var p=JSON.new()
     if p.parse(FileAccess.get_file_as_string(profile))!=OK or not valid(p.data):return false
     var x=p.data
+    if x.schema==2:
+        for model in x.models:
+            if model.has("Skull"):model.SkullDepth=model.Skull
     neutral()
     for i in 2:
         if x.special[i]!=people[i].special:swap_limb(i)
@@ -416,7 +434,7 @@ func grip_step(dt):
     var gaps=contacts[0]
     var mu=.015 if slippery else .45
     var capacity=a.friction_capacity(mu)
-    var ok=a.opposition_ok and capacity>=WEIGHT_N
+    var ok=not a.cannot_reach and a.opposition_ok and capacity>=WEIGHT_N
     if grasp==1 and grab_t>=1:
         if ok:
             grasp=2
@@ -426,6 +444,7 @@ func grip_step(dt):
         grasp=5
     note=["Idle","Approach","Hold","Release","Free","No contact"][grasp]
     if grasp==5 and a.opposition_ok:note="Slip"
+    if grasp==5 and a.cannot_reach:note="Out of reach"
     if grasp==2 or grasp==5:
         note+="   %.1f / %.1f mm²\nLimit  %.3f N   /   %.3f N"%[a.patch[0],a.patch[1],capacity,WEIGHT_N]
 func tap(k):
@@ -477,6 +496,7 @@ func record(stage,n):
         if capture=="thorax":
             event.turn=blend[KEY_Q]*sin(t*5)*.63
             event.clearance=[people[0].curtain_fit,people[1].curtain_fit]
+        if capture in ["measure","restore"] and i==n-1:preload("res://measure_run.gd").capture(self,event)
         if capture=="thorax" and i==n-1:preload("res://thorax_run.gd").capture(self,event)
         if capture in ["volume","restore"] and i==n-1:preload("res://volume_run.gd").capture(self,event)
         if capture=="groom":
@@ -556,7 +576,8 @@ func groom_suite():
         await record("brow-"+str(amount),5)
 func run_suite():
     await get_tree().process_frame
-    if capture=="thorax":await preload("res://thorax_run.gd").sample(self)
+    if capture=="measure":await preload("res://measure_run.gd").sample(self)
+    elif capture=="thorax":await preload("res://thorax_run.gd").sample(self)
     elif capture=="volume":await preload("res://volume_run.gd").sample(self)
     elif capture=="face":await preload("res://face_run.gd").sample(self)
     elif capture=="bench":await bench()
@@ -741,9 +762,9 @@ func bench():
     cam.h_offset=0
     cam.position=Vector3(0,1,5)
     cam.look_at(Vector3(0,1,0))
-    for name in ["near","short","long","dither","blend","far-bare","far","same4","mixed4","outside4","edit1"]:
+    for name in ["near","short","long","dither","blend","far-bare","far","same4","mixed4","outside4","edit1","rebind1"]:
         status.text=name
-        var crowd=name in ["same4","mixed4","outside4","edit1"]
+        var crowd=name in ["same4","mixed4","outside4","edit1","rebind1"]
         var count=8 if name=="outside4" else 4 if crowd else 1
         cam.size=5.8 if name.begins_with("far") else 3.1 if crowd else 2.23
         var active_set=[]
@@ -765,9 +786,9 @@ func bench():
             for a in active_set:
                 a.speed=clampf((Time.get_ticks_usec()-last_time)*.000001,.002,.035)
                 a.pose(.66*sin(i*.061),0.,0.,0.,0.,0.,0.,.28*sin(i*.047))
-            if name=="edit1" and i==110:
+            if name in ["edit1","rebind1"] and i==110:
                 var start_edit=Time.get_ticks_usec()
-                active_set[0].update_body({"Biceps":.87})
+                active_set[0].update_body({"Biceps":.87} if name=="edit1" else {"UpperArm":.75,"Forearm":-.5,"Shoulders":.5,"TrunkLength":.25,"Wrist":.5})
                 edit_ms=(Time.get_ticks_usec()-start_edit)*.001
             await RenderingServer.frame_post_draw
             var now=Time.get_ticks_usec()

@@ -120,6 +120,7 @@ func setup(tag):
         eyes.append(eye)
     if sex=="Growth":brows.hide()
     else:expression.mount(self)
+    standard=rest.duplicate()
     top=vec(meta.crown)
     update_body({})
     set_layer(0)
@@ -142,7 +143,7 @@ var brow_key=[]
 var brow_surfaces=[null,null]
 func fit_brows(lod):
     var pos=orig[lod]
-    var eye=vec(meta.eye)
+    var eye=eye_origin()
     if not brow_surfaces[lod]:
         var ix=library[sex][lod+1][0][Mesh.ARRAY_INDEX]
         var region=[]
@@ -208,10 +209,40 @@ func edit_weights():
     if val("Biceps")<0:edits.Biceps=val("Biceps")*.45
     if val("Chest")<0:edits.Chest=val("Chest")*.34
     if val("Pectoral")<0:edits.Pectoral=val("Pectoral")*.5
+    if val("Wrist")<0:edits.Wrist=val("Wrist")*.58
     return edits
 var curtain_fit=0.
+var standard={}
+var current_rest={}
+func rebind():
+    if sex=="Growth":return
+    var dimensions={}
+    for k in meta.segments:
+        if val(k)!=0.:dimensions[k]=val(k)
+    if dimensions==current_rest:return
+    current_rest=dimensions
+    rest=standard.duplicate()
+    for key in dimensions:
+        for n in meta.segments[key]:
+            rest[n]+=vec(meta.segments[key][n])*dimensions[key]
+    for b in meta.bones:
+        var parent=rest[b[1]] if b[1]!="" else Vector3.ZERO
+        rig.set_bone_rest(rig.find_bone(b[0]),Transform3D(Basis.IDENTITY,rest[b[0]]-parent))
+    rig.reset_bone_poses()
+    var binding=rig.create_skin_from_rest_transforms()
+    for model in meshes:model.skin=binding
+    test_edges.clear()
+func head_ratio():
+    return (top.y-rest.Head.y)/(top.y-standard.Head.y)
+func eye_origin():
+    return vec(meta.eye)+rest.Head-standard.Head
+func profile_height(y):
+    # The horizontal inspection plane follows the individual chest landmarks.
+    var u=inverse_lerp(standard.Ribs.y,standard.ArmL.y+.008,y)
+    return lerpf(rest.Ribs.y,rest.ArmL.y+.008,u)
 func update_body(values):
     options=values.duplicate()
+    rebind()
     # Use the measured maximum forward excursion inside the long-hair corridor.
     curtain_fit=0.
     scale.y=1+val("Height")*.1
@@ -262,7 +293,7 @@ func update_body(values):
             var base=src[0][0]
             if not options.is_empty():
                 for j in src[1].RibDepth[0]:
-                    if base[j].z>.047 and base[j].y>rest.Ribs.y-.112 and base[j].y<rest.ArmL.y:
+                    if base[j].z>.047 and base[j].y>standard.Ribs.y-.112 and base[j].y<standard.ArmL.y:
                         front=maxf(front,verts[j].z-base[j].z)
             curtain_fit=clampf((.006+front*1.36)/.085,0.,1.)
         if sex!="Growth":pressure_key(i,ar,am,bs)
@@ -324,7 +355,15 @@ func reach(wrist,amount):
     aim("ArmL","ForeL",pivot("ForeL").origin.lerp(elbow,amount))
     aim("ForeL","HandL",before.lerp(wrist,amount))
     var q=pinch_rotations(0)[0]
-    rig.set_bone_pose_rotation(rig.find_bone("HandL"),Quaternion.IDENTITY.slerp(pivot("ForeL").basis.get_rotation_quaternion().inverse()*q,amount))
+    # Rotate about the forearm's own long axis. Do not add this twist to
+    # the final world-space finger orientation or change the reach length.
+    var target=pivot("ForeL").basis.get_rotation_quaternion().inverse()*q
+    var axis_local=(rest.HandL-rest.ForeL).normalized()
+    var rotation=2.*atan2(Vector3(target.x,target.y,target.z).dot(axis_local),target.w)
+    rotation=wrapf(rotation,-PI,PI)
+    var twist=Quaternion(axis_local,clampf(rotation*.9,-1.35,1.35)*amount)
+    if sex!="Growth":rig.set_bone_pose_rotation(rig.find_bone("RollL"),twist)
+    rig.set_bone_pose_rotation(rig.find_bone("HandL"),Quaternion.IDENTITY.slerp(target,amount))
 func facial_pose(blink,jaw):
     expression.express(body,blink)
     rotate_joint("Mandible",Vector3.RIGHT,deg_to_rad(meta.face.degrees)*jaw)
@@ -335,13 +374,10 @@ func pose(walk,bend,up,twist,close,blink,jaw,turn,wrist=null,reaching=0.0):
     rotate_joint("Spine",Vector3.RIGHT,.27*bend+val("Posture")*.13)
     rotate_joint("Neck",Vector3.RIGHT,val("Age")*.105)
     rotate_joint("Head",Vector3.UP,turn)
-    resize_joint("Head",Vector3(1+val("Skull")*.12,1,1+val("Skull")*.05))
+    resize_joint("Head",Vector3(1+val("Skull")*.12,head_ratio(),1+val("SkullDepth")*.05))
     for side in ["L","R"]:
         var d=1 if side=="L" else -1
-        translate_joint("Arm"+side,Vector3(d*.055*val("Shoulders"),d*.019*val("Asymmetry"),0))
-        translate_joint("Thigh"+side,Vector3(d*.027*val("Pelvis"),0,0))
-        translate_joint("Shin"+side,Vector3(0,-.049*val("Femur"),0))
-        translate_joint("Foot"+side,Vector3(0,.049*val("Femur"),0))
+        translate_joint("Arm"+side,Vector3(0,d*.019*val("Asymmetry"),0))
         resize_joint("Foot"+side,Vector3(1+.16*val("FootWidth"),1,1+.14*val("Toes")))
         if not sex.ends_with("X") or side=="L":resize_joint("Hand"+side,Vector3(1+.13*val("Hand"),1+.09*val("Digits"),1+.11*val("Hand")))
         var stride=walk*d
@@ -353,7 +389,7 @@ func pose(walk,bend,up,twist,close,blink,jaw,turn,wrist=null,reaching=0.0):
         if sex.ends_with("X") and side=="R":
             rotate_joint("ForeR",(rest.ForeR-rest.ArmR).normalized(),twist*d*.42)
             continue
-        rotate_joint("Fore"+side,(rest["Hand"+side]-rest["Fore"+side]).normalized(),twist*d*1.3)
+        for part in (["Fore"] if sex=="Growth" else ["Roll","Hand"]):rotate_joint(part+side,(rest["Hand"+side]-rest["Fore"+side]).normalized(),twist*d*1.3)
         if wrist!=null:continue
         var curl=.77 if sex.begins_with("M") else 1.08
         rig.set_bone_pose_rotation(rig.find_bone("Digit0"+side),roll(-.71*d*close,-.30*close,-.25*d*close))
@@ -562,7 +598,7 @@ func hair_mesh(style,low,reverse_order=false):
             var size=width*(.008+.992*smoothstep(.0,.18,time))*(1.-.92*pow(time,4.1))
             var u=vert.size()
             for d in [-1,1]:
-                var point=guides[k]-rest.Head+edge*size*d
+                var point=guides[k]-standard.Head+edge*size*d
                 vert.append(point)
                 var lag=pow(time,2)*smoothstep(.04,.24,distance)
                 var shift=Vector3(.036,0,-n.x*.009)*lag
@@ -639,7 +675,7 @@ func undercoat(style,low):
             for j in rings:
                 var k=17*i+j+1
                 var n=(d[k]-center).normalized()
-                p.append(d[k]-rest.Head-n*.001)
+                p.append(d[k]-standard.Head-n*.001)
                 norms.append(n)
                 if j==0:apex+=p[-1]/112.
                 var a=i*rings+j
@@ -832,7 +868,14 @@ func contacts(center,half):
     for i in 2:normal_load[i]=patch[i]*.020
     opposition_ok=minf(patch[0],patch[1])>=6 and penetrating==0 and maxf(absf(gap[0]),absf(gap[1]))<=.002
     return [gap,penetrating,contact_pts]
+var cannot_reach=false
 func move_hand(prop,t):
+    # The grip target is in world space. Compare in actor space so a nonuniform
+    # height scale does not turn an unreachable posture into a fake pinch.
+    var span=rest.ArmL.distance_to(rest.ForeL)+rest.ForeL.distance_to(rest.HandL)
+    var shoulder=pivot("ArmL").origin
+    cannot_reach=(to_local(prop)+wrist_offset).distance_to(shoulder)>span-.001
+    if cannot_reach:t=minf(t,.54)
     var m=smoothstep(.0,.54,t)
     var v=1-smoothstep(.54,.86,t)
     var wrist=to_local(prop)+wrist_offset+Vector3.UP*.10*v

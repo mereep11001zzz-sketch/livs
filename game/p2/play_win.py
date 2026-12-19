@@ -17,7 +17,7 @@ cb = c.WINFUNCTYPE(w.BOOL,w.HWND,w.LPARAM)
 dest = a.out.resolve()
 dest.mkdir(parents=True,exist_ok=False)
 link_before = hashlib.sha256(a.link.read_bytes()).hexdigest()
-if a.suite not in ('full','restore','bench','probe','pinch','groom','face','volume','thorax'):raise ValueError('suite')
+if a.suite not in ('full','restore','bench','probe','pinch','groom','face','volume','thorax','measure'):raise ValueError('suite')
 os.environ.pop("LIVS_P0_PROBE",None)
 os.environ["LIVS_P2_CAPTURE"]=str(dest)
 os.environ["LIVS_P2_SUITE"]=a.suite
@@ -79,7 +79,7 @@ if a.suite=="bench":
     from gpu_sample import Sample
     sampler=Sample(pid)
     stats={}
-    for name in ['near','short','long','dither','blend','far-bare','far','same4','mixed4','outside4','edit1']:
+    for name in ['near','short','long','dither','blend','far-bare','far','same4','mixed4','outside4','edit1','rebind1']:
         wait_for(lambda:(dest/'stage.txt').is_file() and (dest/'stage.txt').read_text()==name,40)
         wait_for(lambda:(dest/(name+'.jpg')).is_file(),40)
         stats[name]=sampler.read()

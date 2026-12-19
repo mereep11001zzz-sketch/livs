@@ -6,6 +6,7 @@ from mathutils.kdtree import KDTree
 out=Path(sys.argv[sys.argv.index('--')+1]).resolve()
 sys.path.insert(0,str(Path(__file__).parent))
 from pinch import opposition
+from segments import Blueprint
 out.mkdir(parents=True,exist_ok=True)
 def coord(c):return [c[0],c[2],-c[1]]
 def write(x,typ='f'):
@@ -20,7 +21,7 @@ def emit(o,small=False):
  mesh=src
  if small:
   proxy=bpy.data.objects.new('test',src);bpy.context.scene.collection.objects.link(proxy)
-  mod=proxy.modifiers.new('Budget','DECIMATE');mod.ratio=.535 if pinch else .47
+  mod=proxy.modifiers.new('Budget','DECIMATE');mod.ratio=(.535 if sex=="M" else .59) if pinch else .47
   if pinch and o.name.startswith('Skin'):
    # Preserve topology of the contact hand while decimating the rest.
    proxy.data=src.copy()
@@ -29,7 +30,14 @@ def emit(o,small=False):
    keep=src.attributes['ProtectedFace'].data
    def anterior(v):
     z=arm.data.bones['Ribs'].head_local.z
-    return abs(v.co.x)<.194 and -.14<v.co.z-z<.185 and v.co.y<.036
+    shoulder=arm.data.bones['ArmL'].head_local
+    hip=arm.data.bones['ThighL'].head_local
+    x,y,h=abs(v.co.x),v.co.y,v.co.z
+    if sex=="M":return x<.194 and -.14<h-z<.185 and y<.036
+    if abs(x-shoulder.x)<.063 and -.13<h-shoulder.z<.055:return True
+    if abs(x-hip.x)<.045 and .005<h-hip.z<.113 and y<-.035:return True
+    if abs(h-arm.data.bones['FootL'].head_local.z)<.042:return True
+    return x<.194 and -.14<h-z<.185 and y<.036
    mask.add([v.index for v in src.vertices if not anterior(v) and not keep[v.index].value and v.index!=802 and (abs(v.co.x)<.204 or v.co.z>1.29) and not (abs(v.co.x)<.065 and .75<v.co.z<.99)],1.,'REPLACE')
    mod.vertex_group=mask.name
    mod.vertex_group_factor=1.
@@ -61,6 +69,20 @@ def emit(o,small=False):
      gs=[(w,i) for w,i in gs if not names[i].startswith('Thigh')]
      gs.extend([(joint*left,names.index('ThighL')),(joint*(1-left),names.index('ThighR'))])
      gs=sorted(gs,reverse=True)[:4]
+  if not growth:
+   # Add a twist helper below the elbow without changing the IK chain.
+   split=[]
+   for w,i in gs:
+    if names[i] in ('ForeL','ForeR') and 'Roll'+names[i][-1] in names:
+     side=names[i][-1]
+     start=arm.data.bones[names[i]].head_local
+     axis=arm.data.bones['Hand'+side].head_local-start
+     t=max(0.,min(1.,(((src.vertices[int(k)].co-start).dot(axis)/axis.length_squared)-.17)/.67))
+     f=t*t*(3-2*t)
+     if f>0:split.append((w*f,names.index('Roll'+side)))
+     w*=1-f
+    if w>0:split.append((w,i))
+   gs=sorted(split,reverse=True)[:4]
   a=sum(w for w,i in gs);assert a>.75, (o.name,k,a)
   bones.append([i for w,i in gs]+[0]*(4-len(gs)))
   weights.append([w/a for w,i in gs]+[0.]*(4-len(gs)))
@@ -72,8 +94,19 @@ def emit(o,small=False):
  meta([k.name for k in keys]+(['Pigment','Points'] if face else []))
  if keys:
   base=np.array([coord(v.co) for v in src.vertices])
+  # Evaluate the smooth part on the actual reduced cage. Keep any hand edits
+  # on top of the procedural field through the original nearest vertex map.
+  correction={}
+  if face and small:
+   model=Blueprint(sex)
+   before=model.fields(np.array([v.co[:] for v in src.vertices])*1000)
+   after=model.fields(np.array([v.co[:] for v in mesh.vertices])*1000)
+   for name,field in after.items():
+    q=(field-before[name][mapping])*.001
+    correction[name]=q[:,[0,2,1]]*[1,1,-1]
   for k in keys:
    delta=(np.array([coord(v.co) for v in k.data])-base)[mapping]
+   if k.name in correction and not (sex=='M' and k.name=='Ankle'):delta+=correction[k.name]
    ii=np.flatnonzero(np.linalg.norm(delta,axis=1)>1.e-6)
    write(ii,'i');write(delta[ii])
  if face:
@@ -102,7 +135,17 @@ for sex in ('M' if growth else 'MF'):
    pinch,extra=opposition(sex,np.array([coord(v.co) for v in skin.vertices]),
     np.array([list(t.vertices)[::-1] for t in skin.loop_triangles]),bones)
   face={} if growth else dict(center=coord(arm['socket']),radius=arm['radius'],hinge=coord(arm['hinge']),degrees=arm['degrees'])
-  meta(dict(bones=bones,pinch=extra,face=face,eye=coord(arm['eye']),crown=coord(arm['crown'])))
+  offsets=json.loads(arm.get("segment_offsets","{}"))
+  if not growth:
+   for side in 'LR':
+    if 'Hand'+side not in names:continue
+    parent='Fore'+side
+    helper='Roll'+side
+    bones.append([helper,parent,bones[names.index(parent)][2]])
+    names.append(helper)
+    for changes in offsets.values():
+     if parent in changes:changes[helper]=changes[parent]
+  meta(dict(segments=offsets,bones=bones,pinch=extra,face=face,eye=coord(arm['eye']),crown=coord(arm['crown'])))
   for small in [False,True]:emit(bpy.data.objects['Skin'+sex],small)
   if alt:continue
   for name in ['Structure','Muscle','Support']:emit(bpy.data.objects[name+sex])

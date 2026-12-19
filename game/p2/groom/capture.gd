@@ -46,7 +46,7 @@ func go():
             # The hair and lining transforms are shared by the three styles.
             for profile in [-1,0,1]:
                 var reference=groups[profile]
-                var config={"Skull":float(profile),"Ear":float(profile)}
+                var config={"Skull":float(profile),"SkullDepth":float(profile),"Ear":float(profile)}
                 if OS.get_environment("LIVS_CHEST_STRESS")=="1":
                     for field in ["RibDepth","RibWidth","Chest","ChestSet","ChestWidth","ChestHeight","Pectoral","ChestProfile"]:config[field]=1.
                 a.update_body(config)
