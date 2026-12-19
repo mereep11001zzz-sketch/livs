@@ -19,7 +19,15 @@ static func sample(lab):
             await lab.record(id+"-lift",25)
             lab.tap(KEY_M)
             await lab.record(id+"-arm",12)
+            lab.tap(KEY_D)
+            lab.tap(KEY_Z)
+            await lab.record(id+"-elbow-base",15)
+            lab.tap(KEY_Z)
+            await lab.record(id+"-elbow-fit",17)
             lab.tap(KEY_E)
+            lab.tap(KEY_Z)
+            await lab.record(id+"-straight",12)
+            lab.tap(KEY_Z)
             await lab.record(id+"-grip",15)
             lab.tap(KEY_G)
             await lab.record(id+"-drop",30)
@@ -62,13 +70,14 @@ static func capture(lab,event,key):
     var p={}
     var screen={}
     var world={}
-    for n in ["ArmL","ForeL","RollL","HandL","Digit0L","Tip0L","Digit1L","Tip1L","Digit2L"]:
+    for n in ["ArmL","ForeL","RollL","HandL","Digit0L","Tip0L","Digit1L","Tip1L","Digit2L","Tip2L","Digit3L","Tip3L","Digit4L","Tip4L"]:
         p[n]=a.to_global(a.pivot(n).origin)
         world[n]=lab.triple(p[n])
         var pos=lab.cam.unproject_position(p[n])
         screen[n]=[pos.x,pos.y]
     var q=a.pivot("HandL").basis.get_rotation_quaternion()
     var r=a.pivot("RollL").basis.get_rotation_quaternion()
+    event.elbow={"corrected":a.corrective,"close_up":lab.elbow_view,"coefficients":[a.elbow_amount.x,a.elbow_amount.y],"center":lab.triple(lab.cam.global_position)}
     event.arm={"joints":world,"projected":screen,"overlay":lab.markers.visible,"wide":lab.arm_view,"palm":[q.x,q.y,q.z,q.w],"roll":[r.x,r.y,r.z,r.w],
         "bend":rad_to_deg((p.HandL-p.ForeL).angle_to(p.Digit2L-p.HandL)),"residual":rad_to_deg(r.angle_to(q))}
     if key:preload("res://measure_run.gd").capture(lab,event)

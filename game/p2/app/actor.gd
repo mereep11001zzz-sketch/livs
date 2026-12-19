@@ -8,6 +8,9 @@ var corr=[{},{}]
 var lifted=0.0
 var crouched=0.0
 var knee=[{},{}]
+var elbow_shape=[[{},{}],[{},{}]]
+var elbow_amount=Vector2.ZERO
+var corrective=true
 var special=false
 var sex
 var layer=0
@@ -296,7 +299,23 @@ func update_body(values):
                     if base[j].z>.047 and base[j].y>standard.Ribs.y-.112 and base[j].y<standard.ArmL.y:
                         front=maxf(front,verts[j].z-base[j].z)
             curtain_fit=clampf((.006+front*1.36)/.085,0.,1.)
-        if sex!="Growth":pressure_key(i,ar,am,bs)
+        if sex!="Growth":
+            pressure_key(i,ar,am,bs)
+            for pose_id in 2:
+                var name_key=["ElbowReach","ElbowCarry"][pose_id]
+                var change=src[1][name_key]
+                var edit=verts.duplicate()
+                var cache=elbow_shape[i][pose_id]
+                for j in change[0].size():
+                    var id=change[0][j]
+                    cache[id]=change[1][j]
+                    edit[id]+=change[1][j]
+                var morph=[]
+                morph.resize(Mesh.ARRAY_MAX)
+                morph[0]=edit
+                morph[1]=expression.normals(normal,src[1][name_key+"Normal"])
+                am.add_blend_shape(name_key)
+                bs.append(morph)
         am.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,ar,bs)
         meshes[i].mesh=am
     if sex=='Growth':
@@ -318,6 +337,8 @@ func deform(j,trans):
     if expression.deltas[a].has(j):v+=expression.at(a,j)
     if pressure>0 and pressed[a].has(j):v+=pressure*pressed[a][j]
     if lifted>0. and corr[a].has(j):v+=lifted*corr[a][j]
+    if elbow_amount.x>0. and elbow_shape[a][0].has(j):v+=elbow_amount.x*elbow_shape[a][0][j]
+    if elbow_amount.y>0. and elbow_shape[a][1].has(j):v+=elbow_amount.y*elbow_shape[a][1][j]
     if crouched>0. and knee[a].has(j):v+=crouched*knee[a][j]
     var out=Vector3.ZERO
     for k in range(4*j,4*j+4):out+=(trans[idx[a][k]]*v)*wts[a][k]
@@ -405,15 +426,31 @@ func pose(walk,bend,up,twist,close,blink,jaw,turn,wrist=null,reaching=0.0,cleara
             rotate_joint("Digit"+str(j)+side,Vector3.BACK,-d*close*curl)
             rotate_joint("Tip"+str(j)+side,Vector3.BACK,-d*close*(curl+.06))
     pressure=0.
+    elbow_amount=Vector2.ZERO
     if wrist!=null:
         reach(wrist,reaching,clearance)
         var rots=pinch_rotations(1.-close)
         for j in 5:
             for k in 2:
                 var rot=rots[j*2+k+1] if j<2 else Quaternion.IDENTITY
+                if j>=2 and corrective:
+                    # Follow the pinch progressively, keeping the middle finger clear of the block.
+                    var follow_grip=(.46+.54*close)*(.82+.18*smoothstep(.35,1.,reaching))
+                    var bend_angle=([.15,.26,.38] if k==0 else [.25,.41,.54])[j-2]
+                    if sex.begins_with("M"):bend_angle*=1.35
+                    rot=Quaternion(Vector3.BACK,-bend_angle*follow_grip)
                 rig.set_bone_pose_rotation(rig.find_bone(["Digit","Tip"][k]+str(j)+"L"),Quaternion.IDENTITY.slerp(rot,reaching))
         pressure=smoothstep(.25,.74,close)
-    if sex!="Growth":body.set_blend_shape_value(4,pressure)
+        var q=rig.get_bone_pose_rotation(rig.find_bone("ForeL"))
+        var male=sex.begins_with("M")
+        var mix_pose=smoothstep(.36 if male else .29,.815 if male else .684,absf(q.z)/maxf(.05,absf(q.x)))
+        var reference=lerpf(1.22 if male else 1.04,1.51 if male else 1.41,mix_pose)
+        var activation=clampf(q.get_angle()/reference,0.,1.14)*smoothstep(.0,.38,q.get_angle())
+        if corrective:elbow_amount=Vector2(1.-mix_pose,mix_pose)*activation
+    if sex!="Growth":
+        body.set_blend_shape_value(4,pressure)
+        body.set_blend_shape_value(5,elbow_amount.x)
+        body.set_blend_shape_value(6,elbow_amount.y)
     follow(turn)
     face_root.transform=pivot("Head")
     if sex!="Growth":

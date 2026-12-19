@@ -105,7 +105,17 @@ def emit(o,small=False):
     q=(field-before[name][mapping])*.001
     correction[name]=q[:,[0,2,1]]*[1,1,-1]
   for k in keys:
-   delta=(np.array([coord(v.co) for v in k.data])-base)[mapping]
+   ref=base
+   if k.name in ('SculptReach','SculptCarry'):
+    # A sculpt is a posed example. Only send edits relative to its frozen reference.
+    ref=np.array([coord(v.vector) for v in src.attributes[k.name+'Reference'].data])
+   full=np.array([coord(v.co) for v in k.data])-ref
+   if ref is not base:
+    origin=np.array(coord(arm.data.bones['ForeL'].head_local))
+    outside=np.linalg.norm(base-origin,axis=1)>.125
+    if np.any(np.linalg.norm(full[outside],axis=1)>1.e-6):
+     raise ValueError('Elbow sculpt outside supported zone: '+k.name)
+   delta=full[mapping]
    if k.name in correction and not (sex=='M' and k.name=='Ankle'):delta+=correction[k.name]
    ii=np.flatnonzero(np.linalg.norm(delta,axis=1)>1.e-6)
    write(ii,'i');write(delta[ii])

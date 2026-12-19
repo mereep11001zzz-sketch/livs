@@ -134,6 +134,9 @@ def fix(path):
  header=json.dumps(meta,separators=(',',':')).encode()
  path.write_bytes(struct.pack('<I',len(header))+header+out.getvalue())
 if __name__=='__main__':
+ from elbow import append
  for name in ['M','F','MX','FX']:
   print(name)
-  fix(Path(sys.argv[-1])/(name+'.bin'))
+  path=Path(sys.argv[-1])/(name+'.bin')
+  fix(path)
+  append(path)

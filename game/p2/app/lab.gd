@@ -1,7 +1,7 @@
 extends Node3D
 
 const Actor=preload("res://actor.gd")
-const BUILD="P2.22"
+const BUILD="P2.23"
 const VIEWS=["FRONT","PROFILE","BACK","3/4","FACE","HAND","FEET","EAR","GRIP","CROWN","TORSO"]
 const LAYERS=["Surface","Bone","Muscle","Support"]
 var people=[]
@@ -17,6 +17,7 @@ var panel
 var markers=preload("res://measure.gd").new()
 var measured=false
 var arm_view=false
+var elbow_view=false
 var chart=preload("res://section.gd").new()
 var room_title
 var status
@@ -130,7 +131,7 @@ func build_panel():
 func layout():
     markers.visible=measured and ((view<4 and not grasp) or (arm_view and view==8)) and not chart.visible and not adult
     if markers.visible:markers.queue_redraw()
-    room_title.visible=view!=10
+    room_title.visible=view!=10 and not (grasp and view==8)
     var angle=[0.0,PI*.5,PI,PI*.25,.08,1.42,.05,1.24,-.39,.23,0.][view]+orbit
     var span=[2.32,2.32,2.32,2.32,.62,.48,.66,.5,.53,.61,1.54][view]*zoom
     if pair and view<4:span*=1+.42*blend[KEY_R]
@@ -144,6 +145,11 @@ func layout():
             angle=1.02+orbit
             span=1.02*zoom
             focal=Vector3(.286,1.18,.208)
+            if elbow_view:
+                var actor=people[who]
+                angle=.99+orbit
+                span=.33*zoom
+                focal=actor.to_global(actor.pivot("ForeL").origin)
     elif view<4 or view==10:focal.z=walk_time
     var axis=Vector3(cos(angle),0,-sin(angle))
     for i in 2:
@@ -173,7 +179,14 @@ func layout():
     if chart.visible:status.text="Rest sections  /  M + F"
     if arm_view and view==8:
         active.text="ARM   /   "+people[who].sex+"    •    LOD "+str(int(people[who].far_view))
-        status.text="M  Joints      E  Back to grip"
+        status.text="M  Joints     D  Elbow     E  Grip"
+    if grasp and view==8:
+        var mode="CORRECTED" if people[who].corrective else "BASE"
+        if elbow_view:
+            active.text="ELBOW   /   "+people[who].sex+"    •    LOD "+str(int(people[who].far_view))
+            status.text="D  Arm     E  Grip     Drag  Orbit"
+        action.text="Z   Compare     /     "+mode
+        return
     action.text="Sole   %+.1f    %+.1f mm"%[people[who].support[0]*1000,people[who].support[1]*1000]
 func command(k):
     if k==KEY_Z and not adult and not grasp and not people[0].special and not people[1].special:
@@ -183,7 +196,19 @@ func command(k):
     if chart.visible:
         if k in [KEY_N,KEY_TAB,KEY_BRACKETLEFT,KEY_BRACKETRIGHT,KEY_EQUAL,KEY_PLUS,KEY_MINUS,KEY_0]:chart.queue_redraw()
         else:chart.hide()
+    if grasp and k==KEY_Z:
+        people[who].corrective=not people[who].corrective
+        return
+    if grasp and k==KEY_D:
+        view=8
+        arm_view=true
+        measured=false
+        elbow_view=not elbow_view
+        zoom=1.
+        orbit=0.
+        return
     if grasp and (k==KEY_E or k==KEY_M):
+        elbow_view=false
         view=8
         if k==KEY_E:
             arm_view=not arm_view
@@ -206,6 +231,10 @@ func command(k):
     elif k==KEY_TAB:who=1-who
     elif k==KEY_V:pair=not pair
     elif k>=KEY_F1 and k<=KEY_F9:
+        if grasp:
+            elbow_view=false
+            measured=false
+            arm_view=false
         view=8 if k==KEY_F1 else k-KEY_F2
         orbit=0;zoom=1
     elif k==KEY_D:view=10;orbit=0;zoom=1
@@ -345,10 +374,12 @@ func save_profile(x):
     if DirAccess.rename_absolute(profile+".next",profile)!=OK:return false
     return true
 func neutral():
+    elbow_view=false
     arm_view=false
     measured=false
     modes.clear()
     for a in people:
+        a.corrective=true
         if a.planar:
             a.planar=false
             a.update_body(a.options)
