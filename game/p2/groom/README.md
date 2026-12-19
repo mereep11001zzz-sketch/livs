@@ -1,5 +1,7 @@
 # P2-05・06 頭髪の干渉と見え方
 
+この章は[P2.13時点の手順と結果](https://github.com/mereep11001zzz-sketch/livs/tree/8e0f52ddbb9cb1637ca6d040e161794dbb3e3377/game/p2/groom)。現行の変換には口腔原本も必要。[P2.14での再現と回帰結果](../face/README.md)を参照。
+
 起点 bb2e74f66a2e0e174a323995937794d650efd16d。今回の再開時にリモート codex/hl-00-review と作業ツリーのHEADは cb63dfd2c9bd604e730d9ebbc25f39178c640e7d で一致。未コミット変更なし。P2.11の書き出し元は f89556b。P2.11の検証済み原本と変換結果を対照とする。
 
 ## 測定前の定義
