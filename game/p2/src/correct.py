@@ -136,10 +136,11 @@ def fix(path):
  path.write_bytes(struct.pack('<I',len(header))+header+out.getvalue())
 if __name__=='__main__':
  from elbow import append
- from shoulder import append as shoulder
+ from shoulder import append as shoulder,adjust_transition
  for name in ['M','F','MX','FX']:
   print(name)
   path=Path(sys.argv[-1])/(name+'.bin')
   fix(path)
   append(path)
   shoulder(path)
+  adjust_transition(path)

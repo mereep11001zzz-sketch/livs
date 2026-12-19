@@ -15,8 +15,8 @@ func run():
             for lod in 2:
                 a.far_view=bool(lod)
                 a.set_layer(3)
-                for motion in ["walk","raise","reach","carry"]:
-                    var end=20 if motion=="reach" else 10
+                for motion in ["walk","raise","reach","carry","return","approach"]:
+                    var end=24 if motion in ["return","approach"] else 20 if motion=="reach" else 10
                     for sample in range(end+1):
                         var u=float(sample)/end
                         var state=motion+"%02d"%sample
@@ -26,6 +26,11 @@ func run():
                             var target=Vector3(.255,1.07,.355)
                             if motion=="carry":target+=Vector3(-.062,.095,.042)*u
                             a.move_hand(target,u if motion=="reach" else 1.)
+                        if motion in ["return","approach"]:
+                            var stroke=minf((sample+1)*1.24/30.,1.)
+                            var returning=motion=="return"
+                            var target=Vector3(.193,1.165,.397) if returning else Vector3(.255,1.07,.355)
+                            a.move_hand(target,1.-stroke if returning else stroke)
                         ratios.store_line(JSON.stringify([tag,lod,int(not opts.is_empty()),state,a.strain().axilla],"",true,true))
                         var fk=a.transforms()
                         for i in [lod,2,3,4]:
@@ -35,7 +40,7 @@ func run():
                                 else:
                                     if i==3:pos[j]+=a.muscle_offset(j)
                                     if i==4:
-                                        pos[j]+=a.support_offsets[0][j]*a.lifted+a.support_offsets[1][j]*a.elbow_amount.x+a.support_offsets[2][j]*a.elbow_amount.y+a.support_offsets[3][j]*maxf(0.,a.gait)+a.support_offsets[4][j]*maxf(0.,-a.gait)
+                                        pos[j]+=a.support_offsets[0][j]*a.lifted+a.support_offsets[1][j]*a.elbow_amount.x+a.support_offsets[2][j]*a.elbow_amount.y+a.support_offsets[3][j]*maxf(0.,a.gait)+a.support_offsets[4][j]*maxf(0.,-a.gait)+a.support_offsets[5][j]*a.advance
                                     var p=Vector3.ZERO
                                     for k in range(j*4,j*4+4):p+=(fk[a.idx[i][k]]*pos[j])*a.wts[i][k]
                                     pos[j]=p

@@ -30,6 +30,7 @@ func layout():
     for person in room.people:person.visible=person==a
     for label in room.labels:label.hide()
     room.room_title.hide()
+    if not room.grasp:room.piece.hide()
     room.markers.hide()
     var center=a.to_global(a.pivot("ArmL").origin)+Vector3(.02,-.075,0)
     var angle=.24+room.orbit

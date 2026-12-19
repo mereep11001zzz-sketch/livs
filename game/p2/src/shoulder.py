@@ -83,3 +83,45 @@ def append(path):
     put(d[ids].astype('<f').tobytes())
  dest.write(source.read())
  path.write_bytes(dest.getvalue())
+
+
+def adjust_transition(path):
+ """Fit the high-arm, near-straight and deeply bent stages of grasp separately."""
+ import io,struct,json
+ from pathlib import Path
+ from elbow import normals
+ source=io.BytesIO(path.read_bytes())
+ dest=io.BytesIO()
+ def get():return source.read(struct.unpack('<I',source.read(4))[0])
+ def put(b):
+  dest.write(struct.pack('<I',len(b)))
+  dest.write(b)
+  return b
+ meta=json.loads(put(get()))
+ data=json.loads(Path(__file__).with_name('transition.json').read_bytes())[path.stem[0]]
+ names=[n for n,p,v in meta['bones']]
+ frames=np.array([data['transforms'].get(n,np.eye(4,3)) for n in names])
+ pivot=np.array(meta['bones'][names.index('ArmL')][2])
+ for lod in (0,1):
+  v=np.frombuffer(put(get()),'<f').reshape(-1,3).astype(float)
+  put(get())
+  bones=np.frombuffer(put(get()),'<i').reshape(-1,4)
+  w=np.frombuffer(put(get()),'<f').reshape(-1,4)
+  t=np.frombuffer(put(get()),'<i').reshape(-1,3)
+  fields=json.loads(get())
+  put(json.dumps(fields+['Advance','AdvanceNormal']).encode())
+  q=v.copy()
+  for k in fields:
+   ib,db=put(get()),put(get())
+   if k in ('ElbowReach','ElbowCarry'):
+    q[np.frombuffer(ib,'<i')]+=data[k]*np.frombuffer(db,'<f').reshape(-1,3)
+  transforms=(frames[bones]*w[:,:,None,None]).sum(1)
+  r=transforms[:,:3,:].transpose(0,2,1)
+  posed=np.einsum('nij,nj->ni',r,q)+transforms[:,3,:]
+  shift=fit_axilla(v,t,posed,r,pivot)
+  for d in (shift,normals(q+shift,t)-normals(q,t)):
+   indices=np.flatnonzero(np.linalg.norm(d,axis=1)>1.e-6)
+   put(indices.astype('<i').tobytes())
+   put(d[indices].astype('<f').tobytes())
+ dest.write(source.read())
+ path.write_bytes(dest.getvalue())

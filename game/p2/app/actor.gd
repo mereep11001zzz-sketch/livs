@@ -303,8 +303,8 @@ func update_body(values):
             curtain_fit=clampf((.006+front*1.36)/.085,0.,1.)
         if sex!="Growth":
             pressure_key(i,ar,am,bs)
-            for pose_id in 4:
-                var name_key=["ElbowReach","ElbowCarry","WalkLeft","WalkRight"][pose_id]
+            for pose_id in 5:
+                var name_key=["ElbowReach","ElbowCarry","WalkLeft","WalkRight","Advance"][pose_id]
                 var change=src[1][name_key]
                 var edit=verts.duplicate()
                 var cache=elbow_shape[i][pose_id] if pose_id<2 else stride_shape[i][pose_id-2]
@@ -333,7 +333,8 @@ func translate_joint(n,delta):
     var k=rig.find_bone(n)
     rig.set_bone_pose_position(k,rig.get_bone_rest(k).origin+delta)
 func resize_joint(n,v):rig.set_bone_pose_scale(rig.find_bone(n),v)
-var stride_shape=[[{},{}],[{},{}]]
+var stride_shape=[[{},{},{}],[{},{},{}]]
+var advance=0.
 var gait=0.
 func deform(j,trans):
     var a=int(far_view)
@@ -343,6 +344,7 @@ func deform(j,trans):
     if lifted>0. and corr[a].has(j):v+=lifted*corr[a][j]
     if elbow_amount.x>0. and elbow_shape[a][0].has(j):v+=elbow_amount.x*elbow_shape[a][0][j]
     if elbow_amount.y>0. and elbow_shape[a][1].has(j):v+=elbow_amount.y*elbow_shape[a][1][j]
+    if advance>0. and stride_shape[a][2].has(j):v+=advance*stride_shape[a][2][j]
     if gait!=0.:
         var step_key=stride_shape[a][int(gait<0.)]
         if step_key.has(j):v+=absf(gait)*step_key[j]
@@ -461,6 +463,15 @@ func pose(walk,bend,up,twist,close,blink,jaw,turn,wrist=null,reaching=0.0,cleara
         gait=walk*(1.-up)
         body.set_blend_shape_value(7,maxf(0.,gait))
         body.set_blend_shape_value(8,maxf(0.,-gait))
+        advance=0.
+        if wrist!=null and corrective:
+            var shoulder_angle=rig.get_bone_pose_rotation(rig.find_bone("ArmL")).get_angle()
+            var phase=elbow_amount.x+elbow_amount.y
+            if sex.begins_with("M"):
+                advance=smoothstep(.94,1.085,phase)*smoothstep(.63,.81,shoulder_angle)
+            else:
+                advance=smoothstep(.30,.67,shoulder_angle)*(1.-smoothstep(.04,.65,phase))
+        body.set_blend_shape_value(9,advance)
         if not special:
             slide_weights=[up,maxf(0.,gait),maxf(0.,-gait),elbow_amount.x,elbow_amount.y,minf(1.,elbow_amount.x+elbow_amount.y)]
             if layer>=2:
@@ -471,6 +482,7 @@ func pose(walk,bend,up,twist,close,blink,jaw,turn,wrist=null,reaching=0.0,cleara
             meshes[4].set_blend_shape_value(2,elbow_amount.y)
             meshes[4].set_blend_shape_value(3,maxf(0.,gait))
             meshes[4].set_blend_shape_value(4,maxf(0.,-gait))
+            meshes[4].set_blend_shape_value(5,advance)
     follow(turn)
     face_root.transform=pivot("Head")
     if sex!="Growth":
@@ -568,7 +580,7 @@ func ensure_tissues():
             var shapes=[]
             m.blend_shape_mode=Mesh.BLEND_SHAPE_MODE_NORMALIZED
             if support_offsets.is_empty():
-                for field in [corr[0],elbow_shape[0][0],elbow_shape[0][1],stride_shape[0][0],stride_shape[0][1]]:
+                for field in [corr[0],elbow_shape[0][0],elbow_shape[0][1],stride_shape[0][0],stride_shape[0][1],stride_shape[0][2]]:
                     var delta=PackedVector3Array()
                     delta.resize(verts.size())
                     for j in meta.arm_bindings.size():
@@ -577,14 +589,14 @@ func ensure_tissues():
                         for k in 3:offset+=field.get(int(binding[k]),Vector3.ZERO)*binding[k+3]
                         delta[start+j]=offset
                     support_offsets.append(delta)
-            for key in 5:
+            for key in 6:
                 var shape=[]
                 shape.resize(Mesh.ARRAY_MAX)
                 var buffer=verts.duplicate()
                 for j in range(start,buffer.size()):buffer[j]+=support_offsets[key][j]
                 shape[0]=buffer
                 shape[1]=ar[1]
-                m.add_blend_shape(["Lift","Reach","Carry","WalkLeft","WalkRight"][key])
+                m.add_blend_shape(["Lift","Reach","Carry","WalkLeft","WalkRight","Advance"][key])
                 shapes.append(shape)
             m.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,ar,shapes)
         meshes[i].mesh=m

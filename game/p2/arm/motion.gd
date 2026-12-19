@@ -28,7 +28,7 @@ func run():
                             else:
                                 if i==3:pos[j]+=a.muscle_offset(j)
                                 if i==4:
-                                    pos[j]+=a.support_offsets[0][j]*a.lifted+a.support_offsets[1][j]*a.elbow_amount.x+a.support_offsets[2][j]*a.elbow_amount.y+a.support_offsets[3][j]*maxf(0.,a.gait)+a.support_offsets[4][j]*maxf(0.,-a.gait)
+                                    pos[j]+=a.support_offsets[0][j]*a.lifted+a.support_offsets[1][j]*a.elbow_amount.x+a.support_offsets[2][j]*a.elbow_amount.y+a.support_offsets[3][j]*maxf(0.,a.gait)+a.support_offsets[4][j]*maxf(0.,-a.gait)+a.support_offsets[5][j]*a.advance
                                 var p=Vector3.ZERO
                                 for k in range(j*4,j*4+4):p+=(fk[a.idx[i][k]]*pos[j])*a.wts[i][k]
                                 pos[j]=p
