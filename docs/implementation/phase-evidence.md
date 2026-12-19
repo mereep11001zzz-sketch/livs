@@ -1,6 +1,6 @@
 # LIVS｜フェーズ別の採用資料と合格証拠
 
-P2の各資料で確認した範囲、利用条件と検査への対応は[資料台帳](../../game/p2/PROTOCOL.md)で管理する。 [P2.19の試遊一式と判定](../../game/p2/README.md)には[胸郭と胸筋、支持層の断面・挙上・長髪](../../game/p2/thorax/README.md)と[体積と部位ごとの前後幅](../../game/p2/volume/README.md)の実機検査を追加。以前の保存点として[指腹の接触試験](../../game/p2/grip/README.md)、[まぶた・下顎・口腔](../../game/p2/face/README.md)と[歩行・指の開閉による体表交差](../../game/p2/motion/README.md)、[毛束・透過検査](../../game/p2/groom/README.md)を含む。P2は未完了。
+P2の各資料で確認した範囲、利用条件と検査への対応は[資料台帳](../../game/p2/PROTOCOL.md)で管理する。 [P2.21の試遊一式と判定](../../game/p2/README.md)には、[体節・周長・前腕回旋・到達限界と保存の再検査](../../game/p2/measure/README.md)、[実機の座標測定](../../game/p2/measure/real.csv)、[再取得した証拠の照合](../../game/p2/evidence/measure21/retrieval.log)を記録。P2.19以前には[胸郭と胸筋、支持層の断面・挙上・長髪](../../game/p2/thorax/README.md)と[体積と部位ごとの前後幅](../../game/p2/volume/README.md)の実機検査を追加。以前の保存点として[指腹の接触試験](../../game/p2/grip/README.md)、[まぶた・下顎・口腔](../../game/p2/face/README.md)と[歩行・指の開閉による体表交差](../../game/p2/motion/README.md)、[毛束・透過検査](../../game/p2/groom/README.md)を含む。P2は未完了。
 
 [実行仕様](phase-spec.md) · [ヒトリヴの資料台帳](../design/01-human-liv.md#作風と資料)
 

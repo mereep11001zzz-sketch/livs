@@ -38,3 +38,69 @@
 | Height | 鉛直方向 +10% | 全高を変える。斜めの腕などの実長も変化する |
 
 [初回の到達試験](reach-before.csv)では最短の腕と高身長を組み合わせたときに小物との貫通が発生。目標に届かない個体は閉じる手順へ進めない。[旧変形](travel-before.csv)では588姿勢の38件で交差。[前腕を一括で回旋](travel-rigid.csv)すると肘に交差が増加。新しい分布と簡略化後の再評価を[同じ588姿勢](travel.csv)で再試験。隣接頂点を共有しない三角形のBVH交差を計測する。面の圧縮や隣接面の折り返し、サンプル間を保証しない。
+
+### 検査結果と限界
+
+- [680件の安静計測](after.csv)は M・F と右前腕専用版 MX・FX、各2段階、各85条件。基準1、19項目の−1、−0.5、0.5、1、複合6、到達境界2。Heightを変える条件以外の最大高低差0.0606 mm、非隣接面の交差0。外皮の最高点を使い、髪は含まない。腕の短い8件を除く672件で指腹の小さい側の最小接触面積54.39 mm²、最大絶対隙間0.00036 mm。各条件で接近から運搬まで21時点の抜き取り。最短の8件は未把持が期待値。
+- [断面計測](metrics.py)は手首支点から肘へ17 mm、足首支点から膝へ20 mm。三角形と平面の交線の全長を足し、交点の奇数出現を監視。近景で下限・基準・上限の手首は M 157.2 / 169.9 / 191.7、F 145.7 / 157.5 / 177.8 mm。足首は M 188.6 / 221.8 / 255.1、F 130.2 / 153.2 / 176.1 mm。支点の移動に伴って切断位置の形状も変わる。頭部と骨盤の幅と前後径は測定帯の外接幅。
+- [通常の頭部](groom.csv)・[胸部拡大](groom-wide.csv)で、各432件の毛幹と裏面の交差0。頭蓋幅・奥行き・耳を同時に−1、0、1とする限定条件。固定部の交差は binding_pairs に分離。独立した比率の全組合せ、透過のちらつきや写実性の判定は残る。
+- P2.20は[保存直後](../evidence/measure20/saved.jpg)と[再起動時](../evidence/measure20/restart.jpg)が不一致。[JSONの数値仕様](https://docs.godotengine.org/en/4.5/classes/class_json.html)を参照し、[読み取り対照](../evidence/measure20/schema.log)で正しい版まで弾くことを確認。P2.21では有限な整数値の確認後に版番号を整数で照合。[再試験](schema-fixed.log)で2・3を受理し、2.5、4、文字列、null を拒否。P2-04、仕様参照のみ。失敗版は[ビルド記録](../evidence/measure20/failed-manifest.json)とソースを保存した。
+- [Win64の再計測](real.csv)は操作段階末尾の座標。世界座標の頂点列は[world.npz](../evidence/measure21/world.npz)にSHA-256をキーとして保存。表示層を替えた場面も皮膚を計測。骨・筋・支持物の表面検査には使用しない。[画像と時点の対応](../evidence/measure21/body-stills.json)は動画の先頭を0とし、画像名に seg- を付ける。支点の確認には正面11場面の左右の肩・肘・手首と股・膝・足首、計264点の投影先で画像の色も照合する。
+- 再調査は2026-12-20 JST。検索・照合の項目は OpenSim How Scaling Works、anthropometry wrist girth ankle girth、forearm pronation in vivo 3D kinematics、Godot 4.5 Skeleton3D / Camera3D / JSON。前腕の剛体回旋案は肘の交差が増えたため見送った。人の平均寸法の推定や診療目的の評価には使わない。
+
+### 再現
+
+Blender 4.4.0、Godot 4.5.1 stable と同版のテンプレート、Python 3.12、NumPy、Pillow、FFmpeg を使った。以下はリポジトリ直下で専用の空作業先を指定したPowerShell。ビルドはソース `6db6e86d81229398e987d0e06362c2a0001dbdde` で行い、監査は証拠を含むコミットで行う。Godotはコンソール版。エクスポートの再生成時はその回の版情報と比較する。
+
+```powershell
+$ErrorActionPreference = 'Stop'
+$PSNativeCommandUseErrorActionPreference = $true
+$g = (Resolve-Path game/p2).Path
+$work = (New-Item -ItemType Directory 'p2-local-check').FullName
+$stage = "$work/stage"
+Copy-Item -Recurse "$g/app" $stage
+foreach ($m in 'Adults','Forearm','Growth') {
+  blender --factory-startup -b -Y "$g/master/$m.blend" --python-exit-code 1 --python "$g/src/bake.py" -- $stage
+}
+blender --factory-startup -b -Y --python-exit-code 1 --python "$g/src/correct.py" -- $stage
+foreach ($m in 'Hair','Oral') {
+  $script = $m.ToLowerInvariant() + '_bake.py'
+  blender --factory-startup -b -Y "$g/master/$m.blend" --python-exit-code 1 --python "$g/src/$script" -- $stage
+}
+$env:LIVS_MEASURE = (New-Item -ItemType Directory "$work/static").FullName
+$env:LIVS_MEASURE_QUICK = '0'
+$env:LIVS_TRAVEL = (New-Item -ItemType Directory "$work/moving").FullName
+$env:LIVS_PROFILE_TEST = (New-Item -ItemType Directory "$work/profile/capture").FullName.Replace('\','/')
+foreach ($test in 'profile','scan','travel') {
+  & $godot --headless --path $stage -s "$g/measure/$test.gd" --quit-after 100
+}
+blender --factory-startup -b -Y --python-exit-code 1 --python "$g/measure/metrics.py" -- $stage $env:LIVS_MEASURE "$work/after.csv"
+blender --factory-startup -b -Y --python-exit-code 1 --python "$g/measure/travel.py" -- $stage $env:LIVS_TRAVEL "$work/travel.csv"
+python "$g/build.py" --godot $godot --out "$work/export"
+```
+
+P2.19から形態キーを作り直す場合だけ、旧版の Adults.blend、Forearm.blend のそれぞれに対し `blender --factory-startup -b -Y <旧原本> --python-exit-code 1 --python game/p2/src/segments.py -- <別ディレクトリの同名ファイル>` を使う。現原本に二重適用しない。髪は[手順](../groom/REPRODUCE.md)に従い作業コピーで instrument.py を実行し、LIVS_CHEST_STRESS を0と1に切り替えて capture.gd と intersect.py で再検査する。
+
+- 実機の133件には顔・耳・手の寄り16件を含む。これらの画面では比較点を合わせるため人物が上下に移動する。最初の監査は寄りにも床判定を適用したため失敗した。再計測では全高を Y の最大値と最小値の差とし、floor列に表示時の最小Yを残した。共通の床を使う117件で外皮の最低点を検証し、寄りの16件では接地を判定しない。全133件で非隣接面の交差0。手の形と手首の曲げ方、股関節の圧縮、層間の厚みは引き続き確認が必要。
+
+### Windowsでの再試験と証拠
+
+Dの試験専用フォルダーで旧版5ファイルとリンクのハッシュを照合。隣に新版ZIPを展開し5ファイルを検査後、終了済みの旧版を退避しフォルダーを入れ替えた。実行した場所は `D:\LIVS-P2-bb2e74f\trial\Playtest\LIVS.exe`。常設先には置かない。各実行群の前後に [cursors.py](../../p0/tests/cursors.py) を別作業先で実行し、[前](../evidence/measure21/before.png)・[後](../evidence/measure21/after.png) の矢印と文字カーソルを目視し、既存の正常描画と照合。異常や未確認の場合は画面操作しない。補助ポインターは停止しない。
+
+許可済み専用リンクを $link、検証EXEを $exe、空の記録先を $run とした。自動試験用の保存先は各記録先の親。下の2群で保存を分け、本人の設定を使わない。F12とEscは対象ウィンドウへ送信し、動作はテスト内で入力イベントを通した。本人による試遊は未確認。
+
+```powershell
+foreach ($s in 'bench','measure','restore') {
+  python "$g/play_win.py" $link $exe P2.21 "$run/body/$s" --suite $s
+}
+foreach ($s in 'full','restore') {
+  python "$g/play_win.py" $link $exe P2.21 "$run/$s" --suite $s
+}
+```
+
+作成時は証拠の作業コピーで `python game/p2/measure/collect.py <記録先> <ffmpeg> <stage>` を実行。既存の動画がある場合は上書きしない。取得した証拠を確認する場合は次を実行。後者はゲームを起動せず、ZIP・画像・動画・計測ログを再検算する。
+
+```powershell
+blender --factory-startup -b -Y --python-exit-code 1 --python "$g/measure/runtime.py" -- "$work/real.csv"
+python "$g/measure/audit.py" ffmpeg
+```
