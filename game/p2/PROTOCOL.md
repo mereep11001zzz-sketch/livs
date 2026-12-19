@@ -22,6 +22,6 @@ Windows x64、RTX 2070 SUPER 8192 MiB、1152×648、垂直同期なし。フレ�
 | [Blender 4.5 Surface UV Map](https://docs.blender.org/manual/en/4.5/modeling/curves_new/properties.html) | 頭皮に対して根を保持し、頭部変形後に追従させる。P2-05 | マニュアル参照のみ |
 | [Godot 4.5 StandardMaterial3D](https://docs.godotengine.org/ja/4.5/tutorials/3d/standard_material_3d.html) TransparencyとAlpha Antialiasing | 透過順、切り抜き、ハッシュの縁と負荷を同じ髪で検査。P2-05、06 | 公式文書参照のみ |
 | [DOGWALK GodotFest 2025](https://media.ccc.de/v/godotfest2025-making-of-dogwalk-blender-studio-s-game-project) 14:50 Requirements、35:20 Export & Import | 公式配信の画面を確認。編集と出力を分けて再取込する。P2-06 | Blender Studio、CC BY 4.0、参照のみ |
-| [Blender公式紹介](https://www.youtube.com/watch?v=qSR-qK2vRQY)、[Live Hair Retopology](https://studio.blender.org/training/stylized-character-workflow/live-hair-retopology/) | 公式ページと埋込先。映像の該当時刻は未確認。髪はシルエットと毛先を別検査。P2-01、05 | 参照先。動画の転載・再配布なし |
+| [Blender公式紹介](https://www.youtube.com/watch?v=qSR-qK2vRQY)、[Live Hair Retopology](https://studio.blender.org/training/stylized-character-workflow/live-hair-retopology/) | 公式プレーヤーを無音で目視。紹介00:33の頭蓋と00:51の眼周囲の面の流れを参照。[Snow公式配信](https://www.youtube.com/watch?v=7xMRyBHeDBo&t=4301s) 1:11:41の頭髪の大きな稜線と2:24:30の密な面の切替を確認。髪はシルエットと毛先を別検査。P2-01、05 | 参照先。動画の転載・再配布なし |
 
 初回画面操作前にP0のcursors.pyで標準矢印とI字を白黒背景に実描画し、両方を確認した。[開始前](evidence/before.png)。次は男女の骨・筋束・支持層と外皮を作り、ゲーム内で髪を付ける前の四面を比較する。

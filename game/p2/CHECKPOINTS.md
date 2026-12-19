@@ -29,3 +29,7 @@ $env:LIVS_P2_CAPTURE=(New-Item -ItemType Directory ../pilot).FullName
 小物中心 (0.255,1.070,0.355) m、寸法32×36×85 mmを先に固定。腕2節の到達と実指の三角面を検査。src/hand_samples.gd を一時プロジェクトに置き lab.tscn のスクリプト参照をそのコピーへ替えてヘッドレスで実行し、LIVS_P2_CAPTURE へ候補姿勢を出力。そこで python fit.py（NumPy、SciPy 1.18.1）で近遠共通の手首姿勢を探索。src/clip_test.gd も同じ手順で101時点を検算した。
 
 [初稿](evidence/03-before.log)は女性の到達距離不足と男性指の進入あり。小物を固定したまま両体の立ち位置をZ +0.08 mに置き、手の向きと接近経路を補正。[再検査](evidence/03-after.log)と[描画時の保持](evidence/03-hold.log)で基準形状の近遠を対照。実指の三角面を小物のYZ範囲で切り、X方向の対向する間隔を記録。親指と他指の接点は小物の縁に偏る。[初期の見切れ](evidence/03-occlusion.jpg)のためカメラを変更。指の腹、他の体型での接触は未達。次はWin64で観察・保存・負荷を再試験。
+
+## P2.04
+
+1837a0b で python game/p2/build.py --godot $godot --out ../export04 を実行。Dの専用リンクで full、restore、bench の3プロセスを起動し、いずれもEscで正常終了。[実機の旧記録](evidence/04/)にマニフェストと計測値を残し、旧ZIPは登録しない。再起動の視点不一致を避けるため F5 で保存した。髪が頭と一体で振れる、近景の生え際に不自然な束がある、胸郭・筋量の操作が内部表示と十分に連動しない。次はこれらの修正、専用形状と再取り込み、全条件の再計測を行う。
