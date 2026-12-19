@@ -152,6 +152,25 @@ for group in ['32df','32dv']:
    assert min(float(r[k]) for k in ('pad0','pad1'))>=6
    assert max(abs(float(r[k])) for k in ('thumb_gap','index_gap'))<=2
  print('PASS',group,len(data),'samples, independent regions and signed pad clearances')
+challenge=read(where/'held-out.json')
+assert challenge['seed']=='c9969702d28a673a59214d799e87ef8f156cb61c'
+for j in range(8):
+ entropy=hashlib.sha256((challenge['seed']+'-'+str(j)).encode()).digest()
+ assert challenge['cases']['blind'+str(j)]==dict(zip(hand+foot,[(d%9-4)*.25 for d in entropy[:10]]))
+for prefix in ('32blind','32blindX'):
+ trials=list(csv.DictReader((where/(prefix+'-samples.csv')).open()))
+ checks=list(csv.DictReader((where/(prefix+'-intersections.csv')).open()))
+ assert len(trials)==len(checks)==648
+ assert {r['case'] for r in trials}==set(challenge['cases'])
+ assert all(int(r['foot_pairs'])==int(r['hand_pairs'])==0 for r in checks)
+ for r in trials:
+  if r['hits']:assert int(r['hits'])==0
+  if r['stage'].startswith(('hold','carry')):
+   assert float(r['limit'])>=.3924 and int(r['unreachable'])==0
+   assert min(float(r[k]) for k in ('pad0','pad1'))>=6
+   assert max(abs(float(r[k])) for k in ('thumb_gap','index_gap'))<=2
+  if r['stage'] in ('rest','squat'):assert max(abs(float(r[k])) for k in ('rheel','rball','lheel','lball'))<=2
+ print('PASS',prefix,len(trials),'samples including neutral controls')
 series=frames('extremities')
 back=frames('reload')
 shots=read(ev/'extremities-stills.json')

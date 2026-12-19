@@ -79,6 +79,20 @@ func run():
         cases["all"+str(side)]=both
     cases["mix"]={"Hand":.75,"Digits":-.75,"Thenar":1.,"FingerPad":.5,"PalmDepth":-.5,"Heel":-.75,"Instep":.75,"Toes":.25,"ToePad":-.75,"FootWidth":.5}
     cases["reserve"]={"Hand":-.5,"PalmDepth":.25,"Digits":.75,"FingerPad":-.25,"Thenar":-.75,"FootWidth":-.75,"Instep":.5,"Toes":-.75,"ToePad":.5,"Heel":1.}
+    var challenge=OS.get_environment("LIVS_DISTAL_HOLDOUT")
+    if challenge!="":
+        # Derive a reproducible grid sample only after the artifact has been stored.
+        # These are synthetic combinations, not a population distribution.
+        assert(challenge.length()==40 and not fast)
+        cases={"neutral":{}}
+        for j in 8:
+            var input={}
+            var digits=(challenge+"-"+str(j)).sha256_buffer()
+            for k in 10:input[(HAND+FOOT)[k]]=(int(digits[k])%9-4)*.25
+            cases["blind"+str(j)]=input
+        var trial=FileAccess.open(folder.path_join("held-out.json"),FileAccess.WRITE)
+        trial.store_string(JSON.stringify({"seed":challenge,"cases":cases},"  ",true,true)+"\n")
+        trial.close()
     for sex in (["M","F"] if OS.get_environment("LIVS_VARIANT")!="1" else ["MX","FX"]):
         var a=load("res://actor.gd").new()
         root.add_child(a)
