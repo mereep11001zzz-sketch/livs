@@ -25,6 +25,8 @@ with Path(sys.argv[-1]).open('w',newline='') as f:
     p={k:np.array(a)-center for k,a in m['pivots'].items()}
     fields=[r['n'],name,m['sex'],m['lod'],*intersections(v,t)]
     if r['grip'] or name in ('stride','lift','low'):
-     values=[v[:,1].max(),v[:,1].min()]+['']*17
+     values=[v[:,1].max(),v[:,1].min()]+['']*18
     else:values=summary(v,t,p)
+    # Portraits align eyes or wrists. Retain the absolute minimum separately.
+    values[0]=round(float(np.ptp(v[:,1])),5)
     out.writerow(fields+values)
