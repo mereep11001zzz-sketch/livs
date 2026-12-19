@@ -1,7 +1,7 @@
 extends Node3D
 
 const Actor=preload("res://actor.gd")
-const BUILD="P2.02"
+const BUILD="P2.03"
 const VIEWS=["FRONT","PROFILE","BACK","3/4","FACE","HAND","FEET","EAR","GRIP"]
 const LAYERS=["Surface","Bone","Muscle","Support"]
 var people=[]
@@ -111,22 +111,26 @@ func build_panel():
     action=label(906,594,"",14)
     for i in 2:labels.append(label(100+i*420,605,"",14,"b2cedb"))
 func layout():
-    var angle=[0.0,PI*.5,PI,PI*.25,.08,1.42,.05,1.24,.13][view]+orbit
+    var angle=[0.0,PI*.5,PI,PI*.25,.08,1.42,.05,1.24,-.39][view]+orbit
     var span=[2.23,2.23,2.23,2.23,.55,.48,.66,.5,.53][view]*zoom
     if pair and view<4:span*=1+.42*blend[KEY_R]
+    if view==8 and grasp in [3,4]:span=1.76*zoom
     var focus=[.91,.91,.91,.91,1.60,.9,.117,1.6,1.04][view]
     var focal=Vector3(0,focus,0)
+    if view==8:
+        focal=Vector3(.255,.70 if grasp in [3,4] else 1.104,.355)
+    elif view<4:focal.z=walk_time
     var axis=Vector3(cos(angle),0,-sin(angle))
     for i in 2:
         var a=people[i]
         a.visible=pair or i==who
-        a.position.x=0;a.position.z=0
+        a.position.x=0;a.position.z=.08 if grasp else walk_time
         var center=Vector3.ZERO
         if view==6:a.position.z=-.048
         if view==5:center=a.to_global(a.pivot("HandL").origin)+Vector3(0,-.106,0)
         if view in [4,7]:center=a.face_root.to_global(a.vec(a.meta.eye)-a.rest.Head)-Vector3(.037,0,.061)
         if view==8:center=Vector3(.25,1.04,.40)
-        if view in [4,5,7,8]:
+        if view in [4,5,7]:
             a.position+=focal-center
         if pair:a.position+=axis*span*(i-.5)*.618
         labels[i].visible=a.visible and view<4
@@ -136,13 +140,16 @@ func layout():
     cam.look_at(focal)
     cam.size=span
     cam.h_offset=span*134/648
+    piece.visible=grasp!=0 or view==8
     active.text="TAB   /   "+["M","F"][who]+"    •    "+VIEWS[view]
     status.text=LAYERS[layer]+"    /    "+("Dual" if pair else "Solo")+"    /    %.2fx"%(1/zoom)
     editor.text="EDIT    "+controls[param]+"    %+.2f"%people[who].val(controls[param])+"\n"+note
     action.text="Sole   %+.1f    %+.1f mm"%[people[who].support[0]*1000,people[who].support[1]*1000]
 func command(k):
     if k==KEY_ESCAPE:
+        emit({"event":"escape","n":rig_frame})
         get_tree().quit()
+    elif grasp>0 and k not in [KEY_G,KEY_K,KEY_F10,KEY_F11,KEY_B,KEY_J,KEY_N,KEY_SPACE,KEY_F12]:return
     elif k==KEY_TAB:who=1-who
     elif k==KEY_V:pair=not pair
     elif k>=KEY_F1 and k<=KEY_F9:
@@ -156,6 +163,7 @@ func command(k):
         for a in people:
             a.far_view=not a.far_view
             a.set_layer(layer)
+        wardrobe()
     elif k in [KEY_BRACKETLEFT,KEY_BRACKETRIGHT]:
         param=posmod(param+(1 if k==KEY_BRACKETRIGHT else -1),controls.size())
     elif k in [KEY_EQUAL,KEY_MINUS,KEY_PLUS,KEY_0]:
@@ -168,40 +176,169 @@ func command(k):
         modes[k]=not modes.get(k,false)
     else:extra(k)
 func _input(ev):
-    if ev is InputEventKey and ev.pressed and not ev.echo:command(ev.keycode)
+    if ev is InputEventKey and ev.pressed and not ev.echo:
+        if suite:inputs.append(OS.get_keycode_string(ev.keycode))
+        command(ev.keycode)
     if ev is InputEventMouseMotion and ev.button_mask&MOUSE_BUTTON_MASK_RIGHT:orbit-=ev.relative.x*.009
     if ev is InputEventMouseButton and ev.pressed:
         if ev.button_index==MOUSE_BUTTON_WHEEL_UP:zoom=maxf(.42,zoom*.88)
         if ev.button_index==MOUSE_BUTTON_WHEEL_DOWN:zoom=minf(2.0,zoom/.88)
 func _process(dt):
+    if measurement:return
+    if armed:dt=1./30.
     frame+=1
     t+=dt
     blink=maxf(0,blink-dt)
     for k in [KEY_W,KEY_C,KEY_R,KEY_T,KEY_H,KEY_J,KEY_Q]:
         blend[k]=move_toward(float(blend.get(k,0)),float(modes.get(k,false)),dt*3)
+    walk_time+=dt*blend[KEY_W]*.83
     for a in people:
+        if grasp and a==people[who]:continue
+        if not pair and a!=people[who] and not a.support.is_empty():continue
         a.pose(blend[KEY_W]*sin(t*6),blend[KEY_C],blend[KEY_R],blend[KEY_T],blend[KEY_H],sin(PI*blink/.46),blend[KEY_J],blend[KEY_Q]*sin(t*5)*.63)
+    if grasp:grip_step(dt)
     layout()
+    if folder!="" and not announced:
+        announced=true
+        emit({"event":"draw","build":BUILD,"config":config(),"pid":OS.get_process_id()})
+var announced=false
+var alpha=0
+var piece
+var home=Vector3(.255,1.07,.355)
+var half=Vector3(.016,.018,.0425)
+var grasp=0
+var grab_t=0.0
+var hold_t=0.0
+var carry=false
+var anchor=Vector3.ZERO
+var contacts=[]
+var last_depth=0.0
+var walk_time=0.0
+var profile="user://p2-person.json"
+var suite
+var measurement=false
+var inputs=[]
+var armed=false
+func wardrobe():
+    for i in 2:people[i].dress(hair_id[i],alpha)
+    note=["Bare","Crop","Long","Curl"][hair_id[who]]+"  /  "+["Cutout","Hash","Blend"][alpha]
+func config():
+    return {"schema":1,"models":[people[0].options,people[1].options],"hair":hair_id,"alpha":alpha,"view":view,"orbit":orbit,"zoom":zoom,"selected":who,"pair":pair}
+func numeric(x,l,h):return typeof(x) in [TYPE_FLOAT,TYPE_INT] and is_finite(x) and x>=l and x<=h
+func valid(x):
+    if typeof(x)!=TYPE_DICTIONARY or x.size()!=9:return false
+    for field in config():
+        if not x.has(field):return false
+    for f in ["view","alpha","selected","schema"]:
+        if not numeric(x[f],0,{"view":8,"alpha":2,"selected":1,"schema":1}[f]) or int(x[f])!=x[f]:return false
+    if x.schema!=1 or typeof(x.pair)!=TYPE_BOOL or not numeric(x.zoom,.42,2.0) or not numeric(x.orbit,-10000,10000):return false
+    for f in ["models","hair"]:
+        if typeof(x[f])!=TYPE_ARRAY or x[f].size()!=2:return false
+    for i in 2:
+        if not numeric(x.hair[i],0,3) or int(x.hair[i])!=x.hair[i]:return false
+        if typeof(x.models[i])!=TYPE_DICTIONARY:return false
+        for k in x.models[i]:
+            if k not in controls or not numeric(x.models[i][k],-1,1):return false
+    return true
+func save_profile(x):
+    if not valid(x):return false
+    var f=FileAccess.open(profile+".next",FileAccess.WRITE)
+    if not f:return false
+    f.store_string(JSON.stringify(x,"",true,true))
+    f.close()
+    if DirAccess.rename_absolute(profile+".next",profile)!=OK:return false
+    return true
+func neutral():
+    modes.clear()
+    blend.clear()
+    blink=0
+    walk_time=0
+    layer=0
+    grasp=0;carry=false;grab_t=0;hold_t=0
+    piece.position=home
+    contacts=[]
+    last_depth=0
+    for a in people:a.set_layer(0)
+func restore():
+    if not FileAccess.file_exists(profile):return false
+    var p=JSON.new()
+    if p.parse(FileAccess.get_file_as_string(profile))!=OK or not valid(p.data):return false
+    var x=p.data
+    neutral()
+    for i in 2:
+        people[i].update_body(x.models[i])
+        hair_id[i]=int(x.hair[i])
+    alpha=int(x.alpha)
+    who=int(x.selected)
+    view=int(x.view)
+    pair=x.pair
+    orbit=x.orbit;zoom=x.zoom
+    wardrobe()
+    return true
+func extra(k):
+    match k:
+        KEY_Y:
+            hair_id[who]=(hair_id[who]+1)%4
+            wardrobe()
+        KEY_U:
+            alpha=(alpha+1)%3
+            wardrobe()
+        KEY_F10:note="Saved" if save_profile(config()) else "Save rejected"
+        KEY_F11:note="Restored" if restore() else "Load rejected"
+        KEY_G:
+            if grasp==0:
+                neutral()
+                pair=false;view=8;orbit=0;zoom=1;grasp=1
+            elif grasp==2:
+                grasp=3
+                anchor=piece.position
+            else:neutral()
+        KEY_K:
+            if grasp==2:carry=true
+        KEY_F12:
+            if folder!="" and not armed:
+                armed=true
+                run_suite()
 func init_test():
-    if folder.is_empty():return
-    for i in 14:
-        view=4
-        if i in [0,1,2,3]:
-            for a in people:a.dress(i,0)
-        if i in [4,5,6,7]:
-            view=1 if i==5 else 4
-            orbit=1.33 if i==4 else (PI if i==6 else 0)
-            for a in people:a.dress(2,0 if i<7 else 2)
-        if i>=8:
-            for a in people:a.dress(0,0)
-            view=4 if i<=9 else 0
-            if i==8:command(KEY_B)
-            if i==9:command(KEY_J)
-            if i==10:command(KEY_C)
-            if i==11:command(KEY_R)
-            if i==12:command(KEY_C);command(KEY_R);command(KEY_W)
-            if i==13:command(KEY_W);command(KEY_H);view=5
-        for f in (10 if i==8 else 24):await RenderingServer.frame_post_draw
-        get_viewport().get_texture().get_image().save_jpg(folder.path_join(str(i)+".jpg"),.95)
-    get_tree().quit()
-func extra(k):pass
+    piece=block(half*2,home,"f9a342")
+    if folder!="":
+        profile=folder.get_base_dir().path_join("p2-person.json")
+        suite=FileAccess.open(folder.path_join("run.jsonl"),FileAccess.WRITE)
+        emit({"event":"boot","path":OS.get_executable_path(),"pid":OS.get_process_id(),"build":BUILD,"gpu":RenderingServer.get_video_adapter_name()})
+    if restore():note="Restored"
+func emit(row):
+    if suite:
+        suite.store_line(JSON.stringify(row,"",true,true))
+        suite.flush()
+var carried=Vector3.ZERO
+func grip_step(dt):
+    var a=people[who]
+    a.position.x=0
+    a.position.z=.08
+    if grasp==1:
+        grab_t=move_toward(grab_t,1,dt*1.24)
+    if grasp==2 and carry:hold_t=minf(1,hold_t+dt*1.35)
+    if grasp==3:grab_t=move_toward(grab_t,0,dt*1.24)
+    var delta=Vector3(-.085,.095,-.047)*smoothstep(0.,1.,hold_t)
+    var target=home+delta
+    a.move_hand(target,grab_t)
+    if grasp==2:
+        piece.position=a.to_global(a.pivot("HandL").origin)+carried
+    if grasp==3:
+        piece.position=anchor
+        piece.position.y=maxf(half.y,anchor.y-3.2*pow(maxf(0,.69-grab_t),2))
+        if grab_t<=0:grasp=4
+    contacts=a.contacts(piece.position,half)
+    var gaps=contacts[0]
+    var ok=absf(gaps[0])<=.002 and absf(gaps[1])<=.002 and contacts[1]==0
+    if grasp==1 and grab_t>=1:
+        if ok:
+            grasp=2
+            carried=piece.position-a.to_global(a.pivot("HandL").origin)
+        else:grasp=5
+    if grasp==2 and not ok:
+        grasp=5
+    note=["Idle","Approach","Hold","Release","Free","No contact"][grasp]
+    if grasp==2:note+="  %.2f / %.2f mm"%[gaps[0]*1000,gaps[1]*1000]
+func run_suite():
+    pass

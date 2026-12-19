@@ -23,3 +23,9 @@ $env:LIVS_P2_CAPTURE=(New-Item -ItemType Directory ../pilot).FullName
 - [表情で全身の陰影が変化](evidence/02-before-8.jpg) → [法線つき絶対形状](evidence/02-after-8.jpg)。口の開きは補助口腔形状。解剖学的な顎の動きは未達。
 - [腕の重なりと脇の引きつれ](evidence/02-before-11.jpg) → [上腕重みと表示幅の修正](evidence/02-after-11.jpg)。前腕の輪郭は要改善。
 - 次は固定寸法への到達、実指の測定、プロファイル、髪と負荷のWin64対照。
+
+## P2.03
+
+小物中心 (0.255,1.070,0.355) m、寸法32×36×85 mmを先に固定。腕2節の到達と実指の三角面を検査。src/hand_samples.gd を一時プロジェクトに置き lab.tscn のスクリプト参照をそのコピーへ替えてヘッドレスで実行し、LIVS_P2_CAPTURE へ候補姿勢を出力。そこで python fit.py（NumPy、SciPy 1.18.1）で近遠共通の手首姿勢を探索。src/clip_test.gd も同じ手順で101時点を検算した。
+
+[初稿](evidence/03-before.log)は女性の到達距離不足と男性指の進入あり。小物を固定したまま両体の立ち位置をZ +0.08 mに置き、手の向きと接近経路を補正。[再検査](evidence/03-after.log)と[描画時の保持](evidence/03-hold.log)で基準形状の近遠を対照。実指の三角面を小物のYZ範囲で切り、X方向の対向する間隔を記録。親指と他指の接点は小物の縁に偏る。[初期の見切れ](evidence/03-occlusion.jpg)のためカメラを変更。指の腹、他の体型での接触は未達。次はWin64で観察・保存・負荷を再試験。

@@ -91,6 +91,7 @@ func setup(tag):
                 var v=ar[0][j]
                 if v.y<.035:soles[i].append(j)
                 if v.x>.24 and v.y<rest.HandL.y-.035:pads[i].append(j)
+    cache_triangles()
     shape_names=data[1][1].keys()
     add_child(face_root)
     for d in [-1,1]:
@@ -205,7 +206,9 @@ func reach(wrist,amount):
     var before=pivot("HandL").origin
     aim("ArmL","ForeL",pivot("ForeL").origin.lerp(elbow,amount))
     aim("ForeL","HandL",before.lerp(wrist,amount))
-    rig.set_bone_pose_rotation(rig.find_bone("HandL"),Quaternion.IDENTITY.slerp(pivot("ForeL").basis.get_rotation_quaternion().inverse(),amount))
+    var e=Vector3(-64.2151,1.0638,.999)/60 if sex=="M" else Vector3(-64.7554,.8729,1.0479)/60
+    var q=Quaternion(Vector3.BACK,e.z)*Quaternion(Vector3.RIGHT,e.y)*Quaternion(Vector3.UP,e.x)
+    rig.set_bone_pose_rotation(rig.find_bone("HandL"),Quaternion.IDENTITY.slerp(pivot("ForeL").basis.get_rotation_quaternion().inverse()*q,amount))
 func pose(walk,bend,up,twist,close,blink,jaw,turn,wrist=null,reaching=0.0):
     rig.reset_bone_poses()
     rotate_joint("Spine",Vector3.RIGHT,.27*bend+val("Posture")*.13)
@@ -229,7 +232,13 @@ func pose(walk,bend,up,twist,close,blink,jaw,turn,wrist=null,reaching=0.0):
         for j in 5:
             rotate_joint("Digit"+str(j)+side,Vector3.BACK,d*close*(.46 if j==0 else -.77))
             rotate_joint("Tip"+str(j)+side,Vector3.BACK,d*close*(.28 if j==0 else -.83))
-    if wrist!=null:reach(wrist,reaching)
+    if wrist!=null:
+        reach(wrist,reaching)
+        rotate_joint("Digit0L",Vector3.BACK,-.4*clampf(1-close,0,1)*reaching)
+        for j in range(1,5):
+            rotate_joint("Digit"+str(j)+"L",Vector3.BACK,.16*(1-close)*reaching)
+            rotate_joint("Tip"+str(j)+"L",Vector3.BACK,0)
+        rotate_joint("Tip0L",Vector3.BACK,0)
     face_root.transform=pivot("Head")
     for eye in eyes:
         eye.scale.y=.032*maxf(.03,1-blink)
@@ -319,3 +328,62 @@ func dress(style,alpha):
     mat.transparency=[BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR,BaseMaterial3D.TRANSPARENCY_ALPHA_HASH,BaseMaterial3D.TRANSPARENCY_ALPHA][alpha]
     mat.alpha_scissor_threshold=.33
     hair.material_override=mat
+var hand_tri=[[],[]]
+func cache_triangles():
+    for a in 2:
+        var selected={}
+        var arr=library[sex][a+1][0][Mesh.ARRAY_INDEX]
+        for i in pads[a]:
+            var n=rig.get_bone_name(idx[a][4*i])
+            selected[i]=0 if "0L" in n else 1 if "Digit" in n or "Tip" in n else 2
+        for k in range(0,arr.size(),3):
+            var x=arr[k];var y=arr[k+1];var z=arr[k+2]
+            if selected.has(x) and selected.has(y) and selected.has(z):
+                var ids=[selected[x],selected[y],selected[z]]
+                ids.sort()
+                hand_tri[a].append([x,y,z,ids[1]])
+func contacts(center,half):
+    var tr=transforms()
+    var a=int(far_view)
+    var v={}
+    for j in pads[a]:v[j]=to_global(deform(j,tr))-center
+    var gap=[1.,1.,1.]
+    var contact_pts=[Vector3.ZERO,Vector3.ZERO]
+    var penetrating=0
+    for face in hand_tri[a]:
+        var x=v[face[0]];var y=v[face[1]];var z=v[face[2]]
+        var lo=x.min(y).min(z);var hi=x.max(y).max(z)
+        if lo.y>half.y or hi.y< -half.y or lo.z>half.z or hi.z< -half.z:continue
+        var poly=[x,y,z]
+        for axis in [1,2]:
+            for d in [-1,1]:
+                var result=[]
+                for i in poly.size():
+                    var cur=poly[i];var prev=poly[i-1]
+                    if (cur[axis]*d<=half[axis])!=(prev[axis]*d<=half[axis]):
+                        result.append(prev.lerp(cur,(d*half[axis]-prev[axis])/(cur[axis]-prev[axis])))
+                    if cur[axis]*d<=half[axis]:result.append(cur)
+                poly=result
+        if poly.is_empty():continue
+        var left=poly[0];var right=poly[0]
+        for p in poly:
+            if p.x<left.x:left=p
+            if p.x>right.x:right=p
+        var g1=-right.x-half.x;var g2=left.x-half.x
+        var group=face[3]
+        if maxf(g1,g2)<-.00005:penetrating+=1
+        var g=[g1,g2,maxf(g1,g2)][group]
+        if g<gap[group]:
+            gap[group]=g
+            if group<2:contact_pts[group]=center+(right if group==0 else left)
+    return [gap,penetrating,contact_pts]
+func offset():return Vector3(.07045,.1327242,.0080666) if sex=="M" else Vector3(.032808,.1023255,.027685)
+func move_hand(prop,t):
+    var m=smoothstep(.0,.54,t)
+    var v=1-smoothstep(.54,.86,t)
+    var wrist=to_local(prop)+offset()+Vector3.UP*.136*v
+    wrist.x+=.20*sin(m*PI)
+    var closure=smoothstep(.85,1,t)
+    if sex=="M":wrist.x+=.013*smoothstep(.0,.19,v)
+    else:wrist.x-=.0034*sin(closure*PI)
+    pose(0,0,0,0,closure,0,0,0,wrist,m)
