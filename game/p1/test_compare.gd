@@ -64,11 +64,34 @@ func run():
     scene.set_mode(false)
     require(scene.load_state(p), "test load failed")
     require(scene.variant == 1 and scene.preset == 3 and scene.comparing, "wrong reload state")
-    var f := FileAccess.open(p, FileAccess.WRITE)
-    f.store_string('{"schema":1,"variant":7,"preset":3}')
-    f.close()
-    require(not scene.load_state(p) and scene.variant == 1, "bad data replaced valid controls")
+    require(scene.save_state(p),"overwrite valid settings")
+    var good := FileAccess.get_file_as_string(p)
+    var bad := "user://p1-malformed-test.json"
+    for field in ["variant","preset","zoom","orbit","schema"]:
+        for invalid in [null, false, "0", 99, -99, []]:
+            var obj = JSON.parse_string(good)
+            obj[field] = invalid
+            var f := FileAccess.open(bad, FileAccess.WRITE)
+            f.store_string(JSON.stringify(obj))
+            f.close()
+            require(not scene.load_state(bad),"accepted invalid "+field)
+            require(scene.variant==1 and scene.preset==3 and scene.zoom==1 and scene.orbit==0,"invalid load changed state")
+    for invalid in ["", "[]", "{", "null", '{"schema":2,"variant":0.2,"preset":0,"orbit":0,"zoom":1}']:
+        var f := FileAccess.open(bad, FileAccess.WRITE)
+        f.store_string(invalid)
+        f.close()
+        require(not scene.load_state(bad),"malformed load")
+    scene.zoom = INF
+    require(not scene.save_state(p),"saved infinite zoom")
+    scene.zoom = 1.0
+    scene.variant = 7
+    require(not scene.save_state(p),"saved invalid variant")
+    scene.variant = 1
+    require(FileAccess.get_file_as_string(p)==good,"bad write overwrote valid file")
+    require(scene.load_state(p),"valid save no longer readable")
+    DirAccess.remove_absolute(ProjectSettings.globalize_path(bad))
+    print("P1_INVALID_PASS 35 reads, 2 writes, original bytes unchanged")
     DirAccess.remove_absolute(ProjectSettings.globalize_path(p))
     if not failed:
-        print("P1_COMPARE_SMOKE_PASS 6 views, A/B, reset, test-save roundtrip, invalid-save rejection")
+        print("P1_COMPARE_SMOKE_PASS 8 views, A/B, reset, test-save roundtrip, invalid-save rejection")
     quit(1 if failed else 0)

@@ -1,222 +1,255 @@
 extends "res://room.gd"
-## P1 comparison checkpoint. P0 room, movement and GLB are reused in a working copy.
-const SAVE := "user://p1-comparison.json"
-const SCALES := [Vector3.ONE, Vector3(0.79, 1.13, 0.85)]
-const ANGLES := [0.0, PI / 2.0, PI, PI / 4.0, PI / 12.0, PI / 7.0]
-const NAMES := ["Front", "Side", "Back", "Oblique", "Face", "Hands / feet"]
-const FOCUSES := [1.04, 1.04, 1.04, 1.04, 1.45, 0.53]
-const SIZES := [2.62, 2.62, 2.62, 2.62, 0.86, 1.50]
+
+const SCALES := [Vector3.ONE, Vector3(.79,1.13,.85)]
+const NAMES := ["Front","Side","Back","Oblique","Face","Hand","Feet","Contact"]
+const SIZES := [2.60,2.60,2.60,2.60,1.37,.94,.86,.88]
+const FOCUS := [1.02,1.02,1.02,1.02,1.405,.665,.226,.803]
+const ANGLES := [0.0,PI/2,PI,PI/4,.09,.42,.24,.43]
+const VIEW_KEYS := [KEY_F2,KEY_F3,KEY_F4,KEY_F5,KEY_F6,KEY_F7,KEY_F8,KEY_F9]
 var comparing := true
 var variant := 0
 var preset := 0
 var orbit := 0.0
 var zoom := 1.0
 var compare_cam := Camera3D.new()
-var status := Label.new()
-var last_action := ""
 var actions = preload("res://actions.gd").new()
-var action_status := Label.new()
+var panel = preload("res://panel.gd").new()
 var stage := Node3D.new()
+var last_action := ""
+var recorder
+var save_path := "user://p1-comparison.json"
+var events := PackedStringArray()
 
 func _ready():
     super._ready()
     add_child(actions)
     add_child(stage)
-    var backdrop := actions.box(Vector3(18,.09,18),"35516c")
-    stage.add_child(backdrop)
-    backdrop.position.y = -.045
-    stage.add_child(actions.box(Vector3(4,.002,.009),"5f7b94"))
-    var light := DirectionalLight3D.new()
-    light.rotation_degrees = Vector3(-48,34,0)
-    light.light_energy = 1.18
-    stage.add_child(light)
-    var fill := DirectionalLight3D.new()
-    fill.rotation_degrees = Vector3(-29,195,0)
-    fill.light_energy = .68
-    stage.add_child(fill)
+    space.visible = false
+    player.get_child(2).visible = false
+    space.shadow(player,0,0,1.32,.85)
+    player.get_child(3).position.y = .003
+    var base := actions.box(Vector3(17,.1,17),"203245")
+    base.position.y = -.05
+    stage.add_child(base)
+    for i in range(-20,21):
+        for j in 2:
+            var grid := actions.box(Vector3(20,.0004,.004 if i%2==0 else .002),"2c4053")
+            grid.position = Vector3(0,.001,.75+.5*i) if j==0 else Vector3(.5*i,.001,.75)
+            grid.rotation.y = j*PI/2
+            grid.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+            stage.add_child(grid)
+    for i in 2:
+        var light := DirectionalLight3D.new()
+        light.rotation_degrees = Vector3(-43,32,0) if i==0 else Vector3(-22,199,0)
+        light.light_energy = .43 if i==0 else .26
+        light.light_color = Color("ffeddc" if i==0 else "a7ddff")
+        light.shadow_enabled = i==0
+        light.directional_shadow_max_distance = 7
+        light.shadow_bias = .02
+        stage.add_child(light)
     var env := Environment.new()
-
+    env.tonemap_mode = Environment.TONE_MAPPER_LINEAR
+    env.tonemap_exposure = .83
     env.background_mode = Environment.BG_COLOR
-    env.background_color = Color("29425d")
+    env.background_color = Color("23394f")
     env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
-    env.ambient_light_color = Color("c4d9e9")
-    env.ambient_light_energy = .7
+    env.ambient_light_color = Color("dbebff")
+    env.ambient_light_energy = .43
     compare_cam.environment = env
     compare_cam.projection = Camera3D.PROJECTION_ORTHOGONAL
     add_child(compare_cam)
+    compare_cam.make_current()
     var top := CanvasLayer.new()
     add_child(top)
-    var panel := PanelContainer.new()
     top.add_child(panel)
-    panel.position = Vector2(25, 94)
-    style(panel)
-    var col := VBoxContainer.new()
-    panel.add_child(col)
-    status.add_theme_font_size_override("font_size", 19)
-    col.add_child(status)
-    var row := GridContainer.new()
-    row.columns = 2
-    col.add_child(row)
-    add_button(row, "A / B", func(): set_variant(1 - variant))
-    for i in NAMES.size():
-        add_button(row, NAMES[i], set_preset.bind(i))
-    var row2 := GridContainer.new()
-    row2.columns = 2
-    col.add_child(row2)
-    add_button(row2, "Reset view", func(): set_preset(preset))
-    add_button(row2, "Walk / Compare", func(): set_mode(not comparing))
-    add_button(row2, "Save", func(): save_state())
-    add_button(row2, "Load", func(): load_state())
-    label(col, "Right-drag: orbit · Wheel: zoom", 13, "c2e9e2")
-    label(col, "Walk: WASD · Look: arrows", 13, "c2e9e2")
-    var row3 := GridContainer.new()
-    row3.columns = 2
-    col.add_child(row3)
-    add_button(row3,"Crouch [C]",func(): actions.crouch = not actions.crouch)
-    add_button(row3,"Arm [R]",func(): actions.raise_arm = not actions.raise_arm)
-    add_button(row3,"Blink [B]",func(): actions.blink_time = .24)
-    add_button(row3,"Jaw [J]",func(): actions.mouth_open = not actions.mouth_open)
-    var row4 := GridContainer.new()
-    row4.columns = 2
-    col.add_child(row4)
-    add_button(row4,"Grip / release [G]",actions.press_grip)
-    add_button(row4,"Move held [H]",actions.move_held)
-    add_button(row4,"Home [1]",actions.set_trial.bind(0))
-    add_button(row4,"Both moved [2]",actions.set_trial.bind(1))
-    add_button(row4,"Actor only [3]",actions.set_trial.bind(2))
-    action_status.add_theme_font_size_override("font_size", 13)
-    col.add_child(action_status)
+    panel.setup(self)
     actions.setup(self)
-    load_state()
+    var folder := OS.get_environment("LIVS_P1_PROFILE")
+    if folder.is_absolute_path() and DirAccess.dir_exists_absolute(folder):
+        save_path = folder.path_join("p1-comparison.json")
     set_mode(true)
-
-func add_button(row, label_text: String, handler: Callable):
-    var button := Button.new()
-    button.text = label_text
-    button.focus_mode = Control.FOCUS_NONE
-    button.pressed.connect(handler)
-    row.add_child(button)
+    load_state()
+    if not OS.get_environment("LIVS_P1_CAPTURE").is_empty():
+        recorder = preload("res://capture.gd").new()
+        add_child(recorder)
+        recorder.setup(self)
 
 func sync_compare():
-    if is_instance_valid(status) and status.is_inside_tree():
-        status.text = "P1  %s  /  %s%s" % [("A" if variant == 0 else "B"), (NAMES[preset] if comparing else "Walk"), ("\n" + last_action if not last_action.is_empty() else "")]
+    var target := Vector3(0,FOCUS[preset],.75)
+    var angle: float = ANGLES[preset]+orbit
+    var size: float = SIZES[preset]*zoom
+    var slope := .35
+    if preset==4:
+        slope = .035
+    if preset==5:
+        target += Vector3(.35,0,.04)
+        slope = .055
+    if preset==6:
+        slope = .68
+    if preset==7:
+        target = Vector3(.48,.808,1.27)
+        slope = 1.72
+        if actions.grip==5:
+            target.y = .54
+            size = 1.54*zoom
+        if actions.trial==2:
+            target = Vector3(-.25,1.06,1.14)
+            size = 2.91*zoom
+    if actions.trial==1 or (actions.trial==2 and preset!=7):
+        target += actions.SHIFT
     if not comparing:
-        return
-    var target := Vector3(0.0, FOCUSES[preset], 0.75)
-    var angle: float = ANGLES[preset] + orbit
-    compare_cam.position = target + Vector3(sin(angle) * 3.1, 0.08, cos(angle) * 3.1)
+        target = player.position+Vector3.UP*1.02
+        angle = yaw+.47
+        size = 3.1
+        slope = 1.25
+    compare_cam.position = target+Vector3(sin(angle)*3.1,slope,cos(angle)*3.1)
     compare_cam.look_at(target)
-    compare_cam.size = SIZES[preset] * zoom
+    compare_cam.size = size
+    compare_cam.h_offset = size*147/648
 
 func set_variant(value: int):
-    variant = clampi(value, 0, SCALES.size()-1)
+    variant = clampi(value,0,1)
     actor.scale = SCALES[variant]
-    if actions.tool != null:
-        actions.reset()
     var capsule: CapsuleShape3D = player.get_child(0).shape
-    var h: float = 1.79 * actor.scale.y
+    var h: float = 1.79*actor.scale.y
     capsule.height = h
-    capsule.radius = 0.43 * maxf(actor.scale.x, actor.scale.z)
-    player.get_child(0).position.y = h * 0.5
+    capsule.radius = .43*maxf(actor.scale.x,actor.scale.z)
+    player.get_child(0).position.y = h*.5
+    var t: int = actions.trial
+    var selected: bool = actions.selected
+    actions.reset()
+    if selected:
+        actions.set_trial(t)
     sync_compare()
 
 func set_preset(value: int):
-    preset = clampi(value, 0, NAMES.size()-1)
+    preset = clampi(value,0,NAMES.size()-1)
     orbit = 0.0
     zoom = 1.0
     sync_compare()
 
 func set_mode(value: bool):
     comparing = value
-    stage.visible = value
-    space.visible = not value
     keys.clear()
-    if comparing:
-        player.position = Vector3(0.0, 0.0, 0.75)
-        player.velocity = Vector3.ZERO
-        actor.position = Vector3.ZERO
-        actor.rotation = Vector3.ZERO
-        actor.visible = true
-        bones.reset_bone_poses()
-        actions.reset()
-        compare_cam.make_current()
-    else:
-        cam.make_current()
+    player.position = actions.HOME
+    player.velocity = Vector3.ZERO
+    actor.position = Vector3.ZERO
+    actor.rotation = Vector3.ZERO
+    actor.visible = true
+    yaw = 0.0
+    gait = 0.0
+    actions.reset()
     sync_compare()
 
-func save_state(path: String = SAVE) -> bool:
-    var f := FileAccess.open(path, FileAccess.WRITE)
-    if f == null:
-        last_action = "Save failed"
-        sync_compare()
+func valid_index(v: Variant, limit: int) -> bool:
+    return (v is int or v is float) and v>=0 and v<limit and floor(v)==v
+
+func bounded(v: Variant, lo: float, hi: float) -> bool:
+    return (v is int or v is float) and is_finite(v) and v>=lo and v<=hi
+
+func valid(s: Variant) -> bool:
+    if not s is Dictionary or s.get("schema")!=2:
         return false
-    f.store_string(JSON.stringify({"schema": 1, "variant": variant, "preset": preset}))
-    f.flush()
+    return valid_index(s.get("variant"),2) and valid_index(s.get("preset"),NAMES.size()) and bounded(s.get("orbit"),-PI,PI) and bounded(s.get("zoom"),.6,1.8)
+
+func save_state(path: String = "") -> bool:
+    if path.is_empty():
+        path = save_path
+    var s := {"schema":2,"variant":variant,"preset":preset,"orbit":orbit,"zoom":zoom}
+    if not valid(s) or not actor.scale.is_equal_approx(SCALES[variant]):
+        last_action = "Invalid settings"
+        return false
+    var file := FileAccess.open(path+".new",FileAccess.WRITE)
+    last_action = "Save failed"
+    if not file:
+        return false
+    file.store_string(JSON.stringify(s,"",true,true))
+    file.close()
+    if not valid(JSON.parse_string(FileAccess.get_file_as_string(path+".new"))):
+        return false
+    if DirAccess.rename_absolute(ProjectSettings.globalize_path(path+".new"),ProjectSettings.globalize_path(path))!=OK:
+        return false
     last_action = "Saved"
-    sync_compare()
     return true
 
-func load_state(path: String = SAVE) -> bool:
+func load_state(path: String = "") -> bool:
+    if path.is_empty():
+        path = save_path
     if not FileAccess.file_exists(path):
+        last_action = "No save"
         return false
-    var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(path))
-    if not (parsed is Dictionary) or parsed.get("schema", -1) != 1:
-        last_action = "Unsupported save"
-        sync_compare()
-        return false
-    var v: Variant = parsed.get("variant")
-    var p: Variant = parsed.get("preset")
-    if not valid_index(v,SCALES.size()) or not valid_index(p,NAMES.size()):
+    var s: Variant = JSON.parse_string(FileAccess.get_file_as_string(path))
+    if not valid(s):
         last_action = "Invalid save"
-        sync_compare()
         return false
-    set_variant(int(v))
-    set_preset(int(p))
+    set_variant(int(s.variant))
+    set_preset(int(s.preset))
+    orbit = s.orbit
+    zoom = s.zoom
     set_mode(true)
     last_action = "Loaded"
-    sync_compare()
     return true
 
-func valid_index(value: Variant, limit: int) -> bool:
-    if not (value is int or value is float):
-        return false
-    return value >= 0 and value < limit and floor(value) == value
-
-func _input(event):
-    if event is InputEventKey and event.pressed and not event.echo:
-        match event.keycode:
-            KEY_TAB: set_variant(1 - variant); return
-            KEY_F1: set_mode(not comparing); return
-            KEY_C:
-                if comparing: actions.crouch = not actions.crouch
-            KEY_R:
-                if comparing: actions.raise_arm = not actions.raise_arm
-            KEY_B:
-                if comparing: actions.blink_time = .24
-            KEY_J:
-                if comparing: actions.mouth_open = not actions.mouth_open
+func command(k):
+    last_action = ""
+    if k==KEY_TAB:
+        set_variant(1-variant)
+    elif k==KEY_F1:
+        set_mode(not comparing)
+    elif k==KEY_F10:
+        save_state()
+    elif k==KEY_F11:
+        load_state()
+    elif k==KEY_SPACE or k==KEY_HOME:
+        set_preset(preset)
+    elif VIEW_KEYS.has(k):
+        if not comparing:
+            set_mode(true)
+        set_preset(VIEW_KEYS.find(k))
+    elif comparing:
+        match k:
+            KEY_C: actions.crouch = not actions.crouch
+            KEY_R: actions.raise_arm = not actions.raise_arm
+            KEY_B: actions.blink_time = .36
+            KEY_J: actions.mouth_open = not actions.mouth_open
             KEY_G: actions.press_grip()
             KEY_H: actions.move_held()
-            KEY_1:
-                if comparing: actions.set_trial(0)
-            KEY_2:
-                if comparing: actions.set_trial(1)
-            KEY_3:
-                if comparing: actions.set_trial(2)
-    if comparing:
-        if event is InputEventMouseMotion and event.button_mask & MOUSE_BUTTON_MASK_RIGHT:
-            orbit -= event.relative.x * 0.009
-            sync_compare()
+            KEY_1,KEY_2,KEY_3: actions.set_trial(k-KEY_1)
+    sync_compare()
+
+func _input(event):
+    if event is InputEventKey and not event.echo:
+        if recorder:
+            events.append(OS.get_keycode_string(event.keycode)+("+" if event.pressed else "-"))
+        if event.keycode==KEY_ESCAPE and event.pressed:
+            if recorder:
+                recorder.finish()
+            get_tree().quit()
             return
-        if event is InputEventMouseButton and event.pressed:
-            if event.button_index in [MOUSE_BUTTON_WHEEL_UP, MOUSE_BUTTON_WHEEL_DOWN]:
-                zoom = clampf(zoom * (0.88 if event.button_index == MOUSE_BUTTON_WHEEL_UP else 1.14), 0.6, 1.8)
-                sync_compare()
-                return
-    super._input(event)
+        if event.pressed:
+            if event.keycode==KEY_F12 and recorder:
+                recorder.start()
+            else:
+                command(event.keycode)
+        if not comparing:
+            super._input(event)
+    if comparing and event is InputEventMouseMotion and event.button_mask & MOUSE_BUTTON_MASK_RIGHT:
+        orbit = wrapf(orbit-event.relative.x*.009,-PI,PI)
+        if recorder:
+            events.append("drag")
+        sync_compare()
+    if comparing and event is InputEventMouseButton and event.pressed:
+        if event.button_index in [MOUSE_BUTTON_WHEEL_UP,MOUSE_BUTTON_WHEEL_DOWN]:
+            zoom = clampf(zoom*(.88 if event.button_index==MOUSE_BUTTON_WHEEL_UP else 1.14),.6,1.8)
+            if recorder:
+                events.append("wheel")
+            sync_compare()
 
 func _physics_process(dt):
     if not comparing:
         super._physics_process(dt)
+        actor.visible = true
+        actions.walking = Vector2(player.get_position_delta().x,player.get_position_delta().z).length()>.002
     actions.feedback(dt)
-    action_status.text = actions.report if comparing else "F1 returns to comparison"
+    sync_compare()
+    panel.refresh()
