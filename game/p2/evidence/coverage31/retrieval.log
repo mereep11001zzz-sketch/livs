@@ -1,0 +1,73 @@
+bde3ec51c4d9a14f6b367ebd66d92f471d675e2e
+PASS masters, ZIP, contents {'bytes': 44933797, 'sha256': '8bdeb8664a4ba201a9b2789eb9b297459031bf413dfd86786936b6c8d4d6d977'}
+PASS groom 19728 D:/LIVS-P2-bb2e74f/trial/Playtest/LIVS.exe 2578 ms
+PASS full 4644 D:/LIVS-P2-bb2e74f/trial/Playtest/LIVS.exe 2735 ms
+PASS restore 27168 D:/LIVS-P2-bb2e74f/trial/Playtest/LIVS.exe 3610 ms
+PASS bench 16696 D:/LIVS-P2-bb2e74f/trial/Playtest/LIVS.exe 3500 ms
+PASS supporting sole minimum, control inputs and comparison state
+PASS measured hand faces M 0 380 411 441 max gap mm 0.00013
+PASS measured hand faces M 1 466 497 527 max gap mm 0.00015
+PASS measured hand faces F 0 552 583 613 max gap mm 0.00025
+PASS measured hand faces F 1 638 669 699 max gap mm 0.00025
+PASS profile roundtrip, rejection and idle restart
+scenario     median   p95    max   edit    RAM MiB  GPU MiB
+near          2.19   2.52   2.74   0.00   371.89   150.89
+short         2.26   2.60   2.87   0.00   380.81   158.83
+long          2.17   2.38   2.96   0.00   384.91   164.83
+dither        2.27   2.67   2.95   0.00   388.70   166.83
+blend         2.19   2.35   2.48   0.00   391.16   166.83
+fringe        2.28   2.91   4.23   0.00   410.29   166.83
+curl          2.14   2.25   2.47   0.00   421.14   172.83
+far-curl      1.25   1.39   1.59   0.00   419.84   172.83
+far-bare      1.23   1.35   1.52   0.00   423.50   174.83
+far           1.25   1.35   1.45   0.00   428.89   174.83
+same4         6.70   7.04   7.15   0.00   433.18   186.83
+mixed4        6.79   7.12   7.95   0.00   446.00   198.83
+outside4     12.81  13.55  21.25   0.00   465.16   202.83
+edit1         6.71   6.89  30.07  23.05   467.66   204.83
+rebind1       6.84   7.46  34.22  26.97   467.38   204.83
+fringe4       6.97   7.47   7.89   0.00   468.71   204.83
+curl4         6.82   7.27   7.96   0.00   469.24   218.83
+curl8        12.63  12.91  13.19   0.00   477.12   218.83
+Budget exceptions []
+region p05/p95 187 {'axilla': [1.0, 1.0], 'elbow': [1.0, 1.0], 'hip': [0.871, 1.147], 'knee': [0.807, 1.119], 'wrist': [1.0, 1.0]}
+region p05/p95 205 {'axilla': [1.0, 1.0], 'elbow': [1.0, 1.0], 'hip': [1.0, 1.0], 'knee': [1.0, 1.0], 'wrist': [1.0, 1.0]}
+region p05/p95 223 {'axilla': [0.875, 1.424], 'elbow': [1.0, 1.0], 'hip': [1.0, 1.0], 'knee': [1.0, 1.0], 'wrist': [1.0, 1.0]}
+region p05/p95 241 {'axilla': [0.875, 1.424], 'elbow': [0.984, 1.047], 'hip': [1.0, 1.0], 'knee': [1.0, 1.0], 'wrist': [0.999, 1.003]}
+region p05/p95 259 {'axilla': [0.875, 1.424], 'elbow': [1.0, 1.0], 'hip': [1.0, 1.0], 'knee': [1.0, 1.0], 'wrist': [1.0, 1.0]}
+region p05/p95 277 {'axilla': [1.0, 1.0], 'elbow': [1.0, 1.0], 'hip': [1.0, 1.0], 'knee': [1.0, 1.0], 'wrist': [1.0, 1.0]}
+region p05/p95 411 {'axilla': [0.845, 1.346], 'elbow': [0.738, 1.245], 'hip': [1.0, 1.0], 'knee': [1.0, 1.0], 'wrist': [0.938, 1.035]}
+region p05/p95 497 {'axilla': [0.848, 1.357], 'elbow': [0.741, 1.272], 'hip': [1.0, 1.0], 'knee': [1.0, 1.0], 'wrist': [0.936, 1.033]}
+region p05/p95 583 {'axilla': [0.905, 1.313], 'elbow': [0.751, 1.179], 'hip': [1.0, 1.0], 'knee': [1.0, 1.0], 'wrist': [0.891, 1.059]}
+region p05/p95 669 {'axilla': [0.884, 1.329], 'elbow': [0.729, 1.188], 'hip': [1.0, 1.0], 'knee': [1.0, 1.0], 'wrist': [0.883, 1.056]}
+region p05/p95 717 {'axilla': [1.0, 1.0], 'elbow': [1.0, 1.0], 'hip': [0.871, 1.147], 'knee': [0.807, 1.119], 'wrist': [1.0, 1.0]}
+PASS motion inputs, topology switch, hair controls and matching camera sweeps
+turn swing max, last 0.49857 -0.30291
+settle swing max, last 0.43636 -0.00085
+PASS paired crown, face and tip views, 18 matched 72-frame turns, blink, jaw and settling
+PASS e-0.csv 432 cases, max root mm 0.00014 binding pair range 456 1080
+PASS e-1.csv 432 cases, max root mm 0.00014 binding pair range 456 1080
+PASS replay.csv 2592 cases, max root mm 0.00014 binding pair range 456 1080
+Mode 0 avg d2, missing%, reversed MAE 6.4337 3.9244 0.4043
+Mode 1 avg d2, missing%, reversed MAE 5.7982 4.6734 0.3196
+Mode 2 avg d2, missing%, reversed MAE 1.9133 3.6099 9.4417
+Mode 3 avg d2, missing%, reversed MAE 3.4162 -2.4282 0.5265
+mean_abs_d2 6.4337 5.7982 1.9133 3.4162
+absent_pct 3.9244 4.6734 3.6099 0.4984
+reversed_pct_over_12 1.0124 0.7767 30.64 1.0132
+Fringe candidate criteria True
+PASS media 1252 decoded frames, 31 paired stills. Maximum luma MAE 0.6109
+PASS media 1937 decoded frames, 58 paired stills. Maximum luma MAE 1.2407
+PASS checksums 155
+match D147D3435371629DF2C96C335A74809C8543A88AD42688158DA1C05FC77D2166 F.bin
+match F00EFBF8873F429BD8F5099C5D0B60B91E8E1BA95CD73D5F510BC535D7643D8C F1.bin
+match 5F85F823AA5029ADDF2626919A849CF4130058E9C4C782A5105DF2F329A3533A F2.bin
+match D7BA9ADA38C0ACB7D3D3073E3233AE5FD0BAA2D51C0A81AD62C67AE030D66A58 F3.bin
+match BAFE3CEAA9629D9560379BA1BCEFF75C18B4E716DADD9F5A4326398EC339FBDC FX.bin
+match 6FED0DD6AA5577989DB805F191A110F8D6910511EC6EB61D9D7647574E3D2930 Growth.bin
+match C928A6F48288DE2336D032AE4EB1E71D9CC820C023E9542AB7413BBDDFB729B3 M.bin
+match 38EBE22DE6C8DCB23082BFEAD687DDE29714A06D45B66F85DE0034E8FEC97D7B M1.bin
+match C5C0A71A7EA4B3ABA970B6229F08D0B9B76BEA28B9673D0A4AE97C5364891805 M2.bin
+match 151599DCBF739EEEA1C3FFED61D1C20C22A3A3AAD4A087F0D6565487C51CDA22 M3.bin
+match 50F7688EFC47C8646C8E5AFED1F7F84A5F33F1103DB42D4CA38B01DA15244BA5 MX.bin
+match 3DC45B49A06B34F34914F87B1B81543B2A7955980CC318CCEBF7018D215840B7 Oral.bin
