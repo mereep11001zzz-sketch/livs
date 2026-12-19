@@ -1,28 +1,42 @@
-# LIVS P2.34 ｜ ヒトリヴの全身・個体差・リグ
+# LIVS P2.35 ｜ ヒトリヴの全身・個体差・リグ
 
-![成人男女の皮膚つき全身。正面、髪なし](evidence/frame34/FRONT.jpg)
+![成人男女の皮膚つき全身。正面、髪なし](evidence/digits35/FRONT.jpg)
 
 | 横 | 背面 | 斜め |
 |---|---|---|
-| ![側面](evidence/frame34/PROFILE.jpg) | ![背面](evidence/frame34/BACK.jpg) | ![斜め](evidence/frame34/3-4.jpg) |
+| ![側面](evidence/digits35/PROFILE.jpg) | ![背面](evidence/digits35/BACK.jpg) | ![斜め](evidence/digits35/3-4.jpg) |
 
 | 同じ成人の骨格 | 筋腱を表示 | 脂肪・支持の代理形状 | 皮膚 |
 |---|---|---|---|
-| ![骨](evidence/frame34/Bone.jpg) | ![筋](evidence/frame34/Muscle.jpg) | ![支持](evidence/frame34/Support.jpg) | ![表面](evidence/frame34/Surface.jpg) |
+| ![骨](evidence/digits35/Bone.jpg) | ![筋](evidence/digits35/Muscle.jpg) | ![支持](evidence/digits35/Support.jpg) | ![表面](evidence/digits35/Surface.jpg) |
 
 | 顔 | 耳 | 手 | 足 |
 |---|---|---|---|
-| ![顔](evidence/frame34/FACE.jpg) | ![耳](evidence/frame34/EAR.jpg) | ![手](evidence/frame34/HAND.jpg) | ![足](evidence/frame34/FEET.jpg) |
+| ![顔](evidence/digits35/FACE.jpg) | ![耳](evidence/digits35/EAR.jpg) | ![手](evidence/digits35/HAND.jpg) | ![足](evidence/digits35/FEET.jpg) |
 
 | 同一個体・髪なし | 短髪 | 長髪 | カール |
 |---|---|---|---|
-| ![素顔](evidence/frame34/bare.jpg) | ![短髪](evidence/frame34/hair-1.jpg) | ![長髪](evidence/frame34/hair-2.jpg) | ![カール](evidence/frame34/hair-3.jpg) |
+| ![素顔](evidence/digits35/bare.jpg) | ![短髪](evidence/digits35/hair-1.jpg) | ![長髪](evidence/digits35/hair-2.jpg) | ![カール](evidence/digits35/hair-3.jpg) |
 
 **中間試遊版。P2未完了。** 画像はエディターを介さずWindowsで起動した版の描画。成人MとFは互いの変形で作っていない。Blender Studioの別々のCC0外皮ケージを使用し、支点・形態・内部の代理形状を個別に構築した。人体・顔はスタイライズド、髪のみ写実寄りを目指す。頭髪の表現と人体の自然さは要修正。正式採用とP3は保留。
 
-[Win64一式](https://raw.githubusercontent.com/mereep11001zzz-sketch/livs/fda404da9a0af767f5429ad05cbfdde6237be8ba/game/p2/dist/LIVS-P2.34-Win64.zip)　[操作と保存 42.3秒](https://raw.githubusercontent.com/mereep11001zzz-sketch/livs/fda404da9a0af767f5429ad05cbfdde6237be8ba/game/p2/evidence/frame34/P2.34.mp4)　[専用前腕の試遊 29.7秒](https://raw.githubusercontent.com/mereep11001zzz-sketch/livs/fda404da9a0af767f5429ad05cbfdde6237be8ba/game/p2/evidence/frame34/extremities.mp4)　[資料台帳](PROTOCOL.md)　[判定と再現手順](framing/README.md)　[再取得検算](evidence/frame34/retrieval.log)
+[Win64一式](https://raw.githubusercontent.com/mereep11001zzz-sketch/livs/27530f724cee4cebc12d2356cd9ba5ea5c85fdb7/game/p2/dist/LIVS-P2.35-Win64.zip)　[指と骨の比較 16.3秒](https://raw.githubusercontent.com/mereep11001zzz-sketch/livs/27530f724cee4cebc12d2356cd9ba5ea5c85fdb7/game/p2/evidence/digits35/digits.mp4)　[全身・把持・保存 42.3秒](https://raw.githubusercontent.com/mereep11001zzz-sketch/livs/27530f724cee4cebc12d2356cd9ba5ea5c85fdb7/game/p2/evidence/digits35/P2.35.mp4)　[専用前腕 29.9秒](https://raw.githubusercontent.com/mereep11001zzz-sketch/livs/27530f724cee4cebc12d2356cd9ba5ea5c85fdb7/game/p2/evidence/digits35/extremities.mp4)　[資料台帳](PROTOCOL.md)　[再現手順](digits/README.md)　[再取得検算](evidence/digits35/retrieval.log)
 
-## P2.34　小物を離して床まで追う
+## P2.35　手を開閉し、皮膚と骨の動きを比べる
+
+**4** で男女の左手を並べ、**H** で開閉する。**ピリオド** で10％ずつ曲げ、**コンマ** で10％ずつ開く。**L** で同じ姿勢のまま骨と皮膚を切り替え、**Tab** で角度を読む相手を選ぶ。**N** で軽量版。**4** でもとの操作へ戻る。
+
+| 開く | 途中 | 曲げる |
+|---|---|---|
+| ![0％](evidence/digits35/digits-open.jpg) | ![50％](evidence/digits35/digits-skin-5.jpg) | ![100％](evidence/digits35/digits-skin-10.jpg) |
+
+| 途中の骨 | 曲げたときの骨 | 左手で運ぶ |
+|---|---|---|
+| ![50％](evidence/digits35/digits-structure-5.jpg) | ![100％](evidence/digits35/digits-structure-10.jpg) | ![運搬](evidence/digits35/digits-F-carry.jpg) |
+
+通常形状の片手に手根骨8点、中手骨5本、指節骨14本を配置。人差し指から小指まで指先側の関節を追加し、親指は付け根と次の関節に回転を分けた。[手指の原本・失敗例・検査](digits/README.md)を参照。実機の[延べ724体](evidence/digits35/live.csv)で対象の手の骨同士、骨と皮膚、手の皮膚同士の面の交差は0件。100％は試作の操作量を示す。握り切った拳、親指の自然な角度、手根骨の滑走と筋腱は未達。
+
+## P2.34　小物を離して床まで追う（旧版の記録）
 
 **G** で左手を伸ばし、Hold表示で **K** を押して運び、**G** で離す。手元の寄りから全身に戻り、小物が床に落ちるまでを見られる。腕や肘の拡大を選んだ場合はその視点を維持する。[実機の解放240枚と体格・髪型を変えた投影試験](framing/README.md)では、頭頂と足元の切れを解消した。通常の2体と **X** で切り替える専用前腕を近景・軽量で確認した。
 
@@ -219,7 +233,7 @@ Windowsの自動操作で、両者の歩行・しゃがみ、腕と手、瞬き�
 
 ## 試遊
 
-ZIP内の全5ファイルを新規フォルダーへ展開し、`LIVS.exe` を起動。右上寄りの `P2.34` を確認する。Dの常設版は維持する。Godotエディターは不要。パネルはキーの案内。
+ZIP内の全5ファイルを新規フォルダーへ展開し、`LIVS.exe` を起動。右上寄りの `P2.35` を確認する。Dの常設版は維持する。Godotエディターは不要。パネルはキーの案内。
 
 | 操作 | キー |
 |---|---|
@@ -228,6 +242,7 @@ ZIP内の全5ファイルを新規フォルダーへ展開し、`LIVS.exe` を�
 | 肩の測定 | S で選択個体の左肩を拡大・解除、M で辺を表示。挙上角は下向きが0度。グラフの縦軸は安静時の辺長を1とした倍率。Gの後にもSを使用可 |
 | 編集 | 1 で手、2 で足、[ と ] で項目、M で支点と長さ、− と ＋ で0.25ずつ変更。0 で選択中の体型・顔設定を中立にする |
 | 比較 | L で皮膚→骨格→筋腱→支持。N で近遠用形状、P で簡略表現。Y は選択中の髪を順に切替、U は Fringe → Cutout → Dither → Blend |
+| 手指計測 | 4 で表示・解除、コンマとピリオドで開閉、L で皮膚と骨を切替。手の角度は局所回転の大きさを表示 |
 | 歩行計測 | 3 で表示・解除、− と ＋ で静止時に左右へ寄せる量を調整 |
 | 動作 | W 歩行、C しゃがみ、R 腕上げ、T ひねり、H 手の開閉、B 瞬き、J 開閉口、Q 頭を振る。瞬き以外は同じキーで戻す |
 | 把持 | F1 接触視点。G 接近、E 腕全体と手元の切替、M 支点表示。把持中は F で骨端と皮膚、骨端表示中は L で筋を重ねる。D で肘、Z で補正切替。Hold後に K 運搬、G 解放、G 初期化。開始前に I で低摩擦と通常を切り替える。Slip は摩擦不足。No contact は接触不成立。Out of reach は腕が届かない。動作中は操作を制限する |
@@ -240,16 +255,16 @@ ZIP内の全5ファイルを新規フォルダーへ展開し、`LIVS.exe` を�
 |---|---|---|
 | 01 成人基準 | 未達 | 同一の正投影・姿勢・光で双方の全身と寄りを確認。内部は[骨格](evidence/views/bone-angle.jpg)・[筋束](evidence/views/muscle-angle.jpg)・[支持](evidence/views/support-angle.jpg)の代理形状。全身の組織の厚みと付着から連続皮膚を生成する因果関係は未完成。外皮は複合体型の588姿勢で再検査。動作全区間は未検証 |
 | 02 個体差 | 未達 | 単独・中間・複合・別の組合せを実行。下表の対応範囲に限る。境界全域の検査と年齢別原本は不足 |
-| 03 動作・接触 | 未達 | 左右の上腕の90度挙上と[脇の伸縮](shoulder/README.md)を測定。P2.25で[左肘の3本の骨端](joint/README.md)を連続検査。 [解放のカメラ](framing/README.md)を修正。[手首・肘の角度と体表](elbow/README.md)、両側接触・運搬・解放を近景と軽量で検査。P2.23の近景で低摩擦と到達不足を確認。[支持足と体幹](gait/README.md)を再検査。皮膚の折れ、手指の関節、全動作にわたる貫通検査と自然さは未達 |
-| 04 保存 | 合格（試験範囲） | [体型・顔・髪・視点](evidence/frame34/full-saved.json)を[別PIDで復元](evidence/frame34/restore-result.json)。把持・瞬き・一時ポーズは保存せず安静復帰。不正な髪番号・身長を拒否して正常ファイルを維持 |
+| 03 動作・接触 | 未達 | 左右の上腕の90度挙上と[脇の伸縮](shoulder/README.md)を測定。P2.25で[左肘の3本の骨端](joint/README.md)を連続検査。 [解放のカメラ](framing/README.md)を修正。[手首・肘の角度と体表](elbow/README.md)、両側接触・運搬・解放を近景と軽量で検査。P2.23の近景で低摩擦と到達不足を確認。[支持足と体幹](gait/README.md)を再検査。[手の関節](digits/README.md)を再検査。皮膚の折れ、親指の角度、全動作にわたる貫通検査と自然さは未達 |
+| 04 保存 | 合格（試験範囲） | [体型・顔・髪・視点](evidence/digits35/full-saved.json)を[別PIDで復元](evidence/digits35/restore-result.json)。把持・瞬き・一時ポーズは保存せず安静復帰。不正な髪番号・身長を拒否して正常ファイルを維持 |
 | 05 頭髪 | 未達 | P2.31で4透過方式を比較。3髪型を近遠、頭部3条件で着脱。首振り・瞬き・開口の[再計算2,592件](evidence/coverage31/replay.csv)と[基準・胸郭拡大864件](locks/README.md)で固定区間を除く毛幹・下地と外皮の交差0。[描画順の影響を抑えた](locks/coverage.md)。つむじ・艶の写実感と毛先に課題 |
 | 06 軽量版 | 未達 | 実機の速度・メモリ予算は測定範囲で合格。近遠の実指と足裏も検査。毛先と見かけの密度が近遠で異なる。全個体の識別性と遠景の輪郭は未達 |
 
-[実測](evidence/frame34/audit.log)は Core i9-10850K、GeForce RTX 2070 SUPER、1152×648のWindows実機。18条件の中央値は最大13.71 ms、p95は最大14.77 ms。4体中1体の体節再設定に28.07 ms、最大フレーム時間35.72 ms。作業セットの標本最大463.66 MiB、専用GPUメモリ218.84 MiB。[仮予算](PROTOCOL.md)内。Cutoutの異体型4体に画面外4体を加えると中央値が7.49 msから13.68 msに増えた。自動操作で検証し、本人の試遊は未検証。
+[実測](evidence/digits35/audit.log)は Core i9-10850K、GeForce RTX 2070 SUPER、1152×648のWindows実機。18条件の中央値は最大13.29 ms、p95は最大13.49 ms。4体中1体の体節再設定に27.68 ms、最大フレーム時間35.09 ms。作業セットの標本最大467.50 MiB、専用GPUメモリ224.83 MiB。[仮予算](PROTOCOL.md)内。Cutoutの異体型4体に画面外4体を加えると中央値が7.17 msから13.29 msに増えた。自動操作で検証し、本人の試遊は未検証。
 
 ## H01〜H10
 
-下表の evidence/views はP2.08の画像。body16 はP2.16、thorax19 はP2.19、measure21 はP2.21、wrist22 はP2.22、elbow23 はP2.23、arm24 はP2.24、joint25 はP2.25、shoulder29 はP2.29、locks30 はP2.30、coverage31 はP2.31、distal32 はP2.32、gait33 と limb33 はP2.33、frame34 は今回の画像。P2.19で胸郭から外皮の関係、脇の追従、長髪の補正を更新。[新版の回帰ログ](evidence/frame34/full-run.jsonl)を参照。数値入力はノーマライズした −1〜1 の造形係数。実在者の身体計測値ではない。A、Xは専用の離散切替。正規の設計は[ヒトリヴ](../../docs/design/01-human-liv.md)と[可変素体](../../docs/design/01-human-liv-adaptation.md)を参照。
+下表の evidence/views はP2.08の画像。body16 はP2.16、thorax19 はP2.19、measure21 はP2.21、wrist22 はP2.22、elbow23 はP2.23、arm24 はP2.24、joint25 はP2.25、shoulder29 はP2.29、locks30 はP2.30、coverage31 はP2.31、distal32 はP2.32、gait33 と limb33 はP2.33、frame34 はP2.34、digits35 は今回の画像。P2.19で胸郭から外皮の関係、脇の追従、長髪の補正を更新。[新版の回帰ログ](evidence/digits35/full-run.jsonl)を参照。数値入力はノーマライズした −1〜1 の造形係数。実在者の身体計測値ではない。A、Xは専用の離散切替。正規の設計は[ヒトリヴ](../../docs/design/01-human-liv.md)と[可変素体](../../docs/design/01-human-liv-adaptation.md)を参照。
 
 | ID | 変更・確認したもの | 不変条件と追従・不足 |
 |---|---|---|
@@ -260,13 +275,25 @@ ZIP内の全5ファイルを新規フォルダーへ展開し、`LIVS.exe` を�
 | H05 未達 | [脂肪](evidence/body16/Fat-4.jpg)・[筋量に加算](evidence/views/muscle-fat.jpg)・[配分変更](evidence/body16/Distribution-4.jpg) | 腹・[上腕](evidence/body16/ArmShare-4.jpg)・大腿の安静時の移し替えで体積差を保存。全身の組織厚、骨格入力や運動との組合せは不足 |
 | H06 未達 | [胸郭・胸筋・乳房と腹部の10項目](thorax/README.md)、[断面の実測](thorax/sections.csv) | 2,130件の静止検査と88姿勢の挙上で選定部位の交差0。支持層の幅と位置は少し連動。実際の組織厚、全動作の検証は不足 |
 | H07 未達 | [頭蓋](evidence/views/Skull.jpg)、[頬](evidence/views/Cheek.jpg)、[顎](evidence/views/shape-Jaw.jpg)、[耳](evidence/views/shape-Ear.jpg)、[まぶた](evidence/views/Lid.jpg)、[眉](evidence/views/Brow.jpg)、[鼻](evidence/views/Nose.jpg)、[口](evidence/views/Lip.jpg) | 表情中も入力を維持。顔の変更は順次加算。[眉の形と位置](evidence/face14/h1726.jpg)を外皮から再計算。[まぶたと顎](face/README.md)を別操作。目の配置と横顔の自然さ、目の周囲の厚みに課題。最大幅の[表示余白](evidence/body16/ears.jpg)を修正 |
-| H08 部分合格 | [手と足の10項目](extremities/README.md)。掌の幅と厚み、指長・指腹・親指基部、足幅・甲・足先長と厚み・かかと | 支点と接触の追従、[別プロセスの復元](evidence/distal32/reload-result.json)、[追加8組](extremities/held-out.json)を検査。各指の独立調整、内部層と指関節の自然さは未達 |
+| H08 部分合格 | [手足の10項目](extremities/README.md)と[手根・中手・指節](digits/README.md)の切替。掌幅と厚み、指長・指腹、親指基部、足幅・甲・足先長と厚み・かかと | 指の支点と接触の追従、[別プロセスの復元](evidence/digits35/reload-result.json)、[ソース固定後の8組](digits/post-source.json)を検査。指ごとの形態差、手の腱・支持層、親指の姿勢、足の内部層は未達 |
 | H09 部分合格 | Posture、Asymmetry、WeightShift。左右の肩の高さ、体幹角度、骨盤の寄せ方を一時ポーズと分離 | [支持足と骨盤](gait/README.md)、[別プロセスでの復元](evidence/gait33/reload-result.json)を確認。床反力と自然な荷重移動は未検証 |
-| H10 部分合格 | [専用前腕](evidence/views/forearm.jpg)、[挙上・ひねり](evidence/views/forearm-raised.jpg)、[軽量](evidence/views/forearm-far.jpg) | 右手と指の骨を削除し前腕末端を新設。左手は保持。左手の[接触検査](extremities/32dv-samples.csv)は通過。[専用形状での把持・保存](limb/README.md)は実機で確認。専用の内部層、他の四肢差や日常動作全般は未達 |
+| H10 部分合格 | [専用前腕](evidence/views/forearm.jpg)、[挙上・ひねり](evidence/views/forearm-raised.jpg)、[軽量](evidence/views/forearm-far.jpg) | 右手と指の骨を削除し前腕末端を新設。左手は保持。左手の[接触検査](extremities/32dv-samples.csv)は通過。[専用形状での把持・保存](limb/README.md)に加えてP2.35で[手の変更後に再検査](evidence/digits35/surfaces.csv)。専用の内部層、他の四肢差や日常動作全般は未達 |
 
 [複合例](evidence/views/heldout.jpg)は造形時に使わなかった入力値の組合せ。調整後の再試験なので独立した被験者評価や未知データでの検証には数えない。
 
-## P2.34 固定保存点
+## P2.35 固定保存点
+
+- 起点 `bb2e74f66a2e0e174a323995937794d650efd16d`。[P2.34の保存点](https://github.com/mereep11001zzz-sketch/livs/tree/26d07ecdfbf6685ce4e9bc091c39523ace9e7b39/game/p2)から継続。[検証ソース](https://github.com/mereep11001zzz-sketch/livs/tree/2d052d3f297f5d0e5622bae4b473a295d81a352d/game/p2) `2d052d3f297f5d0e5622bae4b473a295d81a352d`。[成人男女](master/Adults.blend)と[専用前腕](master/Forearm.blend)の手を更新。[髪](master/Hair.blend)、[成長比較](master/Growth.blend)、[口腔](master/Oral.blend)は維持。
+- [固定成果物](https://github.com/mereep11001zzz-sketch/livs/tree/27530f724cee4cebc12d2356cd9ba5ea5c85fdb7/game/p2) `27530f724cee4cebc12d2356cd9ba5ea5c85fdb7`。[ファイル一覧とハッシュ](dist/LIVS-P2.35-Win64.json)、[画像・動画・ログの照合](evidence/digits35/media.sha256)、[指の画面番号](evidence/digits35/digits-stills.json)、[全身](evidence/digits35/stills.json)、[専用前腕](evidence/digits35/extremities-stills.json)。専用前腕は41を足すと動画番号になる。
+
+| 取得先 | バイト | SHA-256 |
+|---|---:|---|
+| [Win64 ZIP](https://raw.githubusercontent.com/mereep11001zzz-sketch/livs/27530f724cee4cebc12d2356cd9ba5ea5c85fdb7/game/p2/dist/LIVS-P2.35-Win64.zip) | 45,967,486 | `b7f88db6a5c7c42e6985aaf514f13fa77af15497532d7ea7b2e15d14b61ef5fd` |
+| [指の動画](https://raw.githubusercontent.com/mereep11001zzz-sketch/livs/27530f724cee4cebc12d2356cd9ba5ea5c85fdb7/game/p2/evidence/digits35/digits.mp4) | 997,373 | `899152db1ce92f22b6200e5319f9438be8d7739f99acb9af62f0d48d19d157ba` |
+| [全身の動画](https://raw.githubusercontent.com/mereep11001zzz-sketch/livs/27530f724cee4cebc12d2356cd9ba5ea5c85fdb7/game/p2/evidence/digits35/P2.35.mp4) | 4,009,420 | `497f3a67fe4bf0104dab2da98fac3d15c5933ff8cc6a1f5837ea38991063e84c` |
+| [専用前腕の動画](https://raw.githubusercontent.com/mereep11001zzz-sketch/livs/27530f724cee4cebc12d2356cd9ba5ea5c85fdb7/game/p2/evidence/digits35/extremities.mp4) | 1,884,727 | `12576d903790a805a14bec43f56da89993e5028795108ee932d1816161fa97a8` |
+
+## P2.34 固定保存点（旧版の記録）
 
 - 起点 `bb2e74f66a2e0e174a323995937794d650efd16d`。[P2.33の保存点](https://github.com/mereep11001zzz-sketch/livs/tree/e4c7a29bd38d292653ce787fd768c662b6484c9b/game/p2)から継続。[検証ソース](https://github.com/mereep11001zzz-sketch/livs/tree/61ceffa3682ad378239c71f6c25a4a0cbe07ad68/game/p2) `61ceffa3682ad378239c71f6c25a4a0cbe07ad68`。[編集原本5点](https://github.com/mereep11001zzz-sketch/livs/tree/61ceffa3682ad378239c71f6c25a4a0cbe07ad68/game/p2/master)と変換データ12点はP2.33から変更なし。
 - [固定成果物](https://github.com/mereep11001zzz-sketch/livs/tree/fda404da9a0af767f5429ad05cbfdde6237be8ba/game/p2) `fda404da9a0af767f5429ad05cbfdde6237be8ba`。[同梱物とSHA-256](dist/LIVS-P2.34-Win64.json)、[画像・動画・ログのハッシュ](evidence/frame34/media.sha256)、[通常の静止画](evidence/frame34/stills.json)、[専用前腕の静止画](evidence/frame34/extremities-stills.json)。専用前腕の番号に41を加えると動画のフレームと一致する。
@@ -293,4 +320,4 @@ ZIP内の全5ファイルを新規フォルダーへ展開し、`LIVS.exe` を�
 
 [歩行714枚](evidence/gait33/gait-run.jsonl)と[復元41枚](evidence/gait33/reload-run.jsonl)は[歩行の番号](evidence/gait33/gait-stills.json)に対応。操作は[先頭1,229枚](evidence/gait33/full-run.jsonl)と[復元41枚](evidence/gait33/restore-run.jsonl)。[冒頭の画像](evidence/gait33/stills.json)も0始まり。
 
-**次の検査**　手指と手首の自然さ、手足の内部層、荷重と蹴り出し。全身の内部層の連続性、年齢別造形、頭髪の毛先と本人の試遊も残る。P2は未完了。
+**次の検査**　親指と手首の自然さ、指の筋腱、足の内部層、荷重と蹴り出し。全身の内部層の連続性、年齢別造形、頭髪の毛先と本人の試遊も残る。P2は未完了。
