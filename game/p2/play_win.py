@@ -8,6 +8,7 @@ p.add_argument("expected", type=pathlib.Path)
 p.add_argument("build")
 p.add_argument("out", type=pathlib.Path)
 p.add_argument("--suite",default="full")
+p.add_argument("--forearm-pair",action="store_true",help="Initialize the trial profile with two right forearm variants")
 a = p.parse_args()
 u, k = c.windll.user32, c.windll.kernel32
 k.OpenProcess.restype = w.HANDLE
@@ -16,6 +17,8 @@ u.PostMessageW.argtypes = [w.HWND,w.UINT,w.WPARAM,w.LPARAM]
 cb = c.WINFUNCTYPE(w.BOOL,w.HWND,w.LPARAM)
 dest = a.out.resolve()
 dest.mkdir(parents=True,exist_ok=False)
+if a.forearm_pair:
+    assert a.suite=='restore' and not (dest.parent/'p2-person.json').exists()
 link_before = hashlib.sha256(a.link.read_bytes()).hexdigest()
 if a.suite not in ('full','restore','bench','probe','pinch','groom','face','volume','thorax','measure','wrist','arm','joint','shoulder','extremities','gait'):raise ValueError('suite')
 os.environ.pop("LIVS_P0_PROBE",None)
@@ -73,6 +76,17 @@ import atexit
 def leave():
     if k.WaitForSingleObject(proc,0)==258:key(27,True)
 atexit.register(leave)
+if a.forearm_pair:
+    # Only the named P2 process with an isolated capture profile receives keys.
+    assert first["build"]==a.build and events()[1]["config"]["special"]==[False,False]
+    for vk in [ord('X'),ord('Y'),9,ord('X'),ord('Y'),ord('Y'),9,116,121]:
+        key(vk,True)
+        key(vk,False)
+    profile=dest.parent/'p2-person.json'
+    wait_for(profile.is_file)
+    saved=json.loads(profile.read_bytes())
+    assert saved['special']==[True,True] and saved['hair']==[1,2] and saved['view']==3
+    (dest/'initial.json').write_bytes(profile.read_bytes())
 key(123,True)
 key(123,False)
 if a.suite=="bench":

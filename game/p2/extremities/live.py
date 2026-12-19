@@ -29,7 +29,7 @@ def inside_block(v,t):
  return count
 
 def topology(baked):
- for s in 'MF':
+ for s in (('MX','FX') if '--forearm' in sys.argv else ('M','F')):
   m,l=parts(baked/(s+'.bin'))
   y=next(p[2][1] for p in m['bones'] if p[0]=='HandL')*1000
   for j,(v,t,_,_,_) in enumerate(l[:2]):
