@@ -1,0 +1,85 @@
+617776c08029cb800424afb4f1a36540af5d21af
+PASS masters, ZIP, contents {'bytes': 40915914, 'sha256': '09466c428e653ca54075a140130850cd88a8e5993ab00784ea763c1ed60ca422'}
+PASS volume 11120 D:/LIVS-P2-bb2e74f/trial/Playtest/LIVS.exe 2719 ms
+PASS reload 31976 D:/LIVS-P2-bb2e74f/trial/Playtest/LIVS.exe 2750 ms
+PASS full 28464 D:/LIVS-P2-bb2e74f/trial/Playtest/LIVS.exe 2734 ms
+PASS restore 16812 D:/LIVS-P2-bb2e74f/trial/Playtest/LIVS.exe 3187 ms
+PASS bench 16780 D:/LIVS-P2-bb2e74f/trial/Playtest/LIVS.exe 3735 ms
+PASS supporting sole minimum, control inputs and comparison state
+PASS measured hand faces M 0 380 411 441 max gap mm 0.00031
+PASS measured hand faces M 1 466 497 527 max gap mm 0.00033
+PASS measured hand faces F 0 552 583 613 max gap mm 0.00015
+PASS measured hand faces F 1 638 669 699 max gap mm 0.00015
+PASS profile roundtrip, rejection and idle restart
+scenario     median   p95    max   edit    RAM MiB  GPU MiB
+near          2.14   2.45   2.55   0.00   311.72   118.89
+short         2.13   2.42   3.00   0.00   322.66   124.83
+long          2.29   2.69   3.65   0.00   327.07   128.83
+dither        2.29   2.52   2.69   0.00   325.16   130.83
+blend         2.27   2.61   3.08   0.00   327.56   130.83
+far-bare      1.40   1.73   1.91   0.00   328.85   130.83
+far           1.46   1.74   1.87   0.00   328.63   130.83
+same4         6.22   6.58   6.87   0.00   336.70   140.83
+mixed4        6.29   6.80   7.30   0.00   349.38   152.83
+outside4     11.41  12.08  12.82   0.00   357.48   154.84
+edit1         6.48   7.03  28.58  21.79   361.90   156.84
+region p05/p95 187 {'axilla': [1.0, 1.0], 'elbow': [1.0, 1.0], 'hip': [0.871, 1.147], 'knee': [0.807, 1.119], 'wrist': [1.0, 1.0]}
+region p05/p95 205 {'axilla': [1.0, 1.0], 'elbow': [1.0, 1.0], 'hip': [1.0, 1.0], 'knee': [1.0, 1.0], 'wrist': [1.0, 1.0]}
+region p05/p95 223 {'axilla': [0.897, 1.586], 'elbow': [1.0, 1.0], 'hip': [1.0, 1.0], 'knee': [1.0, 1.0], 'wrist': [1.0, 1.0]}
+region p05/p95 241 {'axilla': [0.897, 1.586], 'elbow': [0.704, 1.383], 'hip': [1.0, 1.0], 'knee': [1.0, 1.0], 'wrist': [1.0, 1.0]}
+region p05/p95 259 {'axilla': [0.897, 1.586], 'elbow': [1.0, 1.0], 'hip': [1.0, 1.0], 'knee': [1.0, 1.0], 'wrist': [1.0, 1.0]}
+region p05/p95 277 {'axilla': [1.0, 1.0], 'elbow': [1.0, 1.0], 'hip': [1.0, 1.0], 'knee': [1.0, 1.0], 'wrist': [1.0, 1.0]}
+region p05/p95 411 {'axilla': [0.871, 1.76], 'elbow': [0.692, 1.45], 'hip': [1.0, 1.0], 'knee': [1.0, 1.0], 'wrist': [0.734, 1.229]}
+region p05/p95 497 {'axilla': [0.874, 1.704], 'elbow': [0.687, 1.505], 'hip': [1.0, 1.0], 'knee': [1.0, 1.0], 'wrist': [0.734, 1.23]}
+region p05/p95 583 {'axilla': [0.958, 1.544], 'elbow': [0.671, 1.281], 'hip': [1.0, 1.0], 'knee': [1.0, 1.0], 'wrist': [0.77, 1.173]}
+region p05/p95 669 {'axilla': [0.965, 1.549], 'elbow': [0.723, 1.282], 'hip': [1.0, 1.0], 'knee': [1.0, 1.0], 'wrist': [0.747, 1.165]}
+region p05/p95 717 {'axilla': [1.0, 1.0], 'elbow': [1.0, 1.0], 'hip': [0.871, 1.147], 'knee': [0.807, 1.119], 'wrist': [1.0, 1.0]}
+PASS motion inputs, topology switch, hair controls and matching camera sweeps
+turn swing max, last 0.499 0.29283
+settle swing max, last 0.43483 0.00082
+PASS 1512 edit cages, max volume error mL 0.0005
+PASS new distribution profile, unchanged second person, byte-identical runtime surfaces after restart
+M0 Fat-4 belly arm thigh mL [650.0, 335.0001, 770.0]
+F0 Fat-4 belly arm thigh mL [650.0, 190.0001, 770.0]
+M0 Fat--4 belly arm thigh mL [-416.0, -214.4001, -492.8]
+F0 Fat--4 belly arm thigh mL [-416.0, -121.6001, -492.8]
+M0 Distribution-4 belly arm thigh mL [360.0, 0.0, -360.0001]
+F0 Distribution-4 belly arm thigh mL [360.0, 0.0, -360.0001]
+M0 ArmShare-4 belly arm thigh mL [0.0, 215.0, -215.0]
+F0 ArmShare-4 belly arm thigh mL [0.0, 120.0, -120.0]
+PASS 51 unique runtime surfaces, peak volume error 0.000349 mL (single-control frames)
+PASS media 1233 decoded frames, 31 paired stills. Maximum luma MAE 0.5908
+PASS media 559 decoded frames, 47 paired stills. Maximum luma MAE 0.3554
+PASS checksums 98
+M0 rest front-to-back mm at upper arm / abdomen / thigh [110.77, 113.705, 115.262] [183.692, 187.79, 190.932] [162.434, 165.525, 167.719]
+F0 rest front-to-back mm at upper arm / abdomen / thigh [73.223, 77.963, 81.235] [173.755, 167.668, 160.911] [132.361, 136.19, 139.768]
+M0 Biceps-4 front-to-back mm at upper arm / abdomen / thigh [135.224, 138.199, 139.708] [183.692, 187.79, 190.932] [162.434, 165.525, 167.719]
+F0 Biceps-4 front-to-back mm at upper arm / abdomen / thigh [95.584, 100.383, 102.701] [173.755, 167.668, 160.911] [132.361, 136.19, 139.768]
+M0 Quadriceps-4 front-to-back mm at upper arm / abdomen / thigh [110.77, 113.705, 115.262] [183.692, 187.79, 190.932] [187.117, 190.217, 192.426]
+F0 Quadriceps-4 front-to-back mm at upper arm / abdomen / thigh [73.223, 77.963, 81.235] [173.755, 167.668, 160.911] [157.606, 161.291, 164.763]
+M0 Fat-4 front-to-back mm at upper arm / abdomen / thigh [117.728, 120.658, 122.18] [194.354, 198.703, 201.83] [173.497, 176.573, 178.749]
+F0 Fat-4 front-to-back mm at upper arm / abdomen / thigh [81.522, 86.196, 89.166] [186.692, 180.96, 174.249] [145.241, 149.067, 152.639]
+M0 Distribution-4 front-to-back mm at upper arm / abdomen / thigh [110.77, 113.705, 115.262] [189.671, 193.911, 197.044] [157.017, 160.116, 162.319]
+F0 Distribution-4 front-to-back mm at upper arm / abdomen / thigh [73.223, 77.963, 81.235] [181.042, 175.155, 168.424] [125.961, 129.792, 133.372]
+M0 ArmShare-4 front-to-back mm at upper arm / abdomen / thigh [115.28, 118.212, 119.746] [183.692, 187.79, 190.932] [159.219, 162.315, 164.515]
+F0 ArmShare-4 front-to-back mm at upper arm / abdomen / thigh [78.572, 83.27, 86.378] [173.755, 167.668, 160.911] [130.257, 134.087, 137.665]
+M0 mix front-to-back mm at upper arm / abdomen / thigh [127.713, 130.672, 132.176] [188.922, 193.361, 196.706] [171.605, 174.694, 176.886]
+F0 mix front-to-back mm at upper arm / abdomen / thigh [89.721, 94.506, 96.978] [177.405, 172.028, 165.79] [143.326, 147.118, 150.668]
+M0 individual front-to-back mm at upper arm / abdomen / thigh [121.466, 124.445, 125.966] [188.922, 193.361, 196.706] [176.093, 179.176, 181.361]
+F0 individual front-to-back mm at upper arm / abdomen / thigh [89.721, 94.506, 96.978] [177.405, 172.028, 165.79] [143.326, 147.118, 150.668]
+PASS 51 distinct rest cages captured in Windows. No nonadjacent triangle intersection.
+Blender 4.4.0 (hash 05377985c527 built 2025-03-18 03:22:03)
+
+Blender quit
+match 2423C9BDC0A44CD00B39122FA40E772A3A10B8A8442967FC19E62E7F9C2C6734 F.bin
+match DD536C7E9EEB09F463639B902A6C92B4CBE168CAEAE998B0A33035C88E829DA5 F1.bin
+match A2D45D434AB6C84EA2B9D45327642C71917F8ECC7F6B473B75C01E2AFA4E06E1 F2.bin
+match 4E43742CF209FBB76666CF2F8A4E70C85A7A36344B45DD1E7DDC462B35729056 F3.bin
+match 0AA4870FF6F99C2949C744C502850A94848E9F3BA2E3474C567DA81F3DED3824 FX.bin
+match 3C661C380E268D9B51807A21AE8FD54845E3FEA454BD99B3582950049DACC872 Growth.bin
+match F0A2DFEB8E0BC47895B675DA164A875726683D266AB287A6F108039CC19E7DE1 M.bin
+match 8026793C2FE906083610C39AB659262B4F4B139A7EE8428FE51ED0DE46AFF182 M1.bin
+match 6E80C608C9449F22669E6DB6B8BC875605FDB26D686C056EAC6C1B773F86F76A M2.bin
+match 7A23C4246FDE9201EAB84F3D5219CCF7E7DA10A4070D4201E60D6AF4F559E321 M3.bin
+match FEEA5E9296B7B6DE138FB993C8DE24AA1733010E4B67FE3EA6EAEE576B4E3371 MX.bin
+match 3DC45B49A06B34F34914F87B1B81543B2A7955980CC318CCEBF7018D215840B7 Oral.bin
