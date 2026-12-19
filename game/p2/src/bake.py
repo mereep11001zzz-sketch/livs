@@ -83,12 +83,12 @@ def emit(o,small=False):
     gs=[(w,i) for w,i in gs if not names[i].startswith('Thigh')]
     gs=sorted(gs+[(total*left,names.index('ThighL')),(total*(1.-left),names.index('ThighR'))],reverse=True)[:4]
   if growth and src.vertices[int(k)].co.z<.35:
-   assert not any(names[i].startswith(('Hand','Digit','Tip')) for w,i in gs)
+   assert not any(names[i].startswith(('Hand','Digit','Tip','Dip','Mcp')) for w,i in gs)
   if not growth and o.name.startswith('Skin'):
-   if k in pinch:gs=pinch[k]
+   if k in pinch and 'Dip1L' not in names:gs=pinch[k]
    point=src.vertices[int(k)].co
    if point.z<.60:
-    gs=[(x,i) for x,i in gs if not names[i].startswith(('Hand','Digit','Tip'))]
+    gs=[(x,i) for x,i in gs if not names[i].startswith(('Hand','Digit','Tip','Dip','Mcp'))]
    # Across the midline an exclusive left/right assignment shears the skin.
    if .78<point.z<1.08 and abs(point.x)<.054:
     joint=sum(w for w,i in gs if names[i].startswith('Thigh'))

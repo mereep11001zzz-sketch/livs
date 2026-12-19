@@ -76,9 +76,9 @@ func sample(lab):
         await lab.record(prefix+"stop",12)
         lab.neutral()
         lab.tap(KEY_1);lab.tap(KEY_H)
-        await lab.record(prefix+"close",14)
+        await lab.record(prefix+"close",16)
         lab.tap(KEY_H)
-        await lab.record(prefix+"open",14)
+        await lab.record(prefix+"open",16)
         for actor in 2:
             var name=lab.people[actor].sex+str(lod)
             lab.tap(KEY_G)

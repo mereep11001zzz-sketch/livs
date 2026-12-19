@@ -1,11 +1,14 @@
 extends Node3D
 
 const Actor=preload("res://actor.gd")
-const BUILD="P2.34"
+const BUILD="P2.35"
 const VIEWS=["FRONT","PROFILE","BACK","3/4","FACE","HAND","FEET","EAR","GRIP","CROWN","TORSO"]
 const LAYERS=["Surface","Bone","Muscle","Support"]
 var people=[]
 var gait_test=preload("res://gait_run.gd").new()
+var digit_test=preload("res://digit_run.gd").new()
+var fingers=preload("res://digit_panel.gd").new()
+var curl_hold=-1.
 var motion=preload("res://gait_panel.gd").new()
 var stride=preload("res://stride.gd").new()
 var grid=Node3D.new()
@@ -81,6 +84,12 @@ func _ready():
     motion.mouse_filter=Control.MOUSE_FILTER_IGNORE
     motion.hide()
     ui.add_child(motion)
+    fingers.room=self
+    fingers.position=motion.position
+    fingers.size=motion.size
+    fingers.mouse_filter=Control.MOUSE_FILTER_IGNORE
+    fingers.hide()
+    ui.add_child(fingers)
     joint.setup(self)
     markers.room=self
     markers.hide()
@@ -138,14 +147,14 @@ func build_panel():
     active=label(906,23,"",19,"75ebca")
     status=label(906,59,"",14)
     var y=108
-    for line in ["01    CAMERA    D  Torso  F  Arm","F2–5    Front · Side · Back · 3/4","F6–9 Face Hand Feet Ear   O Top","Drag R  Orbit     Wheel  Zoom","Space   Reset       V   Pair / Solo","02    FORM    M Joints    Z Slice","L  Layer   N  LOD   A  Growth","[  ]   Parameter       −  +   Edit","0 Reset   Y Hair   U Alpha   P Style","03    MOTION    S  Shoulder","W   Walk      C   Squat     R   Raise","T   Twist      H   Fist       Q   Turn","B   Blink      J   Jaw        G   Grasp","K Carry   I Slip   F1 Grip   X Limb","04    PROFILE","F10   Save    F11   Load    Esc   Exit"]:
+    for line in ["01    CAMERA    D  Torso  F  Arm","F2–5    Front · Side · Back · 3/4","F6–9 Face Hand Feet Ear   O Top","Drag R  Orbit     Wheel  Zoom","Space   Reset       V   Pair / Solo","02    FORM    M Joints    Z Slice","L  Layer   N  LOD   A  Growth","[  ]   Parameter       −  +   Edit","0 Reset   Y Hair   U Alpha   P Style","03    MOTION    S  Shoulder","W   Walk      C   Squat     R   Raise","T   Twist      H   Curl       Q   Turn","B   Blink      J   Jaw        G   Grasp","K Carry   I Slip   F1 Grip   X Limb","04    PROFILE","F10   Save    F11   Load    Esc   Exit"]:
         var heading=line.begins_with("0") and line[1]!=" "
         if heading:
             box_ui(906,y-5,222,1,"345062")
             y+=3
         label(906,y,line,14 if not heading else 13,"76dfc5" if heading else "d3e0ea")
         y+=25
-    label(906,519,"1   Hand     2   Foot     3   Gait",13,"75ebca")
+    label(906,519,"1 Hand   2 Foot   3 Gait   4 Curl",13,"75ebca")
     editor=label(906,542,"",15,"ffca83")
     action=label(906,619,"",14)
     for i in 2:labels.append(label(100+i*420,605,"",14,"b2cedb"))
@@ -178,10 +187,13 @@ func layout():
     for i in 2:
         var a=people[i]
         a.visible=pair or i==who
+        a.hand_detail(fingers.visible)
         a.position.x=0;a.position.z=.08 if grasp else walk_time
         var center=Vector3.ZERO
         if view==6:a.position.z=walk_time-.048
-        if view==5:center=a.to_global(a.pivot("HandL").origin)+Vector3(0,-.106,0)
+        if view==5:
+            center=a.to_global(a.pivot("HandL").origin)+Vector3(0,-.106,0)
+            if fingers.visible:center+=Vector3(-.030,0,.018)
         if view in [4,7,9]:center=a.face_root.to_global(a.vec(a.meta.eye)-a.standard.Head)-Vector3(.037,0,.061)
         if view==8:center=Vector3(.25,1.04,.40)
         if view in [4,5,7,9]:
@@ -217,6 +229,39 @@ func layout():
         return
     action.text="Sole   %+.1f    %+.1f mm"%[people[who].support[0]*1000,people[who].support[1]*1000]
 func command(k):
+    if k==KEY_4 and not adult and not grasp:
+        fingers.visible=not fingers.visible
+        motion.hide()
+        chart.hide()
+        shoulder.hide()
+        measured=false
+        if fingers.visible:
+            view=5;orbit=-2.51;zoom=.84
+            layer=0
+            for a in people:a.set_layer(0)
+            param=controls.find("Digits")
+            note="H   /   Curl"
+        else:
+            curl_hold=-1.
+            layer=0
+            for a in people:a.set_layer(0)
+            note="Controls"
+        return
+    if fingers.visible:
+        if k in [KEY_COMMA,KEY_PERIOD]:
+            curl_hold=clampf(blend.get(KEY_H,0.)+(.1 if k==KEY_PERIOD else -.1),0.,1.)
+            modes[KEY_H]=curl_hold>.5
+            return
+        if k==KEY_L and not (people[0].special or people[1].special):
+            layer=1 if layer==0 else 0
+            for a in people:a.set_layer(layer)
+            return
+        if k==KEY_H:curl_hold=-1.
+        if k in [KEY_S,KEY_F,KEY_Z,KEY_A,KEY_G,KEY_1,KEY_2,KEY_3,KEY_M,KEY_D,KEY_O,KEY_X,KEY_F11] or (k>=KEY_F1 and k<=KEY_F9):
+            fingers.hide()
+            layer=0
+            for a in people:a.set_layer(0)
+            curl_hold=-1.
     if k==KEY_3 and not adult and not grasp:
         motion.visible=not motion.visible
         if motion.visible:
@@ -351,13 +396,14 @@ func _process(dt):
     t+=dt
     blink=maxf(0,blink-dt)
     for k in [KEY_W,KEY_C,KEY_R,KEY_T,KEY_H,KEY_J,KEY_Q]:
-        blend[k]=move_toward(float(blend.get(k,0)),float(modes.get(k,false)),dt*3)
+        blend[k]=move_toward(float(blend.get(k,0)),float(modes.get(k,false)),dt*(2. if k==KEY_H else 3.))
+    if curl_hold>=0.:blend[KEY_H]=curl_hold
     stride.tick(dt,modes.get(KEY_W,false),adult!=null)
     walk_time=stride.travel
     for a in people:
         if grasp and a==people[who]:continue
         if not pair and a!=people[who] and not a.support.is_empty():continue
-        a.measure_feet=view==6 or motion.visible or capture in ["extremities","gait"]
+        a.measure_feet=view==6 or motion.visible or capture in ["extremities","gait","digits"]
         var walking=stride.state!=stride.IDLE or a.val("WeightShift")!=0. or blend[KEY_C]>0.
         a.pose(stride.signal_arm,blend[KEY_C],blend[KEY_R],blend[KEY_T],blend[KEY_H],sin(PI*blink/.46),blend[KEY_J],blend[KEY_Q]*sin(t*5)*.63,null,0.,0.,stride if walking else null)
     if grasp:
@@ -365,6 +411,7 @@ func _process(dt):
         people[who].facial_pose(sin(PI*blink/.46),blend[KEY_J])
     layout()
     motion.take()
+    if fingers.visible:fingers.queue_redraw()
     if shoulder.visible:shoulder.layout()
     if folder!="" and not announced:
         announced=true
@@ -450,6 +497,8 @@ func save_profile(x):
     if DirAccess.rename_absolute(profile+".next",profile)!=OK:return false
     return true
 func neutral():
+    fingers.hide()
+    curl_hold=-1.
     shoulder.hide()
     joint.close(self)
     elbow_view=false
@@ -622,6 +671,7 @@ func record(stage,n):
             event.pinch={"area_mm2":hand_model.patch,"depth_mm":hand_model.compression,"mu":mu,"limit_n":hand_model.friction_capacity(mu),"required_n":WEIGHT_N,"press":hand_model.pressure,"stroke":grab_t,"carry":hold_t}
             event.points=[triple(contacts[2][0]),triple(contacts[2][1])]
         if capture=="gait":gait_test.save(people,stride,folder.path_join("%04d.surface"%rig_frame),event)
+        if capture=="digits":digit_test.capture(self,event)
         if capture=="extremities":distal.capture(self,event)
         if capture=="wrist" and grasp:preload("res://wrist.gd").capture(self,event,i==n-1)
         if capture=="face" or (capture=="full" and stage in ["blink","jaw","saved"]) or capture=="restore":
@@ -727,6 +777,7 @@ func groom_suite():
 func run_suite():
     await get_tree().process_frame
     if capture=="gait":await gait_test.sample(self)
+    elif capture=="digits":await digit_test.sample(self)
     elif capture=="extremities":await distal.sample(self)
     elif capture=="shoulder":await preload("res://shoulder_run.gd").sample(self)
     elif capture=="joint":await preload("res://joint.gd").sample(self)

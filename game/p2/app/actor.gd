@@ -437,6 +437,25 @@ func elevation_arc(side,d,stride,up):
     var c=axis.z*vertical.z
     var radius=maxf(.00001,sqrt(a*a+b*b))
     return atan2(-a,b)-asin(clampf(c/radius,-1.,1.))
+func curl_digits(side,d,amount):
+    # Free closure. The distal joints follow the middle joints, then the
+    # knuckles finish closing the palm. Grip has separate contact targets.
+    var mcp=smoothstep(.06,1.,amount)
+    var pip=smoothstep(0.,.86,amount)
+    var dip=smoothstep(.13,.92,amount)
+    var thumb=smoothstep(.05,.97,amount)
+    var web=roll(-.71*d*thumb,-.30*thumb,-.25*d*thumb)
+    var chain=oppose_thumb(web,Quaternion(Vector3.RIGHT,-.32*dip),thumb,side,false)
+    rig.set_bone_pose_rotation(rig.find_bone("Web"+side),web)
+    for k in 3:rig.set_bone_pose_rotation(rig.find_bone(["Digit0","Mcp0","Tip0"][k]+side),chain[k])
+    for j in range(1,5):
+        var suffix=str(j)+side
+        var finger=Quaternion(Vector3.BACK,-d*mcp*[.89,.95,.98,1.01][j-1])
+        if j==1:finger=Quaternion(Vector3.RIGHT,(-.112 if sex.begins_with('M') else -.042)*pip)*finger
+        rig.set_bone_pose_rotation(rig.find_bone("Digit"+suffix),finger)
+        var bend=[1.14,1.20,1.21,1.18][j-1]
+        rotate_joint("Tip"+suffix,Vector3.BACK,-d*pip*bend)
+        rotate_joint("Dip"+suffix,Vector3.BACK,-d*dip*bend*[.77,.75,.75,.57][j-1])
 func pose(walk,bend,up,twist,close,blink,jaw,turn,wrist=null,reaching=0.0,clearance=0.,stepper=null):
     rig.reset_bone_poses()
     if stepper!=null:bend=stepper.effective(bend)
@@ -458,6 +477,9 @@ func pose(walk,bend,up,twist,close,blink,jaw,turn,wrist=null,reaching=0.0,cleara
             continue
         for part in (["Fore"] if sex=="Growth" else ["Roll","Hand"]):rotate_joint(part+side,(rest["Hand"+side]-rest["Fore"+side]).normalized(),twist*d*1.3)
         if wrist!=null:continue
+        if rest.has("Dip1"+side):
+            curl_digits(side,d,close)
+            continue
         var curl=.77 if sex.begins_with("M") else 1.08
         rig.set_bone_pose_rotation(rig.find_bone("Digit0"+side),roll(-.71*d*close,-.30*close,-.25*d*close))
         rotate_joint("Tip0"+side,Vector3.RIGHT,-.32*close)
@@ -475,7 +497,10 @@ func pose(walk,bend,up,twist,close,blink,jaw,turn,wrist=null,reaching=0.0,cleara
     if wrist!=null:
         reach(wrist,reaching,clearance)
         var rots=pinch_rotations(1.-close)
-        for j in 5:
+        rig.set_bone_pose_rotation(rig.find_bone("WebL"),Quaternion.IDENTITY.slerp(rots[1],reaching))
+        var thumb=oppose_thumb(Quaternion.IDENTITY.slerp(rots[1],reaching),Quaternion.IDENTITY.slerp(rots[2],reaching),reaching,"L",true,1.-close)
+        for j in 3:rig.set_bone_pose_rotation(rig.find_bone(["Digit0L","Mcp0L","Tip0L"][j]),thumb[j])
+        for j in range(1,5):
             for k in 2:
                 var rot=rots[j*2+k+1] if j<2 else Quaternion.IDENTITY
                 if j>=2 and corrective:
@@ -949,17 +974,38 @@ func pinch_rotations(opening):
         out[i+1]=Quaternion(out[i].inverse()*axis,-yaw*distal)*out[i+1]
         out[i]=Quaternion(axis,-yaw*proximal)*out[i]
     return out
+func oppose_thumb(cmc,ip,amount,side="L",pinching=true,opening=0.):
+    # The thumb tip target is fixed by the grip. Rotate the two intervening
+    # rigid segments on their feasible circle. Work in the hand frame.
+    var u=rest["Mcp0"+side]-rest["Digit0"+side]
+    var v=rest["Tip0"+side]-rest["Mcp0"+side]
+    var target=cmc*(u+v)
+    var axis=target.normalized()
+    var span=axis.dot(cmc*u)
+    var arc=(cmc*u).slide(axis)
+    var tilt=(.16+.305*opening-.35*val("PalmDepth")) if sex.begins_with("M") else (.14+.285*opening-(.16-.08*opening)*val("PalmDepth"))
+    var pole=(Vector3(tilt,0.,1.) if pinching else Vector3(.55 if side=="L" else -.55,-.24,1.)).slide(axis).normalized()
+    var turn=arc.normalized().signed_angle_to(pole,axis)*smoothstep(.08,.78,amount)
+    var knuckle=axis*span+arc.rotated(axis,turn)
+    var first=Quaternion((cmc*u).normalized(),knuckle.normalized())*cmc
+    var last=Quaternion((cmc*v).normalized(),(target-knuckle).normalized())*cmc
+    return [first,first.inverse()*last,last.inverse()*cmc*ip]
 func palm_poses():
     var rotations=pinch_rotations(0.)
     var wrist=Basis(rotations[0])
     var out={rig.find_bone("HandL"):Transform3D(wrist,-(wrist*rest.HandL))}
+    var thumb=oppose_thumb(rotations[1],rotations[2],1.)
     for i in 2:
         var parent=out[rig.find_bone("HandL")]
-        for k in 2:
-            var name=["Digit","Tip"][k]+str(i)+"L"
-            var b=parent.basis*Basis(rotations[i*2+k+1])
+        for k in (3 if i==0 else 2):
+            var name=["Digit0L","Mcp0L","Tip0L"][k] if i==0 else ["Digit1L","Tip1L"][k]
+            var b=parent.basis*Basis(thumb[k] if i==0 else rotations[3+k])
             parent=Transform3D(b,parent*rest[name]-b*rest[name])
             out[rig.find_bone(name)]=parent
+    var base=out[rig.find_bone("HandL")]
+    var web=base.basis*Basis(rotations[1])
+    out[rig.find_bone("WebL")]=Transform3D(web,base*rest.WebL-web*rest.WebL)
+    out[rig.find_bone("Dip1L")]=out[rig.find_bone("Tip1L")]
     return out
 func palm_vertex(lod,j,fk):
     var b=Basis(Vector3.ZERO,Vector3.ZERO,Vector3.ZERO)
@@ -1057,7 +1103,7 @@ func cache_triangles():
         var arr=library[sex][a+1][0][Mesh.ARRAY_INDEX]
         for i in pads[a]:
             var n=rig.get_bone_name(idx[a][4*i])
-            selected[i]=0 if n=="Tip0L" else 1 if n=="Tip1L" else 2
+            selected[i]=0 if n=="Tip0L" else 1 if n in ["Tip1L","Dip1L"] else 2
             if selected[i]<2:tips[a][selected[i]].append(i)
         for k in range(0,arr.size(),3):
             var x=arr[k];var y=arr[k+1];var z=arr[k+2]
@@ -1114,3 +1160,40 @@ func move_hand(prop,t):
     var wrist=to_local(prop)+wrist_offset+Vector3.UP*0.072*v+Vector3.BACK*0.055*v
     wrist.x+=.16*sin(m*PI)
     pose(0,0,0,0,smoothstep(.86,1,t),0,0,0,wrist,m,v)
+# Same live Skin and skeleton as the room. In the palm inspection view an
+# index subset removes the occluding torso without posing a second hand.
+var detail_mesh
+var detail_source
+func hand_detail(enabled):
+    if not enabled:
+        if detail_mesh and detail_mesh.visible:
+            detail_mesh.hide()
+            set_layer(layer)
+        return
+    var k=2 if layer==1 else int(far_view)
+    var src=meshes[k]
+    if not detail_mesh:
+        detail_mesh=MeshInstance3D.new()
+        rig.add_child(detail_mesh)
+        detail_mesh.skeleton=NodePath("..")
+    if detail_source!=src.mesh:
+        var ar=src.mesh.surface_get_arrays(0)
+        var tris=ar[Mesh.ARRAY_INDEX]
+        var keep=PackedInt32Array()
+        var verts=library[sex][k+1][0][0]
+        var domain=PackedByteArray()
+        for v in verts:
+            domain.append(int(v.x>standard.HandL.x-.115 and v.y>standard.HandL.y-.28 and v.y<standard.HandL.y+.205))
+        for j in range(0,tris.size(),3):
+            if domain[tris[j]] and domain[tris[j+1]] and domain[tris[j+2]]:
+                keep.append(tris[j]);keep.append(tris[j+1]);keep.append(tris[j+2])
+        ar[Mesh.ARRAY_INDEX]=keep
+        var focused=ArrayMesh.new()
+        focused.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,ar)
+        detail_mesh.mesh=focused
+        detail_source=src.mesh
+    detail_mesh.skin=src.skin
+    detail_mesh.material_override=src.material_override
+    for m in meshes:m.hide()
+    face_root.hide()
+    detail_mesh.show()
