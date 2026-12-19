@@ -1,0 +1,66 @@
+PASS masters, ZIP, contents {'bytes': 43290887, 'sha256': 'a4c7bc37d3c5db26c6219e2a6cdd0dd48f75a8fb60aa98fd742f2b2377721c1d'}
+PASS wrist 32052 D:/LIVS-P2-bb2e74f/trial/Playtest/LIVS.exe 2750 ms
+PASS full 29672 D:/LIVS-P2-bb2e74f/trial/Playtest/LIVS.exe 2718 ms
+PASS restore 30656 D:/LIVS-P2-bb2e74f/trial/Playtest/LIVS.exe 3125 ms
+PASS bench 4272 D:/LIVS-P2-bb2e74f/trial/Playtest/LIVS.exe 3016 ms
+PASS supporting sole minimum, control inputs and comparison state
+PASS measured hand faces M 0 380 411 441 max gap mm 0.00013
+PASS measured hand faces M 1 466 497 527 max gap mm 0.00019
+PASS measured hand faces F 0 552 583 613 max gap mm 0.00025
+PASS measured hand faces F 1 638 669 699 max gap mm 0.00025
+PASS profile roundtrip, rejection and idle restart
+scenario     median   p95    max   edit    RAM MiB  GPU MiB
+near          2.20   2.43   2.78   0.00   321.32   118.89
+short         2.26   2.66   3.03   0.00   332.54   124.83
+long          2.38   3.08   4.47   0.00   336.93   130.83
+dither        2.34   2.69   2.96   0.00   344.06   132.83
+blend         2.29   2.57   3.21   0.00   341.55   132.83
+far-bare      1.50   1.95   2.13   0.00   342.32   132.83
+far           1.60   2.01   2.19   0.00   342.24   132.83
+same4         6.29   6.76   7.47   0.00   353.67   142.83
+mixed4        6.38   6.71   8.29   0.00   363.28   156.83
+outside4     11.51  12.39  13.71   0.00   371.51   156.83
+edit1         6.30   6.62  24.04  17.75   374.34   158.83
+rebind1       6.31   6.97  31.65  25.35   379.58   158.83
+Budget exceptions []
+region p05/p95 187 {'axilla': [1.0, 1.0], 'elbow': [1.0, 1.0], 'hip': [0.871, 1.147], 'knee': [0.807, 1.119], 'wrist': [1.0, 1.0]}
+region p05/p95 205 {'axilla': [1.0, 1.0], 'elbow': [1.0, 1.0], 'hip': [1.0, 1.0], 'knee': [1.0, 1.0], 'wrist': [1.0, 1.0]}
+region p05/p95 223 {'axilla': [0.897, 1.586], 'elbow': [1.0, 1.0], 'hip': [1.0, 1.0], 'knee': [1.0, 1.0], 'wrist': [1.0, 1.0]}
+region p05/p95 241 {'axilla': [0.897, 1.586], 'elbow': [0.984, 1.047], 'hip': [1.0, 1.0], 'knee': [1.0, 1.0], 'wrist': [0.999, 1.003]}
+region p05/p95 259 {'axilla': [0.897, 1.586], 'elbow': [1.0, 1.0], 'hip': [1.0, 1.0], 'knee': [1.0, 1.0], 'wrist': [1.0, 1.0]}
+region p05/p95 277 {'axilla': [1.0, 1.0], 'elbow': [1.0, 1.0], 'hip': [1.0, 1.0], 'knee': [1.0, 1.0], 'wrist': [1.0, 1.0]}
+region p05/p95 411 {'axilla': [0.885, 1.92], 'elbow': [0.69, 1.497], 'hip': [1.0, 1.0], 'knee': [1.0, 1.0], 'wrist': [0.938, 1.035]}
+region p05/p95 497 {'axilla': [0.875, 1.911], 'elbow': [0.682, 1.586], 'hip': [1.0, 1.0], 'knee': [1.0, 1.0], 'wrist': [0.936, 1.033]}
+region p05/p95 583 {'axilla': [0.959, 1.604], 'elbow': [0.666, 1.344], 'hip': [1.0, 1.0], 'knee': [1.0, 1.0], 'wrist': [0.891, 1.059]}
+region p05/p95 669 {'axilla': [0.956, 1.765], 'elbow': [0.703, 1.344], 'hip': [1.0, 1.0], 'knee': [1.0, 1.0], 'wrist': [0.883, 1.056]}
+region p05/p95 717 {'axilla': [1.0, 1.0], 'elbow': [1.0, 1.0], 'hip': [0.871, 1.147], 'knee': [0.807, 1.119], 'wrist': [1.0, 1.0]}
+PASS motion inputs, topology switch, hair controls and matching camera sweeps
+turn swing max, last 0.499 0.29283
+settle swing max, last 0.43483 0.00082
+PASS 672 reachable, min pad mm2 55.83539 max gap mm 0.00031 rejected 8
+PASS 680 rest states, maximum height drift mm 0.0606
+before skin samples 936 intersecting 12
+before M 0 peak/hold/end bend, step, wrist 05/95, elbow 05/95, min pad mm2 55.422 41.124 28.862 9.69 0.692 1.276 0.66 1.508 125.103
+before M reachable peak/hold/end bend, step, wrist 05/95, elbow 05/95, min pad mm2 59.547 45.499 31.353 10.237 0.659 1.297 0.607 1.546 86.294
+before F 0 peak/hold/end bend, step, wrist 05/95, elbow 05/95, min pad mm2 65.393 44.987 31.043 10.414 0.572 1.275 0.647 1.314 60.421
+before F reachable peak/hold/end bend, step, wrist 05/95, elbow 05/95, min pad mm2 73.559 51.143 34.287 10.755 0.538 1.303 0.564 1.334 60.185
+early skin samples 936 intersecting 71
+after skin samples 936 intersecting 0
+after M 0 peak/hold/end bend, step, wrist 05/95, elbow 05/95, min pad mm2 32.325 23.342 4.995 10.127 0.819 1.163 0.682 1.586 100.048
+after M reachable peak/hold/end bend, step, wrist 05/95, elbow 05/95, min pad mm2 34.46 27.914 12.071 10.941 0.786 1.198 0.644 1.599 81.458
+after F 0 peak/hold/end bend, step, wrist 05/95, elbow 05/95, min pad mm2 32.512 24.639 5.392 12.149 0.715 1.154 0.666 1.344 61.948
+after F reachable peak/hold/end bend, step, wrist 05/95, elbow 05/95, min pad mm2 39.368 30.122 11.215 12.813 0.67 1.188 0.607 1.355 61.457
+PASS hand and dedicated forearm cases 64 x 81 steps
+PASS retained surfaces 48 triangle-box interiors, ground height and disjoint-face intersections
+PASS M0- frames 24 93 123 bend max,hold,end 32.315 23.342 4.995 min pad mm2 100.084
+PASS M1- frames 148 217 247 bend max,hold,end 32.31 23.324 4.993 min pad mm2 100.701
+PASS M-broad- frames 305 334 362 bend max,hold,end 35.016 26.719 7.934 min pad mm2 81.429
+PASS M-slim- frames 387 416 444 bend max,hold,end 29.822 20.158 5.852 min pad mm2 149.399
+PASS F0- frames 503 572 602 bend max,hold,end 32.501 24.609 5.389 min pad mm2 61.948
+PASS F1- frames 627 696 726 bend max,hold,end 32.51 24.639 5.392 min pad mm2 61.964
+PASS F-broad- frames 784 813 841 bend max,hold,end 33.781 26.762 7.301 min pad mm2 61.444
+PASS F-slim- frames 866 895 923 bend max,hold,end 31.372 22.601 5.082 min pad mm2 79.604
+PASS wrist projected pivots 32 and low friction and reach rejection
+PASS media 1233 decoded frames, 31 paired stills. Maximum luma MAE 0.6397
+PASS media 958 decoded frames, 48 paired stills. Maximum luma MAE 0.2708
+PASS checksums 96
