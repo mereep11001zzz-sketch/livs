@@ -1,0 +1,53 @@
+"""Recheck head motion and the two chest conditions in an isolated copy with the same baked inputs."""
+import argparse
+import csv
+import hashlib
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+
+p=argparse.ArgumentParser()
+p.add_argument('godot')
+p.add_argument('baked',type=Path)
+p.add_argument('output',type=Path)
+
+p.add_argument('--blender',default='blender')
+
+args=p.parse_args()
+version='P2.37'
+folder_id='toes37'
+if not __debug__:raise RuntimeError('assertions required')
+root=Path(__file__).resolve().parents[1]
+manifest=json.loads((root/f'dist/LIVS-{version}-Win64.json').read_bytes())
+
+
+exe=args.godot
+assert subprocess.check_output([exe,'--version']).strip().startswith(b'4.5.1.stable.official.f62fdbde1')
+out=args.output.resolve()
+out.mkdir(parents=True,exist_ok=False)
+app=out/'app'
+shutil.copytree(root/'app',app,ignore=shutil.ignore_patterns('.godot','*.bin','*.uid','*.import'))
+for name,item in manifest['baked'].items():
+ data=(args.baked/name).read_bytes()
+ assert len(data)==item['bytes'] and hashlib.sha256(data).hexdigest()==item['sha256'],name
+ (app/name).write_bytes(data)
+src=root/'groom'
+subprocess.run([sys.executable,src/'instrument.py',app],check=True)
+env={k:v for k,v in os.environ.items() if not k.startswith('LIVS_')}
+for label in ('base','chest'):
+ folder=out/label
+ folder.mkdir()
+
+ env.update(LIVS_GROOM_OUT=str(folder),LIVS_CHEST_STRESS=str(int(label=='chest')),LIVS_REPLAY='')
+ cmd=[exe,'--headless','--path',app,'-s',src/'capture.gd','--quit-after','80']
+ result=subprocess.run(cmd,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,env=env,check=True)
+ (out/(label+'.log')).write_bytes(result.stdout)
+ assert b'ERROR' not in result.stdout and result.stdout.count(b'captured')==4
+ table=out/(label+'.csv')
+ subprocess.run([args.blender,'--factory-startup','-b','-Y','--python-exit-code','1','--python',src/'intersect.py','--']+[folder,table],check=True)
+ rows=list(csv.DictReader(table.open()))
+ assert len(rows)==432
+ print(label,len(rows),'collision cases',sum(int(r['shaft_pairs'])+int(r['lining_pairs'])>0 for r in rows))
