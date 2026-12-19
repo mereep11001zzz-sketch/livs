@@ -25,6 +25,8 @@
 
 ## 再現
 
+以下の旧版の再現は [P2.11の固定点](https://github.com/mereep11001zzz-sketch/livs/tree/cb63dfd2c9bd604e730d9ebbc25f39178c640e7d/game/p2) で実施する。現行版は[P2.13の再現手順](../groom/REPRODUCE.md)を使用する。
+
 [固定点](../README.md)をチェックアウトしたリポジトリ直下から実行する。前提は[制作ツールと試験環境](../REPRODUCE.md)と同じ。Godot 4.5.1 stableと同版Win64テンプレートを使用。原本と変換データのハッシュは[マニフェスト](../dist/LIVS-P2.10-Win64.json)。再出力のPCKのバイト一致は仮定しない。
 
 ```powershell

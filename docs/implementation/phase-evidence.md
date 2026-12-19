@@ -1,6 +1,6 @@
 # LIVS｜フェーズ別の採用資料と合格証拠
 
-P2の各資料で確認した範囲、利用条件と検査への対応は[資料台帳](../../game/p2/PROTOCOL.md)で管理する。 [P2.11の試遊一式と判定](../../game/p2/README.md)には[指腹の接触試験](../../game/p2/grip/README.md)と[歩行・指の開閉による体表交差](../../game/p2/motion/README.md)を含む。P2は未完了。
+P2の各資料で確認した範囲、利用条件と検査への対応は[資料台帳](../../game/p2/PROTOCOL.md)で管理する。 [P2.13の試遊一式と判定](../../game/p2/README.md)には[指腹の接触試験](../../game/p2/grip/README.md)と[歩行・指の開閉による体表交差](../../game/p2/motion/README.md)、[毛束・透過検査](../../game/p2/groom/README.md)を含む。P2は未完了。
 
 [実行仕様](phase-spec.md) · [ヒトリヴの資料台帳](../design/01-human-liv.md#作風と資料)
 

@@ -12,3 +12,49 @@
 
 - [Marschner ら 2003, 図5とその周辺](https://graphics.stanford.edu/papers/hair/hair-sg03final.pdf)で毛の方向と反射の関係、色の異なる二次の光沢を確認。毛流れに対する明暗の変化と着色を別に制御するための参照。実測の再現や物理精度を主張しない。
 - [Godot 4.5 StandardMaterial3D の Anisotropy](https://docs.godotengine.org/en/4.5/tutorials/3d/standard_material_3d.html#anisotropy) と [Spatial shader の出力仕様](https://docs.godotengine.org/en/4.5/tutorials/shaders/shader_reference/spatial_shader.html)を参照。透過方式を比較する間、毛流れ・反射の条件を統一する。文献・公式ドキュメントは参照のみ。図、測定値、素材、ソースを転用しない。既存の頭皮固定と動画の時刻は[台帳](../PROTOCOL.md)に記載。
+
+
+## Windows P2.13 での照合
+
+[実行した計測方法と再現手順](REPRODUCE.md)・[入力と骨の記録](../evidence/groom13/groom-run.jsonl)・[再生時の全行](replay.csv)・[検算](../evidence/groom13/audit.log)
+
+| 試験 | 判定 | 確認した範囲 |
+|---|---|---|
+| 生え際の接続 | 限定合格 | 外皮への毛根中心の距離は全体で最大0.0999 mm。接続区間の面そのものには交差あり。生え際の自然さは未達 |
+| 動作時の体表交差 | 限定合格 | 事前の432条件に加え、実機の入力列を使い2人×近遠×3髪型×3頭部×72時点を再現。最初の1区間を除く毛束と下地で交差0組。外皮に耳・首・肩を含む。透明画素も含めた幾何学的な判定 |
+| 頭部への追従 | 限定合格 | 頭部の回転と毛先の遅れを2,592時点で照合。各列で停止後の揺れ係数は絶対値0.002未満。運動の自然さは別判定 |
+| 毛先・質感・外観 | 未達 | 束の尖り、長髪の後ろの隙間、回転時に顔から離れる前髪、頭頂の放射状の流れ、分け目と艶の写実性が不足 |
+| 軽量形状 | 未達 | 近景720本から314本に削減。根と干渉を再検査したが、カールの密度と輪郭には差が残る |
+
+| 短髪の頭頂 | 長髪の背面 | 軽量の長髪 | カールの頭頂 |
+|---|---|---|---|
+| ![短髪](../evidence/groom13/h0004.jpg) | ![長髪背面](../evidence/groom13/h0586.jpg) | ![軽量長髪](../evidence/groom13/h0871.jpg) | ![カール](../evidence/groom13/h1144.jpg) |
+
+## 透過方式
+
+[Godot 4.5.1のGLES3用ソース](https://github.com/godotengine/godot/blob/4.5.1-stable/drivers/gles3/shaders/scene.glsl) 1881〜1883行付近と1923〜1945行、2282〜2294行を参照。比較対象のCompatibility実行で、組み込みHashの設定値が画素の破棄に反映されることを確認できなかった。コードは参照のみ。P2.12の同じ毛髪用シェーダーに0、25、50、75、100%の白い帯を入力したところ、[全帯が不透明](../evidence/groom12/coverage/mode1.png)になった。[P2.12の値](../evidence/groom12/coverage/values.log)は失敗記録。過去のHash比較を有効な点描の証拠に使わない。
+
+P2.13は8×8の画素順位と毛束ごとのずらしでしきい値を変える独自のDitherを使用。[5段階の再確認](../evidence/groom13/coverage/values.log)で白の面積率は0、25、50、75、100%となった。こちらは同じWindows機上のGodotランタイムによる濃度対照。以下の髪と負荷の記録はエディター不要のEXEによる。
+
+| Cutout | Dither | Blend |
+|---|---|---|
+| ![切り抜き](../evidence/groom13/frames/0595.png) | ![点描](../evidence/groom13/frames/0613.png) | ![半透明](../evidence/groom13/frames/0631.png) |
+| ![逆順](../evidence/groom13/frames/0604.png) | ![逆順](../evidence/groom13/frames/0622.png) | ![逆順](../evidence/groom13/frames/0640.png) |
+
+上が通常の三角面順、下が逆順。同じ照明・カメラ・長髪の近景。閾値を使った差分は画面上の明暗の指標で、生体や視覚の一般基準ではない。
+
+| 長髪・近景 | 時間方向の2階差分の絶対値平均 | 下側の暖色画素数平均 | 逆順で輝度差12超 | 1人のp95 |
+|---|---:|---:|---:|---:|
+| Cutout | 5.90 | 49,436 | 0.42% | 2.53 ms |
+| Dither | 5.58 | 48,472 | 0.36% | 2.44 ms |
+| Blend | 2.27 | 49,250 | 14.89% | 2.52 ms |
+
+今回の初期表示はBlend。比較カメラを動かす際のちらつきが最も小さく、毛先の段差が弱い。描画順への依存は大きいため正式採用は保留する。Uで切り替えられる。重なり順の影響を減らす候補はDitherで、軽量時は毛先が薄く見える。
+
+[全18列](../evidence/groom13/optics.csv)は各16フレーム、0.003 rad刻みで撮影。右の操作パネル・上端を外し、毛色に近い画素の集合で輝度の2階差分を集計した。移動による変化も含み、ちらつきだけの値ではない。下側の暖色画素数は肩の近くまで延びた毛束の被覆の代理で、毛先の欠損率には換算しない。短髪にはこの下側の指標を適用しない。逆順対照は画面位置を揃え、同じメッシュで三角面を逆順に提出した。Blendの自己重なりと腕・耳など別オブジェクトとの前後関係は分けて扱う。
+
+## 実機の負荷と安全確認
+
+Core i9-10850K・GeForce RTX 2070 SUPER 8 GiB、1152×648、Compatibility、VSync無効。11条件各140区間の[測定ログ](../evidence/groom13/bench-run.jsonl)・[プロセス別のメモリ](../evidence/groom13/os.json)。中央値の最大10.59 ms、p95の最大11.19 ms、1人変更時の最大フレーム27.47 ms。条件終了時の最大RAM 407.86 MiB、専用VRAM 152.84 MiB。[事前予算](../PROTOCOL.md)の範囲内。編集直後は16.67 msを超えた。全身の同一・異体型比較、画面外4体追加と1人変更はCutout。初期表示のBlendで同人数の全予算を保証しない。
+
+P2.12から同じ専用リンクを使用し、P2.13へ5ファイルを一式で更新した。新旧のPCKは異なり、EXE、ショートカット、起動先は一致。P2.13は5プロセスともEsc、終了コード0。[開始前](../evidence/groom13/before.png)と[終了後](../evidence/groom13/after.png)の標準矢印とI字の実描画は同一。自動操作の証拠であり、本人による試遊は未実施。
