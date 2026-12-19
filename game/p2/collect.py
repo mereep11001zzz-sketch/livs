@@ -30,6 +30,8 @@ for stage,rr in itertools.groupby(frames,key=lambda r:r['stage']):
  elif stage=='saved':still(stage,a[0])
  elif stage=='turn':still(stage,a[len(a)//2])
  else:still(stage.replace('/','-'),a[-1])
+for n,name in [(146,'walking'),(187,'crouch'),(241,'twist'),(1102,'braking')]:
+ still(name,frames[n])
 still('restored',restart[5],'restore')
 with (out/'grasp.csv').open('w',newline='') as f:
  w=csv.writer(f)
