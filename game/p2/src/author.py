@@ -74,7 +74,11 @@ def make_rig():
 
 def weights(v):
  x,y,z=v.T;a=abs(x);t=p['thorax'][2];s=p['shoulder'][2];w=p['wrist'][2];el=p['elbow'][2];hip=p['hip'][2]
- arm=blend(a,np.interp(z,[w,el,s,s+90],[194,196,p['shoulder'][0]-72,180]),np.interp(z,[w,el,s,s+90],[270,252,p['shoulder'][0]+36,246]))*(1-blend(z,s+24,s+106))
+ if sex=='F':
+  lo=np.interp(z,[w,el,1100,1130,s],[180,122,99,100,109]);hi=np.interp(z,[w,el,1100,1130,s],[266,193,151,140,184])
+ else:
+  lo=np.interp(z,[w,el,1220,1260,s],[182,155,165,156,135]);hi=np.interp(z,[w,el,1220,1260,s],[261,254,204,201,215])
+ arm=blend(a,lo,hi)*(1-blend(z,s+24,s+106))
  leg=(1-arm)*(1-blend(z,hip-87,hip+78))
  trunk=1-arm-leg
  def chain(amount,names,ranges):
@@ -138,7 +142,7 @@ def morphology(o,v):
  eye=gauss(a,p['eye'][0],27)*gauss(z,e-2,23)*front
  key('Lid',off,off,(z-e)*eye*.45)
  key('Blink',off,-eye*2,(e-3-z)*np.minimum(1,eye*2.6))
- key('Open',off,gauss(z,e-113,35)*front*3,-blend(e-z,76,96)*gauss(z,e-105,53)*gauss(a,0,53)*front*24)
+ key('Open',off,gauss(z,e-113,35)*front*3,-blend(e-z,83 if f else 88,87 if f else 92)*gauss(z,e-105,61)*gauss(a,0,40)*front*17)
 def anatomy():
  # Sculpted section primitives with tapered ends. Joint names also bind the display layers.
  t=p['thorax'][2];h=p['hip'][2];s=p['shoulder'][2];f=sex=='F';e=p['eye'][2]

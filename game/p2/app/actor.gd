@@ -10,6 +10,8 @@ var far_view=false
 var options={}
 var hair
 var eyes=[]
+var brows=[]
+var cavity
 var lid=0.0
 var mouth=0.0
 var soles=[[],[]]
@@ -96,9 +98,14 @@ func setup(tag):
         e.x*=d
         var eye=orb(e,Vector3(.032,.032,.032),"fff6e7")
         eyes.append(eye)
+        var brow=orb(e+Vector3(0,.029,.055),Vector3(.024,.003,.003),"573b37")
+        brows.append(brow)
+        brow.rotation.z=-d*.08
+        brow.rotation.y=d*.32
         orb(Vector3(-d*.003,0,.029),Vector3(.013,.014,.005),"36575a",eye)
         orb(Vector3(-d*.003,0,.033),Vector3(.007,.009,.002),"142832",eye)
         orb(Vector3(-d*.003-.003,.005,.035),Vector3(.0025,.0025,.001),"fffdfa",eye)
+    cavity=orb(Vector3(0,vec(meta.eye).y-rest.Head.y-(.082 if sex=="F" else .087),(.123 if sex=="F" else .131)-rest.Head.z),Vector3(.031,.008,.004),"542e32")
     top=vec(meta.crown)
     update_body({})
     set_layer(0)
@@ -111,8 +118,8 @@ func orb(pos,radii,col,par=face_root):
     sp.height=2.0
     o.mesh=sp
     par.add_child(o)
-    o.position=pos
-    o.scale=radii
+    o.position=pos if par==face_root else pos/.032
+    o.scale=radii if par==face_root else radii/.032
     o.material_override=material(col)
     return o
 func set_layer(i):
@@ -130,19 +137,18 @@ func update_body(values):
         var verts=ar[0].duplicate()
         var bs=[]
         var am=ArrayMesh.new()
-        am.blend_shape_mode=Mesh.BLEND_SHAPE_MODE_RELATIVE
+        am.blend_shape_mode=Mesh.BLEND_SHAPE_MODE_NORMALIZED
         for k in src[1]:
             var key=src[1][k]
             if k in ["Blink","Open"]:
-                var d=PackedVector3Array()
-                d.resize(verts.size())
-                for n in key[0].size():d[key[0][n]]=key[1][n]
+                var d=verts.duplicate()
+                for n in key[0].size():d[key[0][n]]+=key[1][n]
                 var shape=[]
                 shape.resize(Mesh.ARRAY_MAX)
                 shape[0]=d
                 var normals=PackedVector3Array()
                 normals.resize(verts.size())
-                shape[1]=normals
+                shape[1]=ar[1]
                 bs.append(shape)
                 am.add_blend_shape(k)
             elif val(k)!=0:
@@ -225,7 +231,91 @@ func pose(walk,bend,up,twist,close,blink,jaw,turn,wrist=null,reaching=0.0):
             rotate_joint("Tip"+str(j)+side,Vector3.BACK,d*close*(.28 if j==0 else -.83))
     if wrist!=null:reach(wrist,reaching)
     face_root.transform=pivot("Head")
-    for eye in eyes:eye.scale.y=.032*maxf(.03,1-blink)
+    for eye in eyes:
+        eye.scale.y=.032*maxf(.03,1-blink)
+        eye.visible=blink<.91
+    for b in brows:b.position.y=vec(meta.eye).y-rest.Head.y+.029+.006*val("Brow")
+    cavity.scale.y=.001+.008*jaw
+    cavity.visible=jaw>.1
     body.set_blend_shape_value(0,blink)
-    body.set_blend_shape_value(1,jaw)
+    body.set_blend_shape_value(1,jaw*(1-blink))
     place()
+# Ribbons use the same surface-bound guides for all transparency candidates.
+static var coiffures={}
+static var atlas
+static func fiber_texture():
+    if atlas:return atlas
+    var im=Image.create(128,128,false,Image.FORMAT_RGBA8)
+    var rng=RandomNumberGenerator.new()
+    rng.seed=24
+    for x in 128:
+        var u=x/127.0
+        var strand=rng.randf_range(.45,1.0)
+        var tip=rng.randf_range(.58,1.04)
+        for y in 128:
+            var v=y/127.0
+            var a=smoothstep(0,.15,minf(u,1-u))*(1-smoothstep(tip-.18,tip,v))
+            var l=strand*(.54+.35*v+.24*exp(-pow((v-.46-.065*sin(u*5))/.082,2)))
+            im.set_pixel(x,y,Color(l,l*.93,l*.86,a*minf(1.0,strand*1.8)))
+    im.generate_mipmaps()
+    atlas=ImageTexture.create_from_image(im)
+    return atlas
+func hair_mesh(style,low):
+    var name_key=sex+str(style)
+    var key=name_key+str(low)
+    if coiffures.has(key):return coiffures[key]
+    var guides=FileAccess.get_file_as_bytes("res://"+name_key+".bin").to_vector3_array()
+    var vert=PackedVector3Array()
+    var normal=PackedVector3Array()
+    var uv=PackedVector2Array()
+    var colors=PackedColorArray()
+    var tris=PackedInt32Array()
+    var rng=RandomNumberGenerator.new()
+    rng.seed=5
+    var center=Vector3(0,meta.eye[1]+.017,.014)
+    for i in 720:
+        if low and i>=112 and i%3!=0:continue
+        var strand=Color("724539").lerp(Color("cc8952"),rng.randf()*.65)
+        var width=(.0085 if i<112 else rng.randf_range(.0025,.010))*(1.37 if low else 1.0)
+        var last_dir=Vector3.ZERO
+        var step=2 if low else 1
+        for j in range(0,17,step):
+            var k=i*17+j
+            var n=(guides[k]-center).normalized()
+            if guides[k].y<center.y-.04:n.y*=.14
+            n=n.normalized()
+            var forward=(guides[k+mini(16-j,1)]-guides[k-mini(j,1)]).normalized()
+            var edge=forward.cross(n).normalized()
+            if edge.dot(last_dir)<0:edge=-edge
+            last_dir=edge
+            var time=j/16.0
+            var size=width*(.98-.89*pow(time,3))
+            var u=vert.size()
+            for d in [-1,1]:
+                vert.append(guides[k]-rest.Head+edge*size*d)
+                normal.append((n+edge*.26*d).normalized())
+                uv.append(Vector2(0 if d==-1 else 1,time))
+                colors.append(strand)
+            if j>0:tris.append_array(PackedInt32Array([u-2,u-1,u,u,u-1,u+1]))
+    var a=[]
+    a.resize(Mesh.ARRAY_MAX)
+    a[0]=vert;a[1]=normal;a[Mesh.ARRAY_TEX_UV]=uv;a[Mesh.ARRAY_COLOR]=colors;a[Mesh.ARRAY_INDEX]=tris
+    var mesh=ArrayMesh.new()
+    mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,a)
+    coiffures[key]=mesh
+    return mesh
+func dress(style,alpha):
+    if not hair:
+        hair=MeshInstance3D.new()
+        face_root.add_child(hair)
+    hair.visible=style!=0
+    if style==0:return
+    hair.mesh=hair_mesh(style,far_view)
+    var mat=StandardMaterial3D.new()
+    mat.albedo_texture=fiber_texture()
+    mat.vertex_color_use_as_albedo=true
+    mat.cull_mode=BaseMaterial3D.CULL_DISABLED
+    mat.roughness=.51
+    mat.transparency=[BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR,BaseMaterial3D.TRANSPARENCY_ALPHA_HASH,BaseMaterial3D.TRANSPARENCY_ALPHA][alpha]
+    mat.alpha_scissor_threshold=.33
+    hair.material_override=mat

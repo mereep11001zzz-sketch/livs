@@ -1,7 +1,7 @@
 extends Node3D
 
 const Actor=preload("res://actor.gd")
-const BUILD="P2.01"
+const BUILD="P2.02"
 const VIEWS=["FRONT","PROFILE","BACK","3/4","FACE","HAND","FEET","EAR","GRIP"]
 const LAYERS=["Surface","Bone","Muscle","Support"]
 var people=[]
@@ -111,8 +111,9 @@ func build_panel():
     action=label(906,594,"",14)
     for i in 2:labels.append(label(100+i*420,605,"",14,"b2cedb"))
 func layout():
-    var angle=[0.0,PI*.5,PI,PI*.25,.08,.2,.32,1.24,.13][view]+orbit
-    var span=[2.23,2.23,2.23,2.23,.49,.40,.44,.38,.49][view]*zoom
+    var angle=[0.0,PI*.5,PI,PI*.25,.08,1.42,.05,1.24,.13][view]+orbit
+    var span=[2.23,2.23,2.23,2.23,.55,.48,.66,.5,.53][view]*zoom
+    if pair and view<4:span*=1+.42*blend[KEY_R]
     var focus=[.91,.91,.91,.91,1.60,.9,.117,1.6,1.04][view]
     var focal=Vector3(0,focus,0)
     var axis=Vector3(cos(angle),0,-sin(angle))
@@ -121,13 +122,14 @@ func layout():
         a.visible=pair or i==who
         a.position.x=0;a.position.z=0
         var center=Vector3.ZERO
+        if view==6:a.position.z=-.048
         if view==5:center=a.to_global(a.pivot("HandL").origin)+Vector3(0,-.106,0)
         if view in [4,7]:center=a.face_root.to_global(a.vec(a.meta.eye)-a.rest.Head)-Vector3(.037,0,.061)
         if view==8:center=Vector3(.25,1.04,.40)
         if view in [4,5,7,8]:
             a.position+=focal-center
         if pair:a.position+=axis*span*(i-.5)*.618
-        labels[i].visible=a.visible
+        labels[i].visible=a.visible and view<4
         labels[i].position.x=(164+400*i) if pair else 353
         labels[i].text=("M" if i==0 else "F")+"    /    "+LAYERS[layer]+("    LOD 1" if a.far_view else "    LOD 0")
     cam.position=focal+Vector3(sin(angle),.035 if view!=6 else .36,cos(angle))*3.1
@@ -182,10 +184,24 @@ func _process(dt):
     layout()
 func init_test():
     if folder.is_empty():return
-    for i in range(11):
-        if i<8:view=i
-        else:command(KEY_L);view=0
-        for f in 3:await RenderingServer.frame_post_draw
+    for i in 14:
+        view=4
+        if i in [0,1,2,3]:
+            for a in people:a.dress(i,0)
+        if i in [4,5,6,7]:
+            view=1 if i==5 else 4
+            orbit=1.33 if i==4 else (PI if i==6 else 0)
+            for a in people:a.dress(2,0 if i<7 else 2)
+        if i>=8:
+            for a in people:a.dress(0,0)
+            view=4 if i<=9 else 0
+            if i==8:command(KEY_B)
+            if i==9:command(KEY_J)
+            if i==10:command(KEY_C)
+            if i==11:command(KEY_R)
+            if i==12:command(KEY_C);command(KEY_R);command(KEY_W)
+            if i==13:command(KEY_W);command(KEY_H);view=5
+        for f in (10 if i==8 else 24):await RenderingServer.frame_post_draw
         get_viewport().get_texture().get_image().save_jpg(folder.path_join(str(i)+".jpg"),.95)
     get_tree().quit()
 func extra(k):pass
