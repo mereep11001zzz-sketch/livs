@@ -28,7 +28,7 @@ def parts(s,p,t):
  jts[2]=p[[5425,4994,5568,4951,5552]].mean(0)
  jts[5]=p[[5353,5497,5592,5594,5482,5153]].mean(0)
 
- thumb=[i for i in thumb if not (male and p[i,1]<-90 and p[i,0]>-18)]
+ thumb=[i for i in thumb if not (male and p[i,1]<-60 and p[i,0]>-9 and p[i,2]<60)]
  return jts,thumb,fingers
 
 poses={'M': [0.0242,.6975,1.1401,-1.85,-.8892,-.2306,-.25,-.55,-.3859,-1.1905,.3542,-.6755],

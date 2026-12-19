@@ -1,7 +1,7 @@
 extends Node3D
 
 const Actor=preload("res://actor.gd")
-const BUILD="P2.09"
+const BUILD="P2.10"
 const VIEWS=["FRONT","PROFILE","BACK","3/4","FACE","HAND","FEET","EAR","GRIP"]
 const LAYERS=["Surface","Bone","Muscle","Support"]
 var people=[]
@@ -96,6 +96,7 @@ func build_panel():
     box_ui(884,0,1,648,"405668")
     box_ui(20,18,5,25,"69e5c1")
     label(36,18,"L I V S    /    FIGURE ROOM",17)
+    box_ui(760,12,98,36,"101e2e")
     label(776,18,BUILD,17,"74e6c6")
     active=label(906,23,"",19,"75ebca")
     status=label(906,59,"",14)
@@ -108,7 +109,7 @@ func build_panel():
         label(906,y,line,14 if not heading else 13,"76dfc5" if heading else "d3e0ea")
         y+=25
     editor=label(906,539,"",15,"ffca83")
-    action=label(906,594,"",14)
+    action=label(906,619,"",14)
     for i in 2:labels.append(label(100+i*420,605,"",14,"b2cedb"))
 func layout():
     var angle=[0.0,PI*.5,PI,PI*.25,.08,1.42,.05,1.24,-.39][view]+orbit
