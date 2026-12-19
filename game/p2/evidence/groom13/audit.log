@@ -1,0 +1,58 @@
+PASS masters, ZIP, contents {'bytes': 41100933, 'sha256': '32c80626961e85edebffbd7f0a4293fcdfdea5d259499e930da383207e7abdb3'}
+PASS groom 17284 D:/LIVS-P2-bb2e74f/trial/Playtest/LIVS.exe 2656 ms
+PASS pinch 32384 D:/LIVS-P2-bb2e74f/trial/Playtest/LIVS.exe 3031 ms
+PASS full 14148 D:/LIVS-P2-bb2e74f/trial/Playtest/LIVS.exe 2671 ms
+PASS restore 28828 D:/LIVS-P2-bb2e74f/trial/Playtest/LIVS.exe 2969 ms
+PASS bench 6664 D:/LIVS-P2-bb2e74f/trial/Playtest/LIVS.exe 3516 ms
+PASS supporting sole minimum, control inputs and comparison state
+PASS measured hand faces M 0 380 411 441 max gap mm 0.00031
+PASS measured hand faces M 1 466 497 527 max gap mm 0.00033
+PASS measured hand faces F 0 552 583 613 max gap mm 0.00015
+PASS measured hand faces F 1 638 669 699 max gap mm 0.00015
+PASS profile roundtrip, rejection and idle restart
+scenario     median   p95    max   edit    RAM MiB  GPU MiB
+near          2.31   3.04   3.69   0.00   297.80   112.83
+short         2.27   3.29   4.72   0.00   295.54   120.84
+long          2.08   2.53   3.30   0.00   300.62   124.84
+dither        2.09   2.44   3.84   0.00   366.90   126.84
+blend         2.16   2.52   3.10   0.00   373.98   126.84
+far-bare      1.44   1.73   1.88   0.00   370.43   126.84
+far           1.78   2.97   3.42   0.00   370.88   126.84
+same4         6.00   6.59   7.96   0.00   378.09   136.84
+mixed4        6.07   6.58   6.98   0.00   388.97   150.84
+outside4     10.59  11.19  13.48   0.00   399.47   150.84
+edit1         6.03   6.49  27.47  21.74   407.86   152.84
+region p05/p95 187 {'axilla': [1.0, 1.0], 'elbow': [1.0, 1.0], 'hip': [0.871, 1.147], 'knee': [0.807, 1.119], 'wrist': [1.0, 1.0]}
+region p05/p95 205 {'axilla': [1.0, 1.0], 'elbow': [1.0, 1.0], 'hip': [1.0, 1.0], 'knee': [1.0, 1.0], 'wrist': [1.0, 1.0]}
+region p05/p95 223 {'axilla': [0.897, 1.586], 'elbow': [1.0, 1.0], 'hip': [1.0, 1.0], 'knee': [1.0, 1.0], 'wrist': [1.0, 1.0]}
+region p05/p95 241 {'axilla': [0.897, 1.586], 'elbow': [0.704, 1.383], 'hip': [1.0, 1.0], 'knee': [1.0, 1.0], 'wrist': [1.0, 1.0]}
+region p05/p95 259 {'axilla': [0.897, 1.586], 'elbow': [1.0, 1.0], 'hip': [1.0, 1.0], 'knee': [1.0, 1.0], 'wrist': [1.0, 1.0]}
+region p05/p95 277 {'axilla': [1.0, 1.0], 'elbow': [1.0, 1.0], 'hip': [1.0, 1.0], 'knee': [1.0, 1.0], 'wrist': [1.0, 1.0]}
+region p05/p95 411 {'axilla': [0.871, 1.76], 'elbow': [0.692, 1.45], 'hip': [1.0, 1.0], 'knee': [1.0, 1.0], 'wrist': [0.734, 1.229]}
+region p05/p95 497 {'axilla': [0.87, 1.794], 'elbow': [0.687, 1.505], 'hip': [1.0, 1.0], 'knee': [1.0, 1.0], 'wrist': [0.734, 1.23]}
+region p05/p95 583 {'axilla': [0.958, 1.544], 'elbow': [0.671, 1.281], 'hip': [1.0, 1.0], 'knee': [1.0, 1.0], 'wrist': [0.77, 1.173]}
+region p05/p95 669 {'axilla': [0.976, 1.55], 'elbow': [0.723, 1.282], 'hip': [1.0, 1.0], 'knee': [1.0, 1.0], 'wrist': [0.747, 1.165]}
+region p05/p95 717 {'axilla': [1.0, 1.0], 'elbow': [1.0, 1.0], 'hip': [0.871, 1.147], 'knee': [0.807, 1.119], 'wrist': [1.0, 1.0]}
+PASS motion inputs, topology switch, hair controls and matching camera sweeps
+turn swing max, last 0.499 0.29283
+settle swing max, last 0.43483 0.00082
+contact mm2 min M 0 lift [195.91, 125.1]
+contact mm2 min M 0 Hand-move [97.49, 142.62]
+contact mm2 min M 0 Digits-move [173.61, 131.09]
+contact mm2 min M 0 combined-move [86.3, 138.64]
+contact mm2 min M 1 lift [196.55, 125.48]
+contact mm2 min F 0 lift [60.42, 104.48]
+contact mm2 min F 0 Hand-move [63.98, 103.1]
+contact mm2 min F 0 Digits-move [77.73, 102.33]
+contact mm2 min F 0 combined-move [60.19, 107.4]
+contact mm2 min F 1 lift [60.42, 94.61]
+PASS friction control with unchanged geometry, 954 frames
+PASS after 432 skin comparisons; worst root mm 0.0999 binding interval excluded
+PASS replay 2592 skin comparisons; worst root mm 0.0999 binding interval excluded
+PASS coverage test 0 [0.0, 0.0, 1.0, 1.0, 1.0]
+PASS coverage test 1 [0.0, 0.25, 0.5, 0.75, 1.0]
+PASS coverage test 2 [0.0, 0.245, 0.498, 0.747, 1.0]
+PASS 18 paired optical sequences, 36 lossless reference captures
+PASS media 2187 decoded frames, 38 paired stills. Maximum luma MAE 0.4818
+PASS media 1727 decoded frames, 74 paired stills. Maximum luma MAE 0.8283
+PASS checksums 172

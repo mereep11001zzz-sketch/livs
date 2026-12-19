@@ -5,6 +5,7 @@ import itertools,json,numpy as np,sys,csv,hashlib
 root=Path(sys.argv[1])
 out=Path(sys.argv[2])
 frames=[r for r in map(json.loads,(root/'run.jsonl').read_bytes().splitlines()) if r['event']=='frame']
+reversed_frames={r['stage'].replace('reverse-','optic-'):r for r in frames if r['stage'].startswith('reverse-')}
 series={}
 sha=[]
 for title,g in itertools.groupby(frames,key=lambda r:r['stage']):
@@ -15,6 +16,7 @@ for title,g in itertools.groupby(frames,key=lambda r:r['stage']):
  assert all(r['config']['alpha']==int(mode) and r['config']['hair']==[int(style)]*2 and r['config']['models']==[{},{}] for r in a)
  series[style,lod,mode]=a
 assert len(series)==18
+(out/'frames').mkdir(exist_ok=True)
 def extract(series):
  y=[];warm=[]
  for frame in series:
@@ -29,14 +31,23 @@ def extract(series):
  return np.array(y,np.int16),np.array(warm)
 with (out/'optics.csv').open('w',newline='') as f:
  w=csv.writer(f)
- w.writerow('style,lod,mode,first,last,avg_warm_pixels,mean_abs_d2,pct_over_24,vs_union_missing_pct,tip_band_pixels'.split(','))
+ w.writerow('style,lod,mode,first,last,avg_warm_pixels,mean_abs_d2,pct_over_24,vs_union_missing_pct,tip_band_pixels,reversed_mae,reversed_pct_over_12'.split(','))
  for style,lod in itertools.product('123','01'):
   group=[extract(series[style,lod,i]) for i in '012']
   region=np.logical_or.reduce([warm for y,warm in group])
   for mode,(y,warm) in enumerate(group):
+   import shutil
+   for sample in [8]:
+    n=series[style,lod,str(mode)][sample]['n']
+    shutil.copyfile(root/f'{n:04d}.png',out/'frames'/f'{n:04d}.png')
    # Absolute second temporal difference, sampled along the same subpixel yaw sweep.
    d2=np.abs(np.diff(y,n=2,axis=0))[region[1:-1]]
    count=len(d2)
    r=series[style,lod,str(mode)]
-   w.writerow([style,lod,mode,r[0]['n'],r[-1]['n'],round(warm.sum()/16,1),round(d2.mean(),4),round(100*np.sum(d2>24)/count,4),round(100*(1-warm.sum()/region.sum()),4),round(warm[:,366:].sum()/16,2)])
+   other=reversed_frames[r[8]['stage']]
+   assert other['config']==r[8]['config'] and abs(other['models'][0]['swing']-r[8]['models'][0]['swing'])<.0001
+   other_y,other_warm=extract([other])
+   shutil.copyfile(root/('%04d.png'%other['n']),out/'frames'/('%04d.png'%other['n']))
+   err=np.abs(y[8]-other_y[0])[region[8]|other_warm[0]]
+   w.writerow([style,lod,mode,r[0]['n'],r[-1]['n'],round(warm.sum()/16,1),round(d2.mean(),4),round(100*np.sum(d2>24)/count,4),round(100*(1-warm.sum()/region.sum()),4),round(warm[:,366:].sum()/16,2),round(err.mean(),4),round(100*np.mean(err>12),4)])
 (out/'png.sha256').write_text('\n'.join(sha)+'\n')
