@@ -1,7 +1,7 @@
 extends Node3D
 
 const Actor=preload("res://actor.gd")
-const BUILD="P2.16"
+const BUILD="P2.17"
 const VIEWS=["FRONT","PROFILE","BACK","3/4","FACE","HAND","FEET","EAR","GRIP","CROWN","TORSO"]
 const LAYERS=["Surface","Bone","Muscle","Support"]
 var people=[]
@@ -14,6 +14,7 @@ var zoom=1.0
 var layer=0
 var ui=CanvasLayer.new()
 var panel
+var chart=preload("res://section.gd").new()
 var room_title
 var status
 var active
@@ -24,7 +25,7 @@ var t=0.0
 var labels=[]
 var folder=OS.get_environment("LIVS_P2_CAPTURE")
 var capture=OS.get_environment("LIVS_P2_SUITE")
-var controls=["Height","Femur","Shoulders","Pelvis","RibDepth","Biceps","Deltoid","Pectoral","Lat","Abdominal","Glute","Quadriceps","NeckWidth","Fat","Distribution","ArmShare","Chest","ChestHeight","Skull","Jaw","Cheek","Ear","Lid","Brow","Nose","Lip","Hand","Digits","FootWidth","Toes","Posture","Age","Asymmetry"]
+var controls=["Height","Femur","Shoulders","Pelvis","RibDepth","RibWidth","Biceps","Deltoid","Pectoral","Lat","Abdominal","Glute","Quadriceps","NeckWidth","Fat","Distribution","ArmShare","Chest","ChestWidth","ChestHeight","ChestSet","ChestProfile","Waist","Skull","Jaw","Cheek","Ear","Lid","Brow","Nose","Lip","Hand","Digits","FootWidth","Toes","Posture","Age","Asymmetry"]
 var param=0
 var modes={}
 var blend={}
@@ -62,6 +63,11 @@ func _ready():
         people.append(a)
         a.setup(tag)
     build_panel()
+    chart.people=people
+    chart.build_id=BUILD
+    chart.hide()
+    chart.mouse_filter=Control.MOUSE_FILTER_IGNORE
+    ui.add_child(chart)
     init_test()
 func block(d,pos,c):
     var m=MeshInstance3D.new()
@@ -102,7 +108,7 @@ func build_panel():
     active=label(906,23,"",19,"75ebca")
     status=label(906,59,"",14)
     var y=108
-    for line in ["01    CAMERA              D   Torso","F2–5    Front · Side · Back · 3/4","F6–9 Face Hand Feet Ear   O Top","Drag R  Orbit     Wheel  Zoom","Space   Reset       V   Pair / Solo","02    FORM","L  Layer   N  LOD   A  Growth","[  ]   Parameter       −  +   Edit","0 Reset   Y Hair   U Alpha   P Style","03    MOTION","W   Walk      C   Squat     R   Raise","T   Twist      H   Fist       Q   Turn","B   Blink      J   Jaw        G   Grasp","K Carry   I Slip   F1 Grip   X Limb","04    PROFILE","F10   Save    F11   Load    Esc   Exit"]:
+    for line in ["01    CAMERA              D   Torso","F2–5    Front · Side · Back · 3/4","F6–9 Face Hand Feet Ear   O Top","Drag R  Orbit     Wheel  Zoom","Space   Reset       V   Pair / Solo","02    FORM            Z   Sections","L  Layer   N  LOD   A  Growth","[  ]   Parameter       −  +   Edit","0 Reset   Y Hair   U Alpha   P Style","03    MOTION","W   Walk      C   Squat     R   Raise","T   Twist      H   Fist       Q   Turn","B   Blink      J   Jaw        G   Grasp","K Carry   I Slip   F1 Grip   X Limb","04    PROFILE","F10   Save    F11   Load    Esc   Exit"]:
         var heading=line.begins_with("0") and line[1]!=" "
         if heading:
             box_ui(906,y-5,222,1,"345062")
@@ -149,8 +155,16 @@ func layout():
     active.text="TAB   /   "+["M","F"][who]+"    •    "+VIEWS[view]
     status.text=LAYERS[layer]+"    /    "+("Dual" if pair else "Solo")+"    /    %.2fx"%(1/zoom)
     editor.text="EDIT    "+controls[param]+"    %+.2f"%people[who].val(controls[param])+"\n"+note
+    if chart.visible:status.text="Rest sections  /  M + F"
     action.text="Sole   %+.1f    %+.1f mm"%[people[who].support[0]*1000,people[who].support[1]*1000]
 func command(k):
+    if k==KEY_Z and not adult and not grasp and not people[0].special and not people[1].special:
+        chart.visible=not chart.visible
+        chart.queue_redraw()
+        return
+    if chart.visible:
+        if k in [KEY_N,KEY_TAB,KEY_BRACKETLEFT,KEY_BRACKETRIGHT,KEY_EQUAL,KEY_PLUS,KEY_MINUS,KEY_0]:chart.queue_redraw()
+        else:chart.hide()
     if k==KEY_ESCAPE:
         emit({"event":"escape","n":rig_frame})
         get_tree().quit()
@@ -460,6 +474,7 @@ func record(stage,n):
             for j in 2:
                 if people[j].visible and people[j].sex!="Growth":
                     models[j].expression=people[j].expression.capture(people[j])
+        if capture=="thorax" and i==n-1:preload("res://thorax_run.gd").capture(self,event)
         if capture in ["volume","restore"] and i==n-1:preload("res://volume_run.gd").capture(self,event)
         if capture=="groom":
             event.turn=blend[KEY_Q]*sin(t*5)*.63
@@ -538,7 +553,8 @@ func groom_suite():
         await record("brow-"+str(amount),5)
 func run_suite():
     await get_tree().process_frame
-    if capture=="volume":await preload("res://volume_run.gd").sample(self)
+    if capture=="thorax":await preload("res://thorax_run.gd").sample(self)
+    elif capture=="volume":await preload("res://volume_run.gd").sample(self)
     elif capture=="face":await preload("res://face_run.gd").sample(self)
     elif capture=="bench":await bench()
     elif capture=="groom":await groom_suite()

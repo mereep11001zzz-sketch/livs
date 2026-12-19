@@ -105,7 +105,7 @@ def fix(path):
   send(nn.tobytes());send(bone.tobytes());send(w.tobytes());send(faces.tobytes())
   keys=json.loads(fetch(False))
   assert 'Raise' not in keys
-  names=['Blink','HalfBlink']
+  names=['Blink','HalfBlink','Chest','ChestWidth','ChestSet','ChestHeight','ChestProfile','Pectoral','Abdominal','Waist','RibWidth','RibDepth','DepotArm','DepotBelly','DepotThigh','Biceps','Quadriceps']
   send(json.dumps(keys+[k+'Normal' for k in names]+['Raise','Squat']).encode())
   normals={}
   deltas={}

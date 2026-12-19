@@ -27,7 +27,10 @@ def emit(o,small=False):
    for g in o.vertex_groups:proxy.vertex_groups.new(name=g.name)
    mask=proxy.vertex_groups.new(name='BudgetMask')
    keep=src.attributes['ProtectedFace'].data
-   mask.add([v.index for v in src.vertices if not keep[v.index].value and v.index!=802 and (abs(v.co.x)<.204 or v.co.z>1.29) and not (abs(v.co.x)<.065 and .75<v.co.z<.99)],1.,'REPLACE')
+   def anterior(v):
+    z=arm.data.bones['Ribs'].head_local.z
+    return abs(v.co.x)<.194 and -.14<v.co.z-z<.185 and v.co.y<.036
+   mask.add([v.index for v in src.vertices if not anterior(v) and not keep[v.index].value and v.index!=802 and (abs(v.co.x)<.204 or v.co.z>1.29) and not (abs(v.co.x)<.065 and .75<v.co.z<.99)],1.,'REPLACE')
    mod.vertex_group=mask.name
    mod.vertex_group_factor=1.
   deps=bpy.context.evaluated_depsgraph_get()
