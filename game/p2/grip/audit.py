@@ -5,7 +5,7 @@ import json,hashlib,math,sys,subprocess,statistics
 from PIL import Image,ImageChops,ImageStat
 if not __debug__:raise RuntimeError('assertions required')
 root=Path(__file__).resolve().parents[1]
-ev=root/'evidence/grip10'
+ev=root/'evidence/grip11'
 dist=root/'dist'
 def read(p):return json.loads(p.read_bytes())
 def digest(b):return dict(bytes=len(b),sha256=hashlib.sha256(b).hexdigest())
@@ -13,16 +13,18 @@ def get(s):
  events=[json.loads(l) for l in (ev/(s+'-run.jsonl')).read_bytes().splitlines()]
  assert events[-1]['event']=='escape'
  return events
-m=read(dist/'LIVS-P2.10-Win64.json')
-assert m['source']=='a9823deb3ed1b16163d133fd713e8167cc2c3581'
+m=read(dist/'LIVS-P2.11-Win64.json')
+assert m['source']=='f89556b6da00fa6b2ce4bee5301c66b05c39ec94'
 for f,r in m['masters'].items():assert digest((root/'master'/f).read_bytes())==r
-p=dist/'LIVS-P2.10-Win64.zip'
+p=dist/'LIVS-P2.11-Win64.zip'
 assert digest(p.read_bytes())==m['zip']
 with ZipFile(p) as z:
  assert not z.testzip() and sorted(z.namelist())==sorted(m['files'])
  for k,v in m['files'].items():assert digest(z.read(k))==v
 print('PASS masters, ZIP, contents',m['zip'])
-old=read(ev.parent/'grip09/result.json')
+old=read(ev.parent/'grip10/pinch-result.json')
+assert (root/'motion/motion11.log').read_text().count('61 poses 0 intersections')==4
+assert (root/'motion/drift11.log').read_text().count('drift (mm) 0.0 ')==4
 assert old['pck_sha256']!=m['files']['LIVS.pck']['sha256']
 pids={old['pid']}
 for s in ['pinch','full','restore','bench']:
@@ -144,13 +146,15 @@ lookup={int(p.stem):p.name for p in ev.glob('*.jpg') if p.stem.isdigit()}
 assert len(lookup)==8
 for name,n in read(ev/'stills.json').items():
  assert f[n]['stage'].replace('/','-')==name
-video=ev/'grip.mp4'
+ lookup[n+len(pinch)]=name+'.jpg'
+video=ev/'P2.11.mp4'
+count=len(pinch)+len(f)+len(restart)
 max_mae=0.
 for p in ev.rglob('*'):
  if p.suffix in ('.jpg','.png'):
   with Image.open(p) as im:im.load()
 with subprocess.Popen([sys.argv[1] if len(sys.argv)>1 else 'ffmpeg','-v','error','-xerror','-i',str(video),'-an','-f','rawvideo','-pix_fmt','gray','-'],stdout=subprocess.PIPE) as proc:
- for i in range(len(pinch)):
+ for i in range(count):
   pixels=proc.stdout.read(1152*648)
   assert len(pixels)==1152*648
   if i in lookup:
@@ -158,7 +162,7 @@ with subprocess.Popen([sys.argv[1] if len(sys.argv)>1 else 'ffmpeg','-v','error'
     diff=ImageChops.difference(im.convert('L'),Image.frombytes('L',im.size,pixels))
     max_mae=max(max_mae,ImageStat.Stat(diff).mean[0])
  assert not proc.stdout.read(1) and proc.wait()==0 and max_mae<4
-print('PASS media',len(pinch),'decoded frames,',len(lookup),'paired stills. Maximum luma MAE',round(max_mae,4))
+print('PASS media',count,'decoded frames,',len(lookup),'paired stills. Maximum luma MAE',round(max_mae,4))
 checked=0
 for line in (ev/'media.sha256').read_text().splitlines():
  expected,name=line.split('  ',1)
