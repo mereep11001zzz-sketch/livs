@@ -162,9 +162,29 @@ def anatomy():
       indices.append((k,l,l+segments,k+segments))
    indices.extend([tuple(range(offset+segments-1,offset-1,-1)),tuple(range(offset+6*segments,offset+7*segments))])
   if layer==1:
-   tube('Head',(0,-43,e-116),(0,-14,e+136),85,100,18,.18)
+   tube('Head',(0,-12,e-73),(0,-13,e+140),86 if f else 89,96 if f else 107,24,.17)
+   tube('Head',(0,-92,e-117),(0,-85,e-38),56 if f else 66,36,16,.54)
+   tube('Head',(0,-123,e-50),(0,-111,e+10),10,12)
+   for d in (-1,1):
+    for k in range(12):
+     def eye_socket(k):
+      angle=k*pi/6
+      return d*(41+32*cos(angle)),-108+9*cos(angle),e+25*sin(angle)
+     tube('Head',eye_socket(k),eye_socket(k+1),6,7,7,.94)
+    tube('Head',(d*63,-50,e-40),(d*33,-117,e-109),10,11)
+    tube('Head',(d*50,-108,e-32),(d*81,-36,e-30),9,11)
+    tube('Head',(d*47,-55,e-22),(d*41,-119,e-54),20,11)
    tube('Neck',(0,4,s-28),(0,-2,e-61),19)
-   tube('Spine',(0,49,h),(0,55,s-4),21,24)
+   for k in range(24):
+    neck_z=p['neck'];t0=h+(neck_z-h)*k/24
+    t1=h+(neck_z-h)*(k+1)/24
+    r=20-k*.37
+    y=44-22*sin(k*pi/10)+7*sin(k*pi/4)
+    owner='Root' if k<4 else 'Spine' if k<12 else 'Ribs' if k<20 else 'Neck'
+    tube(owner,(0,y,t0),(0,y,t1-2),r,r*.84,10,.86)
+    tube(owner,(0,y,t0+6),(0,y+28,t0-1),7,7,7)
+    tube(owner,(-r*1.63,y+6,t0+6),(r*1.63,y+6,t0+6),7,7,8,.71)
+   tube('Root',(0,28,h-48),(0,49,h+96),31,19)
    tube('Ribs',(0,-81,t-72),(0,-67,s-21),19,9)
    for j in range(11):
     k=j/10;z=t-103+195*k
@@ -179,9 +199,25 @@ def anatomy():
    end=lambda n:tips[n+D]
    def path(bone,a,b,r,y=None):tube(bone+D,a,b,r,y)
    if layer==1:
-    tube('Root',(d*34,17,h-36),(d*(p['pelvis'][0]-38),28,h+140),48,48)
+    pelvic=p['pelvis'][0]
+    tube('Root',(d*68,16,h-12),(d*(pelvic-36),20,h+118),29,57,16,.49)
+    tube('Root',(d*19,43,h+34),(d*(pelvic-31),31,h+109),29,33)
+    tube('Root',(d*21,-64,h-57),(d*67,24,h-64),14,14)
+    tube('Root',(d*67,24,h-64),j('Thigh'),18,23)
+    tube('Ribs',(d*59,54,s-138),(d*121,61,s-19),42,10,12,.22)
+    tube('Ribs',(d*82,68,s-52),(d*(p['shoulder'][0]-16),12,s+8),12,11)
+    for bn,r in [('Arm',24),('Fore',17),('Thigh',24),('Shin',23),('Foot',15)]:
+     a=V(j(bn))
+     tube(bn+D,a-V((0,0,r)),a+V((0,0,r)),r,r,12,.04)
+    path('Fore',V(j('Fore'))+V((0,-16,0)),V(j('Hand'))+V((0,-18,0)),8)
+    path('Shin',V(j('Shin'))+V((d*20,9,0)),V(j('Foot'))+V((d*23,0,0)),7)
+    path('Shin',V(j('Shin'))+V((0,-41,-23)),V(j('Shin'))+V((0,-42,19)),15,10)
+    for i in range(5):
+     a=V(j('Foot'));a.x+=(i-2)*17;a.y-=35
+     path('Foot',a,a+V(((i-2)*4,-105+abs(i-1)*6,-39)),5)
+     path('Hand',j('Hand'),j('Digit'+str(i)),5)
     tube('Root',(d*21,-64,h-57),j('Thigh'),18,17)
-    for n,r in zip(['Clavicle','Arm','Fore','Hand','Thigh','Shin','Foot'],[9,15,10,16,20,16,20]):
+    for n,r in zip(['Clavicle','Arm','Fore','Hand','Thigh','Shin','Foot'],[9,15,8,9,18,14,15]):
      tube(n+D,j(n),end(n),r,taper=.85)
     for i in range(5):
      for n in ['Digit','Tip']:
@@ -205,6 +241,25 @@ def anatomy():
     tube('Spine',(d*38,-58,h+23),(d*40,-71,t-60),54,24)
     tube('Ribs',(d*69,-p['thorax'][1]*.85,t-84),(d*68,-p['thorax'][1]*.84,t+48),51,35 if f else 20)
     path('Thigh',(d*121,-2,h-40),(d*118,-4,h-290),30,51)
+  if layer==2:
+   for D,d in [('L',1),('R',-1)]:
+    fore=V(joints['Fore'+D]);wrist=V(joints['Hand'+D])
+    thigh=V(joints['Thigh'+D]);knee=V(joints['Shin'+D]);foot=V(joints['Foot'+D])
+    tube('Neck',(d*46,-14,e-78),(d*17,-49,s-7),12,10)
+    tube('Ribs',(d*19,41,s+52),(d*159,26,s-42),19,16)
+    tube('Ribs',(d*42,67,t-128),(d*129,47,s-74),25,21)
+    for k in range(3):
+     tube('Ribs',(d*12,-82,t-32+31*k),(d*158,-32,s-65),14,9)
+     tube('Spine',(d*37,-69,h+113+k*49),(d*39,-74,h+157+k*49),28,12)
+    tube('Root',(d*98,42,h+83),thigh+V((d*32,20,-32)),32,23)
+    tube('Thigh'+D,(d*48,-31,h+14),knee+V((-d*6,-18,14)),19,17)
+    for step in [-1,1]:
+     tube('Thigh'+D,thigh+V((step*34,-18,-71)),knee+V((step*24,-19,8)),24,33)
+     tube('Shin'+D,knee+V((step*15,27,-17)),foot+V((0,25,51)),23,24)
+     tube('Fore'+D,fore+V((step*13,0,-7)),wrist+V((step*9,9,20)),15,21)
+    for k in range(1,5):
+     tube('Hand'+D,wrist+V((-d*9,(k-2.5)*8,6)),joints['Digit'+str(k)+D],4,5)
+    tube('Foot'+D,foot,(d*p['ankle'][0],-88,21),23,18)
   mesh=bpy.data.meshes.new('Section');mesh.from_pydata(fit(np.asarray(verts,float)),[],indices)
   o=obj(['','Structure','Muscle','Support'][layer]+sex,mesh);mesh.materials.append(mats[layer])
   for k in set(owners):

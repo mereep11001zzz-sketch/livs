@@ -1,7 +1,7 @@
 extends Node3D
 
 const Actor=preload("res://actor.gd")
-const BUILD="P2.06"
+const BUILD="P2.07"
 const VIEWS=["FRONT","PROFILE","BACK","3/4","FACE","HAND","FEET","EAR","GRIP"]
 const LAYERS=["Surface","Bone","Muscle","Support"]
 var people=[]
@@ -198,7 +198,7 @@ func _process(dt):
     blink=maxf(0,blink-dt)
     for k in [KEY_W,KEY_C,KEY_R,KEY_T,KEY_H,KEY_J,KEY_Q]:
         blend[k]=move_toward(float(blend.get(k,0)),float(modes.get(k,false)),dt*3)
-    walk_time+=dt*blend[KEY_W]*.83
+    walk_time=wrapf(walk_time+dt*blend[KEY_W]*.83,-2.,2.)
     for a in people:
         if grasp and a==people[who]:continue
         if not pair and a!=people[who] and not a.support.is_empty():continue
@@ -467,6 +467,11 @@ func run_suite():
         tap(KEY_F2)
         for i in 4:
             tap(KEY_L);await record(LAYERS[layer],8)
+        tap(KEY_F5);tap(KEY_L)
+        await record("bone-angle",6)
+        tap(KEY_L);await record("muscle-angle",6)
+        tap(KEY_L);await record("support-angle",6)
+        tap(KEY_L);tap(KEY_F2)
         drag();await record("orbit",8)
         tap(KEY_SPACE);await record("reset",4)
         for k in [KEY_W,KEY_W,KEY_C,KEY_C,KEY_R,KEY_T,KEY_T,KEY_R]:

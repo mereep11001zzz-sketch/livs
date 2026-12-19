@@ -6,6 +6,8 @@ var meta
 var rest={}
 var corr=[{},{}]
 var lifted=0.0
+var crouched=0.0
+var knee=[{},{}]
 var special=false
 var sex
 var layer=0
@@ -151,7 +153,9 @@ func update_body(values):
         am.blend_shape_mode=Mesh.BLEND_SHAPE_MODE_NORMALIZED
         for k in src[1]:
             var key=src[1][k]
-            if k in ["Blink","Open","Raise"]:
+            if k in ["Blink","Open","Raise","Squat"]:
+                if k=="Squat":
+                    for j in key[0].size():knee[i][key[0][j]]=key[1][j]
                 if k=="Raise":
                     for j in key[0].size():corr[i][key[0][j]]=key[1][j]
                 var d=verts.duplicate()
@@ -187,6 +191,7 @@ func deform(j,trans):
     var a=int(far_view)
     var v=orig[a][j]
     if lifted>0. and corr[a].has(j):v+=lifted*corr[a][j]
+    if crouched>0. and knee[a].has(j):v+=crouched*knee[a][j]
     var out=Vector3.ZERO
     for k in range(4*j,4*j+4):out+=(trans[idx[a][k]]*v)*wts[a][k]
     return out
@@ -272,6 +277,8 @@ func pose(walk,bend,up,twist,close,blink,jaw,turn,wrist=null,reaching=0.0):
         body.set_blend_shape_value(1,jaw*(1-blink))
         lifted=up
         body.set_blend_shape_value(2,lifted)
+        crouched=bend
+        body.set_blend_shape_value(3,crouched)
     place()
 # Source order follows author.anatomy. Every sheet volume has 7 rings.
 func update_tissues():

@@ -19,6 +19,8 @@ def still(name,r,s='full'):
  shutil.copyfile(runs/s/f'{n:04d}.jpg',views/(name+'.jpg'))
 for stage,rr in itertools.groupby(frames,key=lambda r:r['stage']):
  a=list(rr)
+ if stage.startswith('motion-'):
+  stage+='-'+str(a[-1]['n'])
  if stage in ('reach','carry','release'):
   cfg=a[-1]['config'];k=cfg['selected']
   stage='MF'[k]+str(a[-1]['models'][k]['lod'])+'-'+stage

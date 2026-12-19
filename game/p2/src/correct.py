@@ -8,7 +8,7 @@ import numpy as np
 def rotation(a):
  x,y=np.cos(a),np.sin(a)
  return np.array([[x,-y,0],[y,x,0],[0,0,1]])
-def compute(meta,rest,bone,w,faces):
+def compute(meta,rest,bone,w,faces,bend=False):
  bones=meta['bones'];mapping={n:i for i,(n,p,q) in enumerate(bones)}
  r=np.zeros((len(bones),3,3));t=np.zeros((len(bones),3))
  sel=np.zeros(len(rest),bool)
@@ -17,11 +17,14 @@ def compute(meta,rest,bone,w,faces):
   if n[:-1]=='Arm':alpha=.95
   if n[:-1]=='Clavicle':alpha=.19
   if n[-1:]=='R':alpha=-alpha
+  if bend:alpha={"Thigh":-.78,"Shin":1.48,"Foot":-.70}.get(n[:-1],.27 if n=="Spine" else 0.)
+  rot_i=rotation(alpha)
+  if bend:rot_i=rot_i[np.ix_([2,0,1],[2,0,1])]
   if p:
-   j=mapping[p];r[i]=r[j]@rotation(alpha)
+   j=mapping[p];r[i]=r[j]@rot_i
    t[i]=t[j]+(r[j]-r[i])@q
   else:r[i]=np.eye(3)
-  if n[:-1]=='Arm':sel|=np.linalg.norm(rest-q,axis=1)<.206
+  if n[:-1] in (('Thigh','Shin') if bend else ('Arm',)):sel|=np.linalg.norm(rest-q,axis=1)<(.19 if bend else .206)
  R=np.sum(r[bone]*w[:,:,None,None],axis=1)
  T=np.sum(t[bone]*w[:,:,None],axis=1)
  posed=(R@rest[:,:,None])[:,:,0]+T
@@ -67,11 +70,12 @@ def fix(path):
   faces=np.frombuffer(fetch(),'<i').reshape(-1,3)
   keys=json.loads(fetch(False))
   assert 'Raise' not in keys
-  send(json.dumps(keys+['Raise']).encode())
+  send(json.dumps(keys+['Raise','Squat']).encode())
   for k in keys:fetch();fetch()
-  result=compute(meta,pos,bone,w,faces)
-  idx=np.flatnonzero(np.linalg.norm(result,axis=1)>1.e-6)
-  send(idx.astype('<i').tobytes());send(result[idx].astype('<f').tobytes())
+  for bend in [False,True]:
+   result=compute(meta,pos,bone,w,faces,bend)
+   idx=np.flatnonzero(np.linalg.norm(result,axis=1)>1.e-6)
+   send(idx.astype('<i').tobytes());send(result[idx].astype('<f').tobytes())
  out.write(src.read())
  path.write_bytes(out.getvalue())
 if __name__=='__main__':

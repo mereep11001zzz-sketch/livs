@@ -69,17 +69,21 @@ def key(v,down):
     flags = (scan<<16)|1|(0x1000000 if 37<=v<=40 else 0)
     assert u.PostMessageW(windows[0],256 if down else 257,v,flags if down else flags|0xc0000000)
 
+import atexit
+def leave():
+    if k.WaitForSingleObject(proc,0)==258:key(27,True)
+atexit.register(leave)
 key(123,True)
 key(123,False)
 if a.suite=="bench":
-    import subprocess
+    from gpu_sample import Sample
+    sampler=Sample(pid)
     stats={}
     for name in ['near','short','long','hash','blend','far-bare','far','same4','mixed4','outside4','edit1']:
         wait_for(lambda:(dest/'stage.txt').is_file() and (dest/'stage.txt').read_text()==name,40)
         wait_for(lambda:(dest/(name+'.jpg')).is_file(),40)
-        sql="""$p=Get-Process -Id PIDNUMBER; $m=Get-CimInstance Win32_PerfFormattedData_GPUPerformanceCounters_GPUProcessMemory -Filter "Name LIKE 'pid_PIDNUMBER[_]%'" | Measure-Object -Property DedicatedUsage -Sum; @{ram=$p.WorkingSet64;gpu=$m.Sum;matches=$m.Count;peak=$p.PeakWorkingSet64} | ConvertTo-Json -Compress"""
-        s=subprocess.check_output(['powershell.exe','-NoProfile','-Command',sql.replace('PIDNUMBER',str(pid))],creationflags=subprocess.CREATE_NO_WINDOW)
-        stats[name]=json.loads(s)
+        stats[name]=sampler.read()
+        assert stats[name]['matches']>0
         (dest/'os.json').write_text(json.dumps(stats,indent=2))
         (dest/(name+'.done')).write_text('sampled')
 wait_for(lambda: (dest/"finished.txt").is_file(),180)
@@ -87,6 +91,7 @@ key(27,True)
 assert k.WaitForSingleObject(proc,10000)==0,"exit timeout"
 code = w.DWORD()
 assert k.GetExitCodeProcess(proc,c.byref(code))
+atexit.unregister(leave)
 k.CloseHandle(proc)
 log=events()
 result = dict(link=a.link.name,link_sha256=digest(a.link),exe=str(exe),exe_sha256=digest(exe),
