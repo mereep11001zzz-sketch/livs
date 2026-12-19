@@ -1,7 +1,7 @@
 extends Node3D
 
 const Actor=preload("res://actor.gd")
-const BUILD="P2.20"
+const BUILD="P2.21"
 const VIEWS=["FRONT","PROFILE","BACK","3/4","FACE","HAND","FEET","EAR","GRIP","CROWN","TORSO"]
 const LAYERS=["Surface","Bone","Muscle","Support"]
 var people=[]
@@ -307,7 +307,7 @@ func valid(x):
         if not x.has(field):return false
     for f in ["view","alpha","selected","schema"]:
         if not numeric(x[f],0,{"view":10,"alpha":2,"selected":1,"schema":3}[f]) or int(x[f])!=x[f]:return false
-    if x.schema not in [2,3] or typeof(x.pair)!=TYPE_BOOL or not numeric(x.zoom,.42,2.0) or not numeric(x.orbit,-10000,10000):return false
+    if int(x.schema) not in [2,3] or typeof(x.pair)!=TYPE_BOOL or not numeric(x.zoom,.42,2.0) or not numeric(x.orbit,-10000,10000):return false
     for f in ["models","hair","special"]:
         if typeof(x[f])!=TYPE_ARRAY or x[f].size()!=2:return false
     for i in 2:
