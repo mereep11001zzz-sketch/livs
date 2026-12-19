@@ -1,10 +1,14 @@
 extends Node3D
 
 const Actor=preload("res://actor.gd")
-const BUILD="P2.32"
+const BUILD="P2.33"
 const VIEWS=["FRONT","PROFILE","BACK","3/4","FACE","HAND","FEET","EAR","GRIP","CROWN","TORSO"]
 const LAYERS=["Surface","Bone","Muscle","Support"]
 var people=[]
+var gait_test=preload("res://gait_run.gd").new()
+var motion=preload("res://gait_panel.gd").new()
+var stride=preload("res://stride.gd").new()
+var grid=Node3D.new()
 var cam=Camera3D.new()
 var view=0
 var who=0
@@ -31,7 +35,7 @@ var t=0.0
 var labels=[]
 var folder=OS.get_environment("LIVS_P2_CAPTURE")
 var capture=OS.get_environment("LIVS_P2_SUITE")
-var controls=["Height","HeadHeight","NeckLength","ThoraxLength","TrunkLength","PelvicHeight","UpperArm","Forearm","Femur","Shin","Shoulders","Pelvis","PelvisDepth","Wrist","Ankle","RibDepth","RibWidth","Biceps","Triceps","Flexors","Extensors","Deltoid","Pectoral","Lat","Abdominal","Glute","Quadriceps","NeckWidth","Fat","Distribution","ArmShare","Chest","ChestWidth","ChestHeight","ChestSet","ChestProfile","Waist","Skull","SkullDepth","Jaw","Cheek","Ear","Lid","Brow","Nose","Lip","Hand","PalmDepth","Digits","FingerPad","Thenar","FootWidth","Instep","Toes","ToePad","Heel","Posture","Age","Asymmetry"]
+var controls=["Height","HeadHeight","NeckLength","ThoraxLength","TrunkLength","PelvicHeight","UpperArm","Forearm","Femur","Shin","Shoulders","Pelvis","PelvisDepth","Wrist","Ankle","RibDepth","RibWidth","Biceps","Triceps","Flexors","Extensors","Deltoid","Pectoral","Lat","Abdominal","Glute","Quadriceps","NeckWidth","Fat","Distribution","ArmShare","Chest","ChestWidth","ChestHeight","ChestSet","ChestProfile","Waist","Skull","SkullDepth","Jaw","Cheek","Ear","Lid","Brow","Nose","Lip","Hand","PalmDepth","Digits","FingerPad","Thenar","FootWidth","Instep","Toes","ToePad","Heel","Posture","WeightShift","Age","Asymmetry"]
 var param=0
 var modes={}
 var blend={}
@@ -60,15 +64,23 @@ func _ready():
         lamp.light_energy=.68 if i==0 else .40
         lamp.light_color=Color("ffeddc" if i==0 else "a7ddff")
         add_child(lamp)
-    for i in range(-16,17):
+    add_child(grid)
+    for i in range(-24,25):
         for n in 2:
-            block(Vector3(12,.001,.002) if n==0 else Vector3(.002,.001,12),Vector3(0,-.002,i*.25) if n==0 else Vector3(i*.25,-.002,0),"395368" if i%4==0 else "2c4559")
+            var line=block(Vector3(12,.001,.002) if n==0 else Vector3(.002,.001,12),Vector3(0,-.002,i*.25) if n==0 else Vector3(i*.25,-.002,0),"395368" if i%4==0 else "2c4559")
+            line.reparent(grid)
     for tag in ["M","F"]:
         var a=Actor.new()
         add_child(a)
         people.append(a)
         a.setup(tag)
     build_panel()
+    motion.room=self
+    motion.position=Vector2(885,84)
+    motion.size=Vector2(267,454)
+    motion.mouse_filter=Control.MOUSE_FILTER_IGNORE
+    motion.hide()
+    ui.add_child(motion)
     joint.setup(self)
     markers.room=self
     markers.hide()
@@ -133,7 +145,7 @@ func build_panel():
             y+=3
         label(906,y,line,14 if not heading else 13,"76dfc5" if heading else "d3e0ea")
         y+=25
-    label(906,519,"1  Hand edit     2  Foot edit",13,"75ebca")
+    label(906,519,"1   Hand     2   Foot     3   Gait",13,"75ebca")
     editor=label(906,542,"",15,"ffca83")
     action=label(906,619,"",14)
     for i in 2:labels.append(label(100+i*420,605,"",14,"b2cedb"))
@@ -159,14 +171,15 @@ func layout():
                 angle=.99+orbit
                 span=.33*zoom
                 focal=actor.to_global(actor.pivot("ForeL").origin)
-    elif view<4 or view==10:focal.z=walk_time
+    elif view<4 or view==10 or view==6:focal.z=walk_time
+    grid.position.z=roundf(focal.z)
     var axis=Vector3(cos(angle),0,-sin(angle))
     for i in 2:
         var a=people[i]
         a.visible=pair or i==who
         a.position.x=0;a.position.z=.08 if grasp else walk_time
         var center=Vector3.ZERO
-        if view==6:a.position.z=-.048
+        if view==6:a.position.z=walk_time-.048
         if view==5:center=a.to_global(a.pivot("HandL").origin)+Vector3(0,-.106,0)
         if view in [4,7,9]:center=a.face_root.to_global(a.vec(a.meta.eye)-a.standard.Head)-Vector3(.037,0,.061)
         if view==8:center=Vector3(.25,1.04,.40)
@@ -203,6 +216,20 @@ func layout():
         return
     action.text="Sole   %+.1f    %+.1f mm"%[people[who].support[0]*1000,people[who].support[1]*1000]
 func command(k):
+    if k==KEY_3 and not adult and not grasp:
+        motion.visible=not motion.visible
+        if motion.visible:
+            motion.history.clear()
+            chart.hide()
+            shoulder.hide()
+            measured=false
+            view=1;orbit=0.;zoom=1.
+            param=controls.find("WeightShift")
+            note="Lateral bias    /    [ ] edit"
+        else:note="Controls"
+        return
+    if k in [KEY_S,KEY_F,KEY_Z,KEY_A,KEY_G,KEY_1,KEY_2,KEY_F1,KEY_F6,KEY_F7,KEY_F9,KEY_D,KEY_O,KEY_X,KEY_F11]:
+        motion.hide()
     if k==KEY_S and not adult and not people[0].special and not people[1].special:
         if shoulder.visible:shoulder.hide()
         else:
@@ -324,16 +351,19 @@ func _process(dt):
     blink=maxf(0,blink-dt)
     for k in [KEY_W,KEY_C,KEY_R,KEY_T,KEY_H,KEY_J,KEY_Q]:
         blend[k]=move_toward(float(blend.get(k,0)),float(modes.get(k,false)),dt*3)
-    walk_time=wrapf(walk_time+dt*blend[KEY_W]*.83,-2.,2.)
+    stride.tick(dt,modes.get(KEY_W,false),adult!=null)
+    walk_time=stride.travel
     for a in people:
         if grasp and a==people[who]:continue
         if not pair and a!=people[who] and not a.support.is_empty():continue
-        a.measure_feet=view==6 or capture=="extremities"
-        a.pose(blend[KEY_W]*sin(t*6),blend[KEY_C],blend[KEY_R],blend[KEY_T],blend[KEY_H],sin(PI*blink/.46),blend[KEY_J],blend[KEY_Q]*sin(t*5)*.63)
+        a.measure_feet=view==6 or motion.visible or capture in ["extremities","gait"]
+        var walking=stride.state!=stride.IDLE or a.val("WeightShift")!=0. or blend[KEY_C]>0.
+        a.pose(stride.signal_arm,blend[KEY_C],blend[KEY_R],blend[KEY_T],blend[KEY_H],sin(PI*blink/.46),blend[KEY_J],blend[KEY_Q]*sin(t*5)*.63,null,0.,0.,stride if walking else null)
     if grasp:
         grip_step(dt)
         people[who].facial_pose(sin(PI*blink/.46),blend[KEY_J])
     layout()
+    motion.take()
     if shoulder.visible:shoulder.layout()
     if folder!="" and not announced:
         announced=true
@@ -434,6 +464,7 @@ func neutral():
     blend.clear()
     blink=0
     walk_time=0
+    stride.reset()
     layer=0
     grasp=0;carry=false;grab_t=0;hold_t=0
     piece.position=home
@@ -588,6 +619,7 @@ func record(stage,n):
             var mu=.015 if slippery else .45
             event.pinch={"area_mm2":hand_model.patch,"depth_mm":hand_model.compression,"mu":mu,"limit_n":hand_model.friction_capacity(mu),"required_n":WEIGHT_N,"press":hand_model.pressure,"stroke":grab_t,"carry":hold_t}
             event.points=[triple(contacts[2][0]),triple(contacts[2][1])]
+        if capture=="gait":gait_test.save(people,stride,folder.path_join("%04d.surface"%rig_frame),event)
         if capture=="extremities":distal.capture(self,event)
         if capture=="wrist" and grasp:preload("res://wrist.gd").capture(self,event,i==n-1)
         if capture=="face" or (capture=="full" and stage in ["blink","jaw","saved"]) or capture=="restore":
@@ -692,7 +724,8 @@ func groom_suite():
     await record("shoulder-check",30)
 func run_suite():
     await get_tree().process_frame
-    if capture=="extremities":await distal.sample(self)
+    if capture=="gait":await gait_test.sample(self)
+    elif capture=="extremities":await distal.sample(self)
     elif capture=="shoulder":await preload("res://shoulder_run.gd").sample(self)
     elif capture=="joint":await preload("res://joint.gd").sample(self)
     elif capture=="arm":await preload("res://arm_run.gd").sample(self)
@@ -758,7 +791,7 @@ func run_suite():
         tap(KEY_SPACE);await record("reset",4)
         for k in [KEY_W,KEY_W,KEY_C,KEY_C,KEY_R,KEY_T,KEY_T,KEY_R]:
             tap(k)
-            await record("motion-"+OS.get_keycode_string(k),18)
+            await record("motion-"+OS.get_keycode_string(k),36 if k==KEY_W and not modes[KEY_W] else 18)
         tap(KEY_F7);tap(KEY_H)
         await record("close",16)
         tap(KEY_H);await record("open",16)
@@ -907,10 +940,12 @@ func bench():
         var times=[]
         var last_time=Time.get_ticks_usec()
         var edit_ms=0.
+        stride.reset()
         for i in 182:
+            stride.tick(1./60.,true)
             for a in active_set:
                 a.speed=clampf((Time.get_ticks_usec()-last_time)*.000001,.002,.035)
-                a.pose(.66*sin(i*.061),0.,0.,0.,0.,0.,0.,.28*sin(i*.047))
+                a.pose(stride.signal_arm,0.,0.,0.,0.,0.,0.,.28*sin(i*.047),null,0.,0.,stride)
             if name in ["edit1","rebind1"] and i==110:
                 var start_edit=Time.get_ticks_usec()
                 active_set[0].update_body({"Biceps":.87} if name=="edit1" else {"UpperArm":.75,"Forearm":-.5,"Shoulders":.5,"TrunkLength":.25,"Wrist":.5})

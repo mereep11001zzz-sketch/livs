@@ -437,8 +437,9 @@ func elevation_arc(side,d,stride,up):
     var c=axis.z*vertical.z
     var radius=maxf(.00001,sqrt(a*a+b*b))
     return atan2(-a,b)-asin(clampf(c/radius,-1.,1.))
-func pose(walk,bend,up,twist,close,blink,jaw,turn,wrist=null,reaching=0.0,clearance=0.):
+func pose(walk,bend,up,twist,close,blink,jaw,turn,wrist=null,reaching=0.0,clearance=0.,stepper=null):
     rig.reset_bone_poses()
+    if stepper!=null:bend=stepper.effective(bend)
     rotate_joint("Spine",Vector3.RIGHT,.27*bend+val("Posture")*.13)
     rotate_joint("Neck",Vector3.RIGHT,val("Age")*.105)
     rotate_joint("Head",Vector3.UP,turn)
@@ -468,6 +469,7 @@ func pose(walk,bend,up,twist,close,blink,jaw,turn,wrist=null,reaching=0.0,cleara
             var distal=curl+.06
             if j==4 and sex.begins_with("M"):distal*=.80
             rotate_joint("Tip"+str(j)+side,Vector3.BACK,-d*close*distal)
+    if stepper!=null and wrist==null:stepper.apply(self,bend)
     pressure=0.
     elbow_amount=Vector2.ZERO
     if wrist!=null:

@@ -64,6 +64,9 @@ def emit(o,small=False):
   for v in src.vertices:kd.insert(v.co,v.index)
   kd.balance()
   mapping=np.array([kd.find(v.co)[1] for v in mesh.vertices])
+ if growth and small:
+  from growth_contact import clean_surface
+  clean_surface(mesh)
  mesh.calc_loop_triangles()
  write([coord(v.co) for v in mesh.vertices])
  write([coord(v.normal) for v in mesh.vertices])
@@ -71,6 +74,16 @@ def emit(o,small=False):
  bones=[];weights=[]
  for k in mapping:
   gs=sorted([(g.weight,groups[g.group]) for g in src.vertices[int(k)].groups],reverse=True)[:4]
+  if growth and .47<src.vertices[int(k)].co.z<.65:
+   p=src.vertices[int(k)].co
+   total=sum(w for w,i in gs if names[i].startswith('Thigh'))
+   if total>0 and abs(p.x)<.044:
+    f=min(1.,max(.0,.5+.5*p.x/.044))
+    left=f*f*(3-2*f)
+    gs=[(w,i) for w,i in gs if not names[i].startswith('Thigh')]
+    gs=sorted(gs+[(total*left,names.index('ThighL')),(total*(1.-left),names.index('ThighR'))],reverse=True)[:4]
+  if growth and src.vertices[int(k)].co.z<.35:
+   assert not any(names[i].startswith(('Hand','Digit','Tip')) for w,i in gs)
   if not growth and o.name.startswith('Skin'):
    if k in pinch:gs=pinch[k]
    point=src.vertices[int(k)].co
