@@ -9,3 +9,4 @@ Python 3.12.14、Godot 4.5.1.stable.official.f62fdbde1。4.8の旧ロジック�
 - python game/p1/build.py --godot godot --source e380f6032431262618dd0721a840a7de8b837e28 --dist ../v03
 
 03-initial.logは描画したときの結果。顔の重なり・目の二重表示・手の接続位置に問題あり。比較試験の終了時にEnvironment RIDが残りbuild.pyが停止。未接続のWorldEnvironmentを生成せずEnvironmentを直接カメラへ設定し、同じ4.5.1で再試験する。この修正版を初回配置の対照とし、.03の証拠は新版合格には使わない。
+修正7dbff96で旧試験を通過。python game/p1/build.py --godot godot --source 7dbff9611fc6bd99ee3d0bf2c051f36dda182f12 --dist ../hot03 で出力。初回配置は03-manifest.json、試験コマンドは python game/p1/play_win.py ../trial/LIVS.lnk ../trial/Playtest/LIVS.exe P1-LAB.03 ../runs/03。03-win.jpgで二重の目を確認。次は顔・寄り、足裏と把持、入力保存を改修。
