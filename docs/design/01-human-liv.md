@@ -1,6 +1,6 @@
 # ヒトリヴ｜素体と個体差
 
-状態：作風の方向とゲーム内品質完了条件を定義。r18は不採用の比較原本。対応範囲、正式な作風、ゲーム内動作は未検証。旧Minecraft版の素体は採用しない。
+状態：作風の方向とゲーム内品質完了条件を定義。r18は不採用の比較原本。[P2.08](../../game/p2/README.md)で成人候補の実行試験を開始。正式な作風と全身品質は未確定。旧Minecraft版の素体は採用しない。
 
 ## 可変項目
 
@@ -29,7 +29,7 @@ HL-00・P2では成人の頭部と人体をスタイライズドに統一する�
 
 | 何を確かめるか | 公開3D資料 | 限界 |
 |---|---|---|
-| 男女の全身・顔・耳・手足の外形と面の流れ | [Blender Human Base Meshes](https://download.blender.org/demo/asset-bundles/human-base-meshes/)（CC0） | 外形・トポロジーの見本。人体寸法の正解やLIVSへの採用原本ではない |
+| 男女の全身・顔・耳・手足の外形と面の流れ | [Blender Human Base Meshes](https://download.blender.org/demo/asset-bundles/human-base-meshes/)（CC0） | P2試作では作者とCC0を確認した男女別ケージを改変利用。標準寸法・正式原本は未採用 |
 | 骨格と筋腱の付着、男女の内部構造 | [Z-Anatomy](https://github.com/Z-Anatomy/Models-of-human-anatomy/)、[HRAの女性](https://3d.nih.gov/entries/3DPX-020992)・[男性](https://3d.nih.gov/entries/3DPX-021022) | Z-Anatomyは男性、HRAは標本で集団の標準でない。部品・版ごとのライセンスを確認する |
 | 体型調整・リグ・関節の動き | [MPFB](https://github.com/makehumancommunity/mpfb2)、[OpenSimの全身モデル](https://github.com/opensim-org/opensim-models/tree/master/Models/Rajagopal)、[上肢モデル](https://opensimconfluence.atlassian.net/wiki/spaces/OpenSim/pages/53087772) | MPFBは操作と外形の参考、OpenSimは関節と筋経路の参考。自然な皮膚変形の証拠ではない |
 

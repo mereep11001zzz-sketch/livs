@@ -2,7 +2,7 @@
 
 [資料と判定の事前条件](PROTOCOL.md) · [変更履歴・失敗例](CHECKPOINTS.md) · [5ファイル・原本・再取込データのハッシュ](dist/LIVS-P2.08-Win64.json)
 
-- レビュー用ブランチは `codex/hl-00-review`。起点は `bb2e74f66a2e0e174a323995937794d650efd16d`、実機試験に用いたソースは `1622a4a700175d9fc2be9f948887699fe38c3dea`。P0とP1は変更しない。P1-LAB.05の正投影とライトの配置、キー、姿勢の描画前採取、描画後の収録、Dの実プロセス検査を引き継いだ。新しい人体には個別の支点、接触計測、保存形式を使う。Pipの合格は人体に持ち越さない。
+- レビュー用ブランチは `codex/hl-00-review`。起点は `bb2e74f66a2e0e174a323995937794d650efd16d`、実機試験に用いたソースは `1622a4a700175d9fc2be9f948887699fe38c3dea`。P0とP1は変更しない。P1-LAB.05の正投影とライトの向き、キー、姿勢の描画前採取、描画後の収録、Dの実プロセス検査を引き継いだ。新しい人体には個別の支点、接触計測、保存形式を使う。Pipの合格は人体に持ち越さない。
 - 試験環境は Windows、Core i9-10850K、GeForce RTX 2070 SUPER 8 GiB、Godot 4.5.1.stable.official.f62fdbde1、OpenGL Compatibility、1152×648。Python 3.12.14とNumPy 2.3.5、Blender 4.4.0、同じ版のGodot Win64 releaseテンプレート。配布版を遊ぶときは制作ツール不要。
 - Windowsで生成・実行。P2ではCloud再現を実施していない。生成したZIPのハッシュはこの保存点の成果物用。別環境のGodot再書き出しでPCKのバイト一致は保証しない。
 
@@ -26,7 +26,7 @@ git checkout --detach 1622a4a700175d9fc2be9f948887699fe38c3dea
 python game/p2/build.py --godot $godot --out ../export08
 ```
 
-[build.py](build.py) は空の作業先にゲームを複製し、Blenderをバックグラウンド起動。4つの原本をそれぞれ開き直し、[bake.py](src/bake.py) と [hair_bake.py](src/hair_bake.py) で実行用データを再構成。[correct.py](src/correct.py) は肩の骨変換を与えた後の辺を緩和し、逆変換した差分を挙上としゃがみの補正として追加する。Godotのプロジェクト取込、Win64出力、EXE照合、ZIPの再読込とCRC・全ファイルの照合まで行う。[出力記録](evidence/06-build.log)
+[build.py](build.py) は空の作業先にゲームを複製し、Blenderをバックグラウンド起動。4つの原本をそれぞれ開き直し、[bake.py](src/bake.py) と [hair_bake.py](src/hair_bake.py) で実行用データを再構成。[correct.py](src/correct.py) は肩・脚の骨変換を与えた後の辺を緩和し、逆変換した差分を挙上としゃがみの補正として追加する。Godotのプロジェクト取込、Win64出力、EXE照合、ZIPの再読込とCRC・全ファイルの照合まで行う。[出力記録](evidence/08-build.log)
 
 ### 原本を作り直す場合
 
@@ -45,7 +45,7 @@ foreach ($name in 'variant','growth','groom','check_groom') {
 
 許可されたWindows上で、標準矢印とI字の実描画を画面操作の前後に確認。P0の tests/cursors.py はカレントフォルダーへ system.png を書くので空の試験フォルダーから実行する。先頭2行の両カーソルを白黒両背景で目視し、未確認・異常なら操作しない。補助ポインターは停止しない。
 
-D上の新しい専用領域 trial/Playtest にZIP全体を展開し、専用の trial/LIVS.lnk をそこにある LIVS.exe へ設定する。常設版と既存のリンクは使わない。差し替え時は旧プロセスを閉じ、別フォルダーで新ZIPと全5ファイルを照合してから、旧フォルダーを退避して一式で入れ替える。この手順は .04 → .05 → .06 → .07 → .08 → .08 と同じ試験リンクで実施した。異なる版の試験プロフィールはそれぞれ独立。通常起動のセーブは `user://p2-person.json`。
+D上の新しい専用領域 trial/Playtest にZIP全体を展開し、専用の trial/LIVS.lnk をそこにある LIVS.exe へ設定する。常設版と既存のリンクは使わない。差し替え時は旧プロセスを閉じ、別フォルダーで新ZIPと全5ファイルを照合してから、旧フォルダーを退避して一式で入れ替える。この手順は .04 → .05 → .06 → .07 → .08 と同じ試験リンクで実施した。異なる版の試験プロフィールはそれぞれ独立。通常起動のセーブは `user://p2-person.json`。
 
 ```powershell
 New-Item -ItemType Directory ../runs08
@@ -62,7 +62,7 @@ python game/p2/collect.py ../runs08 ../new-evidence $ffmpeg
 
 ## 固定成果物の検算
 
-[証拠の保存点](README.md)を取得して実行。Pythonの最適化は無効、PillowとFFmpeg 7.1を使用。外部制作ツールや素材を試遊ZIPに追加する必要はない。
+[証拠の保存点](README.md)を取得して実行。リポジトリ直下で git checkout --detach 3873a412c6ba80b9c97343e3e8825be92f670620 を実行し、Pythonの最適化は無効、PillowとFFmpeg 7.1を使用。外部制作ツールや素材を試遊ZIPに追加する必要はない。
 
 ```powershell
 python game/p2/audit.py $ffmpeg
