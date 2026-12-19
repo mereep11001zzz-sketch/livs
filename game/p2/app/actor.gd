@@ -4,6 +4,8 @@ var rig=Skeleton3D.new()
 var meshes=[]
 var meta
 var rest={}
+var corr=[{},{}]
+var lifted=0.0
 var special=false
 var sex
 var layer=0
@@ -149,7 +151,9 @@ func update_body(values):
         am.blend_shape_mode=Mesh.BLEND_SHAPE_MODE_NORMALIZED
         for k in src[1]:
             var key=src[1][k]
-            if k in ["Blink","Open"]:
+            if k in ["Blink","Open","Raise"]:
+                if k=="Raise":
+                    for j in key[0].size():corr[i][key[0][j]]=key[1][j]
                 var d=verts.duplicate()
                 for n in key[0].size():d[key[0][n]]+=key[1][n]
                 var shape=[]
@@ -182,6 +186,7 @@ func resize_joint(n,v):rig.set_bone_pose_scale(rig.find_bone(n),v)
 func deform(j,trans):
     var a=int(far_view)
     var v=orig[a][j]
+    if lifted>0. and corr[a].has(j):v+=lifted*corr[a][j]
     var out=Vector3.ZERO
     for k in range(4*j,4*j+4):out+=(trans[idx[a][k]]*v)*wts[a][k]
     return out
@@ -265,6 +270,8 @@ func pose(walk,bend,up,twist,close,blink,jaw,turn,wrist=null,reaching=0.0):
     if sex!="Growth":
         body.set_blend_shape_value(0,blink)
         body.set_blend_shape_value(1,jaw*(1-blink))
+        lifted=up
+        body.set_blend_shape_value(2,lifted)
     place()
 # Source order follows author.anatomy. Every sheet volume has 7 rings.
 func update_tissues():
@@ -340,7 +347,7 @@ static func fiber_texture():
         var tip=rng.randf_range(.58,1.04)
         for y in 128:
             var v=y/127.0
-            var a=smoothstep(0,.15,minf(u,1-u))*(1-smoothstep(tip-.18,tip,v))
+            var a=smoothstep(0,.08,minf(u,1-u))*(1-smoothstep(tip-.18,tip,v))
             var l=strand*(.54+.35*v+.24*exp(-pow((v-.46-.065*sin(u*5))/.082,2)))
             im.set_pixel(x,y,Color(l,l*.93,l*.86,a*minf(1.0,strand*1.8)))
     im.generate_mipmaps()
@@ -364,7 +371,7 @@ func hair_mesh(style,low):
     for i in 720:
         if low and i>=112 and i%3!=0:continue
         var strand=Color("724539").lerp(Color("cc8952"),rng.randf()*.65)
-        var width=(.0085 if i<112 else rng.randf_range(.0025,.010))*(1.37 if low else 1.0)
+        var width=(.009 if i<112 else rng.randf_range(.0025,.010))*(1.37 if low else 1.0)
         var last_dir=Vector3.ZERO
         var step=2 if low else 1
         for j in range(0,17,step):
@@ -377,7 +384,7 @@ func hair_mesh(style,low):
             if edge.dot(last_dir)<0:edge=-edge
             last_dir=edge
             var time=j/16.0
-            var size=width*(.98-.89*pow(time,3))
+            var size=width*(.98-.96*pow(time,2.5))
             var u=vert.size()
             for d in [-1,1]:
                 vert.append(guides[k]-rest.Head+edge*size*d)

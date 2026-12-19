@@ -12,7 +12,7 @@ def surface(u,a):
  return q,n,tri
 def boundary(u):
  x=abs((u+pi)%(2*pi)-pi)
- return .99+.26*(1-cos(x))+.67/(1+exp(-10*(x-1.94)))+.085*cos(5*x)+.026*cos(11*x)
+ return .99+.26*(1-cos(x))+.67/(1+exp(-10*(x-1.94)))+.046*cos(5*x)+.011*cos(11*x)
 def trace(u,a,i,style):
  side=1 if u>0 else -1
  under=i<112
@@ -20,10 +20,10 @@ def trace(u,a,i,style):
  if style==1:b*=.74
  root=surface(u,a)
  target=u+sin(1.1*u)*(.45+.21*cos(a))*(1-abs(u)/pi)+.09
- end=boundary(target)+random.uniform(.03,.25)
- if style==1:end-=.08
+ end=boundary(target)+random.uniform(.025,.176)
+ if style==1:end-=.03
  if under:
-  target=u+.04;end=boundary(target)+.025*sin(u*17)
+  target=u+.04;end=boundary(target)+.017*sin(u*17)
  if style==3 and not under:end+=.09
  length=0
  if style==2:length=random.uniform(.255,.395)*min(1,max(0,(abs(target)-.6)*1.5))
@@ -48,6 +48,24 @@ def trace(u,a,i,style):
    q+=wave*(.009*sin(r*7+phase)*r)
   if style==3 and not under:
    q+=min(1,t*3)*.009*(n*sin(22*t+phase)+wave*cos(22*t+phase))
+  # Do not project towards the neck through the shoulder. Move the lower
+  # part of each lock around the back or past the side of the shoulder.
+  if length>0 and k>0:
+   fall=max(0,min(1,(center.z-q.z-.115)/.14))
+   route=.5-.5*cos(pi*fall)
+   if abs(x)>1.43:
+    q.y+=route*(max(q.y-.058*r,(.134 if sex=='M' else .112)+.014*sin(u*5))-q.y)
+   else:
+    q.y+=route*(min(q.y,-.139)-q.y)
+  if k>0:
+   direction=V((sin(x),-cos(x),max(.0,n.z)*.67)).normalized()
+   for attempt in range(18):
+    on,nn,ii,gap=tree.find_nearest(q)
+    dot=nn.dot(q-on)
+    threshold=min(.006,t*.026)
+    if dot>threshold:break
+    if q.z<center.z-.12:direction=V((0,1 if abs(x)>1.43 else -1,0))
+    q+=direction*min(.018,max(.002,threshold-dot))
   points.append(q)
  return points,root[2]
 cache={}

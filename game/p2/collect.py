@@ -22,6 +22,7 @@ for stage,rr in itertools.groupby(frames,key=lambda r:r['stage']):
  if stage in ('reach','carry','release'):
   cfg=a[-1]['config'];k=cfg['selected']
   stage='MF'[k]+str(a[-1]['models'][k]['lod'])+'-'+stage
+ if stage in ['Ear','Jaw']:stage='shape-'+stage
  if stage=='blink':
   still('closing-eye',a[2]);still('opening-eye',a[10]);still(stage,max(a,key=lambda r:r['blink']))
  elif stage=='saved':still(stage,a[0])

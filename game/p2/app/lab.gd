@@ -1,7 +1,7 @@
 extends Node3D
 
 const Actor=preload("res://actor.gd")
-const BUILD="P2.05"
+const BUILD="P2.06"
 const VIEWS=["FRONT","PROFILE","BACK","3/4","FACE","HAND","FEET","EAR","GRIP"]
 const LAYERS=["Surface","Bone","Muscle","Support"]
 var people=[]
@@ -112,7 +112,7 @@ func build_panel():
     for i in 2:labels.append(label(100+i*420,605,"",14,"b2cedb"))
 func layout():
     var angle=[0.0,PI*.5,PI,PI*.25,.08,1.42,.05,1.24,-.39][view]+orbit
-    var span=[2.32,2.32,2.32,2.32,.55,.48,.66,.5,.53][view]*zoom
+    var span=[2.32,2.32,2.32,2.32,.62,.48,.66,.5,.53][view]*zoom
     if pair and view<4:span*=1+.42*blend[KEY_R]
     if view==8 and grasp in [3,4]:span=1.76*zoom
     if view==8 and not grasp:span=2.44*zoom
@@ -487,6 +487,9 @@ func run_suite():
                 tap(KEY_G);tap(KEY_N)
             tap(KEY_TAB)
         tap(KEY_V);tap(KEY_F2)
+        tap(KEY_F3);tap(KEY_C)
+        await record("squat-side",18)
+        tap(KEY_C);await record("rise-side",12)
         tap(KEY_A);await record("growth",9)
         tap(KEY_F3);tap(KEY_W);await record("growth-walk",18)
         tap(KEY_A)
@@ -550,8 +553,14 @@ func run_suite():
                 for alpha_mode in 3:
                     tap(KEY_U)
                     await record("alpha-"+str(alpha),7)
+                    for j in 12:
+                        orbit=float(j)*.018
+                        await record("sweep-"+str(alpha),1)
+                    orbit=0.
                 tap(KEY_N);await record("far-hair",8);tap(KEY_N)
                 tap(KEY_F5);await record("long-body",8)
+                tap(KEY_F3);await record("long-side",8)
+                tap(KEY_F4);await record("long-back",8)
                 tap(KEY_F6);tap(KEY_B);tap(KEY_J);tap(KEY_Q)
                 await record("turn",34)
                 tap(KEY_Q);tap(KEY_J)
@@ -609,6 +618,7 @@ func bench():
         var edit_ms=0.
         for i in 182:
             for a in active_set:
+                a.speed=clampf((Time.get_ticks_usec()-last_time)*.000001,.002,.035)
                 a.pose(.66*sin(i*.061),0.,0.,0.,0.,0.,0.,.28*sin(i*.047))
             if name=="edit1" and i==110:
                 var start_edit=Time.get_ticks_usec()

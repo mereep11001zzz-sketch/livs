@@ -1,0 +1,80 @@
+"""Fit a pose corrective per cage and LOD to reduce axillary stretching.
+Jacobi edge projections at full abduction, converted back through LBS.
+Offsets are baked into the game data, leaving the authored neutral mesh intact.
+"""
+import sys, json, struct, io
+from pathlib import Path
+import numpy as np
+def rotation(a):
+ x,y=np.cos(a),np.sin(a)
+ return np.array([[x,-y,0],[y,x,0],[0,0,1]])
+def compute(meta,rest,bone,w,faces):
+ bones=meta['bones'];mapping={n:i for i,(n,p,q) in enumerate(bones)}
+ r=np.zeros((len(bones),3,3));t=np.zeros((len(bones),3))
+ sel=np.zeros(len(rest),bool)
+ for i,(n,p,q) in enumerate(bones):
+  alpha=0
+  if n[:-1]=='Arm':alpha=.95
+  if n[:-1]=='Clavicle':alpha=.19
+  if n[-1:]=='R':alpha=-alpha
+  if p:
+   j=mapping[p];r[i]=r[j]@rotation(alpha)
+   t[i]=t[j]+(r[j]-r[i])@q
+  else:r[i]=np.eye(3)
+  if n[:-1]=='Arm':sel|=np.linalg.norm(rest-q,axis=1)<.206
+ R=np.sum(r[bone]*w[:,:,None,None],axis=1)
+ T=np.sum(t[bone]*w[:,:,None],axis=1)
+ posed=(R@rest[:,:,None])[:,:,0]+T
+ edges=np.concatenate([faces[:,[0,1]],faces[:,[1,2]],faces[:,[2,0]]])
+ edges=edges[sel[edges].any(axis=1)]
+ a,b=edges.T
+ length=np.linalg.norm(rest[a]-rest[b],axis=1)
+ q=posed.copy()
+ left,_,right=np.linalg.svd(R)
+ rot=left@right
+ goal=(.5*(rot[a]+rot[b])@(rest[a]-rest[b])[:,:,None])[:,:,0]
+ weights=sel.astype(float)
+ w_a=weights[a];w_b=weights[b]
+ ratio=w_a/np.maximum(.01,w_a+w_b)
+ counts=np.maximum(np.bincount(a,minlength=len(q)),1)
+ def norms():return np.linalg.norm(q[a]-q[b],axis=1)
+ def describe():return np.round(np.quantile(norms()/np.maximum(length,1.e-7),[.05,.95,.99]),3)
+ before=describe()
+ for i in range(275):
+  delta=q[a]-q[b]
+  diff=(length/np.maximum(norms(),1.e-8)-1)*ratio
+  for axis in range(3):
+   q[:,axis]+=1.12*np.bincount(a,weights=diff*delta[:,axis]+.19*(goal[:,axis]-delta[:,axis])*ratio,minlength=len(q))/counts
+  q+=.00085*(posed-q)
+ correction=np.linalg.solve(R,(q-posed)[:,:,None])[:,:,0]
+ assert np.isfinite(correction).all() and abs(correction).max()<.15
+ print('edge ratios 05 95 99',before,describe(),'peak offset',round(np.linalg.norm(correction,axis=1).max(),4))
+ return correction
+def fix(path):
+ src=io.BytesIO(path.read_bytes());out=io.BytesIO()
+ def fetch(copy=True):
+  n=struct.unpack('<I',src.read(4))[0];b=src.read(n)
+  if copy:send(b)
+  return b
+ def send(b):
+  out.write(struct.pack('<I',len(b)));out.write(b)
+ meta=json.loads(fetch())
+ for lod in range(2):
+  pos=np.frombuffer(fetch(),'<f').reshape(-1,3).astype(float)
+  fetch()
+  bone=np.frombuffer(fetch(),'<i').reshape(-1,4)
+  w=np.frombuffer(fetch(),'<f').reshape(-1,4)
+  faces=np.frombuffer(fetch(),'<i').reshape(-1,3)
+  keys=json.loads(fetch(False))
+  assert 'Raise' not in keys
+  send(json.dumps(keys+['Raise']).encode())
+  for k in keys:fetch();fetch()
+  result=compute(meta,pos,bone,w,faces)
+  idx=np.flatnonzero(np.linalg.norm(result,axis=1)>1.e-6)
+  send(idx.astype('<i').tobytes());send(result[idx].astype('<f').tobytes())
+ out.write(src.read())
+ path.write_bytes(out.getvalue())
+if __name__=='__main__':
+ for name in ['M','F','MX','FX']:
+  print(name)
+  fix(Path(sys.argv[1])/(name+'.bin'))
