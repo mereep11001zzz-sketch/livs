@@ -33,3 +33,42 @@ $env:LIVS_JOINT = "$root/joint.jsonl"
 blender --factory-startup -b -Y --python-exit-code 1 --python "$g/joint/scan.py" -- $stage $env:LIVS_JOINT "$root/after.csv"
 python "$g/joint/same.py" $previousStage $stage
 ```
+
+### 判定の範囲
+
+[修正後の486件](after.csv)でHR・HU・URの組合せに交差なし。骨端からの距離標本はHRで0.4265〜2.7737 mm、HUで1.2335〜2.3257 mm。URの最小標本は約3.2〜4.7 mmで、尺骨と橈骨の関節面や前腕の回旋には追加調整が必要。3 mmはこの試作の上腕骨側だけに設定した目標。
+
+[静止208件](report.csv)では追加した腕の組織間と、腕内部・皮膚間の交差0。動作中に上腕二頭筋短頭が上腕筋に重なった[途中の測定](rigid.csv)をもとに、Fの左肘の屈曲時だけ短頭の通り方を補正した。[動作72件](motion.csv)で骨同士の交差は12件から0件。筋束同士10件から4件、筋と骨36件から20件に減少。筋と支持層の交差は38件のまま。全項目の合格には至らない。動作の数字はヘッドレスで9姿勢を抽出した検査。実機の連続記録は次の別試験。
+
+### 実機の記録
+
+P2.24の専用試験先の5ファイルとリンクを検査して、P2.25のZIP全体を別の場所に展開し、5点の照合後に検査先だけを交換。[開始前](../evidence/joint25/before.png)と[終了後](../evidence/joint25/after.png)の矢印・I字の白黒背景の実描画を確認。補助ポインター、常設版と本人のセーブを維持。本人による試遊は未検証。
+
+[Windows実行の前提と安全確認](../arm/README.md)を満たす場合のみ、同じ試験専用リンクと未使用の記録先で次を実行。動作は自動操作。Gの後にFで内部、Kで運搬、Lで筋を重ね、Lで戻し、右ドラッグとホイールで比較、Fで体表、Eで手、Gで解放してからFで関節へ戻す。関節位置に追従するカメラで、上腕と前腕の一部だけを表示する。
+
+```powershell
+foreach ($s in "bench","joint") {
+    python "$g/play_win.py" $link $exe P2.25 "$runs/body/$s" --suite $s
+}
+foreach ($s in "full","restore") {
+    python "$g/play_win.py" $link $exe P2.25 "$runs/$s" --suite $s
+}
+```
+
+[取得済みのログ](../evidence/joint25/joint-run.jsonl)と[joints.npz](../evidence/joint25/joints.npz)のフレーム番号は0始まり。カメラに映っていない間も、3本の骨に対して描画直前の骨姿勢と重みを反映したワールド座標を採取。端から端まで同じフレーム順で動画化した。保存した頂点から[実機の骨端の表](../evidence/joint25/live.csv)を生成。表のviewは骨の拡大表示中が1、皮膚・手の表示中が0。骨の座標はCPUで再計算した値で、GPU画素からの推定はしていない。
+
+既存の証拠から独立に検算する手順。実行用12点を再変換し、同梱物と実機証拠を確認した[再取得ログ](../evidence/joint25/retrieval.log)も参照。
+
+```powershell
+blender --factory-startup -b -Y --python-exit-code 1 --python "$g/joint/runtime.py" -- "$root/live.csv"
+if ((Get-FileHash "$root/live.csv").Hash -ne (Get-FileHash "$g/evidence/joint25/live.csv").Hash) {throw "live.csv"}
+python "$g/joint/audit.py" ffmpeg
+```
+
+### 実機結果
+
+[実測ログ](../evidence/joint25/audit.log)の live.csv は全628フレーム。左肘の3組に三角形の交差0。HRの距離標本0.4805〜2.6328 mm、HU 1.2698〜2.3769 mm、UR 3.3334〜4.6315 mm。姿勢ごとの角度と距離は[実測表](../evidence/joint25/live.csv)に収録。フレーム間の接触は未判定。右手の運搬、関節面の自然さ、周囲の筋・腱・支持組織との交差は別課題。
+
+最初の検算では carry 区間の先頭も運搬終点にあると仮定して失敗した。M0の52番は移動中で、68番で終点にある。[検算コード](audit.py)で運搬の進行量から毎フレームの期待位置を求め、終点、皮膚表示、筋表示、回転、手元表示で最終位置を維持することを同じ記録から再検査。手の実接触面の符号付き隙間と小物の内部への交差も同時に検査。
+
+記録を新規作成する場合は、既存の証拠と別の作業用コピーで空の evidence/joint25 に操作前後のカーソル確認画像を保存し、`python game/p2/joint/collect.py $runs ffmpeg $stage` を実行。Blenderで上記の runtime.py の出力を evidence/joint25/live.csv に置き、検算する。アーカイブには生成元、取得コミット、ZIP、動画と静止画の照合先を[README](../README.md)に記録した。
