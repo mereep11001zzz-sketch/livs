@@ -5,7 +5,7 @@ import json,hashlib,math,sys,subprocess,statistics
 from PIL import Image,ImageChops,ImageStat
 if not __debug__:raise RuntimeError('assertions required')
 root=Path(__file__).resolve().parents[1]
-ev=root/'evidence/groom13'
+ev=root/'evidence/face14'
 dist=root/'dist'
 def read(p):return json.loads(p.read_bytes())
 def digest(b):return dict(bytes=len(b),sha256=hashlib.sha256(b).hexdigest())
@@ -13,21 +13,21 @@ def get(s):
  events=[json.loads(l) for l in (ev/(s+'-run.jsonl')).read_bytes().splitlines()]
  assert events[-1]['event']=='escape'
  return events
-m=read(dist/'LIVS-P2.13-Win64.json')
-assert m['source']=='8dd6150778707fa687a1b095c096a3c19a0fccd0'
+m=read(dist/'LIVS-P2.14-Win64.json')
+assert m['source']=='568ec1439239ecc19aafb68ac3b053aa33a96fb0'
 for f,r in m['masters'].items():assert digest((root/'master'/f).read_bytes())==r
-p=dist/'LIVS-P2.13-Win64.zip'
+p=dist/'LIVS-P2.14-Win64.zip'
 assert digest(p.read_bytes())==m['zip']
 with ZipFile(p) as z:
  assert not z.testzip() and sorted(z.namelist())==sorted(m['files'])
  for k,v in m['files'].items():assert digest(z.read(k))==v
 print('PASS masters, ZIP, contents',m['zip'])
-old=read(ev.parent/'groom12/groom-result.json')
-assert (root/'motion/motion11.log').read_text().count('61 poses 0 intersections')==4
-assert (root/'motion/drift11.log').read_text().count('drift (mm) 0.0 ')==4
+old=read(ev.parent/'groom13/groom-result.json')
+assert (root/'face/motion.log').read_text().count('61 poses 0 intersections')==4
+assert (root/'face/drift.log').read_text().count('drift (mm) 0.0 ')==4
 assert old['pck_sha256']!=m['files']['LIVS.pck']['sha256']
 pids={old['pid']}
-for s in ['groom','pinch','full','restore','bench']:
+for s in ['face','groom','pinch','full','restore','bench']:
  record=read(ev/(s+'-result.json'))
  for k in ['link_sha256','link_path','exe']:assert record[k]==old[k]
  assert record['exe'].startswith('D:') and record['build']==m['build'] and record['exit']==0 and record['last_event']=='escape'
@@ -36,10 +36,10 @@ for s in ['groom','pinch','full','restore','bench']:
  assert e['pid']==record['pid'] and e['build']==m['build'] and e['path']==record['exe'].replace(chr(92),'/')
  pids.add(record['pid'])
  print('PASS',s,e['pid'],e['path'],record['startup_ms'],'ms')
-assert len(pids)==6
+assert len(pids)==7
 assert (ev/'before.png').read_bytes()==(ev/'after.png').read_bytes()==(ev.parent/'before.png').read_bytes()
-assert len([r for r in (ev.parent/'grip11/scan.txt').read_text().splitlines() if r.endswith('bad []')])==64
-assert (ev.parent/'grip11/self.txt').read_text().count('41 poses 0 intersections')==4
+assert len([r for r in (root/'face/scan.log').read_text().splitlines() if r.endswith('bad []')])==64
+assert (root/'face/grip.log').read_text().count('41 poses 0 intersections')==4
 def frames(s):
  f=[x for x in get(s) if x['event']=='frame']
  assert [x['n'] for x in f]==list(range(len(f)))
@@ -143,7 +143,7 @@ for person in range(2):
     assert min(r['pinch']['area_mm2'])>=6 and max(map(abs,r['contact'][0][:2]))<.00005
 print("PASS friction control with unchanged geometry, 954 frames")
 import csv,collections,numpy as np
-tests=root/'groom'
+tests=root/'face'
 def table(p):
  with p.open(encoding='utf8',newline='') as fp:return list(csv.DictReader(fp))
 g=frames('groom')
@@ -184,9 +184,9 @@ for name,n in [('after',432),('replay',2592)]:
    assert max(abs(x['turn']) for x in block)>.6 and max(x['blink'] for x in block)>.97
  assert len(ids)==n
  print('PASS',name,n,'skin comparisons; worst root mm',max(float(r['max_root_mm']) for r in results),'binding interval excluded')
-assert any(int(r['shaft_pairs']) for r in table(tests/'before.csv'))
+assert any(int(r['shaft_pairs']) for r in table(root/'groom/before.csv'))
 for mode in range(3):
- with Image.open(ev/'coverage'/f'mode{mode}.png') as im:
+ with Image.open(ev.parent/'groom13/coverage'/f'mode{mode}.png') as im:
   a=np.array(im)[:,:,:3].astype(float);h,w=a.shape[:2]
   means=[a[h//2-100:h//2+100,int(w*x)-80:int(w*x)+80].mean() for x in [.1,.3,.5,.7,.9]]
   ratios=(np.array(means)-means[0])/(means[-1]-means[0])
@@ -212,39 +212,29 @@ assert len(lookup)==8
 for name,n in read(ev/'stills.json').items():
  assert f[n]['stage'].replace('/','-')==name
  lookup[n+len(pinch)]=name+'.jpg'
-video=ev/'P2.13.mp4'
-count=len(pinch)+len(f)+len(restart)
-max_mae=0.
+sys.path.insert(0,str(root/'face'))
+from verify import verify
+face_frames=verify(root,ev)
 for p in ev.rglob('*'):
  if p.suffix in ('.jpg','.png'):
   with Image.open(p) as im:im.load()
-with subprocess.Popen([sys.argv[1] if len(sys.argv)>1 else 'ffmpeg','-v','error','-xerror','-i',str(video),'-an','-f','rawvideo','-pix_fmt','gray','-'],stdout=subprocess.PIPE) as proc:
- for i in range(count):
-  pixels=proc.stdout.read(1152*648)
-  assert len(pixels)==1152*648
-  if i in lookup:
-   with Image.open(ev/lookup[i]) as im:
-    diff=ImageChops.difference(im.convert('L'),Image.frombytes('L',im.size,pixels))
-    max_mae=max(max_mae,ImageStat.Stat(diff).mean[0])
- assert not proc.stdout.read(1) and proc.wait()==0 and max_mae<4
-print('PASS media',count,'decoded frames,',len(lookup),'paired stills. Maximum luma MAE',round(max_mae,4))
-video=ev/'hair.mp4'
-count=len(g)
-lookup={n:name+'.jpg' for name,n in read(ev/'hair-stills.json').items()}
-max_mae=0.
-for p in ev.rglob('*'):
- if p.suffix in ('.jpg','.png'):
-  with Image.open(p) as im:im.load()
-with subprocess.Popen([sys.argv[1] if len(sys.argv)>1 else 'ffmpeg','-v','error','-xerror','-i',str(video),'-an','-f','rawvideo','-pix_fmt','gray','-'],stdout=subprocess.PIPE) as proc:
- for i in range(count):
-  pixels=proc.stdout.read(1152*648)
-  assert len(pixels)==1152*648
-  if i in lookup:
-   with Image.open(ev/lookup[i]) as im:
-    diff=ImageChops.difference(im.convert('L'),Image.frombytes('L',im.size,pixels))
-    max_mae=max(max_mae,ImageStat.Stat(diff).mean[0])
- assert not proc.stdout.read(1) and proc.wait()==0 and max_mae<4
-print('PASS media',count,'decoded frames,',len(lookup),'paired stills. Maximum luma MAE',round(max_mae,4))
+def check_clip(video,count,lookup):
+ max_mae=0.
+ with subprocess.Popen([sys.argv[1] if len(sys.argv)>1 else 'ffmpeg','-v','error','-xerror','-i',str(video),'-an','-f','rawvideo','-pix_fmt','gray','-'],stdout=subprocess.PIPE) as proc:
+  for i in range(count):
+   pixels=proc.stdout.read(1152*648)
+   assert len(pixels)==1152*648
+   if i in lookup:
+    with Image.open(ev/lookup[i]) as im:
+     diff=ImageChops.difference(im.convert('L'),Image.frombytes('L',im.size,pixels))
+     max_mae=max(max_mae,ImageStat.Stat(diff).mean[0])
+  assert not proc.stdout.read(1) and proc.wait()==0 and max_mae<4
+ print('PASS media',count,'decoded frames,',len(lookup),'paired stills. Maximum luma MAE',round(max_mae,4))
+check_clip(ev/'P2.14.mp4',len(pinch)+len(f)+len(restart),lookup)
+for title,items in [('hair',g),('face',face_frames)]:
+ index=read(ev/(title+'-stills.json'))
+ assert all(items[n]['n']==n for n in index.values())
+ check_clip(ev/(title+'.mp4'),len(items),{n:name+'.jpg' for name,n in index.items()})
 checked=0
 for line in (ev/'media.sha256').read_text().splitlines():
  expected,name=line.split('  ',1)

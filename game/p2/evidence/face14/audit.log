@@ -1,0 +1,78 @@
+PASS masters, ZIP, contents {'bytes': 41216104, 'sha256': '788b20c803840d4b7cd544616438f34056d9af94eed543cc711e9e205971c6e6'}
+PASS face 31548 D:/LIVS-P2-bb2e74f/trial/Playtest/LIVS.exe 2688 ms
+PASS groom 3796 D:/LIVS-P2-bb2e74f/trial/Playtest/LIVS.exe 2890 ms
+PASS pinch 19912 D:/LIVS-P2-bb2e74f/trial/Playtest/LIVS.exe 3078 ms
+PASS full 32196 D:/LIVS-P2-bb2e74f/trial/Playtest/LIVS.exe 2796 ms
+PASS restore 15004 D:/LIVS-P2-bb2e74f/trial/Playtest/LIVS.exe 3110 ms
+PASS bench 29520 D:/LIVS-P2-bb2e74f/trial/Playtest/LIVS.exe 4188 ms
+PASS supporting sole minimum, control inputs and comparison state
+PASS measured hand faces M 0 380 411 441 max gap mm 0.00031
+PASS measured hand faces M 1 466 497 527 max gap mm 0.00033
+PASS measured hand faces F 0 552 583 613 max gap mm 0.00015
+PASS measured hand faces F 1 638 669 699 max gap mm 0.00015
+PASS profile roundtrip, rejection and idle restart
+scenario     median   p95    max   edit    RAM MiB  GPU MiB
+near          2.12   2.43   2.58   0.00   329.08   116.89
+short         2.27   2.76   3.49   0.00   336.00   124.83
+long          2.26   2.69   3.03   0.00   342.68   128.83
+dither        2.22   2.52   2.77   0.00   343.40   130.83
+blend         2.13   2.52   2.71   0.00   350.31   130.83
+far-bare      1.34   1.57   1.79   0.00   344.13   130.83
+far           1.40   1.68   1.84   0.00   346.57   130.83
+same4         6.30   7.39  10.23   0.00   353.74   138.83
+mixed4        6.17   6.48   6.67   0.00   365.77   152.83
+outside4     11.14  11.61  12.47   0.00   376.41   154.83
+edit1         6.22   6.53  29.53  23.20   378.03   154.83
+region p05/p95 187 {'axilla': [1.0, 1.0], 'elbow': [1.0, 1.0], 'hip': [0.871, 1.147], 'knee': [0.807, 1.119], 'wrist': [1.0, 1.0]}
+region p05/p95 205 {'axilla': [1.0, 1.0], 'elbow': [1.0, 1.0], 'hip': [1.0, 1.0], 'knee': [1.0, 1.0], 'wrist': [1.0, 1.0]}
+region p05/p95 223 {'axilla': [0.897, 1.586], 'elbow': [1.0, 1.0], 'hip': [1.0, 1.0], 'knee': [1.0, 1.0], 'wrist': [1.0, 1.0]}
+region p05/p95 241 {'axilla': [0.897, 1.586], 'elbow': [0.704, 1.383], 'hip': [1.0, 1.0], 'knee': [1.0, 1.0], 'wrist': [1.0, 1.0]}
+region p05/p95 259 {'axilla': [0.897, 1.586], 'elbow': [1.0, 1.0], 'hip': [1.0, 1.0], 'knee': [1.0, 1.0], 'wrist': [1.0, 1.0]}
+region p05/p95 277 {'axilla': [1.0, 1.0], 'elbow': [1.0, 1.0], 'hip': [1.0, 1.0], 'knee': [1.0, 1.0], 'wrist': [1.0, 1.0]}
+region p05/p95 411 {'axilla': [0.871, 1.76], 'elbow': [0.692, 1.45], 'hip': [1.0, 1.0], 'knee': [1.0, 1.0], 'wrist': [0.734, 1.229]}
+region p05/p95 497 {'axilla': [0.874, 1.704], 'elbow': [0.687, 1.505], 'hip': [1.0, 1.0], 'knee': [1.0, 1.0], 'wrist': [0.734, 1.23]}
+region p05/p95 583 {'axilla': [0.958, 1.544], 'elbow': [0.671, 1.281], 'hip': [1.0, 1.0], 'knee': [1.0, 1.0], 'wrist': [0.77, 1.173]}
+region p05/p95 669 {'axilla': [0.965, 1.549], 'elbow': [0.723, 1.282], 'hip': [1.0, 1.0], 'knee': [1.0, 1.0], 'wrist': [0.747, 1.165]}
+region p05/p95 717 {'axilla': [1.0, 1.0], 'elbow': [1.0, 1.0], 'hip': [0.871, 1.147], 'knee': [0.807, 1.119], 'wrist': [1.0, 1.0]}
+PASS motion inputs, topology switch, hair controls and matching camera sweeps
+turn swing max, last 0.499 0.29283
+settle swing max, last 0.43483 0.00082
+contact mm2 min M 0 lift [195.91, 125.1]
+contact mm2 min M 0 Hand-move [97.49, 142.62]
+contact mm2 min M 0 Digits-move [173.61, 131.09]
+contact mm2 min M 0 combined-move [86.3, 138.64]
+contact mm2 min M 1 lift [196.55, 125.48]
+contact mm2 min F 0 lift [60.42, 104.48]
+contact mm2 min F 0 Hand-move [63.98, 103.1]
+contact mm2 min F 0 Digits-move [77.73, 102.33]
+contact mm2 min F 0 combined-move [60.19, 107.4]
+contact mm2 min F 1 lift [60.44, 94.61]
+PASS friction control with unchanged geometry, 954 frames
+PASS after 432 skin comparisons; worst root mm 0.00013 binding interval excluded
+PASS replay 2592 skin comparisons; worst root mm 0.00013 binding interval excluded
+PASS coverage test 0 [0.0, 0.0, 1.0, 1.0, 1.0]
+PASS coverage test 1 [0.0, 0.25, 0.5, 0.75, 1.0]
+PASS coverage test 2 [0.0, 0.245, 0.498, 0.747, 1.0]
+PASS 18 paired optical sequences, 36 lossless reference captures
+PASS face: 1056 head-local skin, globe and anterior oral mesh comparisons, minimum clearance 0.225988 mm
+PASS M 0 0 peak blink, open, simultaneous, return 12 37 44 88
+PASS F 0 0 peak blink, open, simultaneous, return 12 37 44 88
+PASS M 1 0 peak blink, open, simultaneous, return 101 126 133 177
+PASS F 1 0 peak blink, open, simultaneous, return 101 126 133 177
+PASS M 0 -1 peak blink, open, simultaneous, return 208 233 240 284
+PASS F 0 -1 peak blink, open, simultaneous, return 208 233 240 284
+PASS M 1 -1 peak blink, open, simultaneous, return 297 322 329 373
+PASS F 1 -1 peak blink, open, simultaneous, return 297 322 329 373
+PASS M 0 1 peak blink, open, simultaneous, return 404 429 436 480
+PASS F 0 1 peak blink, open, simultaneous, return 404 429 436 480
+PASS M 1 1 peak blink, open, simultaneous, return 493 518 525 569
+PASS F 1 1 peak blink, open, simultaneous, return 493 518 525 569
+PASS M 0 2 peak blink, open, simultaneous, return 600 625 632 676
+PASS F 0 2 peak blink, open, simultaneous, return 600 625 632 676
+PASS M 1 2 peak blink, open, simultaneous, return 689 714 721 765
+PASS F 1 2 peak blink, open, simultaneous, return 689 714 721 765
+PASS frame trace 866 max closed mm 0.47472 open range mm 20.79 22.878 max runtime/sweep gape difference mm 0.0
+PASS media 2187 decoded frames, 38 paired stills. Maximum luma MAE 0.5141
+PASS media 1727 decoded frames, 74 paired stills. Maximum luma MAE 1.1844
+PASS media 866 decoded frames, 75 paired stills. Maximum luma MAE 0.6303
+PASS checksums 246
