@@ -6,7 +6,7 @@
 
 ## Cloud
 
-**この節は未実行**です。Codex Cloudの新規Default environmentで行います。未取得の場合は次の範囲で足ります。
+**実行済み**。対象は `73433a3ff07abe9d072f8de7ab4ccd8d4f3d8567`。[実行時のログと補助スクリプト](evidence/LIVS-P0-01-Logs.zip)を参照。Codex Cloudの新規Default environmentで行います。未取得の場合は次の範囲で足ります。
 
 ```bash
 export GIT_LFS_SKIP_SMUDGE=1
@@ -21,7 +21,8 @@ Python 3、Blender、Godot 4.5.1 stable、同版Win64 releaseテンプレート�
 
 ```bash
 set -eo pipefail
-rev=$(git rev-parse HEAD)
+rev=73433a3ff07abe9d072f8de7ab4ccd8d4f3d8567
+git checkout --detach "$rev"
 git merge-base --is-ancestor 444eb1aae109e413d3ef52af5e758ce84dfcd88f "$rev"
 export GODOT=godot
 python3 game/p0/tests/cloud.py ../p0-check-"$rev" "$rev" 2>&1 | tee ../p0-"$rev".log
@@ -42,11 +43,11 @@ python3 game/p0/tests/cloud.py ../p0-check-"$rev" "$rev" 2>&1 | tee ../p0-"$rev"
 |---|---|
 | Godot_v4.5.1-stable_win64.exe.zip | `defccc78669e644861b4247626b01ae362cd9f23975edf19c8bfd2eb1f6a1783` |
 | Godot_v4.5.1-stable_export_templates.tpz | `1998af37f1387684e2c211cdb483daf492fc64dc6b12096bddcdca25b6910c86` |
-| Godot_v4.5.1-stable_linux.x86_64.zip | `02ec53d1cc7dbb9cc6355393c61b9ab43d1244751a124f10248a4802830788cd`（公式値、Cloud未実行） |
+| Godot_v4.5.1-stable_linux.x86_64.zip | `02ec53d1cc7dbb9cc6355393c61b9ab43d1244751a124f10248a4802830788cd`（Cloudで照合済み） |
 
 ## 取り込みと書き出し
 
-WindowsのPowerShell例です。python、blender、godotは各実行ファイルに読み替えます。最後の行だけで提出済みのZIPと記録を検査できます。
+WindowsのPowerShell例です。python、blender、godotは各実行ファイルに読み替えます。最後の2行で提出済みのZIPとCloud・Windows記録を検査できます。
 
 ```powershell
 python tools/p0_cloud_smoke.py --require-blender
@@ -64,6 +65,7 @@ godot --headless --path "$test/controls" --script "$PWD/game/p0/tests/controls.g
 python game/p0/build.py A --godot godot --dist "$test/build"
 python game/p0/build.py B --godot godot --dist "$test/build"
 python game/p0/tests/evidence.py
+python game/p0/tests/cloud_records.py
 ```
 
 [build.py](build.py)は提出した2版目のGLBを使用します。各版で作業コピーにID・色を設定し、取り込み・骨格試験・`--export-release "Windows Desktop"`・ZIP検査を行います。曲げクリップは試験専用です。実行版はアニメなしの仮リグと小物を含みます。再生成時のバイナリ完全一致は前提にしません。

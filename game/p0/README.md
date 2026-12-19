@@ -1,6 +1,6 @@
 # LIVS P0 | Sunroom
 
-**P0未完了**。Windows実機のP0-02〜04は合格。P0-01のCodex Cloud実行と別環境での再ビルドは未検証です。これは操作と更新の比較用の一室です。舞台・人物・エンジンは未採用です。
+**P0-01〜04合格**。Codex Cloudで素材を作り直してWin64版A/Bを書き出し、Windows実機で試験した配布物の全収録ファイルと一致することを確認しました。これは操作と更新の比較用の一室です。舞台・人物・エンジンは未採用です。
 
 [実プレイ動画 11.17秒](evidence/win64.mp4) · [再現手順](REPRODUCE.md) · [GitHubから取得した結果](evidence/retrieval.log) · [仕様](../../docs/implementation/phase-spec.md) · [資料台帳](../../docs/implementation/phase-evidence.md)
 
@@ -23,11 +23,11 @@
 
 2026-12-19 JST。Windows 11 Pro 10.0.26300、RTX 2070 SUPER、OpenGL 3.3、NTFSのDドライブ。起点は `mereep11001zzz-sketch/livs` の `codex/hl-00-review`、`568872f45464463859e4850345fd62c54608e824`。既存ローカルは `7aeee26e0046c1e8a9b26156ef13f1a33b3d0d97` で変更なし。履歴がローカル側45件、GitHub側38件に分岐していたため、GitHub側を別に取得して作業しました。初回の広い取得で不要な人物LFSの展開を中止し、対象ファイルだけを取得したクリーンな作業場所から提出しました。人物原本とmainは変更していません。
 
-開始時のgame配下はREADMEのみ。既存のDot Linux Blender 4.3.2の仮リグ記録は既存証拠として維持しました。Cloud一覧にDefault environmentが表示されましたが、この会話の実行先はWindowsで、Cloudシェルの接続はありませんでした。下記の制作・実行記録はWindowsのものです。
+開始時のgame配下はREADMEのみ。既存のDot Linux Blender 4.3.2の仮リグ記録は既存証拠として維持しました。Windowsで先に制作・試験し、提出後にCodex CloudのDefault environmentで別途クリーンな固定版を取得しました。起動・入力・更新・復旧の証拠はすべてWindows実機のものです。
 
 | 試験 | 判定 | 操作と結果 |
 |---|---|---|
-| P0-01 | **未検証** | Cloudが残件。WindowsではPython 3.12.14とBlender 4.4.0で[既存のアニメなし対照](evidence/win-smoke.log)の両合格マーカーを確認。自作リグと別クリップの[初回](evidence/clip1.log)・[作り直し後](evidence/clip2.log)は同じ中間位置と安静復帰。 |
+| P0-01 | **合格** | [Cloudの両PASSと再取り込み](evidence/cloud-results.log)、[Blender再読込](evidence/cloud-readback.log)、[2経路のWin64照合](evidence/cloud-compare.log)を確認。WindowsではPython 3.12.14とBlender 4.4.0で[既存のアニメなし対照](evidence/win-smoke.log)の両合格マーカーを確認。自作リグと別クリップの[初回](evidence/clip1.log)・[作り直し後](evidence/clip2.log)は同じ中間位置と安静復帰。 |
 | P0-02 | **合格** | [A](evidence/fixed-A/result.json)を固定先から起動。画面ID、歩行、左右の視点、Esc、終了コード0を確認。最大Z変位3.73m、視点変化0.7425rad。初回2,656ms、[再起動](evidence/fixed-A-restart/result.json)2,500ms。 |
 | P0-03 | **合格** | [切替前の一覧](evidence/switch.log)を照合後、同じショートカットで[B](evidence/fixed-B/result.json)を起動。初回3,312ms、[再起動](evidence/fixed-B-restart/result.json)2,375ms。青い花瓶とBのIDを画面で確認。`A-only.txt` は消失。[常設先](evidence/installed.log)もB一式のみ。 |
 | P0-04 | **合格** | 固定先とは別の試験フォルダ・ショートカット・試験セーブで下記3ケースを実施。全件で同じAのファイル一式・起動パス・表示・試験セーブが一致。[障害と復旧ログ](evidence/failures.log)。 |
@@ -56,4 +56,13 @@ A展開後97,090,753バイト、B展開後97,090,695バイト。Aを退避して
 - 初期視点が[背後の絵に隠れる](evidence/occlusion-before.jpg)問題を、初期位置・カメラ距離・壁の衝突範囲で修正。[同条件の再試験](evidence/occlusion-after.jpg)と最終A/Bで確認しました。
 - 破損試験でEscから12ms後に最後の描画が入ったため、[旧判定](evidence/damaged/run.jsonl)は失敗しました。最終入力がEscでプロセス終了コードが0であることを確認するよう試験を直し、同じ破損ZIPで再試験しました。
 - UE 5.7.1では[SDK](evidence/ue-sdk.log)が有効でした。AssetTools経由はSlateで停止。Interchange直接呼出しで[骨格・メッシュ・AnimSequence・小物の取り込み](evidence/ue.log)に成功しました。親変換に関する警告2件は要確認。UE版のWin64試遊、再取り込み時の変形比較は未検証です。Godot 4.5.1で取り込み、再取り込み、[A出力](evidence/exportA.log)、[B出力](evidence/exportB.log)、実機試験まで実施しました。UEの優劣や素材不合格は判定していません。
-- 次は[Cloud再現](REPRODUCE.md#cloud)です。P0-01と別環境の再ビルド結果を追加し、出力が変わる場合は既存のWindows証拠と混同せず差分を再試験します。
+
+## Codex Cloudでの再現
+
+[Cloudログ一式と実行スクリプト](evidence/LIVS-P0-01-Logs.zip) · [開始時](evidence/cloud-preflight.log) · [終了時](evidence/cloud-postflight.log) · [Windows側の独立照合](evidence/cloud-audit.log)
+
+固定SHAは `73433a3ff07abe9d072f8de7ab4ccd8d4f3d8567`。Debian 13 x86_64、Python 3.12.14、Blender 4.3.2、Godot 4.5.1 stable。Windows試験対象の444eb1aからdistの変更なし。取得した証拠ZIPのSHA-256は `eed6d1e0397de01e325f53ff65b90b0e923957aabc0313b1532518a463d13e33`。内部の32ファイルを一覧と照合しました。
+
+Cloudでは提出GLBをそのまま使う経路と、Blenderで形状を変更して同じ場所へ再生成する経路を試しました。再生成第2版GLBと提出GLBの差は各3バイトで、生成ツールの版表記です。任意機能のDracoは未導入で、追加取得も403でした。3種のGLBにDraco拡張がないことと、非圧縮データの読込・変形・復帰を確認しました。テンプレート展開先がない初回の失敗は親ディレクトリ作成後に再試験しました。
+
+Cloudの両経路でWin64出力は一致しました。Windowsの配布ZIPとの違いはZIP中央ディレクトリ内の作成OS欄だけです。Aは6バイト、Bは5バイト。全メンバーのサイズとSHA-256が一致し、[独立検査](tests/cloud_records.py)でもWindowsのZIPをメモリ上で作成OS欄だけ変更してCloudのハッシュと一致することを確認しました。Cloudの全成果物をまとめた大容量ZIPはブラウザーからの取得を確認できず、検証には取得済みログZIP、Cloudでの実物比較、GitHubから再取得したWindows版を使用しました。配布対象は冒頭の実機試験済みA/Bです。

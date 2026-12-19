@@ -1,0 +1,54 @@
++ date -u
+Sat Dec 19 13:03:43 UTC 2026
++ uname -smr
+Linux 6.18.64 x86_64
++ cat /etc/os-release
+PRETTY_NAME="Debian GNU/Linux 13 (trixie)"
+NAME="Debian GNU/Linux"
+VERSION_ID="13"
+VERSION="13 (trixie)"
+VERSION_CODENAME=trixie
+DEBIAN_VERSION_FULL=13.7
+ID=debian
+HOME_URL="https://www.debian.org/"
+SUPPORT_URL="https://www.debian.org/support"
+BUG_REPORT_URL="https://bugs.debian.org/"
++ git --version
+git version 2.56.1
++ git sparse-checkout list
+/game/
+/tools/
+/docs/implementation/
+/docs/design/01-human-liv.md
++ git rev-parse HEAD origin/codex/hl-00-review
+73433a3ff07abe9d072f8de7ab4ccd8d4f3d8567
+73433a3ff07abe9d072f8de7ab4ccd8d4f3d8567
++ git merge-base --is-ancestor 444eb1aae109e413d3ef52af5e758ce84dfcd88f HEAD
++ git status -sb
+## HEAD (no branch)
++ sha256sum game/p0/dist/LIVS-P0-A.02.json game/p0/dist/LIVS-P0-A.02.zip game/p0/dist/LIVS-P0-B.02.json game/p0/dist/LIVS-P0-B.02.zip
+d6e0e57e36ef0abda4cf32883f9716b8820bde082a2cad621a54a49ba47f11f8  game/p0/dist/LIVS-P0-A.02.json
+bfb7e0ffcc5ecc3b1f46b0d9deae615951323400fdc85437c635c8612db8702e  game/p0/dist/LIVS-P0-A.02.zip
+16808d9fb554a1e40cf9e36acdaf68207810f6bfb85a26b2e4ecf9ec0bd1d56f  game/p0/dist/LIVS-P0-B.02.json
+fadeab3755f9992aa6c885e1b819fe7ad8fa69d43fb13eb480c56e12d25a22ec  game/p0/dist/LIVS-P0-B.02.zip
++ python3 --version
+Python 3.12.14
++ blender --version
+Blender 4.3.2
++ godot --version
+4.7.2.stable.official.ed1daf0bf
++ python3 tools/p0_cloud_smoke.py --require-blender
+LIVS_CHECKOUT_PASS
+ERROR Draco mesh compression is not available because library could not be found at /usr/bin/4.3/python/lib/python3.13/site-packages/libextern_draco.so
+22:03:46 | INFO: Starting glTF 2.0 export
+22:03:46 | INFO: Extracting primitive: FixtureSkin
+22:03:46 | INFO: Primitives created: 1
+22:03:46 | INFO: Finished glTF 2.0 export in 0.00575709342956543 s
+
+22:03:46 | INFO: Data are loaded, start creating Blender stuff
+22:03:46 | INFO: Blender create Mesh node FixtureSkin
+22:03:46 | INFO: glTF import finished in 0.01s
+LIVS_FIXTURE_PASS {"blender": "4.3.2", "skin": true, "pose_reset": true}
+Blender 4.3.2
+
+Blender quit

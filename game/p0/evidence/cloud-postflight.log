@@ -1,0 +1,21 @@
++ cd src
++ git rev-parse HEAD
+73433a3ff07abe9d072f8de7ab4ccd8d4f3d8567
++ git status -sb
+## HEAD (no branch)
++ git diff --exit-code HEAD
++ git diff --cached --exit-code
++ sha256sum game/p0/dist/LIVS-P0-A.02.json game/p0/dist/LIVS-P0-A.02.zip game/p0/dist/LIVS-P0-B.02.json game/p0/dist/LIVS-P0-B.02.zip
+d6e0e57e36ef0abda4cf32883f9716b8820bde082a2cad621a54a49ba47f11f8  game/p0/dist/LIVS-P0-A.02.json
+bfb7e0ffcc5ecc3b1f46b0d9deae615951323400fdc85437c635c8612db8702e  game/p0/dist/LIVS-P0-A.02.zip
+16808d9fb554a1e40cf9e36acdaf68207810f6bfb85a26b2e4ecf9ec0bd1d56f  game/p0/dist/LIVS-P0-B.02.json
+fadeab3755f9992aa6c885e1b819fe7ad8fa69d43fb13eb480c56e12d25a22ec  game/p0/dist/LIVS-P0-B.02.zip
++ date -u
+Sat Dec 19 13:06:02 UTC 2026
++ export GIT_LFS_SKIP_SMUDGE=1
++ GIT_LFS_SKIP_SMUDGE=1
++ git -C src diff --exit-code --name-status 444eb1aae109e413d3ef52af5e758ce84dfcd88f HEAD -- game/p0/dist
++ echo DIST_UNCHANGED
+DIST_UNCHANGED
++ git -C src status -sb
+## HEAD (no branch)
