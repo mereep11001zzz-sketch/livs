@@ -148,7 +148,7 @@ func bounded(v: Variant, lo: float, hi: float) -> bool:
     return (v is int or v is float) and is_finite(v) and v>=lo and v<=hi
 
 func valid(s: Variant) -> bool:
-    if not s is Dictionary or s.get("schema")!=2:
+    if not s is Dictionary or not bounded(s.get("schema"),2,2) or s.size()!=5:
         return false
     return valid_index(s.get("variant"),2) and valid_index(s.get("preset"),NAMES.size()) and bounded(s.get("orbit"),-PI,PI) and bounded(s.get("zoom"),.6,1.8)
 
@@ -178,7 +178,11 @@ func load_state(path: String = "") -> bool:
     if not FileAccess.file_exists(path):
         last_action = "No save"
         return false
-    var s: Variant = JSON.parse_string(FileAccess.get_file_as_string(path))
+    var parser := JSON.new()
+    if parser.parse(FileAccess.get_file_as_string(path))!=OK:
+        last_action = "Invalid JSON"
+        return false
+    var s: Variant = parser.data
     if not valid(s):
         last_action = "Invalid save"
         return false
