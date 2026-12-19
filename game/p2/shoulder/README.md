@@ -24,5 +24,53 @@ P2-01・02・03・06、H02・04・05。起点 [P2.25](https://github.com/mereep1
 - [形状の調整](fit.py)は前版の姿勢をもとに骨表面と皮下の内面を使って移動量を求めた後、上腕の付け根を補正。最初の適合では三角筋の端の自己交差が残り、端の16点に同じ変位を与えて修正。ガイドは[男性](guide/M.npz)・[女性](guide/F.npz)に保存。P2.25の原本から作り直す時だけ `blender --factory-startup -b -Y 前版/Adults.blend --python-exit-code 1 --python game/p2/src/shoulder_master.py -- game/p2/shoulder/guide 新規/Adults.blend` を実行。現行原本はそのまま編集・変換できる。
 - [皮膚の変換](../src/shoulder.py)は[基準姿勢の行列](../src/shoulder.json)から肩周辺の骨変形を計算し、過度に伸縮した辺のずれを隣の頂点へ分配して骨変形前の座標へ戻す。[補正前後の辺長比](strain.csv)はP2.25とP2.26の実行用モデル。歩行時の前振り・後振りは専用の補正を追加。標準とX、近遠で各メッシュ上の変形量を別々に計算した。成長比較モデルには適用しない。
 - [皮膚だけを調整した段階](skin-only.csv)で男性挙上時の筋と支持の交差が392対から424対に増えた。[筋の補正後](motion.csv)は72条件で検査対象の交差0。[静止208件](report.csv)も交差0。[体節と接地・把持の588姿勢](travel.csv)では外皮同士、小物内部の交差0。前版の[肘486件](../joint/after.csv)は表のハッシュが一致。
-- [中間姿勢の初回検査](sweep-before.csv)で未使用の複合値を加えると、男性の上腕三頭筋と支持層に4件の交差が見つかった。該当する角度の変位を1 mm未満調整し、[再測定](sweep.csv)で432条件の交差0。歩行と挙上は各11段階、接近21段階、運搬11段階。男女、近遠、基準と複合の8組。再調整後の複合値は独立した未見評価には使わない。5パーセンタイルの最小0.783、95パーセンタイルの最大1.471。一部の辺はこの範囲外。
+- [中間姿勢の初回検査](sweep-before.csv)で未使用の複合値を加えると、男性の上腕三頭筋と支持層に4件の交差が見つかった。該当する角度の変位を1 mm未満調整し、[再測定](sweep26.csv)で432条件の交差0。歩行と挙上は各11段階、接近21段階、運搬11段階。男女、近遠、基準と複合の8組。再調整後の複合値は独立した未見評価には使わない。5パーセンタイルの最小0.783、95パーセンタイルの最大1.471。一部の辺はこの範囲外。
 - 動作での三角形検査は[腕の判定範囲](../arm/README.md)と同じ。上腕と前腕の新しい内部層が対象。体幹側の古い筋、組織の間に空いた隙間、腕と胴の接触圧、関節面の滑りは未判定。表示用の補正を生体の実測とは扱わない。
+
+## P2.27　手を離した時の補正
+
+[P2.26での失敗](trial26/README.md)。試験の間隔が粗く、接近時の肘がほぼ伸びたままの姿勢と、持ち上げた位置からの解放を拾えていなかった。入力と同じ刻みの[300フレームの比較](transition.csv)で同じ超過を再現。P2.27は[その版の成人原本](https://github.com/mereep11001zzz-sketch/livs/blob/1b8cf650d5907212d72f89ead44fe0b706b72822/game/p2/master/Adults.blend) とXの外皮に対し、変換時に Advance を生成。男性では腕の向きと肘の深い屈曲を、女性では上腕が回転しても肘はほぼ伸びている区間を使う。左右同時の挙上からは切り離す。最初に試した男性の作動範囲では解放中の95パーセンタイルが最大1.523倍。角度を調整し、男性・女性の4系列で最大1.451倍となった。
+
+[姿勢抽出](transition.py)に使用した[行列](../src/transition.json)はP2.26の解放11番目と接近8番目から取得した。入力は `trace.gd`、書き出し後の再検査は[新旧比較処理](pair_trace.py)を使用。各姿勢に対する補正はBlenderで実行用モデルに含め、ゲーム中に各辺を反復計算して体表を作り直す処理はない。Sで表示した時だけ計測とグラフを更新する。
+
+## P2.28　筋束の起始側と解放
+
+[解放を追加した初回の測定](return-before.csv)。P2.27は書き出しとヘッドレス試験まで。先に検査した432条件に、固定小物へ手を伸ばす25段階と運んだ位置から手を離して戻す25段階を、男女・近遠・基準と複合で追加。832条件で骨と筋が重なったのは52件、支持層と筋は30件。主な対象はMの二頭筋とFの三頭筋。脇の伸縮だけを判定すると見落とす。
+
+[補正コード](../src/retract.py)で左肩側の二頭筋長頭・短頭と三頭筋長頭を調整した。上腕骨側は筋の起始部をまとめて動かし、支持層側は外周だけ段階的に変える。変えるのは [Adults.blend](../master/Adults.blend) の SlideReach と SlideCarry。肘と手の付着点、安静時の外皮、体型入力は維持。ガイドからの作り直し時に限り、前項のP2.26の原本に `blender --factory-startup -b -Y 旧版/Adults.blend --python-exit-code 1 --python game/p2/src/retract.py -- 新規/Adults.blend` を1度適用。現行の原本には追加しない。
+
+## 再現
+
+[腕のREADME](../arm/README.md)の「同条件での再試験」で現行の原本から新規の `$stage` と `$root` を作る。新規の検査は次を追加する。前版の行列と辺長比を取り直す場合は、`$previousStage` にP2.25の固定ソースと変換データを用意。P2.26のビルドに旧版を要求する処理はない。
+
+```powershell
+$env:LIVS_ARM = (New-Item -ItemType Directory "$root/control").FullName
+& $godot --headless --path $previousStage -s (Resolve-Path "$g/shoulder/frames.gd") --quit-after 50
+python "$g/shoulder/extract.py" $previousStage "$root/control/transforms.jsonl" "$root/shoulder.json"
+$env:LIVS_ARM = (New-Item -ItemType Directory "$root/sweep").FullName
+foreach ($n in 'frames','sweep') {
+    & $godot --headless --path $stage -s (Resolve-Path "$g/shoulder/$n.gd") --quit-after 60
+}
+python "$g/shoulder/compare.py" "$root/control/transforms.jsonl" "$root/sweep/transforms.jsonl" "$root/strain.csv"
+blender --factory-startup -b -Y --python-exit-code 1 --python "$g/shoulder/sweep.py" -- $stage "$root/sweep"
+blender --factory-startup -b -Y --python-exit-code 1 --python "$g/shoulder/hits.py" -- $stage "$root/samples" "$root/hits.csv"
+```
+
+`hits.py` は 9姿勢のファイルに使う。最初に `arm/motion.gd` で得た前版の座標に実行し、[before.csv](before.csv)に保存した。`fit.py` は筋を補正する前の試作データでガイドを決める際に使用した。既に補正した原本への二重適用は避け、再取り込みは保存した原本を使用する。
+
+### 操作
+
+Sで選択した成人の左肩に寄る。Mで左脇の辺を重ねる。青は安静時の長さの0.85倍未満、橙は1.15倍超、それ以外は緑。奥側の辺も含めた投影。グラフは直近144描画の5・95パーセンタイルを描き、0.5未満と1.65超をグラフの範囲外として端に表示する。表示の色分けと検査の目安は別。安静時に近い1.00倍を基準とし、辺はモデルの局所空間で測る。画面に出る対象は現在選択中の個体。Tabで交代し、Nで近遠、Rで腕上げ、Wで歩行、Lで層を替える。Gで手を伸ばした後にもSで肩を見られる。Hold後にKで運び、Gで手を離す。もう一度Sで解放時の肩を見られる。
+
+[試験の安全手順](../REPRODUCE.md)と同様にDの試験専用フォルダーだけで実行。矢印とI字の実描画が不明または異常なら画面操作に進まない。補助ポインターを維持し、終了後も確認。P2.26のショートカットと旧版全5ファイルを照合し、P2.28のZIPを別の場所に展開して全ファイルを確認後に入れ替えた。常設版、常設リンク、本人のセーブは変更していない。専用リンク・専用EXE・未使用の保存先を `$link`、`$exe`、`$runs` とする。
+
+```powershell
+foreach ($s in 'bench','shoulder') {
+    python "$g/play_win.py" $link $exe P2.28 "$runs/body/$s" --suite $s
+}
+foreach ($s in 'full','restore') {
+    python "$g/play_win.py" $link $exe P2.28 "$runs/$s" --suite $s
+}
+```
+
+[集計処理](collect.py)は、新規の作業コピーで、証拠用の空フォルダーに開始・終了時のカーソル画像を置き、`python game/p2/shoulder/collect.py $runs ffmpeg $stage` で実行。公開用の別経路は使用していない。[検算処理](audit.py)は `python game/p2/shoulder/audit.py ffmpeg` で保存済みの資料を読み、実機を起動せずに確認できる。
