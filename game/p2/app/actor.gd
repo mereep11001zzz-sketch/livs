@@ -264,7 +264,7 @@ func update_body(values):
                 for j in src[1].RibDepth[0]:
                     if base[j].z>.047 and base[j].y>rest.Ribs.y-.112 and base[j].y<rest.ArmL.y:
                         front=maxf(front,verts[j].z-base[j].z)
-            curtain_fit=clampf((.006+front*1.23)/.085,0.,1.)
+            curtain_fit=clampf((.006+front*1.36)/.085,0.,1.)
         if sex!="Growth":pressure_key(i,ar,am,bs)
         am.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,ar,bs)
         meshes[i].mesh=am
