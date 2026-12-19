@@ -61,7 +61,7 @@ python build.py --godot $godot --out $export
 |---|---|---|---|---|
 | ![左膝](../evidence/knee38/motion-276.jpg) | ![右膝の計測と同時刻](../evidence/knee38/motion-291.jpg) | ![同・次の画面](../evidence/knee38/motion-292.jpg) | ![しゃがみ途中](../evidence/knee38/motion-338.jpg) | ![軽量版](../evidence/knee38/motion-511.jpg) |
 
-次は膝裏・内側・前面でひずみの大きい辺を特定し、歩行としゃがみ途中の補正を分ける。軽量版の拡大表示では切断端のぎざつきも残る。膝の断面と発達段階、全身の組織層、頭髪の生え際・艶・毛先は引き続き別の検証が必要。
+[問題の辺と安静時の位置](witness.csv)を左右の実行用メッシュで特定した。276、291、292画面で0.75倍以下の延べ103辺はすべて支点から後方43.475〜60.446 mm。338画面で縮む7辺も後方。511画面で1.30倍以上に伸びる36辺は前方にある。次は膝裏の歩行中の縮みを減らし、しゃがみ用の補正、膝蓋骨と皮膚の余裕、接地を再検査する。軽量版の拡大表示では切断端のぎざつきも残る。膝の断面と発達段階、全身の組織層、頭髪の生え際・艶・毛先は引き続き別の検証が必要。
 
 ## 同じ検査を繰り返す
 
@@ -90,6 +90,7 @@ foreach ($s in 'Hair','Oral') {
     blender --factory-startup -b -Y "$g/master/$s.blend" --python-exit-code 1 --python "$g/src/$script" -- $bake
 }
 python "$g/knee/check.py" $bake --godot $godot --jobs 3 --gait
+blender --factory-startup -b -Y --python-exit-code 1 --python "$g/knee/strain.py" -- $bake "$ev/knee-run.jsonl" "$ev/knee.npz" strain.csv witness.csv
 ```
 
 [check.py](check.py)は12ファイルを検証し、別の一時プロジェクトで[基本](probe.gd)・[境界と追加体型](bounds.gd)・歩行を再実行。追加の12組には修正版ソースの先頭12桁を種に使用。実機の表面と行列は各フレームのSHA-256をキーに同一データを一度だけ [膝](../evidence/knee38/knee.npz) と [足](../evidence/knee38/foot.npz) に保存。再解析では記録した入力と姿勢行列を使用し、頭から順に11表を照合する。[collect.py](collect.py)は新規記録に対する動画、代表画面、ログの収録用。保存済みの動画は上書きしない。
