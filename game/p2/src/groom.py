@@ -60,7 +60,7 @@ def trace(u,a,i,style):
   # Stagger the two banks of the part and turn them around an off-centre whorl.
   if base_layer:
    x=u+1.14*(1-f)**3+.055*sin(2*pi*f)
-   angle=mix(a,end,f)+(.045*sin(i*18.83+.137*i*i)+.026*sin(i*1.883))*f**5
+   angle=mix(a,end,f)+(.008*sin(i*18.83+.137*i*i)+.012*sin(i*1.883))*f**6
   else:
    swirl=(.29 if style==1 else .17)*sin(pi*f)
    x=mix(u,target,f)+swirl
@@ -129,7 +129,22 @@ def trace(u,a,i,style):
    gap=normal.dot(q-on)
    if gap<.008:pts[k+1]=q+normal*(.008-gap)
  # Send the upper arc behind the ear before it descends to the nape.
- if not base_layer and abs(target)>1.64:
+ if 112<=i<184:
+  # Short soft hairs lie along the temples instead of extending the polygon cap.
+  side=1 if i>=148 else -1
+  arc=((i-112)%36+.5)/36
+  start=side*(arc*.93+.015)
+  span=side*(.18+.13*sin(i*8.3))+.081
+  pts=[]
+  for k in range(17):
+   t=k/16
+   phi=start+span*t
+   angle=boundary(phi)-.28+.285*t+.065*sin(pi*t)+.078*t*sin(4.1*i)+.053*t
+   q,n,triangle=surface(phi,angle)
+   if k==0:root=faces_map[triangle]
+   else:q+=n*(.0032+.0039*sin(pi*t)+.002*t)
+   pts.append(q)
+ elif not base_layer and abs(target)>1.64:
   for q in pts[1:]:
    if q.z<center.z+.090:
     clearance=ease((center.z+.090-q.z)/.070)

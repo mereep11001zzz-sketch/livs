@@ -2,7 +2,7 @@ extends Node3D
 
 const Actor=preload("res://actor.gd")
 const BUILD="P2.12"
-const VIEWS=["FRONT","PROFILE","BACK","3/4","FACE","HAND","FEET","EAR","GRIP"]
+const VIEWS=["FRONT","PROFILE","BACK","3/4","FACE","HAND","FEET","EAR","GRIP","CROWN"]
 const LAYERS=["Surface","Bone","Muscle","Support"]
 var people=[]
 var cam=Camera3D.new()
@@ -101,7 +101,7 @@ func build_panel():
     active=label(906,23,"",19,"75ebca")
     status=label(906,59,"",14)
     var y=108
-    for line in ["01    CAMERA","F2–5    Front · Side · Back · 3/4","F6–9    Face · Hand · Feet · Ear","Drag R  Orbit     Wheel  Zoom","Space   Reset       V   Pair / Solo","02    FORM","L  Layer   N  LOD   A  Growth","[  ]   Parameter       −  +   Edit","0 Reset   Y Hair   U Alpha   P Style","03    MOTION","W   Walk      C   Squat     R   Raise","T   Twist      H   Fist       Q   Turn","B   Blink      J   Jaw        G   Grasp","K Carry   I Slip   F1 Grip   X Limb","04    PROFILE","F10   Save    F11   Load    Esc   Exit"]:
+    for line in ["01    CAMERA","F2–5    Front · Side · Back · 3/4","F6–9 Face Hand Feet Ear   O Top","Drag R  Orbit     Wheel  Zoom","Space   Reset       V   Pair / Solo","02    FORM","L  Layer   N  LOD   A  Growth","[  ]   Parameter       −  +   Edit","0 Reset   Y Hair   U Alpha   P Style","03    MOTION","W   Walk      C   Squat     R   Raise","T   Twist      H   Fist       Q   Turn","B   Blink      J   Jaw        G   Grasp","K Carry   I Slip   F1 Grip   X Limb","04    PROFILE","F10   Save    F11   Load    Esc   Exit"]:
         var heading=line.begins_with("0") and line[1]!=" "
         if heading:
             box_ui(906,y-5,222,1,"345062")
@@ -112,12 +112,12 @@ func build_panel():
     action=label(906,619,"",14)
     for i in 2:labels.append(label(100+i*420,605,"",14,"b2cedb"))
 func layout():
-    var angle=[0.0,PI*.5,PI,PI*.25,.08,1.42,.05,1.24,-.39][view]+orbit
-    var span=[2.32,2.32,2.32,2.32,.62,.48,.66,.5,.53][view]*zoom
+    var angle=[0.0,PI*.5,PI,PI*.25,.08,1.42,.05,1.24,-.39,.23][view]+orbit
+    var span=[2.32,2.32,2.32,2.32,.62,.48,.66,.5,.53,.61][view]*zoom
     if pair and view<4:span*=1+.42*blend[KEY_R]
     if view==8 and grasp in [3,4]:span=1.76*zoom
     if view==8 and not grasp:span=2.44*zoom
-    var focus=[.91,.91,.91,.91,1.60,.9,.117,1.6,1.04][view]
+    var focus=[.91,.91,.91,.91,1.60,.9,.117,1.6,1.04,1.6][view]
     var focal=Vector3(0,focus,0)
     if view==8 and grasp:
         focal=Vector3(.255,.70 if grasp in [3,4] else 1.104,.355)
@@ -130,15 +130,16 @@ func layout():
         var center=Vector3.ZERO
         if view==6:a.position.z=-.048
         if view==5:center=a.to_global(a.pivot("HandL").origin)+Vector3(0,-.106,0)
-        if view in [4,7]:center=a.face_root.to_global(a.vec(a.meta.eye)-a.rest.Head)-Vector3(.037,0,.061)
+        if view in [4,7,9]:center=a.face_root.to_global(a.vec(a.meta.eye)-a.rest.Head)-Vector3(.037,0,.061)
         if view==8:center=Vector3(.25,1.04,.40)
-        if view in [4,5,7]:
+        if view in [4,5,7,9]:
             a.position+=focal-center
         if pair:a.position+=axis*span*(i-.5)*.618
         labels[i].visible=a.visible and view<4
         labels[i].position.x=(164+400*i) if pair else 353
         labels[i].text=("M" if i==0 else ("Growth" if adult else "F"))+"    /    "+LAYERS[layer]+("    LOD 1" if a.far_view else "    LOD 0")
     cam.position=focal+Vector3(sin(angle),.035 if view!=6 else .36,cos(angle))*3.1
+    if view==9:cam.position=focal+Vector3(sin(angle)*.22,1.,cos(angle)*.22)*3.1
     cam.look_at(focal)
     cam.size=span
     cam.h_offset=span*134/648
@@ -158,6 +159,7 @@ func command(k):
     elif k>=KEY_F1 and k<=KEY_F9:
         view=8 if k==KEY_F1 else k-KEY_F2
         orbit=0;zoom=1
+    elif k==KEY_O:view=9;orbit=0;zoom=1
     elif k==KEY_SPACE:orbit=0;zoom=1
     elif k==KEY_L:
         if people[0].special or people[1].special:
@@ -194,6 +196,7 @@ func _process(dt):
     if armed:dt=1./30.
     for a in people:a.speed=dt
     if armed and capture!="bench":t=rig_frame/30.
+    if armed and capture=="groom":t=(rig_frame-head_clock-1.)/30.
     frame+=1
     t+=dt
     blink=maxf(0,blink-dt)
@@ -272,7 +275,7 @@ func valid(x):
     for field in config():
         if not x.has(field):return false
     for f in ["view","alpha","selected","schema"]:
-        if not numeric(x[f],0,{"view":8,"alpha":2,"selected":1,"schema":2}[f]) or int(x[f])!=x[f]:return false
+        if not numeric(x[f],0,{"view":9,"alpha":2,"selected":1,"schema":2}[f]) or int(x[f])!=x[f]:return false
     if x.schema!=2 or typeof(x.pair)!=TYPE_BOOL or not numeric(x.zoom,.42,2.0) or not numeric(x.orbit,-10000,10000):return false
     for f in ["models","hair","special"]:
         if typeof(x[f])!=TYPE_ARRAY or x[f].size()!=2:return false
@@ -450,9 +453,15 @@ func record(stage,n):
             var mu=.015 if slippery else .45
             event.pinch={"area_mm2":hand_model.patch,"depth_mm":hand_model.compression,"mu":mu,"limit_n":hand_model.friction_capacity(mu),"required_n":WEIGHT_N,"press":hand_model.pressure,"stroke":grab_t,"carry":hold_t}
             event.points=[triple(contacts[2][0]),triple(contacts[2][1])]
+        if capture=="groom":
+            event.turn=blend[KEY_Q]*sin(t*5)*.63
+            event.uv_mode=alpha
+            event.steps=rig_frame-head_clock
         inputs.clear()
         await RenderingServer.frame_post_draw
-        var err=get_viewport().get_texture().get_image().save_jpg(folder.path_join("%04d.jpg"%rig_frame),.95)
+        var picture=get_viewport().get_texture().get_image()
+        var err=picture.save_jpg(folder.path_join("%04d.jpg"%rig_frame),.95)
+        if stage.begins_with("optic-") and picture.save_png(folder.path_join("%04d.png"%rig_frame))!=OK:push_error("PNG failed")
         if err!=OK:push_error("capture failed")
         emit(event)
         rig_frame+=1
@@ -461,9 +470,65 @@ func change(name,value):
     for i in roundi(absf(value-people[who].val(name))*4):tap(KEY_EQUAL if value>people[who].val(name) else KEY_MINUS)
 func both(k):
     tap(k);tap(KEY_TAB);tap(k);tap(KEY_TAB)
+var head_clock=0
+func groom_suite():
+    neutral()
+    pair=true
+    who=0
+    hair_id=[0,0]
+    alpha=0
+    wardrobe()
+    for a in people:a.update_body({})
+    for style in [1,2,3]:
+        tap(KEY_F6)
+        if style==1:await record("bare",2)
+        both(KEY_Y)
+        for lod in 2:
+            var tag=str(style)+"-"+str(lod)
+            tap(KEY_O)
+            await record("crown-"+tag,3)
+            tap(KEY_F6)
+            zoom=.86
+            for bearing in [0.,.86,1.56,3.14]:
+                orbit=bearing-.08
+                await record("shape-"+tag+"-"+str(bearing),3)
+            orbit=0.
+            for mode in 3:
+                for j in 16:
+                    orbit=-.024+.003*j
+                    await record("optic-"+tag+"-"+str(mode),1)
+                tap(KEY_U)
+            orbit=0.
+            for size in [-1,0,1]:
+                for i in 2:
+                    tap(KEY_0)
+                    if size:
+                        change("Skull",size)
+                        change("Ear",size)
+                    tap(KEY_TAB)
+                for a in people:
+                    a.previous=0.;a.angular=0.;a.swing=0.
+                head_clock=rig_frame
+                tap(KEY_Q)
+                var label_text="swing-"+tag+"-"+str(size)
+                await record(label_text,12)
+                tap(KEY_B);tap(KEY_J)
+                await record(label_text,26)
+                tap(KEY_Q);tap(KEY_J)
+                await record(label_text,34)
+            both(KEY_0)
+            tap(KEY_N)
+    both(KEY_Y)
+    tap(KEY_F6)
+    for amount in [-1,0,1]:
+        for i in 2:
+            change("Brow",amount);change("Lid",amount)
+            tap(KEY_TAB)
+        await record("brow-"+str(amount),5)
 func run_suite():
     await get_tree().process_frame
     if capture=="bench":await bench()
+    elif capture=="groom":await groom_suite()
     elif capture=="restore":
         await record("restart",18)
         tap(KEY_TAB);tap(KEY_V)

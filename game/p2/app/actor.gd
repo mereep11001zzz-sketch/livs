@@ -16,7 +16,7 @@ var far_view=false
 var options={}
 var hair
 var eyes=[]
-var brows=[]
+var brows=MeshInstance3D.new()
 var cavity
 var lid=0.0
 var mouth=0.0
@@ -101,21 +101,23 @@ func setup(tag):
     cache_triangles()
     shape_names=data[1][1].keys()
     add_child(face_root)
+    face_root.add_child(brows)
+    var tint=material("ffffff")
+    tint.cull_mode=BaseMaterial3D.CULL_DISABLED
+    tint.shading_mode=BaseMaterial3D.SHADING_MODE_UNSHADED
+    tint.vertex_color_use_as_albedo=true
+    brows.material_override=tint
     for d in [-1,1]:
         var e=vec(meta.eye)-rest.Head
         e.x*=d
         var eye=orb(e,Vector3(.032,.032,.032),"fff6e7")
         eyes.append(eye)
-        var brow=orb(e+Vector3(0,.029,.055),Vector3(.024,.003,.003),"573b37")
-        brows.append(brow)
-        brow.rotation.z=-d*.08
-        brow.rotation.y=d*.32
         orb(Vector3(-d*.003,0,.029),Vector3(.013,.014,.005),"36575a",eye)
         orb(Vector3(-d*.003,0,.033),Vector3(.007,.009,.002),"142832",eye)
         orb(Vector3(-d*.003-.003,.005,.035),Vector3(.0025,.0025,.001),"fffdfa",eye)
     cavity=orb(Vector3(0,vec(meta.eye).y-rest.Head.y-(.082 if sex.begins_with("F") else .087),(.123 if sex.begins_with("F") else .131)-rest.Head.z),Vector3(.031,.008,.004),"542e32")
     if sex=="Growth":
-        for b in brows:b.hide()
+        brows.hide()
         for eye in eyes:
             eye.scale.x=.029
             eye.scale.z=.029
@@ -135,11 +137,69 @@ func orb(pos,radii,col,par=face_root):
     o.scale=radii if par==face_root else radii/.032
     o.material_override=material(col)
     return o
+# Surface-following eyebrows. A change in face proportions invalidates both LODs.
+var brow_meshes=[null,null]
+var brow_key=[]
+var brow_surfaces=[null,null]
+func fit_brows(lod):
+    var pos=orig[lod]
+    var eye=vec(meta.eye)
+    if not brow_surfaces[lod]:
+        var ix=library[sex][lod+1][0][Mesh.ARRAY_INDEX]
+        var region=[]
+        for n in range(0,ix.size(),3):
+            var q=pos[ix[n]]
+            if q.z>.025 and q.y>eye.y-.022 and q.y<eye.y+.087:
+                region.append([ix[n],ix[n+1],ix[n+2]])
+        brow_surfaces[lod]=region
+    var vs=PackedVector3Array()
+    var tri=PackedInt32Array()
+    var colors=PackedColorArray()
+    for side in [-1,1]:
+        var brow_start=vs.size()
+        for j in 17:
+            var t=j/16.
+            var arch=.0038*sin(t*PI)-.0035*t*t
+            var half_width=.00025+.0037*pow(maxf(0.,sin(t*PI)),.47)*(1.-.61*t)
+            for row in [-1,0,1]:
+                var x=side*(eye.x-.022+.046*t)
+                var y=eye.y+.033+.007*val("Brow")+arch+row*half_width
+                var ray=Vector3(x,y,.27)
+                var best=-1.
+                for ids in brow_surfaces[lod]:
+                    var u=pos[ids[0]]
+                    if absf(u.x-x)>.043 or absf(u.y-y)>.038:continue
+                    var point=Geometry3D.ray_intersects_triangle(ray,Vector3.FORWARD,u,pos[ids[1]],pos[ids[2]])
+                    if point!=null:best=maxf(best,point.z)
+                if best<0:
+                    push_error("Brow lost its surface")
+                    return null
+                vs.append(Vector3(x,y,best+.0009+.00045*(1-abs(row)))-rest.Head)
+                colors.append(Color("593729").lerp(Color("321e1a"),.8*t))
+            if j>0:
+                for row in 2:
+                    var v=brow_start+3*j+row
+                    tri.append_array(PackedInt32Array([v-3,v,v+1,v-3,v+1,v-2]))
+    var data=[]
+    data.resize(Mesh.ARRAY_MAX)
+    data[0]=vs
+    data[Mesh.ARRAY_COLOR]=colors
+    data[Mesh.ARRAY_INDEX]=tri
+    var mesh=ArrayMesh.new()
+    mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,data)
+    return mesh
+func fit_face():
+    if sex=="Growth":return
+    var shape=[val("Brow"),val("Lid"),val("Nose"),val("Cheek"),val("Age")]
+    if shape==brow_key:return
+    brow_key=shape
+    for i in 2:brow_meshes[i]=fit_brows(i)
 func set_layer(i):
     layer=i
     for j in meshes.size():meshes[j].visible=(j==int(far_view) if i==0 else j>=2 and j<=i+1)
     face_root.visible=i==0
     body=meshes[int(far_view)]
+    if sex!="Growth":brows.mesh=brow_meshes[int(far_view)]
 func val(k):return float(options.get(k,0))
 func update_body(values):
     options=values.duplicate()
@@ -178,6 +238,7 @@ func update_body(values):
         meshes[i].mesh=am
     if sex=='Growth':
         for i in 2:meshes[i].material_override=material('87afbd')
+    fit_face()
     if not special:update_tissues()
     set_layer(layer)
 func pivot(n):
@@ -277,7 +338,6 @@ func pose(walk,bend,up,twist,close,blink,jaw,turn,wrist=null,reaching=0.0):
     for eye in eyes:
         eye.scale.y=.032*maxf(.03,1-blink)
         eye.visible=blink<.91
-    for b in brows:b.position.y=vec(meta.eye).y-rest.Head.y+.029+.006*val("Brow")
     cavity.scale.y=.001+.008*jaw
     cavity.visible=jaw>.1
     if sex!="Growth":
@@ -390,6 +450,8 @@ void vertex(){
 void fragment(){
     vec4 tex=texture(fibers,UV);
     ALBEDO=tex.rgb*COLOR.rgb;
+    ROUGHNESS=.52;
+    SPECULAR=.42;
     ALPHA=tex.a;
     COVERAGE
 }
@@ -402,8 +464,8 @@ void light(){
     float fine=exp(-55.*(t-.065)*(t-.065));
     float scatter=sqrt(max(.0,1.-pow(abs(dot(T,LIGHT)),2.)));
     vec3 energy=LIGHT_COLOR*ATTENUATION/PI;
-    DIFFUSE_LIGHT+=energy*(.66*facing+.19*scatter);
-    SPECULAR_LIGHT+=energy*(.27+.73*facing)*(vec3(.38,.34,.30)*fine+ALBEDO*broad*.47);
+    DIFFUSE_LIGHT+=energy*(.57*facing+.18*scatter);
+    SPECULAR_LIGHT+=energy*(.20+.80*facing)*(vec3(.50,.42,.37)*fine+ALBEDO*broad*.62);
 }
 """.replace("COVERAGE",coverage)
     var mat=ShaderMaterial.new()
@@ -431,6 +493,8 @@ func hair_mesh(style,low):
         var strand=Color("634031").lerp(Color("c58251"),rng.randf()*.68)
         var width=(.007 if i<112 else rng.randf_range(.0035,.0088))*(1.32 if low else 1.)
         if i>=112 and i%9==0:width*=.39
+        if i>=112 and i<184:width*=.52
+        if i<112:width*=.82
         var last_dir=Vector3.ZERO
         var step=2 if low else 1
         for j in range(0,17,step):
@@ -509,7 +573,7 @@ func undercoat(style,low):
         var norms=PackedVector3Array()
         var tri=PackedInt32Array()
         var center=Vector3(0,meta.eye[1]+.017,.014)
-        var rings=15
+        var rings=14
         var apex=Vector3.ZERO
         for i in 112:
             for j in rings:
