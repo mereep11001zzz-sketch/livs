@@ -42,8 +42,8 @@ func layout():
     room.cam.look_at(center)
     room.cam.size=.624*room.zoom
     room.cam.h_offset=room.cam.size*134/648
-    room.active.text="SHOULDER    /    "+a.sex+"     ·     "+str(int(a.far_view))
-    room.status.text="M   Edges       S   Return"
+    room.active.text="%s    /    LEFT ARM    %4.1f°"%[a.sex,lift_deg]
+    room.status.text="LOD %d    M  Edges    S  Return"%int(a.far_view)
     room.action.text="L  Layer      N  LOD      R  Raise" if not room.grasp else "K  Carry       G  Release"
     var lod=int(a.far_view)
     if not a.test_edges.has(lod):a.strain()
@@ -72,8 +72,6 @@ func _draw():
         var color=WARM if seg[2]>1.15 else COOL if seg[2]<.85 else MINT
         draw_line(seg[0],seg[1],Color(color,.83),1.35,true)
     if values.is_empty():return
-    draw_rect(Rect2(20,45,206,35),PAPER)
-    ink(32,68,"LEFT ARM    /    %5.1f°"%lift_deg,16,MINT)
     draw_rect(Rect2(20,457,293,171),PAPER)
     draw_rect(Rect2(20,457,3,171),MINT)
     ink(36,481,"AXILLA    /    EDGE LENGTH",14,MINT)
