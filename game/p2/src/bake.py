@@ -43,6 +43,8 @@ def emit(o,small=False):
    # forefoot detail from the shoulders and hips of the reduced cage.
    if 'Toe1L' in names:
     mod.ratio={'M':.58867151,'F':.63495278,'MX':.58398944,'FX':.63291073}[sex+('X' if alt else '')]
+   if 'WrapL' in names:
+    mod.ratio={'M':.60738850,'F':.68126541,'MX':.60163248,'FX':.67838085}[sex+('X' if alt else '')]
    # Preserve topology of the contact hand while decimating the rest.
    proxy.data=src.copy()
    for g in o.vertex_groups:proxy.vertex_groups.new(name=g.name)
@@ -57,6 +59,11 @@ def emit(o,small=False):
     # triangle across an MTP joint can cut the moving support pad.
     if 'Toe1L' in names and h<.079 and -y>.041:return True
     if sex=="M" and "Toe1L" in names and .071<h<.135 and x<.081 and -.012<y<.048:return True
+    # Protect the flexion crease against long bridges across the joint.
+    if 'WrapL' in names:
+     dy=h-arm.data.bones['ShinL'].head_local.z
+     if sex=='F' and -.108<dy<.105:return True
+     if sex=='M' and abs(dy)<.068 and -.038<y<.04:return True
     if not alt and x>shoulder.x-.052 and shoulder.z-.23<h<shoulder.z+.06:return True
     if sex=="M":return x<.194 and -.14<h-z<.185 and y<.036
     if abs(x-shoulder.x)<.063 and -.13<h-shoulder.z<.055:return True
@@ -205,7 +212,7 @@ for sex in ('M' if growth else 'MF'):
     names.append(helper)
     for changes in offsets.values():
      if parent in changes:changes[helper]=changes[parent]
-  meta(dict(**({"foot_paths":json.loads(arm["foot_paths"])} if "foot_paths" in arm else {}),**({"arm_paths":json.loads(arm["arm_paths"]),"arm_bindings":json.loads(arm["arm_bindings"])} if "arm_paths" in arm else {}),segments=offsets,bones=bones,pinch=extra,face=face,eye=coord(arm['eye']),crown=coord(arm['crown'])))
+  meta(dict(**({"knee":json.loads(arm["knee"])} if "knee" in arm else {}),**({"foot_paths":json.loads(arm["foot_paths"])} if "foot_paths" in arm else {}),**({"arm_paths":json.loads(arm["arm_paths"]),"arm_bindings":json.loads(arm["arm_bindings"])} if "arm_paths" in arm else {}),segments=offsets,bones=bones,pinch=extra,face=face,eye=coord(arm['eye']),crown=coord(arm['crown'])))
   for small in [False,True]:emit(bpy.data.objects['Skin'+sex],small)
   if alt:continue
   for name in ['Structure','Muscle','Support']:emit(bpy.data.objects[name+sex])

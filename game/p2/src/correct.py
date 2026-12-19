@@ -38,7 +38,7 @@ def compute(meta,rest,bone,w,faces,bend=False):
   if n[:-1]=='Arm':alpha=.95
   if n[:-1]=='Clavicle':alpha=.19
   if n[-1:]=='R':alpha=-alpha
-  if bend:alpha={"Thigh":-.78,"Shin":1.48,"Foot":-.70}.get(n[:-1],.27 if n=="Spine" else 0.)
+  if bend:alpha={"Thigh":-.78,"Shin":1.48,"Wrap":.74,"Patella":.9768,"Foot":-.70}.get(n[:-1],.27 if n=="Spine" else 0.)
   rot_i=rotation(alpha)
   if bend:rot_i=rot_i[np.ix_([2,0,1],[2,0,1])]
   if p:
@@ -144,6 +144,15 @@ def fix(path):
    send(mask.astype('<i').tobytes());send(normals[k][mask].astype('<f').tobytes())
   for bend in [False,True]:
    result=compute(meta,pos,bone,w,faces,bend)
+   if bend and "knee" in meta:
+    from knee_form import sleeve,smooth
+    pivot=next(np.array(q)for n,_,q in meta['bones']if n=='ShinL')
+    coverage,_=sleeve((pos-pivot)*1000)
+    result*=1.-coverage[:,None]
+    # Restore prepatellar volume lost in linear bending. Keep the posterior
+    # crease, the sides of the calf and the proximal thigh independent.
+    y,z=((pos-pivot)*1000).T[1:]
+    result[:,2]+=.006*smooth(-105,-46,y)*smooth(52,8,y)*smooth(-2,25,z)
    idx=np.flatnonzero(np.linalg.norm(result,axis=1)>1.e-6)
    send(idx.astype('<i').tobytes());send(result[idx].astype('<f').tobytes())
  out.write(src.read())

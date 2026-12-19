@@ -1,6 +1,7 @@
 extends Node3D
 
 var toes=preload("res://toe_roll.gd").new()
+const KneeTrack=preload("res://knee_track.gd")
 var rig=Skeleton3D.new()
 var meshes=[]
 var meta
@@ -500,6 +501,8 @@ func pose(walk,bend,up,twist,close,blink,jaw,turn,wrist=null,reaching=0.0,cleara
     if rest.has("Toe1L") and (toes.lift>0. or toes.curl>0.):
         for d in [1,-1]:toes.joints(self,"L" if d==1 else "R",d,0.)
     if stepper!=null and wrist==null:stepper.apply(self,bend)
+    if meta.has("knee"):
+        for side in ["L","R"]:KneeTrack.solve(self,side,1 if side=="L" else -1)
     pressure=0.
     elbow_amount=Vector2.ZERO
     if wrist!=null:
@@ -1217,31 +1220,35 @@ func hand_detail(enabled):
 # normalized blend shapes. Each layer references the same rest coordinates.
 var sole_nodes={}
 var sole_sources={}
-var ankle_cut
-func cross_section():
-    if ankle_cut==null:
-        ankle_cut=ShaderMaterial.new()
-        ankle_cut.shader=Shader.new()
-        ankle_cut.shader.code="""
+var cut_materials={}
+func cross_section(mode,k):
+    var id=mode+str(k)
+    if not cut_materials.has(id):
+        var cut=ShaderMaterial.new()
+        cut.shader=Shader.new()
+        var clip="abs(COLOR.a - 0.5) > 0.28" if mode=="knee" else "COLOR.a > 0.5"
+        cut.shader.code="""
 shader_type spatial;
 uniform vec4 tint : source_color;
 void fragment(){
-    if (COLOR.a > 0.5) discard;
+    if (%s) discard;
     ALBEDO=tint.rgb*COLOR.rgb;
     ROUGHNESS=0.77;
 }
-"""
-    ankle_cut.set_shader_parameter("tint",body.material_override.albedo_color)
-    return ankle_cut
-func sole_detail(enabled):
+"""%clip
+        cut_materials[id]=cut
+    cut_materials[id].set_shader_parameter("tint",meshes[k].material_override.albedo_color)
+    return cut_materials[id]
+var detail_mode=""
+func leg_detail(enabled):
     if DisplayServer.get_name()=="headless":return
-    if not enabled:
-        if not sole_nodes.is_empty():
-            for node in sole_nodes.values():node.queue_free()
-            sole_nodes.clear()
-            sole_sources.clear()
-            set_layer(layer)
-        return
+    if detail_mode!=enabled:
+        for node in sole_nodes.values():node.queue_free()
+        sole_nodes.clear()
+        sole_sources.clear()
+        detail_mode=enabled
+        set_layer(layer)
+    if enabled=="":return
     for node in sole_nodes.values():node.hide()
     for m in meshes:m.hide()
     face_root.hide()
@@ -1260,7 +1267,25 @@ func sole_detail(enabled):
             var ref=library[sex][k+1][0][0]
             var domain=PackedByteArray()
             domain.resize(ref.size())
-            if k<2:
+            if enabled=="knee":
+                var colors=ar[Mesh.ARRAY_COLOR].duplicate() if k<2 else PackedColorArray()
+                if k>=2:
+                    colors.resize(ref.size())
+                    colors.fill(Color.WHITE)
+                    if k==3:
+                        var lo=int(meta.knee.bellies.L)
+                        for j in range(lo,lo+70):domain[j]=1
+                    for path in meta.knee[["Structure","Muscle"][k-2]]:
+                        if path[1]!="L":continue
+                        for j in range(int(path[2]),int(path[3])):
+                            domain[j]=1
+                            if path[0]=="Cap":colors[j]=Color("ffc478")
+                for j in ref.size():
+                    var dy=ref[j].y-standard.ShinL.y
+                    if k<2:domain[j]=int(ref[j].x>0. and absf(dy)<.25)
+                    colors[j].a=clampf(.5+dy/.5,0.,1.)
+                ar[Mesh.ARRAY_COLOR]=colors
+            elif k<2:
                 # Interpolate the ankle cut inside triangles, including the
                 # sparse lateral edges of the low-resolution cage.
                 var colors=ar[Mesh.ARRAY_COLOR].duplicate()
@@ -1283,6 +1308,6 @@ func sole_detail(enabled):
             section.mesh=focused
             sole_sources[k]=src.mesh
         section.skin=src.skin
-        section.material_override=cross_section() if k<2 else src.material_override
+        section.material_override=cross_section(enabled,k) if k<2 or enabled=="knee" else src.material_override
         for j in src.mesh.get_blend_shape_count():section.set_blend_shape_value(j,src.get_blend_shape_value(j))
         section.show()

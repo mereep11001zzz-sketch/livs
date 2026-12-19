@@ -1,7 +1,7 @@
 extends Node3D
 
 const Actor=preload("res://actor.gd")
-const BUILD="P2.37"
+const BUILD="P2.38"
 const VIEWS=["FRONT","PROFILE","BACK","3/4","FACE","HAND","FEET","EAR","GRIP","CROWN","TORSO"]
 const LAYERS=["Surface","Bone","Muscle","Support"]
 var people=[]
@@ -10,6 +10,9 @@ var digit_test=preload("res://digit_run.gd").new()
 var digit_selection=0
 var toe_action=0
 var cadence=0
+var knee_test=preload("res://knee_run.gd").new()
+var patella=preload("res://knee_panel.gd").new()
+var bend_hold=-1.
 var foot_test=preload("res://foot_run.gd").new()
 var plantar=preload("res://foot_panel.gd").new()
 var fingers=preload("res://digit_panel.gd").new()
@@ -101,6 +104,12 @@ func _ready():
     plantar.mouse_filter=Control.MOUSE_FILTER_IGNORE
     plantar.hide()
     ui.add_child(plantar)
+    patella.room=self
+    patella.position=motion.position
+    patella.size=motion.size
+    patella.mouse_filter=Control.MOUSE_FILTER_IGNORE
+    patella.hide()
+    ui.add_child(patella)
     fingers.room=self
     fingers.position=motion.position
     fingers.size=motion.size
@@ -171,7 +180,7 @@ func build_panel():
             y+=3
         label(906,y,line,14 if not heading else 13,"76dfc5" if heading else "d3e0ea")
         y+=25
-    label(906,519,"1 Hand  2 Foot  3 Gait  4 Curl  5 Sole",13,"75ebca")
+    label(906,519,"1 Hand  2 Foot  3 Gait  4 Curl  5 Sole  7 Knee",11,"75ebca")
     editor=label(906,542,"",15,"ffca83")
     action=label(906,619,"",14)
     for i in 2:labels.append(label(100+i*420,605,"",14,"b2cedb"))
@@ -200,7 +209,12 @@ func layout():
                 focal=actor.to_global(actor.pivot("ForeL").origin)
     elif view<4 or view==10 or view==6:focal.z=walk_time
     bounce.visible=plantar.visible
-    grid.visible=not plantar.visible
+    grid.visible=not plantar.visible and not patella.visible
+    if patella.visible:
+        angle=[PI*.5,.85,0.][patella.angle_id]+orbit
+        span=.54*zoom
+        focal=Vector3(0,.52,0)
+        patella.queue_redraw()
     if plantar.visible:
         angle=[-1.28,.29,1.16][plantar.angle_id]+orbit
         span=[.46,.39,.46][plantar.angle_id]*zoom
@@ -212,7 +226,7 @@ func layout():
         var a=people[i]
         a.visible=pair or i==who
         if not fingers.visible:a.hand_detail(false)
-        a.sole_detail(plantar.visible)
+        a.leg_detail("knee" if patella.visible else "sole" if plantar.visible else "")
         if fingers.visible:a.hand_detail(true)
         a.position.x=0;a.position.z=.08 if grasp else walk_time
         var center=Vector3.ZERO
@@ -229,15 +243,17 @@ func layout():
             var shift=Vector3(-ankle.x-.018,0,-ankle.z-.064)
             a.position+=shift
             plantar.origin[i]=shift
+        if patella.visible:a.position+=focal-a.to_global(a.pivot("ShinL").origin)
         if pair:a.position+=axis*span*(i-.5)*(.66 if view==4 else .618)
-        labels[i].visible=a.visible and (view<4 or plantar.visible) and not markers.visible
+        labels[i].visible=a.visible and (view<4 or plantar.visible or patella.visible) and not markers.visible
         labels[i].position.x=(164+400*i) if pair else 353
-        labels[i].text=("M" if i==0 else ("Growth" if adult else "F"))+"    /    "+LAYERS[layer]+("    LOD 1" if a.far_view else "    LOD 0")
+        labels[i].text=("M" if i==0 else ("Growth" if adult else "F"))+"    /    "+("Extensor" if layer==2 and patella.visible else LAYERS[layer])+("    LOD 1" if a.far_view else "    LOD 0")
     cam.position=focal+Vector3(sin(angle),.035 if view!=6 else .36,cos(angle))*3.1
     if view==9:cam.position=focal+Vector3(sin(angle)*.22,1.,cos(angle)*.22)*3.1
     if plantar.visible:
         var pitch=[.09,-1.52,.81][plantar.angle_id]
         cam.position=focal+Vector3(sin(angle)*cos(pitch),sin(pitch),cos(angle)*cos(pitch))*3.1
+    if patella.visible:cam.position.y=focal.y
     cam.look_at(focal)
     cam.size=span
     cam.h_offset=span*134/648
@@ -257,13 +273,39 @@ func layout():
         action.text="Z  "+mode+"     F  Bones"
         if joint.enabled:joint.layout(self)
         return
+    if patella.visible:
+        active.text="KNEE    /    "+people[who].sex+"    •    LOD "+str(int(people[who].far_view))
+        status.text=["Skin","Bone","Extensor"][layer]+"    /    %.2fx"%(1/zoom)
+        action.text="C   Squat      ,   .   Step     7   Exit"
+        return
     if view==6 and people[who].measure_feet:
         var h=people[who].region_height
         action.text="L   Heel %.1f    Ball %.1f mm"%[h[2]*1000,h[3]*1000]
         return
     action.text="Sole   %+.1f    %+.1f mm"%[people[who].support[0]*1000,people[who].support[1]*1000]
 func command(k):
-    if plantar.visible and k==KEY_6:
+    if patella.visible:
+        if k in [KEY_COMMA,KEY_PERIOD]:
+            bend_hold=clampf(blend.get(KEY_C,0.)+(.1 if k==KEY_PERIOD else -.1),0.,1.)
+            modes[KEY_C]=bend_hold>.5
+            return
+        if k==KEY_C:bend_hold=-1.
+        if k==KEY_L:
+            layer=(layer+1)%3
+            for a in people:a.set_layer(layer)
+            return
+        if k==KEY_T:
+            patella.angle_id=(patella.angle_id+1)%3
+            zoom=1.;orbit=0.
+            return
+        if k in [KEY_1,KEY_2,KEY_3,KEY_4,KEY_5,KEY_7,KEY_A,KEY_G,KEY_Z,KEY_D,KEY_O,KEY_F,KEY_M,KEY_X,KEY_S,KEY_F11] or (k>=KEY_F1 and k<=KEY_F9):
+            patella.hide()
+            bend_hold=-1.;cadence=0
+            layer=0;view=0;orbit=0.;zoom=1.
+            for a in people:a.set_layer(0)
+            note="Controls"
+            if k==KEY_7:return
+    if (plantar.visible or patella.visible) and k==KEY_6:
         cadence=(cadence+1)%3
         return
     if plantar.visible and k in [KEY_LEFT,KEY_RIGHT,KEY_UP,KEY_DOWN]:
@@ -280,14 +322,14 @@ func command(k):
         plantar.angle_id=(plantar.angle_id+1)%3
         zoom=1.;orbit=0.
         return
-    if plantar.visible and (k in [KEY_1,KEY_2,KEY_3,KEY_4,KEY_5,KEY_A,KEY_G,KEY_Z,KEY_D,KEY_O,KEY_F,KEY_M,KEY_X,KEY_S,KEY_F11] or (k>=KEY_F1 and k<=KEY_F9)):
+    if plantar.visible and (k in [KEY_1,KEY_2,KEY_3,KEY_4,KEY_5,KEY_7,KEY_A,KEY_G,KEY_Z,KEY_D,KEY_O,KEY_F,KEY_M,KEY_X,KEY_S,KEY_F11] or (k>=KEY_F1 and k<=KEY_F9)):
         plantar.hide()
         clear_toes()
         layer=0
         for a in people:a.set_layer(0)
         note="Controls"
         if k==KEY_5:return
-    if k==KEY_5 and not adult and not grasp:
+    if k in [KEY_5,KEY_7] and not adult and not grasp:
         if people[0].special or people[1].special:
             note="X   /   Return to base"
             return
@@ -300,6 +342,12 @@ func command(k):
         view=6;orbit=0.;zoom=1.
         layer=0
         for a in people:a.set_layer(0)
+        if k==KEY_7:
+            param=controls.find("Femur")
+            note="Left knee   /   Drag to orbit"
+            patella.angle_id=0
+            patella.show()
+            return
         param=controls.find("FootWidth")
         note="Left foot   /   skin distances"
         plantar.angle_id=0
@@ -473,6 +521,7 @@ func _process(dt):
     blink=maxf(0,blink-dt)
     for k in [KEY_W,KEY_C,KEY_R,KEY_T,KEY_H,KEY_J,KEY_Q]:
         blend[k]=move_toward(float(blend.get(k,0)),float(modes.get(k,false)),dt*(2. if k==KEY_H else 3.))
+    if bend_hold>=0.:blend[KEY_C]=bend_hold
     if curl_hold>=0.:blend[KEY_H]=curl_hold
     if cadence!=2:stride.tick(dt*(.25 if cadence==1 else 1.),modes.get(KEY_W,false),adult!=null)
     walk_time=stride.travel
@@ -585,6 +634,8 @@ func clear_toes():
 
 func neutral():
     clear_toes()
+    bend_hold=-1.
+    patella.hide()
     plantar.hide()
     fingers.hide()
     curl_hold=-1.
@@ -768,6 +819,12 @@ func record(stage,n):
                         largest=maxf(largest,rad_to_deg(toes.rig.get_bone_pose_rotation(k).angle_to(Quaternion.IDENTITY)))
                 models[j].max_toe=largest
         if capture=="gait":gait_test.save(people,stride,folder.path_join("%04d.surface"%rig_frame),event)
+        if capture=="restore":
+            for j in 2:
+                if people[j].meta.has("knee"):
+                    models[j].angles=[]
+                    for side in ["L","R"]:models[j].angles.append(preload("res://knee_track.gd").measure(people[j],side))
+        if capture=="knee":knee_test.capture(self,event)
         if capture=="foot":foot_test.capture(self,event)
         if capture=="digits":digit_test.capture(self,event)
         if capture=="extremities":distal.capture(self,event)
@@ -875,6 +932,7 @@ func groom_suite():
 func run_suite():
     await get_tree().process_frame
     if capture=="gait":await gait_test.sample(self)
+    elif capture=="knee":await knee_test.sample(self)
     elif capture=="foot":await foot_test.sample(self)
     elif capture=="digits":await digit_test.sample(self)
     elif capture=="extremities":await distal.sample(self)
