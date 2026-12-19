@@ -42,7 +42,7 @@ def emit(o,small=False):
  bones=[];weights=[]
  for k in mapping:
   gs=sorted([(g.weight,groups[g.group]) for g in src.vertices[int(k)].groups],reverse=True)[:4]
-  if o.name.startswith('Skin'):
+  if not growth and o.name.startswith('Skin'):
    if k in pinch:gs=pinch[k]
    point=src.vertices[int(k)].co
    if point.z<.60:
