@@ -17,7 +17,7 @@ cb = c.WINFUNCTYPE(w.BOOL,w.HWND,w.LPARAM)
 dest = a.out.resolve()
 dest.mkdir(parents=True,exist_ok=False)
 link_before = hashlib.sha256(a.link.read_bytes()).hexdigest()
-if a.suite not in ('full','restore','bench','probe','pinch','groom','face','volume','thorax','measure','wrist','arm','joint'):raise ValueError('suite')
+if a.suite not in ('full','restore','bench','probe','pinch','groom','face','volume','thorax','measure','wrist','arm','joint','shoulder'):raise ValueError('suite')
 os.environ.pop("LIVS_P0_PROBE",None)
 os.environ["LIVS_P2_CAPTURE"]=str(dest)
 os.environ["LIVS_P2_SUITE"]=a.suite

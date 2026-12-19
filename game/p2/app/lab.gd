@@ -1,7 +1,7 @@
 extends Node3D
 
 const Actor=preload("res://actor.gd")
-const BUILD="P2.25"
+const BUILD="P2.26"
 const VIEWS=["FRONT","PROFILE","BACK","3/4","FACE","HAND","FEET","EAR","GRIP","CROWN","TORSO"]
 const LAYERS=["Surface","Bone","Muscle","Support"]
 var people=[]
@@ -20,6 +20,7 @@ var arm_view=false
 var elbow_view=false
 var chart=preload("res://section.gd").new()
 var joint=preload("res://joint.gd").new()
+var shoulder=preload("res://shoulder.gd").new()
 var room_title
 var status
 var active
@@ -80,6 +81,11 @@ func _ready():
     chart.hide()
     chart.mouse_filter=Control.MOUSE_FILTER_IGNORE
     ui.add_child(chart)
+    shoulder.size=Vector2(884,648)
+    shoulder.clip_contents=true
+    shoulder.mouse_filter=Control.MOUSE_FILTER_IGNORE
+    shoulder.hide()
+    ui.add_child(shoulder)
     init_test()
 func block(d,pos,c):
     var m=MeshInstance3D.new()
@@ -120,7 +126,7 @@ func build_panel():
     active=label(906,23,"",19,"75ebca")
     status=label(906,59,"",14)
     var y=108
-    for line in ["01    CAMERA    D  Torso  F  Arm","F2–5    Front · Side · Back · 3/4","F6–9 Face Hand Feet Ear   O Top","Drag R  Orbit     Wheel  Zoom","Space   Reset       V   Pair / Solo","02    FORM    M Joints    Z Slice","L  Layer   N  LOD   A  Growth","[  ]   Parameter       −  +   Edit","0 Reset   Y Hair   U Alpha   P Style","03    MOTION            E    Arm","W   Walk      C   Squat     R   Raise","T   Twist      H   Fist       Q   Turn","B   Blink      J   Jaw        G   Grasp","K Carry   I Slip   F1 Grip   X Limb","04    PROFILE","F10   Save    F11   Load    Esc   Exit"]:
+    for line in ["01    CAMERA    D  Torso  F  Arm","F2–5    Front · Side · Back · 3/4","F6–9 Face Hand Feet Ear   O Top","Drag R  Orbit     Wheel  Zoom","Space   Reset       V   Pair / Solo","02    FORM    M Joints    Z Slice","L  Layer   N  LOD   A  Growth","[  ]   Parameter       −  +   Edit","0 Reset   Y Hair   U Alpha   P Style","03    MOTION    S  Shoulder","W   Walk      C   Squat     R   Raise","T   Twist      H   Fist       Q   Turn","B   Blink      J   Jaw        G   Grasp","K Carry   I Slip   F1 Grip   X Limb","04    PROFILE","F10   Save    F11   Load    Esc   Exit"]:
         var heading=line.begins_with("0") and line[1]!=" "
         if heading:
             box_ui(906,y-5,222,1,"345062")
@@ -192,6 +198,18 @@ func layout():
         return
     action.text="Sole   %+.1f    %+.1f mm"%[people[who].support[0]*1000,people[who].support[1]*1000]
 func command(k):
+    if k==KEY_S and not adult and not people[0].special and not people[1].special:
+        if shoulder.visible:shoulder.hide()
+        else:
+            joint.close(self)
+            shoulder.start(self)
+        return
+    if shoulder.visible:
+        if k==KEY_M:
+            shoulder.edges=not shoulder.edges
+            return
+        if k in [KEY_F1,KEY_F2,KEY_F3,KEY_F4,KEY_F5,KEY_F6,KEY_F7,KEY_F8,KEY_F9,KEY_F,KEY_Z,KEY_A,KEY_D,KEY_X,KEY_G,KEY_E,KEY_F11,KEY_O]:shoulder.hide()
+        if k in [KEY_TAB,KEY_N]:shoulder.series.clear()
     if joint.enabled and k==KEY_L:
         joint.tissue(self)
         return
@@ -302,6 +320,7 @@ func _process(dt):
         grip_step(dt)
         people[who].facial_pose(sin(PI*blink/.46),blend[KEY_J])
     layout()
+    if shoulder.visible:shoulder.layout()
     if folder!="" and not announced:
         announced=true
         emit({"event":"draw","build":BUILD,"config":config(),"pid":OS.get_process_id()})
@@ -386,6 +405,7 @@ func save_profile(x):
     if DirAccess.rename_absolute(profile+".next",profile)!=OK:return false
     return true
 func neutral():
+    shoulder.hide()
     joint.close(self)
     elbow_view=false
     arm_view=false
@@ -558,6 +578,7 @@ func record(stage,n):
             for j in 2:
                 if people[j].visible and people[j].sex!="Growth":
                     models[j].expression=people[j].expression.capture(people[j])
+        if capture=="shoulder" and shoulder.visible:shoulder.capture(event)
         if capture=="joint":preload("res://joint.gd").snapshot(self,event)
         if capture=="arm" and i==n-1:preload("res://arm_run.gd").capture(self,event)
         if capture=="thorax":
@@ -643,7 +664,8 @@ func groom_suite():
         await record("brow-"+str(amount),5)
 func run_suite():
     await get_tree().process_frame
-    if capture=="joint":await preload("res://joint.gd").sample(self)
+    if capture=="shoulder":await preload("res://shoulder_run.gd").sample(self)
+    elif capture=="joint":await preload("res://joint.gd").sample(self)
     elif capture=="arm":await preload("res://arm_run.gd").sample(self)
     elif capture=="wrist":await preload("res://wrist.gd").sample(self)
     elif capture=="measure":await preload("res://measure_run.gd").sample(self)

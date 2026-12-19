@@ -13,10 +13,10 @@ func run():
             for lod in 2:
                 a.far_view=bool(lod)
                 a.set_layer(0)
-                for state in ["rest","stride","half","raise","twist","both","reach","hold","carry"]:
+                for state in ["rest","stride","reverse","half","raise","twist","both","reach","hold","carry"]:
                     a.position.z=.08
                     var up=1. if state in ["raise","both"] else (.5 if state=="half" else 0.)
-                    a.pose(1. if state=="stride" else 0.,0.,up,1. if state in ["twist","both"] else 0.,0.,0.,0.,0.)
+                    a.pose(1. if state=="stride" else (-1. if state=="reverse" else 0.),0.,up,1. if state in ["twist","both"] else 0.,0.,0.,0.,0.)
                     if state in ["reach","hold","carry"]:
                         a.move_hand(Vector3(.193,1.165,.397) if state=="carry" else Vector3(.255,1.07,.355),.6 if state=="reach" else 1.)
                     var fk=a.transforms()

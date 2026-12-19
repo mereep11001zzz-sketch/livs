@@ -303,11 +303,11 @@ func update_body(values):
             curtain_fit=clampf((.006+front*1.36)/.085,0.,1.)
         if sex!="Growth":
             pressure_key(i,ar,am,bs)
-            for pose_id in 2:
-                var name_key=["ElbowReach","ElbowCarry"][pose_id]
+            for pose_id in 4:
+                var name_key=["ElbowReach","ElbowCarry","WalkLeft","WalkRight"][pose_id]
                 var change=src[1][name_key]
                 var edit=verts.duplicate()
-                var cache=elbow_shape[i][pose_id]
+                var cache=elbow_shape[i][pose_id] if pose_id<2 else stride_shape[i][pose_id-2]
                 for j in change[0].size():
                     var id=change[0][j]
                     cache[id]=change[1][j]
@@ -333,6 +333,8 @@ func translate_joint(n,delta):
     var k=rig.find_bone(n)
     rig.set_bone_pose_position(k,rig.get_bone_rest(k).origin+delta)
 func resize_joint(n,v):rig.set_bone_pose_scale(rig.find_bone(n),v)
+var stride_shape=[[{},{}],[{},{}]]
+var gait=0.
 func deform(j,trans):
     var a=int(far_view)
     var v=orig[a][j]
@@ -341,6 +343,9 @@ func deform(j,trans):
     if lifted>0. and corr[a].has(j):v+=lifted*corr[a][j]
     if elbow_amount.x>0. and elbow_shape[a][0].has(j):v+=elbow_amount.x*elbow_shape[a][0][j]
     if elbow_amount.y>0. and elbow_shape[a][1].has(j):v+=elbow_amount.y*elbow_shape[a][1][j]
+    if gait!=0.:
+        var step_key=stride_shape[a][int(gait<0.)]
+        if step_key.has(j):v+=absf(gait)*step_key[j]
     if crouched>0. and knee[a].has(j):v+=crouched*knee[a][j]
     var out=Vector3.ZERO
     for k in range(4*j,4*j+4):out+=(trans[idx[a][k]]*v)*wts[a][k]
@@ -453,12 +458,19 @@ func pose(walk,bend,up,twist,close,blink,jaw,turn,wrist=null,reaching=0.0,cleara
         body.set_blend_shape_value(4,pressure)
         body.set_blend_shape_value(5,elbow_amount.x)
         body.set_blend_shape_value(6,elbow_amount.y)
-        if layer>=2 and sex=="F":
-            meshes[3].set_blend_shape_value(0,minf(1.,elbow_amount.x+elbow_amount.y))
+        gait=walk*(1.-up)
+        body.set_blend_shape_value(7,maxf(0.,gait))
+        body.set_blend_shape_value(8,maxf(0.,-gait))
+        if not special:
+            slide_weights=[up,maxf(0.,gait),maxf(0.,-gait),elbow_amount.x,elbow_amount.y,minf(1.,elbow_amount.x+elbow_amount.y)]
+            if layer>=2:
+                for k in slide_offsets.size():meshes[3].set_blend_shape_value(k,slide_weights[k])
         if layer==3 and not special:
             meshes[4].set_blend_shape_value(0,up)
             meshes[4].set_blend_shape_value(1,elbow_amount.x)
             meshes[4].set_blend_shape_value(2,elbow_amount.y)
+            meshes[4].set_blend_shape_value(3,maxf(0.,gait))
+            meshes[4].set_blend_shape_value(4,maxf(0.,-gait))
     follow(turn)
     face_root.transform=pivot("Head")
     if sex!="Growth":
@@ -479,23 +491,44 @@ func fibre_index(band):
 
 var support_offsets=[]
 var tendon_offsets=PackedVector3Array()
+const SLIDES=["SlideRaise","SlideStride","SlideReverse","SlideReach","SlideCarry"]
+var slide_offsets=[]
+var slide_weights=[0.,0.,0.,0.,0.,0.]
+func muscle_offset(j):
+    var q=Vector3.ZERO
+    for k in slide_offsets.size():
+        if slide_weights[k]!=0.:q+=slide_offsets[k][j]*slide_weights[k]
+    return q
 func flex_tendon(verts,mesh,ar):
-    # Slide the short head over brachialis as the left elbow flexes.
-    tendon_offsets.resize(verts.size())
-    for path in meta.arm_paths.Muscle:
-        if path[0]!="BicepsShort" or path[1]!="L":continue
-        for i in 3:
-            var shift=[Vector3(-.096,-.068,.16),Vector3(-.2875,-.0625,.675),Vector3.ZERO][i]*.001
-            for j in 16:tendon_offsets[int(path[3])+16*(11+i)+j]=shift
-    var bent=verts.duplicate()
-    for j in bent.size():bent[j]+=tendon_offsets[j]
-    var shape=[]
-    shape.resize(Mesh.ARRAY_MAX)
-    shape[0]=bent
-    shape[1]=ar[1]
+    # Offsets are part of MuscleM/F, authored in bind coordinates.
+    var fields=library[sex][4][1]
+    var shapes=[]
     mesh.blend_shape_mode=Mesh.BLEND_SHAPE_MODE_NORMALIZED
-    mesh.add_blend_shape("Flexion")
-    mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,ar,[shape])
+    if slide_offsets.is_empty():
+        for name in SLIDES:
+            var data=fields[name]
+            var shift=PackedVector3Array()
+            shift.resize(verts.size())
+            for j in data[0].size():shift[data[0][j]]=data[1][j]
+            slide_offsets.append(shift)
+        if sex=="F":
+            tendon_offsets.resize(verts.size())
+            for path in meta.arm_paths.Muscle:
+                if path[0]!="BicepsShort" or path[1]!="L":continue
+                for i in 2:
+                    var shift=[Vector3(-.096,-.068,.16),Vector3(-.2875,-.0625,.675)][i]*.001
+                    for j in 16:tendon_offsets[int(path[3])+16*(11+i)+j]=shift
+            slide_offsets.append(tendon_offsets)
+    for k in slide_offsets.size():
+        var bent=verts.duplicate()
+        for j in range(int(meta.arm_paths.Muscle[0][3]),verts.size()):bent[j]+=slide_offsets[k][j]
+        var shape=[]
+        shape.resize(Mesh.ARRAY_MAX)
+        shape[0]=bent
+        shape[1]=ar[1]
+        mesh.add_blend_shape(SLIDES[k] if k<5 else "Flexion")
+        shapes.append(shape)
+    mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,ar,shapes)
 func ensure_tissues():
     if special or not tissues_dirty:return
     tissues_dirty=false
@@ -526,7 +559,7 @@ func ensure_tissues():
             for j in edit[0].size():verts[edit[0][j]]+=edit[1][j]*amount
         ar[0]=verts
         var m=ArrayMesh.new()
-        if i==3 and sex=="F":flex_tendon(verts,m,ar)
+        if i==3:flex_tendon(verts,m,ar)
         elif i!=4:
             m.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,ar)
         else:
@@ -535,7 +568,7 @@ func ensure_tissues():
             var shapes=[]
             m.blend_shape_mode=Mesh.BLEND_SHAPE_MODE_NORMALIZED
             if support_offsets.is_empty():
-                for field in [corr[0],elbow_shape[0][0],elbow_shape[0][1]]:
+                for field in [corr[0],elbow_shape[0][0],elbow_shape[0][1],stride_shape[0][0],stride_shape[0][1]]:
                     var delta=PackedVector3Array()
                     delta.resize(verts.size())
                     for j in meta.arm_bindings.size():
@@ -544,14 +577,14 @@ func ensure_tissues():
                         for k in 3:offset+=field.get(int(binding[k]),Vector3.ZERO)*binding[k+3]
                         delta[start+j]=offset
                     support_offsets.append(delta)
-            for key in 3:
+            for key in 5:
                 var shape=[]
                 shape.resize(Mesh.ARRAY_MAX)
                 var buffer=verts.duplicate()
                 for j in range(start,buffer.size()):buffer[j]+=support_offsets[key][j]
                 shape[0]=buffer
                 shape[1]=ar[1]
-                m.add_blend_shape(["Lift","Reach","Carry"][key])
+                m.add_blend_shape(["Lift","Reach","Carry","WalkLeft","WalkRight"][key])
                 shapes.append(shape)
             m.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,ar,shapes)
         meshes[i].mesh=m

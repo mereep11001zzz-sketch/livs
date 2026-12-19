@@ -26,10 +26,9 @@ func run():
                         for j in pos.size():
                             if i<2:pos[j]=a.deform(j,fk)
                             else:
-                                if i==3 and tag=="F":
-                                    pos[j]+=a.tendon_offsets[j]*minf(1.,a.elbow_amount.x+a.elbow_amount.y)
+                                if i==3:pos[j]+=a.muscle_offset(j)
                                 if i==4:
-                                    pos[j]+=a.support_offsets[0][j]*a.lifted+a.support_offsets[1][j]*a.elbow_amount.x+a.support_offsets[2][j]*a.elbow_amount.y
+                                    pos[j]+=a.support_offsets[0][j]*a.lifted+a.support_offsets[1][j]*a.elbow_amount.x+a.support_offsets[2][j]*a.elbow_amount.y+a.support_offsets[3][j]*maxf(0.,a.gait)+a.support_offsets[4][j]*maxf(0.,-a.gait)
                                 var p=Vector3.ZERO
                                 for k in range(j*4,j*4+4):p+=(fk[a.idx[i][k]]*pos[j])*a.wts[i][k]
                                 pos[j]=p
