@@ -1,7 +1,7 @@
 extends Node3D
 
 const Actor=preload("res://actor.gd")
-const BUILD="P2.30"
+const BUILD="P2.31"
 const VIEWS=["FRONT","PROFILE","BACK","3/4","FACE","HAND","FEET","EAR","GRIP","CROWN","TORSO"]
 const LAYERS=["Surface","Bone","Muscle","Support"]
 var people=[]
@@ -346,7 +346,7 @@ func toggle_growth():
         growth.far_view=people[0].far_view
         growth.set_layer(0)
         note="Growth   /   A to return"
-var alpha=2
+var alpha=3
 var piece
 var home=Vector3(.255,1.07,.355)
 var half=Vector3(.016,.018,.0425)
@@ -365,7 +365,7 @@ var inputs=[]
 var armed=false
 func wardrobe():
     for i in 2:people[i].dress(hair_id[i],alpha)
-    note=["Bare","Crop","Long","Curl"][hair_id[who]]+"  /  "+["Cutout","Dither","Blend"][alpha]
+    note=["Bare","Crop","Long","Curl"][hair_id[who]]+"  /  "+["Cutout","Dither","Blend","Fringe"][alpha]
 func swap_limb(i):
     var old=people[i]
     var a=Actor.new()
@@ -385,7 +385,7 @@ func valid(x):
     for field in config():
         if not x.has(field):return false
     for f in ["view","alpha","selected","schema"]:
-        if not numeric(x[f],0,{"view":10,"alpha":2,"selected":1,"schema":3}[f]) or int(x[f])!=x[f]:return false
+        if not numeric(x[f],0,{"view":10,"alpha":3,"selected":1,"schema":3}[f]) or int(x[f])!=x[f]:return false
     if int(x.schema) not in [2,3] or typeof(x.pair)!=TYPE_BOOL or not numeric(x.zoom,.42,2.0) or not numeric(x.orbit,-10000,10000):return false
     for f in ["models","hair","special"]:
         if typeof(x[f])!=TYPE_ARRAY or x[f].size()!=2:return false
@@ -462,7 +462,7 @@ func extra(k):
             hair_id[who]=(hair_id[who]+1)%4
             wardrobe()
         KEY_U:
-            alpha=(alpha+1)%3
+            alpha=(alpha+1)%4
             wardrobe()
         KEY_F10:note="Saved" if save_profile(config()) else "Save rejected"
         KEY_F11:note="Restored" if restore() else "Load rejected"
@@ -633,7 +633,7 @@ func groom_suite():
                 await record("tips-"+tag+"-"+str(bearing),3)
             zoom=.86
             orbit=0.
-            for mode in 3:
+            for mode in 4:
                 for j in 16:
                     orbit=-.024+.003*j
                     await record("optic-"+tag+"-"+str(mode),1)
@@ -642,6 +642,7 @@ func groom_suite():
                 await record("reverse-"+tag+"-"+str(mode),2)
                 tap(KEY_U)
             orbit=0.
+            tap(KEY_U);tap(KEY_U);tap(KEY_U)
             for size in [-1,0,1]:
                 for i in 2:
                     tap(KEY_0)
@@ -661,6 +662,7 @@ func groom_suite():
                 tap(KEY_Q);tap(KEY_J)
                 await record(label_text,34)
             both(KEY_0)
+            tap(KEY_U)
             tap(KEY_N)
     both(KEY_Y)
     tap(KEY_F6)
@@ -818,7 +820,7 @@ func run_suite():
             if style==1:
                 tap(KEY_P);await record("simplified",7)
                 tap(KEY_P);await record("detailed",7)
-                for alpha_mode in 3:
+                for alpha_mode in 4:
                     tap(KEY_U)
                     await record("alpha-"+str(alpha),7)
                     for j in 12:
@@ -846,6 +848,8 @@ func run_suite():
         var bad=x.duplicate(true)
         bad.hair[0]=42
         var rejected=not save_profile(bad)
+        bad=x.duplicate(true);bad.alpha=4
+        rejected=rejected and not save_profile(bad)
         bad=x.duplicate(true);bad.models[0]["Height"]=8
         rejected=rejected and not save_profile(bad)
         emit({"event":"invalid","rejected":rejected,"unchanged":original==FileAccess.get_file_as_bytes(profile)})
@@ -864,10 +868,10 @@ func bench():
     cam.h_offset=0
     cam.position=Vector3(0,1,5)
     cam.look_at(Vector3(0,1,0))
-    for name in ["near","short","long","dither","blend","far-bare","far","same4","mixed4","outside4","edit1","rebind1"]:
+    for name in ["near","short","long","dither","blend","fringe","curl","far-curl","far-bare","far","same4","mixed4","outside4","edit1","rebind1","fringe4","curl4","curl8"]:
         status.text=name
-        var crowd=name in ["same4","mixed4","outside4","edit1","rebind1"]
-        var count=8 if name=="outside4" else 4 if crowd else 1
+        var crowd=name in ["same4","mixed4","outside4","edit1","rebind1","fringe4","curl4","curl8"]
+        var count=8 if name in ["outside4","curl8"] else 4 if crowd else 1
         cam.size=5.8 if name.begins_with("far") else 3.1 if crowd else 2.23
         var active_set=[]
         for a in batch:a.hide()
@@ -877,7 +881,9 @@ func bench():
             a.show()
             a.far_view=name.begins_with("far")
             a.update_body({"Biceps":j*.12,"Fat":-.09*j,"Shoulders":.09*j} if diverse else {})
-            a.dress(0 if name in ["near","far-bare"] else 1 if name=="short" else 2,1 if name=="dither" else 2 if name=="blend" else 0)
+            var style=0 if name in ["near","far-bare"] else 1 if name=="short" else 3 if name.contains("curl") else 2
+            var opacity=3 if style==3 or name.begins_with("fringe") else 1 if name=="dither" else 2 if name=="blend" else 0
+            a.dress(style,opacity)
             a.position.x=(j-1.5)*1.13 if crowd and j<4 else (34+j if j>=4 else 0)
             active_set.append(a)
         FileAccess.open(folder.path_join("stage.txt"),FileAccess.WRITE).store_string(name)

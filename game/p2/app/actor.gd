@@ -689,7 +689,12 @@ static func gloss(mode):
     rank=(rank+int(COLOR.r*809.))%64;
     ALPHA_SCISSOR_THRESHOLD=(float(rank)+.5)/64.;
 """
-    var coverage=["ALPHA_SCISSOR_THRESHOLD=0.37;",ordered,""][mode]
+    # Opaque locks write depth. Only the feathered margins blend against that depth.
+    var fringe="""
+    if(tex.a>=.25 || tex.a<=.015){discard;}
+    ALPHA=smoothstep(.015,.35,tex.a);
+"""
+    var coverage=["ALPHA_SCISSOR_THRESHOLD=0.37;",ordered,"","ALPHA_SCISSOR_THRESHOLD=.25;",fringe][mode]
     shader.code="""
 shader_type spatial;
 render_mode cull_disabled;
@@ -726,6 +731,7 @@ void light(){
     var mat=ShaderMaterial.new()
     mat.shader=shader
     mat.set_shader_parameter("fibers",fiber_texture())
+    if mode==3:mat.next_pass=gloss(4)
     optics[mode]=mat
     return mat
 func hair_mesh(style,low,reverse_order=false):

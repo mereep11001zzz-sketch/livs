@@ -15,7 +15,8 @@ for title,g in itertools.groupby(frames,key=lambda r:r['stage']):
  assert len(a)==16 and all(abs(r['config']['orbit']+.024-.003*j)<.00001 for j,r in enumerate(a))
  assert all(r['config']['alpha']==int(mode) and r['config']['hair']==[int(style)]*2 and r['config']['models']==[{},{}] for r in a)
  series[style,lod,mode]=a
-assert len(series)==18
+modes=sorted({k[2] for k in series})
+assert len(series)==6*len(modes) and modes[:3]==list("012")
 (out/'frames').mkdir(exist_ok=True)
 def extract(series):
  y=[];warm=[]
@@ -31,10 +32,10 @@ def extract(series):
  return np.array(y,np.int16),np.array(warm)
 with (out/'optics.csv').open('w',newline='') as f:
  w=csv.writer(f)
- w.writerow('style,lod,mode,first,last,avg_warm_pixels,mean_abs_d2,pct_over_24,vs_union_missing_pct,tip_band_pixels,reversed_mae,reversed_pct_over_12'.split(','))
+ w.writerow('style,lod,mode,first,last,avg_warm_pixels,mean_abs_d2,pct_over_24,vs_union_missing_pct,tip_band_pixels,reversed_mae,reversed_pct_over_12,absent_pct'.split(','))
  for style,lod in itertools.product('123','01'):
-  group=[extract(series[style,lod,i]) for i in '012']
-  region=np.logical_or.reduce([warm for y,warm in group])
+  group=[extract(series[style,lod,i]) for i in modes]
+  region=np.logical_or.reduce([warm for y,warm in group[:3]])
   for mode,(y,warm) in enumerate(group):
    import shutil
    for sample in [8]:
@@ -49,5 +50,5 @@ with (out/'optics.csv').open('w',newline='') as f:
    other_y,other_warm=extract([other])
    shutil.copyfile(root/('%04d.png'%other['n']),out/'frames'/('%04d.png'%other['n']))
    err=np.abs(y[8]-other_y[0])[region[8]|other_warm[0]]
-   w.writerow([style,lod,mode,r[0]['n'],r[-1]['n'],round(warm.sum()/16,1),round(d2.mean(),4),round(100*np.sum(d2>24)/count,4),round(100*(1-warm.sum()/region.sum()),4),round(warm[:,366:].sum()/16,2),round(err.mean(),4),round(100*np.mean(err>12),4)])
+   w.writerow([style,lod,mode,r[0]['n'],r[-1]['n'],round(warm.sum()/16,1),round(d2.mean(),4),round(100*np.sum(d2>24)/count,4),round(100*(1-warm.sum()/region.sum()),4),round(warm[:,366:].sum()/16,2),round(err.mean(),4),round(100*np.mean(err>12),4),round(100*np.sum(region & ~warm)/region.sum(),4)])
 (out/'png.sha256').write_text('\n'.join(sha)+'\n')
