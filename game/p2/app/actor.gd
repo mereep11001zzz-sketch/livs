@@ -256,9 +256,12 @@ func pose(walk,bend,up,twist,close,blink,jaw,turn,wrist=null,reaching=0.0):
             continue
         rotate_joint("Fore"+side,(rest["Hand"+side]-rest["Fore"+side]).normalized(),twist*d*1.3)
         if wrist!=null:continue
-        for j in 5:
-            rotate_joint("Digit"+str(j)+side,Vector3.BACK,d*close*(.46 if j==0 else -.77))
-            rotate_joint("Tip"+str(j)+side,Vector3.BACK,d*close*(.28 if j==0 else -.83))
+        var curl=.77 if sex.begins_with("M") else 1.08
+        rig.set_bone_pose_rotation(rig.find_bone("Digit0"+side),roll(-.71*d*close,-.30*close,-.25*d*close))
+        rotate_joint("Tip0"+side,Vector3.RIGHT,-.32*close)
+        for j in range(1,5):
+            rotate_joint("Digit"+str(j)+side,Vector3.BACK,-d*close*curl)
+            rotate_joint("Tip"+str(j)+side,Vector3.BACK,-d*close*(curl+.06))
     pressure=0.
     if wrist!=null:
         reach(wrist,reaching)

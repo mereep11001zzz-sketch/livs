@@ -1,4 +1,4 @@
-"""P2.09. L-hand opposition. Units mm relative to wrist, Godot convention.
+"""P2.09. Bilateral curl and L-hand opposition. Units mm relative to wrist, Godot convention.
 This module is used on the evaluated skin, before writing either LOD.
 """
 import numpy as np
@@ -42,23 +42,24 @@ def digit_weights(s,p,tri,thumb,ff):
  ind=np.where(h)[0]; pi=np.full(len(p),-1);pi[ind]=np.arange(len(ind))
  neighbors=tri[h[tri].all(axis=1)]
  edges=pi[np.vstack((neighbors[:,[0,1]],neighbors[:,[1,2]],neighbors[:,[2,0]]))]
- w=np.zeros((len(p),4))
+ w=np.zeros((len(p),10))
  w[thumb,0]=smooth((-y[thumb]-(33 if male else 22))/(32 if male else 26))
  w[thumb,1]=smooth((-y[thumb]-(65 if male else 49))/(22 if male else 17))
- w[ff[0],2]=1
- w[ff[0],3]=smooth((-y[ff[0]]-(147 if male else 107))/(21 if male else 19))
+ for finger,vertices in enumerate(ff,1):
+  w[vertices,finger*2]=1
+  w[vertices,finger*2+1]=smooth((-y[vertices]-(147 if male else 107))/(21 if male else 19))
  # Diffuse only close to the metacarpal crease.
  lam=np.zeros_like(w)
  lam[:,0]=smooth((y+(84 if male else 65))/18)
- lam[:,2]=smooth((y+(150 if male else 103))/18)
- lam[:,1]=lam[:,3]=.24
- w=w[ind,:4];lam=lam[ind,:4]
+ lam[:,2::2]=smooth((y+(150 if male else 103))/18)[:,None]
+ lam[:,1::2]=.24
+ w=w[ind];lam=lam[ind]
  a,b=edges.T
  count=np.maximum(1,np.bincount(a,minlength=len(ind)))
  for it in range(6):
   avg=np.column_stack([np.bincount(a,weights=v[b],minlength=len(ind))/count for v in w.T])
   w+=.77*lam*(avg-w)
- w[:,1]=np.minimum(w[:,1],w[:,0]);w[:,3]=np.minimum(w[:,3],w[:,2])
+ w[:,1::2]=np.minimum(w[:,1::2],w[:,::2])
  return ind,w
 
 def opposition(s,p,tri,bones):
@@ -76,13 +77,27 @@ def opposition(s,p,tri,bones):
  for v in np.flatnonzero((p[:,0]>-115)&(p[:,1]<69)&(p[:,1]>-58)):
   f=smooth((p[v,1]+37)/96)
   weights[v]=sorted([(1-f,by_name['HandL']),(f,by_name['ForeL'])],reverse=True)
- for v in hand:
-  if p[v,1]<-58:weights[v]=None
- for v,(t,u,a,b) in zip(hand.tolist(),w):
-  if t+a<.0001:continue
+ # Set weights for every finger by connected digit, not depth alone.
+ finger_ids=[by_name[part+str(i)+'L'] for i in range(5) for part in ('Digit','Tip')]
+ for v,row in zip(hand.tolist(),w):
+  if row[::2].sum()<.0001 and p[v,1]>-58:continue
   f=smooth((p[v,1]+37)/96)
-  coeff=[t-u,u,a-b,b,(1-t-a)*(1-f),(1-t-a)*f]
-  pairs=sorted([(x,i) for x,i in zip(coeff,ids+[by_name['HandL'],by_name['ForeL']]) if x>1e-6],reverse=True)
-  pairs=pairs[:4]
-  weights[v]=pairs
+  palm=max(0.,1.-row[::2].sum())
+  row[::2]-=row[1::2]
+  coeff=[*row,palm*(1-f),palm*f]
+  weights[v]=sorted([(x,i) for x,i in zip(coeff,finger_ids+[by_name['HandL'],by_name['ForeL']]) if x>1e-6],reverse=True)[:4]
+ if 'HandR' in by_name:
+  from mathutils.kdtree import KDTree
+  verts=np.flatnonzero((p[:,0]<-wrist[0]*1000)&(p[:,1]<75))
+  kd=KDTree(len(verts))
+  for i in verts:kd.insert(p[i],int(i))
+  kd.balance()
+  for v,coeff in list(weights.items()):
+   target=p[v].copy();target[0]=-target[0]-2000*wrist[0]
+   _,mirror,distance=kd.find(target)
+   assert distance<.1,(v,mirror,distance)
+   weights[mirror]=[(x,by_name[bones[i][0][:-1]+'R']) for x,i in coeff]
+  for i in ids:
+   x,y,z=bones[i][2]
+   bones[by_name[bones[i][0][:-1]+'R']][2]=[-x,y,z]
  return weights,dict(angles=poses[s],anchors=(jts[[2,5]]*.001).tolist())

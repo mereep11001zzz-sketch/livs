@@ -26,7 +26,7 @@ def emit(o,small=False):
    proxy.data=src.copy()
    for g in o.vertex_groups:proxy.vertex_groups.new(name=g.name)
    mask=proxy.vertex_groups.new(name='BudgetMask')
-   mask.add([v.index for v in src.vertices if v.co.x<.204 or v.co.z>1.29],1.,'REPLACE')
+   mask.add([v.index for v in src.vertices if (abs(v.co.x)<.204 or v.co.z>1.29) and not (abs(v.co.x)<.065 and .75<v.co.z<.99)],1.,'REPLACE')
    mod.vertex_group=mask.name
    mod.vertex_group_factor=1.
   deps=bpy.context.evaluated_depsgraph_get()
@@ -42,10 +42,21 @@ def emit(o,small=False):
  bones=[];weights=[]
  for k in mapping:
   gs=sorted([(g.weight,groups[g.group]) for g in src.vertices[int(k)].groups],reverse=True)[:4]
-  if pinch and o.name.startswith('Skin') and k in pinch:
-   if pinch[k] is not None:gs=pinch[k]
-   else:
-    gs=[(x,i if names[i] not in ('Tip0L','Digit0L','Tip1L','Digit1L') else names.index('HandL')) for x,i in gs]
+  if o.name.startswith('Skin'):
+   if k in pinch:gs=pinch[k]
+   point=src.vertices[int(k)].co
+   if point.z<.60:
+    gs=[(x,i) for x,i in gs if not names[i].startswith(('Hand','Digit','Tip'))]
+   # Across the midline an exclusive left/right assignment shears the skin.
+   if .78<point.z<1.08 and abs(point.x)<.054:
+    joint=sum(w for w,i in gs if names[i].startswith('Thigh'))
+    if joint>0:
+     width=.054*min(1.,(point.z-.78)/.055)
+     f=max(0.,min(1.,.5+.5*point.x/width))
+     left=f*f*(3-2*f)
+     gs=[(w,i) for w,i in gs if not names[i].startswith('Thigh')]
+     gs.extend([(joint*left,names.index('ThighL')),(joint*(1-left),names.index('ThighR'))])
+     gs=sorted(gs,reverse=True)[:4]
   a=sum(w for w,i in gs);assert a>.75, (o.name,k,a)
   bones.append([i for w,i in gs]+[0]*(4-len(gs)))
   weights.append([w/a for w,i in gs]+[0.]*(4-len(gs)))
