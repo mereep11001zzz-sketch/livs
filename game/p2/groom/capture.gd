@@ -11,6 +11,16 @@ func write_shape(f,obj):
     buf(f,ar[Mesh.ARRAY_INDEX])
     buf(f,ar[0])
 func go():
+    var input=OS.get_environment("LIVS_REPLAY")
+    var groups={-1:[],0:[],1:[]}
+    if input!="":
+        var stream=FileAccess.open(input,FileAccess.READ)
+        while not stream.eof_reached():
+            var row=stream.get_line()
+            if row.is_empty():continue
+            var r=JSON.parse_string(row)
+            if r.get("stage","").begins_with("swing-1-0-"):groups[int(r.config.models[0].get("Skull",0))].append(r)
+        for block in groups.values():assert(block.size()==72)
     for sex in ["M","F"]:
         var a=load("res://actor.gd").new()
         root.add_child(a)
@@ -31,6 +41,7 @@ func go():
                 f.close()
             # The hair and lining transforms are shared by the three styles.
             for profile in [-1,0,1]:
+                var reference=groups[profile]
                 a.update_body({"Skull":float(profile),"Ear":float(profile)})
                 a.speed=1./30.
                 a.previous=0.
@@ -42,8 +53,16 @@ func go():
                     var turn=.63*sin(frame/6.) if frame<=37 else 0.
                     var blink=maxf(0.,1.-absf(frame-19.)/5.)
                     var jaw=clampf(1.-absf(frame-28.)/9.,0.,1.)
+                    if reference:
+                        turn=reference[frame].turn
+                        blink=reference[frame].blink
+                        jaw=reference[frame].pose["74"]
                     a.pose(0,0,0,0,0,blink,jaw,turn)
-                    if not frame in [0,5,9,15,19,24,28,34,38,41,52,71]:continue
+                    if reference:
+                        var expected=reference[frame].models[0]
+                        assert(absf(expected.swing-a.swing)<.00001)
+                        assert(absf(expected.head[0]-a.pivot("Head").basis.z.x)<.00001)
+                    if not reference and not frame in [0,5,9,15,19,24,28,34,38,41,52,71]:continue
                     var tm=a.hair.global_transform
                     assert(tm.is_equal_approx(a.lining.global_transform))
                     var data=PackedFloat32Array([frame,turn,blink,jaw,a.swing])

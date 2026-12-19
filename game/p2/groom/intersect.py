@@ -24,7 +24,7 @@ def measure(out,folder,tag):
  for option in [-1,0,1]:
   with (folder/(tag+'_'+str(option)+'.skin')).open('rb') as f:
    skin=read(f,'i').tolist()
-   for _ in range(12):
+   for _ in range(72 if '--replay' in sys.argv else 12):
     meta=read(f,n=1).ravel()
     frame,turn,blink,jaw,swing=meta[:5]
     basis=meta[5:14].reshape(3,3)
