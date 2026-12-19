@@ -1,7 +1,7 @@
 extends Node3D
 
 const Actor=preload("res://actor.gd")
-const BUILD="P2.08"
+const BUILD="P2.09"
 const VIEWS=["FRONT","PROFILE","BACK","3/4","FACE","HAND","FEET","EAR","GRIP"]
 const LAYERS=["Surface","Bone","Muscle","Support"]
 var people=[]
@@ -100,7 +100,7 @@ func build_panel():
     active=label(906,23,"",19,"75ebca")
     status=label(906,59,"",14)
     var y=108
-    for line in ["01    CAMERA","F2–5    Front · Side · Back · 3/4","F6–9    Face · Hand · Feet · Ear","Drag R  Orbit     Wheel  Zoom","Space   Reset       V   Pair / Solo","02    FORM","L  Layer   N  LOD   A  Growth","[  ]   Parameter       −  +   Edit","0 Reset   Y Hair   U Alpha   P Style","03    MOTION","W   Walk      C   Squat     R   Raise","T   Twist      H   Fist       Q   Turn","B   Blink      J   Jaw        G   Grasp","K  Carry    F1  Grip    X  Limb","04    PROFILE","F10   Save    F11   Load    Esc   Exit"]:
+    for line in ["01    CAMERA","F2–5    Front · Side · Back · 3/4","F6–9    Face · Hand · Feet · Ear","Drag R  Orbit     Wheel  Zoom","Space   Reset       V   Pair / Solo","02    FORM","L  Layer   N  LOD   A  Growth","[  ]   Parameter       −  +   Edit","0 Reset   Y Hair   U Alpha   P Style","03    MOTION","W   Walk      C   Squat     R   Raise","T   Twist      H   Fist       Q   Turn","B   Blink      J   Jaw        G   Grasp","K Carry   I Slip   F1 Grip   X Limb","04    PROFILE","F10   Save    F11   Load    Esc   Exit"]:
         var heading=line.begins_with("0") and line[1]!=" "
         if heading:
             box_ui(906,y-5,222,1,"345062")
@@ -343,6 +343,9 @@ func extra(k):
             wardrobe()
         KEY_F10:note="Saved" if save_profile(config()) else "Save rejected"
         KEY_F11:note="Restored" if restore() else "Load rejected"
+        KEY_I:
+            slippery=not slippery
+            note="Low friction" if slippery else "Normal friction"
         KEY_G:
             if grasp==0:
                 neutral()
@@ -368,6 +371,8 @@ func emit(row):
     if suite:
         suite.store_line(JSON.stringify(row,"",true,true))
         suite.flush()
+var slippery=false
+const WEIGHT_N=.04*9.81
 var carried=Vector3.ZERO
 func grip_step(dt):
     var a=people[who]
@@ -377,7 +382,7 @@ func grip_step(dt):
         grab_t=move_toward(grab_t,1,dt*1.24)
     if grasp==2 and carry:hold_t=minf(1,hold_t+dt*1.35)
     if grasp==3:grab_t=move_toward(grab_t,0,dt*1.24)
-    var delta=Vector3(-.085,.095,-.047)*smoothstep(0.,1.,hold_t)
+    var delta=Vector3(-.062,.095,.042)*smoothstep(0.,1.,hold_t)
     var target=home+delta
     a.move_hand(target,grab_t)
     if grasp==2:
@@ -388,7 +393,9 @@ func grip_step(dt):
         if grab_t<=0:grasp=4
     contacts=a.contacts(piece.position,half)
     var gaps=contacts[0]
-    var ok=absf(gaps[0])<=.002 and absf(gaps[1])<=.002 and contacts[1]==0
+    var mu=.015 if slippery else .45
+    var capacity=a.friction_capacity(mu)
+    var ok=a.opposition_ok and capacity>=WEIGHT_N
     if grasp==1 and grab_t>=1:
         if ok:
             grasp=2
@@ -397,7 +404,9 @@ func grip_step(dt):
     if grasp==2 and not ok:
         grasp=5
     note=["Idle","Approach","Hold","Release","Free","No contact"][grasp]
-    if grasp==2:note+="  %.2f / %.2f mm"%[gaps[0]*1000,gaps[1]*1000]
+    if grasp==5 and a.opposition_ok:note="Slip"
+    if grasp==2 or grasp==5:
+        note+="   %.1f / %.1f mm²\nLimit  %.3f N   /   %.3f N"%[a.patch[0],a.patch[1],capacity,WEIGHT_N]
 func tap(k):
     for down in [true,false]:
         var e=InputEventKey.new()
@@ -435,7 +444,11 @@ func record(stage,n):
         if i==n-1 or stage=="motion-W" and i==8:
             for k in 2:
                 if people[k].visible and layer==0:models[k]["strain"]=people[k].strain()
-        if contacts.size():event.points=[triple(contacts[2][0]),triple(contacts[2][1])]
+        if contacts.size():
+            var hand_model=people[who]
+            var mu=.015 if slippery else .45
+            event.pinch={"area_mm2":hand_model.patch,"depth_mm":hand_model.compression,"mu":mu,"limit_n":hand_model.friction_capacity(mu),"required_n":WEIGHT_N,"press":hand_model.pressure,"stroke":grab_t,"carry":hold_t}
+            event.points=[triple(contacts[2][0]),triple(contacts[2][1])]
         inputs.clear()
         await RenderingServer.frame_post_draw
         var err=get_viewport().get_texture().get_image().save_jpg(folder.path_join("%04d.jpg"%rig_frame),.95)
@@ -456,6 +469,35 @@ func run_suite():
         await record("other",8)
         tap(KEY_F11)
         await record("reload",15)
+    elif capture=="pinch":
+        neutral()
+        slippery=false
+        who=0
+        for person in 2:
+            tap(KEY_0)
+            for lod in 2:
+                tap(KEY_G);await record("approach",30)
+                zoom=.50
+                for j in 18:
+                    orbit=lerpf(-.94,1.64,j/17.)
+                    await record("pad",1)
+                tap(KEY_SPACE);tap(KEY_K)
+                await record("lift",26)
+                tap(KEY_G);await record("release",30)
+                tap(KEY_G);tap(KEY_N)
+            tap(KEY_I);tap(KEY_G);await record("slick",30)
+            tap(KEY_K);await record("denied",5)
+            tap(KEY_G);tap(KEY_I)
+            for option in ["Hand","Digits","combined"]:
+                tap(KEY_0)
+                if option=="combined":
+                    change("Digits",-.75);change("Hand",.75)
+                else:change(option,1.)
+                tap(KEY_G);await record(option,27)
+                tap(KEY_K);await record(option+"-move",25)
+                tap(KEY_G);await record(option+"-drop",26)
+                tap(KEY_G)
+            tap(KEY_0);tap(KEY_TAB)
     elif capture=="probe":
         await record("probe",4)
     else:

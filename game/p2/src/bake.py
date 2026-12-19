@@ -4,6 +4,8 @@ import sys,struct,json
 import bpy,numpy as np
 from mathutils.kdtree import KDTree
 out=Path(sys.argv[sys.argv.index('--')+1]).resolve()
+sys.path.insert(0,str(Path(__file__).parent))
+from pinch import opposition
 out.mkdir(parents=True,exist_ok=True)
 def coord(c):return [c[0],c[2],-c[1]]
 def write(x,typ='f'):
@@ -19,6 +21,14 @@ def emit(o,small=False):
  if small:
   proxy=bpy.data.objects.new('test',src);bpy.context.scene.collection.objects.link(proxy)
   mod=proxy.modifiers.new('Budget','DECIMATE');mod.ratio=.47
+  if pinch and o.name.startswith('Skin'):
+   # Preserve topology of the contact hand while decimating the rest.
+   proxy.data=src.copy()
+   for g in o.vertex_groups:proxy.vertex_groups.new(name=g.name)
+   mask=proxy.vertex_groups.new(name='BudgetMask')
+   mask.add([v.index for v in src.vertices if v.co.x<.204 or v.co.z>1.29],1.,'REPLACE')
+   mod.vertex_group=mask.name
+   mod.vertex_group_factor=1.
   deps=bpy.context.evaluated_depsgraph_get()
   mesh=proxy.evaluated_get(deps).to_mesh()
   kd=KDTree(len(src.vertices))
@@ -32,6 +42,10 @@ def emit(o,small=False):
  bones=[];weights=[]
  for k in mapping:
   gs=sorted([(g.weight,groups[g.group]) for g in src.vertices[int(k)].groups],reverse=True)[:4]
+  if pinch and o.name.startswith('Skin') and k in pinch:
+   if pinch[k] is not None:gs=pinch[k]
+   else:
+    gs=[(x,i if names[i] not in ('Tip0L','Digit0L','Tip1L','Digit1L') else names.index('HandL')) for x,i in gs]
   a=sum(w for w,i in gs);assert a>.75, (o.name,k,a)
   bones.append([i for w,i in gs]+[0]*(4-len(gs)))
   weights.append([w/a for w,i in gs]+[0.]*(4-len(gs)))
@@ -53,7 +67,14 @@ for sex in ('M' if growth else 'MF'):
  arm=bpy.data.objects['Drive.'+sex]
  names=[b.name for b in arm.data.bones]
  with (out/('Growth.bin' if growth else sex+('X' if alt else '')+'.bin')).open('wb') as file:
-  meta(dict(bones=[[b.name,b.parent.name if b.parent else '',coord(b.head_local)] for b in arm.data.bones],eye=coord(arm['eye']),crown=coord(arm['crown'])))
+  bones=[[b.name,b.parent.name if b.parent else '',coord(b.head_local)] for b in arm.data.bones]
+  pinch={};extra={}
+  if not growth:
+   skin=bpy.data.objects['Skin'+sex].data
+   skin.calc_loop_triangles()
+   pinch,extra=opposition(sex,np.array([coord(v.co) for v in skin.vertices]),
+    np.array([list(t.vertices)[::-1] for t in skin.loop_triangles]),bones)
+  meta(dict(bones=bones,pinch=extra,eye=coord(arm['eye']),crown=coord(arm['crown'])))
   for small in [False,True]:emit(bpy.data.objects['Skin'+sex],small)
   if alt:continue
   for name in ['Structure','Muscle','Support']:emit(bpy.data.objects[name+sex])

@@ -173,6 +173,7 @@ func update_body(values):
                 for n in key[0].size():verts[key[0][n]]+=key[1][n]*weight
         ar[0]=verts
         orig[i]=verts
+        if sex!="Growth":pressure_key(i,ar,am,bs)
         am.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,ar,bs)
         meshes[i].mesh=am
     if sex=='Growth':
@@ -190,6 +191,7 @@ func resize_joint(n,v):rig.set_bone_pose_scale(rig.find_bone(n),v)
 func deform(j,trans):
     var a=int(far_view)
     var v=orig[a][j]
+    if pressure>0 and pressed[a].has(j):v+=pressure*pressed[a][j]
     if lifted>0. and corr[a].has(j):v+=lifted*corr[a][j]
     if crouched>0. and knee[a].has(j):v+=crouched*knee[a][j]
     var out=Vector3.ZERO
@@ -223,12 +225,11 @@ func reach(wrist,amount):
     var c=rest.ForeL.distance_to(rest.HandL)
     var dist=clampf(wrist.distance_to(a),abs(b-c)+.001,b+c-.001)
     var u=(b*b+dist*dist-c*c)/(2*dist)
-    var elbow=a+axis*u+Vector3(.46,-1,-.3).slide(axis).normalized()*sqrt(maxf(0,b*b-u*u))
+    var elbow=a+axis*u+Vector3(1,-.35,-.48).slide(axis).normalized()*sqrt(maxf(0,b*b-u*u))
     var before=pivot("HandL").origin
     aim("ArmL","ForeL",pivot("ForeL").origin.lerp(elbow,amount))
     aim("ForeL","HandL",before.lerp(wrist,amount))
-    var e=Vector3(-64.2151,1.0638,.999)/60 if sex.begins_with("M") else Vector3(-64.7554,.8729,1.0479)/60
-    var q=Quaternion(Vector3.BACK,e.z)*Quaternion(Vector3.RIGHT,e.y)*Quaternion(Vector3.UP,e.x)
+    var q=pinch_rotations(0)[0]
     rig.set_bone_pose_rotation(rig.find_bone("HandL"),Quaternion.IDENTITY.slerp(pivot("ForeL").basis.get_rotation_quaternion().inverse()*q,amount))
 func pose(walk,bend,up,twist,close,blink,jaw,turn,wrist=null,reaching=0.0):
     rig.reset_bone_poses()
@@ -254,16 +255,20 @@ func pose(walk,bend,up,twist,close,blink,jaw,turn,wrist=null,reaching=0.0):
             rotate_joint("ForeR",(rest.ForeR-rest.ArmR).normalized(),twist*d*.42)
             continue
         rotate_joint("Fore"+side,(rest["Hand"+side]-rest["Fore"+side]).normalized(),twist*d*1.3)
+        if wrist!=null:continue
         for j in 5:
             rotate_joint("Digit"+str(j)+side,Vector3.BACK,d*close*(.46 if j==0 else -.77))
             rotate_joint("Tip"+str(j)+side,Vector3.BACK,d*close*(.28 if j==0 else -.83))
+    pressure=0.
     if wrist!=null:
         reach(wrist,reaching)
-        rotate_joint("Digit0L",Vector3.BACK,-.4*clampf(1-close,0,1)*reaching)
-        for j in range(1,5):
-            rotate_joint("Digit"+str(j)+"L",Vector3.BACK,.16*(1-close)*reaching)
-            rotate_joint("Tip"+str(j)+"L",Vector3.BACK,0)
-        rotate_joint("Tip0L",Vector3.BACK,0)
+        var rots=pinch_rotations(1.-close)
+        for j in 5:
+            for k in 2:
+                var rot=rots[j*2+k+1] if j<2 else Quaternion.IDENTITY
+                rig.set_bone_pose_rotation(rig.find_bone(["Digit","Tip"][k]+str(j)+"L"),Quaternion.IDENTITY.slerp(rot,reaching))
+        pressure=smoothstep(.25,.74,close)
+    if sex!="Growth":body.set_blend_shape_value(4,pressure)
     follow(turn)
     face_root.transform=pivot("Head")
     for eye in eyes:
@@ -483,13 +488,123 @@ func follow(turn):
         hair.set_blend_shape_value(0,maxf(0,-swing))
         hair.set_blend_shape_value(1,maxf(0,swing))
 var hand_tri=[[],[]]
+# Wrist-local IK for a 32 mm block. Solve only on a profile edit, never per draw.
+var pinch_pose=[]
+var wrist_offset=Vector3.ZERO
+var pressed=[{},{}]
+var pressure=0.0
+var patch=[0.,0.]
+var normal_load=[0.,0.]
+var compression=[0.,0.]
+var opposition_ok=false
+
+func roll(y,x,z):
+    return Quaternion(Vector3.BACK,z)*Quaternion(Vector3.RIGHT,x)*Quaternion(Vector3.UP,y)
+func hand_scale():
+    return Vector3(1+.13*val("Hand"),1+.09*val("Digits"),1+.11*val("Hand"))
+func pinch_rotations(opening):
+    var u=pinch_pose
+    return [Quaternion(Vector3.UP,PI)*roll(u[0],u[1],u[2]),
+        roll(u[3],u[4],u[5]-.13*opening),roll(0,u[6],0),
+        roll(0,u[7],u[8]+.25*opening),roll(0,0,u[9])]
+func palm_poses():
+    var rotations=pinch_rotations(0.)
+    var wrist=Basis(rotations[0])*Basis.from_scale(hand_scale())
+    var out={rig.find_bone("HandL"):Transform3D(wrist,-(wrist*rest.HandL))}
+    for i in 2:
+        var parent=out[rig.find_bone("HandL")]
+        for k in 2:
+            var name=["Digit","Tip"][k]+str(i)+"L"
+            var b=parent.basis*Basis(rotations[i*2+k+1])
+            parent=Transform3D(b,parent*rest[name]-b*rest[name])
+            out[rig.find_bone(name)]=parent
+    return out
+func palm_vertex(lod,j,fk):
+    var b=Basis(Vector3.ZERO,Vector3.ZERO,Vector3.ZERO)
+    var pos=Vector3.ZERO
+    for k in range(j*4,j*4+4):
+        var weight=wts[lod][k]
+        if weight==0:continue
+        var t=fk.get(idx[lod][k],fk[rig.find_bone("HandL")])
+        b.x+=t.basis.x*weight
+        b.y+=t.basis.y*weight
+        b.z+=t.basis.z*weight
+        pos+=t.origin*weight
+    return Transform3D(b,pos)
+var tips=[[[],[]],[[],[]]]
+func pinch_fit():
+    pinch_pose=meta.pinch.angles.duplicate()
+    var seed=pinch_pose.duplicate()
+    var lo=-.34
+    var hi=.34
+    for step in 15:
+        var alpha=(lo+hi)*.5
+        pinch_pose[5]=seed[5]-alpha*.47
+        pinch_pose[8]=seed[8]+alpha*.53
+        var fk=palm_poses()
+        var support_x=[9.,9.]
+        var center=Vector3.ZERO
+        for i in 2:
+            var tip=fk[rig.find_bone("Tip"+str(i)+"L")]
+            center+=tip*(vec(meta.pinch.anchors[i])+rest.HandL)*.5
+            for j in tips[0][i]:
+                var point=palm_vertex(0,j,fk)*orig[0][j]
+                support_x[i]=minf(support_x[i],point.x*(1-2*i))
+        if support_x[0]+support_x[1]>.027:hi=alpha
+        else:lo=alpha
+        wrist_offset=Vector3((support_x[1]-support_x[0])*.5,-center.y+seed[10]*.001,-center.z+seed[11]*.001)
+func pressure_key(lod,ar,am,bs):
+    if lod==0:pinch_fit()
+    var fk=palm_poses()
+    var verts=orig[lod].duplicate()
+    pressed[lod].clear()
+    compression=[0.,0.]
+    for i in 2:
+        var sign_x=1.-2.*i
+        for j in tips[lod][i]:
+            var tr=palm_vertex(lod,j,fk)
+            var p=tr*verts[j]+wrist_offset
+            var depth=.016-sign_x*p.x
+            if depth<=0 or absf(p.y*scale.y)>.018 or absf(p.z)>.0425:continue
+            var shift=tr.basis.inverse()*Vector3(sign_x*depth,0,0)
+            compression[i]=maxf(compression[i],depth*1000)
+            pressed[lod][j]=shift
+            verts[j]+=shift
+    var shape=[]
+    shape.resize(Mesh.ARRAY_MAX)
+    shape[0]=verts
+    shape[1]=ar[1]
+    am.add_blend_shape("Press")
+    bs.append(shape)
+func clip_axis(poly,axis,d,bound):
+    var result=[]
+    for i in poly.size():
+        var cur=poly[i];var prev=poly[i-1]
+        if (cur[axis]*d<=bound)!=(prev[axis]*d<=bound):
+            result.append(prev.lerp(cur,(d*bound-prev[axis])/(cur[axis]-prev[axis])))
+        if cur[axis]*d<=bound:result.append(cur)
+    return result
+func area_mm2(poly,half,d):
+    for axis in [1,2]:
+        for sign_axis in [-1,1]:poly=clip_axis(poly,axis,sign_axis,half[axis]-.003)
+    poly=clip_axis(poly,0,d,half.x+.00005)
+    poly=clip_axis(poly,0,-d,-half.x+.00005)
+    var area=0.
+    for i in range(2,poly.size()):
+        area+=absf((poly[i-1]-poly[0]).cross(poly[i]-poly[0]).x)
+    return area*500000.
+func friction_capacity(mu):
+    # Toy pressure in N/mm², weaker surface limits the common normal force.
+    var load_n=minf(normal_load[0],normal_load[1])
+    return 2.*mu*load_n
 func cache_triangles():
     for a in 2:
         var selected={}
         var arr=library[sex][a+1][0][Mesh.ARRAY_INDEX]
         for i in pads[a]:
             var n=rig.get_bone_name(idx[a][4*i])
-            selected[i]=0 if "0L" in n else 1 if "Digit" in n or "Tip" in n else 2
+            selected[i]=0 if n=="Tip0L" else 1 if n=="Tip1L" else 2
+            if selected[i]<2:tips[a][selected[i]].append(i)
         for k in range(0,arr.size(),3):
             var x=arr[k];var y=arr[k+1];var z=arr[k+2]
             if selected.has(x) and selected.has(y) and selected.has(z):
@@ -504,6 +619,7 @@ func contacts(center,half):
     var gap=[1.,1.,1.]
     var contact_pts=[Vector3.ZERO,Vector3.ZERO]
     var penetrating=0
+    patch=[0.,0.]
     for face in hand_tri[a]:
         var x=v[face[0]];var y=v[face[1]];var z=v[face[2]]
         var lo=x.min(y).min(z);var hi=x.max(y).max(z)
@@ -511,13 +627,7 @@ func contacts(center,half):
         var poly=[x,y,z]
         for axis in [1,2]:
             for d in [-1,1]:
-                var result=[]
-                for i in poly.size():
-                    var cur=poly[i];var prev=poly[i-1]
-                    if (cur[axis]*d<=half[axis])!=(prev[axis]*d<=half[axis]):
-                        result.append(prev.lerp(cur,(d*half[axis]-prev[axis])/(cur[axis]-prev[axis])))
-                    if cur[axis]*d<=half[axis]:result.append(cur)
-                poly=result
+                poly=clip_axis(poly,axis,d,half[axis])
         if poly.is_empty():continue
         var left=poly[0];var right=poly[0]
         for p in poly:
@@ -526,18 +636,20 @@ func contacts(center,half):
         var g1=-right.x-half.x;var g2=left.x-half.x
         var group=face[3]
         if maxf(g1,g2)<-.00005:penetrating+=1
-        var g=[g1,g2,maxf(g1,g2)][group]
+        var g=[g2,g1,maxf(g1,g2)][group]
+        if group<2:
+            var normal=(z-x).cross(y-x).normalized()
+            var d=1-2*group
+            if normal.x*d<-.8:patch[group]+=area_mm2(poly,half,d)
         if g<gap[group]:
             gap[group]=g
-            if group<2:contact_pts[group]=center+(right if group==0 else left)
+            if group<2:contact_pts[group]=center+(left if group==0 else right)
+    for i in 2:normal_load[i]=patch[i]*.020
+    opposition_ok=minf(patch[0],patch[1])>=6 and penetrating==0 and maxf(absf(gap[0]),absf(gap[1]))<=.002
     return [gap,penetrating,contact_pts]
-func offset():return Vector3(.07045,.1327242,.0080666) if sex.begins_with("M") else Vector3(.032808,.1023255,.027685)
 func move_hand(prop,t):
     var m=smoothstep(.0,.54,t)
     var v=1-smoothstep(.54,.86,t)
-    var wrist=to_local(prop)+offset()+Vector3.UP*.136*v
+    var wrist=to_local(prop)+wrist_offset+Vector3.UP*.10*v
     wrist.x+=.20*sin(m*PI)
-    var closure=smoothstep(.85,1,t)
-    if sex.begins_with("M"):wrist.x+=.013*smoothstep(.0,.19,v)
-    else:wrist.x-=.0034*sin(closure*PI)
-    pose(0,0,0,0,closure,0,0,0,wrist,m)
+    pose(0,0,0,0,smoothstep(.86,1,t),0,0,0,wrist,m)
