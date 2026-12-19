@@ -34,14 +34,14 @@ func _ready():
     fill.rotation_degrees = Vector3(-29,195,0)
     fill.light_energy = .68
     stage.add_child(fill)
-    var env := WorldEnvironment.new()
-    env.environment = Environment.new()
-    env.environment.background_mode = Environment.BG_COLOR
-    env.environment.background_color = Color("29425d")
-    env.environment.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
-    env.environment.ambient_light_color = Color("c4d9e9")
-    env.environment.ambient_light_energy = .7
-    compare_cam.environment = env.environment
+    var env := Environment.new()
+
+    env.background_mode = Environment.BG_COLOR
+    env.background_color = Color("29425d")
+    env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+    env.ambient_light_color = Color("c4d9e9")
+    env.ambient_light_energy = .7
+    compare_cam.environment = env
     compare_cam.projection = Camera3D.PROJECTION_ORTHOGONAL
     add_child(compare_cam)
     var top := CanvasLayer.new()
