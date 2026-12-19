@@ -25,9 +25,10 @@ with tempfile.TemporaryDirectory(dir=out) as tmp:
  tmp=Path(tmp)
  project=tmp/'project'
  shutil.copytree(root/'app',project,ignore=shutil.ignore_patterns('*.bin','.godot','*.uid','*.import'))
- for master,script in [('Adults','bake'),('Hair','hair_bake'),('Forearm','bake'),('Growth','bake')]:
+ for master,script in [('Adults','bake'),('Forearm','bake'),('Growth','bake')]:
   run(a.blender,'--factory-startup','-b','-Y',root/'master'/(master+'.blend'),'--python-exit-code','1','--python',root/'src'/(script+'.py'),'--',project)
  run(a.blender,'--factory-startup','-b','-Y','--python-exit-code','1','--python',root/'src/correct.py','--',project)
+ run(a.blender,'--factory-startup','-b','-Y',root/'master/Hair.blend','--python-exit-code','1','--python',root/'src/hair_bake.py','--',project)
  b=[a.godot,'--headless','--path',project]
  os.environ.pop('LIVS_P2_CAPTURE',None)
  run(*b,'--import')

@@ -348,79 +348,132 @@ func strain():
         values.sort()
         if values.size():res[region]=[values.size(),values[0],values[int(.05*values.size())],values[int(.95*values.size())],values[-1]]
     return res
-# Ribbons use the same surface-bound guides for all transparency candidates.
+# Hair cards share the authored scalp paths across optical variants.
 static var coiffures={}
 static var atlas
+static var optics={}
 static func fiber_texture():
     if atlas:return atlas
-    var im=Image.create(128,128,false,Image.FORMAT_RGBA8)
+    var im=Image.create(512,256,false,Image.FORMAT_RGBA8)
     var rng=RandomNumberGenerator.new()
     rng.seed=24
-    for x in 128:
-        var u=x/127.0
-        var strand=rng.randf_range(.45,1.0)
-        var tip=rng.randf_range(.58,1.04)
-        for y in 128:
-            var v=y/127.0
-            var a=smoothstep(0,.08,minf(u,1-u))*(1-smoothstep(tip-.18,tip,v))
-            var l=strand*(.54+.35*v+.24*exp(-pow((v-.46-.065*sin(u*5))/.082,2)))
-            im.set_pixel(x,y,Color(l,l*.93,l*.86,a*minf(1.0,strand*1.8)))
+    var strands=[]
+    for i in 512:
+        var width=(i%128)/127.
+        var spread=smoothstep(.34,.5,absf(width-.5))
+        strands.append([rng.randf_range(.50,1.),rng.randf_range(.86,1.05)-.17*spread,rng.randf_range(.15,1.),rng.randf_range(.0,1.)])
+    for x in 512:
+        var u=(x%128)/127.
+        for y in 256:
+            var v=y/255.
+            var idx=clampi(x+roundi(1.2*sin(v*6.+u*6.)+1.7*sin(3.*v+u*18.)*v),0,511)
+            var item=strands[idx]
+            var edge=smoothstep(.0,.18,minf(u,1.-u))
+            var a=edge*(1.-smoothstep(item[1]-.12,item[1],v))
+            var value=item[0]*lerpf(.50,1.,smoothstep(.0,.44,v))*(.85+.15*item[3])
+            im.set_pixel(x,y,Color(value,value*.97,value*.89,a*(.79+item[2]*.21)))
     im.generate_mipmaps()
     atlas=ImageTexture.create_from_image(im)
     return atlas
+static func gloss(mode):
+    if optics.has(mode):return optics[mode]
+    var shader=Shader.new()
+    var coverage=["ALPHA_SCISSOR_THRESHOLD=0.37;","ALPHA_HASH_SCALE=1.0;",""][mode]
+    shader.code="""
+shader_type spatial;
+render_mode cull_disabled;
+uniform sampler2D fibers : source_color,filter_linear_mipmap,repeat_disable;
+varying vec3 flow;
+void vertex(){
+    flow=normalize((MODELVIEW_MATRIX*vec4(TANGENT,0.)).xyz);
+}
+void fragment(){
+    vec4 tex=texture(fibers,UV);
+    ALBEDO=tex.rgb*COLOR.rgb;
+    ALPHA=tex.a;
+    COVERAGE
+}
+void light(){
+    vec3 T=normalize(flow);
+    vec3 H=normalize(VIEW+LIGHT);
+    float t=dot(H,T);
+    float facing=max(0.0,dot(NORMAL,LIGHT));
+    float broad=exp(-14.*(t+.14)*(t+.14));
+    float fine=exp(-55.*(t-.065)*(t-.065));
+    float scatter=sqrt(max(.0,1.-pow(abs(dot(T,LIGHT)),2.)));
+    vec3 energy=LIGHT_COLOR*ATTENUATION/PI;
+    DIFFUSE_LIGHT+=energy*(.66*facing+.19*scatter);
+    SPECULAR_LIGHT+=energy*(.27+.73*facing)*(vec3(.38,.34,.30)*fine+ALBEDO*broad*.47);
+}
+""".replace("COVERAGE",coverage)
+    var mat=ShaderMaterial.new()
+    mat.shader=shader
+    mat.set_shader_parameter("fibers",fiber_texture())
+    optics[mode]=mat
+    return mat
 func hair_mesh(style,low):
     var name_key=sex.left(1)+str(style)
     var key=name_key+str(low)
     if coiffures.has(key):return coiffures[key]
     var guides=FileAccess.get_file_as_bytes("res://"+name_key+".bin").to_vector3_array()
     var vert=PackedVector3Array()
-    var swing_l=PackedVector3Array()
-    var swing_r=PackedVector3Array()
+    var modes=[PackedVector3Array(),PackedVector3Array(),PackedVector3Array(),PackedVector3Array()]
     var normal=PackedVector3Array()
+    var tangents=PackedFloat32Array()
     var uv=PackedVector2Array()
     var colors=PackedColorArray()
     var tris=PackedInt32Array()
     var rng=RandomNumberGenerator.new()
-    rng.seed=5
     var center=Vector3(0,meta.eye[1]+.017,.014)
     for i in 720:
         if low and i>=112 and i%3!=0:continue
-        var strand=Color("724539").lerp(Color("cc8952"),rng.randf()*.65)
-        var width=(.009 if i<112 else rng.randf_range(.0025,.010))*(1.37 if low else 1.0)
+        rng.seed=i*933+5
+        var strand=Color("634031").lerp(Color("c58251"),rng.randf()*.68)
+        var width=(.007 if i<112 else rng.randf_range(.0035,.0088))*(1.32 if low else 1.)
+        if i>=112 and i%9==0:width*=.39
         var last_dir=Vector3.ZERO
         var step=2 if low else 1
         for j in range(0,17,step):
             var k=i*17+j
+            var distance=center.y-guides[k].y
+            if low and j==0:guides[k]=guides[720*17+i]
             var n=(guides[k]-center).normalized()
-            if guides[k].y<center.y-.04:n.y*=.14
+            if distance>.04:n.y*=.14
             n=n.normalized()
             var forward=(guides[k+mini(16-j,1)]-guides[k-mini(j,1)]).normalized()
             var edge=forward.cross(n).normalized()
             if edge.dot(last_dir)<0:edge=-edge
             last_dir=edge
             var time=j/16.0
-            var size=width*(.98-.96*pow(time,2.5))
+            var size=width*(.008+.992*smoothstep(.0,.18,time))*(1.-.92*pow(time,4.1))
             var u=vert.size()
             for d in [-1,1]:
-                vert.append(guides[k]-rest.Head+edge*size*d)
-                var lag=pow(time,3)*smoothstep(.045,.23,center.y-guides[k].y)
-                var shift=Vector3(.058,0,-n.x*.045)*lag
-                swing_l.append(vert[-1]-shift)
-                swing_r.append(vert[-1]+shift)
-                normal.append((n+edge*.26*d).normalized())
-                uv.append(Vector2(0 if d==-1 else 1,time))
+                var point=guides[k]-rest.Head+edge*size*d
+                vert.append(point)
+                var lag=pow(time,2)*smoothstep(.04,.24,distance)
+                var shift=Vector3(.036,0,-n.x*.009)*lag
+                # Preserve head rotation at the root, reduce it over the shoulders.
+                var reduction=smoothstep(.057,.151,distance)
+                modes[0].append(point-shift)
+                modes[1].append(point+shift)
+                modes[2].append(point.rotated(Vector3.UP,.63*reduction))
+                modes[3].append(point.rotated(Vector3.UP,-.63*reduction))
+                normal.append((n+edge*.14*d).normalized())
+                tangents.append_array(PackedFloat32Array([forward.x,forward.y,forward.z,1.]))
+                uv.append(Vector2((float(i%4)+(.01 if d==-1 else .99))*.25,time))
                 colors.append(strand)
             if j>0:tris.append_array(PackedInt32Array([u-2,u-1,u,u,u-1,u+1]))
     var a=[]
     a.resize(Mesh.ARRAY_MAX)
-    a[0]=vert;a[1]=normal;a[Mesh.ARRAY_TEX_UV]=uv;a[Mesh.ARRAY_COLOR]=colors;a[Mesh.ARRAY_INDEX]=tris
+    a[0]=vert;a[1]=normal;a[Mesh.ARRAY_TANGENT]=tangents
+    a[Mesh.ARRAY_TEX_UV]=uv;a[Mesh.ARRAY_COLOR]=colors;a[Mesh.ARRAY_INDEX]=tris
     var mesh=ArrayMesh.new()
     var targets=[]
     mesh.blend_shape_mode=Mesh.BLEND_SHAPE_MODE_NORMALIZED
-    for target in [swing_l,swing_r]:
+    for target in modes:
         var arrays=[]
         arrays.resize(Mesh.ARRAY_MAX)
-        arrays[0]=target;arrays[1]=normal
+        arrays[0]=target;arrays[1]=normal;arrays[Mesh.ARRAY_TANGENT]=tangents
         mesh.add_blend_shape("lag"+str(targets.size()))
         targets.append(arrays)
     mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,a,targets)
@@ -434,15 +487,12 @@ func dress(style,alpha):
     hair.visible=style!=0
     if style==0:return
     hair.mesh=hair_mesh(style,far_view)
-    var mat=StandardMaterial3D.new()
-    if not planar:mat.albedo_texture=fiber_texture()
-    mat.vertex_color_use_as_albedo=true
-    mat.cull_mode=BaseMaterial3D.CULL_DISABLED
-    mat.roughness=.44
-    mat.transparency=[BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR,BaseMaterial3D.TRANSPARENCY_ALPHA_HASH,BaseMaterial3D.TRANSPARENCY_ALPHA][alpha]
-    if planar:mat.transparency=BaseMaterial3D.TRANSPARENCY_DISABLED
-    mat.alpha_scissor_threshold=.33
-    hair.material_override=mat
+    if planar:
+        var mat=StandardMaterial3D.new()
+        mat.vertex_color_use_as_albedo=true
+        mat.cull_mode=BaseMaterial3D.CULL_DISABLED
+        hair.material_override=mat
+    else:hair.material_override=gloss(alpha)
     undercoat(style,far_view)
 var lining
 static var caps={}
@@ -450,7 +500,7 @@ func undercoat(style,low):
     if not lining:
         lining=MeshInstance3D.new()
         face_root.add_child(lining)
-        lining.material_override=material("402829")
+        lining.material_override=material("352321")
         lining.material_override.cull_mode=BaseMaterial3D.CULL_DISABLED
     var key=sex.left(1)+str(style)
     if not caps.has(key):
@@ -459,16 +509,21 @@ func undercoat(style,low):
         var norms=PackedVector3Array()
         var tri=PackedInt32Array()
         var center=Vector3(0,meta.eye[1]+.017,.014)
+        var rings=15
+        var apex=Vector3.ZERO
         for i in 112:
-            for j in 10:
-                var k=17*i+j
+            for j in rings:
+                var k=17*i+j+1
                 var n=(d[k]-center).normalized()
-                p.append(d[k]-rest.Head-n*.0018)
+                p.append(d[k]-rest.Head-n*.001)
                 norms.append(n)
-                if j<9:
-                    var a=i*10+j
-                    var b=((i+1)%112)*10+j
-                    tri.append_array(PackedInt32Array([a,b,b+1,a,b+1,a+1]))
+                if j==0:apex+=p[-1]/112.
+                var a=i*rings+j
+                var b=((i+1)%112)*rings+j
+                if j==0:tri.append_array(PackedInt32Array([a,b,rings*112]))
+                if j<rings-1:tri.append_array(PackedInt32Array([a,b,b+1,a,b+1,a+1]))
+        p.append(apex+Vector3.UP*.001)
+        norms.append(Vector3.UP)
         var ar=[]
         ar.resize(Mesh.ARRAY_MAX)
         ar[0]=p;ar[1]=norms;ar[Mesh.ARRAY_INDEX]=tri
@@ -490,6 +545,8 @@ func follow(turn):
     if hair and hair.visible:
         hair.set_blend_shape_value(0,maxf(0,-swing))
         hair.set_blend_shape_value(1,maxf(0,swing))
+        hair.set_blend_shape_value(2,clampf(-turn/.63,0.,1.))
+        hair.set_blend_shape_value(3,clampf(turn/.63,0.,1.))
 var hand_tri=[[],[]]
 # Wrist-local IK for a 32 mm block. Solve only on a profile edit, never per draw.
 var pinch_pose=[]
