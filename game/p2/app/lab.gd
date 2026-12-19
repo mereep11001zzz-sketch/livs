@@ -1,8 +1,8 @@
 extends Node3D
 
 const Actor=preload("res://actor.gd")
-const BUILD="P2.14"
-const VIEWS=["FRONT","PROFILE","BACK","3/4","FACE","HAND","FEET","EAR","GRIP","CROWN"]
+const BUILD="P2.15"
+const VIEWS=["FRONT","PROFILE","BACK","3/4","FACE","HAND","FEET","EAR","GRIP","CROWN","TORSO"]
 const LAYERS=["Surface","Bone","Muscle","Support"]
 var people=[]
 var cam=Camera3D.new()
@@ -23,7 +23,7 @@ var t=0.0
 var labels=[]
 var folder=OS.get_environment("LIVS_P2_CAPTURE")
 var capture=OS.get_environment("LIVS_P2_SUITE")
-var controls=["Height","Femur","Shoulders","Pelvis","RibDepth","Biceps","Deltoid","Pectoral","Lat","Abdominal","Glute","Quadriceps","NeckWidth","Fat","Distribution","Chest","ChestHeight","Skull","Jaw","Cheek","Ear","Lid","Brow","Nose","Lip","Hand","Digits","FootWidth","Toes","Posture","Age","Asymmetry"]
+var controls=["Height","Femur","Shoulders","Pelvis","RibDepth","Biceps","Deltoid","Pectoral","Lat","Abdominal","Glute","Quadriceps","NeckWidth","Fat","Distribution","ArmShare","Chest","ChestHeight","Skull","Jaw","Cheek","Ear","Lid","Brow","Nose","Lip","Hand","Digits","FootWidth","Toes","Posture","Age","Asymmetry"]
 var param=0
 var modes={}
 var blend={}
@@ -101,7 +101,7 @@ func build_panel():
     active=label(906,23,"",19,"75ebca")
     status=label(906,59,"",14)
     var y=108
-    for line in ["01    CAMERA","F2–5    Front · Side · Back · 3/4","F6–9 Face Hand Feet Ear   O Top","Drag R  Orbit     Wheel  Zoom","Space   Reset       V   Pair / Solo","02    FORM","L  Layer   N  LOD   A  Growth","[  ]   Parameter       −  +   Edit","0 Reset   Y Hair   U Alpha   P Style","03    MOTION","W   Walk      C   Squat     R   Raise","T   Twist      H   Fist       Q   Turn","B   Blink      J   Jaw        G   Grasp","K Carry   I Slip   F1 Grip   X Limb","04    PROFILE","F10   Save    F11   Load    Esc   Exit"]:
+    for line in ["01    CAMERA              D   Torso","F2–5    Front · Side · Back · 3/4","F6–9 Face Hand Feet Ear   O Top","Drag R  Orbit     Wheel  Zoom","Space   Reset       V   Pair / Solo","02    FORM","L  Layer   N  LOD   A  Growth","[  ]   Parameter       −  +   Edit","0 Reset   Y Hair   U Alpha   P Style","03    MOTION","W   Walk      C   Squat     R   Raise","T   Twist      H   Fist       Q   Turn","B   Blink      J   Jaw        G   Grasp","K Carry   I Slip   F1 Grip   X Limb","04    PROFILE","F10   Save    F11   Load    Esc   Exit"]:
         var heading=line.begins_with("0") and line[1]!=" "
         if heading:
             box_ui(906,y-5,222,1,"345062")
@@ -112,16 +112,16 @@ func build_panel():
     action=label(906,619,"",14)
     for i in 2:labels.append(label(100+i*420,605,"",14,"b2cedb"))
 func layout():
-    var angle=[0.0,PI*.5,PI,PI*.25,.08,1.42,.05,1.24,-.39,.23][view]+orbit
-    var span=[2.32,2.32,2.32,2.32,.62,.48,.66,.5,.53,.61][view]*zoom
+    var angle=[0.0,PI*.5,PI,PI*.25,.08,1.42,.05,1.24,-.39,.23,0.][view]+orbit
+    var span=[2.32,2.32,2.32,2.32,.62,.48,.66,.5,.53,.61,1.54][view]*zoom
     if pair and view<4:span*=1+.42*blend[KEY_R]
     if view==8 and grasp in [3,4]:span=1.76*zoom
     if view==8 and not grasp:span=2.44*zoom
-    var focus=[.91,.91,.91,.91,1.60,.9,.117,1.6,1.04,1.6][view]
+    var focus=[.91,.91,.91,.91,1.60,.9,.117,1.6,1.04,1.6,1.026][view]
     var focal=Vector3(0,focus,0)
     if view==8 and grasp:
         focal=Vector3(.255,.70 if grasp in [3,4] else 1.104,.355)
-    elif view<4:focal.z=walk_time
+    elif view<4 or view==10:focal.z=walk_time
     var axis=Vector3(cos(angle),0,-sin(angle))
     for i in 2:
         var a=people[i]
@@ -134,7 +134,7 @@ func layout():
         if view==8:center=Vector3(.25,1.04,.40)
         if view in [4,5,7,9]:
             a.position+=focal-center
-        if pair:a.position+=axis*span*(i-.5)*.618
+        if pair:a.position+=axis*span*(i-.5)*(.66 if view==4 else .618)
         labels[i].visible=a.visible and view<4
         labels[i].position.x=(164+400*i) if pair else 353
         labels[i].text=("M" if i==0 else ("Growth" if adult else "F"))+"    /    "+LAYERS[layer]+("    LOD 1" if a.far_view else "    LOD 0")
@@ -159,6 +159,7 @@ func command(k):
     elif k>=KEY_F1 and k<=KEY_F9:
         view=8 if k==KEY_F1 else k-KEY_F2
         orbit=0;zoom=1
+    elif k==KEY_D:view=10;orbit=0;zoom=1
     elif k==KEY_O:view=9;orbit=0;zoom=1
     elif k==KEY_SPACE:orbit=0;zoom=1
     elif k==KEY_L:
@@ -275,7 +276,7 @@ func valid(x):
     for field in config():
         if not x.has(field):return false
     for f in ["view","alpha","selected","schema"]:
-        if not numeric(x[f],0,{"view":9,"alpha":2,"selected":1,"schema":2}[f]) or int(x[f])!=x[f]:return false
+        if not numeric(x[f],0,{"view":10,"alpha":2,"selected":1,"schema":2}[f]) or int(x[f])!=x[f]:return false
     if x.schema!=2 or typeof(x.pair)!=TYPE_BOOL or not numeric(x.zoom,.42,2.0) or not numeric(x.orbit,-10000,10000):return false
     for f in ["models","hair","special"]:
         if typeof(x[f])!=TYPE_ARRAY or x[f].size()!=2:return false
@@ -457,6 +458,7 @@ func record(stage,n):
             for j in 2:
                 if people[j].visible and people[j].sex!="Growth":
                     models[j].expression=people[j].expression.capture(people[j])
+        if capture in ["volume","restore"] and i==n-1:preload("res://volume_run.gd").capture(self,event)
         if capture=="groom":
             event.turn=blend[KEY_Q]*sin(t*5)*.63
             event.uv_mode=alpha
@@ -534,7 +536,8 @@ func groom_suite():
         await record("brow-"+str(amount),5)
 func run_suite():
     await get_tree().process_frame
-    if capture=="face":await preload("res://face_run.gd").sample(self)
+    if capture=="volume":await preload("res://volume_run.gd").sample(self)
+    elif capture=="face":await preload("res://face_run.gd").sample(self)
     elif capture=="bench":await bench()
     elif capture=="groom":await groom_suite()
     elif capture=="restore":

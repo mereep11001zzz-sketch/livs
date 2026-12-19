@@ -75,6 +75,8 @@ def compute(meta,rest,bone,w,faces,bend=False):
  assert np.isfinite(correction).all() and abs(correction).max()<.15
  print('edge ratios 05 95 99',before,describe(),'peak offset',round(np.linalg.norm(correction,axis=1).max(),4))
  return correction
+sys.path.insert(0,str(Path(__file__).parent))
+from volume_coeff import polynomial
 def fix(path):
  src=io.BytesIO(path.read_bytes());out=io.BytesIO()
  def fetch(copy=True):
@@ -83,7 +85,8 @@ def fix(path):
   return b
  def send(b):
   out.write(struct.pack('<I',len(b)));out.write(b)
- meta=json.loads(fetch())
+ meta=json.loads(fetch(False))
+ meta["depots"]=[]
  for lod in range(2):
   pos=np.frombuffer(fetch(False),'<f').reshape(-1,3).astype(float)
   normal=fetch(False)
@@ -105,9 +108,11 @@ def fix(path):
   names=['Blink','HalfBlink']
   send(json.dumps(keys+[k+'Normal' for k in names]+['Raise','Squat']).encode())
   normals={}
+  deltas={}
   for k in keys:
    ii=np.frombuffer(fetch(),'<i')
    offsets=np.frombuffer(fetch(),'<f').reshape(-1,3)
+   deltas[k]=(ii,offsets)
    if k not in names:continue
    shaped=pos.copy();shaped[ii]+=offsets
    def vertex_normals(x):
@@ -117,6 +122,7 @@ def fix(path):
     for j in [a,b,c]:np.add.at(sums,j,n)
     return sums/np.maximum(1.e-10,np.linalg.norm(sums,axis=1)[:,None])
    normals[k]=vertex_normals(shaped)-vertex_normals(pos)
+  meta["depots"].append(polynomial(pos,faces,deltas))
   for k in names:
    mask=np.where(np.linalg.norm(normals[k],axis=1)>1e-6)[0]
    send(mask.astype('<i').tobytes());send(normals[k][mask].astype('<f').tobytes())
@@ -125,7 +131,8 @@ def fix(path):
    idx=np.flatnonzero(np.linalg.norm(result,axis=1)>1.e-6)
    send(idx.astype('<i').tobytes());send(result[idx].astype('<f').tobytes())
  out.write(src.read())
- path.write_bytes(out.getvalue())
+ header=json.dumps(meta,separators=(',',':')).encode()
+ path.write_bytes(struct.pack('<I',len(header))+header+out.getvalue())
 if __name__=='__main__':
  for name in ['M','F','MX','FX']:
   print(name)

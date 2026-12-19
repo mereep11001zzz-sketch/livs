@@ -200,6 +200,9 @@ func set_layer(i):
     body=meshes[int(far_view)]
     if sex!="Growth":brows.mesh=brow_meshes[int(far_view)]
 func val(k):return float(options.get(k,0))
+var allocation=[{},{}]
+var volume_target={}
+const Budget=preload('res://depot.gd')
 func update_body(values):
     options=values.duplicate()
     scale.y=1+val("Height")*.1
@@ -210,7 +213,18 @@ func update_body(values):
         var bs=[]
         var am=ArrayMesh.new()
         am.blend_shape_mode=Mesh.BLEND_SHAPE_MODE_NORMALIZED
-        if sex!="Growth":expression.fit(i,src[1],val("Lid"))
+        var edits=options.duplicate()
+        if val("Biceps")<0:edits.Biceps=val("Biceps")*.45
+        if sex!="Growth":
+            expression.fit(i,src[1],val("Lid"))
+            volume_target=Budget.targets(sex,options)
+            allocation[i]=Budget.solve(meta.depots[i],volume_target,edits)
+        # Finish the rest cage before creating normalized blink and pose targets.
+        for k in src[1]:
+            var weight=allocation[i].get(k,edits.get(k,0.))
+            if weight==0:continue
+            var edit=src[1][k]
+            for n in edit[0].size():verts[edit[0][n]]+=edit[1][n]*weight
         for k in src[1]:
             var key=src[1][k]
             if k in ["Blink","HalfBlink","Raise","Squat"]:
@@ -226,9 +240,6 @@ func update_body(values):
                 shape[1]=expression.normals(ar[1],src[1][k+"Normal"]) if src[1].has(k+"Normal") else ar[1]
                 bs.append(shape)
                 am.add_blend_shape(k)
-            elif val(k)!=0:
-                var weight=val(k)
-                for n in key[0].size():verts[key[0][n]]+=key[1][n]*weight
         ar[0]=verts
         orig[i]=verts
         if sex!="Growth":pressure_key(i,ar,am,bs)
@@ -346,27 +357,38 @@ func pose(walk,bend,up,twist,close,blink,jaw,turn,wrist=null,reaching=0.0):
         crouched=bend
         body.set_blend_shape_value(3,crouched)
     place()
-# Source order follows author.anatomy. Every sheet volume has 7 rings.
+# Main fascicles are followed by two sets of 22 secondary paths in author.anatomy.
+# Preserve both end rings and the centre of every intermediate cross section.
 func update_tissues():
+    var primary=["Deltoid","Biceps","Biceps","","Pectoral","Lat","Abdominal","Glute","Quadriceps","Quadriceps","",""]
+    var secondary=["NeckWidth","Deltoid","Lat","Pectoral","Abdominal","Pectoral","Abdominal","Pectoral","Abdominal","Glute","Quadriceps","Quadriceps","","","Quadriceps","","","","","","",""]
     for i in [2,3,4]:
         var ar=library[sex][i+1][0].duplicate()
         var verts=ar[0].duplicate()
         if i==2:
+            var thorax=rig.find_bone("Ribs")
             for j in verts.size():
-                if idx[i][4*j]==rig.find_bone("Ribs"):
-                    verts[j].z*=1+.16*val("RibDepth")
+                if idx[i][4*j]==thorax:verts[j].z*=1+.16*val("RibDepth")
         else:
-            var paths=["Deltoid","Biceps","Biceps","Biceps","Pectoral","Lat","Abdominal","Glute","Quadriceps","Quadriceps","Quadriceps",""] if i==3 else ["Fat","Fat","Fat","Chest","Fat"]
-            for k in 2*paths.size():
-                var amount=val(paths[k%paths.size()])
-                if i==4:
-                    amount+=val("Distribution")*[.12,-.12,.54,0.,-.6][k%paths.size()]
+            var paths=primary+primary+secondary+secondary if i==3 else ["","","Chest","","","Chest"]
+            if i==3:assert(verts.size()==paths.size()*70)
+            for k in paths.size():
+                var amount=val(paths[k])
                 if amount==0:continue
-                for ring in 7:
+                if paths[k]=="Biceps" and amount<0:amount*=.45
+                for ring in range(1,6):
                     var point=70*k+10*ring
                     var center=Vector3.ZERO
                     for j in 10:center+=verts[point+j]*.1
-                    for j in 10:verts[point+j]=center+(verts[point+j]-center)*(1+amount*.31)
+                    for j in 10:verts[point+j]=center+(verts[point+j]-center)*(1+amount*.31*sin(ring*PI/6.))
+            if i==4:
+                var fields=library[sex][i+1][1]
+                for k in fields:
+                    var amount=allocation[0].get(k,val(k))
+                    if k=="Biceps" and amount<0:amount*=.45
+                    if amount==0:continue
+                    var edit=fields[k]
+                    for j in edit[0].size():verts[edit[0][j]]+=edit[1][j]*amount
         ar[0]=verts
         var m=ArrayMesh.new()
         m.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,ar)
