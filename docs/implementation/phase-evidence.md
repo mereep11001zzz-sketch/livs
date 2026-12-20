@@ -2,6 +2,8 @@
 
 P2の各資料で確認した範囲、利用条件と検査への対応は[資料台帳](../../game/p2/PROTOCOL.md)で管理する。
 
+[P2.52dの試遊版・判定](../../game/p2/README.md)は前回の長髪の耳下に残った隙間を再検査。[変更箇所と失敗例](../../game/p2/lower/README.md)、[姿勢を揃えた毛先の測定](../../game/p2/evidence/lower52/tips.csv)、[実機の監査](../../game/p2/evidence/lower52/audit.log)、[固定版の再取得](../../game/p2/evidence/lower52/retrieval.log)を保存。P2未完了。
+
 [P2.51dの試遊版と判定](../../game/p2/README.md)では[耳にかかる長髪とカール](../../game/p2/temple/README.md)の曲線を調整。P2.50fとの[同じ画角の比較](../../game/p2/evidence/temple51/mask.csv)、[D試験先の更新・保存・性能・動作](../../game/p2/evidence/temple51/audit.log)、[固定版の再取得](../../game/p2/evidence/temple51/retrieval.log)を追加。耳下の開きが長髪で悪化し、頭髪とP2全体は未達。
 
 [P2.50fの試遊一式と判定](../../game/p2/README.md)では[頭蓋と首の接続・口腔](../../game/p2/cranial/README.md)を修正。Win64で[左右の386件](../../game/p2/evidence/cranial50/contact.csv)と[体軸の310件](../../game/p2/evidence/cranial50/axial.csv)を検査。[8プロセスの監査](../../game/p2/evidence/cranial50/audit.log)と[固定コミットからの再取得](../../game/p2/evidence/cranial50/retrieval.log)を記録。全身の組織の連続性、境界の形態、側頭部の髪・軽量版の密度、本人試遊が未達。P2未完了。

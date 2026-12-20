@@ -1,24 +1,47 @@
-# LIVS P2.51d ｜ ヒトリヴの全身・個体差・リグ
+# LIVS P2.52d ｜ ヒトリヴの全身・個体差・リグ
 
-![成人男女の皮膚つき全身。正面、髪なし](evidence/temple51/FRONT.jpg)
+![成人男女の皮膚つき全身。正面、髪なし](evidence/lower52/FRONT.jpg)
 
 | 横 | 背面 | 斜め |
 |---|---|---|
-| ![側面](evidence/temple51/PROFILE.jpg) | ![背面](evidence/temple51/BACK.jpg) | ![斜め](evidence/temple51/3-4.jpg) |
+| ![側面](evidence/lower52/PROFILE.jpg) | ![背面](evidence/lower52/BACK.jpg) | ![斜め](evidence/lower52/3-4.jpg) |
 
 | 同じ成人の骨格 | 筋腱を表示 | 脂肪・支持の代理形状 | 皮膚 |
 |---|---|---|---|
-| ![骨](evidence/temple51/Bone.jpg) | ![筋](evidence/temple51/Muscle.jpg) | ![支持](evidence/temple51/Support.jpg) | ![表面](evidence/temple51/Surface.jpg) |
+| ![骨](evidence/lower52/Bone.jpg) | ![筋](evidence/lower52/Muscle.jpg) | ![支持](evidence/lower52/Support.jpg) | ![表面](evidence/lower52/Surface.jpg) |
 
 | 顔 | 耳 | 手 | 足 |
 |---|---|---|---|
-| ![顔](evidence/temple51/FACE.jpg) | ![耳](evidence/temple51/EAR.jpg) | ![手](evidence/temple51/HAND.jpg) | ![足](evidence/temple51/FEET.jpg) |
+| ![顔](evidence/lower52/FACE.jpg) | ![耳](evidence/lower52/EAR.jpg) | ![手](evidence/lower52/HAND.jpg) | ![足](evidence/lower52/FEET.jpg) |
 
 | 同一個体・髪なし | 短髪 | 長髪 | カール |
 |---|---|---|---|
-| ![素顔](evidence/temple51/bare.jpg) | ![短髪](evidence/temple51/hair-1.jpg) | ![長髪](evidence/temple51/hair-2.jpg) | ![カール](evidence/temple51/hair-3.jpg) |
+| ![素顔](evidence/lower52/bare.jpg) | ![短髪](evidence/lower52/hair-1.jpg) | ![長髪](evidence/lower52/hair-2.jpg) | ![カール](evidence/lower52/hair-3.jpg) |
 
 **中間試遊版。P2未完了。** 画像はエディターを介さずWindowsで起動した版の描画。成人MとFは互いの変形で作っていない。Blender Studioの別々のCC0外皮ケージを使用し、支点・形態・内部の代理形状を個別に構築した。人体・顔はスタイライズド、髪のみ写実寄りを目指す。頭髪の表現と人体の自然さは要修正。正式採用とP3は保留。
+
+[Win64 ZIP](https://raw.githubusercontent.com/mereep11001zzz-sketch/livs/cdc07c47692104d563afdde760db720397235d51/game/p2/dist/LIVS-P2.52d-Win64.zip)　[操作動画 9.6秒](https://raw.githubusercontent.com/mereep11001zzz-sketch/livs/cdc07c47692104d563afdde760db720397235d51/game/p2/evidence/lower52/short.mp4)　[試遊とキー](#試遊)　[判定](#判定)　[編集原本](master/Hair.blend)　[資料と再現手順](lower/README.md)
+
+## P2.52d　長髪と肩の間隔
+
+| 前回 P2.51d | P2.52d 標準 | P2.52d 軽量 |
+|---|---|---|
+| ![旧版の耳下](evidence/temple51/shape-2-0-1.56.jpg) | ![新版の耳下](evidence/lower52/shape-2-0-1.56.jpg) | ![軽量版の耳下](evidence/lower52/shape-2-1-1.56.jpg) |
+| ![旧版の肩挙上](evidence/temple51/drape-0-1-19.jpg) | ![短い首と肩挙上](evidence/lower52/drape-0-1-19.jpg) | ![軽量時の短い首と肩挙上](evidence/lower52/drape-1-1-19.jpg) |
+
+**耳下で長髪の束の間隔が縮小。** 対象は男女各104本の後半8点。頭部形状とカール・短髪・人体のデータは維持。[横顔の同じ範囲](evidence/lower52/side.csv)で前後の束の間隔は標準M 142→118 px、F 89→72 px、軽量M 140→89 px、F 87→62 px。肌の影を含みうる画素指標のため、[毛先から変形後の皮膚までの距離](evidence/lower52/tips.csv)も計測した。最も開いた行は標準M 156 px、F 106 pxで変わらず、[正面の毛先を含む近遠の一致度](evidence/lower52/paired.csv)もM 89.92→89.70%、F 89.71→89.35%と低下した。肩から浮く束、髪の写実感と軽量時の輪郭は未達。
+
+[原本と実装](https://github.com/mereep11001zzz-sketch/livs/tree/b6af17c0bf451006ce5495de572753f5ba545408/game/p2)を Godot 4.5.1 で書き出し、[試験版と証拠](https://github.com/mereep11001zzz-sketch/livs/tree/cdc07c47692104d563afdde760db720397235d51/game/p2)を固定。P2.51dから専用D試験先を5ファイル一式で交換。[同じリンクからの自動試遊](evidence/lower52/audit.log)と[別の作業場所からの再取得](evidence/lower52/retrieval.log)を記録。本人の試遊は未検証。[同梱各ファイルと原本のSHA-256](dist/LIVS-P2.52d-Win64.json)も参照。
+
+| 取得先 | バイト | SHA-256 |
+|---|---:|---|
+| [Win64 ZIP](https://raw.githubusercontent.com/mereep11001zzz-sketch/livs/cdc07c47692104d563afdde760db720397235d51/game/p2/dist/LIVS-P2.52d-Win64.zip) | 48,159,231 | `c2afb7575e7c161544d975c3b0c3b45577f67b3316099e6b53bb42ac6bc7d2b1` |
+| [長髪とカール 9.6秒](https://raw.githubusercontent.com/mereep11001zzz-sketch/livs/cdc07c47692104d563afdde760db720397235d51/game/p2/evidence/lower52/short.mp4) | 4,494,906 | `54dff5bf8ab5242e9b570e48d888485c3a3355090e6722a3f528f70e31ab7344` |
+| [全身と保存・復元](https://raw.githubusercontent.com/mereep11001zzz-sketch/livs/cdc07c47692104d563afdde760db720397235d51/game/p2/evidence/lower52/P2.52d.mp4) | 4,701,981 | `c379f696133f13f3324b20ec655ef6262defc725ef3bbb27359a05d97cc2ba3e` |
+| [髪の比較と動作](https://raw.githubusercontent.com/mereep11001zzz-sketch/livs/cdc07c47692104d563afdde760db720397235d51/game/p2/evidence/lower52/groom.mp4) | 22,605,969 | `6388ef50b4a4172eac03768bd347b3bb6c7f405e01a2f733098f8cc89734159c` |
+| [長髪と肩の動作](https://raw.githubusercontent.com/mereep11001zzz-sketch/livs/cdc07c47692104d563afdde760db720397235d51/game/p2/evidence/lower52/drape.mp4) | 8,876,583 | `30816092cdc54af5205240c4e261c48124d39ce7b9a94fe8740aa82bc17fb6c4` |
+
+### 以下はP2.51dの記録
 
 [Win64 ZIP](https://raw.githubusercontent.com/mereep11001zzz-sketch/livs/933cc708bafa0b14e6ae66d8afb7be35e68b9ac3/game/p2/dist/LIVS-P2.51d-Win64.zip)　[操作動画 9.6秒](https://raw.githubusercontent.com/mereep11001zzz-sketch/livs/933cc708bafa0b14e6ae66d8afb7be35e68b9ac3/game/p2/evidence/temple51/short.mp4)　[試遊とキー](#試遊)　[判定](#判定)　[編集原本](master/Hair.blend)　[資料と再現手順](temple/README.md)
 
@@ -524,7 +547,7 @@ Windowsの自動操作で、両者の歩行・しゃがみ、腕と手、瞬き�
 
 ## 試遊
 
-ZIP内の全5ファイルを新規フォルダーへ展開し、`LIVS.exe` を起動。右上寄りの `P2.51d` を確認する。Dの常設版は維持する。Godotエディターは不要。パネルはキーの案内。
+ZIP内の全5ファイルを新規フォルダーへ展開し、`LIVS.exe` を起動。右上寄りの `P2.52d` を確認する。Dの常設版は維持する。Godotエディターは不要。パネルはキーの案内。
 
 | 操作 | キー |
 |---|---|
@@ -552,11 +575,11 @@ ZIP内の全5ファイルを新規フォルダーへ展開し、`LIVS.exe` を�
 | 01 成人基準 | 未達 | [体幹と頭頸部の骨と外皮の交差](evidence/cranial50/axial.csv)を修正。[骨盤と大腿の付着](pelvis/README.md)を修正。[大腿の筋と支持層](thigh/README.md)を更新。同一の正投影・姿勢・光で双方の全身と寄りを確認。内部は[骨格](evidence/views/bone-angle.jpg)・[筋束](evidence/views/muscle-angle.jpg)・[支持](evidence/views/support-angle.jpg)の代理形状。全身の組織の厚みと付着から連続皮膚を生成する因果関係は未完成。外皮は複合体型の588姿勢で再検査。動作全区間は未検証 |
 | 02 個体差 | 未達 | 単独・中間・複合・別の組合せを実行。下表の対応範囲に限る。境界全域の検査と年齢別原本は不足 |
 | 03 動作・接触 | 未達 | [頭部と軸椎の回旋・下顎の追従](evidence/cranial50/contact.csv)を再検査。[股関節の屈曲](hip/README.md)を補正。境界での折れが残る。左右の上腕の90度挙上と[脇の伸縮](shoulder/README.md)を測定。P2.25で[左肘の3本の骨端](joint/README.md)を連続検査。 [解放のカメラ](framing/README.md)を修正。[手首・肘の角度と体表](elbow/README.md)、両側接触・運搬・解放を近景と軽量で検査。P2.23の近景で低摩擦と到達不足を確認。[支持足と体幹](gait/README.md)を再検査。[手の関節](digits/README.md)を再検査。[足の内部と接地](foot/README.md)を測定。[足指の屈伸・踵上げ](toes/README.md)を確認。[膝蓋骨と外皮の交差](knee/README.md)を修正。[歩行中の膝裏](flex/README.md)の伸縮は改善。[膝の隣接面](flex/creases.md)の90度超は解消。[親指の原本を調整](axis/README.md)。全動作の貫通検査と自然さは未達 |
-| 04 保存 | 合格（試験範囲） | [体型・顔・髪・視点](evidence/temple51/full-saved.json)を[別PIDで復元](evidence/temple51/restore-result.json)。把持・瞬き・一時ポーズは保存せず安静復帰。不正な髪番号・身長を拒否して正常ファイルを維持 |
-| 05 頭髪 | 未達 | [複合動作2,304件](evidence/temple51/drape.csv)と[再構成3,456件](temple/README.md)で固定区間外の皮膚交差0、隣接面90度超0。[4方式](evidence/temple51/optics.csv)・[艶と密度](evidence/temple51/paired.csv)を比較。生え際・つむじ、耳下の開きと毛先が未達 |
-| 06 軽量版 | 未達 | 初回切替は軽量へ23.247 ms、標準へ30.161 ms。実機の速度・メモリ予算は測定範囲で合格。近遠の実指と足裏も検査。毛先と見かけの密度が近遠で異なる。全個体の識別性と遠景の輪郭は未達 |
+| 04 保存 | 合格（試験範囲） | [体型・顔・髪・視点](evidence/lower52/full-saved.json)を[別PIDで復元](evidence/lower52/restore-result.json)。把持・瞬き・一時ポーズは保存せず安静復帰。不正な髪番号・身長を拒否して正常ファイルを維持 |
+| 05 頭髪 | 未達 | [実機2,304件](evidence/lower52/drape.csv)と[再構成3,456件](lower/README.md)で固定区間外の皮膚交差0、隣接面90度超0。[4方式](evidence/lower52/optics.csv)と[艶・密度](evidence/lower52/paired.csv)を比較。生え際とつむじ、毛先の浮きと自然なまとまりは未達 |
+| 06 軽量版 | 未達 | 初回切替は軽量へ23.974 ms、標準へ31.572 ms。実機の速度・メモリ予算は測定範囲で合格。近遠の実指と足裏も検査。毛先と見かけの密度が近遠で異なる。全個体の識別性と遠景の輪郭は未達 |
 
-[P2.51dの実測](evidence/temple51/audit.log)は Core i9-10850K、GeForce RTX 2070 SUPER、1152×648。Windowsで従来の18条件に初回切替の2条件を加えた計20条件を比較。[仮予算](PROTOCOL.md)の範囲内。画面外の個体も動作させたまま計測した。本人の試遊は未検証。
+[P2.52dの実測](evidence/lower52/audit.log)は Core i9-10850K、GeForce RTX 2070 SUPER、1152×648。Windowsで従来の18条件に初回切替の2条件を加えた計20条件を比較。[仮予算](PROTOCOL.md)の範囲内。画面外の個体も動作させたまま計測した。本人の試遊は未検証。
 
 | 測定項目 | P2.38a | P2.39 | P2.40 | P2.41 | P2.42 | P2.43 | P2.44 | P2.45 | P2.46 | P2.47 | P2.48a | P2.50f |
 |---|---:|---:|---:|---:|---:| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
