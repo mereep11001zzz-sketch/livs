@@ -18,10 +18,10 @@ def oral(s):
  x,y,z=v[ids].T
  # Limit the pharyngeal extension behind the tongue. Preserve vermilion
  # and dental margins. Compress only from the posterior end.
- d=ease(y,-100,-19)
- delta=np.column_stack((-.145*x*d,-d*(33 if s=='M' else 34),d*ease(z,1580 if s=='M' else 1465,1540 if s=='M' else 1415)*(18 if s=='M' else 30)))
- delta[:,2]+=ease(y,-109,-82)*ease(z,1474,1448)*(0 if s=='M' else 4)
- delta[:,2]-=ease(z,1600 if s=='M' else 1486,1636 if s=='M' else 1515)*ease(y,-117,-92)*10
+ d=np.maximum(0.,(y+53.)/53.)
+ delta=np.column_stack((-.08*x*d,-d*(33 if s=='M' else 34),ease(y,-100,-19)*ease(z,1572 if s=='M' else 1464,1540 if s=='M' else 1415)*(18 if s=='M' else 30)))
+ delta[:,2]+=ease(y,-109,-82)*ease(z,1467,1448)*(0 if s=='M' else 4)
+ delta[:,2]-=ease(z,1602 if s=='M' else 1492,1636 if s=='M' else 1515)*ease(y,-117,-92)*10
  for k in o.data.shape_keys.key_blocks:
   pos=points(o,k.name)
   if k.name in ('SculptReach','SculptCarry'):

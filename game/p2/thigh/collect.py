@@ -2,16 +2,22 @@
 from pathlib import Path
 import shutil,sys,json,itertools,subprocess,hashlib
 root=Path(__file__).resolve().parents[1]
+cranial='--cranial' in sys.argv
+if cranial:sys.argv.remove('--cranial')
 hip="--hip" in sys.argv
 if hip:sys.argv.remove("--hip")
+hip=hip or cranial
 pelvis=hip or "--pelvis" in sys.argv
 if '--pelvis' in sys.argv:sys.argv.remove("--pelvis")
-version="P2.48a" if hip else "P2.47" if pelvis else "P2.46"
-folder="hip48a" if hip else "pelvis47" if pelvis else "thigh46"
+version="P2.50f" if cranial else "P2.48a" if hip else "P2.47" if pelvis else "P2.46"
+folder="cranial50" if cranial else "hip48a" if hip else "pelvis47" if pelvis else "thigh46"
 out=root/'evidence'/folder
 runs=Path(sys.argv[1])
 body=runs/'body'
 suites={'thigh':body/'thigh','bench':body/'bench','full':runs/'full','restore':runs/'restore'}
+if cranial:
+ suites.update(skull=body/'cranial',face=body/'face')
+ shutil.copyfile(body/'cranial/models.jsonl',out/'skull-models.jsonl')
 shutil.copyfile(body/'thigh/models.jsonl',out/'models.jsonl')
 for label,p in suites.items():
  for n in ['run.jsonl','result.json']:shutil.copyfile(p/n,out/(label+'-'+n))
@@ -47,6 +53,23 @@ def encode(output,sets):
 if pelvis:
  for n in (230,234,573):
   shutil.copyfile(body/'thigh'/f'{n:04d}.jpg',out/f'flex-{n}.jpg')
+if cranial:
+ for s in ['skull','face']:
+  data=[r for r in map(json.loads,(out/(s+'-run.jsonl')).read_bytes().splitlines()) if r['event']=='frame']
+  ids={}
+  for name,group in itertools.groupby(data,key=lambda r:r['stage']):
+   if s=='face' and not name.startswith(('face-0-0-','face-2-1-','turn-','special-')):continue
+   chunk=list(group)
+   item=max(chunk,key=lambda r:r['blink']) if 'blink' in name or 'both' in name else chunk[-1]
+   ids[name]=item['n']
+  if s=='skull':
+   for name in ['motion-yaw','motion-turn-low']:
+    items=[r for r in data if r['stage']==name]
+    for suffix,fn in [('left',min),('right',max)]:
+     ids[name+'-'+suffix]=fn(items,key=lambda r:r['cranial']['readings'][0]['turn'][0])['n']
+  for key,n in ids.items():shutil.copyfile(suites[s]/f'{n:04d}.jpg',out/f'{s}-{key}.jpg')
+  (out/f'{s}-stills.json').write_text(json.dumps(ids,indent=2)+'\n')
+  encode(s+'.mp4',[s])
 encode('thigh.mp4',['thigh'])
 encode(version+'.mp4',['full','restore'])
 (out/'media.sha256').write_text(''.join(f'{hashlib.sha256(f.read_bytes()).hexdigest()}  {f.relative_to(out).as_posix()}\n' for f in sorted(out.rglob('*')) if f.suffix in ['.jpg','.npz','.png','.mp4','.json','.jsonl','.txt','.csv']))

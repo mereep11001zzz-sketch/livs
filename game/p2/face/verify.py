@@ -1,8 +1,8 @@
 """Audit actual Win64 frame landmarks against the 4 headless shape profiles."""
 import math,json,csv
 from pathlib import Path
-def verify(root,ev):
- with (root/'face/surface.csv').open(newline='') as f: rows=list(csv.DictReader(f))
+def verify(root,ev,surface=None):
+ with (surface or root/'face/surface.csv').open(newline='') as f: rows=list(csv.DictReader(f))
  assert len(rows)==1056
  by_id={}
  for row in rows:

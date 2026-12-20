@@ -10,7 +10,7 @@ def inspect(folder,dest):
  cache={}
  with dest.open('w',newline='') as f:
   out=csv.writer(f)
-  out.writerow(["sample","stage","rig","frame","Head","Neck","Ribs","Spine","Root","other","sha256"])
+  out.writerow(["sample","stage","rig","frame","Head","Neck","Ribs","Spine","Root","Cervical","other","sha256"])
   for row in map(json.loads,(folder/'models.jsonl').read_bytes().splitlines()):
    if not row["profile"].endswith(('-base','-crouch','-walk')):continue
    tag=row['rig']
@@ -23,6 +23,6 @@ def inspect(folder,dest):
    _,points=load(folder,row['stem'])
    hits=surface(points[0],sk).overlap(surface(points[1],bone))
    groups=Counter(labels[j] for i,j in hits)
-   parts=[groups[n] for n in ('Head','Neck','Ribs','Spine','Root')]
+   parts=[groups[n] for n in ('Head','Neck','Ribs','Spine','Root','Cervical')]
    out.writerow([row['stem'],row['profile'],tag,row['step'],*parts,len(hits)-sum(parts),row["digest"]])
 if __name__=='__main__':inspect(*map(Path,sys.argv[sys.argv.index('--')+1:]))

@@ -49,7 +49,15 @@ def emit(o,small=False):
    proxy.data=src.copy()
    for g in o.vertex_groups:proxy.vertex_groups.new(name=g.name)
    mask=proxy.vertex_groups.new(name='BudgetMask')
+   # Preserve the distribution below 1.37m on these specific masters.
+   # Ratios calibrated using Blender 4.4.0. Check world positions again
+   # after any topology change rather than assuming the count is enough.
+   if not alt and 'skull' in bpy.data.objects['Structure'+sex]:
+    mod.ratio=.6062341995239258 if sex=='M' else .734251741886139
+   elif alt and not growth and sex=='F':
+    mod.ratio=.7017128782272339
    keep=src.attributes['ProtectedFace'].data
+   cavity=set(o.get("oral_cavity",[]))
    def anterior(v):
     z=arm.data.bones['Ribs'].head_local.z
     shoulder=arm.data.bones['ArmL'].head_local
@@ -57,6 +65,10 @@ def emit(o,small=False):
     x,y,h=abs(v.co.x),v.co.y,v.co.z
     # Preserve the five web spaces and plantar contact faces. A coarse
     # triangle across an MTP joint can cut the moving support pad.
+    # Avoid bridging the philtrum to the nasal sill under negative
+    # nose, lip and age edits. Keep these short loops on both F rigs.
+    if sex=="F" and v.index in cavity and y>-.085:return True
+    if sex=='F' and 1.482<h<1.531 and x<.039 and y<-.088:return True
     if 'Toe1L' in names and h<.079 and -y>.041:return True
     if sex=="M" and "Toe1L" in names and .071<h<.135 and x<.081 and -.012<y<.048:return True
     # Protect the flexion crease against long bridges across the joint.

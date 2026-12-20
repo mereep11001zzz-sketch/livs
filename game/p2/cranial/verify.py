@@ -42,5 +42,20 @@ def controls():
  fit(final)
  reg,trace=check(base,'axial',212)
  fit(reg)
+ oral=[]
+ for f in ['oral-before','oral-failed','oral-partial','oral']:
+  data=list(csv.DictReader((base/(f+'.csv')).open()))
+  keys=[(r['sex'],r['lod'],r['profile'],r['phase'],r['step']) for r in data]
+  assert len(keys)==len(set(keys))==1056
+  if oral:assert keys==oral
+  oral=keys
+  bad=[r for r in data if any(int(r[k])>0 for k in ['upper_skin','lower_skin','tongue_skin','upper_lower','lower_tongue','tongue_upper'])]
+  folded=sum(int(r['pairs'])>0 for r in data)
+  print(f,'affected oral and surface samples',len(bad),folded)
+  if f=='oral':
+   assert not bad and not folded and min(float(q['min_globe_mm']) for q in data)>0
+  elif f=='oral-failed':assert len(bad)==528
+  elif f=='oral-partial':assert len(bad)==0 and folded==2
+  else:assert not bad and folded==70
  print('PASS reimport, matched poses and upper cervical motion')
 if __name__=='__main__':controls()
