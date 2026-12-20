@@ -218,7 +218,13 @@ for sex in ('M' if growth else 'MF'):
     names.append(helper)
     for changes in offsets.values():
      if parent in changes:changes[helper]=changes[parent]
-  meta(dict(**({"thigh":json.loads(arm["thigh"])} if "thigh" in arm else {}),**({"knee":json.loads(arm["knee"])} if "knee" in arm else {}),**({"foot_paths":json.loads(arm["foot_paths"])} if "foot_paths" in arm else {}),**({"arm_paths":json.loads(arm["arm_paths"]),"arm_bindings":json.loads(arm["arm_bindings"])} if "arm_paths" in arm else {}),segments=offsets,bones=bones,pinch=extra,face=face,eye=coord(arm['eye']),crown=coord(arm['crown'])))
+  cranial={}
+  if not alt and 'skull' in bpy.data.objects['Structure'+sex]:
+   skull=json.loads(bpy.data.objects['Structure'+sex]['skull'])
+   parts=skull['parts']
+   cranial['cranium']={d:[parts['Condyle'+d][0],parts['Facet'+d][1]-14] for d in 'LR'}
+   assert max(max(v) for v in cranial['cranium'].values())+14<=1946
+  meta(dict(**cranial,**({"thigh":json.loads(arm["thigh"])} if "thigh" in arm else {}),**({"knee":json.loads(arm["knee"])} if "knee" in arm else {}),**({"foot_paths":json.loads(arm["foot_paths"])} if "foot_paths" in arm else {}),**({"arm_paths":json.loads(arm["arm_paths"]),"arm_bindings":json.loads(arm["arm_bindings"])} if "arm_paths" in arm else {}),segments=offsets,bones=bones,pinch=extra,face=face,eye=coord(arm['eye']),crown=coord(arm['crown'])))
   for small in [False,True]:emit(bpy.data.objects['Skin'+sex],small)
   if alt:continue
   for name in ['Structure','Muscle','Support']:emit(bpy.data.objects[name+sex])

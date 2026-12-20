@@ -549,6 +549,7 @@ func pose(walk,bend,up,twist,close,blink,jaw,turn,wrist=null,reaching=0.0,cleara
     if stepper!=null:bend=stepper.effective(bend)
     rotate_joint("Spine",Vector3.RIGHT,.27*bend+val("Posture")*.13)
     rotate_joint("Neck",Vector3.RIGHT,val("Age")*.105)
+    if rest.has("Cervical"):rotate_joint("Cervical",Vector3.UP,turn*.4)
     rotate_joint("Head",Vector3.UP,turn)
     resize_joint("Head",Vector3(1+val("Skull")*.12,head_ratio(),1+val("SkullDepth")*.05))
     for side in ["L","R"]:

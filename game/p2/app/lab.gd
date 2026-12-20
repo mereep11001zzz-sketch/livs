@@ -1,7 +1,7 @@
 extends Node3D
 
 const Actor=preload("res://actor.gd")
-const BUILD="P2.48a"
+const BUILD="P2.50"
 const VIEWS=["FRONT","PROFILE","BACK","3/4","FACE","HAND","FEET","EAR","GRIP","CROWN","TORSO"]
 const LAYERS=["Surface","Bone","Muscle","Support"]
 var people=[]
@@ -37,6 +37,7 @@ var arm_view=false
 var elbow_view=false
 var chart=preload("res://section.gd").new()
 var joint=preload("res://joint.gd").new()
+var cranial=preload('res://cranial.gd').new()
 var hip=preload("res://pelvic_panel.gd").new()
 var thigh_test
 var thigh=preload("res://thigh_panel.gd").new()
@@ -155,6 +156,12 @@ func _ready():
     hip.mouse_filter=Control.MOUSE_FILTER_IGNORE
     hip.hide()
     ui.add_child(hip)
+    cranial.lab=self
+    cranial.size=Vector2(884,648)
+    cranial.clip_contents=true
+    cranial.mouse_filter=Control.MOUSE_FILTER_IGNORE
+    cranial.hide()
+    ui.add_child(cranial)
     init_test()
 func block(d,pos,c):
     var m=MeshInstance3D.new()
@@ -195,7 +202,7 @@ func build_panel():
     active=label(906,23,"",19,"75ebca")
     status=label(906,59,"",14)
     var y=108
-    for line in ["01    CAMERA    D  Torso  F  Arm","F2–5    Front · Side · Back · 3/4","F6–9 Face Hand Feet Ear   O Top","Drag R  Orbit     Wheel  Zoom","Space   Reset       V   Pair / Solo","02    FORM    M Joints    Z Slice","L  Layer   N  LOD   A  Growth","[  ]   Parameter       −  +   Edit","0 Reset   Y Hair   U Alpha   P Style","03    MOTION    S  Shoulder","W   Walk      C   Squat     R   Raise","T   Twist      H   Curl       Q   Turn","B   Blink      J   Jaw        G   Grasp","K Carry   I Slip   F1 Grip   X Limb","04    PROFILE","F10   Save    F11   Load    Esc   Exit"]:
+    for line in ["01    CAMERA    D  Torso  F  Arm","F2–5    Front · Side · Back · 3/4","F6–9 Face Hand Feet Ear   O Top","Drag R  Orbit     Wheel  Zoom","Space   Reset       V   Pair / Solo","02    FORM    M Joints    Z Slice","L  Layer   N  LOD   A  Growth","[  ]   Parameter       −  +   Edit","0 Reset   Y Hair   U Alpha   P Style","03    MOTION    S  Shoulder","W   Walk      C   Squat     R   Raise","T   Twist      H   Curl       Q   Turn","B   Blink      J   Jaw        G   Grasp","K Carry   I Slip   F1 Grip   X Limb","04    PROFILE       Home  Skull","F10   Save    F11   Load    Esc   Exit"]:
         var heading=line.begins_with("0") and line[1]!=" "
         if heading:
             box_ui(906,y-5,222,1,"345062")
@@ -246,6 +253,10 @@ func layout():
     elif view<4 or view==10 or view==6:focal.z=walk_time
     bounce.visible=plantar.visible
     grid.visible=not plantar.visible and not patella.visible and not hip.visible
+    if cranial.visible:
+        angle=cranial.angle()
+        span=(.180 if cranial.detail else .504)*zoom
+        if not cranial.detail:span*=1.+.13*abs(sin(angle))
     if hip.visible:
         angle=[.09,-1.10,1.45][hip.angle_id]*(1. if hip.side=="L" else -1.)+orbit
         span=(.68 if hip.skin else .972)*zoom
@@ -276,6 +287,9 @@ func layout():
             center=a.to_global(a.pivot("HandL").origin)+Vector3(0,-.106,0)
             if fingers.visible:center+=Vector3(-.030,0,.018)
         if view in [4,7,9]:center=a.face_root.to_global(a.vec(a.meta.eye)-a.standard.Head)-Vector3(.037,0,.061)
+        if cranial.visible:
+            if cranial.detail:center=cranial.center(a)
+            else:center.y-=.026
         if view==8:center=Vector3(.25,1.04,.40)
         if view in [4,5,7,9]:
             a.position+=focal-center
@@ -310,6 +324,12 @@ func layout():
     active.text="TAB   /   "+["M","F"][who]+"    •    "+VIEWS[view]
     status.text=LAYERS[layer]+"    /    "+("Dual" if pair else "Solo")+"    /    %.2fx"%(1/zoom)
     editor.text="EDIT    "+controls[param]+"    %+.2f"%people[who].val(controls[param])+"\n"+note
+    if cranial.visible:
+        active.text="TAB   /   "+people[who].sex+"    •    SKULL"
+        status.text="M   Focus     T   Angle     L   Skin"
+        action.text="Q  Turn     J  Jaw     Home  Exit"
+        cranial.measure()
+        return
     if hip.visible:
         active.text="TAB   /   "+people[who].sex+"    •    HIP"
         status.text="M   Area map     N   LOD" if hip.skin else "L   Skin     T   Angle"
@@ -355,6 +375,36 @@ func layout():
         action.text="8  Hair sheen   "+("OFF" if hair_matte else "ON")
 
 func command(k):
+    if cranial.visible:
+        if k==KEY_HOME:
+            cranial.close()
+            return
+        if k==KEY_M:
+            cranial.detail=not cranial.detail
+            cranial.axis=0
+            orbit=0.
+            zoom=1.
+            cranial.set_surface(false)
+            return
+        if k==KEY_T:
+            cranial.axis=(cranial.axis+1)%4
+            orbit=0.
+            return
+        if k==KEY_L:
+            cranial.set_surface(layer!=0)
+            if layer==0:cranial.detail=false
+            return
+        if k==KEY_N:
+            for a in people:a.far_view=not a.far_view
+            cranial.set_surface(layer==0)
+            return
+        if k not in [KEY_ESCAPE,KEY_SPACE,KEY_TAB,KEY_Q,KEY_J,KEY_B,KEY_C,KEY_R,KEY_BRACKETLEFT,KEY_BRACKETRIGHT,KEY_EQUAL,KEY_PLUS,KEY_MINUS,KEY_0]:return
+    elif k==KEY_HOME:
+        if adult or grasp or hip.visible or patella.visible or thigh.visible or shoulder.visible or plantar.visible or fingers.visible or chart.visible or motion.visible or joint.enabled:return
+        for a in people:
+            if not a.meta.has("cranium"):return
+        cranial.open()
+        return
     if hip.visible:
         if k==KEY_L:
             hip.skin=not hip.skin
@@ -786,6 +836,7 @@ func clear_toes():
         a.toes.lift=0.;a.toes.curl=0.;a.toes.active=0
 
 func neutral():
+    if cranial.visible:cranial.close()
     hip.clear_surface()
     hip.hide()
     thigh.hide()
@@ -1006,6 +1057,7 @@ func record(stage,n):
             event.turn=blend[KEY_Q]*sin(t*5)*.63
             event.uv_mode=alpha
             event.steps=rig_frame-head_clock
+        if capture=="cranial":cranial.snapshot(event,i==n-1)
         if capture=="thigh":thigh_test.snapshot(self,event,i==n-1)
         inputs.clear()
         await RenderingServer.frame_post_draw
@@ -1100,6 +1152,7 @@ func groom_suite():
 func run_suite():
     await get_tree().process_frame
     if capture=="gait":await gait_test.sample(self)
+    elif capture=="cranial":await cranial.sample()
     elif capture=="thigh":
         thigh_test=preload("res://thigh_probe.gd").new()
         await thigh_test.sample(self)
