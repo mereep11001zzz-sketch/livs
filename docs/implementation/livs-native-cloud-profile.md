@@ -47,3 +47,5 @@ Win64試遊はCIの成功後、[PLAY.txt](../../engine/fixtures/PLAY.txt) に従
 2026-12-21 JST: 統合コマンドで独自ランタイムのビルド、出力照合、既存MCPのリグ/PBR、柵のGeometry Nodes 5ケースを別Linuxクラウド（Blender 4.3.2／g++ 14.2／Python 3.12.16）で一括再検証済み。ランタイム変更 e020417 の[Windows CI再検証](https://github.com/mereep11001zzz-sketch/livs/actions/runs/50692500065)も合格。
 
 2026-12-21 JST: [Windows自動操作試験](https://github.com/mereep11001zzz-sketch/livs/actions/runs/50693577868) で `8f80322514d609b55c5576ccb16c9771beb86d2c` のネイティブEXEを起動。Win32ウィンドウの表示と描画、Dで最初のモデルが移動、2で別モデルに切り替え、Wで二体目が移動し、各入力後にフレームが変化することを自動試験で確認した。外部Visual C++再頒布ランタイムのDLL依存なし。試験用ZIPと版・ハッシュの控えの生成に成功。GUIの自動試験は実物のウィンドウ入力経路を通すが、本人の試遊ではない。
+
+2026-12-21 JST: 別の実際の Codex Cloud タスクでプロジェクト設定付きの `b275b20ed850c5e96b2fa0636fcb499c37f625f9` を確認。`livs_blender` 10操作は設定にあり、隔離アプリサーバーでの検出および直接stdioの試験とは別に、管理されたCloudタスクのツール一覧に `livs_blender` は現れず、ネイティブ呼び出しは確認できなかった。本人専用の新規 `LIVS Native Engine Cloud` は保存できていない。旧 `LIVS Cloud` は無変更。作成入口が利用できる場合は [公式手順](https://learn.chatgpt.com/docs/environments/cloud-environments) に従って本人専用で別登録し、新しいプロファイルを選んだタスクで操作を1件実行するまで合格扱いにしない。
