@@ -23,11 +23,25 @@ Install script は環境にあるツールの確認だけを行う。Blender、P
 - `mcp-rig.log`：小型フィクスチャを既存MCPで造形し、名前付き2ボーン、ウェイト、曲げ量、材質、スキン付きGLBの出力を順に試験する。Godotは起動しない。
 - `mcp-geometry-nodes.json`：柵の基本、同条件での再生成、高さ、本数、間隔の5ケース。同じ形状の照合、保存した `.blend` の再読込、GLB 5件、範囲外・任意コード欄・上書きの拒否を確認する。柵の結果で植生、髪、人物、布まで通ったとは扱わない。
 
+## Blender MCP を Codex に登録
+
+信頼済みの LIVS チェックアウトでは [プロジェクト設定](../../.codex/config.toml) で `livs_blender` を stdio 登録する。リポジトリ直下から起動し、`codex mcp get livs_blender --json` で設定を確認する。ホスト側の信頼設定をこのリポジトリから強制しない。公開URL・トークン・アカウント全体の設定変更は不要。[OpenAI公式の登録ガイド](https://developers.openai.com/codex/mcp)
+
+- プロジェクトから Codex CLI が登録を読み取ることを確認した。
+- 隔離したCodexアプリサーバーが、同じ定義で Blender MCP プロセスを起動し、柵の生成・検品・出力を含む10ツールを列挙した。
+- 実行側は stdio の造形/骨/リグ/PBR/Geometry Nodes スモークで確認した。Codex の管理されたCloudチャットでネイティブツールとして出現・呼び出しできるか、再利用する専用Cloudの正式登録とは別の判定とする。
+
+## 独自エンジンでの人物プレビュー
+
+`8f80322514d609b55c5576ccb16c9771beb86d2c` は、独自CPUレンダラーが別々に作った合成男女GLBを読み、両方のスキニングで画像が変わることをLinux Cloudで確認した起点。アセットは [生成元と出典](../../tools/cloud/art/native_people.md) に記録。これらは制作承認を求めるモデルではなく、私的コンセプトや過去の原本は同梱しない。cgltf はGLBの読み取りに限定（MIT、[同梱ライセンス](../../engine/third_party/cgltf-LICENSE.txt)）。
+
+Win64試遊はCIの成功後、[PLAY.txt](../../engine/fixtures/PLAY.txt) に従って別フォルダへ展開。1/2で切替、WASDまたは矢印で移動、Escで終了する。通常起動ではセーブを作らず、旧版を上書きしない。CIは画面なしの描画に加え、通常のWin32ウィンドウにテスト入力を送り、両方が動いたかを確かめる。これは本人のキーボード試遊、採用コンセプトの再現、製品品質の歩行・髪の合格とは異なる。
+
 ## 検証の境界
 - 別のLinuxクラウド機で統合コマンドを実行：Blender 4.3.2、Python 3.12.16、g++ 14.2.0。ゲームエンジン依存なしでランタイム、保存、描画、静止GLBの受け渡しに成功。Dracoは任意で未使用。
 - 実際のCodex Cloud（GPT-6.3 Astra Persistent）で `cf757b6084aacbb35f664a364533d950556c3c2f` のC++17ビルド・保存・描画・Blender静止GLB出力が合格。二度のPPM/GLBが一致。専用設定の正式登録とは別判定。
 - [Windows CI](https://github.com/mereep11001zzz-sketch/livs/actions/runs/50690862857)で同じSHAのWin64ビルド・コンソール起動・描画ファイル出力・保存復元が合格。対話画面とキーボード、配布物の確認は別。
 - 静止GLBの受け渡し確認と、独自ランタイムで人物モデルを取り込み、肌や髪を描画してリグで動かすことは別。後者はこのゲートに含まれない。
-- Cloud上のGPU、配布用Win64パッケージ、Windows GUI/キーボード実操作、正式採用コンセプトの3D再現度は未検証のまま区別する。
+- Cloud上のGPU、本人のWindowsキーボード実操作、正式採用コンセプトの3D再現度は、別途合格した記録があるまで未検証のまま区別する。
 
 2026-12-21 JST: 統合コマンドで独自ランタイムのビルド、出力照合、既存MCPのリグ/PBR、柵のGeometry Nodes 5ケースを別Linuxクラウド（Blender 4.3.2／g++ 14.2／Python 3.12.16）で一括再検証済み。ランタイム変更 e020417 の[Windows CI再検証](https://github.com/mereep11001zzz-sketch/livs/actions/runs/50692500065)も合格。
