@@ -3,14 +3,16 @@ from pathlib import Path
 import json,hashlib,csv,math,itertools,statistics
 if not __debug__:raise RuntimeError('assertions required')
 root=Path(__file__).resolve().parent.parent
-ev=root/'evidence'/'cranial50'
+import sys
+temple='--temple' in sys.argv
+ev=root/'evidence'/('temple51' if temple else 'cranial50')
 def read(p):return json.loads(p.read_bytes())
 def digest(b):return dict(bytes=len(b),sha256=hashlib.sha256(b).hexdigest())
 def frames(name):
  data=[r for r in map(json.loads,(ev/(name+'-run.jsonl')).read_bytes().splitlines()) if r['event']=='frame']
  assert all(r['n']==i for i,r in enumerate(data))
  return data
-m=read(root/'dist/LIVS-P2.50f-Win64.json')
+m=read(root/'dist'/('LIVS-P2.51d-Win64.json' if temple else 'LIVS-P2.50f-Win64.json'))
 def table(file):
  with file.open(newline='') as f:return list(csv.DictReader(f))
 roots=table(ev/'roots.csv')
@@ -72,7 +74,7 @@ for o in opt:
   image=ev/'frames'/f'{n:04d}.png'
   assert digest(image.read_bytes())['sha256']==files[image.name]
 for i in range(4 if current else 3):
- print('Mode',i,'avg d2, missing%, reversed MAE',*[round(statistics.mean(float(o[k]) for o in opt if int(o['mode'])==i),4) for k in ['mean_abs_d2','vs_union_missing_pct','reversed_mae']])
+ print('Mode',i,'avg d2, signed area deficit vs modes 0-2 (%), reversed MAE',*[round(statistics.mean(float(o[k]) for o in opt if int(o['mode'])==i),4) for k in ['mean_abs_d2','vs_union_missing_pct','reversed_mae']])
 if current:
  def avg(i,k):return statistics.mean(float(o[k]) for o in opt if int(o['mode'])==i)
  for k in ('mean_abs_d2','absent_pct','reversed_pct_over_12'):
