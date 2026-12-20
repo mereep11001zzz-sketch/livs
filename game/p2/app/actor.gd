@@ -952,6 +952,7 @@ func hair_mesh(style,low,reverse_order=false):
         rng.seed=i*933+5
         var strand=Color("221613").lerp(Color("70492f"),.24+rng.randf()*.53)
         var width=(.007 if i<112 else rng.randf_range(.0048,.0095))*(1.23 if low else 1.)
+        if style>=2 and low and i>=184:width*=1.20
         if i>=184 and (i-184)%8 in [0,7]:width*=.39
         if i>=112 and i<184:width*=.44
         if i<112:width*=.87
