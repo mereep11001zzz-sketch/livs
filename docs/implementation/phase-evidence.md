@@ -2,6 +2,8 @@
 
 P2の各資料で確認した範囲、利用条件と検査への対応は[資料台帳](../../game/p2/PROTOCOL.md)で管理する。
 
+[P2.57bの試遊版と判定](../../game/p2/README.md)で[左上腕の筋量と支持層](../../game/p2/contraction/allocation.md)を更新。[2,740フレームの比較](../../game/p2/evidence/allocation57/audit.log)、[脂肪配分の切り分け](../../game/p2/evidence/allocation57/isolate.csv)、[固定版の再取得](../../game/p2/evidence/allocation57/retrieval.log)を記録。上腕筋の体積配分、局所の面積変化、左右の整合は未達。
+
 [P2.56cの試遊版と判定](../../game/p2/README.md)で[左上腕筋の起始を移動](../../game/p2/contraction/humerus.md)。[実機](../../game/p2/evidence/humerus56/audit.log)で両端の固定を検査。[未達の体積配分](../../game/p2/evidence/humerus56/balance.csv)と[再取得](../../game/p2/evidence/humerus56/retrieval.log)を記録。
 
 [P2.55dの試遊版と判定](../../game/p2/README.md)で[左上腕筋の浅頭と深頭](../../game/p2/contraction/heads.md)を分け、尺骨の異なる面へ固定した。[実機5回](../../game/p2/evidence/heads55/audit.log)、[男女の筋層フレームの再計算](../../game/p2/evidence/heads55/replay.log)、[固定版の再取得](../../game/p2/evidence/heads55/retrieval.log)を記録。尺骨の目印、上腕骨側の起始と右上腕筋は未達。

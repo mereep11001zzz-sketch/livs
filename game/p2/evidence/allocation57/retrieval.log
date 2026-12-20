@@ -1,0 +1,155 @@
+ea069e8e35641674b10cce12811c84f061730d64
+BF8 2948 drift_mm max 0.0004799
+BF8 2948 plane_mm max 0.0002879
+BF8 2948 cos max -0.9999957
+BF10 2948 origin_mm max 0.0003806
+BF10 2948 origin_plane max 0.0002281
+BF10 2948 origin_cos max -0.999988
+PASS two heads, free wall, adjacent muscles and bone, oriented contact
+M super_ area mm2 27.8778616 35.5051402 volume ratios 0.9948142181838873 1.0178523019178563
+M deep_ area mm2 30.0144455 38.2249644 volume ratios 0.9928268076627679 1.0160911791456537
+F super_ area mm2 17.9153694 23.0672201 volume ratios 0.9926500616227549 1.0116843178516355
+F deep_ area mm2 19.2883544 24.8345883 volume ratios 0.9905829827306457 1.0122318358146485
+BF10 farthest sample before/after mm 6.4194514 0.0002781
+BF10 origin positions M [0.542301, 0.600025]
+BF10 origin positions F [0.542467, 0.600239]
+BF11 OPEN M brachialis/biceps 0.0697352 0.1629128
+BF11 OPEN F brachialis/biceps 0.0737682 0.2217039
+BF8 200 drift_mm max 0.0003268
+BF8 200 plane_mm max 0.0002004
+BF8 200 cos max -0.9999996
+BF10 200 origin_mm max 0.0003607
+BF10 200 origin_plane max 0.0001648
+BF10 200 origin_cos max -0.9999963
+PASS two heads, free wall, adjacent muscles and bone, oriented contact
+BF12 M 100 sampled minima mm {'head_mm': 2.146555, 'inner_mm': 1.207308, 'skin_mm': 14.90332, 'thickness_in_mm': 6.360787, 'cover_mm': 1.878269, 'thickness_out_mm': 6.224929}
+BF12 F 100 sampled minima mm {'head_mm': 1.694419, 'inner_mm': 1.240196, 'skin_mm': 9.864535, 'thickness_in_mm': 3.807781, 'cover_mm': 1.760589, 'thickness_out_mm': 3.229175}
+BF12 M 736 sampled minima mm {'head_mm': 2.139388, 'inner_mm': 0.741588, 'skin_mm': 14.90332, 'thickness_in_mm': 6.360787, 'cover_mm': 1.738729, 'thickness_out_mm': 6.224929}
+BF12 F 736 sampled minima mm {'head_mm': 1.690203, 'inner_mm': 1.304107, 'skin_mm': 9.864488, 'thickness_in_mm': 3.807876, 'cover_mm': 1.760473, 'thickness_out_mm': 3.229111}
+BF13 right peak mm with arm depot target 0.14015055785421 old-table residual 0
+BF13 M skin_before_mm max LOD difference mm 0.7700760000000031
+BF13 M skin_after_mm max LOD difference mm 0.49137799999999743
+BF13 F skin_before_mm max LOD difference mm 1.0634239999999977
+BF13 F skin_after_mm max LOD difference mm 1.013297999999999
+PASS BF13 paired controls and sampled surfaces
+PASS BF12 failure control, volume redistribution, sampled gaps, biceps and support
+PASS failure control, 272 overlaps in c
+BF13 recomputed change in skin weights 736 0.001960188269909513
+PASS 2740 paired poses, contacts, controls and peer
+Inset px/mm 3.5 3.65
+BF8 1472 drift_mm max 0.0003653
+BF8 1472 plane_mm max 0.0002046
+BF8 1472 cos max -0.9999993
+BF10 1472 origin_mm max 0.0003009
+BF10 1472 origin_plane max 0.0001788
+BF10 1472 origin_cos max -0.9999853
+PASS two heads, free wall, adjacent muscles and bone, oriented contact
+Panel vs surface mm2, peak absolute error 6.085646944598011e-06
+PASS 736 Win64 poses and 736 matched counterfactual surfaces
+PASS masters, ZIP, contents {'bytes': 48321819, 'sha256': 'c49e948f697d5e7f19166018591792b522f0d205f2248bc0a05bf560b2094ee2'}
+PASS bench 18128 D:/LIVS-P2-bb2e74f/trial/Playtest/LIVS.exe 3906 ms
+PASS full 7800 D:/LIVS-P2-bb2e74f/trial/Playtest/LIVS.exe 3015 ms
+PASS restore 16192 D:/LIVS-P2-bb2e74f/trial/Playtest/LIVS.exe 3812 ms
+PASS flexor 32592 D:/LIVS-P2-bb2e74f/trial/Playtest/LIVS.exe 3172 ms
+PASS repeat 32260 D:/LIVS-P2-bb2e74f/trial/Playtest/LIVS.exe 3172 ms
+PASS supporting sole minimum, control inputs and comparison state
+PASS measured hand faces M 0 398 429 459 max gap mm 0.00021
+PASS measured hand faces M 1 484 515 545 max gap mm 0.00021
+PASS measured hand faces F 0 570 601 631 max gap mm 0.00021
+PASS measured hand faces F 1 656 687 717 max gap mm 0.00021
+PASS profile roundtrip, rejection and idle restart
+bench
+scenario     median   p95    max   edit    RAM MiB  GPU MiB
+near          1.79   2.12   2.95   0.00   398.94   174.90
+short         1.82   2.15   2.56   0.00   415.43   178.84
+long          2.01   2.61   2.96   0.00   429.17   189.96
+dither        1.98   2.59   2.98   0.00   420.48   193.96
+blend         1.77   2.12   2.45   0.00   422.34   195.96
+fringe        1.80   2.16   3.19   0.00   424.66   196.40
+curl          1.84   2.24   2.83   0.00   437.95   208.61
+far-curl      2.22   3.55   4.06   0.00   446.19   212.61
+far-bare      1.92   2.41   3.56   0.00   449.93   212.61
+far           1.79   2.44   2.75   0.00   450.98   214.61
+same4         4.67   5.28   7.18   0.00   460.36   230.61
+mixed4        4.72   5.12   7.81   0.00   487.41   253.74
+outside4      8.00   8.63  12.91   0.00   502.41   257.74
+edit1         4.73   5.37  37.13  32.74   506.87   259.74
+rebind1       4.75   5.28  42.91  38.23   512.35   259.74
+toLow         4.69   5.28  24.02  19.64   511.70   259.74
+toFull        4.71   5.01  39.11  34.32   514.86   265.74
+fringe4       4.75   5.20   7.31   0.00   512.44   265.74
+curl4         4.72   5.10   7.48   0.00   526.03   289.66
+curl8         7.93   8.89  12.84   0.00   535.91   289.66
+Budget exceptions []
+repeat
+scenario     median   p95    max   edit    RAM MiB  GPU MiB
+near          1.76   2.29   2.79   0.00   393.41   174.90
+short         1.78   2.03   2.80   0.00   411.48   178.84
+long          1.92   2.49   3.24   0.00   412.91   189.96
+dither        1.87   2.73   2.97   0.00   414.41   193.96
+blend         1.98   2.58   3.89   0.00   416.23   195.96
+fringe        1.86   2.45   3.52   0.00   417.92   195.96
+curl          1.76   2.43   2.85   0.00   432.02   208.36
+far-curl      1.75   2.04   2.28   0.00   439.34   212.80
+far-bare      1.74   2.09   2.65   0.00   444.20   212.61
+far           1.72   1.99   2.33   0.00   445.23   214.61
+same4         4.60   6.66   7.34   0.00   460.52   230.61
+mixed4        4.70   5.18   5.95   0.00   477.23   253.74
+outside4      7.97   8.61  11.24   0.00   496.80   257.74
+edit1         4.76   5.35  37.09  32.55   501.16   259.74
+rebind1       4.64   6.79  39.24  34.82   501.16   259.74
+toLow         4.68   5.38  24.05  19.68   506.46   259.74
+toFull        4.72   5.09  32.00  27.19   504.75   265.74
+fringe4       4.62   4.92   5.38   0.00   506.71   265.74
+curl4         4.67   5.03   7.50   0.00   522.30   289.66
+curl8         7.97   9.10  12.73   0.00   526.16   289.66
+Budget exceptions []
+region p05/p95 205 {'axilla': [1.0, 1.0], 'elbow': [1.0, 1.0], 'hip': [0.862, 1.158], 'knee': [0.839, 1.243], 'wrist': [1.0, 1.0]}
+region p05/p95 223 {'axilla': [1.0, 1.0], 'elbow': [1.0, 1.0], 'hip': [1.0, 1.0], 'knee': [1.0, 1.0], 'wrist': [1.0, 1.0]}
+region p05/p95 241 {'axilla': [0.875, 1.435], 'elbow': [1.0, 1.0], 'hip': [1.0, 1.0], 'knee': [1.0, 1.0], 'wrist': [1.0, 1.0]}
+region p05/p95 259 {'axilla': [0.875, 1.435], 'elbow': [0.984, 1.047], 'hip': [1.0, 1.0], 'knee': [1.0, 1.0], 'wrist': [0.999, 1.003]}
+region p05/p95 277 {'axilla': [0.875, 1.435], 'elbow': [1.0, 1.0], 'hip': [1.0, 1.0], 'knee': [1.0, 1.0], 'wrist': [1.0, 1.0]}
+region p05/p95 295 {'axilla': [1.0, 1.0], 'elbow': [1.0, 1.0], 'hip': [1.0, 1.0], 'knee': [1.0, 1.0], 'wrist': [1.0, 1.0]}
+region p05/p95 429 {'axilla': [0.835, 1.341], 'elbow': [0.733, 1.245], 'hip': [1.0, 1.0], 'knee': [1.0, 1.0], 'wrist': [0.937, 1.035]}
+region p05/p95 515 {'axilla': [0.85, 1.356], 'elbow': [0.735, 1.271], 'hip': [1.0, 1.0], 'knee': [1.0, 1.0], 'wrist': [0.936, 1.033]}
+region p05/p95 601 {'axilla': [0.91, 1.29], 'elbow': [0.754, 1.18], 'hip': [1.0, 1.0], 'knee': [1.0, 1.0], 'wrist': [0.898, 1.056]}
+region p05/p95 687 {'axilla': [0.884, 1.304], 'elbow': [0.726, 1.189], 'hip': [1.0, 1.0], 'knee': [1.0, 1.0], 'wrist': [0.89, 1.056]}
+region p05/p95 735 {'axilla': [1.0, 1.0], 'elbow': [1.0, 1.0], 'hip': [0.862, 1.158], 'knee': [0.839, 1.243], 'wrist': [1.0, 1.0]}
+PASS motion inputs, topology switch, hair controls and matching camera sweeps
+turn swing max, last 0.49928 0.24369
+settle swing max, last 0.42752 0.00062
+PASS media 1270 decoded frames, 31 paired stills. Maximum luma MAE 0.7042
+PASS 736 frame hashes, 68% skin slice and peak displacement
+skin control and driven rows with triangle pairs [0, 0]
+bone control and driven rows with triangle pairs [0, 0]
+mantle control and driven rows with triangle pairs [0, 0]
+neighbor control and driven rows with triangle pairs [0, 0]
+skin_mantle control and driven rows with triangle pairs [0, 0]
+self control and driven rows with triangle pairs [0, 0]
+skin_self control and driven rows with triangle pairs [0, 0]
+long_mid ratio min,median,max 0.91944 0.9243 0.93814
+long_dist ratio min,median,max 1.00231 1.00698 1.01102
+short_mid ratio min,median,max 0.91864 0.92318 0.93713
+short_dist ratio min,median,max 1.00768 1.01109 1.01403
+deep_mid ratio min,median,max 0.91723 0.9259 0.94162
+deep_dist ratio min,median,max 1.20713 1.24939 1.28154
+long_ml ratio min,median,max 0.98988 1.00066 1.007
+short_ml ratio min,median,max 0.99179 1.00035 1.00752
+deep_ml ratio min,median,max 0.99962 1.00992 1.01536
+M0 7 profiles, held and released, peer stable. Carry front and peak mm 1.0548 5.2504
+M1 7 profiles, held and released, peer stable. Carry front and peak mm 1.2014 5.2504
+F0 7 profiles, held and released, peer stable. Carry front and peak mm 0.1469 3.5858
+F1 7 profiles, held and released, peer stable. Carry front and peak mm 0.3138 3.5858
+PASS 28 matched trajectories, elbow input, mesh weights, support, controls and contacts 2740 frames
+Front travel range mm -0.4972991943359375 1.3674507141113281
+PASS media 2740 decoded frames, 68 paired stills. Maximum luma MAE 0.4782
+PASS media 580 decoded frames, 44 paired stills. Maximum luma MAE 0.4383
+PASS checksums 137
+PASS source and regenerated binary hashes 12
+PASS envelope M0-0-muscle
+PASS M0-0-muscle 60 24f0207dce9c8c7d5718ad88d06d6920b616a1c369bfea8d6d6b8bcea614f4d2 attachment patches, contact and outer layers
+PASS envelope F0-0-muscle
+PASS F0-0-muscle 1430 75d18764a43862e310b2b3d932a0658550f6d6371076fbf3188787c027583f0c attachment patches, contact and outer layers
+Blender 4.4.0 (hash 05377985c527 built 2025-03-18 03:22:03)
+
+Blender quit
