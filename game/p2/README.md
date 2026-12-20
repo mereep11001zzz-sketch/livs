@@ -22,6 +22,10 @@
 
 [Win64 ZIP](https://raw.githubusercontent.com/mereep11001zzz-sketch/livs/00c7abe4cc4d88bf5f7734ef80ecbc24ff2bbd78/game/p2/dist/LIVS-P2.48a-Win64.zip)　[股関節の屈曲と歩行 40.0秒](https://raw.githubusercontent.com/mereep11001zzz-sketch/livs/00c7abe4cc4d88bf5f7734ef80ecbc24ff2bbd78/game/p2/evidence/hip48a/thigh.mp4)　[全身・保存・復元 42.3秒](https://raw.githubusercontent.com/mereep11001zzz-sketch/livs/00c7abe4cc4d88bf5f7734ef80ecbc24ff2bbd78/game/p2/evidence/hip48a/P2.48a.mp4)　[キー一覧](#試遊)　[資料台帳](PROTOCOL.md)　[実機試験](hip/README.md)　[再取得](evidence/hip48a/retrieval.log)
 
+## P2.49b　次の原本候補
+
+[編集できる骨格2体](axial/Axial.blend)と[同じカメラでの比較・再現手順](axial/README.md)。Godotのソース実行で脊柱・胸郭・肩甲骨と外皮が交差した条件は[212件から0件](axial/audit.log)。一方、[頭蓋と首の空白](axial/profile.jpg)と頭側の交差が残る。上の配布版はP2.48a。候補のWin64書き出し・実機試遊は未検証。
+
 ## P2.48a　しゃがんだときの皮膚
 
 通常画面で **9 → L** を押すと、同じ姿勢で股関節の表面を見比べられる。**C** を押したまま **M** で着色と素の表面を切り替える。**N** は標準と軽量、**T** は視点。橙色は面積が小さくなった三角形、青緑は広がった三角形。面積は各面の安静時を100%としている。
@@ -480,7 +484,7 @@ ZIP内の全5ファイルを新規フォルダーへ展開し、`LIVS.exe` を�
 
 | [P2試験](../../docs/implementation/phase-spec.md) | 状態 | 実測と不足 |
 |---|---|---|
-| 01 成人基準 | 未達 | [体幹と頭頸部の交差](evidence/hip48a/axial.csv)を確認。[骨盤と大腿の付着](pelvis/README.md)を修正。[大腿の筋と支持層](thigh/README.md)を更新。同一の正投影・姿勢・光で双方の全身と寄りを確認。内部は[骨格](evidence/views/bone-angle.jpg)・[筋束](evidence/views/muscle-angle.jpg)・[支持](evidence/views/support-angle.jpg)の代理形状。全身の組織の厚みと付着から連続皮膚を生成する因果関係は未完成。外皮は複合体型の588姿勢で再検査。動作全区間は未検証 |
+| 01 成人基準 | 未達 | [次期骨格](axial/README.md)の頭部に交差と隙間。[体幹と頭頸部の交差](evidence/hip48a/axial.csv)を確認。[骨盤と大腿の付着](pelvis/README.md)を修正。[大腿の筋と支持層](thigh/README.md)を更新。同一の正投影・姿勢・光で双方の全身と寄りを確認。内部は[骨格](evidence/views/bone-angle.jpg)・[筋束](evidence/views/muscle-angle.jpg)・[支持](evidence/views/support-angle.jpg)の代理形状。全身の組織の厚みと付着から連続皮膚を生成する因果関係は未完成。外皮は複合体型の588姿勢で再検査。動作全区間は未検証 |
 | 02 個体差 | 未達 | 単独・中間・複合・別の組合せを実行。下表の対応範囲に限る。境界全域の検査と年齢別原本は不足 |
 | 03 動作・接触 | 未達 | [股関節の屈曲](hip/README.md)を補正。境界での折れが残る。左右の上腕の90度挙上と[脇の伸縮](shoulder/README.md)を測定。P2.25で[左肘の3本の骨端](joint/README.md)を連続検査。 [解放のカメラ](framing/README.md)を修正。[手首・肘の角度と体表](elbow/README.md)、両側接触・運搬・解放を近景と軽量で検査。P2.23の近景で低摩擦と到達不足を確認。[支持足と体幹](gait/README.md)を再検査。[手の関節](digits/README.md)を再検査。[足の内部と接地](foot/README.md)を測定。[足指の屈伸・踵上げ](toes/README.md)を確認。[膝蓋骨と外皮の交差](knee/README.md)を修正。[歩行中の膝裏](flex/README.md)の伸縮は改善。[膝の隣接面](flex/creases.md)の90度超は解消。[親指の原本を調整](axis/README.md)。全動作の貫通検査と自然さは未達 |
 | 04 保存 | 合格（試験範囲） | [体型・顔・髪・視点](evidence/hip48a/full-saved.json)を[別PIDで復元](evidence/hip48a/restore-result.json)。把持・瞬き・一時ポーズは保存せず安静復帰。不正な髪番号・身長を拒否して正常ファイルを維持 |
