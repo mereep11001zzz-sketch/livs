@@ -622,6 +622,7 @@ func pose(walk,bend,up,twist,close,blink,jaw,turn,wrist=null,reaching=0.0,cleara
             meshes[4].set_blend_shape_value(5,advance)
             if rest.has("Toe1L"):
                 for j in 2:meshes[4].set_blend_shape_value(6+j,toes.amount[j])
+    if meta.has("thigh"):thigh_fit.apply(self,bend,gait)
     follow(turn,up)
     face_root.transform=pivot("Head")
     if sex!="Growth":
@@ -635,7 +636,9 @@ func pose(walk,bend,up,twist,close,blink,jaw,turn,wrist=null,reaching=0.0,cleara
     place()
 # Main fascicles are followed by two sets of 22 secondary paths in author.anatomy.
 # Preserve both end rings and the centre of every intermediate cross section.
-const REPLACED_BANDS=[0,1,2,3,12,13,14,15,37,40,45,59,62,67]
+const REPLACED_BANDS=[0,1,2,3,8,9,12,13,14,15,20,21,34,35,37,38,40,45,56,57,59,60,62,67]
+var thigh_fit=preload("res://thigh_fit.gd").new()
+var section_vertices=[null,null,null,null,null]
 func fibre_index(band):
     var before=0
     for former in REPLACED_BANDS:
@@ -681,6 +684,7 @@ func flex_tendon(verts,mesh,ar):
         shape[1]=ar[1]
         mesh.add_blend_shape(SLIDES[k] if k<5 else "Flexion")
         shapes.append(shape)
+    thigh_fit.prepare(self,3,verts,ar,mesh,shapes)
     mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,ar,shapes)
 func ensure_tissues():
     if special or not tissues_dirty:return
@@ -711,6 +715,7 @@ func ensure_tissues():
             var edit=fields[k]
             for j in edit[0].size():verts[edit[0][j]]+=edit[1][j]*amount
         ar[0]=verts
+        section_vertices[i]=verts
         var m=ArrayMesh.new()
         if i==3:flex_tendon(verts,m,ar)
         elif i!=4:
@@ -740,6 +745,7 @@ func ensure_tissues():
                 m.add_blend_shape(["Lift","Reach","Carry","WalkLeft","WalkRight","Advance"][key])
                 shapes.append(shape)
             if rest.has("Toe1L"):toes.compress(self,m,shapes,verts,ar[1])
+            thigh_fit.prepare(self,4,verts,ar,m,shapes)
             m.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,ar,shapes)
         meshes[i].mesh=m
 # Collect local edge-length ratios on the actual skin after bone deformation.
@@ -1481,6 +1487,9 @@ func leg_detail(enabled):
                     colors.resize(ref.size())
                     colors.fill(Color.WHITE)
                     if k==3:
+                        for path in meta.thigh.Muscle:
+                            if path[1]==leg:
+                                for j in range(int(path[2]),int(path[3])):domain[j]=1
                         var lo=int(meta.knee.bellies[leg])
                         for j in range(lo,lo+70):domain[j]=1
                     for path in meta.knee[["Structure","Muscle"][k-2]]:

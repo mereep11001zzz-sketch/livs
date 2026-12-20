@@ -173,6 +173,12 @@ def emit(o,small=False):
     if np.any(np.linalg.norm(full[outside],axis=1)>1.e-6):
      raise ValueError('Elbow sculpt outside supported zone: '+k.name)
    delta=full[mapping]
+   if k.name=='Quadriceps' and small and face and 'thigh' in arm:
+    from thigh import transfer
+    # Evaluate the actual coarse point. A nearby fine vertex can sit in
+    # the next compartment, especially on the anterior/lateral boundary.
+    quad=transfer(sex,np.array([v.co[:] for v in mesh.vertices])*1000.)
+    delta=quad[:,[0,2,1]]*[.001,.001,-.001]
    if k.name in correction and not (sex=='M' and k.name=='Ankle'):delta+=correction[k.name]
    ii=np.flatnonzero(np.linalg.norm(delta,axis=1)>1.e-6)
    write(ii,'i');write(delta[ii])
@@ -212,7 +218,7 @@ for sex in ('M' if growth else 'MF'):
     names.append(helper)
     for changes in offsets.values():
      if parent in changes:changes[helper]=changes[parent]
-  meta(dict(**({"knee":json.loads(arm["knee"])} if "knee" in arm else {}),**({"foot_paths":json.loads(arm["foot_paths"])} if "foot_paths" in arm else {}),**({"arm_paths":json.loads(arm["arm_paths"]),"arm_bindings":json.loads(arm["arm_bindings"])} if "arm_paths" in arm else {}),segments=offsets,bones=bones,pinch=extra,face=face,eye=coord(arm['eye']),crown=coord(arm['crown'])))
+  meta(dict(**({"thigh":json.loads(arm["thigh"])} if "thigh" in arm else {}),**({"knee":json.loads(arm["knee"])} if "knee" in arm else {}),**({"foot_paths":json.loads(arm["foot_paths"])} if "foot_paths" in arm else {}),**({"arm_paths":json.loads(arm["arm_paths"]),"arm_bindings":json.loads(arm["arm_bindings"])} if "arm_paths" in arm else {}),segments=offsets,bones=bones,pinch=extra,face=face,eye=coord(arm['eye']),crown=coord(arm['crown'])))
   for small in [False,True]:emit(bpy.data.objects['Skin'+sex],small)
   if alt:continue
   for name in ['Structure','Muscle','Support']:emit(bpy.data.objects[name+sex])

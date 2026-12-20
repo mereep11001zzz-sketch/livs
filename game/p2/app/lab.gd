@@ -1,7 +1,7 @@
 extends Node3D
 
 const Actor=preload("res://actor.gd")
-const BUILD="P2.45"
+const BUILD="P2.46"
 const VIEWS=["FRONT","PROFILE","BACK","3/4","FACE","HAND","FEET","EAR","GRIP","CROWN","TORSO"]
 const LAYERS=["Surface","Bone","Muscle","Support"]
 var people=[]
@@ -37,6 +37,8 @@ var arm_view=false
 var elbow_view=false
 var chart=preload("res://section.gd").new()
 var joint=preload("res://joint.gd").new()
+var thigh_test
+var thigh=preload("res://thigh_panel.gd").new()
 var shoulder=preload("res://shoulder.gd").new()
 var room_title
 var status
@@ -140,6 +142,12 @@ func _ready():
     shoulder.mouse_filter=Control.MOUSE_FILTER_IGNORE
     shoulder.hide()
     ui.add_child(shoulder)
+    thigh.lab=self
+    thigh.size=Vector2(884,648)
+    thigh.clip_contents=true
+    thigh.mouse_filter=Control.MOUSE_FILTER_IGNORE
+    thigh.hide()
+    ui.add_child(thigh)
     init_test()
 func block(d,pos,c):
     var m=MeshInstance3D.new()
@@ -187,7 +195,7 @@ func build_panel():
             y+=3
         label(906,y,line,14 if not heading else 13,"76dfc5" if heading else "d3e0ea")
         y+=25
-    label(906,519,"1 Hand  2 Foot  3 Gait  4 Curl  5 Sole  7 Knee",11,"75ebca")
+    label(906,519,"1 Hand 2 Foot 3 Gait 4 Curl 5 Sole 6 Thigh 7 Knee",10,"75ebca")
     editor=label(906,542,"",15,"ffca83")
     action=label(906,619,"",14)
     for i in 2:labels.append(label(100+i*420,605,"",14,"b2cedb"))
@@ -283,6 +291,11 @@ func layout():
     active.text="TAB   /   "+["M","F"][who]+"    •    "+VIEWS[view]
     status.text=LAYERS[layer]+"    /    "+("Dual" if pair else "Solo")+"    /    %.2fx"%(1/zoom)
     editor.text="EDIT    "+controls[param]+"    %+.2f"%people[who].val(controls[param])+"\n"+note
+    if thigh.visible:
+        active.text="TAB   /   "+people[who].sex+"    •    THIGH"
+        status.text="Rest    /    LOD "+str(int(people[who].far_view))
+        action.text="8   Side     6   Exit"
+        return
     if chart.visible:status.text="Arm sections    /    F  Exit" if chart.arm_mode else "Rest sections  /  M + F"
     if arm_view and view==8:
         active.text="ARM   /   "+people[who].sex+"    •    LOD "+str(int(people[who].far_view))
@@ -316,6 +329,30 @@ func layout():
         action.text="8  Hair sheen   "+("OFF" if hair_matte else "ON")
 
 func command(k):
+    if thigh.visible:
+        if k in [KEY_8,KEY_LEFT,KEY_RIGHT]:
+            if k==KEY_8:thigh.side="R" if thigh.side=="L" else "L"
+            else:thigh.level=posmod(thigh.level+(1 if k==KEY_RIGHT else -1),thigh.LEVELS.size())
+            thigh.queue_redraw()
+            return
+        if k in [KEY_N,KEY_TAB,KEY_BRACKETLEFT,KEY_BRACKETRIGHT,KEY_EQUAL,KEY_PLUS,KEY_MINUS,KEY_0]:
+            thigh.queue_redraw()
+        else:
+            thigh.hide()
+            note="Controls"
+            if k==KEY_6:return
+    if k==KEY_6 and not plantar.visible and not patella.visible and not grasp and not adult and not people[0].special and not people[1].special:
+        neutral()
+        motion.hide()
+        chart.hide()
+        view=0;pair=true;zoom=1.;orbit=0.
+        param=controls.find("Quadriceps")
+        thigh.level=2
+        thigh.side="L"
+        note="Left / Right   Slice"
+        thigh.show()
+        thigh.queue_redraw()
+        return
     if k==KEY_8 and view in [4,9] and not adult and not grasp and not patella.visible:
         hair_matte=not hair_matte
         wardrobe()
@@ -675,6 +712,7 @@ func clear_toes():
         a.toes.lift=0.;a.toes.curl=0.;a.toes.active=0
 
 func neutral():
+    thigh.hide()
     hair_matte=false
     pinch_panel.stop()
     clear_toes()
@@ -892,6 +930,7 @@ func record(stage,n):
             event.turn=blend[KEY_Q]*sin(t*5)*.63
             event.uv_mode=alpha
             event.steps=rig_frame-head_clock
+        if capture=="thigh":thigh_test.snapshot(self,event,i==n-1)
         inputs.clear()
         await RenderingServer.frame_post_draw
         var picture=get_viewport().get_texture().get_image()
@@ -985,6 +1024,9 @@ func groom_suite():
 func run_suite():
     await get_tree().process_frame
     if capture=="gait":await gait_test.sample(self)
+    elif capture=="thigh":
+        thigh_test=preload("res://thigh_probe.gd").new()
+        await thigh_test.sample(self)
     elif capture=="knee":await knee_test.sample(self)
     elif capture=="foot":await foot_test.sample(self)
     elif capture=="digits":await digit_test.sample(self)
