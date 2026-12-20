@@ -2,6 +2,10 @@
 
 2026-12-19 JST。git ls-remote の対象枝 codex/hl-00-review は bb2e74f66a2e0e174a323995937794d650efd16d。後続なし。P1検証コード2f06969・証拠d2809c1を含む。既存の7aeee26のツリーは変更せず新規限定取得。P0・P1のファイル、既存試遊先とセーブを維持。r18・旧Minecraftを生成に使わない。
 
+## P2.47 骨盤と股関節
+
+[図・版・利用条件・試験 P47-A〜C](pelvis/README.md)。OpenStax 8.13の寛骨、StatPearlsの前面と内側区画、原著の付着部の図注を参照した。取得できていない図像を確認済みと扱わない。骨盤の支持部分を含めて交差検査を拡張し、[面積と隣接面の角度](evidence/pelvis47/folds.csv)も追跡。性能予算は前版から変更なし。
+
 ## P2.46 大腿の資料と検査
 
 [出典・図番号・版・利用範囲と試験T1〜T3](thigh/README.md)を追加。Emaほかの男女別横断MRI、NLMの男性近位断面、OpenSimの筋経路は参照のみ。女性の取得画像が足部だった箇所を除外した。成人原本の筋区画・支持層と左右別の屈曲を変更し、[歩行の失敗](thigh/stride-before.csv)と[同じ384件](thigh/stride.csv)を記録。下の予算を変更せず、[同じ実機の18条件](evidence/thigh46/audit.log)を再測定した。
