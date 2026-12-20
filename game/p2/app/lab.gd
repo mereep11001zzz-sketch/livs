@@ -1,7 +1,7 @@
 extends Node3D
 
 const Actor=preload("res://actor.gd")
-const BUILD="P2.38a"
+const BUILD="P2.39"
 const VIEWS=["FRONT","PROFILE","BACK","3/4","FACE","HAND","FEET","EAR","GRIP","CROWN","TORSO"]
 const LAYERS=["Surface","Bone","Muscle","Support"]
 var people=[]
@@ -214,7 +214,7 @@ func layout():
         angle=[PI*.5,.85,0.][patella.angle_id]+orbit
         span=.54*zoom
         focal=Vector3(0,.52,0)
-        patella.queue_redraw()
+        patella.measure()
     if plantar.visible:
         angle=[-1.28,.29,1.16][plantar.angle_id]+orbit
         span=[.46,.39,.46][plantar.angle_id]*zoom
@@ -226,7 +226,7 @@ func layout():
         var a=people[i]
         a.visible=pair or i==who
         if not fingers.visible:a.hand_detail(false)
-        a.leg_detail("knee" if patella.visible else "sole" if plantar.visible else "")
+        a.leg_detail("knee"+patella.side if patella.visible else "sole" if plantar.visible else "")
         if fingers.visible:a.hand_detail(true)
         a.position.x=0;a.position.z=.08 if grasp else walk_time
         var center=Vector3.ZERO
@@ -243,7 +243,7 @@ func layout():
             var shift=Vector3(-ankle.x-.018,0,-ankle.z-.064)
             a.position+=shift
             plantar.origin[i]=shift
-        if patella.visible:a.position+=focal-a.to_global(a.pivot("ShinL").origin)
+        if patella.visible:a.position+=focal-a.to_global(a.pivot("Shin"+patella.side).origin)
         if pair:a.position+=axis*span*(i-.5)*(.66 if view==4 else .618)
         labels[i].visible=a.visible and (view<4 or plantar.visible or patella.visible) and not markers.visible
         labels[i].position.x=(164+400*i) if pair else 353
@@ -285,6 +285,9 @@ func layout():
     action.text="Sole   %+.1f    %+.1f mm"%[people[who].support[0]*1000,people[who].support[1]*1000]
 func command(k):
     if patella.visible:
+        if k==KEY_8:
+            patella.side="R" if patella.side=="L" else "L"
+            return
         if k in [KEY_COMMA,KEY_PERIOD]:
             bend_hold=clampf(blend.get(KEY_C,0.)+(.1 if k==KEY_PERIOD else -.1),0.,1.)
             modes[KEY_C]=bend_hold>.5
@@ -344,7 +347,8 @@ func command(k):
         for a in people:a.set_layer(0)
         if k==KEY_7:
             param=controls.find("Femur")
-            note="Left knee   /   Drag to orbit"
+            note="Drag to orbit   /   Space reset"
+            patella.side="L"
             patella.angle_id=0
             patella.show()
             return

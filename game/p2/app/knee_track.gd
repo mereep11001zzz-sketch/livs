@@ -21,6 +21,11 @@ static func solve(a,side,d):
     a.rig.set_bone_pose_rotation(a.rig.find_bone("Wrap"+side),Quaternion.IDENTITY.slerp(lower,.5))
     a.rig.set_bone_pose_rotation(a.rig.find_bone(cap),turn)
     a.translate_joint(cap,turn*(center+offset)-center)
+    # Read final flexion separately on each side, including unloaded swing.
+    var i=0 if d==1 else 2
+    var t=clampf(angle/1.48,0.,1.)
+    a.flex_weights[i]=t
+    a.flex_weights[i+1]=4.*t*(1.-t)
 
 static func measure(a,side):
     var d=1 if side=="L" else -1

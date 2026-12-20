@@ -10,6 +10,10 @@ var corr=[{},{}]
 var lifted=0.0
 var crouched=0.0
 var knee=[{},{}]
+var flex_zone=[PackedByteArray(),PackedByteArray()]
+var flex_keys=[[{},{},{},{}],[{},{},{},{}]]
+var flex_weights=[0.,0.,0.,0.]
+const FLEX=["FlexL","FoldL","FlexR","FoldR"]
 var elbow_shape=[[{},{}],[{},{}]]
 var elbow_amount=Vector2.ZERO
 var corrective=true
@@ -112,8 +116,10 @@ func setup(tag):
             m.mesh=ArrayMesh.new()
             m.mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,ar)
         else:
+            flex_zone[i].resize(ar[0].size())
             for j in ar[0].size():
                 var v=ar[0][j]
+                if meta.has("knee") and absf(v.y-rest.ShinL.y)<.17:flex_zone[i][j]=1
                 if v.y<.035:soles[i].append(j)
                 if v.x>.24 and v.y<rest.HandL.y-.035:pads[i].append(j)
     cache_triangles()
@@ -333,6 +339,23 @@ func update_body(values):
                 am.add_blend_shape(name_key)
                 bs.append(morph)
             if rest.has("Toe1L"):toes.attach(self,i,am,bs,verts,normal)
+            if meta.has("knee"):
+                assert(bs.size()==12)
+                for slot in 4:
+                    var name_key=FLEX[slot]
+                    var change=src[1][name_key]
+                    var edit=verts.duplicate()
+                    var cache=flex_keys[i][slot]
+                    for j in change[0].size():
+                        var id=change[0][j]
+                        cache[id]=change[1][j]
+                        edit[id]+=change[1][j]
+                    var morph=[]
+                    morph.resize(Mesh.ARRAY_MAX)
+                    morph[0]=edit
+                    morph[1]=expression.normals(normal,src[1][name_key+"Normal"])
+                    am.add_blend_shape(name_key)
+                    bs.append(morph)
         am.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,ar,bs)
         meshes[i].mesh=am
     if sex=='Growth':
@@ -365,6 +388,10 @@ func deform(j,trans):
     if gait!=0.:
         var step_key=stride_shape[a][int(gait<0.)]
         if step_key.has(j):v+=absf(gait)*step_key[j]
+    if flex_zone[a][j]:
+        var offset=2*int(orig[a][j].x<0.)
+        for k in [offset,offset+1]:
+            if flex_weights[k]>0. and flex_keys[a][k].has(j):v+=flex_weights[k]*flex_keys[a][k][j]
     if crouched>0. and knee[a].has(j):v+=crouched*knee[a][j]
     var out=Vector3.ZERO
     for k in range(4*j,4*j+4):out+=(trans[idx[a][k]]*v)*wts[a][k]
@@ -382,12 +409,30 @@ func place():
     var low=[9.0,9.0]
     var split=[9.,9.,9.,9.]
     var tr=transforms()
-    for j in soles[int(far_view)]:
-        var v=deform(j,tr)
+    var lod=int(far_view)
+    var base:PackedVector3Array=orig[lod]
+    var bones:PackedInt32Array=idx[lod]
+    var weights:PackedFloat32Array=wts[lod]
+    # The adult foot is outside the other animated shape fields.
+    # Evaluate all sole vertices, bypass upper-body lookups and zero weights.
+    var pad=toes.pads[lod]
+    var amounts=toes.amount
+    for j in soles[lod]:
+        var v=Vector3.ZERO
+        if sex=="Growth":
+            v=deform(j,tr)
+        else:
+            var p=base[j]
+            var side=int(p.x<0.)
+            if amounts[side]>0. and pad[side].has(j):p+=amounts[side]*pad[side][j]
+            var off=4*j
+            v=(tr[bones[off]]*p)*weights[off]
+            for k in range(off+1,off+4):
+                if weights[k]!=0.:v+=(tr[bones[k]]*p)*weights[k]
         var i=int(v.x>0)
         low[i]=minf(low[i],v.y)
         if measure_feet:
-            var k=i*2+int(orig[int(far_view)][j].z>.040)
+            var k=i*2+int(base[j].z>.040)
             split[k]=minf(split[k],v.y)
     position.y=-minf(low[0],low[1])*scale.y
     if measure_feet:
@@ -567,6 +612,8 @@ func pose(walk,bend,up,twist,close,blink,jaw,turn,wrist=null,reaching=0.0,cleara
         facial_pose(blink,jaw)
         lifted=up
         body.set_blend_shape_value(2,lifted)
+        if meta.has("knee"):
+            for j in 4:body.set_blend_shape_value(12+j,flex_weights[j])
         crouched=bend
         body.set_blend_shape_value(3,crouched)
     place()
@@ -1226,7 +1273,7 @@ func cross_section(mode,k):
     if not cut_materials.has(id):
         var cut=ShaderMaterial.new()
         cut.shader=Shader.new()
-        var clip="abs(COLOR.a - 0.5) > 0.28" if mode=="knee" else "COLOR.a > 0.5"
+        var clip="abs(COLOR.a - 0.5) > 0.28" if mode.begins_with("knee") else "COLOR.a > 0.5"
         cut.shader.code="""
 shader_type spatial;
 uniform vec4 tint : source_color;
@@ -1267,22 +1314,23 @@ func leg_detail(enabled):
             var ref=library[sex][k+1][0][0]
             var domain=PackedByteArray()
             domain.resize(ref.size())
-            if enabled=="knee":
+            if enabled.begins_with("knee"):
+                var leg=enabled.right(1)
                 var colors=ar[Mesh.ARRAY_COLOR].duplicate() if k<2 else PackedColorArray()
                 if k>=2:
                     colors.resize(ref.size())
                     colors.fill(Color.WHITE)
                     if k==3:
-                        var lo=int(meta.knee.bellies.L)
+                        var lo=int(meta.knee.bellies[leg])
                         for j in range(lo,lo+70):domain[j]=1
                     for path in meta.knee[["Structure","Muscle"][k-2]]:
-                        if path[1]!="L":continue
+                        if path[1]!=leg:continue
                         for j in range(int(path[2]),int(path[3])):
                             domain[j]=1
                             if path[0]=="Cap":colors[j]=Color("ffc478")
                 for j in ref.size():
                     var dy=ref[j].y-standard.ShinL.y
-                    if k<2:domain[j]=int(ref[j].x>0. and absf(dy)<.25)
+                    if k<2:domain[j]=int((ref[j].x>0.)==(leg=="L") and absf(dy)<.25)
                     colors[j].a=clampf(.5+dy/.5,0.,1.)
                 ar[Mesh.ARRAY_COLOR]=colors
             elif k<2:
@@ -1308,6 +1356,6 @@ func leg_detail(enabled):
             section.mesh=focused
             sole_sources[k]=src.mesh
         section.skin=src.skin
-        section.material_override=cross_section(enabled,k) if k<2 or enabled=="knee" else src.material_override
+        section.material_override=cross_section(enabled,k) if k<2 or enabled.begins_with("knee") else src.material_override
         for j in src.mesh.get_blend_shape_count():section.set_blend_shape_value(j,src.get_blend_shape_value(j))
         section.show()

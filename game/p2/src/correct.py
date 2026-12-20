@@ -181,3 +181,5 @@ if __name__=='__main__':
   append(path)
   shoulder(path)
   adjust_transition(path)
+  from flexion import append as knee_fields
+  knee_fields(path)
