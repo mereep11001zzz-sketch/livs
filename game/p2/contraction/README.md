@@ -1,10 +1,37 @@
-## P2.53h　左上腕筋の肘側
+# P2.53h　左上腕筋の肘側
 
 開始は `33aca22f19bf86c92f662b09165cb817a98cd2a2`。BF5の対照はP2.53d。左上腕筋の末尾2列を尺骨側に沿わせた。変更前の原本に [insertion.py](../src/insertion.py) を1回適用する。[図と権利の台帳](#資料台帳)と末尾のLeonelloほかの報告を参照。尺骨の表面から1 mm未満に保つことと、上腕骨・尺骨・橈骨・隣接する二頭筋との交差0を試作目標に設定。生体の統計や2頭分の形状ではない。
 
 - 原本は左上腕筋の最終2列を全キーごとに移動。骨の支点や重みは維持。最初は移動した筋端が皮膚への補間の分母にも影響し、[古いプレビューとの差](trials/e.log)を検出。Skin、Supportを再計算した。
 - 尺骨に近づけるだけの[f](trials/arm-f.csv)は橈骨にM 1,362件、F 304件の交差。[g](trials/arm-g.csv)は骨の交差を解消するが[100姿勢の10件](trials/g-control.csv)で短頭と交差。最終の[h](trials/arm-h.csv)は男女別に手前の経路も修正した。[前版](trials/arm-d.csv)と同じ2,948姿勢で、上腕筋と3骨・二頭筋、上腕筋の自己交差は0。11条件で接近41、運搬16、解放51、30 fps相当の解放26標本ずつ。安静時を含み、重複する姿勢がある。最終列の16点から尺骨への最短距離はM 0.239〜0.538 mm、F 0.306〜0.452 mm。面間の最短距離や生理的接触とは区別する。
-- 上腕筋の二頭の分離、尺骨への連続した付着面、肘側の伸びは未達。標準と軽量で内部メッシュを共有する。次にWin64の同条件を再生する。
+- 上腕筋の二頭の分離、尺骨への連続した付着面、肘側の伸びは未達。標準と軽量で内部メッシュを共有する。[Win64の736件](../evidence/insertion53/geometry.csv)も同じ3骨との交差0。
+
+## P2.53hの再現
+
+[ビルド入力](https://github.com/mereep11001zzz-sketch/livs/tree/95d65baaae5ad2b2068ff41055422fb88575e92b/game/p2)と同一の骨・皮膚を使用する。前回の原本は [P2.53d](https://github.com/mereep11001zzz-sketch/livs/tree/9d249d70602d31416743160e0f713ab705d87d26/game/p2/master)。再生成は前回の原本から一度だけ行う。通常のビルドでは更新後の編集原本を直接ベイクする。旧版の試験先から新しい5ファイルに交換した。Dの専用ショートカット、既存の常設版、本人のセーブは維持。旧版のファイルとリンク、新ZIPの全ファイルとハッシュを確認して退避と差し替えを実施した。Windowsの開始・終了時に標準矢印とI字を読み取り専用で検査。手動試遊は未検証。
+
+```powershell
+blender --factory-startup -b -Y previous/Adults.blend --python-exit-code 1 --python "$p/src/insertion.py" -- out/Adults.blend
+python "$p/build.py" --godot $godot --out export53h
+python "$p/contraction/isolate_end.py" stage53dproof stage53hproof
+$env:LIVS_ENDS=(New-Item -ItemType Directory end53hx).FullName
+& $godot --headless --path stage53h -s (Resolve-Path "$p/contraction/paths.gd")
+blender --factory-startup -b -Y --python-exit-code 1 --python "$p/contraction/extended.py" -- end53hx
+# 常設先と別の専用試験環境。カーソルの実描画が異常・未確認なら開始しない
+foreach ($s in 'bench','full','restore','flexor') {
+    $dest = if ($s -in 'full','restore') {"runs53h/$s"} else {"runs53h/body/$s"}
+    python "$p/play_win.py" trial/LIVS.lnk trial/Playtest/LIVS.exe P2.53h $dest --suite $s
+}
+$ev="$p/evidence/insertion53"
+blender --factory-startup -b -Y --python-exit-code 1 --python "$p/contraction/measure.py" -- --insertion runs53h/body/flexor "$ev/geometry.csv"
+python "$p/contraction/collect.py" runs53h $ff --insertion
+# 固定した版を開き直して監査する場合はこの行のみ
+python -B "$p/contraction/audit.py" $ff --insertion
+```
+
+[前後比較](paired.py)では2,740フレームの入力、姿勢、設定、手首、小物位置、接触値を照合した。通常の肌と支持層の補正とは別に、上腕筋の末尾16点と尺骨の距離を[同じフレームで測定](../evidence/insertion53/audit.log)。旧版の中央と遠位の長さを測るときに三角形の列挙順が混ざっていたため、今回の検算は点番号順に復元。旧版も[再計算](../evidence/insertion53/prior-ordered.csv)した。最大差は0.00038 mm、交差組数と体積には差がない。
+
+[断面図](../evidence/insertion53/section.png)は [section.py](section.py) で描画する。旧版と新版の669の実行時採取データは [旧](../evidence/insertion53/belly53.flex) と [新](../evidence/insertion53/insertion53.flex) に保存し、三角形に対応するバッファのハッシュを照合した。骨のうち旧試験で採取していない前腕2骨は、同じ姿勢の新版を両側に使用。旧版の数値と手順は以下に保存する。
 
 # P2.53d　左上腕の筋腹と外皮
 

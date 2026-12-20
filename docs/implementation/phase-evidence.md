@@ -2,6 +2,8 @@
 
 P2の各資料で確認した範囲、利用条件と検査への対応は[資料台帳](../../game/p2/PROTOCOL.md)で管理する。
 
+[P2.53hの試遊版と判定](../../game/p2/README.md)は、[上腕筋の肘側](../../game/p2/contraction/README.md)を尺骨に沿わせた。旧版で上腕骨と交差した解放動作を含む[実機の検算](../../game/p2/evidence/insertion53/audit.log)と[再取得](../../game/p2/evidence/insertion53/retrieval.log)を記録。付着面の連続性と遠位の伸びが未達。
+
 [P2.53dの試遊版と判定](../../game/p2/README.md)で[上腕の筋、支持、皮膚](../../game/p2/contraction/README.md)を連動。[実機28系列](../../game/p2/evidence/belly53/audit.log)に上腕筋と上腕骨の交差が2件残る。[再取得した記録](../../game/p2/evidence/belly53/retrieval.log)も参照。P2未達。
 
 [P2.52dの試遊版・判定](../../game/p2/README.md)は前回の長髪の耳下に残った隙間を再検査。[変更箇所と失敗例](../../game/p2/lower/README.md)、[姿勢を揃えた毛先の測定](../../game/p2/evidence/lower52/tips.csv)、[実機の監査](../../game/p2/evidence/lower52/audit.log)、[固定版の再取得](../../game/p2/evidence/lower52/retrieval.log)を保存。P2未完了。

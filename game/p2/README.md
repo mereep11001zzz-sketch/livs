@@ -1,24 +1,52 @@
-# LIVS P2.53d ｜ ヒトリヴの全身・個体差・リグ
+# LIVS P2.53h ｜ ヒトリヴの全身・個体差・リグ
 
-![成人男女の皮膚つき全身。正面、髪なし](evidence/belly53/FRONT.jpg)
+![成人男女の皮膚つき全身。正面、髪なし](evidence/insertion53/FRONT.jpg)
 
 | 横 | 背面 | 斜め |
 |---|---|---|
-| ![側面](evidence/belly53/PROFILE.jpg) | ![背面](evidence/belly53/BACK.jpg) | ![斜め](evidence/belly53/3-4.jpg) |
+| ![側面](evidence/insertion53/PROFILE.jpg) | ![背面](evidence/insertion53/BACK.jpg) | ![斜め](evidence/insertion53/3-4.jpg) |
 
 | 同じ成人の骨格 | 筋腱を表示 | 脂肪・支持の代理形状 | 皮膚 |
 |---|---|---|---|
-| ![骨](evidence/belly53/Bone.jpg) | ![筋](evidence/belly53/Muscle.jpg) | ![支持](evidence/belly53/Support.jpg) | ![表面](evidence/belly53/Surface.jpg) |
+| ![骨](evidence/insertion53/Bone.jpg) | ![筋](evidence/insertion53/Muscle.jpg) | ![支持](evidence/insertion53/Support.jpg) | ![表面](evidence/insertion53/Surface.jpg) |
 
 | 顔 | 耳 | 手 | 足 |
 |---|---|---|---|
-| ![顔](evidence/belly53/FACE.jpg) | ![耳](evidence/belly53/EAR.jpg) | ![手](evidence/belly53/HAND.jpg) | ![足](evidence/belly53/FEET.jpg) |
+| ![顔](evidence/insertion53/FACE.jpg) | ![耳](evidence/insertion53/EAR.jpg) | ![手](evidence/insertion53/HAND.jpg) | ![足](evidence/insertion53/FEET.jpg) |
 
 | 同一個体・髪なし | 短髪 | 長髪 | カール |
 |---|---|---|---|
-| ![素顔](evidence/belly53/bare.jpg) | ![短髪](evidence/belly53/hair-1.jpg) | ![長髪](evidence/belly53/hair-2.jpg) | ![カール](evidence/belly53/hair-3.jpg) |
+| ![素顔](evidence/insertion53/bare.jpg) | ![短髪](evidence/insertion53/hair-1.jpg) | ![長髪](evidence/insertion53/hair-2.jpg) | ![カール](evidence/insertion53/hair-3.jpg) |
 
 **中間試遊版。P2未完了。** 画像はエディターを介さずWindowsで起動した版の描画。成人MとFは互いの変形で作っていない。Blender Studioの別々のCC0外皮ケージを使用し、支点・形態・内部の代理形状を個別に構築した。人体・顔はスタイライズド、髪のみ写実寄りを目指す。頭髪の表現と人体の自然さは要修正。正式採用とP3は保留。
+
+[Win64 ZIP](https://raw.githubusercontent.com/mereep11001zzz-sketch/livs/583fdeb0f6a3372f9e59aff3bcd7847de5d01250/game/p2/dist/LIVS-P2.53h-Win64.zip)　[操作動画 19.3秒](https://raw.githubusercontent.com/mereep11001zzz-sketch/livs/583fdeb0f6a3372f9e59aff3bcd7847de5d01250/game/p2/evidence/insertion53/short.mp4)　[試遊とキー](#試遊)　[判定](#判定)　[編集原本](master/Adults.blend)　[資料と再現手順](contraction/README.md)
+
+## P2.53h　肘を曲げたときの上腕筋と尺骨
+
+**G** で固定小物へ手を伸ばし、**4** で左上腕を拡大。**M** で補正なしと比較し、**L** で骨・筋・支持・皮膚を切り替える。**K** で運搬し、**G** で解放する。右の断面は肩から肘へ53%の位置。青は補正なし、緑は現在の外皮。
+
+| 左上腕の比較 | 筋腹と骨 | 運搬中の外皮 |
+|---|---|---|
+| ![男性の補正なし](evidence/insertion53/M0-0-control.jpg) | ![男性の筋](evidence/insertion53/M0-0-muscle.jpg) | ![男性の皮膚](evidence/insertion53/M0-0-carry.jpg) |
+| ![女性の補正なし](evidence/insertion53/F0-0-control.jpg) | ![女性の筋](evidence/insertion53/F0-0-muscle.jpg) | ![女性の皮膚](evidence/insertion53/F0-0-carry.jpg) |
+
+**前版で骨を横切った解放時の筋端を修正。** [実機の同一入力2,740枚](evidence/insertion53/paired.log)で、手首、接触、小物、支点を維持した。解放時の標準669と軽量1354の各フレームで上腕骨との交差は6組から0組へ。下は669の実頂点で旧交差点と両版の筋端中心を通る同じ平面を切った図。筋端は赤、上腕骨は黄、尺骨は青。白点は末端の中心。面外の部分は表示されない。両側に同じ新版の骨を表示し、旧版と共通の上腕骨は頂点の一致を確認した。
+
+![解放時の左肘の断面。左がP2.53d、右がP2.53h](evidence/insertion53/section.png)
+
+[実行中の736件](evidence/insertion53/geometry.csv)で上腕筋と上腕骨・尺骨・橈骨の交差は0。筋端の16点から尺骨までの最短距離は男性0.370〜0.408 mm、女性0.370〜0.389 mm。上腕筋の二つの頭と付着面を作り分けておらず、遠位の伸びが最大約19%残る。P2は未達。
+
+[編集・ビルド入力](https://github.com/mereep11001zzz-sketch/livs/tree/95d65baaae5ad2b2068ff41055422fb88575e92b/game/p2)からGodot 4.5.1 stableで書き出し。[固定成果物](https://github.com/mereep11001zzz-sketch/livs/tree/583fdeb0f6a3372f9e59aff3bcd7847de5d01250/game/p2)の[全ファイルのハッシュ](dist/LIVS-P2.53h-Win64.json)、[Windowsでの4回の起動・更新・保存復元](evidence/insertion53/audit.log)、[再取得](evidence/insertion53/retrieval.log)を記録。本人の試遊は未検証。
+
+| 取得先 | バイト | SHA-256 |
+|---|---:|---|
+| [Win64 ZIP](https://raw.githubusercontent.com/mereep11001zzz-sketch/livs/583fdeb0f6a3372f9e59aff3bcd7847de5d01250/game/p2/dist/LIVS-P2.53h-Win64.zip) | 48,213,314 | `a83c61eb545c4dfe0e08874514315b4956f6c7c59815e7008e6959dcd17af22f` |
+| [上腕の操作 19.3秒](https://raw.githubusercontent.com/mereep11001zzz-sketch/livs/583fdeb0f6a3372f9e59aff3bcd7847de5d01250/game/p2/evidence/insertion53/short.mp4) | 2,539,028 | `642cb011f394de1e1cbd078b2f619f44b9c451a518898804bcceba650159fc17` |
+| [全身と保存復元](https://raw.githubusercontent.com/mereep11001zzz-sketch/livs/583fdeb0f6a3372f9e59aff3bcd7847de5d01250/game/p2/evidence/insertion53/P2.53h.mp4) | 4,705,308 | `23adbfb96fe13117daca295ed389ee609b8b62daf857d81ac6312e046215138a` |
+| [7条件の把持と層比較](https://raw.githubusercontent.com/mereep11001zzz-sketch/livs/583fdeb0f6a3372f9e59aff3bcd7847de5d01250/game/p2/evidence/insertion53/flexor.mp4) | 12,647,576 | `da76967e9bab26d13859db8ff6499d18eb2247fd1b3266f7334f296f03207351` |
+
+### 以下はP2.53dの記録
 
 [Win64 ZIP](https://raw.githubusercontent.com/mereep11001zzz-sketch/livs/9d249d70602d31416743160e0f713ab705d87d26/game/p2/dist/LIVS-P2.53d-Win64.zip)　[操作動画 19.3秒](https://raw.githubusercontent.com/mereep11001zzz-sketch/livs/9d249d70602d31416743160e0f713ab705d87d26/game/p2/evidence/belly53/short.mp4)　[試遊とキー](#試遊)　[判定](#判定)　[編集原本](master/Adults.blend)　[資料と再現手順](contraction/README.md)
 
@@ -569,7 +597,7 @@ Windowsの自動操作で、両者の歩行・しゃがみ、腕と手、瞬き�
 
 ## 試遊
 
-ZIP内の全5ファイルを新規フォルダーへ展開し、`LIVS.exe` を起動。右上寄りの `P2.53d` を確認する。Dの常設版は維持する。Godotエディターは不要。パネルはキーの案内。
+ZIP内の全5ファイルを新規フォルダーへ展開し、`LIVS.exe` を起動。右上寄りの `P2.53h` を確認する。Dの常設版は維持する。Godotエディターは不要。パネルはキーの案内。
 
 | 操作 | キー |
 |---|---|
@@ -596,12 +624,12 @@ ZIP内の全5ファイルを新規フォルダーへ展開し、`LIVS.exe` を�
 |---|---|---|
 | 01 成人基準 | 未達 | [体幹と頭頸部の骨と外皮の交差](evidence/cranial50/axial.csv)を修正。[骨盤と大腿の付着](pelvis/README.md)を修正。[大腿の筋と支持層](thigh/README.md)を更新。同一の正投影・姿勢・光で双方の全身と寄りを確認。内部は[骨格](evidence/views/bone-angle.jpg)・[筋束](evidence/views/muscle-angle.jpg)・[支持](evidence/views/support-angle.jpg)の代理形状。全身の組織の厚みと付着から連続皮膚を生成する因果関係は未完成。外皮は複合体型の588姿勢で再検査。動作全区間は未検証 |
 | 02 個体差 | 未達 | 単独・中間・複合・別の組合せを実行。下表の対応範囲に限る。境界全域の検査と年齢別原本は不足 |
-| 03 動作・接触 | 未達 | [上腕筋と上腕骨の交差が2件](evidence/belly53/geometry.csv)。[頭部と軸椎の回旋・下顎の追従](evidence/cranial50/contact.csv)を再検査。[股関節の屈曲](hip/README.md)を補正。境界での折れが残る。左右の上腕の90度挙上と[脇の伸縮](shoulder/README.md)を測定。P2.25で[左肘の3本の骨端](joint/README.md)を連続検査。 [解放のカメラ](framing/README.md)を修正。[手首・肘の角度と体表](elbow/README.md)、両側接触・運搬・解放を近景と軽量で検査。P2.23の近景で低摩擦と到達不足を確認。[支持足と体幹](gait/README.md)を再検査。[手の関節](digits/README.md)を再検査。[足の内部と接地](foot/README.md)を測定。[足指の屈伸・踵上げ](toes/README.md)を確認。[膝蓋骨と外皮の交差](knee/README.md)を修正。[歩行中の膝裏](flex/README.md)の伸縮は改善。[膝の隣接面](flex/creases.md)の90度超は解消。[親指の原本を調整](axis/README.md)。全動作の貫通検査と自然さは未達 |
-| 04 保存 | 合格（試験範囲） | [体型・顔・髪・視点](evidence/belly53/full-saved.json)を[別PIDで復元](evidence/belly53/restore-result.json)。把持・瞬き・一時ポーズは保存せず安静復帰。不正な髪番号・身長を拒否して正常ファイルを維持 |
+| 03 動作・接触 | 未達 | [上腕筋と上腕骨の交差2件を解消](evidence/insertion53/geometry.csv)。付着面と遠位の伸びが未達。[頭部と軸椎の回旋・下顎の追従](evidence/cranial50/contact.csv)を再検査。[股関節の屈曲](hip/README.md)を補正。境界での折れが残る。左右の上腕の90度挙上と[脇の伸縮](shoulder/README.md)を測定。P2.25で[左肘の3本の骨端](joint/README.md)を連続検査。 [解放のカメラ](framing/README.md)を修正。[手首・肘の角度と体表](elbow/README.md)、両側接触・運搬・解放を近景と軽量で検査。P2.23の近景で低摩擦と到達不足を確認。[支持足と体幹](gait/README.md)を再検査。[手の関節](digits/README.md)を再検査。[足の内部と接地](foot/README.md)を測定。[足指の屈伸・踵上げ](toes/README.md)を確認。[膝蓋骨と外皮の交差](knee/README.md)を修正。[歩行中の膝裏](flex/README.md)の伸縮は改善。[膝の隣接面](flex/creases.md)の90度超は解消。[親指の原本を調整](axis/README.md)。全動作の貫通検査と自然さは未達 |
+| 04 保存 | 合格（試験範囲） | [体型・顔・髪・視点](evidence/insertion53/full-saved.json)を[別PIDで復元](evidence/insertion53/restore-result.json)。把持・瞬き・一時ポーズは保存せず安静復帰。不正な髪番号・身長を拒否して正常ファイルを維持 |
 | 05 頭髪 | 未達 | [実機2,304件](evidence/lower52/drape.csv)と[再構成3,456件](lower/README.md)で固定区間外の皮膚交差0、隣接面90度超0。[4方式](evidence/lower52/optics.csv)と[艶・密度](evidence/lower52/paired.csv)を比較。生え際とつむじ、毛先の浮きと自然なまとまりは未達 |
-| 06 軽量版 | 未達 | 初回切替は軽量へ23.934 ms、標準へ29.740 ms。実機の速度・メモリ予算は測定範囲で合格。近遠の実指と足裏も検査。毛先と見かけの密度が近遠で異なる。全個体の識別性と遠景の輪郭は未達 |
+| 06 軽量版 | 未達 | 初回切替は軽量へ24.089 ms、標準へ33.012 ms。実機の速度・メモリ予算は測定範囲で合格。近遠の実指と足裏も検査。毛先と見かけの密度が近遠で異なる。全個体の識別性と遠景の輪郭は未達 |
 
-[P2.53dの実測](evidence/belly53/audit.log)は Core i9-10850K、GeForce RTX 2070 SUPER、1152×648。Windowsで従来の18条件に初回切替の2条件を加えた計20条件を比較。[仮予算](PROTOCOL.md)の範囲内。画面外の個体も動作させたまま計測した。本人の試遊は未検証。
+[P2.53hの実測](evidence/insertion53/audit.log)は Core i9-10850K、GeForce RTX 2070 SUPER、1152×648。Windowsで従来の18条件に初回切替の2条件を加えた計20条件を比較。[仮予算](PROTOCOL.md)の範囲内。画面外の個体も動作させたまま計測した。本人の試遊は未検証。
 
 | 測定項目 | P2.38a | P2.39 | P2.40 | P2.41 | P2.42 | P2.43 | P2.44 | P2.45 | P2.46 | P2.47 | P2.48a | P2.50f |
 |---|---:|---:|---:|---:|---:| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
