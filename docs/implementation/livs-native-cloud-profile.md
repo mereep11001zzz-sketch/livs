@@ -30,4 +30,4 @@ Install script は環境にあるツールの確認だけを行う。Blender、P
 - 静止GLBの受け渡し確認と、独自ランタイムで人物モデルを取り込み、肌や髪を描画してリグで動かすことは別。後者はこのゲートに含まれない。
 - Cloud上のGPU、配布用Win64パッケージ、Windows GUI/キーボード実操作、正式採用コンセプトの3D再現度は未検証のまま区別する。
 
-2026-12-21 JST: 統合コマンドで初心点のネイティブビルド、出力照合、既存MCPのリグ/PBR、柵のGeometry Nodes 5ケースを別Linuxクラウド（Blender 4.3.2／g++ 14.2／Python 3.12.16）で一括再検証済み。ランタイム変更 e020417 の[Windows CI再検証](https://github.com/mereep11001zzz-sketch/livs/actions/runs/50692500065)も合格。
+2026-12-21 JST: 統合コマンドで独自ランタイムのビルド、出力照合、既存MCPのリグ/PBR、柵のGeometry Nodes 5ケースを別Linuxクラウド（Blender 4.3.2／g++ 14.2／Python 3.12.16）で一括再検証済み。ランタイム変更 e020417 の[Windows CI再検証](https://github.com/mereep11001zzz-sketch/livs/actions/runs/50692500065)も合格。
