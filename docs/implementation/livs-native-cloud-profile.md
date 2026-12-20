@@ -45,3 +45,5 @@ Win64試遊はCIの成功後、[PLAY.txt](../../engine/fixtures/PLAY.txt) に従
 - Cloud上のGPU、本人のWindowsキーボード実操作、正式採用コンセプトの3D再現度は、別途合格した記録があるまで未検証のまま区別する。
 
 2026-12-21 JST: 統合コマンドで独自ランタイムのビルド、出力照合、既存MCPのリグ/PBR、柵のGeometry Nodes 5ケースを別Linuxクラウド（Blender 4.3.2／g++ 14.2／Python 3.12.16）で一括再検証済み。ランタイム変更 e020417 の[Windows CI再検証](https://github.com/mereep11001zzz-sketch/livs/actions/runs/50692500065)も合格。
+
+2026-12-21 JST: [Windows自動操作試験](https://github.com/mereep11001zzz-sketch/livs/actions/runs/50693577868) で `8f80322514d609b55c5576ccb16c9771beb86d2c` のネイティブEXEを起動。Win32ウィンドウの表示と描画、Dで最初のモデルが移動、2で別モデルに切り替え、Wで二体目が移動し、各入力後にフレームが変化することを自動試験で確認した。外部Visual C++再頒布ランタイムのDLL依存なし。試験用ZIPと版・ハッシュの控えの生成に成功。GUIの自動試験は実物のウィンドウ入力経路を通すが、本人の試遊ではない。
