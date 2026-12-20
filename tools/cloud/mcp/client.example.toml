@@ -1,0 +1,9 @@
+# Copy deliberately into a trusted private Codex client on the cloud worker.
+# Run from the LIVS repository root, or set cwd to its absolute path.
+[mcp_servers.livs_blender]
+command = "python3"
+args = ["tools/cloud/mcp/server.py"]
+env_vars = ["LIVS_BLENDER", "LIVS_MCP_ROOT"]
+tool_timeout_sec = 100
+default_tools_approval_mode = "prompt"
+enabled_tools = ["model_blockout", "define_bones", "bind_rig", "inspect_rig", "shade_pbr", "export_glb", "inspect_approved"]
