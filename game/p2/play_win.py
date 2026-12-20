@@ -101,7 +101,7 @@ if a.suite=="bench":
         assert stats[name]['matches']>0
         (dest/'os.json').write_text(json.dumps(stats,indent=2))
         (dest/(name+'.done')).write_text('sampled')
-wait_for(lambda: (dest/"finished.txt").is_file(),480 if a.suite in ("drape","thigh","cranial") else 180)
+wait_for(lambda: (dest/"finished.txt").is_file(),480 if a.suite in ("drape","thigh","cranial","groom") else 180)
 key(27,True)
 assert k.WaitForSingleObject(proc,10000)==0,"exit timeout"
 code = w.DWORD()

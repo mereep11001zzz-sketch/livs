@@ -6,12 +6,15 @@ from PIL import Image,ImageChops,ImageStat
 if not __debug__:raise RuntimeError('assertions required')
 root=Path(__file__).resolve().parents[1]
 import csv
+cranial='--cranial' in sys.argv
+if cranial:sys.argv.remove('--cranial')
 hip='--hip' in sys.argv
 if hip:sys.argv.remove('--hip')
+hip=hip or cranial
 pelvis=hip or '--pelvis' in sys.argv
 if '--pelvis' in sys.argv:sys.argv.remove('--pelvis')
-version='P2.48a' if hip else 'P2.47' if pelvis else 'P2.46'
-folder='hip48a' if hip else 'pelvis47' if pelvis else 'thigh46'
+version="P2.50f" if cranial else "P2.48a" if hip else 'P2.47' if pelvis else 'P2.46'
+folder="cranial50" if cranial else "hip48a" if hip else 'pelvis47' if pelvis else 'thigh46'
 test=root/('pelvis' if pelvis else 'thigh')
 ev=root/'evidence'/folder
 dist=root/'dist'
@@ -22,7 +25,7 @@ def get(s):
  assert events[-1]['event']=='escape'
  return events
 m=read(dist/f'LIVS-{version}-Win64.json')
-assert m['source']==('c1f566ea2a3c91008a3705f46938c7c6eebfed37' if hip else '0d98d2ac509d989e99dc054daabbb9eef752ebcd' if pelvis else '52e34c9031b0fbc9cf3b27d6daa1016564692ab2')
+assert m['source']==('c24c0e5eaf5622064be1fcf436f1397b0107ee79' if cranial else 'c1f566ea2a3c91008a3705f46938c7c6eebfed37' if hip else '0d98d2ac509d989e99dc054daabbb9eef752ebcd' if pelvis else '52e34c9031b0fbc9cf3b27d6daa1016564692ab2')
 for f,r in m['masters'].items():assert digest((root/'master'/f).read_bytes())==r
 p=dist/f'LIVS-{version}-Win64.zip'
 assert digest(p.read_bytes())==m['zip']
@@ -30,13 +33,13 @@ with ZipFile(p) as z:
  assert not z.testzip() and sorted(z.namelist())==sorted(m['files'])
  for k,v in m['files'].items():assert digest(z.read(k))==v
 print('PASS masters, ZIP, contents',m['zip'])
-old=read(ev.parent/('pelvis47' if hip else 'thigh46' if pelvis else 'drape45')/'full-result.json')
-prior=read(dist/('LIVS-P2.47-Win64.json' if hip else 'LIVS-P2.46-Win64.json' if pelvis else 'LIVS-P2.45-Win64.json'))
-assert {k for k in m['baked'] if m['baked'][k]!=prior['baked'][k]}==({'M.bin','F.bin','MX.bin','FX.bin'} if hip else {'M.bin','F.bin'})
-assert {k for k in m['masters'] if m['masters'][k]!=prior['masters'][k]}==(set() if hip else {'Adults.blend'})
+old=read(ev.parent/('hip48a' if cranial else 'pelvis47' if hip else 'thigh46' if pelvis else 'drape45')/'full-result.json')
+prior=read(dist/('LIVS-P2.48a-Win64.json' if cranial else 'LIVS-P2.47-Win64.json' if hip else 'LIVS-P2.46-Win64.json' if pelvis else 'LIVS-P2.45-Win64.json'))
+assert {k for k in m['baked'] if m['baked'][k]!=prior['baked'][k]}==({'M.bin','F.bin','FX.bin','M1.bin','M2.bin','M3.bin','F1.bin','F2.bin','F3.bin'} if cranial else {'M.bin','F.bin','MX.bin','FX.bin'} if hip else {'M.bin','F.bin'})
+assert {k for k in m['masters'] if m['masters'][k]!=prior['masters'][k]}==(set() if hip and not cranial else {'Adults.blend'})
 assert old['exe_sha256']==m['files']['LIVS.exe']['sha256']
 assert old['pck_sha256']!=m['files']['LIVS.pck']['sha256']
-if hip:
+if hip and not cranial:
  initial=root/'hip/initial'
  prior48=read(initial/'LIVS-P2.48-Win64.json')
  result=read(initial/'result.json')
@@ -50,7 +53,7 @@ if hip:
  assert len(init)==18 and set(memrow['name'] for memrow in get('bench') if memrow['event']=='bench')==set(init)|{'toLow','toFull'}
  print('Initial over 50ms',[(k,v['max']) for k,v in init.items() if v['max']>50])
 pids={old['pid']}
-for s in ['thigh','bench','full','restore']:
+for s in ['thigh','bench','full','restore']+(['skull','face','groom','drape'] if cranial else []):
  record=read(ev/(s+'-result.json'))
  for k in ['link_sha256','link_path','exe']:assert record[k]==old[k]
  assert record['exe'].startswith('D:') and record['build']==m['build'] and record['exit']==0 and record['last_event']=='escape'
@@ -59,7 +62,7 @@ for s in ['thigh','bench','full','restore']:
  assert e['pid']==record['pid'] and e['build']==m['build'] and e['path']==record['exe'].replace(chr(92),'/')
  pids.add(record['pid'])
  print('PASS',s,e['pid'],e['path'],record['startup_ms'],'ms')
-assert len(pids)==5
+assert len(pids)==(9 if cranial else 5)
 assert (ev/'before.png').read_bytes()==(ev/'after.png').read_bytes()==(ev.parent/'before.png').read_bytes()
 
 
@@ -119,7 +122,7 @@ for r in f:
   print('region p05/p95',r['n'],{k:[round(x,3) for x in p[2:4]] for k,p in stats.items()})
 # Motion, shape and bounded contact regressions in the final records.
 for i in range(2):
- assert last('forearm')['models'][i]['bones']==last('FRONT')['models'][i]['bones']-(18)
+ assert last('forearm')['models'][i]['bones']==last('FRONT')['models'][i]['bones']-(19 if cranial else 18)
  assert last('forearm-far')['models'][i]['lod']==1
  assert last('forearm')['models'][i]['sex'].endswith('X')
  assert last('bare')['config']['hair'][i]==0
@@ -332,6 +335,10 @@ if hip:
   assert abs(float(r['process_y_mm'])-float(r['back_y_mm'])-float(r['over_back_mm']))<.0002
   assert abs(float(r['nearest_z_mm'])-float(r['z_mm']))<6
  print('Posterior depth probes',len(depth),'max binned offset mm',max(float(r['over_back_mm']) for r in depth))
+ if cranial:
+  assert all(sum(int(q[k]) for q in axial.values())==0 for k in ('Root','Spine','Ribs','Neck','Head','Cervical','other'))
+  print('Current rest patch sizes',sorted({(r['rig'],int(r['faces'])) for r in shots.values()}))
+if hip and not cranial:
  eq=(ev/'equivalence.log').read_text().splitlines()
  assert len(eq)==3 and eq[2]=='mismatches 0 []'
  assert eq[0].split()[1:]==eq[1].split()[1:]
@@ -364,6 +371,75 @@ if pelvis:
   assert series[n]['stage'].endswith('crouch')
   lookup[n]=f'flex-{n}.jpg'
 check_clip(ev/'thigh.mp4',len(series),lookup)
+if cranial:
+ import importlib.util
+ def module(file):
+  spec=importlib.util.spec_from_file_location(file.parent.name+'_verify',file)
+  mod=importlib.util.module_from_spec(spec)
+  spec.loader.exec_module(mod)
+  return mod
+ for k in ['hair-before.png','hair-after.png']:assert (ev/k).read_bytes()==(ev/'before.png').read_bytes()
+ module(root/'cranial/hair.py')
+ subprocess.run([sys.executable,root/'cranial/side.py',ev],check=True)
+ subprocess.run([sys.executable,root/'filaments/compare.py',ev],check=True)
+ for name in ['drape','groom']:
+  clip=frames(name)
+  ids=read(ev/(name+'-stills.json'))
+  check_clip(ev/(name+'.mp4'),len(clip),{n:k+'.jpg' for k,n in ids.items()})
+ checks=module(root/'cranial/verify.py')
+ checks.controls()
+ face=module(root/'face/verify.py').verify(root,ev,root/'cranial/oral.csv')
+ cr=frames('skull')
+ def batch(name):return [r for r in cr if r['stage']==name]
+ assert len(cr)>300
+ for stage_name,keys in [('skin',['Home','L']),('front',['L']),('side',['T']),('motion-open',['J']),('motion-yaw',['Q']),('atlas',['M']),('narrow',['N']),('exit',['Home'])]:
+  assert set(keys)<=set(batch(stage_name)[0]['keys']),(stage_name,batch(stage_name)[0]['keys'])
+ assert all('cranial' not in r for r in batch('exit'))
+ assert all(r['layer']==0 for r in batch('skin')+batch('narrow')+batch('exit'))
+ assert all(r['layer']==1 for r in batch('front')+batch('side')+batch('atlas'))
+ assert batch('narrow')[-1]['config']['models']==[{'NeckWidth':-1,'Jaw':-1}]*2
+ for i in range(2):
+  def sample(r):return r['cranial']['readings'][i]
+  for name in ('atlas','atlas-low'):
+   x=batch(name)[-1]
+   assert x['cranial']['detail'] and sample(x)['lod']==int(name=='atlas-low')
+  for name in ('motion-yaw','motion-turn-low'):
+   angles=[sample(r)['turn'][0] for r in batch(name)]
+   assert min(angles)<-30 and max(angles)>30
+  assert max(sample(r)['jaw'] for r in batch('motion-open'))>9
+  assert abs(sample(batch('motion-shut')[-1])['jaw'])<.001
+  assert max(r['blink'] for r in batch('motion-blink'))>.98
+  for r in cr:
+   if 'cranial' not in r:continue
+   x=sample(r)
+   assert x['sex']=='MF'[i] and x['lod']==r['models'][i]['lod']
+   assert abs(x['turn'][1]-x['turn'][0]*.4)<.001
+   assert abs(x['jaw']-math.degrees((.158 if i==0 else .17)*r['pose']['74']))<.001
+ table=rows(ev/'contact.csv')
+ trace=list(map(json.loads,(ev/'skull-models.jsonl').read_bytes().splitlines()))
+ assert len(trace)==len(table)>300
+ checked=set()
+ errors=[]
+ for q,r in zip(table,trace):
+  assert q['sample']==r['stem'] and q['sample_sha256']==r['digest']
+  x=cr[r['step']]
+  assert x['stage']==q['profile']==r['profile']
+  i='MF'.index(r['rig'][0])
+  assert r['parameters']==x['config']['models'][i]
+  data=x['cranial']['readings'][i]
+  assert r['rig']==data['sex']+str(data['lod'])
+  for j,k in enumerate(['left_mm','right_mm']):errors.append(abs(data['gap_mm'][j]-float(q[k])))
+  checked.add((r['step'],i))
+ assert len(checked)==len(trace)
+ assert all((r['n'],i) in checked for i in range(2) for r in cr if r['stage'].startswith('motion-'))
+ assert max(errors)<.002
+ checks.fit(table)
+ print('PASS skull HUD, C1-C2 yaw and jaw motion',len(trace),'paired readings, max deviation (mm)',max(errors))
+ for name,data in [('face',face),('skull',cr)]:
+  ids=read(ev/f'{name}-stills.json')
+  for label,n in ids.items():assert data[n]['stage']==label or data[n]['stage']+'-left'==label or data[n]['stage']+'-right'==label
+  check_clip(ev/f'{name}.mp4',len(data),{n:f'{name}-{key}.jpg' for key,n in ids.items()})
+
 checked=0
 for line in (ev/'media.sha256').read_text().splitlines():
  expected,name=line.split('  ',1)
