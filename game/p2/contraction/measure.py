@@ -65,7 +65,17 @@ def compare(r,src):
         if i==2:t=t[mask]
         observed.append(round(np.linalg.norm(d,axis=1).max()*1000.,5))
         observed.append(round(section_maximum(v,t)-section_maximum(v-d,t),5))
-    bone=tree(sections[1][2],sections[1][1])
+    bone_ids,bt,bv,_=sections[1]
+    bone=tree(bv,bt[bt.max(1)<208])
+    if len(bone_ids)>208:
+        assert len(bone_ids)==544
+        ulna=tree(bv,bt[(bt.min(1)>=208)&(bt.max(1)<368)])
+        radius=tree(bv,bt[bt.min(1)>=368])
+        deep=tree(m,mt[mask & (ids[mt].min(1)>=start+480)])
+        tip=m[(ids>=start+704)&(ids<start+720)]
+        assert len(tip)==16
+        observed.extend([len(deep.overlap(part)) for part in (bone,ulna,radius)])
+        observed.append(round(min(ulna.find_nearest(p)[3] for p in tip.tolist())*1000,6))
     other=tree(m,mt[~mask])
     for w in [1.,0.]:
         b=sections[0][2]-w*sections[0][3]
@@ -117,9 +127,11 @@ if __name__=='__main__':
     suffix='skin bone mantle neighbor skin_mantle self skin_self long_ml long_mid long_dist short_ml short_mid short_dist deep_ml deep_mid deep_dist'.split()
     with out.open('w',newline='') as f:
         w=csv.writer(f)
-        w.writerow('n stage sha256 factor angle skin_peak skin_front muscle_peak muscle_front support_peak support_front'.split()+[phase+'_'+n for phase in ('ref','run') for n in suffix])
+        w.writerow('n stage sha256 factor angle skin_peak skin_front muscle_peak muscle_front support_peak support_front'.split()+('deep_humerus deep_ulna deep_radius ulna_mm'.split() if '--insertion' in sys.argv else [])+[phase+'_'+n for phase in ('ref','run') for n in suffix])
         for r in events(src):
             if 'hash' not in r.get('flexor',{}):continue
-            w.writerow(compare(r,src))
+            row=compare(r,src)
+            assert len(row)==(47 if '--insertion' in sys.argv else 43)
+            w.writerow(row)
             if r['n']%10==0:f.flush()
     print('MEASURED',out.name)

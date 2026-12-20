@@ -19,6 +19,17 @@ static func write_pose(view,path):
         var ids=PackedInt32Array(view.domains[i][0])
         var ar=a.meshes[i].mesh.surface_get_arrays(0)
         var tri=view.domains[i][1]
+        if i==2:
+            # Include both forearm bones for the insertion test. Keep the
+            # upper-arm section displayed by the inspector unchanged.
+            var start=int(a.meta.arm_paths.Structure[0][3])
+            var stop=int(a.meta.arm_paths.Structure[2][4])
+            ids=PackedInt32Array(range(start,stop))
+            tri=PackedInt32Array()
+            var indices=ar[Mesh.ARRAY_INDEX]
+            for j in range(0,indices.size(),3):
+                if indices[j]>=start and indices[j]<stop:
+                    for k in 3:tri.append(indices[j+k])
         if i<2:
             # Keep the full surrounding skin for collisions with torso or forearm.
             ids.resize(a.orig[i].size())
