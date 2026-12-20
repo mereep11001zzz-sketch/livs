@@ -1,6 +1,8 @@
 # LIVS｜フェーズ別の採用資料と合格証拠
 
-P2の各資料で確認した範囲、利用条件と検査への対応は[資料台帳](../../game/p2/PROTOCOL.md)で管理する。 [P2.49b編集候補](../../game/p2/axial/README.md)はGodotのソース実行で脊柱・胸郭・肩甲骨と皮膚の交差が212件から0件。頭側の交差が全件に残り、環椎と頭蓋の間にも隙間がある。候補のWin64版は未検証。
+P2の各資料で確認した範囲、利用条件と検査への対応は[資料台帳](../../game/p2/PROTOCOL.md)で管理する。 [P2.50fの試遊一式と判定](../../game/p2/README.md)では[頭蓋と首の接続・口腔](../../game/p2/cranial/README.md)を修正。Win64で[左右の386件](../../game/p2/evidence/cranial50/contact.csv)と[体軸の310件](../../game/p2/evidence/cranial50/axial.csv)を検査。[8プロセスの監査](../../game/p2/evidence/cranial50/audit.log)と[固定コミットからの再取得](../../game/p2/evidence/cranial50/retrieval.log)を記録。全身の組織の連続性、境界の形態、側頭部の髪・軽量版の密度、本人試遊が未達。P2未完了。
+
+前段の[P2.49b編集候補](../../game/p2/axial/README.md)はGodotのソース実行で脊柱・胸郭・肩甲骨と皮膚の交差が212件から0件。頭側の交差が全件に残り、環椎と頭蓋の間にも隙間がある。候補のWin64版は未検証。
 
 [P2.48aの試遊一式と判定](../../game/p2/README.md)に[股関節の面積と屈曲](../../game/p2/hip/README.md)、[実機監査](../../game/p2/evidence/hip48a/audit.log)、[固定版の再取得](../../game/p2/evidence/hip48a/retrieval.log)を追加。軽量Fのしゃがみで最小面積比が5.83%から67.08%に改善。初回は1体変更が50 msを超過。修正後の20条件で最長38.130 ms。体幹と頭頸部の骨と皮膚の交差、境界体型、頭髪の近遠差、本人試遊が残る。P2未完了。
 
