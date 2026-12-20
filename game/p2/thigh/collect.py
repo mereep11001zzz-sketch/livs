@@ -2,10 +2,12 @@
 from pathlib import Path
 import shutil,sys,json,itertools,subprocess,hashlib
 root=Path(__file__).resolve().parents[1]
-pelvis="--pelvis" in sys.argv
-if pelvis:sys.argv.remove("--pelvis")
-version="P2.47" if pelvis else "P2.46"
-folder="pelvis47" if pelvis else "thigh46"
+hip="--hip" in sys.argv
+if hip:sys.argv.remove("--hip")
+pelvis=hip or "--pelvis" in sys.argv
+if '--pelvis' in sys.argv:sys.argv.remove("--pelvis")
+version="P2.48" if hip else "P2.47" if pelvis else "P2.46"
+folder="hip48" if hip else "pelvis47" if pelvis else "thigh46"
 out=root/'evidence'/folder
 runs=Path(sys.argv[1])
 body=runs/'body'
@@ -30,6 +32,7 @@ shots={}
 for row in map(json.loads,(out/'thigh-run.jsonl').read_bytes().splitlines()):
  if row['event']!='frame':continue
  name=row['stage']
+ if hip and (name.startswith('skin-') or name.endswith('-compression')):shots[name]=row['n']
  if pelvis and (name.startswith('hip-') or name=='move-hip-bend'):shots[name]=row['n']
  if name.startswith(('full-','low-')):shots[name]=row['n']
  if name.startswith('move-') and name.endswith('crouch'):shots[name]=row['n']

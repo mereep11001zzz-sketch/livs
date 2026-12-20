@@ -10,6 +10,9 @@ var corr=[{},{}]
 var lifted=0.0
 var crouched=0.0
 var knee=[{},{}]
+const HIP_SHAPES=["HipMid","HipL","HipR"]
+var hip_fields=[[{},{},{}],[{},{},{}]]
+var hip_amount=[0.,0.,0.]
 var flex_zone=[PackedByteArray(),PackedByteArray()]
 var flex_keys=[[{},{},{},{}],[{},{},{},{}]]
 var flex_weights=[0.,0.,0.,0.]
@@ -357,11 +360,11 @@ func update_body(values):
             if rest.has("Toe1L"):toes.attach(self,i,am,bs,verts,normal)
             if meta.has("knee"):
                 assert(bs.size()==12)
-                for slot in 4:
-                    var name_key=FLEX[slot]
+                for slot in 7:
+                    var name_key=FLEX[slot] if slot<4 else HIP_SHAPES[slot-4]
                     var change=src[1][name_key]
                     var edit=verts.duplicate()
-                    var cache=flex_keys[i][slot]
+                    var cache=flex_keys[i][slot] if slot<4 else hip_fields[i][slot-4]
                     for j in change[0].size():
                         var id=change[0][j]
                         cache[id]=change[1][j]
@@ -409,6 +412,9 @@ func deform(j,trans):
         for k in [offset,offset+1]:
             if flex_weights[k]>0. and flex_keys[a][k].has(j):v+=flex_weights[k]*flex_keys[a][k][j]
     if crouched>0. and knee[a].has(j):v+=crouched*knee[a][j]
+    if meta.has("knee"):
+        for i in 3:
+            if hip_amount[i]>0. and hip_fields[a][i].has(j):v+=hip_fields[a][i][j]*hip_amount[i]
     var out=Vector3.ZERO
     for k in range(4*j,4*j+4):out+=(trans[idx[a][k]]*v)*wts[a][k]
     return out
@@ -631,6 +637,13 @@ func pose(walk,bend,up,twist,close,blink,jaw,turn,wrist=null,reaching=0.0,cleara
         body.set_blend_shape_value(2,lifted)
         if meta.has("knee"):
             for j in 4:body.set_blend_shape_value(12+j,flex_weights[j])
+            hip_amount[0]=4.*bend*(1.-bend)
+            for j in 2:
+                # Read the post-IK angle relative to the pelvis. Squat already
+                # accounts for the paired motion; the stride supplies the rest.
+                var axis=rig.get_bone_pose_rotation(rig.find_bone("Thigh"+("L" if j==0 else "R")))*Vector3.UP
+                hip_amount[j+1]=clampf((atan2(-axis.z,axis.y)-.78*bend)/.55,0.,1.1)
+            for j in 3:body.set_blend_shape_value(16+j,hip_amount[j])
         crouched=bend
         body.set_blend_shape_value(3,crouched)
     place()
@@ -1480,7 +1493,14 @@ func leg_detail(enabled):
             var ref=library[sex][k+1][0][0]
             var domain=PackedByteArray()
             domain.resize(ref.size())
-            if enabled.begins_with("hip"):
+            if enabled=="skin":
+                # Remove only the unrelated limbs in this close-up. Keep both
+                # legs and the lower abdomen on the original skinned surface.
+                for j in ref.size():
+                    var p=ref[j]
+                    var owner=rig.get_bone_name(idx[k][4*j])
+                    domain[j]=int(owner in ["Root","Spine","Ribs","ThighL","ThighR","ShinL","ShinR","WrapL","WrapR","PatellaL","PatellaR"] and absf(p.x)<.235 and p.y<standard.ThighL.y+.49)
+            elif enabled.begins_with("hip"):
                 var side=enabled.right(1)
                 var colors=PackedColorArray()
                 colors.resize(ref.size())
@@ -1549,6 +1569,7 @@ func leg_detail(enabled):
                 section.material_override=paint
             sole_sources[k]=src.mesh
         section.skin=src.skin
-        if not enabled.begins_with("hip"):section.material_override=cross_section(enabled,k) if k<2 or enabled.begins_with("knee") else src.material_override
+        if enabled=="skin":section.material_override=src.material_override
+        elif not enabled.begins_with("hip"):section.material_override=cross_section(enabled,k) if k<2 or enabled.begins_with("knee") else src.material_override
         for j in src.mesh.get_blend_shape_count():section.set_blend_shape_value(j,src.get_blend_shape_value(j))
         section.show()

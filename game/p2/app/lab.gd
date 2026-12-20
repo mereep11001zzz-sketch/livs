@@ -1,7 +1,7 @@
 extends Node3D
 
 const Actor=preload("res://actor.gd")
-const BUILD="P2.47"
+const BUILD="P2.48"
 const VIEWS=["FRONT","PROFILE","BACK","3/4","FACE","HAND","FEET","EAR","GRIP","CROWN","TORSO"]
 const LAYERS=["Surface","Bone","Muscle","Support"]
 var people=[]
@@ -248,7 +248,7 @@ func layout():
     grid.visible=not plantar.visible and not patella.visible and not hip.visible
     if hip.visible:
         angle=[.09,-1.10,1.45][hip.angle_id]*(1. if hip.side=="L" else -1.)+orbit
-        span=.972*zoom
+        span=(.68 if hip.skin else .972)*zoom
         focal=Vector3(0,.83,0)
     if patella.visible:
         angle=[PI*.5,.85,0.][patella.angle_id]+orbit
@@ -267,7 +267,7 @@ func layout():
         a.visible=pair or i==who
         var isolate=fingers.visible or (pinch_panel.visible and i==who)
         if not isolate:a.hand_detail(false)
-        a.leg_detail("hip"+hip.side if hip.visible else "knee"+patella.side if patella.visible else "sole" if plantar.visible else "")
+        a.leg_detail("skin" if hip.visible and hip.skin else "hip"+hip.side if hip.visible else "knee"+patella.side if patella.visible else "sole" if plantar.visible else "")
         if isolate:a.hand_detail(true)
         a.position.x=0;a.position.z=.08 if grasp else walk_time
         var center=Vector3.ZERO
@@ -287,7 +287,10 @@ func layout():
         if hip.visible:
             var head=a.pivot("Thigh"+hip.side).origin
             var focus_point=head.lerp(a.pivot("Shin"+hip.side).origin,.37)
-            focus_point.x*=.50
+            if hip.skin:
+                focus_point=head.lerp(a.pivot("Shin"+hip.side).origin,.065)
+                focus_point.x=0.
+            else:focus_point.x*=.50
             a.position+=focal-a.to_global(focus_point)
         if patella.visible:a.position+=focal-a.to_global(a.pivot("Shin"+patella.side).origin)
         if pair:a.position+=axis*span*(i-.5)*(.66 if view==4 else .618)
@@ -309,7 +312,8 @@ func layout():
     editor.text="EDIT    "+controls[param]+"    %+.2f"%people[who].val(controls[param])+"\n"+note
     if hip.visible:
         active.text="TAB   /   "+people[who].sex+"    •    HIP"
-        status.text="Pelvis    /    "+("R" if hip.side=="R" else "L")
+        status.text="M   Area map     N   LOD" if hip.skin else "L   Skin     T   Angle"
+        note="L   Attachments     T   Angle" if hip.skin else "8   Side      T   Angle"
         action.text="C   Squat      W   Walk      9   Exit"
         hip.measure()
         return
@@ -352,6 +356,21 @@ func layout():
 
 func command(k):
     if hip.visible:
+        if k==KEY_L:
+            hip.skin=not hip.skin
+            if not hip.skin:hip.clear_surface()
+            layer=0 if hip.skin else 2
+            for a in people:a.set_layer(layer)
+            zoom=1.;orbit=0.
+            return
+        if hip.skin and k==KEY_M:
+            hip.paint=not hip.paint
+            return
+        if k==KEY_N:
+            for a in people:
+                a.far_view=not a.far_view
+                a.set_layer(layer)
+            return
         if k==KEY_8:
             hip.side="R" if hip.side=="L" else "L"
             return
@@ -365,7 +384,9 @@ func command(k):
             return
         if k==KEY_C:bend_hold=-1.
         if k not in [KEY_W,KEY_C,KEY_SPACE,KEY_TAB,KEY_BRACKETLEFT,KEY_BRACKETRIGHT,KEY_EQUAL,KEY_PLUS,KEY_MINUS,KEY_0]:
+            hip.clear_surface()
             hip.hide()
+            wardrobe()
             layer=0;view=0;orbit=0.;zoom=1.;bend_hold=-1.
             for a in people:a.set_layer(0)
             note="Controls"
@@ -765,6 +786,7 @@ func clear_toes():
         a.toes.lift=0.;a.toes.curl=0.;a.toes.active=0
 
 func neutral():
+    hip.clear_surface()
     hip.hide()
     thigh.hide()
     hair_matte=false

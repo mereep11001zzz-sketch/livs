@@ -183,3 +183,5 @@ if __name__=='__main__':
   adjust_transition(path)
   from flexion import append as knee_fields
   knee_fields(path)
+  from hip_form import append as hip_fields
+  hip_fields(path)

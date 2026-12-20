@@ -40,6 +40,11 @@ func prepare(a,k,verts,ar,mesh,shapes):
             var delta=(pinch+depth)*maxf(r-(.013 if female else .015),0.)
             var groin=ramp(t,.388,.26)*ramp(front,-.30,.53)*maxf(r-.019,0.)
             delta+=.101*groin
+            if not female:
+                # Accommodate the medial crease in the fuller anterior thigh.
+                # Compress the cover and belly together, fading at the shaft.
+                var inward=normal.dot(w.cross(v.normalized()))*(-1. if side=="L" else 1.)
+                delta+=.084*groin*ramp(inward,.02,.33)*ramp(front,.28,.70)*ramp(t,.16,.25)
             delta+=(.142*ramp(t,.42,.28)*rear+.049*ramp(t,.635,.33)*ramp(front,.57,.91))*maxf(r-.018,0.)
             fields[k][0][j]=-normal*delta
             var lead=1 if side=="L" else 2

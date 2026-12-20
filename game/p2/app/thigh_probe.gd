@@ -45,7 +45,9 @@ static func produce(a,folder,file_id):
 
 var output
 func snapshot(lab,event,last):
-    if lab.hip.visible:
+    if lab.hip.visible and lab.hip.skin:
+        event.skin={"map":lab.hip.paint,"angle":lab.hip.angle_id,"samples":lab.hip.readings.duplicate(true)}
+    elif lab.hip.visible:
         event.hip={"side":lab.hip.side,"angle":lab.hip.angle_id,"data":lab.hip.readings.duplicate(true)}
         for item in event.hip.data:
             for part in ["RF","Add"]:item[part].erase("marker")
@@ -133,5 +135,30 @@ func sample(lab):
         lab.change("Femur",.25)
         lab.tap(KEY_TAB)
     await lab.record("hip-edited",24)
+    lab.tap(KEY_9)
+    lab.both(KEY_0)
+    lab.tap(KEY_9)
+    lab.tap(KEY_L)
+    for lod in 2:
+        var group="low" if lod else "full"
+        if lod:lab.tap(KEY_N)
+        await lab.record("skin-"+group+"-rest",15)
+        lab.tap(KEY_M)
+        lab.tap(KEY_C)
+        await lab.record("move-"+group+"-compression",16)
+        lab.tap(KEY_T)
+        await lab.record("skin-"+group+"-fold",19)
+        lab.tap(KEY_M)
+        await lab.record("skin-"+group+"-plain",16)
+        lab.tap(KEY_M)
+        lab.tap(KEY_C)
+        await lab.record("move-"+group+"-extend",17)
+        lab.tap(KEY_T)
+        lab.tap(KEY_W)
+        await lab.record("move-"+group+"-gait",40)
+        lab.tap(KEY_W)
+        await lab.record("move-"+group+"-settle",32)
+        lab.tap(KEY_M)
+        lab.tap(KEY_T)
     lab.tap(KEY_9)
     output.close()
