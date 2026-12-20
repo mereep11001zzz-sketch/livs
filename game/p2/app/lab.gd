@@ -1,7 +1,7 @@
 extends Node3D
 
 const Actor=preload("res://actor.gd")
-const BUILD="P2.41"
+const BUILD="P2.42"
 const VIEWS=["FRONT","PROFILE","BACK","3/4","FACE","HAND","FEET","EAR","GRIP","CROWN","TORSO"]
 const LAYERS=["Surface","Bone","Muscle","Support"]
 var people=[]
@@ -15,6 +15,7 @@ var patella=preload("res://knee_panel.gd").new()
 var bend_hold=-1.
 var foot_test=preload("res://foot_run.gd").new()
 var plantar=preload("res://foot_panel.gd").new()
+var pinch_panel=preload("res://pinch_panel.gd").new()
 var fingers=preload("res://digit_panel.gd").new()
 var curl_hold=-1.
 var motion=preload("res://gait_panel.gd").new()
@@ -116,6 +117,12 @@ func _ready():
     fingers.mouse_filter=Control.MOUSE_FILTER_IGNORE
     fingers.hide()
     ui.add_child(fingers)
+    pinch_panel.room=self
+    pinch_panel.position=motion.position
+    pinch_panel.size=motion.size
+    pinch_panel.mouse_filter=Control.MOUSE_FILTER_IGNORE
+    pinch_panel.hide()
+    ui.add_child(pinch_panel)
     joint.setup(self)
     markers.room=self
     markers.hide()
@@ -197,7 +204,17 @@ func layout():
     var focus=[.91,.91,.91,.91,1.60,.9,.117,1.6,1.04,1.6,1.154][view]
     var focal=Vector3(0,focus,0)
     if view==8 and grasp:
-        if not dropping:focal=Vector3(.255,1.104,.355)
+        if not dropping:
+            angle=-1.37+orbit
+            focal=Vector3(.255,1.12,.355)
+        if pinch_panel.visible:
+            var inspecting=people[who]
+            var hand=inspecting.to_global(inspecting.pivot("HandL").origin)
+            var base=inspecting.to_global(inspecting.pivot("Digit2L").origin)
+            var center=base.lerp(hand,.3)
+            focal=center.lerp(piece.position,.40)
+            span=(.32+.9*maxf(0.,center.distance_to(piece.position)-.13))*zoom
+            angle=[-.46,1.16,-1.72][pinch_panel.view_index]+orbit
         if arm_view:
             angle=1.02+orbit
             span=1.02*zoom
@@ -225,9 +242,10 @@ func layout():
     for i in 2:
         var a=people[i]
         a.visible=pair or i==who
-        if not fingers.visible:a.hand_detail(false)
+        var isolate=fingers.visible or (pinch_panel.visible and i==who)
+        if not isolate:a.hand_detail(false)
         a.leg_detail("knee"+patella.side if patella.visible else "sole" if plantar.visible else "")
-        if fingers.visible:a.hand_detail(true)
+        if isolate:a.hand_detail(true)
         a.position.x=0;a.position.z=.08 if grasp else walk_time
         var center=Vector3.ZERO
         if view==6:a.position.z=walk_time-.048
@@ -271,6 +289,13 @@ func layout():
             active.text="ELBOW   /   "+people[who].sex+"    •    LOD "+str(int(people[who].far_view))
             status.text="D  Arm     E  Grip     Drag  Orbit"
         action.text="Z  "+mode+"     F  Bones"
+        if not arm_view:
+            status.text="9   Pinch     E   Arm     Drag   Orbit"
+        if pinch_panel.visible:
+            active.text="HAND   /   "+people[who].sex+"    •    LOD "+str(int(people[who].far_view))
+            status.text=("Bones" if layer==1 else "Skin")+"     /     Drag to orbit"
+            action.text="G   Release       9   Return"
+            pinch_panel.queue_redraw()
         if joint.enabled:joint.layout(self)
         return
     if patella.visible:
@@ -284,6 +309,7 @@ func layout():
         return
     action.text="Sole   %+.1f    %+.1f mm"%[people[who].support[0]*1000,people[who].support[1]*1000]
 func command(k):
+    if pinch_panel.handle(k):return
     if patella.visible:
         if k==KEY_8:
             patella.side="R" if patella.side=="L" else "L"
@@ -637,6 +663,7 @@ func clear_toes():
         a.toes.lift=0.;a.toes.curl=0.;a.toes.active=0
 
 func neutral():
+    pinch_panel.stop()
     clear_toes()
     bend_hold=-1.
     patella.hide()

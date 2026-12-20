@@ -3,6 +3,18 @@ extends RefCounted
 func capture(lab,event):
     lab.distal.capture(lab,event)
     var motion=FileAccess.open(lab.folder.path_join("%04d.fk"%event.n),FileAccess.WRITE)
+    event.pin_view=lab.pinch_panel.view_index if lab.pinch_panel.visible else -1
+    var actor=lab.people[lab.who]
+    event.articulation=lab.pinch_panel.read(actor)
+    event.cam_axis=lab.triple(lab.cam.global_basis.z)
+    event.forearm=[]
+    for site in ["ForeL","HandL","Digit2L"]:
+        var xy=lab.cam.unproject_position(actor.to_global(actor.pivot(site).origin))
+        event.forearm.append([xy.x,xy.y])
+    event.detail_press=-1.
+    if lab.pinch_panel.visible and lab.layer==0:
+        var skin=lab.people[lab.who].detail_mesh
+        event.detail_press=skin.get_blend_shape_value(4)
     event.angles=[]
     event.thumb_bend=[]
     for a in lab.people:
@@ -59,8 +71,23 @@ func sample(lab):
         var tag=lab.people[lab.who].sex
         lab.tap(KEY_G)
         await lab.record(tag+"-reach",30)
+        lab.tap(KEY_9)
+        await lab.record(tag+"-pads",13)
+        lab.tap(KEY_T)
+        await lab.record(tag+"-profile",13)
+        lab.tap(KEY_L)
+        await lab.record(tag+"-skeleton",13)
+        lab.tap(KEY_L)
+        lab.tap(KEY_T)
+        await lab.record(tag+"-reverse",13)
+        lab.tap(KEY_T)
+        lab.tap(KEY_N)
+        await lab.record(tag+"-light",12)
         lab.tap(KEY_K)
-        await lab.record(tag+"-carry",26)
+        await lab.record(tag+"-transfer",26)
+        lab.tap(KEY_N)
+        lab.tap(KEY_9)
+        await lab.record(tag+"-carry",6)
         lab.tap(KEY_G)
         await lab.record(tag+"-drop",30)
         lab.tap(KEY_G)

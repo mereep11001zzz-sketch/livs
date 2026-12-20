@@ -1082,6 +1082,13 @@ func oppose_thumb(cmc,ip,amount,side="L",pinching=true,opening=0.):
     phalanx=Quaternion(bend_axis,extension+share)*phalanx
     var first=Quaternion((cmc*u).normalized(),metacarpal.normalized())*cmc
     var last=Quaternion((cmc*v).normalized(),phalanx.normalized())*cmc
+    # Roll about the actual long axes. The distal frame still follows the
+    # prescribed contact normal, and the endpoints stay in place.
+    var sign_side=1. if side=="L" else -1.
+    var roll_cmc=deg_to_rad(-7. if pinching else -10.)
+    var roll_mcp=deg_to_rad((-10. if sex.begins_with("M") else -13.) if pinching else 0.)
+    first=first*Quaternion(u.normalized(),roll_cmc*amount*sign_side)
+    last=last*Quaternion(v.normalized(),roll_mcp*amount*sign_side)
     return [first,first.inverse()*last,last.inverse()*cmc*ip]
 func palm_poses():
     var rotations=pinch_rotations(0.)
@@ -1282,11 +1289,16 @@ func hand_detail(enabled):
                 keep.append(tris[j]);keep.append(tris[j+1]);keep.append(tris[j+2])
         ar[Mesh.ARRAY_INDEX]=keep
         var focused=ArrayMesh.new()
-        focused.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,ar)
+        # Use the live pressure corrective in the isolated hand as well.
+        focused.blend_shape_mode=src.mesh.blend_shape_mode
+        for j in src.mesh.get_blend_shape_count():focused.add_blend_shape(src.mesh.get_blend_shape_name(j))
+        focused.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,ar,src.mesh.surface_get_blend_shape_arrays(0))
         detail_mesh.mesh=focused
         detail_source=src.mesh
     detail_mesh.skin=src.skin
-    detail_mesh.material_override=src.material_override
+    for j in src.mesh.get_blend_shape_count():detail_mesh.set_blend_shape_value(j,src.get_blend_shape_value(j))
+    # Slice across the posed forearm before the jagged edge of the subset.
+    detail_mesh.material_override=cross_section("hand",k)
     for m in meshes:m.hide()
     face_root.hide()
     detail_mesh.show()
@@ -1301,8 +1313,9 @@ func cross_section(mode,k):
     if not cut_materials.has(id):
         var cut=ShaderMaterial.new()
         cut.shader=Shader.new()
-        var knee_view=mode.begins_with("knee")
+        var knee_view=mode.begins_with("knee") or mode=="hand"
         var clip="max(extent.x, extent.y) > 0.140" if knee_view else "COLOR.a > 0.5"
+        if mode=="hand":clip="extent.x > 0.116"
         var planes="""
 uniform vec3 origin;
 uniform vec3 proximal;
@@ -1325,7 +1338,11 @@ void fragment(){
 """%[planes,clip]
         cut_materials[id]=cut
     cut_materials[id].set_shader_parameter("tint",meshes[k].material_override.albedo_color)
-    if mode.begins_with("knee"):
+    if mode=="hand":
+        var center=pivot("HandL").origin
+        cut_materials[id].set_shader_parameter("origin",center)
+        cut_materials[id].set_shader_parameter("proximal",(pivot("ForeL").origin-center).normalized())
+    elif mode.begins_with("knee"):
         var side=mode.right(1)
         var center=pivot("Shin"+side).origin
         cut_materials[id].set_shader_parameter("origin",center)
