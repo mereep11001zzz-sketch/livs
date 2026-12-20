@@ -1,0 +1,40 @@
+name: LIVS Native Windows smoke
+"on":
+  push:
+    branches:
+      - codex/livs-native-engine
+    paths:
+      - engine/**
+      - .github/workflows/livs-native-win64.yml
+permissions:
+  contents: read
+jobs:
+  win64:
+    runs-on: windows-2025
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Configure and compile standalone Win64 preview
+        shell: pwsh
+        run: |
+          $build = Join-Path $env:RUNNER_TEMP 'livs-native'
+          cmake -S engine -B $build -A x64
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          cmake --build $build --config Release --parallel
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Run native headless tests on Windows
+        shell: pwsh
+        run: |
+          $build = Join-Path $env:RUNNER_TEMP 'livs-native'
+          ctest --test-dir $build -C Release --output-on-failure -V
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $exe = Join-Path $build 'Release/livs_native.exe'
+          $save = Join-Path $env:RUNNER_TEMP ("livs-" + [guid]::NewGuid() + ".save")
+          & $exe --save-roundtrip $save
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          if (!(Test-Path (Join-Path $build 'native-preview.ppm'))) {
+            throw "Software renderer did not write a frame"
+          }
+          Write-Host "Native headless test only; interactive Win32 window was not operated."
