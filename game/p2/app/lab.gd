@@ -1,7 +1,7 @@
 extends Node3D
 
 const Actor=preload("res://actor.gd")
-const BUILD="P2.46"
+const BUILD="P2.47"
 const VIEWS=["FRONT","PROFILE","BACK","3/4","FACE","HAND","FEET","EAR","GRIP","CROWN","TORSO"]
 const LAYERS=["Surface","Bone","Muscle","Support"]
 var people=[]
@@ -37,6 +37,7 @@ var arm_view=false
 var elbow_view=false
 var chart=preload("res://section.gd").new()
 var joint=preload("res://joint.gd").new()
+var hip=preload("res://pelvic_panel.gd").new()
 var thigh_test
 var thigh=preload("res://thigh_panel.gd").new()
 var shoulder=preload("res://shoulder.gd").new()
@@ -148,6 +149,12 @@ func _ready():
     thigh.mouse_filter=Control.MOUSE_FILTER_IGNORE
     thigh.hide()
     ui.add_child(thigh)
+    hip.lab=self
+    hip.size=Vector2(884,648)
+    hip.clip_contents=true
+    hip.mouse_filter=Control.MOUSE_FILTER_IGNORE
+    hip.hide()
+    ui.add_child(hip)
     init_test()
 func block(d,pos,c):
     var m=MeshInstance3D.new()
@@ -195,7 +202,7 @@ func build_panel():
             y+=3
         label(906,y,line,14 if not heading else 13,"76dfc5" if heading else "d3e0ea")
         y+=25
-    label(906,519,"1 Hand 2 Foot 3 Gait 4 Curl 5 Sole 6 Thigh 7 Knee",10,"75ebca")
+    label(906,519,"1Hand 2Foot 3Gait 4Curl 5Sole 6Thigh 7Knee 9Hip",10,"75ebca")
     editor=label(906,542,"",15,"ffca83")
     action=label(906,619,"",14)
     for i in 2:labels.append(label(100+i*420,605,"",14,"b2cedb"))
@@ -238,7 +245,11 @@ func layout():
                 focal=actor.to_global(actor.pivot("ForeL").origin)
     elif view<4 or view==10 or view==6:focal.z=walk_time
     bounce.visible=plantar.visible
-    grid.visible=not plantar.visible and not patella.visible
+    grid.visible=not plantar.visible and not patella.visible and not hip.visible
+    if hip.visible:
+        angle=[.09,-1.10,1.45][hip.angle_id]*(1. if hip.side=="L" else -1.)+orbit
+        span=.972*zoom
+        focal=Vector3(0,.83,0)
     if patella.visible:
         angle=[PI*.5,.85,0.][patella.angle_id]+orbit
         span=.54*zoom
@@ -256,7 +267,7 @@ func layout():
         a.visible=pair or i==who
         var isolate=fingers.visible or (pinch_panel.visible and i==who)
         if not isolate:a.hand_detail(false)
-        a.leg_detail("knee"+patella.side if patella.visible else "sole" if plantar.visible else "")
+        a.leg_detail("hip"+hip.side if hip.visible else "knee"+patella.side if patella.visible else "sole" if plantar.visible else "")
         if isolate:a.hand_detail(true)
         a.position.x=0;a.position.z=.08 if grasp else walk_time
         var center=Vector3.ZERO
@@ -273,9 +284,14 @@ func layout():
             var shift=Vector3(-ankle.x-.018,0,-ankle.z-.064)
             a.position+=shift
             plantar.origin[i]=shift
+        if hip.visible:
+            var head=a.pivot("Thigh"+hip.side).origin
+            var focus_point=head.lerp(a.pivot("Shin"+hip.side).origin,.37)
+            focus_point.x*=.50
+            a.position+=focal-a.to_global(focus_point)
         if patella.visible:a.position+=focal-a.to_global(a.pivot("Shin"+patella.side).origin)
         if pair:a.position+=axis*span*(i-.5)*(.66 if view==4 else .618)
-        labels[i].visible=a.visible and (view<4 or plantar.visible or patella.visible) and not markers.visible
+        labels[i].visible=not hip.visible and a.visible and (view<4 or plantar.visible or patella.visible) and not markers.visible
         labels[i].position.x=(164+400*i) if pair else 353
         labels[i].text=("M" if i==0 else ("Growth" if adult else "F"))+"    /    "+("Extensor" if layer==2 and patella.visible else LAYERS[layer])+("    LOD 1" if a.far_view else "    LOD 0")
     cam.position=focal+Vector3(sin(angle),.035 if view!=6 else .36,cos(angle))*3.1
@@ -291,6 +307,12 @@ func layout():
     active.text="TAB   /   "+["M","F"][who]+"    •    "+VIEWS[view]
     status.text=LAYERS[layer]+"    /    "+("Dual" if pair else "Solo")+"    /    %.2fx"%(1/zoom)
     editor.text="EDIT    "+controls[param]+"    %+.2f"%people[who].val(controls[param])+"\n"+note
+    if hip.visible:
+        active.text="TAB   /   "+people[who].sex+"    •    HIP"
+        status.text="Pelvis    /    "+("R" if hip.side=="R" else "L")
+        action.text="C   Squat      W   Walk      9   Exit"
+        hip.measure()
+        return
     if thigh.visible:
         active.text="TAB   /   "+people[who].sex+"    •    THIGH"
         status.text="Rest    /    LOD "+str(int(people[who].far_view))
@@ -329,6 +351,37 @@ func layout():
         action.text="8  Hair sheen   "+("OFF" if hair_matte else "ON")
 
 func command(k):
+    if hip.visible:
+        if k==KEY_8:
+            hip.side="R" if hip.side=="L" else "L"
+            return
+        if k==KEY_T:
+            hip.angle_id=(hip.angle_id+1)%3
+            orbit=0.;zoom=1.
+            return
+        if k in [KEY_COMMA,KEY_PERIOD]:
+            bend_hold=clampf(blend.get(KEY_C,0.)+(.1 if k==KEY_PERIOD else -.1),0.,1.)
+            modes[KEY_C]=bend_hold>.5
+            return
+        if k==KEY_C:bend_hold=-1.
+        if k not in [KEY_W,KEY_C,KEY_SPACE,KEY_TAB,KEY_BRACKETLEFT,KEY_BRACKETRIGHT,KEY_EQUAL,KEY_PLUS,KEY_MINUS,KEY_0]:
+            hip.hide()
+            layer=0;view=0;orbit=0.;zoom=1.;bend_hold=-1.
+            for a in people:a.set_layer(0)
+            note="Controls"
+            if k==KEY_9:return
+    if k==KEY_9 and not grasp and not adult and not people[0].special and not people[1].special:
+        neutral()
+        motion.hide()
+        chart.hide()
+        layer=2;view=0;pair=true;zoom=1.;orbit=0.
+        for a in people:a.set_layer(2)
+        param=controls.find("Pelvis")
+        hip.angle_id=0
+        hip.side="L"
+        hip.show()
+        note="8   Side      T   Angle"
+        return
     if thigh.visible:
         if k in [KEY_8,KEY_LEFT,KEY_RIGHT]:
             if k==KEY_8:thigh.side="R" if thigh.side=="L" else "L"
@@ -712,6 +765,7 @@ func clear_toes():
         a.toes.lift=0.;a.toes.curl=0.;a.toes.active=0
 
 func neutral():
+    hip.hide()
     thigh.hide()
     hair_matte=false
     pinch_panel.stop()

@@ -20,9 +20,7 @@ static func produce(a,folder,file_id):
         var id=folder.path_join(tag+str(k)+".topo")
         var start=0
         var count=a.orig[k].size()
-        if k==2:
-            start=int(a.meta.knee.Structure[0][2])
-        elif k>2:
+        if k>2:
             start=int(a.meta.thigh[["Muscle","Support"][k-3]][0][2])
         if not FileAccess.file_exists(id):
             var topo=FileAccess.open(id,FileAccess.WRITE)
@@ -47,6 +45,10 @@ static func produce(a,folder,file_id):
 
 var output
 func snapshot(lab,event,last):
+    if lab.hip.visible:
+        event.hip={"side":lab.hip.side,"angle":lab.hip.angle_id,"data":lab.hip.readings.duplicate(true)}
+        for item in event.hip.data:
+            for part in ["RF","Add"]:item[part].erase("marker")
     if lab.thigh.visible:
         event.section={"areas_cm2":lab.thigh.metrics.duplicate(true),"side":lab.thigh.side,"fraction":lab.thigh.LEVELS[lab.thigh.level]}
     if not last and not event.stage.begins_with("move-"):return
@@ -107,4 +109,29 @@ func sample(lab):
         await lab.record("move-"+prefix+"stop",34)
         lab.tap(KEY_F2)
         await lab.record(prefix+"rest",9)
+    lab.tap(KEY_N)
+    lab.tap(KEY_9)
+    await lab.record("hip-front",26)
+    lab.tap(KEY_T)
+    await lab.record("hip-medial",18)
+    lab.tap(KEY_C)
+    await lab.record("move-hip-bend",19)
+    lab.tap(KEY_T)
+    await lab.record("hip-side",18)
+    lab.tap(KEY_8)
+    await lab.record("hip-right",15)
+    lab.tap(KEY_C)
+    await lab.record("move-hip-recover",16)
+    lab.tap(KEY_W)
+    await lab.record("move-hip-walk",41)
+    lab.tap(KEY_W)
+    await lab.record("move-hip-stop",34)
+    lab.tap(KEY_T)
+    for i in 2:
+        lab.change("Pelvis",.5 if i==0 else -.5)
+        lab.change("PelvisDepth",-.5 if i==0 else .5)
+        lab.change("Femur",.25)
+        lab.tap(KEY_TAB)
+    await lab.record("hip-edited",24)
+    lab.tap(KEY_9)
     output.close()

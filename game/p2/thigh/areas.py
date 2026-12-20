@@ -57,7 +57,8 @@ with out.open('w',newline='') as f:
   blocks=[(1,bones['Structure']),(2,muscle['Muscle']),(3,muscle['Support'])]
   values={'Skin':area(ps[0],ts[0],h,z,data['fraction'],True)}
   for k,paths in blocks:
-   start=paths[0][2]
+   # P2.47 captures the entire skeleton, including the pelvic girdle.
+   start=0 if k==1 and len(ps[k])==len(bpy.data.objects['Structure'+s].data.vertices) else paths[0][2]
    for part,leg,lo,hi in paths:
     if side!=leg or (k==1 and part!='Femur'):continue
     tri=ts[k]

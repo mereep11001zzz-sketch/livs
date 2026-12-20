@@ -20,7 +20,11 @@ func prepare(a,k,verts,ar,mesh,shapes):
         var h=a.rest["Thigh"+side]
         var v=a.rest["Shin"+side]-h
         var w=Vector3.BACK.slide(v.normalized()).normalized()
-        for j in range(int(path[2]),int(path[3])):
+        var start_index=int(path[2])
+        if k==3 and path[0] in ["RF","Add"]:
+            # Two tendon rings move with the pelvis. Only the belly follows the femur.
+            start_index+=(20 if path[0]=="RF" else 32)
+        for j in range(start_index,int(path[3])):
             var p=verts[j]-h
             var t=p.dot(v)/v.length_squared()
             var local=p-v*t

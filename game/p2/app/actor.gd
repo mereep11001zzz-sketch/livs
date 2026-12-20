@@ -1480,7 +1480,28 @@ func leg_detail(enabled):
             var ref=library[sex][k+1][0][0]
             var domain=PackedByteArray()
             domain.resize(ref.size())
-            if enabled.begins_with("knee"):
+            if enabled.begins_with("hip"):
+                var side=enabled.right(1)
+                var colors=PackedColorArray()
+                colors.resize(ref.size())
+                colors.fill(Color("f2e1c4"))
+                if k==2:
+                    for j in meta.thigh.pelvic_ids:domain[int(j)]=1
+                    for path in meta.knee.Structure:
+                        if path[0]=="Femur" and path[1]==side:
+                            for j in range(int(path[2]),int(path[3])):domain[j]=1
+                if k==3:
+                    var palette={"RF":"ff9067","VI":"c45f54","VL":"cd6a60","VM":"e57b64","Add":"aa87d9","MedHam":"7587bf","LatHam":"598dac"}
+                    for path in meta.thigh.Muscle:
+                        if path[1]!=side:continue
+                        for j in range(int(path[2]),int(path[3])):
+                            domain[j]=1
+                            colors[j]=Color(palette[path[0]])
+                    for patch in meta.thigh.anchors:
+                        if patch.side!=side:continue
+                        for j in range(int(patch.first),int(patch.first)+int(patch.count)*2):colors[j]=Color("fff4df")
+                ar[Mesh.ARRAY_COLOR]=colors
+            elif enabled.begins_with("knee"):
                 var leg=enabled.right(1)
                 var colors=ar[Mesh.ARRAY_COLOR].duplicate() if k<2 else PackedColorArray()
                 if k>=2:
@@ -1522,8 +1543,12 @@ func leg_detail(enabled):
             for j in src.mesh.get_blend_shape_count():focused.add_blend_shape(src.mesh.get_blend_shape_name(j))
             focused.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,ar,src.mesh.surface_get_blend_shape_arrays(0))
             section.mesh=focused
+            if enabled.begins_with("hip"):
+                var paint=material("ffffff")
+                paint.vertex_color_use_as_albedo=true
+                section.material_override=paint
             sole_sources[k]=src.mesh
         section.skin=src.skin
-        section.material_override=cross_section(enabled,k) if k<2 or enabled.begins_with("knee") else src.material_override
+        if not enabled.begins_with("hip"):section.material_override=cross_section(enabled,k) if k<2 or enabled.begins_with("knee") else src.material_override
         for j in src.mesh.get_blend_shape_count():section.set_blend_shape_value(j,src.get_blend_shape_value(j))
         section.show()
