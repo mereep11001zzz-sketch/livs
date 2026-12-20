@@ -6,10 +6,13 @@ from PIL import Image,ImageChops,ImageStat
 if not __debug__:raise RuntimeError('assertions required')
 root=Path(__file__).resolve().parents[1]
 import csv
+loadpath='--load' in sys.argv
+if loadpath:sys.argv.remove('--load')
 insertion='--insertion' in sys.argv
 if insertion:sys.argv.remove('--insertion')
-version='P2.53h' if insertion else 'P2.53d'
-folder='insertion53' if insertion else 'belly53'
+insertion=insertion or loadpath
+version='P2.54b' if loadpath else 'P2.53h' if insertion else 'P2.53d'
+folder='load54' if loadpath else 'insertion53' if insertion else 'belly53'
 ev=root/'evidence'/folder
 dist=root/'dist'
 def read(p):return json.loads(p.read_bytes())
@@ -19,7 +22,7 @@ def get(s):
  assert events[-1]['event']=='escape'
  return events
 m=read(dist/f'LIVS-{version}-Win64.json')
-assert m['source']==('95d65baaae5ad2b2068ff41055422fb88575e92b' if insertion else '634772b6ac89dde6a6bd6b617b6b675b8541962f')
+assert m['source']==('491b5341d6c9fe03c833623c53ccd43d0bf1eed5' if loadpath else '95d65baaae5ad2b2068ff41055422fb88575e92b' if insertion else '634772b6ac89dde6a6bd6b617b6b675b8541962f')
 for f,r in m['masters'].items():assert digest((root/'master'/f).read_bytes())==r
 p=dist/f'LIVS-{version}-Win64.zip'
 assert digest(p.read_bytes())==m['zip']
@@ -27,8 +30,8 @@ with ZipFile(p) as z:
  assert not z.testzip() and sorted(z.namelist())==sorted(m['files'])
  for k,v in m['files'].items():assert digest(z.read(k))==v
 print('PASS masters, ZIP, contents',m['zip'])
-old=read(ev.parent/('belly53' if insertion else 'lower52')/'full-result.json')
-prior=read(dist/('LIVS-P2.53d-Win64.json' if insertion else 'LIVS-P2.52d-Win64.json'))
+old=read(ev.parent/('insertion53' if loadpath else 'belly53' if insertion else 'lower52')/'full-result.json')
+prior=read(dist/('LIVS-P2.53h-Win64.json' if loadpath else 'LIVS-P2.53d-Win64.json' if insertion else 'LIVS-P2.52d-Win64.json'))
 assert {k for k,v in m['baked'].items() if prior['baked'][k]!=v}=={'M.bin','F.bin'}
 assert {k for k,v in m['masters'].items() if prior['masters'][k]!=v}=={'Adults.blend'}
 assert old['exe_sha256']==m['files']['LIVS.exe']['sha256']
@@ -256,7 +259,9 @@ assert bake[0]==m['source'] and len(bake)==len(m['baked'])+1
 assert {r.split()[2]:r.split()[1].lower() for r in bake[1:]}=={k:v['sha256'] for k,v in m['baked'].items()}
 print('PASS source and regenerated binary hashes',len(bake)-1)
 
-if insertion:
+if loadpath:
+    subprocess.run([sys.executable,'-B',root/'contraction/check_lengths.py'],check=True)
+elif insertion:
     subprocess.run([sys.executable,'-B',root/'contraction/paired.py'],check=True)
     with (ev/'prior-ordered.csv').open(newline='') as f:prior_rows=list(csv.DictReader(f))
     with (ev.parent/'belly53/geometry.csv').open(newline='') as f:original=list(csv.DictReader(f))
