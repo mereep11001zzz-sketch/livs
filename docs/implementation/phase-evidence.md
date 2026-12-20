@@ -2,6 +2,8 @@
 
 P2の各資料で確認した範囲、利用条件と検査への対応は[資料台帳](../../game/p2/PROTOCOL.md)で管理する。
 
+[P2.54bの試遊版と判定](../../game/p2/README.md)で[左上腕筋の区間ごとの変形](../../game/p2/contraction/loadpath.md)を検査。[実機](../../game/p2/evidence/load54/audit.log)で前版と2,740フレームを照合し、伸長・短縮の極値が縮小。末端長の変化と尺骨への付着面は未達。[固定版の再取得](../../game/p2/evidence/load54/retrieval.log)を記録。
+
 [P2.53hの試遊版と判定](../../game/p2/README.md)は、[上腕筋の肘側](../../game/p2/contraction/README.md)を尺骨に沿わせた。旧版で上腕骨と交差した解放動作を含む[実機の検算](../../game/p2/evidence/insertion53/audit.log)と[再取得](../../game/p2/evidence/insertion53/retrieval.log)を記録。付着面の連続性と遠位の伸びが未達。
 
 [P2.53dの試遊版と判定](../../game/p2/README.md)で[上腕の筋、支持、皮膚](../../game/p2/contraction/README.md)を連動。[実機28系列](../../game/p2/evidence/belly53/audit.log)に上腕筋と上腕骨の交差が2件残る。[再取得した記録](../../game/p2/evidence/belly53/retrieval.log)も参照。P2未達。
