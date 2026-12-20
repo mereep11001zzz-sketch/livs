@@ -72,6 +72,17 @@ func _test_tape(id: String, result: Dictionary) -> void:
 
 
 func _test_control() -> void:
+	for id in World.IDS:
+		var contact := World.new()
+		contact.select(id)
+		var old_yaw := contact.heading(id)
+		var corrected := contact.position(id) + Vector2(0.001172, 0.0)
+		contact.begin_step(Vector2.LEFT)
+		var positions := {"M01": contact.position("M01"), "F01": contact.position("F01")}
+		positions[id] = corrected
+		_check(contact.end_step(positions, {id: true}), id + " wall correction")
+		_check(contact.position(id) == corrected and contact.livs[id].blocked, id + " actual position")
+		_check(not contact.livs[id].moving and contact.heading(id) == old_yaw, id + " avoid false turn")
 	var w = _at("M01", 700)
 	var start: Vector2 = w.position("F01")
 	_check(w.select("F01"), "change active ID")

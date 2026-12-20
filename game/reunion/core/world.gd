@@ -19,6 +19,7 @@ var livs := {}
 var events := []
 var error := ""
 var _stepping := false
+var _intent := {}
 
 
 func _init() -> void:
@@ -26,7 +27,7 @@ func _init() -> void:
 		var start := Vector2(_lane(id), 2.5)
 		livs[id] = {
 			"id": id, "x": start.x, "z": start.y,
-			"yaw": _yaw(PI / 2 if id == "M01" else -PI / 2),
+			"yaw": _yaw(PI / 4 if id == "M01" else -PI / 4),
 			"plan": "idle", "due": -1, "moving": false,
 			"blocked": false, "grounded": true
 		}
@@ -87,6 +88,7 @@ func begin_step(move_xz: Vector2) -> Dictionary:
 	var intent := {}
 	intent[active] = move_xz.limit_length(1.0) * SPEED
 	intent[peer()] = _autonomous(peer())
+	_intent = intent.duplicate()
 	return intent
 
 
@@ -107,7 +109,8 @@ func end_step(positions: Dictionary, blocked: Dictionary = {}, grounded: Diction
 		var a: Dictionary = livs[id]
 		var p: Vector2 = positions[id]
 		var delta := p - position(id)
-		a.moving = delta.length_squared() > 1.0e-10
+		# A contact correction can be larger than the wall margin and oppose the command.
+		a.moving = delta.length_squared() > 1.0e-6 and delta.dot(_intent[id]) > 0.0
 		if a.moving:
 			a.yaw = _yaw(atan2(delta.x, delta.y))
 		a.x = p.x
