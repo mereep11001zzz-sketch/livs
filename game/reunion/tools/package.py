@@ -70,12 +70,21 @@ def main():
     source = out / "source"
     source.mkdir()
     files = [f"game/p0/{name}" for name in LICENSES]
-    run("git", "archive", "--format=zip", "--output", out / "tracked.zip", commit, "--",
-        REL.as_posix(), "docs/implementation/reunion", *files)
-    with ZipFile(out / "tracked.zip") as z:
-        z.extractall(source)
+    # git archive can prefetch unrelated blobs in partial clones.
+    listing = run("git", "ls-tree", "-r", "--full-tree", commit, "--",
+                  REL.as_posix(), "docs/implementation/reunion", *files)
+    for entry in listing.splitlines():
+        metadata, name = entry.split("\t", 1)
+        mode, kind, oid = metadata.split()
+        if mode not in ("100644", "100755") or kind != "blob" or not re.fullmatch(
+                r"[A-Za-z0-9_./-]+", name) or ".." in Path(name).parts or Path(name).is_absolute():
+            raise SystemExit(f"Unexpected source entry: {entry}")
+        target = source / name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(subprocess.check_output(["git", "cat-file", "blob", oid],
+                                                    cwd=REPO, timeout=45))
     project = source / REL
-    if sha(Path(__file__)) != sha(project / "tools/package.py"):
+    if Path(__file__).read_text(encoding='utf8') != (project / 'tools/package.py').read_text(encoding='utf8'):
         raise SystemExit("Run the packager from the selected revision")
     build = re.search(r'^const ID = "([A-Za-z0-9.-]+)"$',
                       (project / "build.gd").read_text(encoding="utf-8"), re.M)[1]
