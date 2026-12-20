@@ -9,7 +9,20 @@ func capture(lab,event):
     event.view_id=lab.patella.angle_id if lab.patella.visible else -1
     event.show_leg=lab.patella.side if lab.patella.visible else ""
     event.travel=lab.stride.travel
+    event.cuts=[]
     for a in lab.people:
+        if lab.patella.visible:
+            var side=lab.patella.side
+            var origin=a.pivot("Shin"+side).origin
+            var planes=[]
+            for end in ["Thigh","Foot"]:
+                var along=(a.pivot(end+side).origin-origin).normalized()
+                var p=origin+along*.140
+                var screen=lab.cam.unproject_position(a.to_global(p))
+                var across=along.cross(lab.cam.global_basis.z).normalized()
+                var edge=lab.cam.unproject_position(a.to_global(p+across*.05))
+                planes.append([screen.x,screen.y,edge.x,edge.y,along.dot(lab.cam.global_basis.z)])
+            event.cuts.append(planes)
         var lod=int(a.far_view)
         var tag=a.sex+str(lod)
         if not lists.has(tag):

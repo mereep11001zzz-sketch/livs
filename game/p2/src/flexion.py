@@ -7,7 +7,53 @@ import sys
 sys.path.insert(0,str(Path(__file__).parent))
 from knee_form import smooth
 
-def targets(meta,v,tri,bone,w,old):
+def relax(v,q,rel,tri):
+ # Project excessive folds and edge strain together, locally in posed mm.
+ y,z=rel.T[1:]
+ control=smooth(124.,68.,abs(y))*np.maximum(smooth(6.,-32.,z),smooth(12.,34.,abs(rel[:,0])))
+ local=tri[(control[tri]>0.).any(1)]
+ ids,t=np.unique(local,return_inverse=True)
+ t=t.reshape(-1,3)
+ links={}
+ pairs=[]
+ for i,(a,b,c) in enumerate(t):
+  for u,h in ((a,b),(b,c),(c,a)):
+   if (h,u)in links:pairs.append((links[h,u],i))
+   links[u,h]=i
+ x,y,z=t.T
+ a,b=np.array([k for k in links if k[0]<k[1]]).T
+ left,right=np.array(pairs).T
+ l=np.linalg.norm(v[ids[a]]-v[ids[b]],axis=1)
+ n=len(ids)
+ def dot(d,e):return np.sum(d*e,axis=1)
+ def gather(index,m,nn=n):
+  return np.stack([np.bincount(index,weights=col,minlength=nn)for col in m.T],axis=1)
+ orig=q[ids]
+ pos=orig.copy()
+ mobility=control[ids,None]
+ for j in range(140):
+  p=pos[y]-pos[x];r=pos[z]-pos[x]
+  cross=np.cross(p,r)
+  mag=np.linalg.norm(cross,axis=1)
+  assert mag.min()>1.e-7
+  normals=cross/mag[:,None]
+  score=dot(normals[left],normals[right])
+  active=score<0.87
+  h,k=left[active],right[active]
+  err=(0.87-score[active])[:,None]
+  g=gather(h,normals[k]*err,len(t))+gather(k,normals[h]*err,len(t))
+  d=(g-normals*dot(g,normals)[:,None])/mag[:,None]
+  u=np.cross(r,d);w=np.cross(d,p)
+  bend=gather(y,u)+gather(z,w)-gather(x,u+w)
+  diff=pos[a]-pos[b]
+  ratio=np.linalg.norm(diff,axis=1)/l
+  strength=np.clip(ratio,0.85,1.23)-ratio
+  force=diff*(strength/np.maximum(1.e-6,ratio))[:,None]
+  step=5*bend+0.16*(gather(a,force)-gather(b,force))-.008*(pos-orig)
+  pos+=step*mobility*np.minimum(1.,.30/np.maximum(1e-8,np.linalg.norm(step,axis=1)))[:,None]
+ q[ids]=pos
+
+def targets(meta,v,tri,bone,w,old,male):
  names=[n for n,p,q in meta['bones']]
  center=np.array(meta['bones'][names.index('ShinL')][2])*1000.
  rel=v-center
@@ -62,6 +108,9 @@ def targets(meta,v,tri,bone,w,old):
    gap=q-start
    gap+=front*np.maximum(0.,-radial_limit-gap@front)[:,None]
    q=start+gap*np.minimum(.988,limit/np.maximum(np.linalg.norm(gap,axis=1),1.e-9))[:,None]
+  # Limit the extra solve to the M and MX meshes, where the folded
+  # patch was observed. The F and FX cages keep their existing fields.
+  if male:relax(v,q,rel,tri)
   gap=q-origin
   den=np.maximum(c*c+s*s,.1)
   out=gap.copy()
@@ -104,7 +153,7 @@ def append(path):
   ids,offsets=fields['Squat']
   old=np.zeros_like(v)
   old[vec(ids,'<i')]=vector(offsets)*1000.
-  hip,full,mid=targets(meta,v,faces,ix,w,old)
+  hip,full,mid=targets(meta,v,faces,ix,w,old,path.stem in ('M','MX'))
   def field(q,tolerance):
    ids=np.flatnonzero(np.linalg.norm(q,axis=1)>tolerance)
    return ids.astype('<i').tobytes(),q[ids].astype('<f').tobytes()

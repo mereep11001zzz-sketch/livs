@@ -1273,18 +1273,36 @@ func cross_section(mode,k):
     if not cut_materials.has(id):
         var cut=ShaderMaterial.new()
         cut.shader=Shader.new()
-        var clip="abs(COLOR.a - 0.5) > 0.28" if mode.begins_with("knee") else "COLOR.a > 0.5"
+        var knee_view=mode.begins_with("knee")
+        var clip="max(extent.x, extent.y) > 0.140" if knee_view else "COLOR.a > 0.5"
+        var planes="""
+uniform vec3 origin;
+uniform vec3 proximal;
+uniform vec3 distal;
+varying vec2 extent;
+void vertex(){
+    vec3 p = VERTEX - origin;
+    extent = vec2(dot(p, proximal), dot(p, distal));
+}
+""" if knee_view else ""
         cut.shader.code="""
 shader_type spatial;
 uniform vec4 tint : source_color;
+%s
 void fragment(){
     if (%s) discard;
     ALBEDO=tint.rgb*COLOR.rgb;
     ROUGHNESS=0.77;
 }
-"""%clip
+"""%[planes,clip]
         cut_materials[id]=cut
     cut_materials[id].set_shader_parameter("tint",meshes[k].material_override.albedo_color)
+    if mode.begins_with("knee"):
+        var side=mode.right(1)
+        var center=pivot("Shin"+side).origin
+        cut_materials[id].set_shader_parameter("origin",center)
+        cut_materials[id].set_shader_parameter("proximal",(pivot("Thigh"+side).origin-center).normalized())
+        cut_materials[id].set_shader_parameter("distal",(pivot("Foot"+side).origin-center).normalized())
     return cut_materials[id]
 var detail_mode=""
 func leg_detail(enabled):
@@ -1330,8 +1348,7 @@ func leg_detail(enabled):
                             if path[0]=="Cap":colors[j]=Color("ffc478")
                 for j in ref.size():
                     var dy=ref[j].y-standard.ShinL.y
-                    if k<2:domain[j]=int((ref[j].x>0.)==(leg=="L") and absf(dy)<.25)
-                    colors[j].a=clampf(.5+dy/.5,0.,1.)
+                    if k<2:domain[j]=int((ref[j].x>0.)==(leg=="L") and absf(dy)<.289)
                 ar[Mesh.ARRAY_COLOR]=colors
             elif k<2:
                 # Interpolate the ankle cut inside triangles, including the
