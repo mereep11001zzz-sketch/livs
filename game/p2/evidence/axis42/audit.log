@@ -1,0 +1,101 @@
+PASS masters, ZIP, contents {'bytes': 47226828, 'sha256': 'a48250f75544d250478af84b4ade9d1db7c4e134fe7e2a6cb7847fc5830bbf90'}
+PASS digits 28180 D:/LIVS-P2-bb2e74f/trial/Playtest/LIVS.exe 3078 ms
+PASS initial 12840 D:/LIVS-P2-bb2e74f/trial/Playtest/LIVS.exe 2984 ms
+PASS extremities 31444 D:/LIVS-P2-bb2e74f/trial/Playtest/LIVS.exe 4172 ms
+PASS again 17784 D:/LIVS-P2-bb2e74f/trial/Playtest/LIVS.exe 3656 ms
+PASS reload 13588 D:/LIVS-P2-bb2e74f/trial/Playtest/LIVS.exe 3093 ms
+PASS full 33608 D:/LIVS-P2-bb2e74f/trial/Playtest/LIVS.exe 2875 ms
+PASS restore 33048 D:/LIVS-P2-bb2e74f/trial/Playtest/LIVS.exe 3344 ms
+PASS bench 25560 D:/LIVS-P2-bb2e74f/trial/Playtest/LIVS.exe 3125 ms
+PASS supporting sole minimum, control inputs and comparison state
+PASS measured hand faces M 0 398 429 459 max gap mm 0.00021
+PASS measured hand faces M 1 484 515 545 max gap mm 0.00021
+PASS measured hand faces F 0 570 601 631 max gap mm 0.00021
+PASS measured hand faces F 1 656 687 717 max gap mm 0.00021
+PASS profile roundtrip, rejection and idle restart
+scenario     median   p95    max   edit    RAM MiB  GPU MiB
+near          1.50   1.66   1.98   0.00   434.76   198.89
+short         1.53   1.72   2.04   0.00   442.16   202.83
+long          1.54   1.73   2.21   0.00   447.21   208.83
+dither        1.53   1.70   1.80   0.00   457.92   212.83
+blend         1.59   1.97   2.59   0.00   454.21   212.83
+fringe        1.57   1.77   1.96   0.00   456.91   214.83
+curl          1.51   1.61   1.73   0.00   466.64   218.83
+far-curl      1.53   1.75   2.29   0.00   464.86   220.83
+far-bare      1.50   1.69   1.95   0.00   466.05   220.83
+far           1.54   1.79   2.82   0.00   467.24   222.83
+same4         4.20   4.41   6.53   0.00   474.47   230.83
+mixed4        4.30   4.57   4.85   0.00   497.94   244.83
+outside4      7.65   8.16   9.50   0.00   508.00   248.83
+edit1         4.37   4.69  45.91  41.40   513.02   250.83
+rebind1       4.34   4.54  48.91  44.65   514.61   252.83
+fringe4       4.30   4.57   4.74   0.00   513.75   252.83
+curl4         4.37   4.67   5.37   0.00   518.35   260.83
+curl8         7.66   7.93   8.14   0.00   524.07   260.83
+Budget exceptions []
+region p05/p95 205 {'axilla': [1.0, 1.0], 'elbow': [1.0, 1.0], 'hip': [0.871, 1.147], 'knee': [0.839, 1.243], 'wrist': [1.0, 1.0]}
+region p05/p95 223 {'axilla': [1.0, 1.0], 'elbow': [1.0, 1.0], 'hip': [1.0, 1.0], 'knee': [1.0, 1.0], 'wrist': [1.0, 1.0]}
+region p05/p95 241 {'axilla': [0.875, 1.424], 'elbow': [1.0, 1.0], 'hip': [1.0, 1.0], 'knee': [1.0, 1.0], 'wrist': [1.0, 1.0]}
+region p05/p95 259 {'axilla': [0.875, 1.424], 'elbow': [0.984, 1.047], 'hip': [1.0, 1.0], 'knee': [1.0, 1.0], 'wrist': [0.999, 1.003]}
+region p05/p95 277 {'axilla': [0.875, 1.424], 'elbow': [1.0, 1.0], 'hip': [1.0, 1.0], 'knee': [1.0, 1.0], 'wrist': [1.0, 1.0]}
+region p05/p95 295 {'axilla': [1.0, 1.0], 'elbow': [1.0, 1.0], 'hip': [1.0, 1.0], 'knee': [1.0, 1.0], 'wrist': [1.0, 1.0]}
+region p05/p95 429 {'axilla': [0.845, 1.347], 'elbow': [0.739, 1.245], 'hip': [1.0, 1.0], 'knee': [1.0, 1.0], 'wrist': [0.937, 1.035]}
+region p05/p95 515 {'axilla': [0.849, 1.358], 'elbow': [0.74, 1.272], 'hip': [1.0, 1.0], 'knee': [1.0, 1.0], 'wrist': [0.936, 1.033]}
+region p05/p95 601 {'axilla': [0.907, 1.294], 'elbow': [0.755, 1.18], 'hip': [1.0, 1.0], 'knee': [1.0, 1.0], 'wrist': [0.898, 1.056]}
+region p05/p95 687 {'axilla': [0.884, 1.306], 'elbow': [0.727, 1.187], 'hip': [1.0, 1.0], 'knee': [1.0, 1.0], 'wrist': [0.89, 1.056]}
+region p05/p95 735 {'axilla': [1.0, 1.0], 'elbow': [1.0, 1.0], 'hip': [0.871, 1.147], 'knee': [0.839, 1.243], 'wrist': [1.0, 1.0]}
+PASS motion inputs, topology switch, hair controls and matching camera sweeps
+turn swing max, last 0.49928 0.24369
+settle swing max, last 0.42752 0.00062
+PASS dedicated forearm pair, hair, hand and foot edits after restart
+PASS 1283 special form samples, hand, foot and prop
+PASS prev0 792 hands, bone/skin and bone/bone triangle tests
+PASS prev0 972 actor poses, region self-intersections and grip limits
+PASS prev1 792 hands, bone/skin and bone/bone triangle tests
+PASS prev1 972 actor poses, region self-intersections and grip limits
+PASS grid 1144 hands, bone/skin and bone/bone triangle tests
+PASS grid 1404 actor poses, region self-intersections and grip limits
+PASS all 3080 hands, bone/skin and bone/bone triangle tests
+PASS all 3980 actor poses, region self-intersections and grip limits
+PASS var 3980 actor poses, region self-intersections and grip limits
+PASS blind 792 hands, bone/skin and bone/bone triangle tests
+PASS blind 972 actor poses, region self-intersections and grip limits
+PASS next 792 hands, bone/skin and bone/bone triangle tests
+PASS next 972 actor poses, region self-intersections and grip limits
+PASS nextX 972 actor poses, region self-intersections and grip limits
+PASS frozen closure, same camera and vertices under skin/bone toggle
+PASS M grip 441 542 release 572 max signed magnitude mm 0.00015
+PASS F grip 285 386 release 416 max signed magnitude mm 0.00021
+PASS length_error_mm 0.00019
+PASS readout_error_deg 0.048
+PASS thumb M0 reach / hold extension 5.000189999999996 1.0001299999999986
+PASS thumb F0 reach / hold extension 5.0001900000000035 1.0000300000000024
+PASS 1056 thumb poses, panel agreement, bilateral bend and opposing pads
+PASS FK and projection 588 max deg / px 0.039565 0.00047
+M reach wrist, projected fraction, CMC, MCP, IP, twist
+[21.7484, 0.4444, 105.1702, 84.3468, 42.7388, 10.0895]
+[21.7484, 0.8345, 99.8056, 69.104, 42.7354, 11.8122]
+M carry wrist, projected fraction, CMC, MCP, IP, twist
+[4.9528, 0.4152, 105.1702, 84.3468, 42.7388, 10.0895]
+[4.9527, 0.5856, 99.8056, 69.104, 42.7354, 11.8123]
+PASS same profile, bones, pads, pressure and transfer M
+F reach wrist, projected fraction, CMC, MCP, IP, twist
+[30.3082, 0.3957, 94.3264, 99.4271, 46.4885, 21.0427]
+[30.3086, 0.9108, 91.8643, 72.2241, 43.9702, 19.1737]
+F carry wrist, projected fraction, CMC, MCP, IP, twist
+[8.8749, 0.246, 94.3264, 99.4271, 46.4885, 21.0428]
+[8.8752, 0.6987, 91.8643, 72.2241, 43.9702, 19.1736]
+PASS same profile, bones, pads, pressure and transfer F
+M 24 peak CMC MCP IP swing twist [107.4036, 84.8342, 44.4872, 84.122, 12.1622]
+M 24 peak CMC MCP IP swing twist [101.3726, 69.104, 43.3697, 68.2109, 12.6239]
+F 24 peak CMC MCP IP swing twist [96.7232, 100.7511, 48.3951, 98.686, 23.6067]
+F 24 peak CMC MCP IP swing twist [92.604, 72.4284, 44.8095, 69.9688, 20.1259]
+MX 24 peak CMC MCP IP swing twist [107.4036, 84.8342, 44.4872, 84.122, 12.1622]
+MX 24 peak CMC MCP IP swing twist [101.3726, 69.104, 43.3697, 68.2109, 12.6239]
+FX 24 peak CMC MCP IP swing twist [96.7232, 100.7511, 48.3951, 98.686, 23.6067]
+FX 24 peak CMC MCP IP swing twist [92.604, 72.4284, 44.8095, 69.9688, 20.1259]
+PASS 864 actor frames, finger timing and rigid bone and skin checks
+PASS media 1270 decoded frames, 35 paired stills. Maximum luma MAE 1.3368
+PASS media 898 decoded frames, 60 paired stills. Maximum luma MAE 1.1443
+PASS media 629 decoded frames, 56 paired stills. Maximum luma MAE 1.1088
+PASS checksums 187

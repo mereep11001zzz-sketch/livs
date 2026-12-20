@@ -2,9 +2,10 @@
 from pathlib import Path
 import shutil,sys,json,itertools,subprocess,hashlib
 root=Path(__file__).resolve().parents[1]
-thumb='--thumb' in sys.argv
-version='P2.41' if thumb else 'P2.35'
-out=root/'evidence'/('thumb41' if thumb else 'digits35')
+axis='--axis' in sys.argv
+thumb=axis or '--thumb' in sys.argv
+version='P2.42' if axis else 'P2.41' if thumb else 'P2.35'
+out=root/'evidence'/('axis42' if axis else 'thumb41' if thumb else 'digits35')
 runs=Path(sys.argv[1])
 body=runs/'body'
 limb=runs/'limb'

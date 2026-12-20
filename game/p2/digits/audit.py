@@ -5,9 +5,10 @@ import json,hashlib,math,sys,subprocess,statistics
 from PIL import Image,ImageChops,ImageStat
 if not __debug__:raise RuntimeError('assertions required')
 root=Path(__file__).resolve().parents[1]
-thumb='--thumb' in sys.argv
-version='P2.41' if thumb else 'P2.35'
-ev=root/'evidence'/('thumb41' if thumb else 'digits35')
+axis='--axis' in sys.argv
+thumb=axis or '--thumb' in sys.argv
+version='P2.42' if axis else 'P2.41' if thumb else 'P2.35'
+ev=root/'evidence'/('axis42' if axis else 'thumb41' if thumb else 'digits35')
 dist=root/'dist'
 def read(p):return json.loads(p.read_bytes())
 def digest(b):return dict(bytes=len(b),sha256=hashlib.sha256(b).hexdigest())
@@ -16,7 +17,7 @@ def get(s):
  assert events[-1]['event']=='escape'
  return events
 m=read(dist/f'LIVS-{version}-Win64.json')
-assert m['source']==('1124f0e9aee03b1c21a6b6de2a10ecbb190f7788' if thumb else '2d052d3f297f5d0e5622bae4b473a295d81a352d')
+assert m['source']==('db4f9af2299faac7330d2be911ebcb7660e887d6' if axis else '1124f0e9aee03b1c21a6b6de2a10ecbb190f7788' if thumb else '2d052d3f297f5d0e5622bae4b473a295d81a352d')
 for f,r in m['masters'].items():assert digest((root/'master'/f).read_bytes())==r
 p=dist/f'LIVS-{version}-Win64.zip'
 assert digest(p.read_bytes())==m['zip']
@@ -24,10 +25,10 @@ with ZipFile(p) as z:
  assert not z.testzip() and sorted(z.namelist())==sorted(m['files'])
  for k,v in m['files'].items():assert digest(z.read(k))==v
 print('PASS masters, ZIP, contents',m['zip'])
-old=read(ev.parent/('crease40/full-result.json' if thumb else 'frame34/full-result.json'))
-prior=read(dist/('LIVS-P2.40-Win64.json' if thumb else 'LIVS-P2.34-Win64.json'))
-assert {k for k in m['baked'] if m['baked'][k]!=prior['baked'][k]}==(set() if thumb else {'M.bin','F.bin','MX.bin','FX.bin'})
-assert {k for k in m['masters'] if m['masters'][k]!=prior['masters'][k]}==(set() if thumb else {'Adults.blend','Forearm.blend'})
+old=read(ev.parent/('thumb41/full-result.json' if axis else 'crease40/full-result.json' if thumb else 'frame34/full-result.json'))
+prior=read(dist/('LIVS-P2.41-Win64.json' if axis else 'LIVS-P2.40-Win64.json' if thumb else 'LIVS-P2.34-Win64.json'))
+assert {k for k in m['baked'] if m['baked'][k]!=prior['baked'][k]}==(set() if thumb and not axis else {'M.bin','F.bin','MX.bin','FX.bin'})
+assert {k for k in m['masters'] if m['masters'][k]!=prior['masters'][k]}==(set() if thumb and not axis else {'Adults.blend','Forearm.blend'})
 assert old['exe_sha256']==m['files']['LIVS.exe']['sha256']
 assert old['pck_sha256']!=m['files']['LIVS.pck']['sha256']
 pids={old['pid']}
@@ -157,8 +158,8 @@ for tag in ['MX0','MX1','FX0','FX1']:
  assert release[0]['grip']==3 and release[-1]['grip']==4 and abs(release[-1]['piece'][1]-.018)<1e-5
  assert all(x['contact'][1]==0 for x in reach+carry+release)
  assert all(x['pinch']['limit_n']>=.3924 and min(x['pinch']['area_mm2'])>=6 and max(map(abs,x['contact'][0][:2]))<=.002 for x in carry)
-here=root/'thumb' if thumb else Path(__file__).resolve().parent
-for label,count in ([('grid',1404)] if thumb else [])+[('all',3980),('var',3980),('blind',972),('next',972),('nextX',972)]:
+here=root/'axis' if axis else root/'thumb' if thumb else Path(__file__).resolve().parent
+for label,count in ([('prev0',972),('prev1',972)] if axis else [])+([('grid',1404)] if thumb else [])+[('all',3980),('var',3980),('blind',972),('next',972),('nextX',972)]:
  trials=rows(here/(label+'-samples.csv'))
  surface=rows(here/(label+'-intersections.csv'))
  assert len(trials)==len(surface)==count
@@ -175,7 +176,7 @@ for label,count in ([('grid',1404)] if thumb else [])+[('all',3980),('var',3980)
   assert all(int(r['skin_pairs'])==int(r['internal_pairs'])==0 for r in tissue)
   print('PASS',label,len(tissue),'hands, bone/skin and bone/bone triangle tests')
  print('PASS',label,count,'actor poses, region self-intersections and grip limits')
-for label,key in [('blind','95621ddebbda42b94d7f8dc834668eb99ec2ca80' if thumb else '3c145cbf34175b87422a154f16fadf38e3f0ea05'),('next',m['source'])]:
+for label,key in [('blind','bcfb1699590c44f895c627a2778df015e7eeb6fb' if axis else '95621ddebbda42b94d7f8dc834668eb99ec2ca80' if thumb else '3c145cbf34175b87422a154f16fadf38e3f0ea05'),('next',m['source'])]:
  data=read(here/('held-out.json' if label=='blind' else 'post-source.json'))
  assert key==data['seed']
  for j in range(8):
@@ -183,7 +184,7 @@ for label,key in [('blind','95621ddebbda42b94d7f8dc834668eb99ec2ca80' if thumb e
   assert data['cases']['blind'+str(j)]==dict(zip(['Hand','PalmDepth','Digits','FingerPad','Thenar','FootWidth','Instep','Toes','ToePad','Heel'],[(d%9-4)*.25 for d in entropy[:10]]))
 hand=frames('digits')
 reloaded=frames('reload')
-assert len(hand)==448 and len(reloaded)==41
+assert len(hand)==(588 if axis else 448) and len(reloaded)==41
 traces={name:list(chunk) for name,chunk in itertools.groupby(hand,key=lambda r:r['stage'])}
 for j in range(1,11):
  close=traces[f'curl-{j}']
@@ -217,7 +218,7 @@ with np.load(ev/'hands.npz') as archive:
  assert set(archive.files)=={r[k] for r in hand for k in ['surface_sha256','fk_sha256']}
  for sha in archive.files:assert hashlib.sha256(archive[sha].tobytes()).hexdigest()==sha
 geo=rows(ev/'live.csv')
-assert len(geo)==724
+assert len(geo)==(864 if axis else 724)
 assert [(int(x['frame']),x['stage'],x['actor']) for x in geo]==[(r['n'],r['stage'],a['sex']+str(a['lod'])) for r in hand for a in r['models'] if a['visible']]
 assert all(all(int(r[k])==0 for k in ['skin_pairs','bone_skin','bone_bone','hit_skin','hit_bone']) for r in geo)
 for key,limit in [('length_error_mm',.1),('readout_error_deg',.15)]:
@@ -255,6 +256,10 @@ if thumb:
     assert abs(float(r[part+'_gap_mm']))<=2 and float(r[part+'_area'])>=6
     assert float(r[part+'_normal_deg'])<90
  print('PASS',len(probe),'thumb poses, panel agreement, bilateral bend and opposing pads')
+if axis:
+ sys.path.insert(0,str(here))
+ from inspect_pinch import validate
+ validate(ev,hand,traces,probe)
 print('PASS',len(geo),'actor frames, finger timing and rigid bone and skin checks')
 for p in ev.rglob('*'):
  if p.suffix in ('.jpg','.png'):
