@@ -221,6 +221,7 @@ func fit_face():
     for i in 2:brow_meshes[i]=fit_brows(i)
 var tissues_dirty=true
 func set_layer(i):
+    realize_skin(int(far_view))
     if i>0:ensure_tissues()
     layer=i
     for j in meshes.size():meshes[j].visible=(j==int(far_view) if i==0 else j>=2 and j<=i+1)
@@ -278,9 +279,6 @@ func update_body(values):
         var src=library[sex][i+1]
         var ar=src[0].duplicate()
         var verts=ar[0].duplicate()
-        var bs=[]
-        var am=ArrayMesh.new()
-        am.blend_shape_mode=Mesh.BLEND_SHAPE_MODE_NORMALIZED
         var edits=edit_weights()
         if sex!="Growth":
             expression.fit(i,src[1],val("Lid"))
@@ -315,21 +313,6 @@ func update_body(values):
                     amount*=maxf(medial,beyond)
                 verts[j]+=normal[j]*amount*0.0036
         ar[1]=normal
-        for k in src[1]:
-            var key=src[1][k]
-            if k in ["Blink","HalfBlink","Raise","Squat"]:
-                if k=="Squat":
-                    for j in key[0].size():knee[i][key[0][j]]=key[1][j]
-                if k=="Raise":
-                    for j in key[0].size():corr[i][key[0][j]]=key[1][j]
-                var d=verts.duplicate()
-                for n in key[0].size():d[key[0][n]]+=key[1][n]
-                var shape=[]
-                shape.resize(Mesh.ARRAY_MAX)
-                shape[0]=expression.adjust(k,src[1],d)
-                shape[1]=expression.normals(ar[1],src[1][k+"Normal"]) if src[1].has(k+"Normal") else ar[1]
-                bs.append(shape)
-                am.add_blend_shape(k)
         ar[0]=verts
         orig[i]=verts
         if i==0 and sex!="Growth":
@@ -340,13 +323,67 @@ func update_body(values):
                     if base[j].z>.047 and base[j].y>standard.Ribs.y-.112 and base[j].y<standard.ArmL.y:
                         front=maxf(front,verts[j].z-base[j].z)
             curtain_fit=clampf((.006+front*1.36)/.085,0.,1.)
-        if sex!="Growth":
-            pressure_key(i,ar,am,bs)
-            for pose_id in 5:
-                var name_key=["ElbowReach","ElbowCarry","WalkLeft","WalkRight","Advance"][pose_id]
+        pending_skin[i]=ar
+    if sex!="Growth":pinch_fit()
+    if sex=='Growth':
+        for i in 2:meshes[i].material_override=material('87afbd')
+    fit_face()
+    tissues_dirty=true
+    set_layer(layer)
+
+# Shape data and contact references stay current in both resolutions. Only
+# expand morph arrays and upload triangles when that resolution is requested.
+var pending_skin=[null,null]
+func realize_skin(i):
+    var ar=pending_skin[i]
+    if ar==null:return
+    pending_skin[i]=null
+    var verts=ar[0]
+    var normal=ar[1]
+    var src=library[sex][i+1]
+    var bs=[]
+    var am=ArrayMesh.new()
+    am.blend_shape_mode=Mesh.BLEND_SHAPE_MODE_NORMALIZED
+    for k in src[1]:
+        var key=src[1][k]
+        if k in ["Blink","HalfBlink","Raise","Squat"]:
+            if k=="Squat":
+                for j in key[0].size():knee[i][key[0][j]]=key[1][j]
+            if k=="Raise":
+                for j in key[0].size():corr[i][key[0][j]]=key[1][j]
+            var d=verts.duplicate()
+            for n in key[0].size():d[key[0][n]]+=key[1][n]
+            var shape=[]
+            shape.resize(Mesh.ARRAY_MAX)
+            shape[0]=expression.adjust(k,src[1],d)
+            shape[1]=expression.normals(ar[1],src[1][k+"Normal"]) if src[1].has(k+"Normal") else ar[1]
+            bs.append(shape)
+            am.add_blend_shape(k)
+    if sex!="Growth":
+        pressure_key(i,ar,am,bs)
+        for pose_id in 5:
+            var name_key=["ElbowReach","ElbowCarry","WalkLeft","WalkRight","Advance"][pose_id]
+            var change=src[1][name_key]
+            var edit=verts.duplicate()
+            var cache=elbow_shape[i][pose_id] if pose_id<2 else stride_shape[i][pose_id-2]
+            for j in change[0].size():
+                var id=change[0][j]
+                cache[id]=change[1][j]
+                edit[id]+=change[1][j]
+            var morph=[]
+            morph.resize(Mesh.ARRAY_MAX)
+            morph[0]=edit
+            morph[1]=expression.normals(normal,src[1][name_key+"Normal"])
+            am.add_blend_shape(name_key)
+            bs.append(morph)
+        if rest.has("Toe1L"):toes.attach(self,i,am,bs,verts,normal)
+        if meta.has("knee"):
+            assert(bs.size()==12)
+            for slot in 7:
+                var name_key=FLEX[slot] if slot<4 else HIP_SHAPES[slot-4]
                 var change=src[1][name_key]
                 var edit=verts.duplicate()
-                var cache=elbow_shape[i][pose_id] if pose_id<2 else stride_shape[i][pose_id-2]
+                var cache=flex_keys[i][slot] if slot<4 else hip_fields[i][slot-4]
                 for j in change[0].size():
                     var id=change[0][j]
                     cache[id]=change[1][j]
@@ -357,31 +394,9 @@ func update_body(values):
                 morph[1]=expression.normals(normal,src[1][name_key+"Normal"])
                 am.add_blend_shape(name_key)
                 bs.append(morph)
-            if rest.has("Toe1L"):toes.attach(self,i,am,bs,verts,normal)
-            if meta.has("knee"):
-                assert(bs.size()==12)
-                for slot in 7:
-                    var name_key=FLEX[slot] if slot<4 else HIP_SHAPES[slot-4]
-                    var change=src[1][name_key]
-                    var edit=verts.duplicate()
-                    var cache=flex_keys[i][slot] if slot<4 else hip_fields[i][slot-4]
-                    for j in change[0].size():
-                        var id=change[0][j]
-                        cache[id]=change[1][j]
-                        edit[id]+=change[1][j]
-                    var morph=[]
-                    morph.resize(Mesh.ARRAY_MAX)
-                    morph[0]=edit
-                    morph[1]=expression.normals(normal,src[1][name_key+"Normal"])
-                    am.add_blend_shape(name_key)
-                    bs.append(morph)
-        am.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,ar,bs)
-        meshes[i].mesh=am
-    if sex=='Growth':
-        for i in 2:meshes[i].material_override=material('87afbd')
-    fit_face()
-    tissues_dirty=true
-    set_layer(layer)
+    am.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,ar,bs)
+    meshes[i].mesh=am
+
 func pivot(n):
     return rig.get_bone_global_pose(rig.find_bone(n))
 func rotate_joint(n,axis,angle):
@@ -1265,7 +1280,6 @@ func pinch_fit():
         else:lo=alpha
         wrist_offset=Vector3((support_x[1]-support_x[0])*.5,-center.y+seed[10]*.001,-center.z+seed[11]*.001)
 func pressure_key(lod,ar,am,bs):
-    if lod==0:pinch_fit()
     var fk=palm_poses()
     var verts=orig[lod].duplicate()
     pressed[lod].clear()

@@ -1,7 +1,7 @@
 extends Node3D
 
 const Actor=preload("res://actor.gd")
-const BUILD="P2.48"
+const BUILD="P2.48a"
 const VIEWS=["FRONT","PROFILE","BACK","3/4","FACE","HAND","FEET","EAR","GRIP","CROWN","TORSO"]
 const LAYERS=["Surface","Bone","Muscle","Support"]
 var people=[]
@@ -1302,9 +1302,9 @@ func bench():
     cam.h_offset=0
     cam.position=Vector3(0,1,5)
     cam.look_at(Vector3(0,1,0))
-    for name in ["near","short","long","dither","blend","fringe","curl","far-curl","far-bare","far","same4","mixed4","outside4","edit1","rebind1","fringe4","curl4","curl8"]:
+    for name in ["near","short","long","dither","blend","fringe","curl","far-curl","far-bare","far","same4","mixed4","outside4","edit1","rebind1","toLow","toFull","fringe4","curl4","curl8"]:
         status.text=name
-        var crowd=name in ["same4","mixed4","outside4","edit1","rebind1","fringe4","curl4","curl8"]
+        var crowd=name in ["same4","mixed4","outside4","edit1","rebind1","toLow","toFull","fringe4","curl4","curl8"]
         var count=8 if name in ["outside4","curl8"] else 4 if crowd else 1
         cam.size=5.8 if name.begins_with("far") else 3.1 if crowd else 2.23
         var active_set=[]
@@ -1313,7 +1313,7 @@ func bench():
             var diverse=crowd and name!="same4"
             var a=batch[j+(4 if diverse else 0)]
             a.show()
-            a.far_view=name.begins_with("far")
+            a.far_view=name.begins_with("far") or (name=="toFull" and j==0)
             a.update_body({"Biceps":j*.12,"Fat":-.09*j,"Shoulders":.09*j} if diverse else {})
             var style=0 if name in ["near","far-bare"] else 1 if name=="short" else 3 if name.contains("curl") else 2
             var opacity=3 if style==3 or name.begins_with("fringe") else 1 if name=="dither" else 2 if name=="blend" else 0
@@ -1330,6 +1330,14 @@ func bench():
             for a in active_set:
                 a.speed=clampf((Time.get_ticks_usec()-last_time)*.000001,.002,.035)
                 a.pose(stride.signal_arm,0.,0.,0.,0.,0.,0.,.28*sin(i*.047),null,0.,0.,stride)
+            if name in ["toLow","toFull"] and i==110:
+                var start_lod=Time.get_ticks_usec()
+                var target=active_set[0]
+                target.far_view=not target.far_view
+                target.set_layer(0)
+                target.dress(2,0)
+                target.pose(stride.signal_arm,0.,0.,0.,0.,0.,0.,.28*sin(i*.047),null,0.,0.,stride)
+                edit_ms=(Time.get_ticks_usec()-start_lod)*.001
             if name in ["edit1","rebind1"] and i==110:
                 var start_edit=Time.get_ticks_usec()
                 active_set[0].update_body({"Biceps":.87} if name=="edit1" else {"UpperArm":.75,"Forearm":-.5,"Shoulders":.5,"TrunkLength":.25,"Wrist":.5})

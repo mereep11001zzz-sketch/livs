@@ -6,8 +6,8 @@ hip="--hip" in sys.argv
 if hip:sys.argv.remove("--hip")
 pelvis=hip or "--pelvis" in sys.argv
 if '--pelvis' in sys.argv:sys.argv.remove("--pelvis")
-version="P2.48" if hip else "P2.47" if pelvis else "P2.46"
-folder="hip48" if hip else "pelvis47" if pelvis else "thigh46"
+version="P2.48a" if hip else "P2.47" if pelvis else "P2.46"
+folder="hip48a" if hip else "pelvis47" if pelvis else "thigh46"
 out=root/'evidence'/folder
 runs=Path(sys.argv[1])
 body=runs/'body'

@@ -94,7 +94,7 @@ if a.suite=="bench":
     from gpu_sample import Sample
     sampler=Sample(pid)
     stats={}
-    for name in ['near','short','long','dither','blend','fringe','curl','far-curl','far-bare','far','same4','mixed4','outside4','edit1','rebind1','fringe4','curl4','curl8']:
+    for name in ['near','short','long','dither','blend','fringe','curl','far-curl','far-bare','far','same4','mixed4','outside4','edit1','rebind1','toLow','toFull','fringe4','curl4','curl8']:
         wait_for(lambda:(dest/'stage.txt').is_file() and (dest/'stage.txt').read_text()==name,40)
         wait_for(lambda:(dest/(name+'.jpg')).is_file(),40)
         stats[name]=sampler.read()
