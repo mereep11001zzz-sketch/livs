@@ -38,5 +38,9 @@ for style in (1,2,3):
             assert norm.min()>1e-9
             unit = diff/norm
             a = np.degrees(np.arccos(np.clip((unit[:,1:]*unit[:,:-1]).sum(axis=2),-1,1)))
+            if '--locate' in sys.argv:
+                q,j=np.unravel_index(a.argmax(),a.shape)
+                print(style,42+k,low,'MF'[q//len(common)],common[q%len(common)],j+1,round(a.max(),3),
+                      *np.round(norm[q,j:j+2,0]*1000,3),file=sys.stderr,sep=',')
             w.writerow([style,low,42+k,len(group),diff.shape[1],len(list(ids(k==0,low)))*2*diff.shape[1],
                         *np.percentile(a,[50,95,100]).round(3)])
