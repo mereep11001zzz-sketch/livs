@@ -45,8 +45,16 @@ def compare(r,src):
     sel=(ids>=start)&(ids<start+720)
     mask=sel[mt].all(1)
     assert sel.sum()==720 and mask.sum()==476*3
+    split='--heads' in sys.argv
+    core=sel.copy()
+    if split:
+        tail=ids>=ids[-1]-191
+        assert tail.sum()==192 and not md[tail][-16:].any()
+        sel|=tail
+        mask=sel[mt].all(1)
+        assert mask.sum()==476*3+380
     assert not md[~sel].any()
-    motion=md[sel].reshape(3,15,16,3)
+    motion=md[core].reshape(3,15,16,3)
     assert not motion[:2,[0,1,12,13,14]].any()
     assert not motion[2,[0,1,14]].any()
     assert not sections[1][3].any()
@@ -98,11 +106,11 @@ def compare(r,src):
         pi=sections[0][1]
         k.append(sum(1 for i,j in flesh.overlap(flesh) if i<j and not set(pi[i]).intersection(pi[j]) and (sections[0][3][pi[i]].any() or sections[0][3][pi[j]].any())))
         observed+=k
-        for n in range(3):
-            fil=v[sel].reshape(3,15,16,3)[n]
+        for n in range(4 if split else 3):
+            fil=v[tail].reshape(12,16,3) if n==3 else v[core].reshape(3,15,16,3)[n]
             h=fil.mean(1)
-            section=t[(t[:,0]>=np.where(sel)[0][n*240])&(t[:,0]<np.where(sel)[0][n*240]+240)]
-            assert len(section)==476
+            section=t[tail[t].all(1)] if n==3 else t[(t[:,0]>=np.where(sel)[0][n*240])&(t[:,0]<np.where(sel)[0][n*240]+240)]
+            assert len(section)==(380 if n==3 else 476)
             x=v[section].astype('d')-h[6]
             volume=abs((x[:,0]*np.cross(x[:,1],x[:,2])).sum())*1e6/6
             observed.extend(round(float(z),5) for z in (volume,np.linalg.norm(h[8]-h[4])*1000.,np.linalg.norm(h[11]-h[9])*1000.))
@@ -132,13 +140,14 @@ def events(src):
 if __name__=='__main__':
     src,out=map(Path,sys.argv[-2:])
     suffix='skin bone mantle neighbor skin_mantle self skin_self long_ml long_mid long_dist short_ml short_mid short_dist deep_ml deep_mid deep_dist'.split()
+    if '--heads' in sys.argv:suffix=suffix[:-3]+'super_ml super_mid super_dist deep_ml deep_mid deep_dist'.split()
     with out.open('w',newline='') as f:
         w=csv.writer(f)
-        w.writerow('n stage sha256 factor angle skin_peak skin_front muscle_peak muscle_front support_peak support_front'.split()+('deep_humerus deep_ulna deep_radius ulna_mm'.split() if '--insertion' in sys.argv else [])+[phase+'_'+n for phase in ('ref','run') for n in suffix])
+        w.writerow('n stage sha256 factor angle skin_peak skin_front muscle_peak muscle_front support_peak support_front'.split()+(('both_humerus cap_inclusive_ulna both_radius super_nearest_mm' if '--heads' in sys.argv else 'deep_humerus deep_ulna deep_radius ulna_mm').split() if '--insertion' in sys.argv else [])+[phase+'_'+n for phase in ('ref','run') for n in suffix])
         for r in events(src):
             if 'hash' not in r.get('flexor',{}):continue
             row=compare(r,src)
-            assert len(row)==(47 if '--insertion' in sys.argv else 43)
+            assert len(row)==(6 if '--heads' in sys.argv else 0)+(47 if '--insertion' in sys.argv else 43)
             w.writerow(row)
             if r['n']%10==0:f.flush()
     print('MEASURED',out.name)

@@ -50,6 +50,8 @@ static func snapshot(lab,event,j,n):
     event.flexor={"angle":a.belly.angle,"factor":a.belly.factor,"weights":a.belly.weights.duplicate(),"enabled":a.belly.enabled,"peak":v.peak,"depth":v.depth,"axis":[lab.triple(v.org),lab.triple(v.side),lab.triple(v.anterior),lab.triple(v.along)],"visible":v.visible,"local":j}
     event.flexor.rest_mm=v.rest_mm.duplicate()
     event.flexor.posed_mm=v.posed_mm.duplicate()
+    event.flexor.inset_scale=v.insertion_scale
+    event.flexor.areas=v.footprints.duplicate()
     var actual=[]
     for i in [int(a.far_view),3,4]:
         var mesh=a.meshes[i]

@@ -17,12 +17,27 @@ def inspect(sex):
     assert not key.value
     driven=c.points(key.data)
     other=np.ones(len(rest),bool)
-    for name,(lo,hi) in c.frame(sex)[-1].items():
+    paths=c.frame(sex)[-1]
+    if 'ulnar_patches' in obj:
+        paths['BrachialisDeep']=json.loads(arm['arm_paths'])['Muscle'][-1][-2:]
+        bone=bpy.data.objects['Structure'+sex]
+        for record in json.loads(obj['ulnar_patches']):
+            i,j=record['source'],record['begin']
+            w=np.array(record['anchors'])
+            assert w.min()>=0 and np.allclose(w.sum(1),1.)
+            errors=[]
+            for k in obj.data.shape_keys.key_blocks:
+                b=bone.data.shape_keys.key_blocks.get(k.name,bone.data.shape_keys.key_blocks[0])
+                errors.append(np.linalg.norm(c.points(k.data[j:j+16])-w@c.points(b.data[i:i+32]),axis=1).max())
+            assert max(errors)<.0002
+            print(sex,record['name'],'ulna',len(errors),'keys, peak mm',max(errors))
+    for name,(lo,hi) in paths.items():
         other[lo:hi]=False
         t=tri[(tri.min(1)>=lo)&(tri.max(1)<hi)]-lo
-        assert len(t)==476
-        x,y=[v[lo:hi].reshape(15,16,3) for v in (rest,driven)]
+        assert len(t)==(380 if name=="BrachialisDeep" else 476)
+        x,y=[v[lo:hi].reshape(-1,16,3) for v in (rest,driven)]
         fixed=[0,1,14] if name=='Brachialis' and 'deep_slide' in obj else [0,1,12,13,14]
+        if name=="BrachialisDeep":fixed=[0,11]
         assert np.array_equal(x[fixed],y[fixed])
         def length(a,i,j):return np.linalg.norm(a[i].mean(0)-a[j].mean(0))
         assert all(np.isfinite(y.ravel()))
