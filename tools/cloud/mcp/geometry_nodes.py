@@ -80,7 +80,7 @@ def build(posts, spacing, height):
     quarter = mathn("MULTIPLY", "Lower rail height", H, 0.25, -650, -540)
     cap = mathn("SUBTRACT", "Number of spaces", N, 1, -680, -800)
     span = mathn("MULTIPLY", "Span between outer post centers", cap, S, -470, -800)
-    rail_len = mathn("ADD", "Total rail width", span, POST, -260, -800)
+    rail_len = mathn("ADD", "Rail ends inset inside posts", span, POST * 0.5, -260, -800)
     rail_x = mathn("MULTIPLY", "Rail horizontal midpoint", span, 0.5, -250, -540)
     post_pts = line("Post positions", N, vector("Feet on z=0", (0, 0, half_h), -120, 600),
                     vector("Post spacing", (S, 0, 0), -120, 330), 630)
@@ -122,6 +122,10 @@ def inspect():
         upper = [max(v[i] for v in coords) for i in range(3)]
         bounds = [-POST/2, -POST/2, 0, (n-1)*step+POST/2, POST/2, height]
         check(all(math.isclose(a, b, abs_tol=2e-6) for a, b in zip(lower + upper, bounds)), "unexpected dimensions or floor contact")
+        rails_x = [x for x, y, _ in coords if math.isclose(abs(y), RAIL / 2, abs_tol=2e-6)]
+        inset = POST / 4
+        check(bool(rails_x) and math.isclose(min(rails_x), lower[0] + inset, abs_tol=2e-6)
+              and math.isclose(max(rails_x), upper[0] - inset, abs_tol=2e-6), "rail caps must end inside the posts")
         coords = [tuple(round(x, 5) + 0.0 for x in p) for p in coords]
         representation = sorted(tuple(sorted(coords[i] for i in f.vertices)) for f in mesh.polygons)
         digest = hashlib.sha256(json.dumps(representation, separators=(",", ":")).encode()).hexdigest()
