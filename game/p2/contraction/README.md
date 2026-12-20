@@ -21,4 +21,35 @@
 
 最初の試作は胸郭に主な重みがある頂点までM 19点・F 2点動いた。専用前腕を欠いた[部分ベイクの失敗](trials/partial-bake.log)もあり、後続は全原本で作り直した。[b](trials/b.csv) は上腕の重みで外皮を限定したが、100件中60件で筋の交差、24件で支持層との交差。[c](trials/c.csv) は断面の拡大方向を前方へ限定したが肘側に交差が残った。[d](trials/d.csv) は遠位を早めに固定し支持層へ伝える量を変更。c・d は幾何の30件ずつの予備計測。[全原本ベイク後の100件](trials/final.csv)で同じ条件を再検査し、検査領域内で交差0件。旧CSVの体積は面の向きによる負の符号付き。最終版は絶対値で表示。
 
-次はWin64の試験先を更新し、入力、外観、動いている途中の交差、性能、保存を検査する。予算は[前回](../PROTOCOL.md)と同じ中央値16.67 ms、p95 25 ms、最大50 ms、RAM 1536 MiB・GPU 1024 MiB。
+Win64の試験先で入力と保存、交差と性能を検査。予算は[前回](../PROTOCOL.md)と同じ中央値16.67 ms、p95 25 ms、最大50 ms、RAM 1536 MiB・GPU 1024 MiB。
+
+## Win64と実行手順
+
+- 編集入力は `634772b6ac89dde6a6bd6b617b6b675b8541962f`。P2.52dの試験先を同一リンクで更新。前後で標準矢印とI字の実描画を検査し、専用D試験先の旧5ファイルを照合、空のNext53に新版を展開して全件を検査。PriorTo53に旧版を退避し、試験先だけを交換。本人のセーブは使用しない。F12とEscは対象プロセスへの操作、その他はゲーム内の入力経路による自動試験。
+- [28系列、2,740フレーム](../evidence/belly53/flexor-run.jsonl)は成人2人、近遠、基準・二頭筋−1・+0.5・+1・脂肪配分・複合・体節長を含む別の組合せ。移動と支持組織は実行フレームに対して計算。736件は基準の動作途中全フレーム、組合せの途中の抜き取り、各表示の最終フレーム。デバッグ用の断面は上腕だけを描き、筋や骨を省略した画面から接触を推定しない。
+- [計測表](../evidence/belly53/geometry.csv)は列の順にフレーム、場面、採取バッファのSHA-256、駆動率、肘角度rad、各層の最大変位と前側変化mm、同姿勢から補正を引いた参照と実行結果。交差列は順に筋対全皮膚、筋対上腕骨、筋対支持、筋対残りの上腕筋群、皮膚対上腕支持、3筋の相互と自己、補正がかかった皮膚の自己交差。体積はmL、中部と遠位の断面中心間はmm。標準と軽量で同じ内部を使い、外皮の低解像度転写は別に評価。巨大な頂点列は再実行で生成し、履歴にはフレームハッシュと測定表を保存した。
+- [入力と運搬](../evidence/belly53/audit.log)の同じ位置の比較では手首と小物、両面の隙間、骨支点は不変。他個体の安静形状のハッシュを各LODで維持。補正の有無で筋端の衝突数は変わらないが、Mの体節長を含む組合せの解放中、669と1354フレームで6組ずつ交差。上腕骨と上腕筋の13〜14列で補正値は0。これを解消する必要がある。初回の短い動画は579枚しかなかったので、選択した元画像を順に供給して再出力。580枚のデコードと静止画44枚の照合を確認。
+- 上腕筋の付着を追加検査した。[Leonelloほか、2007年、抄録Results](https://pubmed.ncbi.nlm.nih.gov/17545433/)は尺骨の粗面と鉤状突起への異なる付着を報告。BF5では上腕骨、尺骨、橈骨を別々に調べる。参照のみ、文章・標本・画像の同梱なし。LIVS側は上腕筋をまだ1束で表す。11条件×2人×134標本の[再構成](path-before.csv)はMの3条件で上腕骨との交差が69件。[尺骨から浮く端](endpoints.log)も未達。
+- [原本と動作を含む再取得](../evidence/belly53/retrieval.log)。検算で未達を検出している。本人の試遊なし。
+
+```powershell
+# 原本の再作成は P2.52d の Adults.blend に1回。現行原本は作成済み
+blender --factory-startup -b -Y prior/Adults.blend --python-exit-code 1 --python "$p/src/contraction.py" -- out/Adults.blend
+blender --factory-startup -b -Y "$p/master/Adults.blend" --python-exit-code 1 --python "$p/contraction/verify.py"
+python "$p/build.py" --godot $godot --out export53d
+python "$p/contraction/isolate.py" stage52dproof stage53dproof
+# 専用の検証先と空の試験セーブ。標準カーソルを確認できない場合は画面操作しない
+foreach ($s in 'bench','full','restore','flexor') {
+    $dest = if ($s -in 'full','restore') {"runs53/$s"} else {"runs53/body/$s"}
+    python "$p/play_win.py" trial/LIVS.lnk trial/Playtest/LIVS.exe P2.53d $dest --suite $s
+}
+# stage は build.py と同じ順でベイクしたファイルを置いた app のコピー。成果の再作成は空の出力先で行う
+$env:LIVS_ENDS=(New-Item -ItemType Directory end53d).FullName
+& $godot --headless --path stage -s (Resolve-Path "$p/contraction/path.gd")
+blender --factory-startup -b -Y --python-exit-code 1 --python "$p/contraction/path.py" -- end53d
+$ev="$p/evidence/belly53"
+blender --factory-startup -b -Y --python-exit-code 1 --python "$p/contraction/measure.py" -- runs53/body/flexor "$ev/geometry.csv"
+python "$p/contraction/collect.py" runs53 $ff
+# 固定版を再検算する場合はこの行のみ
+python -B "$p/contraction/audit.py" $ff
+```

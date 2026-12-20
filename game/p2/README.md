@@ -1,24 +1,46 @@
-# LIVS P2.52d ｜ ヒトリヴの全身・個体差・リグ
+# LIVS P2.53d ｜ ヒトリヴの全身・個体差・リグ
 
-![成人男女の皮膚つき全身。正面、髪なし](evidence/lower52/FRONT.jpg)
+![成人男女の皮膚つき全身。正面、髪なし](evidence/belly53/FRONT.jpg)
 
 | 横 | 背面 | 斜め |
 |---|---|---|
-| ![側面](evidence/lower52/PROFILE.jpg) | ![背面](evidence/lower52/BACK.jpg) | ![斜め](evidence/lower52/3-4.jpg) |
+| ![側面](evidence/belly53/PROFILE.jpg) | ![背面](evidence/belly53/BACK.jpg) | ![斜め](evidence/belly53/3-4.jpg) |
 
 | 同じ成人の骨格 | 筋腱を表示 | 脂肪・支持の代理形状 | 皮膚 |
 |---|---|---|---|
-| ![骨](evidence/lower52/Bone.jpg) | ![筋](evidence/lower52/Muscle.jpg) | ![支持](evidence/lower52/Support.jpg) | ![表面](evidence/lower52/Surface.jpg) |
+| ![骨](evidence/belly53/Bone.jpg) | ![筋](evidence/belly53/Muscle.jpg) | ![支持](evidence/belly53/Support.jpg) | ![表面](evidence/belly53/Surface.jpg) |
 
 | 顔 | 耳 | 手 | 足 |
 |---|---|---|---|
-| ![顔](evidence/lower52/FACE.jpg) | ![耳](evidence/lower52/EAR.jpg) | ![手](evidence/lower52/HAND.jpg) | ![足](evidence/lower52/FEET.jpg) |
+| ![顔](evidence/belly53/FACE.jpg) | ![耳](evidence/belly53/EAR.jpg) | ![手](evidence/belly53/HAND.jpg) | ![足](evidence/belly53/FEET.jpg) |
 
 | 同一個体・髪なし | 短髪 | 長髪 | カール |
 |---|---|---|---|
-| ![素顔](evidence/lower52/bare.jpg) | ![短髪](evidence/lower52/hair-1.jpg) | ![長髪](evidence/lower52/hair-2.jpg) | ![カール](evidence/lower52/hair-3.jpg) |
+| ![素顔](evidence/belly53/bare.jpg) | ![短髪](evidence/belly53/hair-1.jpg) | ![長髪](evidence/belly53/hair-2.jpg) | ![カール](evidence/belly53/hair-3.jpg) |
 
 **中間試遊版。P2未完了。** 画像はエディターを介さずWindowsで起動した版の描画。成人MとFは互いの変形で作っていない。Blender Studioの別々のCC0外皮ケージを使用し、支点・形態・内部の代理形状を個別に構築した。人体・顔はスタイライズド、髪のみ写実寄りを目指す。頭髪の表現と人体の自然さは要修正。正式採用とP3は保留。
+
+[Win64 ZIP](https://raw.githubusercontent.com/mereep11001zzz-sketch/livs/9d249d70602d31416743160e0f713ab705d87d26/game/p2/dist/LIVS-P2.53d-Win64.zip)　[操作動画 19.3秒](https://raw.githubusercontent.com/mereep11001zzz-sketch/livs/9d249d70602d31416743160e0f713ab705d87d26/game/p2/evidence/belly53/short.mp4)　[試遊とキー](#試遊)　[判定](#判定)　[編集原本](master/Adults.blend)　[資料と再現手順](contraction/README.md)
+
+## P2.53d　把持中の上腕と断面
+
+**G** で固定小物へ手を伸ばし、**4** で左上腕を拡大する。**M** で同じ骨姿勢のまま補正を比較、**L** で層を切り替え、**N** で標準と軽量を比較。**K** で運搬、**G** で解放。断面は肩から肘の53%の位置。上が前方。青が補正なしの皮膚、緑が表示中の皮膚。
+
+| 補正なし | 筋肉と骨 | 補正あり |
+|---|---|---|
+| ![Mの補正なし](evidence/belly53/M0-0-control.jpg) | ![Mの筋](evidence/belly53/M0-0-muscle.jpg) | ![Mの皮膚](evidence/belly53/M0-0-skin.jpg) |
+| ![Fの補正なし](evidence/belly53/F0-0-control.jpg) | ![Fの筋](evidence/belly53/F0-0-muscle.jpg) | ![Fの皮膚](evidence/belly53/F0-0-skin.jpg) |
+
+[実装](https://github.com/mereep11001zzz-sketch/livs/tree/634772b6ac89dde6a6bd6b617b6b675b8541962f/game/p2)から[Win64版と証拠](https://github.com/mereep11001zzz-sketch/livs/tree/9d249d70602d31416743160e0f713ab705d87d26/game/p2)を固定。[実機の28系列](evidence/belly53/audit.log)で運搬時に上腕前側が標準M 3.69 mm、F 1.91 mm移動した。変更した筋群と全皮膚、支持層との交差は測定736件で0。**上腕筋と上腕骨に2件の交差が残る**。上腕筋の付着と肘側の伸びも未達。[再取得](evidence/belly53/retrieval.log)と[同梱ファイルのハッシュ](dist/LIVS-P2.53d-Win64.json)。
+
+| 取得先 | バイト | SHA-256 |
+|---|---:|---|
+| [Win64 ZIP](https://raw.githubusercontent.com/mereep11001zzz-sketch/livs/9d249d70602d31416743160e0f713ab705d87d26/game/p2/dist/LIVS-P2.53d-Win64.zip) | 48,211,677 | `5493e76f47f25b4fff121b381d9547d86159ccc45035c0a12c6deab9ced3f92c` |
+| [上腕の操作 19.3秒](https://raw.githubusercontent.com/mereep11001zzz-sketch/livs/9d249d70602d31416743160e0f713ab705d87d26/game/p2/evidence/belly53/short.mp4) | 2,538,373 | `a4f910b8bc64ecdb923beb156638590ee26ac1af5d809ea2bb499e55f9e8ef5c` |
+| [全身と保存復元](https://raw.githubusercontent.com/mereep11001zzz-sketch/livs/9d249d70602d31416743160e0f713ab705d87d26/game/p2/evidence/belly53/P2.53d.mp4) | 4,707,263 | `f49d82005287eddb91ea2e6e452cb3fa2869455df090e078fefe77e37a2dfb96` |
+| [7条件の把持と層比較](https://raw.githubusercontent.com/mereep11001zzz-sketch/livs/9d249d70602d31416743160e0f713ab705d87d26/game/p2/evidence/belly53/flexor.mp4) | 12,654,474 | `c552576c1a41a07abe2625dfb7a904bdb25e31f3fb60ff03f60773d431e5a5b1` |
+
+### 以下はP2.52dの記録
 
 [Win64 ZIP](https://raw.githubusercontent.com/mereep11001zzz-sketch/livs/cdc07c47692104d563afdde760db720397235d51/game/p2/dist/LIVS-P2.52d-Win64.zip)　[操作動画 9.6秒](https://raw.githubusercontent.com/mereep11001zzz-sketch/livs/cdc07c47692104d563afdde760db720397235d51/game/p2/evidence/lower52/short.mp4)　[試遊とキー](#試遊)　[判定](#判定)　[編集原本](master/Hair.blend)　[資料と再現手順](lower/README.md)
 
@@ -547,7 +569,7 @@ Windowsの自動操作で、両者の歩行・しゃがみ、腕と手、瞬き�
 
 ## 試遊
 
-ZIP内の全5ファイルを新規フォルダーへ展開し、`LIVS.exe` を起動。右上寄りの `P2.52d` を確認する。Dの常設版は維持する。Godotエディターは不要。パネルはキーの案内。
+ZIP内の全5ファイルを新規フォルダーへ展開し、`LIVS.exe` を起動。右上寄りの `P2.53d` を確認する。Dの常設版は維持する。Godotエディターは不要。パネルはキーの案内。
 
 | 操作 | キー |
 |---|---|
@@ -574,12 +596,12 @@ ZIP内の全5ファイルを新規フォルダーへ展開し、`LIVS.exe` を�
 |---|---|---|
 | 01 成人基準 | 未達 | [体幹と頭頸部の骨と外皮の交差](evidence/cranial50/axial.csv)を修正。[骨盤と大腿の付着](pelvis/README.md)を修正。[大腿の筋と支持層](thigh/README.md)を更新。同一の正投影・姿勢・光で双方の全身と寄りを確認。内部は[骨格](evidence/views/bone-angle.jpg)・[筋束](evidence/views/muscle-angle.jpg)・[支持](evidence/views/support-angle.jpg)の代理形状。全身の組織の厚みと付着から連続皮膚を生成する因果関係は未完成。外皮は複合体型の588姿勢で再検査。動作全区間は未検証 |
 | 02 個体差 | 未達 | 単独・中間・複合・別の組合せを実行。下表の対応範囲に限る。境界全域の検査と年齢別原本は不足 |
-| 03 動作・接触 | 未達 | [頭部と軸椎の回旋・下顎の追従](evidence/cranial50/contact.csv)を再検査。[股関節の屈曲](hip/README.md)を補正。境界での折れが残る。左右の上腕の90度挙上と[脇の伸縮](shoulder/README.md)を測定。P2.25で[左肘の3本の骨端](joint/README.md)を連続検査。 [解放のカメラ](framing/README.md)を修正。[手首・肘の角度と体表](elbow/README.md)、両側接触・運搬・解放を近景と軽量で検査。P2.23の近景で低摩擦と到達不足を確認。[支持足と体幹](gait/README.md)を再検査。[手の関節](digits/README.md)を再検査。[足の内部と接地](foot/README.md)を測定。[足指の屈伸・踵上げ](toes/README.md)を確認。[膝蓋骨と外皮の交差](knee/README.md)を修正。[歩行中の膝裏](flex/README.md)の伸縮は改善。[膝の隣接面](flex/creases.md)の90度超は解消。[親指の原本を調整](axis/README.md)。全動作の貫通検査と自然さは未達 |
-| 04 保存 | 合格（試験範囲） | [体型・顔・髪・視点](evidence/lower52/full-saved.json)を[別PIDで復元](evidence/lower52/restore-result.json)。把持・瞬き・一時ポーズは保存せず安静復帰。不正な髪番号・身長を拒否して正常ファイルを維持 |
+| 03 動作・接触 | 未達 | [上腕筋と上腕骨の交差が2件](evidence/belly53/geometry.csv)。[頭部と軸椎の回旋・下顎の追従](evidence/cranial50/contact.csv)を再検査。[股関節の屈曲](hip/README.md)を補正。境界での折れが残る。左右の上腕の90度挙上と[脇の伸縮](shoulder/README.md)を測定。P2.25で[左肘の3本の骨端](joint/README.md)を連続検査。 [解放のカメラ](framing/README.md)を修正。[手首・肘の角度と体表](elbow/README.md)、両側接触・運搬・解放を近景と軽量で検査。P2.23の近景で低摩擦と到達不足を確認。[支持足と体幹](gait/README.md)を再検査。[手の関節](digits/README.md)を再検査。[足の内部と接地](foot/README.md)を測定。[足指の屈伸・踵上げ](toes/README.md)を確認。[膝蓋骨と外皮の交差](knee/README.md)を修正。[歩行中の膝裏](flex/README.md)の伸縮は改善。[膝の隣接面](flex/creases.md)の90度超は解消。[親指の原本を調整](axis/README.md)。全動作の貫通検査と自然さは未達 |
+| 04 保存 | 合格（試験範囲） | [体型・顔・髪・視点](evidence/belly53/full-saved.json)を[別PIDで復元](evidence/belly53/restore-result.json)。把持・瞬き・一時ポーズは保存せず安静復帰。不正な髪番号・身長を拒否して正常ファイルを維持 |
 | 05 頭髪 | 未達 | [実機2,304件](evidence/lower52/drape.csv)と[再構成3,456件](lower/README.md)で固定区間外の皮膚交差0、隣接面90度超0。[4方式](evidence/lower52/optics.csv)と[艶・密度](evidence/lower52/paired.csv)を比較。生え際とつむじ、毛先の浮きと自然なまとまりは未達 |
-| 06 軽量版 | 未達 | 初回切替は軽量へ23.974 ms、標準へ31.572 ms。実機の速度・メモリ予算は測定範囲で合格。近遠の実指と足裏も検査。毛先と見かけの密度が近遠で異なる。全個体の識別性と遠景の輪郭は未達 |
+| 06 軽量版 | 未達 | 初回切替は軽量へ23.934 ms、標準へ29.740 ms。実機の速度・メモリ予算は測定範囲で合格。近遠の実指と足裏も検査。毛先と見かけの密度が近遠で異なる。全個体の識別性と遠景の輪郭は未達 |
 
-[P2.52dの実測](evidence/lower52/audit.log)は Core i9-10850K、GeForce RTX 2070 SUPER、1152×648。Windowsで従来の18条件に初回切替の2条件を加えた計20条件を比較。[仮予算](PROTOCOL.md)の範囲内。画面外の個体も動作させたまま計測した。本人の試遊は未検証。
+[P2.53dの実測](evidence/belly53/audit.log)は Core i9-10850K、GeForce RTX 2070 SUPER、1152×648。Windowsで従来の18条件に初回切替の2条件を加えた計20条件を比較。[仮予算](PROTOCOL.md)の範囲内。画面外の個体も動作させたまま計測した。本人の試遊は未検証。
 
 | 測定項目 | P2.38a | P2.39 | P2.40 | P2.41 | P2.42 | P2.43 | P2.44 | P2.45 | P2.46 | P2.47 | P2.48a | P2.50f |
 |---|---:|---:|---:|---:|---:| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -603,7 +625,7 @@ P2.39から足裏の計算経路を短くした。P2.40の膝の追加補正は�
 | H01 未達 | [成長比率](evidence/views/growth.jpg)と[歩行](evidence/views/growth-walk.jpg)、[加齢と姿勢](evidence/views/older.jpg) | 計測モデルは別の体節長、頭蓋、顎と骨支点を使用。子どもの解剖学的な専用造形、加齢の組織差は未完成 |
 | H02 未達 | [骨盤と付着](evidence/pelvis47/hip-edited.jpg)・[頭・首・胸郭・胴・骨盤・上腕・前腕・大腿・下腿](measure/README.md)を全高と分けて変更 | 長さの交換、支点追従、到達拒否を確認。[大腿・下腿と膝の追従](evidence/crease40/edge.csv)も実測。全高の変更は鉛直方向の倍率。極端な比率での筋付着や自然な可動域は未検証 |
 | H03 未達 | [肩幅](evidence/measure21/seg-Shoulders-high.jpg)、頭蓋・骨盤・胸郭の幅と前後径、[手首](evidence/measure21/seg-Wrist-high.jpg)と[足首](evidence/measure21/seg-Ankle-high.jpg)の周長 | 肩と股関節を左右へ移動して四肢の長さを保持。太さの変更で指先・足先を維持。周囲組織の厚みと複合時の限界を要検査 |
-| H04 未達 | [内転筋と大腿直筋](pelvis/README.md)・[四頭筋と皮膚の連動](thigh/README.md)・[肩の筋の経路](shoulder/README.md)・[上腕と前腕の4項目](arm/README.md)・[複合](evidence/views/muscular.jpg)・[筋束](evidence/views/trained-muscle.jpg) | 他個体の入力・外皮差分は不変。筋力に連動しない。個々の筋端と皮膚の連動は部分的 |
+| H04 未達 | [左上腕の筋腹と皮膚の連動](contraction/README.md)・[内転筋と大腿直筋](pelvis/README.md)・[四頭筋と皮膚の連動](thigh/README.md)・[肩の筋の経路](shoulder/README.md)・[上腕と前腕の4項目](arm/README.md)・[複合](evidence/views/muscular.jpg)・[筋束](evidence/views/trained-muscle.jpg) | 他個体の入力・外皮差分は不変。筋力に連動しない。個々の筋端と皮膚の連動は部分的 |
 | H05 未達 | [大腿の支持層](evidence/thigh46/full-transfer.jpg)・[脂肪](evidence/body16/Fat-4.jpg)・[筋量に加算](evidence/views/muscle-fat.jpg)・[配分変更](evidence/body16/Distribution-4.jpg) | 腹・[上腕](evidence/body16/ArmShare-4.jpg)・大腿の安静時の移し替えで体積差を保存。全身の組織厚、骨格入力や運動との組合せは不足 |
 | H06 未達 | [胸郭・胸筋・乳房と腹部の10項目](thorax/README.md)、[断面の実測](thorax/sections.csv) | 2,130件の静止検査と88姿勢の挙上で選定部位の交差0。支持層の幅と位置は少し連動。実際の組織厚、全動作の検証は不足 |
 | H07 未達 | [環椎・顎・口腔内壁](cranial/README.md)と[頭蓋](evidence/views/Skull.jpg)、[頬](evidence/views/Cheek.jpg)、[顎](evidence/views/shape-Jaw.jpg)、[耳](evidence/views/shape-Ear.jpg)、[まぶた](evidence/views/Lid.jpg)、[眉](evidence/views/Brow.jpg)、[鼻](evidence/views/Nose.jpg)、[口](evidence/views/Lip.jpg) | 表情中も入力を維持。顔の変更は順次加算。[眉の形と位置](evidence/face14/h1726.jpg)を外皮から再計算。[まぶたと顎](face/README.md)を別操作。目の配置と横顔の自然さ、目の周囲の厚みに課題。最大幅の[表示余白](evidence/body16/ears.jpg)を修正 |

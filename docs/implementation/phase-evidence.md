@@ -2,6 +2,8 @@
 
 P2の各資料で確認した範囲、利用条件と検査への対応は[資料台帳](../../game/p2/PROTOCOL.md)で管理する。
 
+[P2.53dの試遊版と判定](../../game/p2/README.md)で[上腕の筋、支持、皮膚](../../game/p2/contraction/README.md)を連動。[実機28系列](../../game/p2/evidence/belly53/audit.log)に上腕筋と上腕骨の交差が2件残る。[再取得した記録](../../game/p2/evidence/belly53/retrieval.log)も参照。P2未達。
+
 [P2.52dの試遊版・判定](../../game/p2/README.md)は前回の長髪の耳下に残った隙間を再検査。[変更箇所と失敗例](../../game/p2/lower/README.md)、[姿勢を揃えた毛先の測定](../../game/p2/evidence/lower52/tips.csv)、[実機の監査](../../game/p2/evidence/lower52/audit.log)、[固定版の再取得](../../game/p2/evidence/lower52/retrieval.log)を保存。P2未完了。
 
 [P2.51dの試遊版と判定](../../game/p2/README.md)では[耳にかかる長髪とカール](../../game/p2/temple/README.md)の曲線を調整。P2.50fとの[同じ画角の比較](../../game/p2/evidence/temple51/mask.csv)、[D試験先の更新・保存・性能・動作](../../game/p2/evidence/temple51/audit.log)、[固定版の再取得](../../game/p2/evidence/temple51/retrieval.log)を追加。耳下の開きが長髪で悪化し、頭髪とP2全体は未達。
