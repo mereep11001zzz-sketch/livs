@@ -50,9 +50,17 @@ func world_input(direction: Vector2) -> Vector2:
 	return direction.limit_length().rotated(-yaw)
 
 
-func frame(origin: Vector3, change := false) -> void:
+func frame(origin: Vector3, change := false, waiting: Vector3 = Vector3.INF) -> void:
 	var target := origin + Vector3.UP * remap(distance, ZOOM_MIN, ZOOM_MAX, 1.14, 0.86)
 	var boom := Vector3(sin(yaw) * cos(pitch), sin(pitch), cos(yaw) * cos(pitch))
+	# Let a returning player see the waiting Liv before the reunion message.
+	# The shoulder framing falls away under manual zoom. It never turns input.
+	var grouping := 0.0
+	if waiting.is_finite():
+		var offset := waiting-origin
+		offset.y = 0.0
+		grouping = (1.0-smoothstep(2.4,5.2,offset.length())) * smoothstep(2.7,4.2,distance)
+		target += 0.15 * grouping * offset
 	var space := _camera.get_world_3d().direct_space_state
 	var across := Vector3(boom.z, 0.0, -boom.x).normalized()
 	var safe := distance
@@ -72,7 +80,7 @@ func frame(origin: Vector3, change := false) -> void:
 	# Near walls, look down over the active Liv, without losing the ground.
 	var tight := smoothstep(0.0, minf(distance, 3.43), distance - _arm)
 	eye.y += tight * 2.30
-	_camera.fov = lerpf(39.0, 55.0, tight)
+	_camera.fov = lerpf(39.0+6.4*grouping, 55.0, tight)
 	_camera.global_position = eye
 	_camera.look_at(target, Vector3.UP)
 

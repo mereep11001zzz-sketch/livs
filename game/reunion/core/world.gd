@@ -139,6 +139,9 @@ func end_step(positions: Dictionary, blocked: Dictionary = {}, grounded: Diction
 		_record("depart", other, active)
 	elif a.plan == "walking" and position(other).distance_to(destination(other)) <= ARRIVAL_M:
 		a.plan = "arrived"
+		# Both ends of the same errand finish facing into the lane.
+		# Facing is a saved part of the resident, independent of the camera.
+		a.yaw = _yaw(atan2(-_lane(other), 4.40))
 		_record("arrive", other, active)
 	error = ""
 	return true

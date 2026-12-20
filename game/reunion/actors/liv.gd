@@ -9,9 +9,14 @@ var liv_id: String
 var rig: Skeleton3D
 var motion
 var ready_to_play := false
+var _eyelids := []
+var _blink_in := 0.0
+var _blink_delay := RandomNumberGenerator.new()
 
 func setup(id: String) -> void:
 	liv_id = id
+	_blink_in = 1.62 if id == "M01" else 2.51
+	_blink_delay.seed = 8137 + id.hash()
 	var file := "res://assets/" + id + ".glb"
 	if id not in ["M01", "F01"] or not ResourceLoader.exists(file):
 		_fail("Missing resident " + id)
@@ -28,6 +33,13 @@ func setup(id: String) -> void:
 		var part := node as MeshInstance3D
 		var label := String(part.name)
 		layers[label] = true
+		if label == "Body" or label.begins_with("Lash"):
+			var half_open := part.find_blend_shape_by_name("HalfLid")
+			var closed := part.find_blend_shape_by_name("Blink")
+			if half_open < 0 or closed < 0:
+				_fail("Missing eyelid deformation on " + id + "/" + label)
+				return
+			_eyelids.append([part, half_open, closed])
 		part.lod_bias = 32.0
 		part.extra_cull_margin = 0.8
 		if label.begins_with("Under"):
@@ -55,6 +67,24 @@ func setup(id: String) -> void:
 		return
 	motion.landed.connect(_on_step)
 	print("LIVS_ACTOR ", id, " ", rig.get_bone_count(), " bones, parts ", layers.keys())
+
+# Expression time is visual only. It cannot schedule an errand, modify
+# movement or advance the saved clock while the title screen is open.
+func _physics_process(delta: float) -> void:
+	if not ready_to_play:
+		return
+	_blink_in -= delta
+	if _blink_in > 0.0:
+		return
+	var t := -_blink_in
+	var weight := smoothstep(0.0, 0.080, t) * (1.0 - smoothstep(0.11, 0.244, t))
+	for item in _eyelids:
+		var mesh: MeshInstance3D = item[0]
+		mesh.set_blend_shape_value(item[1], minf(weight / 0.52, (1.0 - weight) / 0.48))
+		mesh.set_blend_shape_value(item[2], maxf(0.0, (weight - 0.52) / 0.48))
+	if t >= 0.244:
+		_blink_in = _blink_delay.randf_range(2.95, 5.2)
+
 
 func _shade(mat: StandardMaterial3D, label: String) -> Material:
 	var shader := ShaderMaterial.new()

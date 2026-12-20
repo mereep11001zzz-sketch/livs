@@ -143,11 +143,11 @@ func _menu() -> void:
 	if _game.store.was_loaded:
 		var summary := "記録を復元しました    " + clock_text(_game.world.tick)
 		_text(Vector2(640,122), summary, 20, IVORY, _bold, true, true)
-		_button("M01", Rect2(269,579,216,62), "1", "男性", "M01")
-		_button("resume", Rect2(504,579,272,62), "Enter", "続きから", _game.world.active)
-		_button("F01", Rect2(795,579,216,62), "2", "女性", "F01")
+		_button("M01", Rect2(269,610,216,56), "1", "男性", "M01")
+		_button("resume", Rect2(504,610,272,56), "Enter", "続きから", _game.world.active)
+		_button("F01", Rect2(795,610,216,56), "2", "女性", "F01")
 		var count: int = _game.world.events.size()
-		_text(Vector2(640,684), "H   履歴を見る  ·  %s 件　　　　Esc   終了" % count,
+		_text(Vector2(640,697), "H   履歴を見る  ·  %s 件　　　　Esc   終了" % count,
 			15, IVORY, _sans, true, true)
 	else:
 		_text(Vector2(640,121), "角を曲がって、また会う", 21, IVORY, _serif, true, true)

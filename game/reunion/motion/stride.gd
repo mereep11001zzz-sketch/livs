@@ -88,6 +88,14 @@ var _course := FWD
 var _last_plant := -10.0
 var _first_stride := false
 var _pivot_exit := false
+# A direct reversal can go either way around the loaded foot. Choose the
+# free foot's side for the half turn, while the physics root keeps its course.
+var _reversal := 0.
+var _reversal_heading := 0.
+var _reversal_direction := 0.
+var _reversal_origin := 0.
+var _extra_yaw := 0.
+var _tightness := 0.
 var _step_around := 0.
 var _arc_inside := Vector3.ZERO
 var _arc_exit := Vector3.ZERO
@@ -172,13 +180,15 @@ func _begin(direction: Vector3, speed: float, first: bool) -> void:
 	var aim_forward := step_m * (0.36 if _turning and first else 0.46)
 	var ahead := Basis(UP,turn_yaw)
 	if _step_around > .30:
-		step_span=speed*.16
+		step_span=speed*(.16-.039*_tightness)
 		aim_forward=.105
 	elif _step_around > .09:
 		step_span=speed*.235
 		aim_forward=.17
 	moving_leg.aim_yaw = turn_yaw
 	moving_leg.aim = _pos + ahead * Vector3(moving_leg.sign_x*(lane + (.051 if _turning and first else 0.0)),0,step_span + aim_forward)
+	if _reversal > .24:
+		moving_leg.aim = _pos + ahead*Vector3(moving_leg.sign_x*.179,0,step_span-.123)
 
 
 func _walk(dt: float, movement: Vector3) -> void:
@@ -186,7 +196,7 @@ func _walk(dt: float, movement: Vector3) -> void:
 	var direction := movement.normalized()
 	var origin := _pos
 	if state == IDLE or state == STOP:
-		if state == IDLE:
+		if state == IDLE or (legs[0].planted and legs[1].planted):
 			swing = 0 if direction.dot(rig.global_basis.x) >= 0.0 else 1
 		else:
 			swing = 0 if legs[0].spot.distance_to(_pos) > legs[1].spot.distance_to(_pos) else 1
@@ -211,15 +221,39 @@ func _walk(dt: float, movement: Vector3) -> void:
 		var soon: Leg = legs[swing]
 		var old_x := UP.cross(previous).normalized()
 		var new_x := UP.cross(direction).normalized()
+		var small_turn := smoothstep(.06,.66,previous.dot(direction))
+		_tightness = smoothstep(.13,.68,-previous.dot(direction)) if previous.dot(direction)>-.99 else 0.
 		var stance_side := (pivot.spot-_pos).dot(new_x)*pivot.sign_x
-		if stance_side < .025 and soon.sign_x*direction.dot(old_x)<0:
+		if previous.dot(direction) < -.99998 and _front.dot(previous) > .99:
+			# A short first placement and a shorter transfer avoid switching
+			# pressure while the feet overlap in the body's turning frame.
+			_reversal = .50
+			_reversal_direction = soon.sign_x
+			_reversal_origin = atan2(previous.x,previous.z)
 			_step_around = .56
-			step_span = speed * .163
+			var incoming := (pivot.spot-_pos+movement).dot(previous)
+			step_span = speed*clampf(.194-.25*incoming,.135,.232)
+			var margin := clampf(.226+incoming*.08,.195,.25)
+			soon.aim = _pos - movement + direction*(step_span+margin) + new_x*soon.sign_x*.112
+			soon.aim_yaw = _reversal_origin + _reversal_direction*2.060
+			_arc_inside = previous*(incoming*.65)
+			_arc_exit = previous*(incoming*.21)
+		elif stance_side < step_m*.19 and soon.sign_x*direction.dot(old_x)<0:
+			_step_around = .56
+			step_span = speed * (.163-.029*_tightness)
 			var angle_gap := previous.signed_angle_to(direction,UP)
-			soon.aim = pivot.spot + old_x * soon.sign_x*.117 + previous*.198
-			soon.aim_yaw = atan2(previous.x,previous.z)+angle_gap*.49
-			_arc_inside = previous*.188-direction*.152
-			_arc_exit = previous*.145-direction*.132
+			var age := (pivot.spot-_pos).dot(previous)
+			soon.aim = pivot.spot + old_x*soon.sign_x*(.117+.026*smoothstep(.206,.292,age)+.021*_tightness) + previous*(.198-.043*_tightness)
+			soon.aim_yaw = atan2(previous.x,previous.z)+angle_gap*(.39-.12*_tightness)
+			var beyond := clampf(.085+age*.70,.023,.302)
+			_arc_inside = previous*beyond-direction*(.166-.061*_tightness)
+			_arc_exit = previous*(beyond*(.62+.19*_tightness))-direction*(.147+.038*_tightness)
+		elif stance_side < -.087 + .108*small_turn and soon.sign_x*direction.dot(old_x)>0:
+			_step_around = .56
+			step_span = speed*.148
+			soon.aim = _pos - movement + direction*(step_span+.113) + new_x*soon.sign_x*(lane+.056)
+			_arc_inside = previous*(stance_side*.52)-direction*.105 + new_x*soon.sign_x*.106*small_turn
+			_arc_exit = previous*(stance_side*.27)-direction*.041
 		beat = carried_beat
 		state = START
 	var dist := movement.length()
@@ -240,7 +274,10 @@ func _walk(dt: float, movement: Vector3) -> void:
 		a.aim_yaw = atan2(direction.x, direction.z)
 		a.aim = _pos + Basis(UP, a.aim_yaw) * Vector3(a.sign_x * lane,0,(1.0-u)*step_span+step_m*0.458)
 	a.spot = a.source.lerp(a.aim,t)
-	a.yaw = lerp_angle(a.from_yaw, a.aim_yaw, t)
+	var arc := wrapf(a.aim_yaw-a.from_yaw,-PI,PI)
+	if absf(arc)>PI-.001:
+		arc = signf(wrapf(_yaw-a.from_yaw,-PI,PI))*PI
+	a.yaw = a.from_yaw + arc*t
 	a.lift = a.from_lift*(1.0-t) + maxf(0.0,a.span*(0.038 if _first_stride else 0.057)-.66*a.from_lift) * pow(maxf(0,reach),1.3)
 	var release_pitch := a.from_pitch
 	if not _first_stride:
@@ -339,6 +376,7 @@ func _prepare_foot(l: Leg) -> void:
 	# During an abrupt pivot, protect the knees from crossing the midline.
 	if not l.planted:
 		var free := smoothstep(.002,.018,l.lift)
+		r = lerpf(r,clampf(r,-.78,.78),free)
 		var flare := .051*smoothstep(.24,.86,absf(r))
 		if _step_around > 0.:
 			var anchor: Leg = legs[1-swing]
@@ -375,10 +413,13 @@ func _armature(dt: float) -> void:
 	if _step_around > 0.:
 		_step_around = maxf(0., _step_around-dt)
 		var t := .56-_step_around
-		var lag := _arc_inside*smoothstep(0.,.17,t)
+		t += .27*_tightness*minf(t,.337)*(1.-smoothstep(.337,.545,t))
+		var lag := _arc_inside*smoothstep(-.032,.17,t)
 		lag = lag.lerp(_arc_exit,smoothstep(.17,.32,t))
 		lag *= 1.-smoothstep(.32,.56,t)
 		pivot += _to_local*lag
+	else:
+		_tightness = 0.
 	var target_y := _hips.y - drive*(.010+.034*beat*beat) - .0013*idle - .00082*breath
 	var max_y := _hips.y + 0.002
 	for l in legs:
@@ -408,7 +449,7 @@ func _armature(dt: float) -> void:
 		var wave := rotation*s
 		var flex := (.155 + .090*wave) * drive
 		var base := -wave*.281 + .045*drive + .007*breath
-		var roll := s*(.026*drive + .018*absf(wave))
+		var roll := s*(.026*drive + .018*absf(wave) + (.081+.036*_tightness)*smoothstep(.149,.303,s*(l.target.x-_tightness*pivot.x)))
 		var arms := Basis(UP,-rotation*.067)*Basis(FWD,roll)
 		_orient(arm, arms*Basis(RIGHT,base))
 		_orient(elbow, arms*Basis(RIGHT,base-flex))
@@ -445,4 +486,21 @@ func advance(dt: float, travel: Vector3, facing: Vector3, grounded: bool) -> voi
 		_walk(dt,flat)
 	else:
 		_settle(dt)
+	if _reversal > 0. and _course.dot(Basis(UP,_reversal_origin).z) > -.999:
+		_reversal = 0.
+	if _reversal > 0.:
+		_reversal = maxf(0.,_reversal-dt)
+		_reversal_heading = _reversal_origin + _reversal_direction*(.5-_reversal)*TAU
+		_extra_yaw = wrapf(_reversal_heading-_yaw,-PI,PI)
+	elif absf(_extra_yaw) > .000001:
+		_reversal_heading = rotate_toward(_reversal_heading,_yaw,TAU*dt)
+		_extra_yaw = wrapf(_reversal_heading-_yaw,-PI,PI)
+	if absf(_extra_yaw) > .000001:
+		_yaw = _reversal_heading
+		_front = Basis(UP,_yaw).z
+		_to_local = Basis(UP,-_yaw)
 	_armature(dt)
+	if absf(_extra_yaw) > .000001:
+		var turn := Basis(UP,_extra_yaw)
+		rig.set_bone_pose_position(idx.Hips, turn*rig.get_bone_pose_position(idx.Hips))
+		rig.set_bone_pose_rotation(idx.Hips,turn.get_rotation_quaternion()*rig.get_bone_pose_rotation(idx.Hips))

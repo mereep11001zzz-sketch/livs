@@ -29,6 +29,7 @@ var started := false
 var dummy := false
 var startup_time := 0
 var step_number := 0
+var last_command := Vector2.ZERO
 
 var _options := {}
 var _driver
@@ -51,8 +52,8 @@ func _ready() -> void:
 		return
 	var test: String = _options.get("test", "")
 	var mode: String = _options.get("director", "")
-	if (not test.is_empty() or not mode.is_empty()) and store.directory == Store.NORMAL:
-		_abort("QA and capture both require a separate --slot")
+	if (not test.is_empty() or not mode.is_empty() or _options.has("dummy")) and store.directory == Store.NORMAL:
+		_abort("QA, proxy and capture modes require a separate --slot")
 		return
 	store.load_into(world)
 	sound = store.sound
@@ -90,7 +91,7 @@ func _ready() -> void:
 	elif store.recovered:
 		hud.toast("直前のバックアップから復元しました", 360)
 	if store.was_loaded:
-		orbit.frame(bodies[world.active].position, true)
+		_follow(true)
 	else:
 		orbit.title()
 	metrics.bind(get_viewport())
@@ -255,10 +256,10 @@ func _physics_process(delta: float) -> void:
 		return
 	if started:
 		_advance(delta, _input_motion if _manual_drive else _read_direction(delta))
-		orbit.frame(bodies[world.active].position, _changed)
+		_follow(_changed)
 		_changed = false
 	elif store.was_loaded and step_number < 2:
-		orbit.frame(bodies[world.active].position, true)
+		_follow(true)
 	_manual_drive = false
 	if _driver:
 		_driver.after_step(step_number)
@@ -268,7 +269,15 @@ func _physics_process(delta: float) -> void:
 	step_number += 1
 
 
+func _follow(change: bool) -> void:
+	var waiting := Vector3.INF
+	if world.livs[world.peer()].plan == "arrived":
+		waiting = bodies[world.peer()].position
+	orbit.frame(bodies[world.active].position, change, waiting)
+
+
 func _advance(delta: float, direction: Vector2) -> void:
+	last_command = direction
 	var start := Time.get_ticks_usec()
 	var intent := world.begin_step(direction)
 	var pre_contact := Time.get_ticks_usec()

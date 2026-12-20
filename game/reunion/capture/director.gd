@@ -11,11 +11,16 @@ var last_move: Key = KEY_NONE
 var snapshots := []
 var frames := []
 var keylog := []
+var observations := []
 var initial := {}
+var selected_start := {}
+var commands := ""
 var counter := 0
 var shots := false
 var done := false
 var matrices := {}
+var pose_files := {}
+var bone_order := {}
 var directions := [KEY_D,KEY_A,KEY_W,KEY_S]
 
 
@@ -47,6 +52,16 @@ func setup(host, mode: String) -> void:
 			var i := rig.find_bone(label)
 			bind[label] = [i,rig.get_bone_global_rest(i).affine_inverse()]
 		matrices[who] = bind
+		if "--poses" in OS.get_cmdline_user_args():
+			var path: String = game.store.directory.path_join(name+"-"+who+".f32")
+			var stream := FileAccess.open(path, FileAccess.WRITE)
+			if not stream:
+				_fail("Could not open isolated pose recording")
+				return
+			pose_files[who] = stream
+			bone_order[who] = []
+			for index in rig.get_bone_count():
+				bone_order[who].append(String(rig.get_bone_name(index)))
 	if mode.begins_with("walk-") or mode.begins_with("portrait-"):
 		game.select_liv(id)
 		game.hud.visible = false
@@ -98,11 +113,12 @@ func before_step(tick: int) -> void:
 			514: _move(KEY_NONE)
 			612: _finish()
 	elif name.begins_with("portrait-"):
-		if tick == 84:
+		if tick == 208:
 			_finish()
 	elif name.begins_with("ui-meet-"):
 		if tick == start_at:
 			_tap(KEY_1 if id == "M01" else KEY_2)
+			selected_start = game.world.snapshot()
 		if tick < start_at:
 			return
 		var w: int = game.world.tick
@@ -146,25 +162,23 @@ func before_step(tick: int) -> void:
 
 func _walking_view(tick: int) -> void:
 	var p: Vector3 = game.bodies[id].position
-	var s := 1.0 if id == "M01" else -1.0
 	var trunk := 0.93 if id == "M01" else 0.86
 	if tick < 184:
-		game.set_view(p+Vector3(1.95*s,1.24,-3.13),p+Vector3(0,trunk,0),34.2)
+		game.set_view(p+Vector3(-1.49,1.24,-3.39),p+Vector3(0,trunk,0),34.2)
 	elif tick < 382:
-		game.set_view(p+Vector3(2.14*s,0.45,0),p+Vector3(0,0.41,0.03),29.8)
+		game.set_view(p+Vector3(-1.47,0.45,0),p+Vector3(0,0.41,0.03),42.0)
 	else:
-		game.set_view(p+Vector3(3.20,1.02,-1.85),p+Vector3(0.02,trunk,0),34.5)
+		game.set_view(p+Vector3(-1.49,1.13,-2.45),p+Vector3(0.02,trunk,0),44.0)
 
 
 func _portrait(tick: int) -> void:
 	var p: Vector3 = game.bodies[id].position
 	var yaw: float = game.actors[id].rotation.y
-	var angle := 0.0 if tick < 34 else (0.62 if tick < 62 else PI)
-	var close := tick < 62
-	var y := (1.669 if id == "M01" else 1.531) if close else .93
+	var angle := 0.0 if tick < 64 else (deg_to_rad(42.0) if tick < 116 else (PI * 0.5 if tick < 172 else PI))
+	var y := 1.669 if id == "M01" else 1.531
 	var aim := p+Vector3(0,y,0)
 	var offset := Vector3(sin(angle+yaw),.025,cos(angle+yaw))
-	game.set_view(aim+offset*(1.13 if close else 3.80),aim,26.3 if close else 34.0)
+	game.set_view(aim+offset*1.13,aim,26.3)
 
 
 func _pose(who: String) -> Dictionary:
@@ -188,9 +202,28 @@ func _vec(p: Vector3) -> Array:
 	return [p.x,p.y,p.z]
 
 
+# One row-major 3x4 world transform per bone per physics tick.
+# This optional stream allows a numerical comparison to the independent
+# triangle audit, without depending on what the camera can see.
+func _write_poses() -> void:
+	for who in pose_files:
+		var rig: Skeleton3D = game.actors[who].rig
+		var palette := PackedFloat32Array()
+		var parent := rig.global_transform
+		for i in rig.get_bone_count():
+			var x := parent * rig.get_bone_global_pose(i)
+			var b := x.basis
+			var p := x.origin
+			palette.append_array(PackedFloat32Array([b.x.x,b.y.x,b.z.x,p.x,
+				b.x.y,b.y.y,b.z.y,p.y, b.x.z,b.y.z,b.z.z,p.z]))
+		pose_files[who].store_buffer(palette.to_byte_array())
+
+
 func after_step(tick: int) -> void:
 	if done:
 		return
+	if not pose_files.is_empty():
+		_write_poses()
 	var snapshot := false
 	if name.begins_with("walk-"):
 		_walking_view(tick)
@@ -198,8 +231,13 @@ func after_step(tick: int) -> void:
 		snapshot = tick in [20,46,57,73,95,111,143,179,195,220,226,232,238,244,250,256,264,300,370,388,410,424,480,517,530,548,570,601]
 	elif name.begins_with("portrait-"):
 		_portrait(tick)
-		snapshot = tick in [22,52,72]
+		snapshot = tick in [22,82,102,105,123,155,191]
 	elif name.begins_with("ui-meet-"):
+		if tick >= start_at:
+			commands += Scenario.token(game.last_command)
+			while observations.size() < game.world.events.size():
+				var event: Dictionary = game.world.events[observations.size()]
+				observations.append({"event":event,"frame":tick,"sight":game.visibility_of(game.world.peer())})
 		snapshot = tick-start_at in [-57,50,170,410,553,657,840,1080,1200,1510,1880,2011,2092,2166]
 	elif name == "ui-reload":
 		snapshot = tick in [19,87,181,287]
@@ -226,9 +264,17 @@ func _finish() -> void:
 	var data := {"build":game.Build.ID,"mode":name,"initial":initial,"frames":frames,
 		"snapshots":snapshots,"keys":keylog,"final":game.world.snapshot(),
 		"metrics":game.metrics.report(),"characters":{}}
+	if name.begins_with("ui-meet-"):
+		data["selected_start"] = selected_start
+		data["commands"] = commands
+		data["observations"] = observations
 	for who in game.actors:
 		data.characters[who] = {"contacts":game.footsteps[who].strikes,
 			"played":game.footsteps[who].played,"distance":game.actors[who].motion.distance_m}
+	if not pose_files.is_empty():
+		data["poses"] = {"ticks":counter, "bones":bone_order,"layout":"float32 LE, tick / bone / row / col, world 3x4"}
+		for who in pose_files:
+			pose_files[who].close()
 	var f := FileAccess.open(game.store.directory.path_join(name+".json"),FileAccess.WRITE)
 	if not f:
 		_fail("Could not save motion log")

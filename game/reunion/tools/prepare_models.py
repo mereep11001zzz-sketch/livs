@@ -9,7 +9,9 @@ def configure(root):
         if not p.is_file():raise SystemExit('Missing private source '+p.name)
         uri='res://assets/'+p.name
         dst='res://.godot/imported/'+p.name+'-'+hashlib.md5(uri.encode()).hexdigest()+'.scn'
-        # Keep topology and normals at walking distance, including the cloth seams.
+        # Preserve the original topology at walking distance. Clothes already carry
+        # the UVs needed for normal maps. Do not request extra tangent generation
+        # on the vertex-painted eyelid shape keys, which have no UV layer.
         opts=f'''[remap]
 
 importer="scene"
@@ -28,7 +30,7 @@ nodes/root_type=""
 nodes/root_name=""
 nodes/apply_root_scale=true
 nodes/root_scale=1.0
-meshes/ensure_tangents=true
+meshes/ensure_tangents=false
 meshes/generate_lods=false
 meshes/create_shadow_meshes=false
 meshes/light_baking=0

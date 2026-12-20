@@ -17,8 +17,16 @@ var sun_direction: Vector3
 
 
 func _ready() -> void:
-	_fixture(Vector3(6, 0.24, 20), Vector3(0, -0.12, 1))
-	_fixture(Vector3(12, 0.24, 6), Vector3(9, -0.12, -6))
+	# Keep the collision floor perfectly planar under the entire enclosed L.
+	# Large finite floor boxes gave occasional 13 mm penetrations near the bend.
+	var ground := StaticBody3D.new()
+	ground.collision_layer = SOLID
+	var ground_shape := CollisionShape3D.new()
+	var plane := WorldBoundaryShape3D.new()
+	plane.plane = Plane(Vector3.UP, 0.0)
+	ground_shape.shape = plane
+	ground.add_child(ground_shape)
+	add_child(ground)
 	_fixture(Vector3(0.60, 1, 20), Vector3(-3, 0.5, 1))
 	_fixture(Vector3(18, 1, 0.60), Vector3(6, 0.5, -9))
 	_fixture(Vector3(0.60, 1, 6), Vector3(15, 0.5, -6))

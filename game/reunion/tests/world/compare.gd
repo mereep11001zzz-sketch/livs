@@ -92,6 +92,14 @@ func check(reference: Dictionary, trace: Dictionary, restored: Dictionary,
 		issues.append("primary save was not restored")
 	if not (trace.get("errors") is Array and trace.errors.is_empty()):
 		issues.append("host errors")
+	var floor_stats = trace.get("contact")
+	if not (floor_stats is Dictionary and floor_stats.get("checks") == Scenario.TOTAL*World.IDS.size()
+			and floor_stats.get("off_floor") == 0 and (floor_stats.get("max_abs_m") is float
+			or floor_stats.get("max_abs_m") is int) and floor_stats.max_abs_m >= 0.0
+			and floor_stats.max_abs_m <= Scenario.FLOOR_TOL):
+		issues.append("incomplete or invalid contact trace")
+	else:
+		max_floor_m = floor_stats.max_abs_m
 	if trace.get("commands") != reference.commands:
 		issues.append("command tape differs")
 	_compare_world(reference.initial, trace.get("initial"), "initial")
@@ -117,7 +125,7 @@ func check(reference: Dictionary, trace: Dictionary, restored: Dictionary,
 		"pass": issues.is_empty(), "issues": issues.duplicate(),
 		"build": trace.get("build"), "start_id": reference.start_id,
 		"dummy": trace.get("dummy"), "same_initial": same_initial,
-		"same_commands": trace.get("commands") == reference.commands,
+		"same_commands": trace.get("commands") == reference.commands, "contact":floor_stats,
 		"max_position_m": max_position_m, "max_event_s": max_event_s,
 		"max_floor_m": max_floor_m, "same_saved_world": equal
 	}

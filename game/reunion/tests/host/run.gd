@@ -17,6 +17,7 @@ var tape := false
 var events := []
 var checkpoint := {}
 var resumed := false
+var contact := {"checks":0, "off_floor":0,"max_abs_m":0.0,"peak_tick":0}
 
 
 func setup(host, test: String) -> void:
@@ -58,7 +59,6 @@ func before_step(tick: int) -> void:
 		return
 	if tape:
 		var direction := Scenario.move_at(game.world.tick, start_id)
-		commands += Scenario.token(direction)
 		game.drive(direction)
 	elif mode == "controls":
 		_input(tick)
@@ -96,13 +96,26 @@ func _resume() -> void:
 	samples = data.samples
 	commands = data.commands
 	events = data.events
+	contact = data.contact
 	checkpoint = game.world.snapshot()
 	resumed = true
 	game.select_liv(start_id)
 
 
 func _sample() -> void:
+	commands += Scenario.token(game.last_command)
 	var world = game.world
+	for id in ["M01","F01"]:
+		var body: CharacterBody3D = game.bodies[id]
+		var err := absf(body.position.y)
+		contact.checks += 1
+		if err > contact.max_abs_m:
+			contact.max_abs_m = err
+			contact.peak_tick = world.tick
+		if not body.is_on_floor() or err > Scenario.FLOOR_TOL:
+			contact.off_floor += 1
+			if contact.off_floor <= 4:
+				_fail("lost floor at tick %s for %s" % [world.tick,id])
 	for index in range(events.size(), world.events.size()):
 		var e: Dictionary = world.events[index]
 		var view: Dictionary = game.visibility_of(world.peer())
@@ -131,7 +144,7 @@ func _sample() -> void:
 		_dump("pause" if pause_here else "trace", {"start_id": start_id,
 			"world": world.snapshot(), "samples": samples,
 			"events": events, "resumed": resumed, "checkpoint": checkpoint,
-			"initial": initial, "commands": commands,
+			"initial": initial, "commands": commands, "contact": contact,
 			"metrics": game.metrics.report(), "errors": errors})
 		_finish()
 

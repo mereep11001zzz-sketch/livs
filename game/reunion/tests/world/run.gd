@@ -58,6 +58,7 @@ func _test_tape(id: String, result: Dictionary) -> void:
 		_check(Compare.canonical(w.snapshot()) == Compare.canonical(sample.world), id + " exact round trip")
 	_check(_at(id, 840).livs[other].moving, id + " peer walking around bend")
 	_check(_at(id, 1080).livs[other].plan == "arrived", id + " peer arrived around bend")
+	_check(final.livs[other].yaw * final.livs[other].x < -0.25, id + " faces the lane on arrival")
 	# Continue from a mid-journey checkpoint with irregular render groupings.
 	var resumed = _at(id, 840)
 	while resumed.tick < Scenario.TOTAL:

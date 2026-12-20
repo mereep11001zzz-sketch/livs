@@ -5,7 +5,7 @@ Coordinates in the report use metres except fields carrying mm or degrees.
 """
 from pathlib import Path
 import numpy as np
-import sys, json, hashlib, argparse, struct
+import json, hashlib, argparse, struct
 
 def sha(p):
     return hashlib.sha256(p.read_bytes()).hexdigest()
