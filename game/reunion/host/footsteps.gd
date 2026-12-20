@@ -13,6 +13,7 @@ var _stream: Array[AudioStreamWAV] = []
 var _source: AudioStreamPlayer3D
 var _rng := RandomNumberGenerator.new()
 var _last := -1
+var _last_sound_ms := -1000
 
 
 static func make_stream(seed_value: int) -> AudioStreamWAV:
@@ -72,6 +73,17 @@ func set_enabled(audible: bool) -> void:
 		_source.stop()
 
 
+# Stop both playing and pending sounds before the scene releases its players.
+# Playback may still be present on the audio thread just after a strike.
+func release_audio() -> bool:
+	enabled = false
+	var pending := _source.playing or Time.get_ticks_msec() - _last_sound_ms < 250
+	_source.stop()
+	_source.stream = null
+	_stream.clear()
+	return pending
+
+
 func _contact(side: String) -> void:
 	if side not in strikes:
 		return
@@ -85,4 +97,5 @@ func _contact(side: String) -> void:
 	_source.stream = _stream[index]
 	_source.volume_db = _rng.randf_range(-11.0,-9.0)
 	_source.play()
+	_last_sound_ms = Time.get_ticks_msec()
 	played += 1

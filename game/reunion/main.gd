@@ -170,9 +170,23 @@ func exit_game() -> void:
 		hud.toast(store.error + "   Esc をもう一度押すと保存せず終了", 600)
 		_exit_without_save = true
 		return
-	_closing = true
 	print("LIVS_EXIT ", Build.ID, " tick=", world.tick, " events=", world.events.size())
-	get_tree().quit()
+	finish_run(0)
+
+
+func finish_run(code: int) -> void:
+	_closing = true
+	var pending := false
+	for player in footsteps.values():
+		if player.release_audio():
+			pending = true
+	if pending:
+		# Only the audio mixer is draining. The world and its save stay frozen.
+		# Real time is needed here because QA can run faster than the audio device.
+		var deadline := Time.get_ticks_msec() + 140
+		while Time.get_ticks_msec() < deadline:
+			await get_tree().process_frame
+	get_tree().quit(code)
 
 
 func _notification(what: int) -> void:

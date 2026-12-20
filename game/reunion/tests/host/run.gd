@@ -17,6 +17,7 @@ var tape := false
 var events := []
 var checkpoint := {}
 var resumed := false
+var exit_moving := false
 var contact := {"checks":0, "off_floor":0,"max_abs_m":0.0,"peak_tick":0}
 
 
@@ -40,6 +41,13 @@ func setup(host, test: String) -> void:
 			return
 		game.select_liv(start_id)
 		initial = game.world.snapshot()
+	elif mode in ["exit-M01", "exit-F01"]:
+		if game.dummy or game.store.was_loaded or DisplayServer.get_name() == "headless":
+			_fail("Title button and live exit need a fresh rendered session with the real actors")
+			_finish()
+			return
+		start_id = mode.get_slice("-",1)
+		exit_moving = true
 	elif mode == "restore":
 		if not game.store.was_loaded:
 			_fail("save did not load")
@@ -60,6 +68,20 @@ func before_step(tick: int) -> void:
 	if tape:
 		var direction := Scenario.move_at(game.world.tick, start_id)
 		game.drive(direction)
+	elif exit_moving:
+		if tick == 10:
+			var click := InputEventMouseButton.new()
+			click.position = Vector2(393 if start_id == "M01" else 887,615)
+			click.button_index = MOUSE_BUTTON_LEFT
+			click.pressed = true
+			Input.parse_input_event(click)
+			Input.flush_buffered_events()
+			click = click.duplicate()
+			click.pressed = false
+			Input.parse_input_event(click)
+			Input.flush_buffered_events()
+		elif tick == 25:
+			_key(KEY_W)
 	elif mode == "controls":
 		_input(tick)
 	elif mode == "views":
@@ -71,6 +93,27 @@ func after_step(tick: int) -> void:
 		return
 	if tape:
 		_sample()
+	elif exit_moving:
+		if tick == 23 and (not game.started or game.world.active != start_id):
+			_fail("Mouse selection did not reach the requested Liv")
+			_finish()
+		elif game.footsteps[start_id].played > 0:
+			var world: Dictionary = game.world.snapshot()
+			if not world.livs[start_id].moving:
+				_fail("Unexpected stop before live exit")
+				_finish()
+				return
+			_dump("exit", {"start_id":start_id, "world":world, "errors":errors})
+			_tap(KEY_ESCAPE)
+			if not game._closing:
+				_fail("Esc did not begin a clean exit")
+				_finish()
+				return
+			_done = true
+			print("LIVS_QA ", mode, " PASS at first strike ",world.tick)
+		elif tick > 120:
+			_fail("No footfall during live exit test")
+			_finish()
 	elif mode == "camera" and tick == 3:
 		_camera_sweep()
 	elif mode == "controls":
@@ -314,4 +357,4 @@ func _fail(message: String) -> void:
 func _finish() -> void:
 	print("LIVS_QA ", mode, " ", "PASS" if errors.is_empty() else "FAIL", " ", game.store.directory)
 	_done = true
-	game.get_tree().quit(0 if errors.is_empty() else 1)
+	game.finish_run(0 if errors.is_empty() else 1)
