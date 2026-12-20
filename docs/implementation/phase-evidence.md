@@ -2,6 +2,8 @@
 
 P2の各資料で確認した範囲、利用条件と検査への対応は[資料台帳](../../game/p2/PROTOCOL.md)で管理する。
 
+[P2.56cの試遊版と判定](../../game/p2/README.md)で[左上腕筋の起始を移動](../../game/p2/contraction/humerus.md)。[実機](../../game/p2/evidence/humerus56/audit.log)で両端の固定を検査。[未達の体積配分](../../game/p2/evidence/humerus56/balance.csv)と[再取得](../../game/p2/evidence/humerus56/retrieval.log)を記録。
+
 [P2.55dの試遊版と判定](../../game/p2/README.md)で[左上腕筋の浅頭と深頭](../../game/p2/contraction/heads.md)を分け、尺骨の異なる面へ固定した。[実機5回](../../game/p2/evidence/heads55/audit.log)、[男女の筋層フレームの再計算](../../game/p2/evidence/heads55/replay.log)、[固定版の再取得](../../game/p2/evidence/heads55/retrieval.log)を記録。尺骨の目印、上腕骨側の起始と右上腕筋は未達。
 
 [P2.54bの試遊版と判定](../../game/p2/README.md)で[左上腕筋の区間ごとの変形](../../game/p2/contraction/loadpath.md)を検査。[実機](../../game/p2/evidence/load54/audit.log)で前版と2,740フレームを照合し、伸長・短縮の極値が縮小。末端長の変化と尺骨への付着面は未達。[固定版の再取得](../../game/p2/evidence/load54/retrieval.log)を記録。
