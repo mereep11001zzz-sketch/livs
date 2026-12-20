@@ -84,9 +84,11 @@ func _light() -> void:
 	light.light_energy = 0.61
 	light.rotation_degrees = Vector3(-51, -18, 0)
 	light.shadow_enabled = true
-	light.shadow_bias = 0.025
-	light.shadow_normal_bias = 0.55
-	light.directional_shadow_max_distance = 32
+	light.shadow_bias = 0.08
+	light.shadow_normal_bias = 0.92
+	light.shadow_opacity = 0.85
+	light.directional_shadow_blend_splits = true
+	light.directional_shadow_max_distance = 25
 	add_child(light)
 	sun_direction = light.global_basis.z
 	var fill := DirectionalLight3D.new()

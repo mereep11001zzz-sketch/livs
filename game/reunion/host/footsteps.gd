@@ -76,7 +76,7 @@ func _contact(side: String) -> void:
 	if side not in strikes:
 		return
 	strikes[side] += 1
-	if not enabled:
+	if not enabled or DisplayServer.get_name() == "headless":
 		return
 	var index := _rng.randi_range(0, VARIANTS-2)
 	if index >= _last:

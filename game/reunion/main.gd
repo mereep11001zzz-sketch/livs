@@ -51,8 +51,8 @@ func _ready() -> void:
 		return
 	var test: String = _options.get("test", "")
 	var mode: String = _options.get("director", "")
-	if not test.is_empty() and store.directory == Store.NORMAL:
-		_abort("--test requires a unique --slot")
+	if (not test.is_empty() or not mode.is_empty()) and store.directory == Store.NORMAL:
+		_abort("QA and capture both require a separate --slot")
 		return
 	store.load_into(world)
 	sound = store.sound

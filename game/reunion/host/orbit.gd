@@ -78,6 +78,6 @@ func frame(origin: Vector3, change := false) -> void:
 
 
 func title() -> void:
-	_camera.fov = 35.5
+	_camera.fov = 36.9
 	_camera.global_position = Vector3(0.0, 1.53, 7.50)
-	_camera.look_at(Vector3(0, 0.95, 2.5), Vector3.UP)
+	_camera.look_at(Vector3(0, 0.90, 2.5), Vector3.UP)
