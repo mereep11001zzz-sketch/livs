@@ -5,9 +5,10 @@ import json,hashlib,math,sys,subprocess,statistics
 from PIL import Image,ImageChops,ImageStat
 if not __debug__:raise RuntimeError('assertions required')
 root=Path(__file__).resolve().parents[1]
-flex='--flex' in sys.argv
-version='P2.39' if flex else 'P2.38a'
-ev=root/'evidence'/('flex39' if flex else 'knee38')
+crease='--crease' in sys.argv
+flex=crease or '--flex' in sys.argv
+version='P2.40' if crease else 'P2.39' if flex else 'P2.38a'
+ev=root/'evidence'/('crease40' if crease else 'flex39' if flex else 'knee38')
 dist=root/'dist'
 def read(p):return json.loads(p.read_bytes())
 def digest(b):return dict(bytes=len(b),sha256=hashlib.sha256(b).hexdigest())
@@ -16,7 +17,7 @@ def get(s):
  assert events[-1]['event']=='escape'
  return events
 m=read(dist/f'LIVS-{version}-Win64.json')
-assert m['source']==('29e3f8610707d13a4b9c0d0789ef2aecaa39d4aa' if flex else '18392eaa7ecb13e39196ca47973dcb7d44944870')
+assert m['source']==('8e00c4dc6efce5761ebc311b17d10024249b652e' if crease else '29e3f8610707d13a4b9c0d0789ef2aecaa39d4aa' if flex else '18392eaa7ecb13e39196ca47973dcb7d44944870')
 for f,r in m['masters'].items():assert digest((root/'master'/f).read_bytes())==r
 p=dist/f'LIVS-{version}-Win64.zip'
 assert digest(p.read_bytes())==m['zip']
@@ -28,9 +29,9 @@ trial=read(root/'knee/trial/full-frame.json')
 assert trial['n']==735 and trial['models'][0]['strain']['knee'][2]<.75
 attempt=read(root/'knee/trial/result.json')
 assert attempt['pck_sha256']==read(root/'knee/trial/LIVS-P2.38-Win64.json')['files']['LIVS.pck']['sha256']!=m['files']['LIVS.pck']['sha256']
-old=read(ev.parent/('knee38' if flex else 'toes37')/'full-result.json')
-prior=read(dist/('LIVS-P2.38a-Win64.json' if flex else 'LIVS-P2.37-Win64.json'))
-assert {k for k in m['baked'] if m['baked'][k]!=prior['baked'][k]}=={'M.bin','F.bin','MX.bin','FX.bin'}
+old=read(ev.parent/('flex39' if crease else 'knee38' if flex else 'toes37')/'full-result.json')
+prior=read(dist/('LIVS-P2.39-Win64.json' if crease else 'LIVS-P2.38a-Win64.json' if flex else 'LIVS-P2.37-Win64.json'))
+assert {k for k in m['baked'] if m['baked'][k]!=prior['baked'][k]}==({'M.bin','MX.bin'} if crease else {'M.bin','F.bin','MX.bin','FX.bin'})
 assert {k for k in m['masters'] if m['masters'][k]!=prior['masters'][k]}==(set() if flex else {'Adults.blend','Forearm.blend'})
 assert old['exe_sha256']==m['files']['LIVS.exe']['sha256']
 assert old['pck_sha256']!=m['files']['LIVS.pck']['sha256']
@@ -190,6 +191,11 @@ for name,total in suites+[('live',2492)]:
  assert min(float(r['cap_vertex_gap'])for r in g)>2
  assert peak(g,'rotation_error')<.0001
  print('Maximum sagittal projection difference in degrees',max(abs(float(r['cap_deg'])-.66*float(r['knee_deg']))for r in g))
+ if crease and name!='live':
+  panel=rows(ev/(name+'-folds.csv'))
+  assert [(r['n'],r['stage'],r['subject'],r['side'])for r in panel]==[(r['n'],r['stage'],r['subject'],r['side'])for r in g]
+  assert all(float(r['peak95'])<=float(r['peak140'])<90 and r['count90']=='0' for r in panel)
+  print('PASS adjacent faces',name,len(panel),peak(panel,'peak140'))
  if name=='combined':
   assert len({r['stage'] for r in g})==12*16
   assert 'sole vertices 667200, maximum error (m) 0.0' in (ev/'combined.log').read_text()
@@ -232,8 +238,31 @@ if flex:
  assert peak(details,'residual_mm')<.001 and peak(details,'panel_error')<.00001
  print('PASS flexion. Min edge, min p05, max p95, max edge',min(float(r['min'])for r in material),min(float(r['p05'])for r in material),peak(material,'p95'),peak(material,'max'))
  print('PASS skin from recorded weights, mm',peak(details,'residual_mm'),'area panel error',peak(details,'panel_error'))
- for sequence in [before,details]:
-  print('OPEN peak dihedral and knees above 90 degrees',peak(sequence,'sharp'),sum(int(d['over90'])>0 for d in sequence))
+ if crease:
+  oldframes=[r for r in map(json.loads,(ev.parent/'flex39/knee-run.jsonl').read_bytes().splitlines())if r['event']=='frame']
+  assert len(oldframes)==len(knees)
+  for prev,now in zip(oldframes,knees):
+   for key in ['stage','config','layer','speed','view_id','span','keys','show_leg']:
+    assert prev[key]==now[key]
+   for pa,pb in zip(prev['knees'],now['knees']):
+    for side in ['left','right','weights']:assert math.dist(pa[side],pb[side])<1e-5
+  prior_angles=rows(ev.parent/'flex39/area.csv')
+  assert sum(int(d['over90'])>0 for d in prior_angles)==614
+  assert len(prior_angles)==len(details) and all(int(d['over90'])==0 and float(d['sharp'])<90 for d in details)
+  for x,y in zip(prior_angles,details):
+   assert all(x[k]==y[k]for k in ('subject','n','side','stage','visible'))
+   if x['subject'][0]=='F':assert x==y
+  print('PASS dihedral. Old/new peak',peak(prior_angles,'sharp'),peak(details,'sharp'))
+  old_edges,new_edges=[rows(ev/file)for file in ('prior-cuts.csv','cuts.csv')]
+  assert len(old_edges)==len(new_edges)==1732
+  assert all(x['missing']=='0' and x['probes']=='41' for x in new_edges+old_edges)
+  for a,b in zip(old_edges,new_edges):
+   assert all(a[k]==b[k] for k in ('frame','stage','body','leg','end'))
+  assert peak(new_edges,'max_px')<peak(old_edges,'max_px')
+  print('PASS section lines. Old/new maximum pixel deviation',peak(old_edges,'max_px'),peak(new_edges,'max_px'))
+ else:
+  for sequence in [before,details]:
+   print('OPEN peak dihedral and knees above 90 degrees',peak(sequence,'sharp'),sum(int(d['over90'])>0 for d in sequence))
 else:
  print('OPEN p05 <= .75 across the sequence',[(r['frame'],r['subject'],r['side'],r['p05'])for r in material if float(r['p05'])<=.75])
  print('OPEN edge min and max',min(float(r['min'])for r in material),peak(material,'max'))

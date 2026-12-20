@@ -2,9 +2,10 @@
 from pathlib import Path
 import shutil,sys,json,itertools,subprocess,hashlib
 root=Path(__file__).resolve().parents[1]
-flex='--flex' in sys.argv
-version='P2.39' if flex else 'P2.38a'
-out=root/'evidence'/('flex39' if flex else 'knee38')
+crease='--crease' in sys.argv
+flex=crease or '--flex' in sys.argv
+version='P2.40' if crease else 'P2.39' if flex else 'P2.38a'
+out=root/'evidence'/('crease40' if crease else 'flex39' if flex else 'knee38')
 runs=Path(sys.argv[1])
 body=runs/'body'
 suites={'knee':body/'knee','foot':runs/'leg/foot','reload':body/'restore','bench':runs/'perf/bench','full':runs/'full','restore':runs/'restore'}
