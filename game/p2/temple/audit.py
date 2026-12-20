@@ -6,8 +6,10 @@ from PIL import Image,ImageChops,ImageStat
 if not __debug__:raise RuntimeError('assertions required')
 root=Path(__file__).resolve().parents[1]
 import csv
-version='P2.51d'
-folder='temple51'
+lower='--lower' in sys.argv
+if lower:sys.argv.remove('--lower')
+version='P2.52d' if lower else 'P2.51d'
+folder='lower52' if lower else 'temple51'
 ev=root/'evidence'/folder
 dist=root/'dist'
 def read(p):return json.loads(p.read_bytes())
@@ -17,7 +19,7 @@ def get(s):
  assert events[-1]['event']=='escape'
  return events
 m=read(dist/f'LIVS-{version}-Win64.json')
-assert m['source']=='fdc22826a3e32940af42871a61f3c67a0cc2c24c'
+assert m['source']==('b6af17c0bf451006ce5495de572753f5ba545408' if lower else 'fdc22826a3e32940af42871a61f3c67a0cc2c24c')
 for f,r in m['masters'].items():assert digest((root/'master'/f).read_bytes())==r
 p=dist/f'LIVS-{version}-Win64.zip'
 assert digest(p.read_bytes())==m['zip']
@@ -25,9 +27,9 @@ with ZipFile(p) as z:
  assert not z.testzip() and sorted(z.namelist())==sorted(m['files'])
  for k,v in m['files'].items():assert digest(z.read(k))==v
 print('PASS masters, ZIP, contents',m['zip'])
-old=read(ev.parent/'cranial50'/'full-result.json')
-prior=read(dist/'LIVS-P2.50f-Win64.json')
-assert {k for k,v in m['baked'].items() if prior['baked'][k]!=v}=={'M2.bin','F2.bin','M3.bin','F3.bin'}
+old=read(ev.parent/('temple51' if lower else 'cranial50')/'full-result.json')
+prior=read(dist/('LIVS-P2.51d-Win64.json' if lower else 'LIVS-P2.50f-Win64.json'))
+assert {k for k,v in m['baked'].items() if prior['baked'][k]!=v}==({'M2.bin','F2.bin'} if lower else {'M2.bin','F2.bin','M3.bin','F3.bin'})
 assert {k for k,v in m['masters'].items() if prior['masters'][k]!=v}=={'Hair.blend'}
 assert old['exe_sha256']==m['files']['LIVS.exe']['sha256']
 assert old['pck_sha256']==prior['files']['LIVS.pck']['sha256']!=m['files']['LIVS.pck']['sha256']
@@ -158,4 +160,24 @@ assert bake[0]==m['source'] and len(bake)==len(m['baked'])+1
 assert {r.split()[2]:r.split()[1].lower() for r in bake[1:]}=={k:v['sha256'] for k,v in m['baked'].items()}
 print('PASS source and regenerated binary hashes',len(bake)-1)
 for script,params in [('cranial/hair.py',['--temple']),('filaments/compare.py',[ev]),('cranial/side.py',[ev]),('temple/mask.py',[])]:
+ if lower and script in ['cranial/hair.py','temple/mask.py']:params.append('--lower')
  subprocess.run([sys.executable,'-B',root/script,*params],check=True)
+
+if lower:
+ def load_rows(p):
+  with p.open(newline='') as f:return list(csv.DictReader(f))
+ def fingerprint(rows):
+  index={(r['rig'],r['video_frame']):r['skin_sha256'] for r in rows}
+  assert len(rows)==len(index)==2304
+  return index
+ tips=load_rows(ev/'tips.csv')
+ assert fingerprint(tips)==fingerprint(load_rows(ev/'drape.csv'))==fingerprint(load_rows(ev.parent/'temple51'/'drape.csv'))
+ for q in tips:
+  assert int(q['count'])==(104 if q['rig'][1]=='0' else 52)
+  assert int(q['video_frame'])==(int(q['rig'][1])*8+int(q['profile']))*72+int(q['step'])
+  for name in ('old','new'):
+   vals=[float(q[name+'_'+key]) for key in ('min','p10','median','p90')]
+   assert all(math.isfinite(v) and v>=0 for v in vals) and vals==sorted(vals)
+ for rig in ('M0','F0','M1','F1'):
+  data=[q for q in tips if q['rig']==rig]
+  print('TM5',rig,'mm: median of frame medians, old and new',*[round(statistics.median(float(q[name+'_median']) for q in data),3) for name in ('old','new')], 'minimum',min(float(q['new_min']) for q in data))

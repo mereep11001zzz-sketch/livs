@@ -1,7 +1,9 @@
 """Four unretimed Win64 sequences. Retain frame numbers and an actual still per shot."""
 from pathlib import Path
 import csv,json,sys,subprocess,shutil
-dest=Path(__file__).resolve().parents[1]/'evidence/temple51'
+lower='--lower' in sys.argv
+if lower:sys.argv.remove('--lower')
+dest=Path(__file__).resolve().parents[1]/'evidence'/('lower52' if lower else 'temple51')
 body=Path(sys.argv[1])/'body'
 shots=[('groom','swing-2-0-0'),('drape','fall-0-0'),('groom','swing-3-0-0'),('groom','swing-3-1-0')]
 cmd=[sys.argv[2],'-v','error','-n']

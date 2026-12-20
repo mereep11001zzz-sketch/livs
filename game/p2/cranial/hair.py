@@ -4,15 +4,16 @@ import json,hashlib,csv,math,itertools,statistics
 if not __debug__:raise RuntimeError('assertions required')
 root=Path(__file__).resolve().parent.parent
 import sys
+lower='--lower' in sys.argv
 temple='--temple' in sys.argv
-ev=root/'evidence'/('temple51' if temple else 'cranial50')
+ev=root/'evidence'/('lower52' if lower else 'temple51' if temple else 'cranial50')
 def read(p):return json.loads(p.read_bytes())
 def digest(b):return dict(bytes=len(b),sha256=hashlib.sha256(b).hexdigest())
 def frames(name):
  data=[r for r in map(json.loads,(ev/(name+'-run.jsonl')).read_bytes().splitlines()) if r['event']=='frame']
  assert all(r['n']==i for i,r in enumerate(data))
  return data
-m=read(root/'dist'/('LIVS-P2.51d-Win64.json' if temple else 'LIVS-P2.50f-Win64.json'))
+m=read(root/'dist'/('LIVS-P2.52d-Win64.json' if lower else 'LIVS-P2.51d-Win64.json' if temple else 'LIVS-P2.50f-Win64.json'))
 def table(file):
  with file.open(newline='') as f:return list(csv.DictReader(f))
 roots=table(ev/'roots.csv')

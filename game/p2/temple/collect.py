@@ -1,8 +1,10 @@
 from pathlib import Path
 import shutil,sys,json,itertools,subprocess,hashlib
 root=Path(__file__).resolve().parents[1]
-version="P2.51d"
-folder="temple51"
+lower='--lower' in sys.argv
+if lower:sys.argv.remove('--lower')
+version='P2.52d' if lower else 'P2.51d'
+folder='lower52' if lower else 'temple51'
 
 
 out=root/'evidence'/folder

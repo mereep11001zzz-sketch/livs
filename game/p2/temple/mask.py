@@ -4,6 +4,10 @@ import csv,json,sys,io
 from PIL import Image
 import numpy as np
 if not __debug__:raise RuntimeError("enable assertions")
+lower='--lower' in sys.argv
+if lower:sys.argv.remove('--lower')
+current='lower52' if lower else 'temple51'
+prior='temple51' if lower else 'cranial50'
 ev=Path(__file__).resolve().parents[1]/'evidence'
 def capture(folder):
     path=ev/folder
@@ -26,13 +30,13 @@ def capture(folder):
 result=io.StringIO()
 writer=csv.writer(result,lineterminator='\n')
 writer.writerow('style lod rig x0 x1 y0 y1 frame old_pct new_pct difference_pp'.split())
-for old,new in zip(capture('cranial50'),capture('temple51'),strict=True):
+for old,new in zip(capture(prior),capture(current),strict=True):
     key,f,a=old
     k,g,b=new
     assert k==key and f['n']==g['n']
     for p in ('config','span','turn','pose','blink'):assert f[p]==g[p],p
     writer.writerow([*key,f['n'],*[round(float(v)*100,3) for v in (a.mean(),b.mean(),b.mean()-a.mean())]])
-out=ev/'temple51'/'mask.csv'
+out=ev/current/'mask.csv'
 if '--collect' in sys.argv:out.write_bytes(result.getvalue().encode())
 assert out.read_text()==result.getvalue()
 print(result.getvalue())

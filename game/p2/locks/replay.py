@@ -21,13 +21,15 @@ p.add_argument('--strips',action='store_true',help='use the P2.44 screen recordi
 p.add_argument('--drape',action='store_true',help='use the P2.45 Windows recording')
 p.add_argument('--cranial',action='store_true',help='P2.50f Win64 hair traces and attachments')
 p.add_argument('--temple',action='store_true',help='P2.51d temporal locks')
+p.add_argument('--lower',action='store_true',help='P2.52d shoulder lengths')
 args=p.parse_args()
+if args.lower:args.temple=True
 if args.temple:args.cranial=True
 drape=args.drape or args.cranial
 strips=drape or args.strips
 fibers=strips or args.fibers
-version='P2.51d' if args.temple else 'P2.50f' if args.cranial else 'P2.45' if drape else 'P2.44' if strips else 'P2.43' if fibers else 'P2.31' if args.coverage else 'P2.30'
-folder_id='temple51' if args.temple else 'cranial50' if args.cranial else 'drape45' if drape else 'strip44' if strips else 'fibers43' if fibers else 'coverage31' if args.coverage else 'locks30'
+version='P2.52d' if args.lower else 'P2.51d' if args.temple else 'P2.50f' if args.cranial else 'P2.45' if drape else 'P2.44' if strips else 'P2.43' if fibers else 'P2.31' if args.coverage else 'P2.30'
+folder_id='lower52' if args.lower else 'temple51' if args.temple else 'cranial50' if args.cranial else 'drape45' if drape else 'strip44' if strips else 'fibers43' if fibers else 'coverage31' if args.coverage else 'locks30'
 if not __debug__:raise RuntimeError('assertions required')
 root=Path(__file__).resolve().parents[1]
 manifest=json.loads((root/f'dist/LIVS-{version}-Win64.json').read_bytes())
