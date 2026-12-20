@@ -4,8 +4,10 @@ func capture(lab,event):
     lab.distal.capture(lab,event)
     var motion=FileAccess.open(lab.folder.path_join("%04d.fk"%event.n),FileAccess.WRITE)
     event.angles=[]
+    event.thumb_bend=[]
     for a in lab.people:
         event.angles.append(lab.fingers.angles(a))
+        event.thumb_bend.append(lab.fingers.thumb_bend(a))
         if not a.visible:continue
         var data=PackedVector3Array()
         for t in a.transforms():

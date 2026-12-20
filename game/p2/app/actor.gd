@@ -295,6 +295,22 @@ func update_body(values):
                 for n in dn[0].size():
                     var j=dn[0][n]
                     normal[j]=(normal[j]+dn[1][n]*weight).normalized()
+        # On wide, thin palms the opposed metacarpal otherwise exits
+        # the skin. Feather this local edit into the thenar pad, keeping
+        # the crease between digit and palm clear on the smaller cage.
+        if val("Hand")>0. and sex!="Growth":
+            for j in src[1].Hand[0]:
+                var side="L" if verts[j].x>0 else "R"
+                if not standard.has("Digit0"+side):continue
+                var c=standard["Digit0"+side].lerp(standard["Mcp0"+side],.64)
+                var d=ar[0][j].distance_to(c)
+                var amount=(1.-smoothstep(.017,.039,d))*val("Hand")*(.45+.55*maxf(0.,-val("PalmDepth")))
+                if sex.begins_with("F"):
+                    var rel=ar[0][j]-standard["Digit0"+side]
+                    var medial=smoothstep(.005,.014,rel.x*(-1. if side=="L" else 1.))
+                    var beyond=smoothstep(0.024,0.033,-rel.y)
+                    amount*=maxf(medial,beyond)
+                verts[j]+=normal[j]*amount*0.0036
         ar[1]=normal
         for k in src[1]:
             var key=src[1][k]
@@ -1040,20 +1056,32 @@ func pinch_rotations(opening):
         out[i]=Quaternion(axis,-yaw*proximal)*out[i]
     return out
 func oppose_thumb(cmc,ip,amount,side="L",pinching=true,opening=0.):
-    # The thumb tip target is fixed by the grip. Rotate the two intervening
-    # rigid segments on their feasible circle. Work in the hand frame.
+    # Orient the plane of opposition in the palm frame. Rotation about
+    # this axis alone keeps the MCP bend fixed, so solve bend separately.
     var u=rest["Mcp0"+side]-rest["Digit0"+side]
     var v=rest["Tip0"+side]-rest["Mcp0"+side]
-    var target=cmc*(u+v)
-    var axis=target.normalized()
-    var span=axis.dot(cmc*u)
+    if amount<=0.:return [cmc,Quaternion.IDENTITY,ip]
+    var axis=(cmc*(u+v)).normalized()
     var arc=(cmc*u).slide(axis)
     var tilt=(.16+.305*opening-.35*val("PalmDepth")) if sex.begins_with("M") else (.14+.285*opening-(.16-.08*opening)*val("PalmDepth"))
     var pole=(Vector3(tilt,0.,1.) if pinching else Vector3(.55 if side=="L" else -.55,-.24,1.)).slide(axis).normalized()
     var turn=arc.normalized().signed_angle_to(pole,axis)*smoothstep(.08,.78,amount)
-    var knuckle=axis*span+arc.rotated(axis,turn)
-    var first=Quaternion((cmc*u).normalized(),knuckle.normalized())*cmc
-    var last=Quaternion((cmc*v).normalized(),(target-knuckle).normalized())*cmc
+    var spin=Quaternion(axis,turn)
+    var metacarpal=spin*(cmc*u)
+    var phalanx=spin*(cmc*v)
+    # Extend on approach, then flex onto the object. Keep the knuckle
+    # stable under the web when pinching. In free closure share the
+    # rotation so the base-to-IP direction stays on the opposition axis.
+    var extension=deg_to_rad(lerpf(1.,5.,opening) if pinching else 12.)*amount
+    var bend_axis=phalanx.cross(metacarpal).normalized()
+    var share=0.
+    if not pinching:
+        var final_bend=u.angle_to(v)-extension
+        share=atan2(v.length()*sin(final_bend),u.length()+v.length()*cos(final_bend))-axis.angle_to(metacarpal)
+        metacarpal=Quaternion(bend_axis,share)*metacarpal
+    phalanx=Quaternion(bend_axis,extension+share)*phalanx
+    var first=Quaternion((cmc*u).normalized(),metacarpal.normalized())*cmc
+    var last=Quaternion((cmc*v).normalized(),phalanx.normalized())*cmc
     return [first,first.inverse()*last,last.inverse()*cmc*ip]
 func palm_poses():
     var rotations=pinch_rotations(0.)

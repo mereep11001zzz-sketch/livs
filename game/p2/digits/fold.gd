@@ -113,6 +113,14 @@ func run():
                 cases[k+str(x)][k]=x
         cases.reserve={"Hand":-.5,"PalmDepth":.25,"Digits":.75,"FingerPad":-.25,"Thenar":-.75}
         cases.pulp={"Hand":-.25,"Digits":-1.,"FingerPad":1.,"Thenar":.75,"PalmDepth":.75}
+    # Optional thumb regression. Reuse the same pose, triangle and contact
+    # capture path, varying the two dimensions that exposed the metacarpal.
+    if OS.get_environment("LIVS_THUMB_GRID")=="1":
+        assert not fast and challenge==""
+        cases={"neutral":{}}
+        for w in [.5,.75,1.]:
+            for dep in [-1.,-.75,-.5,0.]:
+                cases["grid"+str(w)+"_"+str(dep)]={"Hand":w,"PalmDepth":dep}
     var definitions=FileAccess.open(folder.path_join("inputs.json"),FileAccess.WRITE)
     definitions.store_string(JSON.stringify(cases,"",true,true))
     definitions.close()

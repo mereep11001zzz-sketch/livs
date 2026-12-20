@@ -23,6 +23,13 @@ static func angles(a):
         rows.append(row)
     return rows
 
+# Skeleton-space included angle, independent of the local rotation readouts.
+static func thumb_bend(a):
+    var base=a.pivot("Digit0L").origin
+    var knuckle=a.pivot("Mcp0L").origin
+    var ip=a.pivot("Tip0L").origin
+    return rad_to_deg((knuckle-base).angle_to(ip-knuckle))
+
 func _draw():
     var a=room.people[room.who]
     var rows=angles(a)
@@ -48,5 +55,6 @@ func _draw():
             text_at(x,y,"%3d°"%roundi(rows[i][j]),14)
             draw_rect(Rect2(x,y+6,36,2),Color("304660"))
             draw_rect(Rect2(x,y+6,36*minf(1.,rows[i][j]/90.),2),color)
-    text_at(20,414,"Tab   M / F      Drag R   Orbit",14,SUB)
+    text_at(20,395,"Thumb bend       %5.1f°"%thumb_bend(a),14,SUN)
+    text_at(20,417,"Tab   M / F      Drag R   Orbit",14,SUB)
     text_at(20,437,"N   Near / far    V   Pair / solo",14,SUB)
