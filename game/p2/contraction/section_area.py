@@ -27,7 +27,8 @@ def sample(w,version,sex):
     for key in ['Structure','Muscle','Support']:
         o=bpy.data.objects[key+sex]
         o.data.calc_loop_triangles()
-        x=c.points(o.data.vertices)
+        bed=o.data.shape_keys.key_blocks.get('FlexorBed')
+        x=c.points(bed.data if bed else o.data.vertices)
         t=np.array([p.vertices[:] for p in o.data.loop_triangles])
         for name,side,zone,start,stop in fields[key]:
             if side!='L' or zone!=0:continue
@@ -43,6 +44,6 @@ if __name__=='__main__':
     with dst.open('w',newline='') as fp:
         w=csv.writer(fp)
         w.writerow('build rig percent brachialis_mm2 biceps_mm2 humerus_mm2 support_mm2 muscle_sum_mm2'.split())
-        for s in 'MF':sample(w,'55d',s)
+        for s in 'MF':sample(w,'56c' if '--allocation' in sys.argv else '55d',s)
         bpy.ops.wm.open_mainfile(filepath=str(new.resolve()),load_ui=False,use_scripts=False)
-        for s in 'MF':sample(w,'56c',s)
+        for s in 'MF':sample(w,'57b' if '--allocation' in sys.argv else '56c',s)

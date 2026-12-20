@@ -35,6 +35,8 @@ def emit(o,small=False):
  src=o.data
  mapping=np.arange(len(src.vertices))
  mesh=src
+ bed=src.shape_keys.key_blocks.get('FlexorBed') if src.shape_keys else None
+ if bed:bed.value=0.
  if small:
   proxy=bpy.data.objects.new('test',src);bpy.context.scene.collection.objects.link(proxy)
   mod=proxy.modifiers.new('Budget','DECIMATE');mod.ratio=(.535 if sex=="M" else .59) if pinch else .47
@@ -94,6 +96,14 @@ def emit(o,small=False):
  if growth and small:
   from growth_contact import clean_surface
   clean_surface(mesh)
+ if bed:
+  # Collapse the constant preview into bind after mapping, so reduction and
+  # the posed sculpt reference keep their P2.56c vertex correspondence.
+  neutral=np.array([v.co[:] for v in mesh.vertices])
+  step=np.array([v.co[:] for v in bed.data])-np.array([v.co[:] for v in src.vertices])
+  if not small:mesh=src.copy()
+  mesh.vertices.foreach_set('co',(neutral+step[mapping]).astype('f').ravel())
+  mesh.update()
  mesh.calc_loop_triangles()
  write([coord(v.co) for v in mesh.vertices])
  write([coord(v.normal) for v in mesh.vertices])
@@ -151,7 +161,7 @@ def emit(o,small=False):
   thenar(triangles,choices)
  write(triangles,'i')
  keys=list(src.shape_keys.key_blocks)[1:] if src.shape_keys else []
- keys=[k for k in keys if k.name!="Open"] # Blender preview only. The runtime hinge drives the jaw.
+ keys=[k for k in keys if k.name not in ("Open","FlexorBed")] # Blender preview only. The runtime hinge drives the jaw.
  face=not growth and o.name.startswith('Skin')
  meta([k.name for k in keys]+(['Pigment','Points'] if face else []))
  if keys:
@@ -162,7 +172,7 @@ def emit(o,small=False):
   if face and small:
    model=Blueprint(sex)
    before=model.fields(np.array([v.co[:] for v in src.vertices])*1000)
-   after=model.fields(np.array([v.co[:] for v in mesh.vertices])*1000)
+   after=model.fields((neutral if bed else np.array([v.co[:] for v in mesh.vertices]))*1000)
    if src.shape_keys.key_blocks.get("HeelSeat"):
     from extremities import foot_fields,game
     foot=game(arm.data.bones['FootL'].head_local)

@@ -28,6 +28,8 @@ def report(old,new,dst):
                 if l[1]:continue
                 assert l[:2]==r[:2]
                 a,b=volumes(l),volumes(r)
-                assert a[:2]==b[:2]
+                if '--allocation' in sys.argv:
+                    assert b[4]>a[4] and abs(sum(b[:4])/sum(a[:4])-1)<.03
+                else:assert a[:2]==b[:2]
                 w.writerow([s,l[0],*[round(x,7) for x in a+b]])
 if __name__=='__main__':report(*map(Path,sys.argv[-3:]))

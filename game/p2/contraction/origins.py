@@ -18,12 +18,16 @@ def report(old,new,dst):
                 k,i,b,t,m,_,_=r
                 assert (k,i)==a[:2]
                 for j in [2,3,6]:assert np.array_equal(a[j],r[j])
-                assert np.array_equal(a[4][:480],m[:480])
+                if '--allocation' in sys.argv:
+                    for lo,hi in [(0,240),(240,480),(480,720),(720,912)]:
+                        assert np.array_equal(a[4][lo:lo+32],m[lo:lo+32])
+                        assert np.array_equal(a[4][hi-48:hi],m[hi-48:hi])
+                else:assert np.array_equal(a[4][:480],m[:480])
                 hum=tree(b,t[t.max(1)<208])
                 row=[s,k,i]
                 if not i:ref={}
                 for lo,hi in [(480,720),(720,912)]:
-                    if '--origins' in sys.argv:
+                    if '--origins' in sys.argv and '--allocation' not in sys.argv:
                         # Every distal point and its last three sections.
                         assert np.array_equal(a[4][hi-64:hi],m[hi-64:hi])
                     v=m[lo:hi].astype('d').reshape(-1,16,3)

@@ -53,14 +53,16 @@ def inspect(sex):
         v=c.points(o.data.vertices)
         target=c.points(o.data.shape_keys.key_blocks[c.KEY].data)
         act=np.array([sum(g.weight for g in p.groups if o.vertex_groups[g.group].name=='ArmL') for p in o.data.vertices])
-        delta=c.transfer(sex,layer,v,act)
+        bed=o.data.shape_keys.key_blocks.get('FlexorBed')
+        basis=c.points(bed.data) if bed else v
+        delta=c.transfer(sex,layer,basis,act)
         assert np.linalg.norm(target-v-delta,axis=1).max()<.00025
         mask=np.linalg.norm(delta,axis=1)>.001
         if layer=='Skin':assert np.all(act[mask]>.52)
         assert (v[mask,0]>0).all()
         print(sex,layer,mask.sum(),'peak mm',np.linalg.norm(delta,axis=1).max())
         key.data.foreach_set('co',(rest*.001).astype('f').ravel())
-        assert not c.transfer(sex,layer,v,act).any()
+        assert not c.transfer(sex,layer,basis,act).any()
         key.data.foreach_set('co',(driven*.001).astype('f').ravel())
         assert np.array_equal(c.points(key.data),driven)
     assert all(c.KEY not in bpy.data.objects[name+sex].data.shape_keys.key_blocks for name in ['Structure'])

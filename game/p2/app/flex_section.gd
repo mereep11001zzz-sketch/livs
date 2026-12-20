@@ -12,7 +12,7 @@ var anterior
 var layer_segments={}
 var peak=0.
 var depth=0.
-var level=.53
+var level=.68
 var lod
 
 func prepare(a):
@@ -253,7 +253,7 @@ func _draw():
     if not actor or not layer_segments.has(lod):return
     draw_insertion()
     draw_rect(Rect2(0,0,250,410),Color("0a1a2af9"))
-    label(27,"UPPER ARM    /    53%","8de9d2",16)
+    label(27,"UPPER ARM    /    68%","8de9d2",16)
     label(49,"Anterior   ↑       Left arm","adc4d7",14)
     var pos=Vector2(126,174)
     for radius in [20,40,60]:
