@@ -6,6 +6,8 @@ from PIL import Image,ImageChops,ImageStat
 if not __debug__:raise RuntimeError('assertions required')
 root=Path(__file__).resolve().parents[1]
 import csv
+allocation='--allocation' in sys.argv
+if allocation:sys.argv.remove('--allocation')
 dual='--origins' in sys.argv
 if dual:sys.argv.remove('--origins')
 split=dual or '--heads' in sys.argv
@@ -15,8 +17,8 @@ if loadpath:sys.argv.remove('--load')
 insertion='--insertion' in sys.argv
 if insertion:sys.argv.remove('--insertion')
 insertion=insertion or loadpath or split
-version='P2.56c' if dual else 'P2.55d' if split else 'P2.54b' if loadpath else 'P2.53h' if insertion else 'P2.53d'
-folder='humerus56' if dual else 'heads55' if split else 'load54' if loadpath else 'insertion53' if insertion else 'belly53'
+version='P2.57b' if allocation else 'P2.56c' if dual else 'P2.55d' if split else 'P2.54b' if loadpath else 'P2.53h' if insertion else 'P2.53d'
+folder='allocation57' if allocation else 'humerus56' if dual else 'heads55' if split else 'load54' if loadpath else 'insertion53' if insertion else 'belly53'
 ev=root/'evidence'/folder
 dist=root/'dist'
 def read(p):return json.loads(p.read_bytes())
@@ -26,7 +28,7 @@ def get(s):
  assert events[-1]['event']=='escape'
  return events
 m=read(dist/f'LIVS-{version}-Win64.json')
-assert m['source']==('da61f639a2e911a8326c8745ead43fee853ff5e8' if dual else '2ae129d319a9a031c06a1bba7ccfee0e8288f59d' if split else '491b5341d6c9fe03c833623c53ccd43d0bf1eed5' if loadpath else '95d65baaae5ad2b2068ff41055422fb88575e92b' if insertion else '634772b6ac89dde6a6bd6b617b6b675b8541962f')
+assert m['source']==('5bbeb55219598df434a037271502bc5457807b73' if allocation else 'da61f639a2e911a8326c8745ead43fee853ff5e8' if dual else '2ae129d319a9a031c06a1bba7ccfee0e8288f59d' if split else '491b5341d6c9fe03c833623c53ccd43d0bf1eed5' if loadpath else '95d65baaae5ad2b2068ff41055422fb88575e92b' if insertion else '634772b6ac89dde6a6bd6b617b6b675b8541962f')
 for f,r in m['masters'].items():assert digest((root/'master'/f).read_bytes())==r
 p=dist/f'LIVS-{version}-Win64.zip'
 assert digest(p.read_bytes())==m['zip']
@@ -34,8 +36,8 @@ with ZipFile(p) as z:
  assert not z.testzip() and sorted(z.namelist())==sorted(m['files'])
  for k,v in m['files'].items():assert digest(z.read(k))==v
 print('PASS masters, ZIP, contents',m['zip'])
-old=read(ev.parent/('heads55' if dual else 'load54' if split else 'insertion53' if loadpath else 'belly53' if insertion else 'lower52')/'full-result.json')
-prior=read(dist/('LIVS-P2.55d-Win64.json' if dual else 'LIVS-P2.54b-Win64.json' if split else 'LIVS-P2.53h-Win64.json' if loadpath else 'LIVS-P2.53d-Win64.json' if insertion else 'LIVS-P2.52d-Win64.json'))
+old=read(ev.parent/('humerus56' if allocation else 'heads55' if dual else 'load54' if split else 'insertion53' if loadpath else 'belly53' if insertion else 'lower52')/'full-result.json')
+prior=read(dist/('LIVS-P2.56c-Win64.json' if allocation else 'LIVS-P2.55d-Win64.json' if dual else 'LIVS-P2.54b-Win64.json' if split else 'LIVS-P2.53h-Win64.json' if loadpath else 'LIVS-P2.53d-Win64.json' if insertion else 'LIVS-P2.52d-Win64.json'))
 assert {k for k,v in m['baked'].items() if prior['baked'][k]!=v}=={'M.bin','F.bin'}
 assert {k for k,v in m['masters'].items() if prior['masters'][k]!=v}=={'Adults.blend'}
 assert old['exe_sha256']==m['files']['LIVS.exe']['sha256']
@@ -168,7 +170,7 @@ for q in data:
     assert abs(x['factor']-float(q['factor']))<1e-5
     assert abs(float(q['angle'])-x['angle'])<1e-5
     assert abs(x['depth']-float(q['skin_front']))<.002,(r['n'],x['depth'],q['skin_front'])
-print('PASS',len(data),'frame hashes, 53% skin slice and peak displacement')
+print('PASS',len(data),'frame hashes,', '68%' if allocation else '53%', 'skin slice and peak displacement')
 for item in ('skin','bone','mantle','neighbor','skin_mantle','self','skin_self'):
     hits=[sum(int(q[mode+'_'+item])>0 for q in data) for mode in ('ref','run')]
     print(item,'control and driven rows with triangle pairs',hits)
@@ -183,7 +185,7 @@ for field in ['long_mid','long_dist','short_mid','short_dist','deep_mid','deep_d
 profiles=[{},{"Biceps":-1},{"Biceps":.5},{"Biceps":1},{"Fat":1,"ArmShare":1},{"Biceps":1,"Triceps":.75,"Fat":1,"ArmShare":1},{"Biceps":.75,"Triceps":-.25,"Fat":.25,"ArmShare":-.5,"UpperArm":.25,"Forearm":-.25}]
 if split:
     assert all(int(q[k])==0 for q in data for k in (('both_radius',) if dual else ('both_humerus','both_radius')))
-    subprocess.run([sys.executable,'-B',root/'contraction/check_heads.py']+(['--origins'] if dual else []),check=True)
+    subprocess.run([sys.executable,'-B',root/'contraction/check_heads.py']+(['--origins','--allocation'] if allocation else ['--origins'] if dual else []),check=True)
 elif insertion:
     for q in data:
         assert all(int(q[key])==0 for key in ('deep_humerus','deep_ulna','deep_radius')),q

@@ -5,7 +5,7 @@ import numpy as np
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 from measure import arrays,compare
 from attachment import inspect
-root=Path(__file__).resolve().parents[1]/('evidence/humerus56' if '--origins' in sys.argv else 'evidence/heads55')
+root=Path(__file__).resolve().parents[1]/('evidence/allocation57' if '--allocation' in sys.argv else 'evidence/humerus56' if '--origins' in sys.argv else 'evidence/heads55')
 if not __debug__:raise RuntimeError('assertions required')
 def read(path):
     with (root/path).open(newline='') as f:return list(csv.DictReader(f))
@@ -32,4 +32,11 @@ for s in 'MF':
     target=list(next(r for r in measure if int(r['n'])==n).values())
     assert list(map(str,test[:3]))==target[:3]
     assert np.max(np.abs(np.array(test[3:],float)-np.array(target[3:],float)))<.0001
+    if '--allocation' in sys.argv:
+        from envelope import distances
+        for off in [0,1]:
+            ref=next(r for r in read('envelope.csv') if int(r['n'])==n and r['mode']==['run','off'][off])
+            result=distances(arrays(root/file,row['flexor']['hash']),off)
+            assert np.max(np.abs(np.array(result)-np.array(list(ref.values())[4:],float)))<.00001
+        print('PASS envelope',stage)
     print('PASS',stage,n,row['flexor']['hash'],'attachment patches, contact and outer layers')
