@@ -59,6 +59,25 @@ if __name__=='__main__':
         trial=table(ev.parents[1]/'contraction/trials/humerus-a.csv')
         assert len(trial)==len(rows)
         assert sum(float(r['pair'])>0 for r in trial)==1817
+        balance=table(ev/'balance.csv')
+        assert [(q['rig'],int(q['profile'])) for q in balance]==[(s,i) for s in 'MF' for i in range(11)]
+        for q in balance:
+            for version in ['old_','new_']:
+                ratio=(float(q[version+'super_ml'])+float(q[version+'deep_ml']))/(float(q[version+'short_ml'])+float(q[version+'long_ml']))
+                assert abs(ratio-float(q[version+'bra_to_bic']))<1e-6
+            if q['profile']=='0':print('BF11 OPEN',q['rig'],'brachialis/biceps',q['old_bra_to_bic'],q['new_bra_to_bic'])
+        areas=table(ev/'section.csv')
+        assert len(areas)==124
+        for q in areas:
+            if q['build']=='56c' and int(q['percent'])==50:assert float(q['brachialis_mm2'])==0
+        widening=table(ev/'widen.csv')
+        shift=table(ev/'share.csv')
+        assert len(widening)==len(shift)==924
+        assert sum(r['rig']=='F' and float(r['gain'])==.05 and int(r['super_bic'])>0 for r in widening)==29
+        assert sum(r['rig']=='M' and float(r['mm'])==6 and int(r['between'])>0 for r in shift)==9
+        selected=[r for r in shift if float(r['mm'])==4]
+        assert len(selected)==154 and all(not int(r[k]) for r in selected for k in ['bone','self','bic_pair','bra_pair','between'])
+        print('BF11 comparison only, four-mm boundary shift not in game')
     else:print('BF9 OPEN humeral origin near and far samples mm',min(float(r[h+'near_mm']) for r in gaps for h in ['deep_','super_']),max(float(r[h+'far_mm']) for r in gaps for h in ['deep_','super_']))
     for tag in 'abc':
         trials=table(ev.parents[1]/'contraction/trials'/('heads-'+tag+'.csv'))
