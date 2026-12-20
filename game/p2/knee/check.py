@@ -7,10 +7,12 @@ import concurrent.futures as cf
 
 here=Path(__file__).resolve().parent
 root=here.parent
-ev=root/'evidence/knee38'
+
 def digest(path):return hashlib.sha256(path.read_bytes()).hexdigest()
 def verify(args):
- manifest=json.loads((root/'dist/LIVS-P2.38a-Win64.json').read_bytes())
+ ev=root/'evidence'/('flex39' if args.flex else 'knee38')
+ version='P2.39' if args.flex else 'P2.38a'
+ manifest=json.loads((root/'dist'/('LIVS-'+version+'-Win64.json')).read_bytes())
  for name,entry in manifest['baked'].items():
   assert digest(args.stage/name)==entry['sha256'],name
  with tempfile.TemporaryDirectory()as tmp:
@@ -33,8 +35,9 @@ def verify(args):
    script=here/'replay.py'
    godot=[args.godot,'--headless','--path',stage]
    params=[stage,source,out]
-   if label in ['live','foot','strain']:
+   if label in ['live','foot','strain','area']:
     n='knee' if label!='foot' else 'foot'
+    if label=='area':script=root/'flex/measure.py'
     if label=='strain':script=here/'strain.py'
     if n=='foot':script=root/'toes/replay.py'
     params=[stage,ev/(n+'-run.jsonl'),ev/(n+'.npz'),out]
@@ -43,11 +46,15 @@ def verify(args):
     run(godot+['-s',root/'gait/sample.gd'],LIVS_GAIT=str(source),LIVS_GAIT_EXTRA=label[7:])
    else:
     g='probe' if label=='pose' else 'bounds'
-    run(godot+['--fixed-fps','30','-s',here/(g+'.gd'),'--quit-after','150'],KNEE_PROBE=str(source),KNEE_SEED=manifest['source'] if label=='extra' else '')
+    probe=root/'flex/combined.gd' if label=='combined' else here/(g+'.gd')
+    result=run(godot+['--fixed-fps','30','-s',probe,'--quit-after','150'],KNEE_PROBE=str(source),KNEE_SEED=manifest['source'] if label in ('extra','combined') else '')
+    if label=='combined':
+     assert b'Combined frames 768, sole vertices 667200, maximum error (m) 0.0' in result
    run([args.blender,'--factory-startup','-b','-Y','--python-exit-code','1','--python',script,'--',*params])
    assert out.read_bytes().replace(b'\r\n',b'\n')==(ev/out.name).read_bytes().replace(b'\r\n',b'\n'),label
    return 'MATCH '+out.name+' '+digest(out)
   jobs=['live','foot','pose','edge','extra','strain']
+  if args.flex:jobs+=['area','combined']
   if args.gait:jobs+=['stride-'+k for k in ['timing','base','variant','bounds','bend']]
   with cf.ThreadPoolExecutor(args.jobs)as pool:
    for result in pool.map(job,jobs):print(result,flush=True)
@@ -58,5 +65,6 @@ if __name__=='__main__':
  p.add_argument('--godot',required=True)
  p.add_argument('--blender',default='blender')
  p.add_argument('--jobs',type=int,default=1)
+ p.add_argument('--flex',action='store_true',help='verify the P2.39 flexion data')
  p.add_argument('--gait',action='store_true')
  verify(p.parse_args())

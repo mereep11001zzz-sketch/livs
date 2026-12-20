@@ -5,8 +5,9 @@ import json,hashlib,math,sys,subprocess,statistics
 from PIL import Image,ImageChops,ImageStat
 if not __debug__:raise RuntimeError('assertions required')
 root=Path(__file__).resolve().parents[1]
-version='P2.38a'
-ev=root/'evidence/knee38'
+flex='--flex' in sys.argv
+version='P2.39' if flex else 'P2.38a'
+ev=root/'evidence'/('flex39' if flex else 'knee38')
 dist=root/'dist'
 def read(p):return json.loads(p.read_bytes())
 def digest(b):return dict(bytes=len(b),sha256=hashlib.sha256(b).hexdigest())
@@ -15,7 +16,7 @@ def get(s):
  assert events[-1]['event']=='escape'
  return events
 m=read(dist/f'LIVS-{version}-Win64.json')
-assert m['source']=='18392eaa7ecb13e39196ca47973dcb7d44944870'
+assert m['source']==('29e3f8610707d13a4b9c0d0789ef2aecaa39d4aa' if flex else '18392eaa7ecb13e39196ca47973dcb7d44944870')
 for f,r in m['masters'].items():assert digest((root/'master'/f).read_bytes())==r
 p=dist/f'LIVS-{version}-Win64.zip'
 assert digest(p.read_bytes())==m['zip']
@@ -27,10 +28,10 @@ trial=read(root/'knee/trial/full-frame.json')
 assert trial['n']==735 and trial['models'][0]['strain']['knee'][2]<.75
 attempt=read(root/'knee/trial/result.json')
 assert attempt['pck_sha256']==read(root/'knee/trial/LIVS-P2.38-Win64.json')['files']['LIVS.pck']['sha256']!=m['files']['LIVS.pck']['sha256']
-old=read(ev.parent/'toes37/full-result.json')
-prior=read(dist/'LIVS-P2.37-Win64.json')
+old=read(ev.parent/('knee38' if flex else 'toes37')/'full-result.json')
+prior=read(dist/('LIVS-P2.38a-Win64.json' if flex else 'LIVS-P2.37-Win64.json'))
 assert {k for k in m['baked'] if m['baked'][k]!=prior['baked'][k]}=={'M.bin','F.bin','MX.bin','FX.bin'}
-assert {k for k in m['masters'] if m['masters'][k]!=prior['masters'][k]}=={'Adults.blend','Forearm.blend'}
+assert {k for k in m['masters'] if m['masters'][k]!=prior['masters'][k]}==(set() if flex else {'Adults.blend','Forearm.blend'})
 assert old['exe_sha256']==m['files']['LIVS.exe']['sha256']
 assert old['pck_sha256']!=m['files']['LIVS.pck']['sha256']
 assert attempt['link_sha256']==old['link_sha256'] and attempt['exe']==old['exe']
@@ -180,13 +181,18 @@ print('PASS same poses, opposed edits, restart without squat')
 with np.load(ev/'knee.npz',allow_pickle=False) as ar:
  assert set(ar.files)=={e['surface_sha256'] for e in knees}
  for sha in ar.files:assert hashlib.sha256(ar[sha].tobytes()).hexdigest()==sha
-for name,total in [('pose',664),('edge',1496),('extra',480),('live',2492)]:
+suites=[('pose',664),('edge',1496),('extra',480)]
+if flex:suites.append(('combined',1536))
+for name,total in suites+[('live',2492)]:
  g=rows(ev/(name+'.csv'))
  assert len(g)==total and all(not r['issue'] and r['inside']=='1' and r['internal']==r['skin']==r['fold']=='0' for r in g)
  assert peak(g,'attachment_mm')<.25 and peak(g,'joint_error')<.001 and peak(g,'tether_error')<.001
  assert min(float(r['cap_vertex_gap'])for r in g)>2
  assert peak(g,'rotation_error')<.0001
  print('Maximum sagittal projection difference in degrees',max(abs(float(r['cap_deg'])-.66*float(r['knee_deg']))for r in g))
+ if name=='combined':
+  assert len({r['stage'] for r in g})==12*16
+  assert 'sole vertices 667200, maximum error (m) 0.0' in (ev/'combined.log').read_text()
  if name=='live':
   assert [(int(r['n']),r['stage'],r['subject'],r['side'])for r in g]==[(x['n'],x['stage'],a['subject'],side)for x in knees for a in x['knees']for side in 'LR']
   for r in g:
@@ -200,8 +206,37 @@ for i,s in enumerate('MF'):
  pose=next(r for r in material if r['subject']==s+'0' and r['side']=='L' and r['stage']=='deep-skin')
  assert abs(float(pose['p05'])-last('squat-side')['models'][i]['strain']['knee'][2])<.0001
 print('Knee p05 at full squat', [item['strain']['knee'][2]for item in last('squat-side')['models']])
-print('OPEN p05 <= .75 across the sequence',[(r['frame'],r['subject'],r['side'],r['p05'])for r in material if float(r['p05'])<=.75])
-print('OPEN edge min and max',min(float(r['min'])for r in material),peak(material,'max'))
+if flex:
+ details=rows(ev/'area.csv')
+ before=rows(root/'flex/before.csv')
+ previous=rows(ev.parent/'knee38/strain.csv')
+ assert len(details)==len(before)==len(material)==len(previous)==2492
+ older=[r for r in map(json.loads,(ev.parent/'knee38/knee-run.jsonl').read_bytes().splitlines()) if r['event']=='frame']
+ assert len(older)==len(knees)
+ for oldrow,new in zip(older,knees):
+  for col in ('stage','config','layer','speed','view_id','span'):assert oldrow[col]==new[col],(new['n'],col)
+  assert oldrow['keys']==[k for k in new['keys'] if k!='8']
+  for oldleg,leg in zip(oldrow['knees'],new['knees']):
+   for side in ('left','right'):assert math.dist(leg[side],oldleg[side])<.001
+ for d,b,r,p in zip(details,before,material,previous):
+  assert d['n']==b['n']==r['frame']==p['frame']
+  assert d['side']==b['side']==r['side']==p['side']
+  assert d['subject']==b['subject']==r['subject']==p['subject']
+  assert float(r['p05'])>.75 and float(r['min'])>=.5 and float(r['max'])<=1.5
+  if float(d['angle'])>40:assert float(d['front'])>1.02 and float(d['back'])<.98
+  assert bool(int(d['visible']))==(knees[int(d['n'])]['show_leg']==d['side'])
+ for n,side in [(276,'L'),(291,'R'),(292,'R')]:
+  i=4*n+int(side=='R')
+  assert knees[n]['show_leg']==side and float(previous[i]['p05'])<=.75
+  print('Recovered',n,side,previous[i]['p05'],material[i]['p05'])
+ assert peak(details,'residual_mm')<.001 and peak(details,'panel_error')<.00001
+ print('PASS flexion. Min edge, min p05, max p95, max edge',min(float(r['min'])for r in material),min(float(r['p05'])for r in material),peak(material,'p95'),peak(material,'max'))
+ print('PASS skin from recorded weights, mm',peak(details,'residual_mm'),'area panel error',peak(details,'panel_error'))
+ for sequence in [before,details]:
+  print('OPEN peak dihedral and knees above 90 degrees',peak(sequence,'sharp'),sum(int(d['over90'])>0 for d in sequence))
+else:
+ print('OPEN p05 <= .75 across the sequence',[(r['frame'],r['subject'],r['side'],r['p05'])for r in material if float(r['p05'])<=.75])
+ print('OPEN edge min and max',min(float(r['min'])for r in material),peak(material,'max'))
 for name,count in [('base',948),('bend',316),('bounds',632),('variant',474),('timing',1964)]:
  records=rows(ev/('stride-'+name+'.csv'))
  assert len(records)==count*2 and all(int(x['pairs'])==0 for x in records)

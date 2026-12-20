@@ -2,8 +2,9 @@
 from pathlib import Path
 import shutil,sys,json,itertools,subprocess,hashlib
 root=Path(__file__).resolve().parents[1]
-version='P2.38a'
-out=root/'evidence/knee38'
+flex='--flex' in sys.argv
+version='P2.39' if flex else 'P2.38a'
+out=root/'evidence'/('flex39' if flex else 'knee38')
 runs=Path(sys.argv[1])
 body=runs/'body'
 suites={'knee':body/'knee','foot':runs/'leg/foot','reload':body/'restore','bench':runs/'perf/bench','full':runs/'full','restore':runs/'restore'}
@@ -38,7 +39,7 @@ for label in ('restore','reload'):shutil.copyfile(suites[label]/'0017.jpg',out/(
 knees={}
 for row in map(json.loads,(out/'knee-run.jsonl').read_bytes().splitlines()):
  if row['event']=='frame':knees['knee-'+row['stage']]=row['n']
-for n in (276,291,292,338,511):knees['motion-'+str(n)]=n
+for n in ((276,291,292,338,378,511) if flex else (276,291,292,338,511)):knees['motion-'+str(n)]=n
 for key,n in knees.items():shutil.copyfile(body/'knee'/f'{n:04d}.jpg',out/(key+'.jpg'))
 (out/'knee-stills.json').write_text(json.dumps(knees,indent=2)+'\n')
 def encode(output,sets):
