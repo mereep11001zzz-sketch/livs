@@ -25,6 +25,8 @@ def analysis(folder,tag):
         t=np.array(tri).reshape(count,-1,3)
         assert np.all((np.diff(t[:,:,0],axis=1)==0)|(np.diff(t[:,:,0],axis=1)==2))
         styles.append((v,t,d))
+    counts=[len(item[2]) for item in styles]
+    assert counts in ([5,5,5],[5,7,5])
     for profile in [-1,0,1]:
         with (folder/(tag+'_'+str(profile)+'.skin')).open('rb') as stream:
             read(stream,'i')
@@ -33,8 +35,8 @@ def analysis(folder,tag):
                 read(stream)
                 for i,(v,t,d) in enumerate(styles,1):
                     points=v.copy()
-                    assert len(meta)==17+len(d)
-                    for weight,delta in zip(meta[17:],d):
+                    assert len(meta)==17+max(counts)
+                    for weight,delta in zip(meta[17:17+len(d)],d):
                         if weight:points+=weight*delta
                     # A rigid change of frame keeps normal angles invariant.
                     x=points[t].astype(np.float64)

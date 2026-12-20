@@ -43,7 +43,9 @@ func go():
                 for morph in targets:buf(f,morph[0])
                 write_shape(f,a.lining)
                 f.close()
-            # The hair and lining transforms are shared by the three styles.
+            # Shared head transform and five common weights. Long hair adds
+            # tilt and clearance. Capture its superset for all three strips.
+            a.dress(2,0)
             for profile in [-1,0,1]:
                 var reference=groups[profile]
                 var config={"Skull":float(profile),"SkullDepth":float(profile),"Ear":float(profile)}

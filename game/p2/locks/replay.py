@@ -18,11 +18,13 @@ p.add_argument('--blender',default='blender')
 p.add_argument('--coverage',action='store_true',help='use the P2.31 screen recording')
 p.add_argument('--fibers',action='store_true',help='use the P2.43 screen recording')
 p.add_argument('--strips',action='store_true',help='use the P2.44 screen recording')
+p.add_argument('--drape',action='store_true',help='use the P2.45 Windows recording')
 args=p.parse_args()
-strips=args.strips
+drape=args.drape
+strips=drape or args.strips
 fibers=strips or args.fibers
-version='P2.44' if strips else 'P2.43' if fibers else 'P2.31' if args.coverage else 'P2.30'
-folder_id='strip44' if strips else 'fibers43' if fibers else 'coverage31' if args.coverage else 'locks30'
+version='P2.45' if drape else 'P2.44' if strips else 'P2.43' if fibers else 'P2.31' if args.coverage else 'P2.30'
+folder_id='drape45' if drape else 'strip44' if strips else 'fibers43' if fibers else 'coverage31' if args.coverage else 'locks30'
 if not __debug__:raise RuntimeError('assertions required')
 root=Path(__file__).resolve().parents[1]
 manifest=json.loads((root/f'dist/LIVS-{version}-Win64.json').read_bytes())
@@ -52,7 +54,7 @@ for label in ('base','chest','replay'):
  assert b'ERROR' not in result.stdout and result.stdout.count(b'captured')==4
  table=out/(label+'.csv')
  subprocess.run([args.blender,'--factory-startup','-b','-Y','--python-exit-code','1','--python',src/'intersect.py','--']+(['--replay'] if replay else [])+[folder,table],check=True)
- expected=[root/('strips/base.csv' if strips else 'filaments/base.csv' if fibers else 'locks/e-0.csv'),root/('strips/chest.csv' if strips else 'filaments/chest.csv' if fibers else 'locks/e-1.csv'),root/f'evidence/{folder_id}/replay.csv'][('base','chest','replay').index(label)]
+ expected=[root/('drape/base.csv' if drape else 'strips/base.csv' if strips else 'filaments/base.csv' if fibers else 'locks/e-0.csv'),root/('drape/chest.csv' if drape else 'strips/chest.csv' if strips else 'filaments/chest.csv' if fibers else 'locks/e-1.csv'),root/f'evidence/{folder_id}/replay.csv'][('base','chest','replay').index(label)]
  rows=list(csv.DictReader(table.open()))
  assert len(rows)==(2592 if replay else 432)
  print(label,len(rows),'collision cases',sum(int(r['shaft_pairs'])+int(r['lining_pairs'])>0 for r in rows))

@@ -24,7 +24,7 @@ def skin(folder,tag,p=0):
   tri=read(f,'i')
   while f.peek(1):yield read(f,n=1).ravel(),read(f)
 def pose(v,dd,m):
- assert len(d)==len(m)-17
+ assert len(dd)==len(m)-17
  p=v.copy()
  for d,w in zip(dd,m[17:]):p+=d*w
  return (p@m[5:14].reshape(3,3)+m[14:17])

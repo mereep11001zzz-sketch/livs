@@ -20,6 +20,8 @@ def bvh(p,tri):
 def measure(out,folder,tag):
  lod=int(tag[1])
  styles=[groom(folder/(tag+str(i)+'.hair')) for i in range(1,4)]
+ counts=[len(item[2]) for item in styles]
+ assert counts in ([5,5,5],[5,7,5])
  for option in [-1,0,1]:
   with (folder/(tag+'_'+str(option)+'.skin')).open('rb') as f:
    skin=read(f,'i').tolist()
@@ -36,8 +38,8 @@ def measure(out,folder,tag):
      segments=len(v)//(count*2)-1
      assert len(tri)==2*segments*count and segments==(([8,8,12] if lod else [16,16,24]) if old else ([12,16,28] if lod else [16,24,36]))[style-1]
      points=v.copy()
-     assert len(deltas)==len(meta)-17
-     for value,d in zip(meta[17:],deltas):
+     assert len(meta)==17+max(counts)
+     for value,d in zip(meta[17:17+len(deltas)],deltas):
       if value:points+=value*d
      world=points@basis+origin
      pairs=tree.overlap(bvh(world,tri))

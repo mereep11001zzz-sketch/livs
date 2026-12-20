@@ -5,14 +5,16 @@ import json,hashlib,math,sys,subprocess,statistics
 from PIL import Image,ImageChops,ImageStat
 if not __debug__:raise RuntimeError('assertions required')
 root=Path(__file__).resolve().parents[1]
-strips='--strips' in sys.argv
-if strips:sys.argv.remove('--strips')
+drape='--drape' in sys.argv
+if drape:sys.argv.remove('--drape')
+strips=drape or '--strips' in sys.argv
+if '--strips' in sys.argv:sys.argv.remove('--strips')
 fibers=strips or '--fibers' in sys.argv
 if '--fibers' in sys.argv:sys.argv.remove('--fibers')
 current=fibers or '--coverage' in sys.argv
 if '--coverage' in sys.argv:sys.argv.remove('--coverage')
-version='P2.44' if strips else 'P2.43' if fibers else 'P2.31' if current else 'P2.30'
-folder='strip44' if strips else 'fibers43' if fibers else 'coverage31' if current else 'locks30'
+version='P2.45' if drape else 'P2.44' if strips else 'P2.43' if fibers else 'P2.31' if current else 'P2.30'
+folder='drape45' if drape else 'strip44' if strips else 'fibers43' if fibers else 'coverage31' if current else 'locks30'
 ev=root/'evidence'/folder
 dist=root/'dist'
 def read(p):return json.loads(p.read_bytes())
@@ -22,7 +24,7 @@ def get(s):
  assert events[-1]['event']=='escape'
  return events
 m=read(dist/f'LIVS-{version}-Win64.json')
-assert m['source']==('b5342a0a88687bbd241e4d089c2310564220a6c1' if strips else '283b41d1afd3312189f39d30b174c98c911cb594' if fibers else 'a2cba304a40db607596f3b0fad6d5024c6896a58' if current else '9fdb1898df26badd46dea1b392df4d9e200cb8d3')
+assert m['source']==('6d08e115d81a42a6db8e68e1814dd4620a32b3bf' if drape else 'b5342a0a88687bbd241e4d089c2310564220a6c1' if strips else '283b41d1afd3312189f39d30b174c98c911cb594' if fibers else 'a2cba304a40db607596f3b0fad6d5024c6896a58' if current else '9fdb1898df26badd46dea1b392df4d9e200cb8d3')
 for f,r in m['masters'].items():assert digest((root/'master'/f).read_bytes())==r
 p=dist/f'LIVS-{version}-Win64.zip'
 assert digest(p.read_bytes())==m['zip']
@@ -30,10 +32,14 @@ with ZipFile(p) as z:
  assert not z.testzip() and sorted(z.namelist())==sorted(m['files'])
  for k,v in m['files'].items():assert digest(z.read(k))==v
 print('PASS masters, ZIP, contents',m['zip'])
-old=read(ev.parent/('fibers43/full-result.json' if strips else 'axis42/full-result.json' if fibers else 'locks30/groom-result.json' if current else 'shoulder29/shoulder-result.json'))
+old=read(ev.parent/('strip44/full-result.json' if drape else 'fibers43/full-result.json' if strips else 'axis42/full-result.json' if fibers else 'locks30/groom-result.json' if current else 'shoulder29/shoulder-result.json'))
 
 
-if strips:
+if drape:
+ prior=read(dist/'LIVS-P2.44-Win64.json')
+ assert {k for k in m['baked'] if m['baked'][k]!=prior['baked'][k]}=={'M2.bin','F2.bin'}
+ assert {k for k in m['masters'] if m['masters'][k]!=prior['masters'][k]}=={'Hair.blend'}
+elif strips:
  prior=read(dist/'LIVS-P2.43-Win64.json')
  assert m['baked']==prior['baked'] and m['masters']==prior['masters']
 elif current and not fibers:
@@ -46,7 +52,7 @@ else:
 assert old['exe_sha256']==m['files']['LIVS.exe']['sha256']
 assert old['pck_sha256']!=m['files']['LIVS.pck']['sha256']
 pids={old['pid']}
-for s in ['groom','full','restore','bench']:
+for s in ['groom','full','restore','bench']+(['drape'] if drape else []):
  record=read(ev/(s+'-result.json'))
  for k in ['link_sha256','link_path','exe']:assert record[k]==old[k]
  assert record['exe'].startswith('D:') and record['build']==m['build'] and record['exit']==0 and record['last_event']=='escape'
@@ -55,7 +61,7 @@ for s in ['groom','full','restore','bench']:
  assert e['pid']==record['pid'] and e['build']==m['build'] and e['path']==record['exe'].replace(chr(92),'/')
  pids.add(record['pid'])
  print('PASS',s,e['pid'],e['path'],record['startup_ms'],'ms')
-assert len(pids)==5
+assert len(pids)==(6 if drape else 5)
 assert (ev/'before.png').read_bytes()==(ev/'after.png').read_bytes()==(ev.parent/'before.png').read_bytes()
 
 
@@ -166,7 +172,7 @@ for style,lod in itertools.product([1,2,3],[0,1]):
     assert abs(v['models'][j]['swing']-w['models'][0]['swing'])<1e-5
    assert [v['turn'],v['blink'],v['pose']['74']]==[w['turn'],w['blink'],w['pose']['74']]
 print('PASS paired crown, face and tip views, 18 matched 72-frame turns, blink, jaw and settling')
-for table in [root/('strips/base.csv' if strips else 'filaments/base.csv' if fibers else 'locks/e-0.csv'),root/('strips/chest.csv' if strips else 'filaments/chest.csv' if fibers else 'locks/e-1.csv'),ev/'replay.csv']:
+for table in [root/('drape/base.csv' if drape else 'strips/base.csv' if strips else 'filaments/base.csv' if fibers else 'locks/e-0.csv'),root/('drape/chest.csv' if drape else 'strips/chest.csv' if strips else 'filaments/chest.csv' if fibers else 'locks/e-1.csv'),ev/'replay.csv']:
  rows=list(csv.DictReader(table.open()))
  replay=table.parent==ev
  assert len(rows)==(2592 if replay else 432)
@@ -226,4 +232,9 @@ for line in (ev/'media.sha256').read_text().splitlines():
 print('PASS checksums',checked)
 if fibers:subprocess.run([sys.executable,root/'filaments/compare.py',ev],check=True)
 if fibers and not strips:subprocess.run([sys.executable,root/'filaments/flow_check.py',ev/'diagnostic'],check=True)
-if strips:subprocess.run([sys.executable,root/'strips/check.py'],check=True)
+if drape:
+ footage=frames('drape')
+ pictures=read(ev/'drape-stills.json')
+ check_clip(ev/'drape.mp4',len(footage),{n:title+'.jpg' for title,n in pictures.items()})
+ subprocess.run([sys.executable,root/'drape/check.py'],check=True)
+elif strips:subprocess.run([sys.executable,root/'strips/check.py'],check=True)
