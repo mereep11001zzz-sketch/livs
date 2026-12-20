@@ -1,0 +1,59 @@
+PASS masters, ZIP, contents {'bytes': 47655458, 'sha256': '79ee1722c4748b334a122402e802db15192b394443421ffcb391e0a0471006ae'}
+PASS thigh 33560 D:/LIVS-P2-bb2e74f/trial/Playtest/LIVS.exe 2953 ms
+PASS bench 25076 D:/LIVS-P2-bb2e74f/trial/Playtest/LIVS.exe 3765 ms
+PASS full 33404 D:/LIVS-P2-bb2e74f/trial/Playtest/LIVS.exe 2766 ms
+PASS restore 29372 D:/LIVS-P2-bb2e74f/trial/Playtest/LIVS.exe 4203 ms
+PASS supporting sole minimum, control inputs and comparison state
+PASS measured hand faces M 0 398 429 459 max gap mm 0.00021
+PASS measured hand faces M 1 484 515 545 max gap mm 0.00021
+PASS measured hand faces F 0 570 601 631 max gap mm 0.00021
+PASS measured hand faces F 1 656 687 717 max gap mm 0.00021
+PASS profile roundtrip, rejection and idle restart
+scenario     median   p95    max   edit    RAM MiB  GPU MiB
+near          1.45   1.58   1.68   0.00   440.78   200.83
+short         1.48   1.72   2.05   0.00   449.72   204.83
+long          1.48   1.74   2.19   0.00   459.94   215.96
+dither        1.50   1.72   2.27   0.00   470.08   219.96
+blend         1.49   1.69   1.99   0.00   472.88   219.96
+fringe        1.46   1.58   1.82   0.00   471.62   222.39
+curl          1.47   1.61   1.72   0.00   475.22   234.61
+far-curl      1.44   1.60   2.09   0.00   480.05   236.61
+far-bare      1.41   1.53   1.64   0.00   490.52   238.61
+far           1.46   1.64   1.78   0.00   490.50   240.61
+same4         3.95   4.12   4.64   0.00   508.07   252.61
+mixed4        4.02   4.39   4.59   0.00   521.97   277.73
+outside4      7.29   8.02   9.88   0.00   541.88   279.73
+edit1         4.09   4.53  43.09  38.98   546.30   281.73
+rebind1       4.07   4.34  46.34  42.19   547.09   281.73
+fringe4       4.05   4.39   5.10   0.00   548.22   281.73
+curl4         4.03   4.17   4.33   0.00   558.46   305.66
+curl8         7.22   7.42   7.67   0.00   564.25   301.66
+Budget exceptions []
+region p05/p95 205 {'axilla': [1.0, 1.0], 'elbow': [1.0, 1.0], 'hip': [0.871, 1.147], 'knee': [0.839, 1.243], 'wrist': [1.0, 1.0]}
+region p05/p95 223 {'axilla': [1.0, 1.0], 'elbow': [1.0, 1.0], 'hip': [1.0, 1.0], 'knee': [1.0, 1.0], 'wrist': [1.0, 1.0]}
+region p05/p95 241 {'axilla': [0.875, 1.424], 'elbow': [1.0, 1.0], 'hip': [1.0, 1.0], 'knee': [1.0, 1.0], 'wrist': [1.0, 1.0]}
+region p05/p95 259 {'axilla': [0.875, 1.424], 'elbow': [0.984, 1.047], 'hip': [1.0, 1.0], 'knee': [1.0, 1.0], 'wrist': [0.999, 1.003]}
+region p05/p95 277 {'axilla': [0.875, 1.424], 'elbow': [1.0, 1.0], 'hip': [1.0, 1.0], 'knee': [1.0, 1.0], 'wrist': [1.0, 1.0]}
+region p05/p95 295 {'axilla': [1.0, 1.0], 'elbow': [1.0, 1.0], 'hip': [1.0, 1.0], 'knee': [1.0, 1.0], 'wrist': [1.0, 1.0]}
+region p05/p95 429 {'axilla': [0.845, 1.347], 'elbow': [0.739, 1.245], 'hip': [1.0, 1.0], 'knee': [1.0, 1.0], 'wrist': [0.937, 1.035]}
+region p05/p95 515 {'axilla': [0.849, 1.358], 'elbow': [0.74, 1.272], 'hip': [1.0, 1.0], 'knee': [1.0, 1.0], 'wrist': [0.936, 1.033]}
+region p05/p95 601 {'axilla': [0.907, 1.294], 'elbow': [0.755, 1.18], 'hip': [1.0, 1.0], 'knee': [1.0, 1.0], 'wrist': [0.898, 1.056]}
+region p05/p95 687 {'axilla': [0.884, 1.306], 'elbow': [0.727, 1.187], 'hip': [1.0, 1.0], 'knee': [1.0, 1.0], 'wrist': [0.89, 1.056]}
+region p05/p95 735 {'axilla': [1.0, 1.0], 'elbow': [1.0, 1.0], 'hip': [0.871, 1.147], 'knee': [0.839, 1.243], 'wrist': [1.0, 1.0]}
+PASS motion inputs, topology switch, hair controls and matching camera sweeps
+turn swing max, last 0.49928 0.24369
+settle swing max, last 0.42752 0.00062
+before M outside / missing support / absent muscle / peak signed mm 22 150 0 4.869
+before F outside / missing support / absent muscle / peak signed mm 220 144 12 36.339
+after M outside / missing support / absent muscle / peak signed mm 0 0 52 -15.154
+after F outside / missing support / absent muscle / peak signed mm 0 0 54 -17.061
+full- M quad cm2 38.06 56.76 67.46 79.06 support cm2 38.49 50.86 45.08
+full- F quad cm2 28.53 44.03 52.9 62.52 support cm2 38.98 54.23 47.1
+low- M quad cm2 38.06 56.76 67.46 79.06 support cm2 38.49 50.86 45.08
+low- F quad cm2 28.53 44.03 52.9 62.52 support cm2 38.98 54.23 47.1
+Captured 512 models, intersections by category {'m_skin': 0, 'm_bone': 0, 'm_self': 0, 's_skin': 0, 's_bone': 0, 's_muscle': 0, 's_self': 0, 'skin_fold': 0}
+PASS 720 section areas, maximum difference cm2 4.8e-05
+PASS media 1270 decoded frames, 31 paired stills. Maximum luma MAE 0.7125
+PASS media 678 decoded frames, 48 paired stills. Maximum luma MAE 0.4563
+PASS checksums 98
+PASS source and regenerated binary hashes 12
