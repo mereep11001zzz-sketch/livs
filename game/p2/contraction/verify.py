@@ -22,7 +22,8 @@ def inspect(sex):
         t=tri[(tri.min(1)>=lo)&(tri.max(1)<hi)]-lo
         assert len(t)==476
         x,y=[v[lo:hi].reshape(15,16,3) for v in (rest,driven)]
-        assert np.array_equal(x[[0,1,12,13,14]],y[[0,1,12,13,14]])
+        fixed=[0,1,14] if name=='Brachialis' and 'deep_slide' in obj else [0,1,12,13,14]
+        assert np.array_equal(x[fixed],y[fixed])
         def length(a,i,j):return np.linalg.norm(a[i].mean(0)-a[j].mean(0))
         assert all(np.isfinite(y.ravel()))
         mid=length(y,4,8)/length(x,4,8)

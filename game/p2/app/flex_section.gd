@@ -115,7 +115,35 @@ func collect(a):
             for q in layer_segments[i]:top=minf(top,q.y)
             depths.append(top)
         depth=depths[1]-depths[0]
+    sample_lengths()
     queue_redraw()
+
+var rest_mm=[]
+var posed_mm=[]
+func sample_lengths():
+    # Material ring centroids of this individual's left brachialis. The
+    # reference is the current morph in bind space, independent of M.
+    rest_mm.clear()
+    posed_mm.clear()
+    var start=-1
+    for path in actor.meta.arm_paths.Muscle:
+        if path[0]=="Brachialis" and path[1]=="L":start=int(path[3])
+    assert(start>=0)
+    var prior=Vector3.ZERO
+    var former=Vector3.ZERO
+    for ring in 15:
+        var bind=Vector3.ZERO
+        var current=Vector3.ZERO
+        for j in range(start+16*ring,start+16*(ring+1)):
+            bind+=domains[3][2][j]
+            current+=local_point(3,j)
+        bind/=16.
+        current/=16.
+        if ring>0:
+            rest_mm.append((actor.global_basis*(bind-prior)).length()*1000.)
+            posed_mm.append((actor.global_basis*(current-former)).length()*1000.)
+        prior=bind
+        former=current
 
 func label(y,text,color="bcd0df",font_size=15):
     draw_string(ThemeDB.fallback_font,Vector2(17,y),text,HORIZONTAL_ALIGNMENT_LEFT,-1,font_size,Color(color))
@@ -137,8 +165,15 @@ func _draw():
         if points.size()>0:draw_multiline(points,Color(tint),1.9 if i==lod else 1.35,true)
     draw_line(Vector2(19,273),Vector2(51.6,273),Color("adc4d7"),2.)
     draw_string(ThemeDB.fallback_font,Vector2(19,265),"20 mm",HORIZONTAL_ALIGNMENT_LEFT,-1,11,Color("adc4d7"))
-    label(300,"Skin     /    %.2f mm   front"%depth,"84ffde")
-    label(321,"Control outline","93addc")
-    label(342,"Flexors and other muscle","f47f6d")
-    label(363,"Support","ffc468")
-    label(384,"Bone","fff5ce")
+    label(293,"Skin   %+.2f mm    /    Control"%depth,"84ffde",14)
+    label(311,"Muscle     Support     Bone","ffc68f",14)
+    draw_line(Vector2(17,319),Vector2(233,319),Color("345169"))
+    label(338,"BRACHIALIS   /   vs rest","e7f2fa",14)
+    var ratios=[]
+    for j in rest_mm.size():ratios.append(100.*(posed_mm[j]/rest_mm[j]-1.))
+    var span=maxf(45.,maxf(absf(ratios.min()),absf(ratios.max())))
+    for j in ratios.size():
+        var h=ratios[j]*23./span
+        draw_rect(Rect2(17+15.5*j,363-maxf(0.,h),12,maxf(.7,absf(h))),Color("7ddbc6" if h<=0. else "ffb470"))
+    draw_line(Vector2(16,363),Vector2(232,363),Color("87a9c1"))
+    label(403,"Min  %+.1f%%      Max  %+.1f%%"%[ratios.min(),ratios.max()],"c5dce7",14)

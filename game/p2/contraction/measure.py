@@ -46,7 +46,9 @@ def compare(r,src):
     mask=sel[mt].all(1)
     assert sel.sum()==720 and mask.sum()==476*3
     assert not md[~sel].any()
-    assert not md[sel].reshape(3,15,16,3)[:,[0,1,13,14]].any()
+    motion=md[sel].reshape(3,15,16,3)
+    assert not motion[:2,[0,1,12,13,14]].any()
+    assert not motion[2,[0,1,14]].any()
     assert not sections[1][3].any()
     head=[r['n'],r['stage'],q['hash'],round(q['factor'],6),round(q['angle'],6)]
     p0,side,front,axis=np.array(q['axis'])
