@@ -918,6 +918,7 @@ func hair_mesh(style,low,reverse_order=false):
         if i>=112 and i<184:width*=.44
         if i<112:width*=.87
         var last_dir=Vector3.ZERO
+        var last_axis=Vector3.ZERO
         # Preserve the exact first interval of each binding. Sample the
         # hanging helices more densely than the crown, including on LOD 1.
         var path=PackedVector3Array()
@@ -933,6 +934,27 @@ func hair_mesh(style,low,reverse_order=false):
             var p=guides[k].cubic_interpolate(guides[k+1],guides[maxi(start,k-1)],guides[mini(k+2,start+16)],t-a)
             path.append(guides[720*17+i] if low and j==0 else p)
             times.append(t/16.)
+        # Long locks pass the shoulder on unevenly spaced guide intervals.
+        # Diffuse corners along the local chord, retaining the first binding and tip.
+        if style>=2 and i>=184:
+            var original=path.duplicate()
+            for iteration in 4:
+                var relaxed=path.duplicate()
+                for j in range(crown_steps+1 if style==3 else 2,knots):
+                    var before=path[j]-path[j-1]
+                    var after=path[j+1]-path[j]
+                    var corner=1.-before.normalized().dot(after.normalized())
+                    if style==3 and corner<.16:continue
+                    var u=before.length()/maxf(.000001,before.length()+after.length())
+                    var target=path[j-1].lerp(path[j+1],u)
+                    # Move samples inwards on either side of tight bends.
+                    var left=1.-before.normalized().dot((path[j-1]-path[j-2]).normalized())
+                    var right=1.-after.normalized().dot((path[mini(j+2,knots)]-path[j+1]).normalized()) if j+1<knots else 0.
+                    var slide=.23*(smoothstep(.08,.32,right)-smoothstep(.08,.32,left))
+                    relaxed[j]=path[j].lerp(path[j+(1 if slide>0. else -1)],absf(slide))
+                    relaxed[j]=relaxed[j].lerp(target,0.46*smoothstep(.01,0.13,corner))
+                    relaxed[j]=original[j]+(relaxed[j]-original[j]).limit_length(.003 if style==3 else .006)
+                path=relaxed
         for j in knots+1:
             var distance=center.y-path[j].y
             var n=(path[j]-center).normalized()
@@ -941,9 +963,21 @@ func hair_mesh(style,low,reverse_order=false):
             var forward=(path[mini(j+1,knots)]-path[maxi(j-1,0)]).normalized()
             var edge=forward.cross(n).normalized()
             if edge.dot(last_dir)<0:edge=-edge
+            if j>0:
+                var transport=Quaternion(last_axis,forward)*last_dir
+                if edge.dot(transport)<0.:edge=-edge
+                var travel=path[j].distance_to(path[j-1])
+                var steer=minf(.38,.15*travel/width)
+                edge=transport.lerp(edge,steer).normalized()
+            last_axis=forward
             last_dir=edge
             var time=times[j]
             var size=width*(.008+.992*smoothstep(.0,.17,time))*(1.-.95*pow(time,3.92))
+            # Limit both longitudinal offsets to 24% of the adjoining interval.
+            for adj in [maxi(0,j-1),mini(knots,j+1)]:
+                if j==adj:continue
+                var step=path[adj]-path[j]
+                size=minf(size,.24*step.length_squared()/maxf(.000001,absf(step.dot(edge))))
             var u=vert.size()
             for d in [-1,1]:
                 var point=path[j]-standard.Head+edge*size*d
