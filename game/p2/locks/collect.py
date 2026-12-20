@@ -2,12 +2,14 @@
 from pathlib import Path
 import shutil,sys,json,itertools,subprocess,hashlib
 root=Path(__file__).resolve().parents[1]
-fibers='--fibers' in sys.argv
-if fibers:sys.argv.remove('--fibers')
+strips='--strips' in sys.argv
+if strips:sys.argv.remove('--strips')
+fibers=strips or '--fibers' in sys.argv
+if '--fibers' in sys.argv:sys.argv.remove('--fibers')
 current=fibers or '--coverage' in sys.argv
 if '--coverage' in sys.argv:sys.argv.remove('--coverage')
-version='P2.43' if fibers else 'P2.31' if current else 'P2.30'
-folder='fibers43' if fibers else 'coverage31' if current else 'locks30'
+version='P2.44' if strips else 'P2.43' if fibers else 'P2.31' if current else 'P2.30'
+folder='strip44' if strips else 'fibers43' if fibers else 'coverage31' if current else 'locks30'
 out=root/'evidence'/folder
 runs=Path(sys.argv[1])
 body=runs/'body'
