@@ -12,7 +12,7 @@ def report(old,new,dst):
         w=csv.writer(fp)
         w.writerow(['rig','profile','frame']+[label+'_'+k for label in ['super','deep'] for k in 'near_mm far_mm min max edge_min edge_max last_pair'.split()])
         for s in 'MF':
-            before=original(old/(s+'.sample'))
+            before=(frames if '--origins' in sys.argv else original)(old/(s+'.sample'))
             after=frames(new/(s+'.sample'))
             for a,r in zip(before,after,strict=True):
                 k,i,b,t,m,_,_=r
@@ -23,6 +23,9 @@ def report(old,new,dst):
                 row=[s,k,i]
                 if not i:ref={}
                 for lo,hi in [(480,720),(720,912)]:
+                    if '--origins' in sys.argv:
+                        # Every distal point and its last three sections.
+                        assert np.array_equal(a[4][hi-64:hi],m[hi-64:hi])
                     v=m[lo:hi].astype('d').reshape(-1,16,3)
                     gap=np.array([hum.find_nearest(p)[3] for p in v[0].tolist()])*1000
                     adj=np.diff(v,axis=0)

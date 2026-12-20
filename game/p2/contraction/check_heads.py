@@ -2,7 +2,9 @@
 import csv,math,json
 from pathlib import Path
 if not __debug__:raise RuntimeError('assertions required')
-ev=Path(__file__).resolve().parents[1]/'evidence/heads55'
+import sys
+dual='--origins' in sys.argv
+ev=Path(__file__).resolve().parents[1]/('evidence/humerus56' if dual else 'evidence/heads55')
 def table(path):
     with path.open(newline='') as f:return list(csv.DictReader(f))
 def trace(folder):
@@ -16,9 +18,16 @@ def validate(rows):
             assert all(float(r[h+k])==0 for k in ['bone','biceps','ulna_wall','self']),r
             assert 0<=float(r[h+'drift_mm'])<.002 and 0<=float(r[h+'plane_mm'])<.002,r
             assert -1.00001<=float(r[h+'cos'])<-.9999,r
+            if dual:
+                assert max(abs(float(r[h+k])) for k in ['origin_mm','origin_plane'])<.002
+                assert -1.00001<=float(r[h+'origin_cos'])<-.9999
+                assert float(r[h+'origin_area'])>0
             assert float(r[h+'area_mm2'])>0 and float(r[h+'ml'])>0
     for key in ['drift_mm','plane_mm','cos']:
         print('BF8',len(rows),key,'max',max(float(r[h+key]) for h in ['super_','deep_'] for r in rows))
+    if dual:
+        for key in ['origin_mm','origin_plane','origin_cos']:
+            print('BF10',len(rows),key,'max',max(float(r[h+key]) for h in ['super_','deep_'] for r in rows))
     print('PASS two heads, free wall, adjacent muscles and bone, oriented contact')
 if __name__=='__main__':
     rows=table(ev/'grid.csv')
@@ -35,19 +44,36 @@ if __name__=='__main__':
     for r,g in zip(rows,gaps):
         assert [g[k] for k in ['rig','profile','frame']]==[r[k] for k in ['rig','profile','frame']]
         for h in ('deep_','super_'):
-            assert 0<float(g[h+'near_mm'])<=float(g[h+'far_mm'])
+            assert 0<=float(g[h+'near_mm'])<=float(g[h+'far_mm'])
             assert all(math.isfinite(float(g[h+k])) for k in ['min','max','edge_min','edge_max','last_pair'])
-    print('BF9 OPEN humeral origin near and far samples mm',min(float(r[h+'near_mm']) for r in gaps for h in ['deep_','super_']),max(float(r[h+'far_mm']) for r in gaps for h in ['deep_','super_']))
+    if dual:
+        far=max(float(r[h+'far_mm']) for r in gaps for h in ['deep_','super_'])
+        old=table(ev.parent/'heads55/origins.csv')
+        assert len(old)==len(gaps) and far<.002
+        print('BF10 farthest sample before/after mm', max(float(r[h+'far_mm']) for r in old for h in ['deep_','super_']),far)
+        places=table(ev/'region.csv')
+        for s in 'MF':
+            p=[float(r['arm_fraction']) for r in places if r['rig']==s and r['ring']=='0']
+            assert len(p)==2 and .5<p[0]<p[1]<1
+            print('BF10 origin positions',s,p)
+        trial=table(ev.parents[1]/'contraction/trials/humerus-a.csv')
+        assert len(trial)==len(rows)
+        assert sum(float(r['pair'])>0 for r in trial)==1817
+    else:print('BF9 OPEN humeral origin near and far samples mm',min(float(r[h+'near_mm']) for r in gaps for h in ['deep_','super_']),max(float(r[h+'far_mm']) for r in gaps for h in ['deep_','super_']))
     for tag in 'abc':
         trials=table(ev.parents[1]/'contraction/trials'/('heads-'+tag+'.csv'))
         assert len(trials)==len(rows)
         assert sum(int(float(r['pair'])>0) for r in trials)==(272 if tag=='c' else 0)
     print('PASS failure control, 272 overlaps in c')
-    before=trace(ev.parent/'load54')
+    before=trace(ev.parent/('heads55' if dual else 'load54'))
     after=trace(ev)
     assert len(before)==len(after)==2740
     for r,b in zip(after,before):
-        for k in ('n','stage','keys','grip','piece','contact','config','layer','pose','span'):
+        if dual:
+            assert r['flexor']['proximal']==(r['stage'].split('-')[-1] not in ['move','carry','carrybase','release'])
+            if r['keys']!=b['keys']:assert r['stage'].endswith('-move') and r['keys'][-2:]==['3','K']
+        else:assert r['keys']==b['keys']
+        for k in ('n','stage','grip','piece','contact','config','layer','pose','span'):
             assert b[k]==r[k],(r['n'],k)
         for k in ('axis','factor','angle','weights','rendered','enabled','held','rest','peer','peer_drive'):
             assert b['flexor'].get(k)==r['flexor'].get(k),(r['n'],k)
@@ -68,7 +94,7 @@ if __name__=='__main__':
             p=samples[2*i+j]
             assert (p['stage'],p['n'],p['hash'],p['mode'])==(r['stage'],str(n),r['flexor']['hash'],mode)
             for k,h in enumerate(['deep','super']):
-                errors.append(abs(float(p[h+'_area_mm2'])-r['flexor']['areas'][k]))
+                errors.append(abs(float(p[h+('_origin_area' if dual and r['flexor']['proximal'] else '_area_mm2')])-r['flexor']['areas'][k]))
                 assert abs(float(p[h+'_ml'])-float(g[('run' if j==0 else 'ref')+'_'+h+'_ml']))<.0001
     print('Panel vs surface mm2, peak absolute error',max(errors))
     assert max(errors)<.01

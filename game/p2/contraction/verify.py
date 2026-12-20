@@ -21,7 +21,7 @@ def inspect(sex):
     if 'ulnar_patches' in obj:
         paths['BrachialisDeep']=json.loads(arm['arm_paths'])['Muscle'][-1][-2:]
         bone=bpy.data.objects['Structure'+sex]
-        for record in json.loads(obj['ulnar_patches']):
+        for record in json.loads(obj['ulnar_patches'])+json.loads(obj.get('humeral_patches','[]')):
             i,j=record['source'],record['begin']
             w=np.array(record['anchors'])
             assert w.min()>=0 and np.allclose(w.sum(1),1.)
@@ -30,7 +30,7 @@ def inspect(sex):
                 b=bone.data.shape_keys.key_blocks.get(k.name,bone.data.shape_keys.key_blocks[0])
                 errors.append(np.linalg.norm(c.points(k.data[j:j+16])-w@c.points(b.data[i:i+32]),axis=1).max())
             assert max(errors)<.0002
-            print(sex,record['name'],'ulna',len(errors),'keys, peak mm',max(errors))
+            print(sex,record['name'],'ulna' if j in (4040-16,13220-16) else 'humerus',len(errors),'keys, peak mm',max(errors))
     for name,(lo,hi) in paths.items():
         other[lo:hi]=False
         t=tri[(tri.min(1)>=lo)&(tri.max(1)<hi)]-lo

@@ -31,50 +31,57 @@ def closed(t):
     edges=Counter((a,b) for tri in t for a,b in zip(tri,np.roll(tri,1)))
     assert all(n==edges[b,a]==1 for (a,b),n in edges.items())
 
+def face_metrics(b,bt,x,t,first,u,v,origin):
+    facets=[[j+17,j+1,j] if side==0 else [j+16,j+17,j] for j in range(first,first+3) for side in range(2)]
+    # Match the exact supporting triangular faces and their winding.
+    assert np.array_equal(bt[np.isin(bt,np.array(facets)).all(1)],facets)
+    cap=t[t.max(1)<16] if origin else t[t.min(1)>=len(x)-16]
+    assert len(cap)==14
+    near=x[cap]
+    area=cross(near)
+    size=np.linalg.norm(area,axis=1)
+    patch=b[facets].astype('d')*1000.
+    length=0.
+    normal=[]
+    # Rows in cap order correspond to successive clips of carriers
+    # 4..6 in reverse order. Share only the boundary between cells.
+    for indices,j in [([0,1,2],4),([3,4],5),([5,6],2),([7,8],3),([9,10],0),([11,12,13],1)]:
+        a,l,r=patch[j]
+        basis=np.stack([l-a,r-a])
+        uv=(near[indices]-a)@np.linalg.pinv(basis)
+        dist=np.linalg.norm(uv@basis+a-near[indices],axis=-1)
+        length=max(length,dist.max())
+        assert uv.min()>-.001 and uv.sum(2).max()<1.001
+        n=cross(patch[j:j+1])[0]
+        normal.extend((area[indices]@n/np.linalg.norm(n)/size[indices]).tolist())
+    # Independent reconstruction by material coordinates.
+    anchors=[]
+    for w in [v,u]:
+        row=[]
+        for j in range(first,first+3):
+            row.extend([b[j]*(1-w)+b[j+16]*w,b[j]*(1-w)+b[j+17]*w])
+        row.append(b[first+3]*(1-w)+b[first+19]*w)
+        anchors.append(np.array(row,dtype='d')*1000.)
+    distal,proximal=anchors
+    expected=np.vstack([(distal[-1]+proximal[-1])/2,distal[::-1],(distal[0]+proximal[0])/2,proximal])
+    tip=x[(-np.arange(16))%16] if origin else x[-16:]
+    drift=np.linalg.norm(tip-expected,axis=1).max()
+    return [drift,length,max(normal),size.sum()/2]
+
 def inspect(b,bt,q,mt):
-    bones=tree(b,bt[(bt[:,0]<208)|(bt[:,0]>=368)])
+    dual='--origins' in sys.argv
+    humerus=tree(b,bt[bt[:,0]<208])
+    radius=tree(b,bt[bt[:,0]>=368])
     ulna=tree(b,bt[(bt[:,0]>=208)&(bt[:,0]<368)])
     biceps=tree(q,mt[mt.max(1)<480])
     reports=[]
     groups=[]
-    # Test on the actual 6 supporting triangles. No nearest-neighbour
-    # reassignment. Each of the 14 cap faces must fit on its own carrier.
-    facets=[]
-    for j in range(244,247):
-        facets.extend([[j+17,j+1,j],[j+16,j+17,j]])
     for lo,hi,u,v in [(480,720,.61,.94),(720,912,.08,.43)]:
         x=q[lo:hi].astype('d')*1000.
         t=component(mt,lo,hi)
-        cap=t[t.min(1)>=len(x)-16]
-        assert len(cap)==14
-        near=x[cap]
-        area=cross(near)
-        size=np.linalg.norm(area,axis=1)
-        patch=b[facets].astype('d')*1000.
-        length=0.
-        normal=[]
-        # Rows in cap order correspond to successive clips of carriers
-        # 4..6 in reverse order. Share only the boundary between cells.
-        for indices,j in [([0,1,2],4),([3,4],5),([5,6],2),([7,8],3),([9,10],0),([11,12,13],1)]:
-            a,l,r=patch[j]
-            basis=np.stack([l-a,r-a])
-            uv=(near[indices]-a)@np.linalg.pinv(basis)
-            dist=np.linalg.norm(uv@basis+a-near[indices],axis=-1)
-            length=max(length,dist.max())
-            assert uv.min()>-.001 and uv.sum(2).max()<1.001
-            n=cross(patch[j:j+1])[0]
-            normal.extend((area[indices]@n/np.linalg.norm(n)/size[indices]).tolist())
-        # Independent reconstruction by material coordinates.
-        anchors=[]
-        for w in [v,u]:
-            row=[]
-            for j in range(244,247):
-                row.extend([b[j]*(1-w)+b[j+16]*w,b[j]*(1-w)+b[j+17]*w])
-            row.append(b[247]*(1-w)+b[263]*w)
-            anchors.append(np.array(row,dtype='d')*1000.)
-        distal,proximal=anchors
-        expected=np.vstack([(distal[-1]+proximal[-1])/2,distal[::-1],(distal[0]+proximal[0])/2,proximal])
-        drift=np.linalg.norm(x[-16:]-expected,axis=1).max()
+        distal=face_metrics(b,bt,x,t,244,u,v,False)
+        if dual:
+            proximal=face_metrics(b,bt,x,t,*((98,.015,.235) if lo==480 else (99,.34,.55)),True)
         body=tree(q[lo:hi],t)
         groups.append(body)
         # Retract only the terminal boundary by 0.1% of the last
@@ -82,12 +89,18 @@ def inspect(b,bt,q,mt):
         trimmed=q[lo:hi].copy()
         trimmed[-16:]+=.001*(trimmed[-32:-16]-trimmed[-16:])
         wall=tree(trimmed,t[t.min(1)<len(x)-16])
-        hits=[len(body.overlap(ob)) for ob in [bones,biceps]]
+        if dual:
+            trimmed=q[lo:hi].copy()
+            trimmed[:16]+=.001*(trimmed[16:32]-trimmed[:16])
+            proximal_wall=tree(trimmed,t[t.max(1)>=16])
+        else:proximal_wall=body
+        hits=[len(proximal_wall.overlap(humerus))+len(body.overlap(radius)),len(body.overlap(biceps))]
         hits.append(len(wall.overlap(ulna)))
         hits.append(sum(a<j and not set(t[a]).intersection(t[j]) for a,j in body.overlap(body)))
         volume=-np.sum(cross(x[t])*(x[t][:,0]-x.mean(0)))/6000.
         assert volume>0
-        reports.extend([*hits,drift,length,max(normal),size.sum()/2,volume])
+        reports.extend([*hits,*distal,volume])
+        if dual:reports.extend(proximal)
     return [len(groups[0].overlap(groups[1])),*reports]
 
 def grid(src):
@@ -114,6 +127,7 @@ if __name__=='__main__':
     task,src,dst=sys.argv[-3:]
     with open(dst,'w',newline='') as fp:
         w=csv.writer(fp)
-        w.writerow((['rig','profile','frame'] if task=='grid' else ['stage','n','hash'])+['mode','pair']+[h+'_'+n for h in ['super','deep'] for n in 'bone biceps ulna_wall self drift_mm plane_mm cos area_mm2 ml'.split()])
+        extra=' origin_mm origin_plane origin_cos origin_area' if '--origins' in sys.argv else ''
+        w.writerow((['rig','profile','frame'] if task=='grid' else ['stage','n','hash'])+['mode','pair']+[h+'_'+n for h in ['super','deep'] for n in ('bone biceps ulna_wall self drift_mm plane_mm cos area_mm2 ml'+extra).split()])
         for tag,values in {'grid':grid,'win':win}[task](Path(src)):
             w.writerow(tag+[round(float(x),7) for x in values])

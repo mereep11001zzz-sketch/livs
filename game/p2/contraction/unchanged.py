@@ -8,7 +8,7 @@ if not __debug__:raise RuntimeError
 def read(sex,old):
     rig=bpy.data.objects['Drive.'+sex]
     parts=json.loads(rig['arm_paths'])
-    if not old:
+    if parts['Muscle'][-1][0]=='BrachialisDeep':
         x=parts['Muscle'].pop()
         assert x[:3]==['BrachialisDeep','L',0]
     data=[parts]

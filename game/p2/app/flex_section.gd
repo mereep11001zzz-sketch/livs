@@ -116,7 +116,7 @@ func collect(a):
             depths.append(top)
         depth=depths[1]-depths[0]
     sample_lengths()
-    inspect_ulna()
+    inspect_attachment()
     queue_redraw()
 
 var rest_mm=[]
@@ -148,34 +148,49 @@ func sample_lengths():
 
 # A local orthographic projection of the posed ulna and the last two
 # sections of both heads. The view is not a hidden-surface test.
+var proximal=true
 var insertion_scale=0.
 var footprints=[]
 var overlay=[]
-func inspect_ulna():
+func inspect_attachment():
     footprints.clear()
     overlay.clear()
-    var base_ulna=int(actor.meta.arm_paths.Structure[1][3])
+    var base_ring=int(actor.meta.arm_paths.Structure[0 if proximal else 1][3])+(96 if proximal else 32)
     var paths=actor.meta.arm_paths.Muscle
     var centers=[]
     var ends=[]
     for part in [paths[-1],paths[3]]:
-        var tip=int(part[4])
+        var tip=int(part[3])+16 if proximal else int(part[4])
         ends.append(tip)
         var center=Vector3.ZERO
         for j in range(tip-16,tip):center+=actor.to_global(local_point(3,j))
         centers.append(center/16.)
     var origin=centers[0].lerp(centers[1],.5)
     var right=(centers[1]-centers[0]).normalized()
+    if proximal:right=-right
     var radial=origin
     var shaft=Vector3.ZERO
-    for j in range(base_ulna+32,base_ulna+64):shaft+=actor.to_global(local_point(2,j))
-    radial-=shaft/32.
+    var bone_sections=[]
+    for k in 2:
+        var center=Vector3.ZERO
+        for j in range(base_ring+16*k,base_ring+16*(k+1)):center+=actor.to_global(local_point(2,j))
+        bone_sections.append(center/16.)
+    if proximal:
+        right=(bone_sections[1]-bone_sections[0]).normalized()
+        shaft=bone_sections[0].lerp(bone_sections[1],.28)
+    else:shaft=bone_sections[0].lerp(bone_sections[1],.5)
+    radial-=shaft
     var up=(radial-right*right.dot(radial)).normalized()
+    if proximal:up=up.rotated(right,-.88)
     var eye=right.cross(up)
-    var zoom=3.65
+    var zoom=3.5 if proximal else 3.65
     for n in 3:
-        var start=base_ulna+16 if n==0 else ends[n-1]-48
-        var finish=base_ulna+64 if n==0 else ends[n-1]
+        var start=base_ring-16 if n==0 else ends[n-1]-48
+        var count=48
+        if proximal:
+            start=base_ring if n==0 else ends[n-1]-16
+            count=32 if n==0 else 64
+        var finish=start+count
         var slot=2 if n==0 else 3
         var xyz=[]
         var local=[]
@@ -184,6 +199,11 @@ func inspect_ulna():
             xyz.append(v)
             var p=Vector2(v.dot(right),-v.dot(up))*1000.
             local.append(p)
+            if proximal:
+                if p.x<0.:zoom=minf(zoom,78./-p.x)
+                if p.x>0.:zoom=minf(zoom,160./p.x)
+                if absf(p.y)>.001:zoom=minf(zoom,82./absf(p.y))
+                continue
             if p.x<0.:zoom=minf(zoom,188./-p.x)
             if p.x>0.:zoom=minf(zoom,52./p.x)
             if p.y<0.:zoom=minf(zoom,110./-p.y)
@@ -192,12 +212,12 @@ func inspect_ulna():
         var mm2=0.
         for t in range(0,indices.size(),3):
             var i=indices[t]-start
-            if i<0 or i>=48:continue
+            if i<0 or i>=count:continue
             var j=indices[t+1]-start
             var k=indices[t+2]-start
-            if mini(j,k)<0 or maxi(j,k)>=48:continue
+            if mini(j,k)<0 or maxi(j,k)>=count:continue
             var face=(xyz[j]-xyz[i]).cross(xyz[k]-xyz[i])
-            var patch=n>0 and mini(i,mini(j,k))>=32
+            var patch=n>0 and (maxi(i,maxi(j,k))<16 if proximal else mini(i,mini(j,k))>=32)
             if patch:mm2+=face.length()*500000.
             var shade=.53+.47*absf(face.normalized().dot(eye))
             var tint=[Color("d3c6a3"),Color("54b9eb"),Color("ff916e")][n]
@@ -213,9 +233,9 @@ func draw_insertion():
     if footprints.size()!=2:return
     var anchor=Vector2(-875,-68)
     draw_rect(Rect2(anchor,Vector2(264,296)),Color("0a1a2af4"))
-    draw_string(ThemeDB.fallback_font,anchor+Vector2(16,26),"ULNA    /    LEFT ELBOW",HORIZONTAL_ALIGNMENT_LEFT,-1,16,Color("8de9d2"))
+    draw_string(ThemeDB.fallback_font,anchor+Vector2(16,26),"HUMERUS     /     3  Switch" if proximal else "ULNA     /     3  Switch",HORIZONTAL_ALIGNMENT_LEFT,-1,16,Color("8de9d2"))
     for tri in overlay:
-        var c=anchor+Vector2(200,152)
+        var c=anchor+(Vector2(90,121) if proximal else Vector2(200,152))
         draw_primitive(PackedVector2Array([c+tri[1],c+tri[2],c+tri[3]]),PackedColorArray([tri[4],tri[4],tri[4]]),PackedVector2Array())
     draw_line(anchor+Vector2(16,203),anchor+Vector2(16+10.*insertion_scale,203),Color("adc4d7"),2.)
     draw_string(ThemeDB.fallback_font,anchor+Vector2(16,196),"10 mm",HORIZONTAL_ALIGNMENT_LEFT,-1,12,Color("adc4d7"))

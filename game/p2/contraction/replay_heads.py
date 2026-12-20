@@ -5,7 +5,7 @@ import numpy as np
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 from measure import arrays,compare
 from attachment import inspect
-root=Path(__file__).resolve().parents[1]/'evidence/heads55'
+root=Path(__file__).resolve().parents[1]/('evidence/humerus56' if '--origins' in sys.argv else 'evidence/heads55')
 if not __debug__:raise RuntimeError('assertions required')
 def read(path):
     with (root/path).open(newline='') as f:return list(csv.DictReader(f))
@@ -32,4 +32,4 @@ for s in 'MF':
     target=list(next(r for r in measure if int(r['n'])==n).values())
     assert list(map(str,test[:3]))==target[:3]
     assert np.max(np.abs(np.array(test[3:],float)-np.array(target[3:],float)))<.0001
-    print('PASS',stage,n,row['flexor']['hash'],'two patches, contact and outer layers')
+    print('PASS',stage,n,row['flexor']['hash'],'attachment patches, contact and outer layers')

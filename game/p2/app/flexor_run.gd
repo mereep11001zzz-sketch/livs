@@ -50,6 +50,7 @@ static func snapshot(lab,event,j,n):
     event.flexor={"angle":a.belly.angle,"factor":a.belly.factor,"weights":a.belly.weights.duplicate(),"enabled":a.belly.enabled,"peak":v.peak,"depth":v.depth,"axis":[lab.triple(v.org),lab.triple(v.side),lab.triple(v.anterior),lab.triple(v.along)],"visible":v.visible,"local":j}
     event.flexor.rest_mm=v.rest_mm.duplicate()
     event.flexor.posed_mm=v.posed_mm.duplicate()
+    event.flexor.proximal=v.proximal
     event.flexor.inset_scale=v.insertion_scale
     event.flexor.areas=v.footprints.duplicate()
     var actual=[]
@@ -94,6 +95,7 @@ static func sample(lab):
                     for name in ["bone","muscle","support","skin"]:
                         lab.tap(KEY_L)
                         await lab.record(id+name,9)
+                lab.tap(KEY_3)
                 lab.tap(KEY_K)
                 await lab.record(id+"move",24)
                 await lab.record(id+"carry",8 if not variant else 2)

@@ -101,6 +101,15 @@ def compare(r,src):
         movers=tree(v,mt[mask])
         t=mt[mask]
         k=[len(x.overlap(movers)) for x in (flesh,bone,support,other)]
+        if '--origins' in sys.argv:
+            # The actual caps share the humerus. Only omit their contact
+            # faces and the 0.1% terminal strip in the humerus test.
+            sealed=v.copy()
+            wall=np.ones(len(t),bool)
+            for j in [np.where(core)[0][480],np.where(tail)[0][0]]:
+                sealed[j:j+16]+=.001*(sealed[j+16:j+32]-sealed[j:j+16])
+                wall&=~((t.min(1)>=j)&(t.max(1)<j+16))
+            k[1]=len(bone.overlap(tree(sealed,t[wall])))
         k.append(len(flesh.overlap(support)))
         k.append(sum(1 for i,j in movers.overlap(movers) if i<j and not set(t[i]).intersection(t[j])))
         pi=sections[0][1]
@@ -143,7 +152,7 @@ if __name__=='__main__':
     if '--heads' in sys.argv:suffix=suffix[:-3]+'super_ml super_mid super_dist deep_ml deep_mid deep_dist'.split()
     with out.open('w',newline='') as f:
         w=csv.writer(f)
-        w.writerow('n stage sha256 factor angle skin_peak skin_front muscle_peak muscle_front support_peak support_front'.split()+(('both_humerus cap_inclusive_ulna both_radius super_nearest_mm' if '--heads' in sys.argv else 'deep_humerus deep_ulna deep_radius ulna_mm').split() if '--insertion' in sys.argv else [])+[phase+'_'+n for phase in ('ref','run') for n in suffix])
+        w.writerow('n stage sha256 factor angle skin_peak skin_front muscle_peak muscle_front support_peak support_front'.split()+((('cap_inclusive_humerus cap_inclusive_ulna both_radius super_nearest_mm' if '--origins' in sys.argv else 'both_humerus cap_inclusive_ulna both_radius super_nearest_mm') if '--heads' in sys.argv else 'deep_humerus deep_ulna deep_radius ulna_mm').split() if '--insertion' in sys.argv else [])+[phase+'_'+n for phase in ('ref','run') for n in suffix])
         for r in events(src):
             if 'hash' not in r.get('flexor',{}):continue
             row=compare(r,src)

@@ -1,7 +1,7 @@
 extends Node3D
 
 const Actor=preload("res://actor.gd")
-const BUILD="P2.55d"
+const BUILD="P2.56c"
 const VIEWS=["FRONT","PROFILE","BACK","3/4","FACE","HAND","FEET","EAR","GRIP","CROWN","TORSO"]
 const LAYERS=["Surface","Bone","Muscle","Support"]
 var people=[]
@@ -417,9 +417,13 @@ func command(k):
             view=8
             zoom=1.
             orbit=0.
+            flex_panel.proximal=true
             belly_view=true
         return
     if belly_view:
+        if k==KEY_3:
+            flex_panel.proximal=not flex_panel.proximal
+            return
         if k==KEY_L:
             layer=(layer+1)%4
             people[who].set_layer(layer)
