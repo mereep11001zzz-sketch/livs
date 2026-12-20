@@ -622,7 +622,7 @@ func pose(walk,bend,up,twist,close,blink,jaw,turn,wrist=null,reaching=0.0,cleara
             meshes[4].set_blend_shape_value(5,advance)
             if rest.has("Toe1L"):
                 for j in 2:meshes[4].set_blend_shape_value(6+j,toes.amount[j])
-    follow(turn)
+    follow(turn,up)
     face_root.transform=pivot("Head")
     if sex!="Growth":
         facial_pose(blink,jaw)
@@ -895,6 +895,9 @@ func hair_mesh(style,low,reverse_order=false):
     var guides=FileAccess.get_file_as_bytes("res://"+name_key+".bin").to_vector3_array()
     var vert=PackedVector3Array()
     var modes=[PackedVector3Array(),PackedVector3Array(),PackedVector3Array(),PackedVector3Array(),PackedVector3Array()]
+    if style==2:
+        modes.append(PackedVector3Array())
+        modes.append(PackedVector3Array())
     var normal=PackedVector3Array()
     var tangents=PackedFloat32Array()
     var uv=PackedVector2Array()
@@ -988,12 +991,29 @@ func hair_mesh(style,low,reverse_order=false):
                 var reduction=smoothstep(.057,.151,distance)
                 modes[0].append(point-shift)
                 modes[1].append(point+shift)
-                modes[2].append(point.rotated(Vector3.UP,.63*reduction))
-                modes[3].append(point.rotated(Vector3.UP,-.63*reduction))
-                # Leave the scalp attached. Only the locks falling in front of
-                # the shoulders need clearance when the chest wall changes.
+                var turn_point=point
+                var drape=style==2 and guides[start+16].y<standard.Head.y-.035
+                var front=guides[start+16].z>0.
+                if drape:
+                    var allowance=smoothstep(-.042,.103,-point.y)
+                    turn_point.z+=(.026 if front else -.022)*allowance
+                modes[2].append(turn_point.rotated(Vector3.UP,.63*reduction))
+                modes[3].append(turn_point.rotated(Vector3.UP,-.63*reduction))
+                # Keep the scalp attached and allow for chest and back depth.
                 var curtain=smoothstep(.040,.118,point.z)*smoothstep(.082,.202,distance) if j>0 else 0.
+                if drape:
+                    curtain=smoothstep(.063,.215,-point.y) if front else -.17*smoothstep(.058,.174,-point.y)
                 modes[4].append(point+Vector3(0,0,.085*curtain))
+                if style==2:
+                    # Below the neck let gravity oppose the forward tilt of the head.
+                    var fall=maxf(0.,-point.y) if drape else 0.
+                    modes[5].append(point+Vector3(0.,0.,(.105 if front else .074)*fall*smoothstep(.010,.105,fall)))
+                    # Open only the free lengths in response to a shorter neck,
+                    # reduced skull or a moving shoulder. Keep the roots pinned.
+                    var extra=(.027 if sex.begins_with("M") else .036) if front else -.018
+                    var outer=smoothstep(.086,.143,absf(path[j].x))
+                    if front:extra+=.011*outer
+                    modes[6].append(point+Vector3(0.,0.,extra*smoothstep(-.050,.080,-point.y) if drape else 0.))
                 normal.append((n+edge*.14*d).normalized())
                 tangents.append_array(PackedFloat32Array([forward.x,forward.y,forward.z,1.]))
                 uv.append(Vector2((float(i%4)+(.01 if d==-1 else .99))*.25,time))
@@ -1024,6 +1044,8 @@ func hair_mesh(style,low,reverse_order=false):
         mesh.add_blend_shape("lag"+str(targets.size()))
         targets.append(arrays)
     mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,a,targets,{},Mesh.ARRAY_CUSTOM_RGB_FLOAT<<Mesh.ARRAY_FORMAT_CUSTOM0_SHIFT)
+    if style==2 and OS.get_environment("LIVS_P2_SUITE")=="drape":
+        mesh.set_meta("drape",[tris,vert,modes])
     coiffures[key]=mesh
     return mesh
 func dress(style,alpha,matte=false):
@@ -1083,7 +1105,7 @@ var swing=0.
 var angular=0.
 var previous=0.
 var speed=1./60.
-func follow(turn):
+func follow(turn,up):
     var dt=clampf(speed,.001,.035)
     var velocity=(turn-previous)/dt
     previous=turn
@@ -1095,6 +1117,12 @@ func follow(turn):
         hair.set_blend_shape_value(2,clampf(-turn/.63,0.,1.))
         hair.set_blend_shape_value(3,clampf(turn/.63,0.,1.))
         hair.set_blend_shape_value(4,curtain_fit)
+        if hair.mesh.get_blend_shape_count()>5:
+            hair.set_blend_shape_value(5,val("Age"))
+            var fit=-.40*val("Skull")-.36*val("SkullDepth")-.52*val("NeckLength")
+            fit+=.32*absf(val("Age"))+.24*absf(val("Asymmetry"))+.36*maxf(0.,val("Lat"))
+            fit+=.33*maxf(0.,val("RibDepth"))+.24*maxf(0.,val("Fat"))
+            hair.set_blend_shape_value(6,clampf(maxf(0.,fit)+.55*up+.36*absf(swing),0.,1.))
 var hand_tri=[[],[]]
 # Wrist-local IK for a 32 mm block. Solve only on a profile edit, never per draw.
 var pinch_pose=[]

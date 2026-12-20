@@ -22,6 +22,41 @@ def crown(x,y):
  # Project the tangent plane using angular distance from the top of the skull.
  return surface(math.atan2(x,-y),max(.001,min(2.48,math.hypot(x,y))))
 
+def settle(pts,head,sex):
+ # Sculpt the free lengths against separate shoulder and torso profiles.
+ # These controls are relative to the neck/head pivot, in Blender metres.
+ if pts[-1][2]>head-.035:return
+ male=sex=='M'
+ front=pts[-1][1]<0.
+ tip=pts[-1]
+ # Let neighbouring lengths separate on the collarbone and turn as a group.
+ arc=min(1.,max(-1.,(abs(tip[0])-.122)/.021))
+ side=1. if tip[0]>0. else -1.
+ for q in pts[2:]:
+  depth=head-q[2]
+  w=ease((depth+.088)/.136)
+  if not w:continue
+  if front:
+   chest=ease((depth-.052)/.207) if male else ease((depth-.073)/.174)
+   border=(.073+.087*chest if male else .055+.099*chest)
+   spread=(.06+.52*ease((depth+.024)/.153))*(-q[1]-.174)
+   target=border+spread+.012+.005*arc*arc+.018*(1.-ease((depth-.006)/.132))
+   target-=(.016 if male else .024)*ease((depth+.050)/.126)
+   target-=(.008 if male else .019)*arc*ease((depth-.050)/.105)
+   q[1]=mix(q[1],-target,w)
+   q[0]*=1.-.085*w
+   q[0]+=side*(.016*arc-.005)*ease((depth-.026)/.139)
+   q[0]+=side*.012*ease((depth-.188)/.117)
+   q[1]-=.006*ease((depth-.218)/.108)
+  else:
+   crest=ease((depth+.032)/.172)
+   taper=ease((depth-.174)/.149)
+   border=(.097+.040*crest-.014*taper if male else .069+.021*crest-.022*taper)
+   spread=.61*(q[1]-(.172 if male else .132))
+   border-=(.011 if male else .003)*ease((depth+.050)/.134)
+   q[1]=mix(q[1],border+spread,w)
+   q[0]*=1.-.19*w
+
 def trace(u,i,style):
  rng=random.Random(5830+style*731+i)
  if i<112:
@@ -235,9 +270,11 @@ for sex in 'MF':
  for style in range(1,4):
   data=bpy.data.curves.new(sex+str(style),'CURVE');data.dimensions='3D'
   faces=[]
+  head=arm.data.bones["Head"].head_local.z
   for i in range(720):
    # Comb around a slightly off-centre part, with a small crown whorl.
    pts,tri=trace(-pi+2*pi*i/112,i,style)
+   if style==2:settle(pts,head,sex)
    faces.append(tri)
    sp=data.splines.new('POLY');sp.points.add(len(pts)-1)
    for k,(pt,v) in enumerate(zip(sp.points,pts)):

@@ -1,7 +1,7 @@
 extends Node3D
 
 const Actor=preload("res://actor.gd")
-const BUILD="P2.44"
+const BUILD="P2.45"
 const VIEWS=["FRONT","PROFILE","BACK","3/4","FACE","HAND","FEET","EAR","GRIP","CROWN","TORSO"]
 const LAYERS=["Surface","Bone","Muscle","Support"]
 var people=[]
@@ -556,7 +556,7 @@ func _process(dt):
     if armed:dt=1./30.
     for a in people:a.speed=dt
     if armed and capture!="bench":t=rig_frame/30.
-    if armed and capture in ["groom","thorax"]:t=(rig_frame-head_clock-1.)/30.
+    if armed and capture in ["groom","thorax","drape"]:t=(rig_frame-head_clock-1.)/30.
     frame+=1
     t+=dt
     blink=maxf(0,blink-dt)
@@ -886,6 +886,7 @@ func record(stage,n):
         if capture in ["measure","restore"] and i==n-1:preload("res://measure_run.gd").capture(self,event)
         if capture=="thorax" and i==n-1:preload("res://thorax_run.gd").capture(self,event)
         if capture in ["volume","restore"] and i==n-1:preload("res://volume_run.gd").capture(self,event)
+        if capture=="drape":drape_test.snapshot(self,event)
         if capture=="groom":
             event.matte=hair_matte
             event.turn=blend[KEY_Q]*sin(t*5)*.63
@@ -904,6 +905,7 @@ func change(name,value):
     for i in roundi(absf(value-people[who].val(name))*4):tap(KEY_EQUAL if value>people[who].val(name) else KEY_MINUS)
 func both(k):
     tap(k);tap(KEY_TAB);tap(k);tap(KEY_TAB)
+var drape_test
 var head_clock=0
 func groom_suite():
     neutral()
@@ -996,6 +998,9 @@ func run_suite():
     elif capture=="volume":await preload("res://volume_run.gd").sample(self)
     elif capture=="face":await preload("res://face_run.gd").sample(self)
     elif capture=="bench":await bench()
+    elif capture=="drape":
+        drape_test=preload("res://drape.gd").new()
+        await drape_test.sample(self)
     elif capture=="groom":await groom_suite()
     elif capture=="restore":
         await record("restart",18)

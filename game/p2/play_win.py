@@ -20,7 +20,7 @@ dest.mkdir(parents=True,exist_ok=False)
 if a.forearm_pair:
     assert a.suite=='restore' and not (dest.parent/'p2-person.json').exists()
 link_before = hashlib.sha256(a.link.read_bytes()).hexdigest()
-if a.suite not in ('full','restore','bench','probe','pinch','groom','face','volume','thorax','measure','wrist','arm','joint','shoulder','extremities','gait','digits','foot','knee'):raise ValueError('suite')
+if a.suite not in ('full','restore','bench','probe','pinch','drape','groom','face','volume','thorax','measure','wrist','arm','joint','shoulder','extremities','gait','digits','foot','knee'):raise ValueError('suite')
 os.environ.pop("LIVS_P0_PROBE",None)
 os.environ["LIVS_P2_CAPTURE"]=str(dest)
 os.environ["LIVS_P2_SUITE"]=a.suite
@@ -101,7 +101,7 @@ if a.suite=="bench":
         assert stats[name]['matches']>0
         (dest/'os.json').write_text(json.dumps(stats,indent=2))
         (dest/(name+'.done')).write_text('sampled')
-wait_for(lambda: (dest/"finished.txt").is_file(),180)
+wait_for(lambda: (dest/"finished.txt").is_file(),480 if a.suite=="drape" else 180)
 key(27,True)
 assert k.WaitForSingleObject(proc,10000)==0,"exit timeout"
 code = w.DWORD()
