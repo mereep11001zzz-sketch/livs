@@ -5,6 +5,7 @@ name: LIVS Native Windows smoke
       - codex/livs-native-engine
     paths:
       - engine/**
+      - "tools/cloud/art/**"
       - .github/workflows/livs-native-win64.yml
 permissions:
   contents: read
@@ -16,7 +17,10 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
           persist-credentials: false
-      - name: Configure and compile standalone Win64 preview
+          sparse-checkout: |
+            engine
+            tools/cloud/art
+      - name: Compile standalone Win64 preview
         shell: pwsh
         run: |
           $build = Join-Path $env:RUNNER_TEMP 'livs-native'
@@ -24,17 +28,62 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           cmake --build $build --config Release --parallel
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-      - name: Run native headless tests on Windows
+      - name: Test the engine and stage only synthetic preview assets
         shell: pwsh
         run: |
           $build = Join-Path $env:RUNNER_TEMP 'livs-native'
           ctest --test-dir $build -C Release --output-on-failure -V
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          $exe = Join-Path $build 'Release/livs_native.exe'
+          $stage = Join-Path $env:RUNNER_TEMP 'LIVS-Native-Synthetic'
+          New-Item -ItemType Directory (Join-Path $stage 'fixtures') | Out-Null
+          Copy-Item (Join-Path $build 'Release/livs_native.exe') (Join-Path $stage 'LIVS-Native.exe')
+          $exe = Join-Path $stage 'LIVS-Native.exe'
+          $m = Join-Path $stage 'fixtures/NativeSyntheticM-M01.glb'
+          $f = Join-Path $stage 'fixtures/NativeSyntheticF-F01.glb'
+          Copy-Item engine/fixtures/NativeSyntheticM-M01.glb $m
+          Copy-Item engine/fixtures/NativeSyntheticF-F01.glb $f
+          Copy-Item engine/third_party/cgltf-LICENSE.txt (Join-Path $stage 'LICENSE-cgltf.txt')
+          Copy-Item engine/fixtures/PLAY.txt (Join-Path $stage 'PLAY.txt')
+          Copy-Item tools/cloud/art/native_people.md (Join-Path $stage 'ART-PROVENANCE.md')
+          $cache = Get-Content (Join-Path $build 'CMakeCache.txt')
+          $linkLine = $cache | Select-String '^CMAKE_LINKER:FILEPATH=' | Select-Object -First 1
+          if (!$linkLine) { throw "CMake linker unavailable for PE dependency proof." }
+          $linker = $linkLine.Line -replace '^CMAKE_LINKER:FILEPATH=', ''
+          & $linker /dump /dependents $exe | Tee-Object (Join-Path $stage 'PE-DEPENDENCIES.txt')
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          if (Select-String -Path (Join-Path $stage 'PE-DEPENDENCIES.txt') -Pattern 'VCRUNTIME\d|MSVCP\d') {
+            throw "Synthetic preview needs an external Visual C++ runtime."
+          }
           $save = Join-Path $env:RUNNER_TEMP ("livs-" + [guid]::NewGuid() + ".save")
           & $exe --save-roundtrip $save
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          if (!(Test-Path (Join-Path $build 'native-preview.ppm'))) {
-            throw "Software renderer did not write a frame"
+          & $exe --render-glb $m $f (Join-Path $stage 'native-characters.ppm')
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Present a Win32 window and exercise both actors with keyboard messages
+        shell: pwsh
+        run: |
+          $stage = Join-Path $env:RUNNER_TEMP 'LIVS-Native-Synthetic'
+          $exe = Join-Path $stage 'LIVS-Native.exe'
+          $m = Join-Path $stage 'fixtures/NativeSyntheticM-M01.glb'
+          $f = Join-Path $stage 'fixtures/NativeSyntheticF-F01.glb'
+          & $exe --window-test $m $f | Tee-Object (Join-Path $stage 'WINDOW-TEST.txt')
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Bundle only tested public synthetic files
+        shell: pwsh
+        run: |
+          $stage = Join-Path $env:RUNNER_TEMP 'LIVS-Native-Synthetic'
+          $report = Join-Path $stage 'BUILD.json'
+          $records = Get-ChildItem $stage -File -Recurse | Sort-Object FullName | ForEach-Object {
+            @{path = [IO.Path]::GetRelativePath($stage, $_.FullName).Replace('\','/'); bytes = $_.Length; sha256 = (Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLowerInvariant()}
           }
-          Write-Host "Native headless test only; interactive Win32 window was not operated."
+          @{schema='livs-native-synthetic-preview-v1'; commit=$env:GITHUB_SHA; platform='Windows x64'; scope='two synthetic rigs, software render and automated Win32 keyboard; no production art, GPU or human playtest'; files=@($records)} | ConvertTo-Json -Depth 5 | Set-Content -Encoding utf8 $report
+          $zip = Join-Path $env:RUNNER_TEMP 'LIVS-Native-Synthetic-Win64.zip'
+          Compress-Archive -Path (Join-Path $stage '*') -DestinationPath $zip -CompressionLevel Optimal
+          if ((Get-Item $zip).Length -gt 5MB) { throw "Synthetic preview exceeds the 5 MiB delivery budget." }
+          Write-Host "Synthetic Win64 ZIP bytes:" (Get-Item $zip).Length
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: LIVS-Native-Synthetic-Win64
+          path: ${{ runner.temp }}/LIVS-Native-Synthetic-Win64.zip
+          retention-days: 3
+          if-no-files-found: error

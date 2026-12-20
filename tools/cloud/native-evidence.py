@@ -74,6 +74,7 @@ def main():
                 "tools/cloud/native-build.sh", "tools/cloud/native-evidence.py") if tracked else None
     files = sorted(p for p in (root / "engine" / "src").glob("*")
                    if p.is_file() and p.suffix in {".cpp", ".hpp"})
+    files += sorted(p for p in (root / "engine" / "third_party").glob("*") if p.is_file())
     files += [root / p for p in ("engine/CMakeLists.txt", "tools/cloud/native-build.sh",
                                 "tools/cloud/native-evidence.py")]
     logs = out / "logs"

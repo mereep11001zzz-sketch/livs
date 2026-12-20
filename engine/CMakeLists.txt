@@ -1,9 +1,11 @@
 cmake_minimum_required(VERSION 3.16)
 project(livs_native VERSION 0.1.0 LANGUAGES CXX)
-add_executable(livs_native src/main.cpp src/world.cpp src/renderer.cpp)
+add_executable(livs_native src/main.cpp src/world.cpp src/renderer.cpp src/asset.cpp)
 target_compile_features(livs_native PRIVATE cxx_std_17)
 set_target_properties(livs_native PROPERTIES CXX_EXTENSIONS OFF)
 if(MSVC)
+  # The synthetic preview ZIP does not require installing the VC redistributable.
+  set_property(TARGET livs_native PROPERTY MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
   target_compile_options(livs_native PRIVATE /W4 /utf-8)
 else()
   target_compile_options(livs_native PRIVATE -Wall -Wextra -Wpedantic)

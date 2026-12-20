@@ -63,7 +63,7 @@ case "$MODE" in
   direct)
     stage compiler-version "$CXX_CMD" --version
     stage compile "$CXX_CMD" -std=c++17 -O2 -Wall -Wextra -Wpedantic \
-      "$ROOT/engine/src/main.cpp" "$ROOT/engine/src/world.cpp" "$ROOT/engine/src/renderer.cpp" \
+      "$ROOT/engine/src/main.cpp" "$ROOT/engine/src/world.cpp" "$ROOT/engine/src/renderer.cpp" "$ROOT/engine/src/asset.cpp" \
       -o "$OUT/livs_native"
     EXE="$OUT/livs_native"
     ;;

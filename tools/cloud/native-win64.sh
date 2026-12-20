@@ -10,7 +10,7 @@ command -v "$CC" >/dev/null || {
 }
 mkdir -p "$OUT"
 "$CC" -std=c++17 -O2 -Wall -Wextra -Wpedantic -static -static-libgcc -static-libstdc++ \
-  "$ROOT/engine/src/main.cpp" "$ROOT/engine/src/world.cpp" "$ROOT/engine/src/renderer.cpp" \
+  "$ROOT/engine/src/main.cpp" "$ROOT/engine/src/world.cpp" "$ROOT/engine/src/renderer.cpp" "$ROOT/engine/src/asset.cpp" \
   "$ROOT/engine/src/win32.cpp" -luser32 -lgdi32 -o "$OUT/livs_native.exe"
 file "$OUT/livs_native.exe" | grep -E 'PE32\+.*x86-64'
 printf '%s\n' 'Win64 cross-build only; Windows launch and rendered/interactive tests are separate.'

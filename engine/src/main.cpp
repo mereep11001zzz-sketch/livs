@@ -3,6 +3,7 @@
 #include <algorithm>
 #include <chrono>
 #include <fstream>
+#include <filesystem>
 #include <iomanip>
 #include <locale>
 #include <iostream>
@@ -54,6 +55,45 @@ void benchmark() {
 }
 int main(int argc, char** argv) {
     using namespace livs;
+    if (argc == 3 && std::string(argv[1]) == "--inspect-glb") {
+        Figure model;
+        std::string error;
+        if (!load_glb(argv[2], model, error)) {
+            std::cerr << error << '\n'; return 1;
+        }
+        std::cout << "GLB: triangles=" << model.triangles << " joints=" << model.joints
+                  << " skin_vertices=" << model.skin_vertices << " motion_joints=" << model.motion_joints << '\n';
+        return 0;
+    }
+    if ((argc == 4 && (std::string(argv[1]) == "--play-glb" || std::string(argv[1]) == "--window-test"))
+        || (argc == 5 && std::string(argv[1]) == "--render-glb")) {
+        Figure a, b;
+        std::string error;
+        if (!load_glb(argv[2],a,error) || !load_glb(argv[3],b,error)) {
+            std::cerr << error << '\n'; return 1;
+        }
+        if (a.motion_joints < 4 || b.motion_joints < 4 || !a.skin_vertices || !b.skin_vertices) {
+            std::cerr << "Need two skinned GLBs with named limbs.\n"; return 1;
+        }
+        const World trial;
+        const auto neutral=render(trial,&a,&b);
+        if (render(trial,&a,&b,0.75,0)==neutral ||
+            render(trial,&a,&b,0,-0.75)==neutral ||
+            render(trial,&b,&a)==neutral) {
+            std::cerr << "Expected visible pose and model identity differences.\n"; return 1;
+        }
+        if (argc==5) {
+            World st; st.player={-900,-1200}; st.peer={900,-1200};
+            if (!write_ppm(render(st,&a,&b,.72,-.72,0,0,1.8),argv[4])) return 1;
+            std::cout << "LIVS Native GLB PASS | both skins visible, identities and poses differ\n";
+            return 0;
+        }
+#ifdef _WIN32
+        return play_win32(&a,&b,std::string(argv[1])=="--window-test");
+#else
+        std::cerr << "This preview only provides an interactive window on Windows.\n"; return 2;
+#endif
+    }
     if (argc == 2 && std::string(argv[1]) == "--benchmark") {
         benchmark();
         return 0;
@@ -93,12 +133,26 @@ int main(int argc, char** argv) {
         return ok ? 0 : 1;
     }
 #ifdef _WIN32
-    if (argc == 1) return play_win32();
+    if (argc == 1) {
+        const auto dir=std::filesystem::absolute(argv[0]).parent_path();
+        const auto a_path=dir/"fixtures"/"NativeSyntheticM-M01.glb";
+        const auto b_path=dir/"fixtures"/"NativeSyntheticF-F01.glb";
+        Figure a,b;
+        std::string error;
+        if (std::filesystem::exists(a_path) || std::filesystem::exists(b_path)) {
+            if (!load_glb(a_path.string(),a,error) || !load_glb(b_path.string(),b,error)) {
+                std::cerr << error << '\n'; return 1;
+            }
+            return play_win32(&a,&b);
+        }
+        return play_win32();
+    }
 #endif
     std::cout << "LIVS Native preview\n  --self-test\n  --benchmark\n  --render <preview.ppm>\n"
                  "  --save-roundtrip <new-scratch-file>\n"
+                 "  --inspect-glb <asset.glb>\n  --render-glb <a.glb> <b.glb> <out.ppm>\n"
 #ifdef _WIN32
-                 "  no args: Win32 preview; WASD/arrow keys move, Esc exits.\n"
+                 "  --play-glb <a.glb> <b.glb> or no args: Win32 preview; 1/2 select, WASD/arrow keys move.\n"
 #endif
         ;
     return argc == 1 || (argc == 2 && std::string(argv[1]) == "--help") ? 0 : 2;
