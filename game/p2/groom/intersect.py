@@ -31,9 +31,10 @@ def measure(out,folder,tag):
     body=read(f)
     tree=bvh(body,skin)
     for style,(v,tri,deltas,p,cap) in enumerate(styles,1):
-     count=314 if lod else 720
+     old=len(v)==2*(314 if lod else 720)*(([8,8,12] if lod else [16,16,24])[style-1]+1)
+     count=(314 if old else 416) if lod else 720
      segments=len(v)//(count*2)-1
-     assert len(tri)==2*segments*count and segments in ([8,12] if lod else [16,24])
+     assert len(tri)==2*segments*count and segments==(([8,8,12] if lod else [16,16,24]) if old else ([12,16,28] if lod else [16,24,36]))[style-1]
      points=v.copy()
      assert len(deltas)==len(meta)-17
      for value,d in zip(meta[17:],deltas):

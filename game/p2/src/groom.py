@@ -29,8 +29,12 @@ def trace(u,i,style):
   pts=[]
   for k in range(17):
    f=k/16.
-   phi=u+.64*(1-f)**3+.034*sin(2*pi*f)
-   q,n,tri=surface(phi,mix(.014,boundary(u)+.017*sin(13*u)*f**4,f))
+   # Flow around the part instead of terminating the lining in a comb.
+   bank=1 if u>(-.31 if style==1 else -.05) else -1
+   margin=.116*bank*exp(-3.5*u*u) if style!=1 else .13*exp(-2.3*u*u)
+   phi=u+.64*(1-f)**3+.034*sin(2*pi*f)+margin*ease((f-.51)/.49)
+   hairline=boundary(u)-(.045+.026*sin(17*u))*exp(-1.55*u*u)
+   q,n,tri=surface(phi,mix(.014,hairline+.017*sin(13*u)*f**4,f))
    if not k:root=faces_map[tri]
    else:q+=n*(.0045+.004*sin(pi*f))
    pts.append(q)
@@ -38,13 +42,15 @@ def trace(u,i,style):
  if i<184:
   side=-1 if i<148 else 1
   r=((i-112)%36+rng.uniform(.18,.82))/36.
-  angle=side*(.02+1.28*r)
+  angle=side*(.015+1.28*r**1.34)
   curl=side*(.13+.20*(1.-r)) if style!=1 else .39*(1-r)+side*.09
   pts=[]
-  end=.045+rng.uniform(-.025,.075)+.045*sin(angle*6.)
+  # Stagger the transition from vellus-like wisps to the main part.
+  end=.012+rng.uniform(-.069,.060)+.024*sin(angle*6.)+.024*sin(angle*19.)
+  curl+=rng.uniform(-.095,.105)
   for k in range(17):
    t=k/16.
-   phi=angle+curl*t+.034*sin(t*pi)
+   phi=angle+curl*t+.040*sin(t*pi)+.021*sin(angle*28.+t*4.)*t*t
    q,n,tri=surface(phi,boundary(phi)-.19*(1-t)+end*t)
    if not k:root=faces_map[tri]
    else:q+=n*(.0035+.004*sin(t*pi)+.0015*t)
@@ -69,7 +75,10 @@ def trace(u,i,style):
  dev=rank*.097+rng.uniform(-.010,.010)
  bulk=lock.uniform(.016,.025) if short else lock.uniform(.018,.032)
  bulk+=rank*.005+rng.uniform(-.002,.002)
- if coil:bulk+=.016
+ if coil:bulk+=.009
+ # Avoid lifted strips across the transition from the part to long locks.
+ if hang:bulk-=.011*exp(-((u+1.42)/.54)**2)
+ if short:bulk-=.009*exp(-((u-.83)/.33)**2)
  # The part runs from the forehead to a whorl behind the crown.
  # Interleave shallower roots to fill the swept scalp between major locks.
  line_x=-.31 if short else -.074 if style==2 else .12
@@ -91,17 +100,17 @@ def trace(u,i,style):
   if forward:end+=.13+.094*cos(end_phi*4.+.3)
   if abs(u)>1.26 and abs(u)<1.70:end=min(1.08,end)
  elif forward:
-  end_phi=bank*(.56+.68*abs(u))+.5*dev
-  end=boundary(end_phi)+.054+.12*abs(u)+lock.uniform(-.038,.04)
+  end_phi=bank*(.36+.86*abs(u))+.55*dev
+  end=boundary(end_phi)+.05+.092*abs(u)+lock.uniform(-.028,.045)
  elif back:
   end_phi=sign*mix(1.89,pi+.028,(abs(u)-1.55)/(pi-1.55))+dev
   end=boundary(end_phi)+.062
  else:
   end_phi=sign*mix(.95,1.32,(abs(u)-.90)/.65)+dev
   end=1.19
- end+=rng.uniform(-.039,.045)
+ end+=rng.uniform(-.067,.078)
  if hang and back and child in (1,3,6):end+=.05
- if coil and forward:end+=.093*sin(3.1*u)**2
+ if coil and forward:end+=.02+.069*sin(3.1*u)**2
  length=(lock.uniform(.336,.43) if style==2 else lock.uniform(.221,.305))+rng.uniform(-.022,.022)
  # A shared arc between two surface sites, with an offset for root lift.
  ex,ey=sin(end_phi)*end,-cos(end_phi)*end
@@ -124,8 +133,8 @@ def trace(u,i,style):
    x+=.12*sin(pi*f)*cos(2.5*f)
    y+=.12*sin(pi*f)*sin(2.5*f)
   if coil:
-   x+=.085*sin(9*f+phase)*s
-   y+=.056*cos(9*f+phase)*s
+   x+=.053*sin(8*f+phase)*s
+   y+=.034*cos(8*f+phase)*s
   q,n,tri=crown(x,y)
   if not k:
    root=faces_map[tri]
@@ -133,7 +142,7 @@ def trace(u,i,style):
    continue
   lift=.004+.006*f+bulk*max(.0,sin(pi*.93*f))**.78
   if short and forward:lift+=.009*s
-  if coil:lift+=.007*sin(10.*f+phase)*s
+  if coil:lift+=.0035*sin(9.*f+phase)*s
   q+=n*lift
   if hang:
    a=ease((f-.27)/.73)
@@ -160,9 +169,13 @@ def trace(u,i,style):
      q.y=mix(q.y,-level-.009*cos(8*u)-.007*r,fall)
     if coil:
      # Helical locks with a shared phase.
-     wave=(.023+.005*cos(u*11))*ease(5.7*r)
-     q.x+=wave*sin(12.8*r+phase)
-     q.y+=wave*cos(12.8*r+phase)
+     wave=(.022+.004*cos(u*11))*ease(5.7*r)
+     theta=(11.6+.7*sin(4*u))*r+phase
+     q.x+=wave*sin(theta)
+     q.y+=wave*cos(theta)
+     # Give the last half turn a compact, individually tapered end.
+     q.x+=.006*sin(4*r+phase)*r
+     q.z+=.007*cos(theta)*r
     else:
      q.x+=.010*(sin(5.3*r+phase)-sin(phase))+.005*sin(pi*r*2)
      q.y+=.008*sin(5*r+phase)*ease(4*r)
@@ -171,14 +184,38 @@ def trace(u,i,style):
     if back and sex=='M':
      # Avoid the medial upper back during extension of the chest cage.
      q.y=max(q.y,.165*ease((drop+.026)/.182))
+  if hang and back:
+   # Broaden the rear fall symmetrically across the nape, including the
+   # centre seam. The back clearance is controlled separately in depth.
+   seam=ease((abs(u)-2.40)/.66)*ease((center.z-q.z+.044)/.104)
+   q.x-=sign*.008*seam
+  if hang:
+   # Sweep over the ear first. Spread the temple families in depth
+   # before the unsupported lengths separate toward the shoulders.
+   level=center.z-q.z
+   lateral=ease((abs(u)-1.04)/.45)*ease((2.26-abs(u))/.65)
+   band=ease((level+.082)/.085)*(1.-ease((level-.03)/.132))
+   if lateral>0:
+    reach=(.137 if sex=='M' else .129)+.009*rank+.007*cos(phase+level*16)
+    if coil:reach+=.005
+    q.x=mix(q.x,sign*reach,band*lateral)
+    sweep=mix(-.066,.089,ease((abs(u)-1.13)/.7))+.018*rank
+    q.y=mix(q.y,sweep,band*lateral)
+   if back:
+    q.y-=.009*ease((level-.042)/.068)*(1.-ease((level-.107)/.083))
+   elif sex=='M':
+    q.y-=.005*ease((level-.169)/.074)
   if (back or (short and abs(end_phi)>1.54)) and abs(end_phi)>1.54 and q.z<center.z+.090:
-   q.y+=max(0.,.063-q.y)*ease((center.z+.090-q.z)/.070)
+   q.y+=max(0.,.063-q.y)*ease((center.z+.090-q.z)/.070)*(1.-ease((abs(q.x)-.108)/.022))
   elif not back and q.z<center.z+.082 and q.z>center.z-.12:
-   q.y-=max(0.,q.y+.034)*ease((center.z+.082-q.z)/.072)
+   q.y-=max(0.,q.y+.034)*ease((center.z+.082-q.z)/.072)*(1.-ease((abs(q.x)-.108)/.022))
   pts.append(q)
  # Round the arc at the top of the ear, leaving the root exactly on the mesh.
  for z in range(2 if coil else 3):
   pts=[pts[0]]+[p.lerp((pts[j-1]+pts[j+1])*.5,.45 if hang and j in (7,8,9) else (.049 if coil else .12))for j,p in enumerate(pts[1:-1],1)]+[pts[-1]]
+ # Keep each member near its family while removing isolated high corners.
+ for _ in range(2):
+  pts=[pts[0]]+[p.lerp((pts[j-1]+pts[j+1])*.5,.28 if (not hang or j<8) else .05) for j,p in enumerate(pts[1:-1],1)]+[pts[-1]]
  for k,q in enumerate(pts[1:],1):
   for attempt in range(6):
    on,normal,_,_=tree.find_nearest(q)

@@ -804,8 +804,9 @@ static func fiber_texture():
     im.generate_mipmaps()
     atlas=ImageTexture.create_from_image(im)
     return atlas
-static func gloss(mode):
-    if optics.has(mode):return optics[mode]
+static func gloss(mode,matte=false):
+    var key=mode+(5 if matte else 0)
+    if optics.has(key):return optics[key]
     var shader=Shader.new()
     # 8x8 ordered coverage for the GL Compatibility path. Keep depth testing.
     var ordered="""
@@ -832,16 +833,37 @@ uniform sampler2D fibers : filter_linear_mipmap,repeat_disable;
 varying vec3 flow;
 varying float offset;
 varying float glint;
+varying float sheen;
 void vertex(){
-    flow=normalize((MODELVIEW_MATRIX*vec4(TANGENT,0.)).xyz);
+    flow=normalize((MODELVIEW_MATRIX*vec4(CUSTOM0.xyz,0.)).xyz);
 }
 void fragment(){
     vec4 tex=texture(fibers,UV);
-    offset=(tex.g-.5)*.14+.018*sin(26.*UV.y+8.*UV.x);
-    glint=tex.b;
-    ALBEDO=tex.r*COLOR.rgb*mix(vec3(.76,.67,.65),vec3(1.12,1.08,.98),smoothstep(.0,.67,UV.y));
-    ROUGHNESS=.52;
-    SPECULAR=.42;
+    float s=fract(UV.x*4.);
+    float v=UV.y;
+    float id=UV2.x;
+    float lift=UV2.y;
+    float x=s+.017*sin(v*5.+id*28.)+.024*v*sin(v*9.+id*17.);
+    float wave=x*6.283185*4.+id*190.;
+    float aa=1.-smoothstep(1.3,4.9,fwidth(wave));
+    float filament=.5+.5*sin(wave+.65*sin(wave*.4+v*6.));
+    float band=.5+.5*cos(x*17.+id*11.+v*5.);
+    float edge=smoothstep(.01,.26,min(s,1.-s));
+
+    float end=mix(.895,1.,band*.26+.74*id);
+    float alpha=mix(tex.a,1.,.60)*edge*(1.-smoothstep(end-.115,end+.014,v));
+    float face=abs(dot(normalize(cross(dFdx(VERTEX),dFdy(VERTEX))),VIEW));
+    tex.a=alpha*mix(.50,1.,smoothstep(.0,.32,face));
+    float depth=mix(.48,1.03,lift);
+    float root=smoothstep(.01,.44,v);
+    float ridge=mix(.73,1.07,edge);
+    float tint=.93+.12*band+aa*.48*(filament-.5);
+    ALBEDO=COLOR.rgb*tint*depth*ridge*mix(vec3(.63,.53,.54),vec3(1.,.96,.96),root);
+    glint=(.72+.46*tex.b)*(.75+.35*band+aa*.73*(filament-.5));
+    offset=(tex.g-.5)*.16+.05*(band-.5)+.026*sin(v*8.+id*6.);
+    sheen=mix(.2,1.,lift)*smoothstep(.0,.17,v)*(.48+.52*ridge);
+    ROUGHNESS=.53;
+    SPECULAR=.3;
     ALPHA=tex.a;
     COVERAGE
 }
@@ -850,19 +872,21 @@ void light(){
     vec3 H=normalize(VIEW+LIGHT);
     float t=dot(H,T)+offset;
     float facing=abs(dot(NORMAL,LIGHT));
-    float broad=exp(-26.*(t+.14)*(t+.14));
-    float fine=exp(-108.*(t-.065)*(t-.065));
+    float broad=exp(-11.*(t+.16)*(t+.16));
+    float fine=exp(-65.*(t-.02)*(t-.02));
     float scatter=sqrt(max(.0,1.-pow(abs(dot(T,LIGHT)),2.)));
     vec3 energy=LIGHT_COLOR*ATTENUATION/PI;
-    DIFFUSE_LIGHT+=energy*(.42*facing+.34*scatter);
-    SPECULAR_LIGHT+=energy*(.19+.81*facing)*(.32+.68*glint)*(vec3(.31,.30,.29)*fine+ALBEDO*broad*.63);
+    DIFFUSE_LIGHT+=energy*(.48*facing+.28*scatter);
+    float exposure=.18+.82*facing;
+    vec3 reflected=mix(ALBEDO,vec3(.39,.315,.27),.68);
+    SPECULAR_LIGHT+=energy*sheen*exposure*glint*(reflected*fine+ALBEDO*broad*1.10)*LUSTER;
 }
-""".replace("COVERAGE",coverage)
+""".replace("COVERAGE",coverage).replace("LUSTER","0.0" if matte else "1.0")
     var mat=ShaderMaterial.new()
     mat.shader=shader
     mat.set_shader_parameter("fibers",fiber_texture())
-    if mode==3:mat.next_pass=gloss(4)
-    optics[mode]=mat
+    if mode==3:mat.next_pass=gloss(4,matte)
+    optics[key]=mat
     return mat
 func hair_mesh(style,low,reverse_order=false):
     var name_key=sex.left(1)+str(style)
@@ -874,6 +898,8 @@ func hair_mesh(style,low,reverse_order=false):
     var normal=PackedVector3Array()
     var tangents=PackedFloat32Array()
     var uv=PackedVector2Array()
+    var locks=PackedVector2Array()
+    var grain=PackedVector3Array()
     var colors=PackedColorArray()
     var tris=PackedInt32Array()
     var rng=RandomNumberGenerator.new()
@@ -881,29 +907,33 @@ func hair_mesh(style,low,reverse_order=false):
     for i in 720:
         if low and i>=112:
             if i<184:
-                if (i-112)%3!=1:continue
+                if (i-112)%2!=1:continue
             else:
                 var member=(i-184)%8
-                var group=floori((i-184)/8.)
-                if member!=1 and member!=6 and (member!=4 or group%3==0):continue
+                if not member in [1,3,4,6]:continue
         rng.seed=i*933+5
-        var strand=Color("482b22").lerp(Color("ac6c42"),rng.randf()*.74)
-        var width=(.007 if i<112 else rng.randf_range(.0048,.0095))*(1.32 if low else 1.)
+        var strand=Color("221613").lerp(Color("70492f"),.24+rng.randf()*.53)
+        var width=(.007 if i<112 else rng.randf_range(.0048,.0095))*(1.23 if low else 1.)
         if i>=184 and (i-184)%8 in [0,7]:width*=.39
-        if i>=112 and i<184:width*=.52
-        if i<112:width*=.79
+        if i>=112 and i<184:width*=.44
+        if i<112:width*=.87
         var last_dir=Vector3.ZERO
-        var step=2 if low else 1
+        # Preserve the exact first interval of each binding. Sample the
+        # hanging helices more densely than the crown, including on LOD 1.
         var path=PackedVector3Array()
-        var knots=24 if style==3 else 16
-        for j in 17:
-            var k=i*17+j
-            if j>=9 and knots==24:
-                # Catmull-Rom half step in the descending helix.
-                path.append(guides[k-1].cubic_interpolate(guides[k],guides[k-2],guides[mini(k+1,i*17+16)],.5))
-            path.append(guides[k])
-        if low:path[0]=guides[720*17+i]
-        for j in range(0,knots+1,step):
+        var times=PackedFloat32Array()
+        var knots=([12,16,28] if low else [16,24,36])[style-1]
+        var crown_steps=(12 if low else 16) if style==3 else knots
+        var start=i*17
+        for j in knots+1:
+            var t=0. if j==0 else 1.+(j-1.)*((8. if style==3 else 16.)-1.)/(crown_steps-1.)
+            if j>crown_steps:t=8.+8.*(j-crown_steps)/(knots-crown_steps)
+            var a=mini(floori(t),15)
+            var k=start+a
+            var p=guides[k].cubic_interpolate(guides[k+1],guides[maxi(start,k-1)],guides[mini(k+2,start+16)],t-a)
+            path.append(guides[720*17+i] if low and j==0 else p)
+            times.append(t/16.)
+        for j in knots+1:
             var distance=center.y-path[j].y
             var n=(path[j]-center).normalized()
             if distance>.04:n.y*=.14
@@ -912,8 +942,8 @@ func hair_mesh(style,low,reverse_order=false):
             var edge=forward.cross(n).normalized()
             if edge.dot(last_dir)<0:edge=-edge
             last_dir=edge
-            var time=(8.+.5*(j-8))/16. if j>8 and knots==24 else j/16.0
-            var size=width*(.008+.992*smoothstep(.0,.18,time))*(1.-.81*pow(time,4.3))
+            var time=times[j]
+            var size=width*(.008+.992*smoothstep(.0,.17,time))*(1.-.95*pow(time,3.92))
             var u=vert.size()
             for d in [-1,1]:
                 var point=path[j]-standard.Head+edge*size*d
@@ -933,6 +963,9 @@ func hair_mesh(style,low,reverse_order=false):
                 normal.append((n+edge*.14*d).normalized())
                 tangents.append_array(PackedFloat32Array([forward.x,forward.y,forward.z,1.]))
                 uv.append(Vector2((float(i%4)+(.01 if d==-1 else .99))*.25,time))
+                var lift=.10 if i<112 else (.46 if i<184 else .62+.38*float((i-184)%8)/7.)
+                grain.append(forward)
+                locks.append(Vector2(fposmod(float(i)*.618034,1.),lift))
                 colors.append(strand)
             if j>0:tris.append_array(PackedInt32Array([u-2,u-1,u,u,u-1,u+1]))
     var a=[]
@@ -944,6 +977,8 @@ func hair_mesh(style,low,reverse_order=false):
         for j in range(0,tris.size(),3):
             for k in 3:swapped[j+k]=tris[tris.size()-3-j+k]
         tris=swapped
+    a[Mesh.ARRAY_CUSTOM0]=grain.to_byte_array().to_float32_array()
+    a[Mesh.ARRAY_TEX_UV2]=locks
     a[Mesh.ARRAY_TEX_UV]=uv;a[Mesh.ARRAY_COLOR]=colors;a[Mesh.ARRAY_INDEX]=tris
     var mesh=ArrayMesh.new()
     var targets=[]
@@ -954,10 +989,10 @@ func hair_mesh(style,low,reverse_order=false):
         arrays[0]=target;arrays[1]=normal;arrays[Mesh.ARRAY_TANGENT]=tangents
         mesh.add_blend_shape("lag"+str(targets.size()))
         targets.append(arrays)
-    mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,a,targets)
+    mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,a,targets,{},Mesh.ARRAY_CUSTOM_RGB_FLOAT<<Mesh.ARRAY_FORMAT_CUSTOM0_SHIFT)
     coiffures[key]=mesh
     return mesh
-func dress(style,alpha):
+func dress(style,alpha,matte=false):
     if not hair:
         hair=MeshInstance3D.new()
         face_root.add_child(hair)
@@ -970,7 +1005,7 @@ func dress(style,alpha):
         mat.vertex_color_use_as_albedo=true
         mat.cull_mode=BaseMaterial3D.CULL_DISABLED
         hair.material_override=mat
-    else:hair.material_override=gloss(alpha)
+    else:hair.material_override=gloss(alpha,matte)
     undercoat(style,far_view)
 var lining
 static var caps={}

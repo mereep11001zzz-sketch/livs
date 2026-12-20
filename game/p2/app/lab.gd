@@ -1,7 +1,7 @@
 extends Node3D
 
 const Actor=preload("res://actor.gd")
-const BUILD="P2.42"
+const BUILD="P2.43"
 const VIEWS=["FRONT","PROFILE","BACK","3/4","FACE","HAND","FEET","EAR","GRIP","CROWN","TORSO"]
 const LAYERS=["Surface","Bone","Muscle","Support"]
 var people=[]
@@ -197,6 +197,10 @@ func layout():
     room_title.visible=view!=10 and not (grasp and view==8)
     var angle=[0.0,PI*.5,PI,PI*.25,.08,1.42,.05,1.24,-.39,.23,0.][view]+orbit
     var span=[2.32,2.32,2.32,2.32,.62,.48,.66,.5,.53,.61,1.54][view]*zoom
+    # Give both silhouettes room at oblique and side bearings. Independent
+    # of head shape, hair, transparency and resolution. Preserve frontal scale.
+    if pair and view==4:
+        span=maxf(span,minf(zoom/.86,1.)*lerpf(.622,.804,smoothstep(.21,.94,absf(sin(angle)))))
     if pair and view<4:span*=1+.42*blend[KEY_R]
     # Use the same floor and crown margins as the resting object view.
     var dropping=grasp in [3,4]
@@ -308,7 +312,14 @@ func layout():
         action.text="L   Heel %.1f    Ball %.1f mm"%[h[2]*1000,h[3]*1000]
         return
     action.text="Sole   %+.1f    %+.1f mm"%[people[who].support[0]*1000,people[who].support[1]*1000]
+    if view in [4,9] and not adult:
+        action.text="8  Hair sheen   "+("OFF" if hair_matte else "ON")
+
 func command(k):
+    if k==KEY_8 and view in [4,9] and not adult and not grasp and not patella.visible:
+        hair_matte=not hair_matte
+        wardrobe()
+        return
     if pinch_panel.handle(k):return
     if patella.visible:
         if k==KEY_8:
@@ -597,6 +608,7 @@ func toggle_growth():
         growth.far_view=people[0].far_view
         growth.set_layer(0)
         note="Growth   /   A to return"
+var hair_matte=false
 var alpha=3
 var piece
 var home=Vector3(.255,1.07,.355)
@@ -615,7 +627,7 @@ var measurement=false
 var inputs=[]
 var armed=false
 func wardrobe():
-    for i in 2:people[i].dress(hair_id[i],alpha)
+    for i in 2:people[i].dress(hair_id[i],alpha,hair_matte)
     note=["Bare","Crop","Long","Curl"][hair_id[who]]+"  /  "+["Cutout","Dither","Blend","Fringe"][alpha]
 func swap_limb(i):
     var old=people[i]
@@ -626,7 +638,7 @@ func swap_limb(i):
     a.update_body(old.options)
     people[i]=a
     old.queue_free()
-    a.dress(hair_id[i],alpha)
+    a.dress(hair_id[i],alpha,hair_matte)
     note="Right forearm" if a.special else "Base limb"
 func config():
     return {"schema":3,"special":[people[0].special,people[1].special],"models":[people[0].options,people[1].options],"hair":hair_id,"alpha":alpha,"view":view,"orbit":orbit,"zoom":zoom,"selected":who,"pair":pair}
@@ -663,6 +675,7 @@ func clear_toes():
         a.toes.lift=0.;a.toes.curl=0.;a.toes.active=0
 
 func neutral():
+    hair_matte=false
     pinch_panel.stop()
     clear_toes()
     bend_hold=-1.
@@ -874,6 +887,7 @@ func record(stage,n):
         if capture=="thorax" and i==n-1:preload("res://thorax_run.gd").capture(self,event)
         if capture in ["volume","restore"] and i==n-1:preload("res://volume_run.gd").capture(self,event)
         if capture=="groom":
+            event.matte=hair_matte
             event.turn=blend[KEY_Q]*sin(t*5)*.63
             event.uv_mode=alpha
             event.steps=rig_frame-head_clock
@@ -881,7 +895,7 @@ func record(stage,n):
         await RenderingServer.frame_post_draw
         var picture=get_viewport().get_texture().get_image()
         var err=picture.save_jpg(folder.path_join("%04d.jpg"%rig_frame),.95)
-        if (stage.begins_with("optic-") or stage.begins_with("reverse-")) and picture.save_png(folder.path_join("%04d.png"%rig_frame))!=OK:push_error("PNG failed")
+        if (stage.begins_with("optic-") or stage.begins_with("reverse-") or (i==n-1 and stage.get_slice("-",0) in ["matte","luster","fall"])) and picture.save_png(folder.path_join("%04d.png"%rig_frame))!=OK:push_error("PNG failed")
         if err!=OK:push_error("capture failed")
         emit(event)
         rig_frame+=1
@@ -929,6 +943,12 @@ func groom_suite():
                 tap(KEY_U)
             orbit=0.
             tap(KEY_U);tap(KEY_U);tap(KEY_U)
+            tap(KEY_F6);zoom=1.02;orbit=-.08
+            await record("luster-"+tag,6)
+            tap(KEY_8);await record("matte-"+tag,6);tap(KEY_8)
+            zoom=1.56
+            await record("fall-"+tag,5)
+            zoom=.86;orbit=0.
             for size in [-1,0,1]:
                 for i in 2:
                     tap(KEY_0)
