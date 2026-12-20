@@ -19,6 +19,11 @@ def arrays(path,digest):
             d=read('f',3)
             assert len(ids)==len(v)==len(d) and np.isfinite(v).all()
             if k:
+                # Godot emits vertices in first-triangle order. Recover the
+                # material ring sequence before taking longitudinal samples.
+                order=np.argsort(ids)
+                ids,v,d=ids[order],v[order],d[order]
+                assert np.all(np.diff(ids)>0)
                 index=np.full(ids.max()+1,-1,'i')
                 index[ids]=np.arange(len(ids))
                 tri=index[tri]

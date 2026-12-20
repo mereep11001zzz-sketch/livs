@@ -6,8 +6,10 @@ from PIL import Image,ImageChops,ImageStat
 if not __debug__:raise RuntimeError('assertions required')
 root=Path(__file__).resolve().parents[1]
 import csv
-version='P2.53d'
-folder='belly53'
+insertion='--insertion' in sys.argv
+if insertion:sys.argv.remove('--insertion')
+version='P2.53h' if insertion else 'P2.53d'
+folder='insertion53' if insertion else 'belly53'
 ev=root/'evidence'/folder
 dist=root/'dist'
 def read(p):return json.loads(p.read_bytes())
@@ -17,7 +19,7 @@ def get(s):
  assert events[-1]['event']=='escape'
  return events
 m=read(dist/f'LIVS-{version}-Win64.json')
-assert m['source']=='634772b6ac89dde6a6bd6b617b6b675b8541962f'
+assert m['source']==('95d65baaae5ad2b2068ff41055422fb88575e92b' if insertion else '634772b6ac89dde6a6bd6b617b6b675b8541962f')
 for f,r in m['masters'].items():assert digest((root/'master'/f).read_bytes())==r
 p=dist/f'LIVS-{version}-Win64.zip'
 assert digest(p.read_bytes())==m['zip']
@@ -25,8 +27,8 @@ with ZipFile(p) as z:
  assert not z.testzip() and sorted(z.namelist())==sorted(m['files'])
  for k,v in m['files'].items():assert digest(z.read(k))==v
 print('PASS masters, ZIP, contents',m['zip'])
-old=read(ev.parent/'lower52'/'full-result.json')
-prior=read(dist/'LIVS-P2.52d-Win64.json')
+old=read(ev.parent/('belly53' if insertion else 'lower52')/'full-result.json')
+prior=read(dist/('LIVS-P2.53d-Win64.json' if insertion else 'LIVS-P2.52d-Win64.json'))
 assert {k for k,v in m['baked'].items() if prior['baked'][k]!=v}=={'M.bin','F.bin'}
 assert {k for k,v in m['masters'].items() if prior['masters'][k]!=v}=={'Adults.blend'}
 assert old['exe_sha256']==m['files']['LIVS.exe']['sha256']
@@ -157,7 +159,7 @@ print('PASS',len(data),'frame hashes, 53% skin slice and peak displacement')
 for item in ('skin','bone','mantle','neighbor','skin_mantle','self','skin_self'):
     hits=[sum(int(q[mode+'_'+item])>0 for q in data) for mode in ('ref','run')]
     print(item,'control and driven rows with triangle pairs',hits)
-    if item!='bone':assert hits==[0,0]
+    if insertion or item!='bone':assert hits==[0,0]
     else:
         failed=[(q['stage'],int(q['n']),int(q['ref_bone']),int(q['run_bone'])) for q in data if int(q['ref_bone']) or int(q['run_bone'])]
         assert failed==[('M0-6-release',669,6,6),('M1-6-release',1354,6,6)]
@@ -166,6 +168,21 @@ for field in ['long_mid','long_dist','short_mid','short_dist','deep_mid','deep_d
     vals=[float(q['run_'+field])/float(q['ref_'+field]) for q in data if float(q['factor'])>.9]
     print(field,'ratio min,median,max',*(round(x,5) for x in (min(vals),statistics.median(vals),max(vals))))
 profiles=[{},{"Biceps":-1},{"Biceps":.5},{"Biceps":1},{"Fat":1,"ArmShare":1},{"Biceps":1,"Triceps":.75,"Fat":1,"ArmShare":1},{"Biceps":.75,"Triceps":-.25,"Fat":.25,"ArmShare":-.5,"UpperArm":.25,"Forearm":-.25}]
+if insertion:
+    for q in data:
+        assert all(int(q[key])==0 for key in ('deep_humerus','deep_ulna','deep_radius')),q
+        assert 0<float(q['ulna_mm'])<1,q
+    for sex in 'MF':
+        vals=[float(q['ulna_mm']) for q in data if q['stage'].startswith(sex)]
+        print('BF5 Win64',sex,len(vals),'distal ring to ulna mm',min(vals),max(vals))
+    for version,expected in [('d',69),('h',0)]:
+        with (root/'contraction/trials'/('arm-'+version+'.csv')).open(newline='') as fh:
+            table=list(csv.DictReader(fh))
+        assert len(table)==2948 and len({(q['rig'],q['profile'],q['frame']) for q in table})==2948
+        assert sum(int(q['humerus'])>0 for q in table)==expected
+        assert all(int(q[k])==0 for q in table for k in ('radius','ulna','biceps','internal'))
+        if version=='h':assert all(0<float(q['ulna_mm'])<1 for q in table)
+    print('BF5 headless 2 x 2948 samples, humerus hits 69 -> 0')
 peaks=[]
 for tag in ('M0','M1','F0','F1'):
     idx=int(tag[0]=='F')
@@ -238,3 +255,31 @@ bake=(ev/'rebuild.log').read_text().splitlines()
 assert bake[0]==m['source'] and len(bake)==len(m['baked'])+1
 assert {r.split()[2]:r.split()[1].lower() for r in bake[1:]}=={k:v['sha256'] for k,v in m['baked'].items()}
 print('PASS source and regenerated binary hashes',len(bake)-1)
+
+if insertion:
+    subprocess.run([sys.executable,'-B',root/'contraction/paired.py'],check=True)
+    with (ev/'prior-ordered.csv').open(newline='') as f:prior_rows=list(csv.DictReader(f))
+    with (ev.parent/'belly53/geometry.csv').open(newline='') as f:original=list(csv.DictReader(f))
+    diffs=[]
+    assert len(prior_rows)==len(original)==736
+    for r,s in zip(prior_rows,original):
+        for key in r:
+            if r[key]!=s[key]:
+                assert key.endswith(('_dist','_mid'))
+                diffs.append(abs(float(r[key])-float(s[key])))
+    assert max(diffs)<.0004
+    for label,rows in [('belly53',prior_rows),('insertion53',data)]:
+        with (ev/(label+'.flex')).open('rb') as fp:
+            sha=hashlib.sha256()
+            for _ in range(16):
+                size=int.from_bytes(fp.read(4),'little')
+                assert size>0
+                x=fp.read(size)
+                assert len(x)==size
+                sha.update(x)
+            assert not fp.read(1)
+        assert sha.hexdigest()==next(r['sha256'] for r in rows if r['n']=='669')
+    with Image.open(ev/'section.png') as im:
+        assert im.size==(2640,1464)
+        im.verify()
+    print('PASS frame 669 buffers, paired motion, ordering difference mm',max(diffs))

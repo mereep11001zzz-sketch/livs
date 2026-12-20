@@ -1,8 +1,10 @@
 from pathlib import Path
 import shutil,sys,json,itertools,subprocess,hashlib
 root=Path(__file__).resolve().parents[1]
-version='P2.53d'
-folder='belly53'
+insertion='--insertion' in sys.argv
+if insertion:sys.argv.remove('--insertion')
+version='P2.53h' if insertion else 'P2.53d'
+folder='insertion53' if insertion else 'belly53'
 out=root/'evidence'/folder
 def checksums():
  (out/'media.sha256').write_text(''.join(f'{hashlib.sha256(f.read_bytes()).hexdigest()}  {f.relative_to(out).as_posix()}\n' for f in sorted(out.rglob('*')) if f.suffix in ['.jpg','.npz','.png','.mp4','.json','.jsonl','.txt','.csv']))
