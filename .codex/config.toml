@@ -1,0 +1,12 @@
+# Trusted LIVS checkout only. Start Codex from the repository root.
+# No HTTP transport, secrets, global MCP settings, or arbitrary Blender code.
+[mcp_servers.livs_blender]
+command = "python3"
+args = ["-B", "tools/cloud/mcp/server.py"]
+startup_timeout_sec = 20
+tool_timeout_sec = 100
+enabled_tools = [
+  "model_blockout", "define_bones", "bind_rig", "inspect_rig", "shade_pbr",
+  "export_glb", "inspect_approved", "geometry_fence_v1", "check_fence_v1",
+  "export_fence_v1",
+]
