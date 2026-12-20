@@ -1,0 +1,76 @@
+PASS masters, ZIP, contents {'bytes': 48211677, 'sha256': '5493e76f47f25b4fff121b381d9547d86159ccc45035c0a12c6deab9ced3f92c'}
+PASS bench 31112 D:/LIVS-P2-bb2e74f/trial/Playtest/LIVS.exe 3219 ms
+PASS full 24172 D:/LIVS-P2-bb2e74f/trial/Playtest/LIVS.exe 3000 ms
+PASS restore 31004 D:/LIVS-P2-bb2e74f/trial/Playtest/LIVS.exe 3547 ms
+PASS flexor 32688 D:/LIVS-P2-bb2e74f/trial/Playtest/LIVS.exe 2844 ms
+PASS supporting sole minimum, control inputs and comparison state
+PASS measured hand faces M 0 398 429 459 max gap mm 0.00021
+PASS measured hand faces M 1 484 515 545 max gap mm 0.00021
+PASS measured hand faces F 0 570 601 631 max gap mm 0.00021
+PASS measured hand faces F 1 656 687 717 max gap mm 0.00021
+PASS profile roundtrip, rejection and idle restart
+scenario     median   p95    max   edit    RAM MiB  GPU MiB
+near          1.50   1.84   2.33   0.00   396.56   174.89
+short         1.51   1.63   1.83   0.00   416.62   178.83
+long          1.67   1.93   2.31   0.00   421.32   189.95
+dither        1.53   1.74   1.85   0.00   418.23   193.95
+blend         1.52   1.71   2.05   0.00   420.29   195.95
+fringe        1.73   2.03   2.48   0.00   422.24   196.39
+curl          1.51   1.61   1.90   0.00   436.07   208.60
+far-curl      1.65   1.98   2.17   0.00   443.92   212.60
+far-bare      1.63   1.83   2.02   0.00   448.20   212.60
+far           1.46   1.60   2.25   0.00   449.35   214.60
+same4         4.59   5.87   9.16   0.00   459.53   230.60
+mixed4        4.86   5.67   7.93   0.00   485.92   253.73
+outside4      7.54   8.20   8.95   0.00   501.80   257.73
+edit1         4.59   5.26  36.37  31.83   505.64   259.73
+rebind1       4.15   4.41  37.83  33.58   505.98   259.73
+toLow         4.43   4.91  23.93  19.51   511.25   259.73
+toFull        4.17   4.53  29.74  25.49   508.42   265.73
+fringe4       4.21   4.73   4.84   0.00   511.34   265.73
+curl4         4.18   4.73   4.95   0.00   526.08   289.65
+curl8         7.45   8.01   8.45   0.00   531.09   289.65
+Budget exceptions []
+region p05/p95 205 {'axilla': [1.0, 1.0], 'elbow': [1.0, 1.0], 'hip': [0.862, 1.158], 'knee': [0.839, 1.243], 'wrist': [1.0, 1.0]}
+region p05/p95 223 {'axilla': [1.0, 1.0], 'elbow': [1.0, 1.0], 'hip': [1.0, 1.0], 'knee': [1.0, 1.0], 'wrist': [1.0, 1.0]}
+region p05/p95 241 {'axilla': [0.875, 1.424], 'elbow': [1.0, 1.0], 'hip': [1.0, 1.0], 'knee': [1.0, 1.0], 'wrist': [1.0, 1.0]}
+region p05/p95 259 {'axilla': [0.875, 1.424], 'elbow': [0.984, 1.047], 'hip': [1.0, 1.0], 'knee': [1.0, 1.0], 'wrist': [0.999, 1.003]}
+region p05/p95 277 {'axilla': [0.875, 1.424], 'elbow': [1.0, 1.0], 'hip': [1.0, 1.0], 'knee': [1.0, 1.0], 'wrist': [1.0, 1.0]}
+region p05/p95 295 {'axilla': [1.0, 1.0], 'elbow': [1.0, 1.0], 'hip': [1.0, 1.0], 'knee': [1.0, 1.0], 'wrist': [1.0, 1.0]}
+region p05/p95 429 {'axilla': [0.834, 1.347], 'elbow': [0.739, 1.245], 'hip': [1.0, 1.0], 'knee': [1.0, 1.0], 'wrist': [0.937, 1.035]}
+region p05/p95 515 {'axilla': [0.851, 1.358], 'elbow': [0.74, 1.272], 'hip': [1.0, 1.0], 'knee': [1.0, 1.0], 'wrist': [0.936, 1.033]}
+region p05/p95 601 {'axilla': [0.91, 1.29], 'elbow': [0.755, 1.18], 'hip': [1.0, 1.0], 'knee': [1.0, 1.0], 'wrist': [0.898, 1.056]}
+region p05/p95 687 {'axilla': [0.884, 1.304], 'elbow': [0.727, 1.187], 'hip': [1.0, 1.0], 'knee': [1.0, 1.0], 'wrist': [0.89, 1.056]}
+region p05/p95 735 {'axilla': [1.0, 1.0], 'elbow': [1.0, 1.0], 'hip': [0.862, 1.158], 'knee': [0.839, 1.243], 'wrist': [1.0, 1.0]}
+PASS motion inputs, topology switch, hair controls and matching camera sweeps
+turn swing max, last 0.49928 0.24369
+settle swing max, last 0.42752 0.00062
+PASS media 1270 decoded frames, 31 paired stills. Maximum luma MAE 0.7036
+PASS 736 frame hashes, 53% skin slice and peak displacement
+skin control and driven rows with triangle pairs [0, 0]
+bone control and driven rows with triangle pairs [2, 2]
+UNRESOLVED upper arm bone crossings [('M0-6-release', 669, 6, 6), ('M1-6-release', 1354, 6, 6)]
+mantle control and driven rows with triangle pairs [0, 0]
+neighbor control and driven rows with triangle pairs [0, 0]
+skin_mantle control and driven rows with triangle pairs [0, 0]
+self control and driven rows with triangle pairs [0, 0]
+skin_self control and driven rows with triangle pairs [0, 0]
+long_mid ratio min,median,max 0.91811 0.92085 0.93491
+long_dist ratio min,median,max 1.00112 1.00554 1.00956
+short_mid ratio min,median,max 0.91675 0.91911 0.93381
+short_dist ratio min,median,max 1.00603 1.0091 1.01225
+deep_mid ratio min,median,max 0.96305 0.96361 0.97037
+deep_dist ratio min,median,max 1.14965 1.18492 1.1916
+long_ml ratio min,median,max 0.99038 1.00052 1.00641
+short_ml ratio min,median,max 0.99225 1.00031 1.00695
+deep_ml ratio min,median,max 0.99 0.99899 1.00443
+M0 7 profiles, held and released, peer stable. Carry front and peak mm 3.6853 4.8645
+M1 7 profiles, held and released, peer stable. Carry front and peak mm 3.7939 4.8645
+F0 7 profiles, held and released, peer stable. Carry front and peak mm 1.9149 3.2862
+F1 7 profiles, held and released, peer stable. Carry front and peak mm 1.9267 3.2862
+PASS 28 matched trajectories, elbow input, mesh weights, support, controls and contacts 2740 frames
+Front travel range mm 1.6562690734863281 4.4448089599609375
+PASS media 2740 decoded frames, 68 paired stills. Maximum luma MAE 0.4549
+PASS media 580 decoded frames, 44 paired stills. Maximum luma MAE 0.4149
+PASS checksums 120
+PASS source and regenerated binary hashes 12

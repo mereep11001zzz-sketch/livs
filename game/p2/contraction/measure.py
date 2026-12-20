@@ -1,5 +1,5 @@
 """BF3. Test changed arm triangles in world space, including a matched no-drive counterfactual."""
-import csv,hashlib,json,sys
+import csv,hashlib,json,sys,time
 from pathlib import Path
 import numpy as np
 from mathutils.bvhtree import BVHTree
@@ -91,13 +91,34 @@ def compare(r,src):
             observed.extend(round(float(z),5) for z in (volume,np.linalg.norm(h[8]-h[4])*1000.,np.linalg.norm(h[11]-h[9])*1000.))
     return head+observed
 
+def events(src):
+    if '--stream' not in sys.argv:
+        yield from map(json.loads,(src/'run.jsonl').read_bytes().splitlines())
+        return
+    deadline=time.monotonic()+540
+    while not (src/'run.jsonl').exists():
+        if time.monotonic()>deadline:raise TimeoutError(src)
+        time.sleep(1)
+    with (src/'run.jsonl').open('rb') as stream:
+        while True:
+            offset=stream.tell()
+            raw=stream.readline()
+            if raw.endswith(b'\n'):
+                r=json.loads(raw)
+                yield r
+                if r['event']=='escape':break
+            else:
+                stream.seek(offset)
+                if time.monotonic()>deadline:raise TimeoutError('incomplete run')
+                time.sleep(.3)
+
 if __name__=='__main__':
     src,out=map(Path,sys.argv[-2:])
     suffix='skin bone mantle neighbor skin_mantle self skin_self long_ml long_mid long_dist short_ml short_mid short_dist deep_ml deep_mid deep_dist'.split()
     with out.open('w',newline='') as f:
         w=csv.writer(f)
         w.writerow('n stage sha256 factor angle skin_peak skin_front muscle_peak muscle_front support_peak support_front'.split()+[phase+'_'+n for phase in ('ref','run') for n in suffix])
-        for r in map(json.loads,(src/'run.jsonl').read_bytes().splitlines()):
+        for r in events(src):
             if 'hash' not in r.get('flexor',{}):continue
             w.writerow(compare(r,src))
             if r['n']%10==0:f.flush()
