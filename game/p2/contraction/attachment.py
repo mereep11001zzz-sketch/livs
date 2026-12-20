@@ -6,7 +6,7 @@ from collections import Counter
 from pathlib import Path
 import numpy as np
 sys.path.insert(0,str(Path(__file__).resolve().parent))
-from measure import arrays,tree
+from measure import arrays,tree,events
 if not __debug__:raise RuntimeError('assertions required')
 def frames(src):
     def array(kind='f'):
@@ -99,7 +99,7 @@ def grid(src):
             yield [s,k,i,'grid'],inspect(b,t,q,f)
 
 def win(src):
-    for row in map(json.loads,(src/'run.jsonl').read_bytes().splitlines()):
+    for row in events(src):
         info=row.get('flexor',{})
         if 'hash' not in info:continue
         _,(_,bt,b,_),(ids,t,x,d),_=arrays(src/('%04d.flex'%row['n']),info['hash'])

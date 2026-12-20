@@ -30,6 +30,19 @@ if __name__=='__main__':
             volume=[float(r[h+'ml'])/float(a[int(r['profile'])*134][h+'ml']) for r in a]
             area=[float(r[h+'area_mm2']) for r in a]
             print(s,h,'area mm2',min(area),max(area),'volume ratios',min(volume),max(volume))
+    gaps=table(ev/'origins.csv')
+    assert len(gaps)==len(rows)
+    for r,g in zip(rows,gaps):
+        assert [g[k] for k in ['rig','profile','frame']]==[r[k] for k in ['rig','profile','frame']]
+        for h in ('deep_','super_'):
+            assert 0<float(g[h+'near_mm'])<=float(g[h+'far_mm'])
+            assert all(math.isfinite(float(g[h+k])) for k in ['min','max','edge_min','edge_max','last_pair'])
+    print('BF9 OPEN humeral origin near and far samples mm',min(float(r[h+'near_mm']) for r in gaps for h in ['deep_','super_']),max(float(r[h+'far_mm']) for r in gaps for h in ['deep_','super_']))
+    for tag in 'abc':
+        trials=table(ev.parents[1]/'contraction/trials'/('heads-'+tag+'.csv'))
+        assert len(trials)==len(rows)
+        assert sum(int(float(r['pair'])>0) for r in trials)==(272 if tag=='c' else 0)
+    print('PASS failure control, 272 overlaps in c')
     before=trace(ev.parent/'load54')
     after=trace(ev)
     assert len(before)==len(after)==2740

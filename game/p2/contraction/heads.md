@@ -41,3 +41,38 @@ $env:LIVS_FLEX=(New-Item -ItemType Directory check55d).FullName
 & $godot --headless --path stage -s (Resolve-Path "$p/contraction/probe.gd")
 blender --factory-startup -b -Y --python-exit-code 1 --python "$p/contraction/measure.py" -- --insertion --heads check55d control.csv
 ```
+## BF9 起点と長さは未達
+
+[Washington大学 放射線科 Muscle Atlas, Brachialis](https://rad.uw.edu/muscle-atlas/brachialis) の Origin、Insertion と [UAMS 解剖表の brachialis 行](https://medicine.uams.edu/neuroscience/education/medical-school-courses/human-structure-module/anatomy-tables/muscle-tables/muscles-of-the-upper-limb/) を照合。2026-12-20 JST に閲覧したWeb版、版番号記載なし。両大学の資料は参照のみで図や本文の転載・同梱なし。上腕骨の前面遠位半分と筋間中隔を区別して試験する。二頭の位置関係はBF8のLeonelloほかを併用。
+
+[原本で最初の4断面の中心から上腕骨へ最も近い点](../evidence/heads55/region.csv)を取り、肩から肘へ向かう軸に投影した。最初の列は両個体とも浅頭約30%、深頭約43%。骨への広い起始を作る前に、近位に寄りすぎた配置と三角筋との位置関係を見直す。軸からの横・前後の値は骨の幹の局所面から測った値ではない。
+
+[全経路の計測](../evidence/heads55/origins.csv)では最初の列の16点と上腕骨の隙間が1.87〜6.42 mm。屈曲による二頭の末端2区間の短縮は最大19.33%。深頭では起点近くで最大22.02%の区間短縮もある。二頭筋の頂点、骨と回転は前版と同じ。数値は造形メッシュの変化量であり、人体の筋線維の実測ではない。
+
+## Windowsの追試
+
+Gで小物に手を伸ばして4を押す。左上は肘に合わせた正投影で、尺骨3列と両頭の末端3列を表示する。青は深頭、橙は浅頭。黄色の停止面は重なっても読めるように最後に重ねる。数値は投影前の三角形面積。正投影図の見た目で接触の合否は決めない。右下の伸縮グラフは浅頭のみ。Mで収縮補正を外し、Lで層を切り替え、Kで運搬、Gで解放する。
+
+初回の負荷測定で前版より長いフレームがあったため、同じ試験先で最後に負荷だけ再測定する。以下は試験専用D先の旧ファイルと新ZIPのハッシュを照合し、フォルダーを差し替えた後の例。試験前後に矢印とI字の実描画を確認。常設版と本人のセーブは変更しない。
+
+```powershell
+# p は game/p2、ff は ffmpeg、end54full は前版の paths.gd の出力
+$ev="$p/evidence/heads55"
+blender --factory-startup -b -Y --python-exit-code 1 --python "$p/contraction/origins.py" -- end54full grid55d "$ev/origins.csv"
+blender --factory-startup -b -Y "$p/master/Adults.blend" --python-exit-code 1 --python "$p/contraction/map_origin.py" -- "$ev/region.csv"
+foreach($s in 'bench','full','restore','flexor'){
+    $out=if($s -in 'bench','flexor'){"runs55d/body/$s"}else{"runs55d/$s"}
+    python "$p/play_win.py" trial/LIVS.lnk trial/Playtest/LIVS.exe P2.55d $out --suite $s
+}
+python "$p/play_win.py" trial/LIVS.lnk trial/Playtest/LIVS.exe P2.55d runs55d/repeat/bench --suite bench
+foreach($file in 'os.json','result.json','run.jsonl'){Copy-Item "runs55d/repeat/bench/$file" "$ev/repeat-$file"}
+blender --factory-startup -b -Y --python-exit-code 1 --python "$p/contraction/measure.py" -- --insertion --heads runs55d/body/flexor "$ev/geometry.csv"
+blender --factory-startup -b -Y --python-exit-code 1 --python "$p/contraction/attachment.py" -- win runs55d/body/flexor "$ev/patch.csv"
+python -B "$p/contraction/collect.py" runs55d $ff --heads
+blender --factory-startup -b -Y --python-exit-code 1 --python "$p/contraction/replay_heads.py" -- --heads --insertion --copy runs55d/body/flexor
+# 固定コミットからの検算はここから
+python -B "$p/contraction/audit.py" $ff --heads
+blender --factory-startup -b -Y --python-exit-code 1 --python "$p/contraction/replay_heads.py" -- --heads --insertion
+```
+
+[geometry.csv](../evidence/heads55/geometry.csv) の cap_inclusive_ulna は重なりを許した停止面も含む生の三角形対数。合否には [patch.csv](../evidence/heads55/patch.csv) の両頭別の固定誤差、法線、壁の交差を使う。run は実行時の補正、off は同じ姿勢から収縮補正だけを引いた対照。別にMキーで補正なしを実描画した。運搬時を含む全記録のうち頂点を採取したフレームを検算し、添付の [M](../evidence/heads55/0060.flex) と [F](../evidence/heads55/1430.flex) は未圧縮の骨・筋・支持・皮膚の座標と三角形で再現できる。残りはハッシュと判定CSVを保存。

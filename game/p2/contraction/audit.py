@@ -6,13 +6,15 @@ from PIL import Image,ImageChops,ImageStat
 if not __debug__:raise RuntimeError('assertions required')
 root=Path(__file__).resolve().parents[1]
 import csv
+split='--heads' in sys.argv
+if split:sys.argv.remove('--heads')
 loadpath='--load' in sys.argv
 if loadpath:sys.argv.remove('--load')
 insertion='--insertion' in sys.argv
 if insertion:sys.argv.remove('--insertion')
-insertion=insertion or loadpath
-version='P2.54b' if loadpath else 'P2.53h' if insertion else 'P2.53d'
-folder='load54' if loadpath else 'insertion53' if insertion else 'belly53'
+insertion=insertion or loadpath or split
+version='P2.55d' if split else 'P2.54b' if loadpath else 'P2.53h' if insertion else 'P2.53d'
+folder='heads55' if split else 'load54' if loadpath else 'insertion53' if insertion else 'belly53'
 ev=root/'evidence'/folder
 dist=root/'dist'
 def read(p):return json.loads(p.read_bytes())
@@ -22,7 +24,7 @@ def get(s):
  assert events[-1]['event']=='escape'
  return events
 m=read(dist/f'LIVS-{version}-Win64.json')
-assert m['source']==('491b5341d6c9fe03c833623c53ccd43d0bf1eed5' if loadpath else '95d65baaae5ad2b2068ff41055422fb88575e92b' if insertion else '634772b6ac89dde6a6bd6b617b6b675b8541962f')
+assert m['source']==('2ae129d319a9a031c06a1bba7ccfee0e8288f59d' if split else '491b5341d6c9fe03c833623c53ccd43d0bf1eed5' if loadpath else '95d65baaae5ad2b2068ff41055422fb88575e92b' if insertion else '634772b6ac89dde6a6bd6b617b6b675b8541962f')
 for f,r in m['masters'].items():assert digest((root/'master'/f).read_bytes())==r
 p=dist/f'LIVS-{version}-Win64.zip'
 assert digest(p.read_bytes())==m['zip']
@@ -30,14 +32,14 @@ with ZipFile(p) as z:
  assert not z.testzip() and sorted(z.namelist())==sorted(m['files'])
  for k,v in m['files'].items():assert digest(z.read(k))==v
 print('PASS masters, ZIP, contents',m['zip'])
-old=read(ev.parent/('insertion53' if loadpath else 'belly53' if insertion else 'lower52')/'full-result.json')
-prior=read(dist/('LIVS-P2.53h-Win64.json' if loadpath else 'LIVS-P2.53d-Win64.json' if insertion else 'LIVS-P2.52d-Win64.json'))
+old=read(ev.parent/('load54' if split else 'insertion53' if loadpath else 'belly53' if insertion else 'lower52')/'full-result.json')
+prior=read(dist/('LIVS-P2.54b-Win64.json' if split else 'LIVS-P2.53h-Win64.json' if loadpath else 'LIVS-P2.53d-Win64.json' if insertion else 'LIVS-P2.52d-Win64.json'))
 assert {k for k,v in m['baked'].items() if prior['baked'][k]!=v}=={'M.bin','F.bin'}
 assert {k for k,v in m['masters'].items() if prior['masters'][k]!=v}=={'Adults.blend'}
 assert old['exe_sha256']==m['files']['LIVS.exe']['sha256']
 assert old['pck_sha256']==prior['files']['LIVS.pck']['sha256']!=m['files']['LIVS.pck']['sha256']
 pids={old['pid']}
-for s in ['bench','full','restore','flexor']:
+for s in ['bench','full','restore','flexor']+(['repeat'] if split else []):
  record=read(ev/(s+'-result.json'))
  for k in ['link_sha256','link_path','exe']:assert record[k]==old[k]
  assert record['exe'].startswith('D:') and record['build']==m['build'] and record['exit']==0 and record['last_event']=='escape'
@@ -46,8 +48,8 @@ for s in ['bench','full','restore','flexor']:
  assert e['pid']==record['pid'] and e['build']==m['build'] and e['path']==record['exe'].replace(chr(92),'/')
  pids.add(record['pid'])
  print('PASS',s,e['pid'],e['path'],record['startup_ms'],'ms')
-assert len(pids)==5
-assert all((ev/name).read_bytes()==(ev.parent/'before.png').read_bytes() for name in ['before.png','after.png','flex-before.png','flex-after.png'])
+assert len(pids)==(6 if split else 5)
+assert all((ev/name).read_bytes()==(ev.parent/'before.png').read_bytes() for name in ['before.png','after.png','flex-before.png','flex-after.png']+(['repeat-before.png','repeat-after.png'] if split else []))
 def frames(s):
  f=[x for x in get(s) if x['event']=='frame']
  assert [x['n'] for x in f]==list(range(len(f)))
@@ -87,17 +89,23 @@ assert not restart[0]['grip'] and not restart[0]['blink'] and not any(restart[0]
 inv=next(x for x in get('full') if x['event']=='invalid')
 assert inv['unchanged'] and inv['rejected']
 print('PASS profile roundtrip, rejection and idle restart')
-mem=read(ev/'os.json')
-print('scenario     median   p95    max   edit    RAM MiB  GPU MiB')
-for row in get('bench'):
- if row['event']!='bench':continue
- k=row['name'];a=row['samples'];v=mem[k]
- assert row['size'][:2]==[1152,648] and len(a)==140
- assert abs(statistics.median(a)-row['median'])<1e-5 and sorted(a)[132]==row['p95'] and max(a)==row['max']
- assert v['matches']>0 and v['gpu']>0
- print(f"{k:11s}",*[f"{row[j]:6.2f}" for j in ['median','p95','max','edit']],*[f"{v[j]/2**20:8.2f}" for j in ['ram','gpu']])
-assert len(mem)==20
-print('Budget exceptions', [r['name'] for r in get('bench') if r['event']=='bench' and (r['median']>16.67 or r['p95']>25 or r['max']>50 or mem[r['name']]['ram']>1536*2**20 or mem[r['name']]['gpu']>1024*2**20)])
+for suite in (['bench','repeat'] if split else ['bench']):
+ print(suite)
+ mem=read(ev/('os.json' if suite=='bench' else 'repeat-os.json'))
+ print('scenario     median   p95    max   edit    RAM MiB  GPU MiB')
+ for row in get(suite):
+  if row['event']!='bench':continue
+  k=row['name'];a=row['samples'];v=mem[k]
+  assert row['size'][:2]==[1152,648] and len(a)==140
+  assert abs(statistics.median(a)-row['median'])<1e-5 and sorted(a)[132]==row['p95'] and max(a)==row['max']
+  assert v['matches']>0 and v['gpu']>0
+  print(f"{k:11s}",*[f"{row[j]:6.2f}" for j in ['median','p95','max','edit']],*[f"{v[j]/2**20:8.2f}" for j in ['ram','gpu']])
+ assert len(mem)==20
+ print('Budget exceptions', [r['name'] for r in get(suite) if r['event']=='bench' and (r['median']>16.67 or r['p95']>25 or r['max']>50 or mem[r['name']]['ram']>1536*2**20 or mem[r['name']]['gpu']>1024*2**20)])
+ assert {r['name'] for r in get(suite) if r['event']=='bench'}==set(mem)
+ if suite=='repeat':
+  series=lambda s:[(r['name'],r['count'],r['offscreen'],r['size']) for r in get(s) if r['event']=='bench']
+  assert series(suite)==series('bench')
 for r in f:
  if r['stage'] in ['squat-side','motion-C','motion-R','motion-T','carry'] and 'strain' in r['models'][r['config']['selected']]:
   stats=r['models'][r['config']['selected']]['strain']
@@ -171,7 +179,10 @@ for field in ['long_mid','long_dist','short_mid','short_dist','deep_mid','deep_d
     vals=[float(q['run_'+field])/float(q['ref_'+field]) for q in data if float(q['factor'])>.9]
     print(field,'ratio min,median,max',*(round(x,5) for x in (min(vals),statistics.median(vals),max(vals))))
 profiles=[{},{"Biceps":-1},{"Biceps":.5},{"Biceps":1},{"Fat":1,"ArmShare":1},{"Biceps":1,"Triceps":.75,"Fat":1,"ArmShare":1},{"Biceps":.75,"Triceps":-.25,"Fat":.25,"ArmShare":-.5,"UpperArm":.25,"Forearm":-.25}]
-if insertion:
+if split:
+    assert all(int(q[k])==0 for q in data for k in ('both_humerus','both_radius'))
+    subprocess.run([sys.executable,'-B',root/'contraction/check_heads.py'],check=True)
+elif insertion:
     for q in data:
         assert all(int(q[key])==0 for key in ('deep_humerus','deep_ulna','deep_radius')),q
         assert 0<float(q['ulna_mm'])<1,q
@@ -261,7 +272,7 @@ print('PASS source and regenerated binary hashes',len(bake)-1)
 
 if loadpath:
     subprocess.run([sys.executable,'-B',root/'contraction/check_lengths.py'],check=True)
-elif insertion:
+elif insertion and not split:
     subprocess.run([sys.executable,'-B',root/'contraction/paired.py'],check=True)
     with (ev/'prior-ordered.csv').open(newline='') as f:prior_rows=list(csv.DictReader(f))
     with (ev.parent/'belly53/geometry.csv').open(newline='') as f:original=list(csv.DictReader(f))
