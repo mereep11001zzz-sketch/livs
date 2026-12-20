@@ -41,6 +41,9 @@ def encode(output,sets):
  for s in sets:cmd+=['-framerate','30','-i',str(suites[s]/'%04d.jpg')]
  filt=''.join('[%d:v]'%j for j in range(len(sets)))+'concat=n=%d:v=1:a=0[out]'%len(sets)
  subprocess.run(cmd+['-filter_complex',filt,'-map','[out]','-an','-pix_fmt','yuv420p','-c:v','libx264','-threads','4','-crf','19','-movflags','+faststart',str(out/output)],check=True)
+if pelvis:
+ for n in (230,234,573):
+  shutil.copyfile(body/'thigh'/f'{n:04d}.jpg',out/f'flex-{n}.jpg')
 encode('thigh.mp4',['thigh'])
 encode(version+'.mp4',['full','restore'])
 (out/'media.sha256').write_text(''.join(f'{hashlib.sha256(f.read_bytes()).hexdigest()}  {f.relative_to(out).as_posix()}\n' for f in sorted(out.rglob('*')) if f.suffix in ['.jpg','.npz','.png','.mp4','.json','.jsonl','.txt','.csv']))

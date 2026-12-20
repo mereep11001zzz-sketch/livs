@@ -6,8 +6,11 @@ from PIL import Image,ImageChops,ImageStat
 if not __debug__:raise RuntimeError('assertions required')
 root=Path(__file__).resolve().parents[1]
 import csv
-version='P2.46'
-folder='thigh46'
+pelvis='--pelvis' in sys.argv
+if pelvis:sys.argv.remove('--pelvis')
+version='P2.47' if pelvis else 'P2.46'
+folder='pelvis47' if pelvis else 'thigh46'
+test=root/('pelvis' if pelvis else 'thigh')
 ev=root/'evidence'/folder
 dist=root/'dist'
 def read(p):return json.loads(p.read_bytes())
@@ -17,7 +20,7 @@ def get(s):
  assert events[-1]['event']=='escape'
  return events
 m=read(dist/f'LIVS-{version}-Win64.json')
-assert m['source']=='52e34c9031b0fbc9cf3b27d6daa1016564692ab2'
+assert m['source']==('0d98d2ac509d989e99dc054daabbb9eef752ebcd' if pelvis else '52e34c9031b0fbc9cf3b27d6daa1016564692ab2')
 for f,r in m['masters'].items():assert digest((root/'master'/f).read_bytes())==r
 p=dist/f'LIVS-{version}-Win64.zip'
 assert digest(p.read_bytes())==m['zip']
@@ -25,8 +28,8 @@ with ZipFile(p) as z:
  assert not z.testzip() and sorted(z.namelist())==sorted(m['files'])
  for k,v in m['files'].items():assert digest(z.read(k))==v
 print('PASS masters, ZIP, contents',m['zip'])
-old=read(ev.parent/'drape45/full-result.json')
-prior=read(dist/'LIVS-P2.45-Win64.json')
+old=read(ev.parent/('thigh46' if pelvis else 'drape45')/'full-result.json')
+prior=read(dist/('LIVS-P2.46-Win64.json' if pelvis else 'LIVS-P2.45-Win64.json'))
 assert {k for k in m['baked'] if m['baked'][k]!=prior['baked'][k]}=={'M.bin','F.bin'}
 assert {k for k in m['masters'] if m['masters'][k]!=prior['masters'][k]}=={'Adults.blend'}
 assert old['exe_sha256']==m['files']['LIVS.exe']['sha256']
@@ -127,20 +130,22 @@ for name in ['turn','settle']:
 def rows(p):
  with p.open(newline='') as stream:return list(csv.DictReader(stream))
 for label in ['before','after']:
- survey=rows(root/'thigh'/(label+'.csv'))
- assert len(survey)==1440
+ survey=rows(test/(label+'.csv'))
+ count=7200 if pelvis else 720
+ assert len(survey)==2*count
  for rig in 'MF':
   group=[q for q in survey if q['rig']==rig]
-  assert len(group)==720 and len({(q['leg'],q['position'],q['deg']) for q in group})==720
+  assert len(group)==count and len({(q['leg'],q['position'],q['deg']) for q in group})==count
   excess=[float(q['muscle'])-float(q['skin']) for q in group if q['muscle']]
   outside=sum(v>.1 for v in excess)
   holes=sum(not q['support'] for q in group)
   print(label,rig,'outside / missing support / absent muscle / peak signed mm',outside,holes,len(group)-len(excess),round(max(excess),3))
   if label=='after':
    assert outside==holes==0
+   if pelvis:assert len(excess)==count
    assert all(float(q['support'])<float(q['skin']) for q in group)
-for case,n in [('controls',152),('stride',384)]:
- table=rows(root/'thigh'/(case+'.csv'))
+for case,n in [('controls',212 if pelvis else 152),('stride',384)]:
+ table=rows(test/(case+'.csv'))
  assert len(table)==len({r['sample'] for r in table})==n
  assert not any(int(q[key]) for q in table for key in list(q)[4:-1])
 assert sum(int(r['s_skin'])>0 for r in rows(root/'thigh/stride-before.csv'))==109
@@ -201,6 +206,55 @@ for q in cuts:
   assert (int(q['skin_changed'])==0)==freeze
   assert float(q['skin_peak_mm'])==0 if freeze else float(q['skin_peak_mm'])>5
 print('PASS',len(cuts),'section areas, maximum difference cm2',max(float(q['abs_error_cm2']) for q in cuts))
+
+if pelvis:
+ folds=rows(ev/'folds.csv')
+ assert {q['sample'] for q in folds}=={q['sample'] for q in table if q['profile'].endswith('-base') or q['profile'].startswith('move-')}
+ for rig in ['M0','F0','M1','F1']:
+  patch=[q for q in folds if q['rig']==rig]
+  assert len({(q['edges'],q['faces'],q['adjacent']) for q in patch})==1
+  assert min(float(q['min_area']) for q in patch)>0
+  worst=max(patch,key=lambda q:float(q['max_dihedral']))
+  print(rig,'hip patch | p05 min, p95 max, smallest area fraction, max dihedral and frame',
+        min(float(q['p05_edge']) for q in patch),max(float(q['p95_edge']) for q in patch),
+        min(float(q['min_area']) for q in patch),worst['max_dihedral'],worst['frame'])
+ def bone_audit(file,table):
+  bones=rows(file)
+  assert [r['sample'] for r in bones]==[r['sample'] for r in table]
+  assert all(int(r['pelvis_skin'])==int(r['outside_probes'])==0 for r in bones)
+  assert min(float(r['min_clearance_mm']) for r in bones)>0
+  assert min(float(r['strip_min_mm']) for r in bones)>0
+  offsets=[float(r[k]) for r in bones for k in ['RF_L','RF_R','Add_L','Add_R']]
+  assert min(offsets)>.119 and max(offsets)<.121
+  print(file.name,len(bones),'bone intersections 0, min vertex distance mm',min(float(r['min_clearance_mm']) for r in bones),'max anchor offset mm',max(offsets))
+  return bones
+ assert sum(int(r['pelvis_skin'])>0 for r in rows(root/'pelvis/before-bone.csv'))==30
+ assert sum(int(r['m_bone'])>0 for r in rows(root/'pelvis/before-contact.csv'))==10
+ for k in ['controls','stride']:
+  bone_audit(root/'pelvis'/(k+'-bone.csv'),rows(root/'pelvis'/(k+'.csv')))
+ live=bone_audit(ev/'pelvic.csv',table)
+ recorded=[x for x in series if 'hip' in x]
+ assert {q['hip']['side'] for q in recorded}=={'L','R'}
+ assert {q['hip']['angle'] for q in recorded}=={0,1,2}
+ assert {'hip-front','hip-medial','hip-side','hip-right','hip-edited','move-hip-bend','move-hip-walk','move-hip-recover'}<=set(pics)
+ assert all(q['layer']==2 and len(q['hip']['data'])==2 for q in recorded)
+ for i in range(2):
+  assert pics['move-hip-bend']['hip']['data'][i]['hip']>40.
+  assert abs(pics['move-hip-recover']['hip']['data'][i]['hip'])<.01
+  assert pics['hip-edited']['config']['models'][i]['Pelvis']==(.5 if i==0 else -.5)
+  assert max(abs(r['hip']['data'][i]['hip']) for r in recorded if r['stage']=='move-hip-walk')>5
+ comparisons=0
+ for q in live:
+  frame=series[int(q['step'])]
+  if 'hip' not in frame:continue
+  side=frame['hip']['side']
+  rec=frame['hip']['data']['MF'.index(q['rig'][0])]
+  for key in ['RF','Add']:
+   assert abs(float(q[key+'_'+side])-rec[key]['gap'])<.001
+   assert abs(float(q['span_'+key+'_'+side])-rec[key]['span'])<.005
+   comparisons+=1
+ print('PASS bone to skin, hip motion, attachment offset and span readbacks',comparisons)
+
 def check_clip(video,count,lookup):
  max_mae=0.
  with subprocess.Popen([sys.argv[1] if len(sys.argv)>1 else 'ffmpeg','-v','error','-xerror','-i',str(video),'-an','-f','rawvideo','-pix_fmt','gray','-'],stdout=subprocess.PIPE) as proc:
@@ -220,7 +274,12 @@ lookup[len(f)+17]='restore.jpg'
 check_clip(ev/(version+'.mp4'),len(f)+len(restart),lookup)
 shots=read(ev/'thigh-stills.json')
 assert all(series[n]['stage']==k for k,n in shots.items())
-check_clip(ev/'thigh.mp4',len(series),{n:title+'.jpg' for title,n in shots.items()})
+lookup={n:title+'.jpg' for title,n in shots.items()}
+if pelvis:
+ for n in (230,234,573):
+  assert series[n]['stage'].endswith('crouch')
+  lookup[n]=f'flex-{n}.jpg'
+check_clip(ev/'thigh.mp4',len(series),lookup)
 checked=0
 for line in (ev/'media.sha256').read_text().splitlines():
  expected,name=line.split('  ',1)

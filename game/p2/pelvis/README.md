@@ -43,4 +43,42 @@ python build.py --godot $godot --out $export
 
 ### 再試験
 
-[0.5度刻みの旧版](before.csv)では各7,200方向中M326、F368方向で筋に当たらなかった。[新版](after.csv)は両方0。5断面での離散測定に限る。[体型・姿勢212件](controls.csv)と[歩行制御384件](stride.csv)では内層間・皮膚の対象交差が0。[骨盤の比較](controls-bone.csv)と[歩行時の測定](stride-bone.csv)でも同じ。次はWin64に取り込み、9で左右の付着点を追いながら屈曲・伸展・歩行を記録する。股関節の全方向と、各筋の解剖学的な起始停止は未達。
+[0.5度刻みの旧版](before.csv)では各7,200方向中M326、F368方向で筋に当たらなかった。[新版](after.csv)は両方0。5断面での離散測定に限る。[体型・姿勢212件](controls.csv)と[歩行制御384件](stride.csv)では内層間・皮膚の対象交差が0。[骨盤の比較](controls-bone.csv)と[歩行時の測定](stride-bone.csv)でも同じ。9で左右の付着点を追いながら屈曲・伸展・歩行を記録した。股関節の全方向と、各筋の解剖学的な起始停止は未達。
+
+## Win64
+
+ソース `0d98d2ac509d989e99dc054daabbb9eef752ebcd` の[書き出し](../evidence/pelvis47/export.log)と新規取得から作った[12ファイルの照合](../evidence/pelvis47/rebuild.log)。Dドライブの専用試験場所でP2.46の全5ファイルと照合後、P2.47の全5ファイルへ差し替えた。両版で同じ試験リンクを使用。[実行ファイルのパス・PID・EXE/PCKのハッシュ](../evidence/pelvis47/launch.log)を保存。標準の矢印・I字の実描画は[操作前](../evidence/pelvis47/before.png)と[操作後](../evidence/pelvis47/after.png)に明暗両背景で確認し、補助ポインターを維持した。常設先と本人のセーブには触れていない。本人試遊は未検証。
+
+[742件](../evidence/pelvis47/live.csv)で筋・支持層・大腿皮膚の対象交差は0。[同じ742件](../evidence/pelvis47/pelvic.csv)で骨盤と皮膚の交差は0、骨頂点からの最短距離4.5532 mm、付着端の最大オフセット0.12009 mm。標準と軽量で共通の内部層を使い、全身皮膚は別メッシュ。[動作中の記録](../evidence/pelvis47/thigh-run.jsonl)の表示値と独立に計算した460組のオフセットとスパンを照合した。安静・視点切替・編集時は各区間の最後のフレーム、move- は全フレームを採取した。操作の実時間と動画の30 fpsは異なる。計測器はGPU画面から奥行きを推定せず、描画フレームのボーン行列と補正変位を使う。
+
+### 皮膚の潰れは未達
+
+[折れと伸縮](../evidence/pelvis47/folds.csv)は股関節を0、膝を1とした軸の −0.12〜0.32、半径142 mm内の安静時三角形を同じインデックスで追跡。斜めになっても実面積を使う。最大角度は面法線間。自己交差がなくても大きく折れた箇所がある。P2.46と共通の安静・歩行・しゃがみのフレームで同じ傾向が残った。
+
+| 皮膚 | 最小面積比 | 最大角度 | 最大角度のフレーム |
+|---|---:|---:|---:|
+| M 標準 |0.2934|157.99°|234|
+| F 標準 |0.3935|117.93°|307|
+| M 軽量 |0.1047|132.61°|573|
+| F 軽量 |0.0583|154.10°|573|
+
+[該当頂点のログ](../evidence/pelvis47/witness.log)と[軽量573](../evidence/pelvis47/flex-573.jpg)、[標準234](../evidence/pelvis47/flex-234.jpg)を照合。軽量Fの三角形 6963・6966・5225 は安静時192.32 mm²から約11.21 mm²へ縮んだ。次は股関節前面のウェイトと屈曲補正を修正し、接地、隣接面、内部層と骨盤の交差を再検査する。腸骨翼や仙骨は簡略形状で、骨盤の骨同士の全接触や関節軟骨は今回の試験外。
+
+### 追試
+
+[試験手順](../thigh/README.md)と同じ専用リンク・パスの安全確認、カーソル検査を行う。新しい試験ツリーの evidence/pelvis47 に操作前後のPNGと出力・再生成のログを用意してから収集する。以下の最後の1行は提出済み証拠だけを読む場合にも使用できる。
+
+```powershell
+foreach ($case in 'body/bench','body/thigh','full','restore') {
+  python play_win.py $link $exe P2.47 "$runs/$case" --suite ($case.Split('/')[-1])
+}
+$ev='evidence/pelvis47'
+$raw="$runs/body/thigh"
+blender --factory-startup -b -Y --python-exit-code 1 --python thigh/intersections.py -- $raw "$ev/live.csv"
+blender --factory-startup -b -Y master/Adults.blend --python-exit-code 1 --python pelvis/check.py -- $raw "$ev/pelvic.csv"
+blender --factory-startup -b -Y master/Adults.blend --python-exit-code 1 --python thigh/areas.py -- $raw "$ev/areas.csv"
+python pelvis/folds.py $raw "$ev/folds.csv"
+python pelvis/witness.py $raw > "$ev/witness.log"
+python thigh/collect.py $runs $ffmpeg --pelvis
+python thigh/audit.py $ffmpeg --pelvis
+```
