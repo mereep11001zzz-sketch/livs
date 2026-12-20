@@ -19,7 +19,9 @@ with TemporaryDirectory() as dest:
         return response["result"]
     try:
         assert call(1,"initialize",{"protocolVersion":"2025-06-18"})["capabilities"]=={"tools":{}}
-        assert len(call(2,"tools/list")["tools"])==7
+        names={tool["name"] for tool in call(2,"tools/list")["tools"]}
+        assert {"model_blockout","define_bones","bind_rig","shade_pbr","inspect_rig",
+                "export_glb","inspect_approved"} <= names
         def job(i,name,asset="demo",**extras):
             return call(i,"tools/call",{"name":name,"arguments":{"asset_id":asset,**extras}})
         assert job(3,"model_blockout","../outside")["isError"]
