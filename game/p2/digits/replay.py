@@ -26,8 +26,17 @@ def matrices(actor,fk,m,options):
    angles.append(row)
  for n,v in actor['pivots'].items():
   assert np.linalg.norm(xyz(names.index(n))-np.array(v)*1000)<.005
- return max(peaks),np.array(angles)
+ bends=[]
+ def bend(u,v):
+  return np.degrees(np.arctan2(np.linalg.norm(np.cross(u,v)),u@v))
+ for side in 'LR':
+  ids=[names.index(k+'0'+side) for k in ['Digit','Mcp','Tip']]
+  before=rest[ids]
+  final=np.array([xyz(k) for k in ids])
+  bends.extend([bend(*np.diff(points,axis=0)) for points in [before,final]])
+ return max(peaks),np.array(angles),bends
 def run(stage,folder,out):
+ thumb='--thumb' in sys.argv
  archive=None if folder.is_dir() else np.load(folder)
  log=folder/'run.jsonl' if archive is None else folder.parent/'digits-run.jsonl'
  retained={}
@@ -43,7 +52,7 @@ def run(stage,folder,out):
  cache={}
  with out.open('w',newline='') as file:
   w=csv.writer(file)
-  w.writerow('frame stage actor skin_pairs bone_skin bone_bone hit_skin hit_bone length_error_mm readout_error_deg surface internal'.split()+[side+str(i)+'_'+str(j) for side in 'LR' for i in range(5) for j in range(3)])
+  w.writerow('frame stage actor skin_pairs bone_skin bone_bone hit_skin hit_bone length_error_mm readout_error_deg surface internal'.split()+('L_rest L_bend R_rest R_bend bend_error'.split() if thumb else [])+[side+str(i)+'_'+str(j) for side in 'LR' for i in range(5) for j in range(3)])
   for row in map(json.loads,log.read_bytes().splitlines()):
    if row['event']!='frame':continue
    coord=get(row,'surface')
@@ -60,7 +69,7 @@ def run(stage,folder,out):
     off+=12*len(ids)
     fk=np.frombuffer(transforms,'<f',count=12*a['bones'],offset=cur).reshape(-1,4,3).astype(float)
     cur+=48*a['bones']
-    delta,angles=matrices(a,fk,m,inputs)
+    delta,angles,bends=matrices(a,fk,m,inputs)
     mismatch=np.max(np.abs(angles[:5]-np.array(row['angles'][i])))
     v,tr,fields,seg,names=bones[sex]
     bind=v.copy()
@@ -74,7 +83,8 @@ def run(stage,folder,out):
     count,s,t,surface,internal=cache[key]
     target=np.array(row['piece'])*1000
     hits=[inside_block(verts-target,faces) if row['grip'] else 0 for verts,faces in [(pos,groups[1]),(b,tr)]]
-    w.writerow([row['n'],row['stage'],tag,count,s,t,*hits,round(delta,5),round(mismatch,4),surface,internal,*angles.ravel().round(3)])
+    extra=[*np.round(bends,5),round(abs(row['thumb_bend'][i]-bends[1]),6)] if thumb else []
+    w.writerow([row['n'],row['stage'],tag,count,s,t,*hits,round(delta,5),round(mismatch,4),surface,internal,*extra,*angles.ravel().round(3)])
    assert cur==len(transforms) and off==len(coord)
  if retained:np.savez_compressed(out.parent/'hands.npz',**retained)
  print('distinct actor surfaces and poses',len(cache))

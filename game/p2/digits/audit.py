@@ -5,8 +5,9 @@ import json,hashlib,math,sys,subprocess,statistics
 from PIL import Image,ImageChops,ImageStat
 if not __debug__:raise RuntimeError('assertions required')
 root=Path(__file__).resolve().parents[1]
-version='P2.35'
-ev=root/'evidence/digits35'
+thumb='--thumb' in sys.argv
+version='P2.41' if thumb else 'P2.35'
+ev=root/'evidence'/('thumb41' if thumb else 'digits35')
 dist=root/'dist'
 def read(p):return json.loads(p.read_bytes())
 def digest(b):return dict(bytes=len(b),sha256=hashlib.sha256(b).hexdigest())
@@ -15,7 +16,7 @@ def get(s):
  assert events[-1]['event']=='escape'
  return events
 m=read(dist/f'LIVS-{version}-Win64.json')
-assert m['source']=='2d052d3f297f5d0e5622bae4b473a295d81a352d'
+assert m['source']==('1124f0e9aee03b1c21a6b6de2a10ecbb190f7788' if thumb else '2d052d3f297f5d0e5622bae4b473a295d81a352d')
 for f,r in m['masters'].items():assert digest((root/'master'/f).read_bytes())==r
 p=dist/f'LIVS-{version}-Win64.zip'
 assert digest(p.read_bytes())==m['zip']
@@ -23,10 +24,10 @@ with ZipFile(p) as z:
  assert not z.testzip() and sorted(z.namelist())==sorted(m['files'])
  for k,v in m['files'].items():assert digest(z.read(k))==v
 print('PASS masters, ZIP, contents',m['zip'])
-old=read(ev.parent/'frame34/full-result.json')
-prior=read(dist/'LIVS-P2.34-Win64.json')
-assert {k for k in m['baked'] if m['baked'][k]!=prior['baked'][k]}=={'M.bin','F.bin','MX.bin','FX.bin'}
-assert {k for k in m['masters'] if m['masters'][k]!=prior['masters'][k]}=={'Adults.blend','Forearm.blend'}
+old=read(ev.parent/('crease40/full-result.json' if thumb else 'frame34/full-result.json'))
+prior=read(dist/('LIVS-P2.40-Win64.json' if thumb else 'LIVS-P2.34-Win64.json'))
+assert {k for k in m['baked'] if m['baked'][k]!=prior['baked'][k]}==(set() if thumb else {'M.bin','F.bin','MX.bin','FX.bin'})
+assert {k for k in m['masters'] if m['masters'][k]!=prior['masters'][k]}==(set() if thumb else {'Adults.blend','Forearm.blend'})
 assert old['exe_sha256']==m['files']['LIVS.exe']['sha256']
 assert old['pck_sha256']!=m['files']['LIVS.pck']['sha256']
 pids={old['pid']}
@@ -132,7 +133,7 @@ assert len(initial)==len(back)==41
 assert initial[0]['config']==read(ev/'initial.json')==initial[-1]['config']==get('extremities')[1]['config']
 assert initial[0]['keys']==['X','Y','Tab','X','Y','Y','Tab','F5','F10','F12']
 assert all(x['config']['special']==[True,True] and x['config']['hair']==[1,2] for x in initial+series+back)
-assert all([a['bones'] for a in r['models']]==[36,36] for r in initial+series+back)
+assert all([a['bones'] for a in r['models']]==([68,68] if thumb else [36,36]) for r in initial+series+back)
 save=read(ev/'limb-saved.json')
 assert save==back[0]['config']==back[-1]['config']==next(r['config'] for r in series if r['stage']=='saved')
 assert back[0]['grip']==0 and back[0]['blink']==0 and not any(back[0]['pose'].values())
@@ -156,8 +157,8 @@ for tag in ['MX0','MX1','FX0','FX1']:
  assert release[0]['grip']==3 and release[-1]['grip']==4 and abs(release[-1]['piece'][1]-.018)<1e-5
  assert all(x['contact'][1]==0 for x in reach+carry+release)
  assert all(x['pinch']['limit_n']>=.3924 and min(x['pinch']['area_mm2'])>=6 and max(map(abs,x['contact'][0][:2]))<=.002 for x in carry)
-here=Path(__file__).resolve().parent
-for label,count in [('all',3980),('var',3980),('blind',972),('next',972),('nextX',972)]:
+here=root/'thumb' if thumb else Path(__file__).resolve().parent
+for label,count in ([('grid',1404)] if thumb else [])+[('all',3980),('var',3980),('blind',972),('next',972),('nextX',972)]:
  trials=rows(here/(label+'-samples.csv'))
  surface=rows(here/(label+'-intersections.csv'))
  assert len(trials)==len(surface)==count
@@ -170,11 +171,11 @@ for label,count in [('all',3980),('var',3980),('blind',972),('next',972),('nextX
    assert min(float(x[k]) for k in ('pad0','pad1'))>=6
  if label not in ('var','nextX'):
   tissue=rows(here/(label+'-enclosure.csv'))
-  assert len(tissue)==(3080 if label=='all' else 792)
+  assert len(tissue)=={'grid':1144,'all':3080}.get(label,792)
   assert all(int(r['skin_pairs'])==int(r['internal_pairs'])==0 for r in tissue)
   print('PASS',label,len(tissue),'hands, bone/skin and bone/bone triangle tests')
  print('PASS',label,count,'actor poses, region self-intersections and grip limits')
-for label,key in [('blind','3c145cbf34175b87422a154f16fadf38e3f0ea05'),('next',m['source'])]:
+for label,key in [('blind','95621ddebbda42b94d7f8dc834668eb99ec2ca80' if thumb else '3c145cbf34175b87422a154f16fadf38e3f0ea05'),('next',m['source'])]:
  data=read(here/('held-out.json' if label=='blind' else 'post-source.json'))
  assert key==data['seed']
  for j in range(8):
@@ -196,7 +197,7 @@ for key in ['5','10']:
 print('PASS frozen closure, same camera and vertices under skin/bone toggle')
 assert traces['open'][-1]['surface_sha256']==traces['unfold-10'][-1]['surface_sha256']
 assert all(abs(r['pose']['72'])<1e-5 for r in traces['reopen'][-2:])
-assert all(a['bones']==54 for r in hand for a in r['models'])
+assert all(a['bones']==(86 if thumb else 54) for r in hand for a in r['models'])
 save=read(ev/'edited.json')
 assert save==traces['saved'][-1]['config']==reloaded[0]['config']==reloaded[-1]['config']
 assert traces['saved'][0]['pose']['72']>.4 and not any(reloaded[0]['pose'].values())
@@ -232,6 +233,28 @@ for tag in ['M0','F0']:
    assert angles[0,1]>angles[0,2]+.5 and angles[-1,0]>angles[-2,0]+.5
    assert max(abs(angles[-1,1:]-angles[-2,1:]))<.3
    assert abs(angles[-1,2]/angles[-1,1]-[.77,.75,.75,.57][i-1])<.002
+if thumb:
+ assert max(float(r['bend_error']) for r in geo)<.15
+ for tag in ['M0','F0']:
+  def rel(row,side='L'):return float(row[side+'_rest'])-float(row[side+'_bend'])
+  for side in 'LR':
+   curve=[rel(next(r for r in geo if r['actor']==tag and r['stage']=='curl-'+str(k)),side) for k in range(1,11)]
+   assert min(np.diff(curve))>-.001 and abs(curve[-1]-12.)<.01
+  approach=[r for r in geo if r['actor']==tag and r['stage']==tag[0]+'-reach']
+  assert abs(max(map(rel,approach))-5.)<.01 and abs(rel(approach[-1])-1.)<.01
+  print('PASS thumb',tag,'reach / hold extension',max(map(rel,approach)),rel(approach[-1]))
+ probe=rows(here/'result.csv')
+ assert len(probe)==1056
+ for r in probe:
+  bend=float(r['rest_bend'])-float(r['bend'])
+  if r['stage']=='curl1.0':assert abs(bend-12.)<.01
+  if r['stage']=='reach0.73':assert abs(bend-5.)<.01
+  if r['stage'] in ('carry','reach1.0'):
+   assert abs(bend-1.)<.01 and int(r['hits'])==0
+   for part in ('thumb','index'):
+    assert abs(float(r[part+'_gap_mm']))<=2 and float(r[part+'_area'])>=6
+    assert float(r[part+'_normal_deg'])<90
+ print('PASS',len(probe),'thumb poses, panel agreement, bilateral bend and opposing pads')
 print('PASS',len(geo),'actor frames, finger timing and rigid bone and skin checks')
 for p in ev.rglob('*'):
  if p.suffix in ('.jpg','.png'):

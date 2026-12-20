@@ -116,7 +116,7 @@ func run():
     # Optional thumb regression. Reuse the same pose, triangle and contact
     # capture path, varying the two dimensions that exposed the metacarpal.
     if OS.get_environment("LIVS_THUMB_GRID")=="1":
-        assert not fast and challenge==""
+        assert(not fast and challenge=="")
         cases={"neutral":{}}
         for w in [.5,.75,1.]:
             for dep in [-1.,-.75,-.5,0.]:
