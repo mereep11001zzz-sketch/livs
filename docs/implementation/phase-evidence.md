@@ -1,6 +1,8 @@
 # LIVS｜フェーズ別の採用資料と合格証拠
 
-P2の各資料で確認した範囲、利用条件と検査への対応は[資料台帳](../../game/p2/PROTOCOL.md)で管理する。 [P2.47の試遊一式と判定](../../game/p2/README.md)に[骨盤の原本と資料](../../game/p2/pelvis/README.md)、[実行時の付着端](../../game/p2/evidence/pelvis47/pelvic.csv)、[実機監査](../../game/p2/evidence/pelvis47/audit.log)、[固定版の再取得](../../game/p2/evidence/pelvis47/retrieval.log)を追加。大腿の5断面では0.5度刻みで筋に当たらない方向が694から0。骨盤等の Root 所有面と皮膚の交差も実行中の742件で0。軽量Fの屈曲で[股関節前面の面積比が0.0583まで低下](../../game/p2/evidence/pelvis47/witness.log)。皮膚の潰れ、個別筋の付着、髪の近遠差、本人試遊などが残る。P2未完了。
+P2の各資料で確認した範囲、利用条件と検査への対応は[資料台帳](../../game/p2/PROTOCOL.md)で管理する。 [P2.48aの試遊一式と判定](../../game/p2/README.md)に[股関節の面積と屈曲](../../game/p2/hip/README.md)、[実機監査](../../game/p2/evidence/hip48a/audit.log)、[固定版の再取得](../../game/p2/evidence/hip48a/retrieval.log)を追加。軽量Fのしゃがみで最小面積比が5.83%から67.08%に改善。初回は1体変更が50 msを超過。修正後の20条件で最長38.130 ms。体幹と頭頸部の骨と皮膚の交差、境界体型、頭髪の近遠差、本人試遊が残る。P2未完了。
+
+前回の [P2.47の試遊一式と判定](../../game/p2/README.md)に[骨盤の原本と資料](../../game/p2/pelvis/README.md)、[実行時の付着端](../../game/p2/evidence/pelvis47/pelvic.csv)、[実機監査](../../game/p2/evidence/pelvis47/audit.log)、[固定版の再取得](../../game/p2/evidence/pelvis47/retrieval.log)を追加。大腿の5断面では0.5度刻みで筋に当たらない方向が694から0。骨盤等の Root 所有面と皮膚の交差も実行中の742件で0。軽量Fの屈曲で[股関節前面の面積比が0.0583まで低下](../../game/p2/evidence/pelvis47/witness.log)。皮膚の潰れ、個別筋の付着、髪の近遠差、本人試遊などが残る。P2未完了。
 
 [P2.46の試遊一式と判定](../../game/p2/README.md)に[大腿の原本・断面・失敗例](../../game/p2/thigh/README.md)、[断面積720件](../../game/p2/evidence/thigh46/areas.csv)、[実行中512件](../../game/p2/evidence/thigh46/live.csv)、[Windowsの記録](../../game/p2/evidence/thigh46/audit.log)、[固定版の再取得](../../game/p2/evidence/thigh46/retrieval.log)を追加。支持層が欠ける方向は男女計294から0。筋に当たらない方向は12から106に増えた。股関節の付着と筋区画の連続性、髪の密度差、本人試遊などが残る。P2未完了。
 
