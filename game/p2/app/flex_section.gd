@@ -1,0 +1,144 @@
+extends Control
+# A true slice, perpendicular to the posed humerus. Only collect the
+# section while the comparison is visible. The standard skin view needs no section data.
+var actor
+var base
+var domains={}
+var fk
+var org
+var along
+var side
+var anterior
+var layer_segments={}
+var peak=0.
+var depth=0.
+var level=.53
+var lod
+
+func prepare(a):
+    actor=a
+    lod=int(a.far_view)
+    a.ensure_tissues()
+    if base==a.body.mesh:return
+    base=a.body.mesh
+    domains.clear()
+    for i in [lod,2,3,4]:
+        var ar=a.meshes[i].mesh.surface_get_arrays(0)
+        var ids={}
+        var allowed={}
+        if i>=2:
+            var name=["Structure","Muscle","Support"][i-2]
+            for path in a.meta.arm_paths[name]:
+                if path[1]=="L" and path[2]==0:
+                    for j in range(int(path[3]),int(path[4])):allowed[j]=true
+        else:
+            var arm_id=a.rig.find_bone("ArmL")
+            for j in a.orig[i].size():
+                for k in range(4*j,4*j+4):
+                    if a.idx[i][k]==arm_id and a.wts[i][k]>.24:allowed[j]=true
+        var tris=PackedInt32Array()
+        var src=ar[Mesh.ARRAY_INDEX]
+        for j in range(0,src.size(),3):
+            if allowed.has(src[j]) and allowed.has(src[j+1]) and allowed.has(src[j+2]):
+                for t in 3:
+                    ids[src[j+t]]=true
+                    tris.append(src[j+t])
+        domains[i]=[ids.keys(),tris,ar[0]]
+
+func local_point(i,j):
+    var a=actor
+    if i<2:return a.deform(j,fk)
+    var v=domains[i][2][j]
+    if i==3:v+=a.muscle_offset(j)
+    if i==4:
+        v+=a.belly.offset(i,j)
+        v+=a.support_offsets[1][j]*a.elbow_amount.x+a.support_offsets[2][j]*a.elbow_amount.y+a.support_offsets[5][j]*a.advance
+    var p=Vector3.ZERO
+    for k in range(4*j,4*j+4):p+=(fk[a.idx[i][k]]*v)*a.wts[i][k]
+    return p
+
+func shift(i,j):
+    var delta=actor.belly.offset(i,j)
+    var result=Vector3.ZERO
+    if delta!=Vector3.ZERO:
+        for k in range(4*j,4*j+4):result+=(fk[actor.idx[i][k]].basis*delta)*actor.wts[i][k]
+    return result
+
+func plane_point(p):
+    p=actor.to_global(p)-org
+    return Vector3(side.dot(p),anterior.dot(p),along.dot(p))*1000.
+
+func slice_triangles(verts,tri):
+    var lines=PackedVector2Array()
+    for j in range(0,tri.size(),3):
+        var p=verts[tri[j]]
+        var q=verts[tri[j+1]]
+        var r=verts[tri[j+2]]
+        if (p.z<0.)==(q.z<0.) and (p.z<0.)==(r.z<0.):continue
+        for pair in [[p,q],[q,r],[r,p]]:
+            var b=pair[0]
+            var c=pair[1]
+            if (b.z<0.)!=(c.z<0.):
+                var t=b.lerp(c,b.z/(b.z-c.z))
+                lines.append(Vector2(t.x,-t.y))
+    return lines
+
+func collect(a):
+    prepare(a)
+    fk=a.transforms()
+    var shoulder=a.to_global(a.pivot("ArmL").origin)
+    var elbow=a.to_global(a.pivot("ForeL").origin)
+    org=shoulder.lerp(elbow,level)
+    along=(elbow-shoulder).normalized()
+    side=(a.global_transform.basis*a.pivot("ArmL").basis*(Vector3.BACK.cross(a.rest.ForeL-a.rest.ArmL))).normalized()
+    anterior=along.cross(side).normalized()
+    side=anterior.cross(along).normalized()
+    layer_segments.clear()
+    peak=0.
+    for i in [lod,2,3,4]:
+        var points={}
+        var reference={}
+        for j in domains[i][0]:
+            var p=local_point(i,j)
+            points[j]=plane_point(p)
+            if i==lod:
+                var delta=shift(i,j)
+                reference[j]=plane_point(p-delta)
+                peak=maxf(peak,(a.global_transform.basis*delta).length()*1000.)
+        layer_segments[i]=slice_triangles(points,domains[i][1])
+        if i==lod:layer_segments[-1]=slice_triangles(reference,domains[i][1])
+    depth=0.
+    if not layer_segments[lod].is_empty() and not layer_segments[-1].is_empty():
+        var depths=[]
+        for i in [lod,-1]:
+            var top=INF
+            for q in layer_segments[i]:top=minf(top,q.y)
+            depths.append(top)
+        depth=depths[1]-depths[0]
+    queue_redraw()
+
+func label(y,text,color="bcd0df",font_size=15):
+    draw_string(ThemeDB.fallback_font,Vector2(17,y),text,HORIZONTAL_ALIGNMENT_LEFT,-1,font_size,Color(color))
+
+func _draw():
+    if not actor or not layer_segments.has(lod):return
+    draw_rect(Rect2(0,0,250,410),Color("0a1a2af9"))
+    label(27,"UPPER ARM    /    53%","8de9d2",16)
+    label(49,"Anterior   ↑       Left arm","adc4d7",14)
+    var pos=Vector2(126,174)
+    for radius in [20,40,60]:
+        draw_arc(pos,radius*1.63,0,TAU,80,Color("264059"),1.,true)
+    draw_line(pos-Vector2(107,0),pos+Vector2(107,0),Color("37546b"))
+    draw_line(pos-Vector2(0,105),pos+Vector2(0,105),Color("37546b"))
+    for i in [2,3,4,-1,lod]:
+        var tint={2:"fff5ce",3:"f47f6d",4:"ffc468",-1:"7896c8",lod:"84ffde"}[i]
+        var points=layer_segments[i].duplicate()
+        for j in points.size():points[j]=points[j]*1.63+pos
+        if points.size()>0:draw_multiline(points,Color(tint),1.9 if i==lod else 1.35,true)
+    draw_line(Vector2(19,273),Vector2(51.6,273),Color("adc4d7"),2.)
+    draw_string(ThemeDB.fallback_font,Vector2(19,265),"20 mm",HORIZONTAL_ALIGNMENT_LEFT,-1,11,Color("adc4d7"))
+    label(300,"Skin     /    %.2f mm   front"%depth,"84ffde")
+    label(321,"Control outline","93addc")
+    label(342,"Flexors and other muscle","f47f6d")
+    label(363,"Support","ffc468")
+    label(384,"Bone","fff5ce")

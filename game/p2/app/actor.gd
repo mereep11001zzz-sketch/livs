@@ -394,6 +394,7 @@ func realize_skin(i):
                 morph[1]=expression.normals(normal,src[1][name_key+"Normal"])
                 am.add_blend_shape(name_key)
                 bs.append(morph)
+    if not special:belly.attach(self,i,ar,am,bs)
     am.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,ar,bs)
     meshes[i].mesh=am
 
@@ -411,6 +412,7 @@ var gait=0.
 func deform(j,trans):
     var a=int(far_view)
     var v=orig[a][j]
+    if belly.weights[a]!=0.:v+=belly.offset(a,j)
     var side=int(v.x<0.)
     if toes.amount[side]>0. and toes.pads[a][side].has(j):v+=toes.amount[side]*toes.pads[a][side][j]
     if expression.deltas[a].has(j):v+=expression.at(a,j)
@@ -644,6 +646,7 @@ func pose(walk,bend,up,twist,close,blink,jaw,turn,wrist=null,reaching=0.0,cleara
             meshes[4].set_blend_shape_value(5,advance)
             if rest.has("Toe1L"):
                 for j in 2:meshes[4].set_blend_shape_value(6+j,toes.amount[j])
+    belly.apply(self)
     if meta.has("thigh"):thigh_fit.apply(self,bend,gait)
     follow(turn,up)
     face_root.transform=pivot("Head")
@@ -666,6 +669,7 @@ func pose(walk,bend,up,twist,close,blink,jaw,turn,wrist=null,reaching=0.0,cleara
 # Main fascicles are followed by two sets of 22 secondary paths in author.anatomy.
 # Preserve both end rings and the centre of every intermediate cross section.
 const REPLACED_BANDS=[0,1,2,3,8,9,12,13,14,15,20,21,34,35,37,38,40,45,56,57,59,60,62,67]
+var belly=preload("res://belly.gd").new()
 var thigh_fit=preload("res://thigh_fit.gd").new()
 var section_vertices=[null,null,null,null,null]
 func fibre_index(band):
@@ -680,7 +684,7 @@ const SLIDES=["SlideRaise","SlideStride","SlideReverse","SlideReach","SlideCarry
 var slide_offsets=[]
 var slide_weights=[0.,0.,0.,0.,0.,0.]
 func muscle_offset(j):
-    var q=Vector3.ZERO
+    var q=belly.offset(3,j)
     for k in slide_offsets.size():
         if slide_weights[k]!=0.:q+=slide_offsets[k][j]*slide_weights[k]
     return q
@@ -714,6 +718,7 @@ func flex_tendon(verts,mesh,ar):
         mesh.add_blend_shape(SLIDES[k] if k<5 else "Flexion")
         shapes.append(shape)
     thigh_fit.prepare(self,3,verts,ar,mesh,shapes)
+    belly.attach(self,3,ar,mesh,shapes)
     mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,ar,shapes)
 func ensure_tissues():
     if special or not tissues_dirty:return
@@ -775,6 +780,7 @@ func ensure_tissues():
                 shapes.append(shape)
             if rest.has("Toe1L"):toes.compress(self,m,shapes,verts,ar[1])
             thigh_fit.prepare(self,4,verts,ar,m,shapes)
+            belly.attach(self,4,ar,m,shapes)
             m.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,ar,shapes)
         meshes[i].mesh=m
 # Collect local edge-length ratios on the actual skin after bone deformation.

@@ -185,6 +185,11 @@ def emit(o,small=False):
     if np.any(np.linalg.norm(full[outside],axis=1)>1.e-6):
      raise ValueError('Elbow sculpt outside supported zone: '+k.name)
    delta=full[mapping]
+   if k.name=='BellyGrip' and not alt and (face or o.name.startswith('Support')):
+    from contraction import transfer
+    owners=(np.array(weights)*(np.array(bones)==names.index('ArmL'))).sum(axis=1)
+    moved=transfer(sex,'Skin' if face else 'Support',np.array([v.co[:] for v in mesh.vertices])*1000.,owners)
+    delta=moved[:,[0,2,1]]*[.001,.001,-.001]
    if k.name=='Quadriceps' and small and face and 'thigh' in arm:
     from thigh import transfer
     # Evaluate the actual coarse point. A nearby fine vertex can sit in

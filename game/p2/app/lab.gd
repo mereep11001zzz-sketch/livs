@@ -1,7 +1,7 @@
 extends Node3D
 
 const Actor=preload("res://actor.gd")
-const BUILD="P2.52d"
+const BUILD="P2.53d"
 const VIEWS=["FRONT","PROFILE","BACK","3/4","FACE","HAND","FEET","EAR","GRIP","CROWN","TORSO"]
 const LAYERS=["Surface","Bone","Muscle","Support"]
 var people=[]
@@ -97,6 +97,11 @@ func _ready():
         people.append(a)
         a.setup(tag)
     build_panel()
+    flex_panel.position=Vector2(891,87)
+    flex_panel.size=Vector2(250,410)
+    flex_panel.mouse_filter=Control.MOUSE_FILTER_IGNORE
+    flex_panel.hide()
+    ui.add_child(flex_panel)
     motion.room=self
     motion.position=Vector2(885,84)
     motion.size=Vector2(267,454)
@@ -351,7 +356,7 @@ func layout():
         if elbow_view:
             active.text="ELBOW   /   "+people[who].sex+"    •    LOD "+str(int(people[who].far_view))
             status.text="D  Arm     E  Grip     Drag  Orbit"
-        action.text="Z  "+mode+"     F  Bones"
+        action.text="4  Flexor     Z  "+mode+"     F  Bones"
         if not arm_view:
             status.text="9   Pinch     E   Arm     Drag   Orbit"
         if pinch_panel.visible:
@@ -359,6 +364,23 @@ func layout():
             status.text=("Bones" if layer==1 else "Skin")+"     /     Drag to orbit"
             action.text="G   Release       9   Return"
             pinch_panel.queue_redraw()
+        if belly_view:
+            var person=people[who]
+            flex_panel.show()
+            flex_panel.collect(person)
+            var upper=person.pivot("ArmL")
+            var root_point=person.to_global(upper.origin)
+            var end=person.to_global(person.pivot("ForeL").origin)
+            var down=(end-root_point).normalized()
+            var side=(upper.basis*(Vector3.BACK.cross(person.rest.ForeL-person.rest.ArmL)).normalized()).rotated(down,orbit+.06)
+            var target=root_point.lerp(end,.51)
+            cam.position=target+side*2.
+            cam.look_at(target,-down)
+            cam.size=.42*zoom
+            cam.h_offset=cam.size*134/648
+            active.text="FLEXOR    /    "+person.sex+"   LOD "+str(int(person.far_view))
+            status.text="L  "+LAYERS[layer]+"    M  "+("Active" if person.belly.enabled else "Control")
+            action.text="Elbow  %.1f°     Drive  %.2f    4  Exit"%[rad_to_deg(person.belly.angle),person.belly.factor]
         if joint.enabled:joint.layout(self)
         return
     if patella.visible:
@@ -374,7 +396,38 @@ func layout():
     if view in [4,9] and not adult:
         action.text="8  Hair sheen   "+("OFF" if hair_matte else "ON")
 
+var belly_view=false
+var flex_panel=preload("res://flex_section.gd").new()
+func close_belly():
+    if not belly_view:return
+    belly_view=false
+    flex_panel.hide()
+    layer=0
+    people[who].belly.enabled=true
+    people[who].set_layer(0)
 func command(k):
+    if grasp and k==KEY_4 and not people[who].special and not pinch_panel.visible:
+        if belly_view:
+            close_belly()
+        else:
+            joint.close(self)
+            arm_view=true
+            measured=false
+            elbow_view=false
+            view=8
+            zoom=1.
+            orbit=0.
+            belly_view=true
+        return
+    if belly_view:
+        if k==KEY_L:
+            layer=(layer+1)%4
+            people[who].set_layer(layer)
+            return
+        if k==KEY_M:
+            people[who].belly.enabled=not people[who].belly.enabled
+            return
+        if k in [KEY_E,KEY_D,KEY_F,KEY_F5,KEY_F11,KEY_9]:close_belly()
     if cranial.visible:
         if k==KEY_HOME:
             cranial.close()
@@ -836,6 +889,7 @@ func clear_toes():
         a.toes.lift=0.;a.toes.curl=0.;a.toes.active=0
 
 func neutral():
+    close_belly()
     if cranial.visible:cranial.close()
     hip.clear_surface()
     hip.hide()
@@ -1043,6 +1097,7 @@ func record(stage,n):
                 if people[j].visible and people[j].sex!="Growth":
                     models[j].expression=people[j].expression.capture(people[j])
         if capture=="shoulder" and shoulder.visible:shoulder.capture(event)
+        if capture=="flexor":preload("res://flexor_run.gd").snapshot(self,event,i,n)
         if capture=="joint":preload("res://joint.gd").snapshot(self,event)
         if capture=="arm" and i==n-1:preload("res://arm_run.gd").capture(self,event)
         if capture=="thorax":
@@ -1161,6 +1216,7 @@ func run_suite():
     elif capture=="digits":await digit_test.sample(self)
     elif capture=="extremities":await distal.sample(self)
     elif capture=="shoulder":await preload("res://shoulder_run.gd").sample(self)
+    elif capture=="flexor":await preload("res://flexor_run.gd").sample(self)
     elif capture=="joint":await preload("res://joint.gd").sample(self)
     elif capture=="arm":await preload("res://arm_run.gd").sample(self)
     elif capture=="wrist":await preload("res://wrist.gd").sample(self)

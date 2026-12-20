@@ -128,7 +128,7 @@ def fix(path):
   keys=json.loads(fetch(False))
   assert 'Raise' not in keys
   names=['Blink','HalfBlink','Chest','ChestWidth','ChestSet','ChestHeight','ChestProfile','Pectoral','Abdominal','Waist','RibWidth','RibDepth','DepotArm','DepotBelly','DepotThigh','Biceps','Quadriceps']
-  names+=[k for k in ('Triceps','Flexors','Extensors','Hand','PalmDepth','Digits','FingerPad','Thenar','FootWidth','Instep','Toes','ToePad','Heel','HeelSeat') if k in keys]
+  names+=[k for k in ('BellyGrip','Triceps','Flexors','Extensors','Hand','PalmDepth','Digits','FingerPad','Thenar','FootWidth','Instep','Toes','ToePad','Heel','HeelSeat') if k in keys]
   send(json.dumps(keys+[k+'Normal' for k in names]+['Raise','Squat']).encode())
   normals={}
   deltas={}
