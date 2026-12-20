@@ -5,10 +5,12 @@ import json,hashlib,math,sys,subprocess,statistics
 from PIL import Image,ImageChops,ImageStat
 if not __debug__:raise RuntimeError('assertions required')
 root=Path(__file__).resolve().parents[1]
-current='--coverage' in sys.argv
-if current:sys.argv.remove('--coverage')
-version='P2.31' if current else 'P2.30'
-folder='coverage31' if current else 'locks30'
+fibers='--fibers' in sys.argv
+if fibers:sys.argv.remove('--fibers')
+current=fibers or '--coverage' in sys.argv
+if '--coverage' in sys.argv:sys.argv.remove('--coverage')
+version='P2.43' if fibers else 'P2.31' if current else 'P2.30'
+folder='fibers43' if fibers else 'coverage31' if current else 'locks30'
 ev=root/'evidence'/folder
 dist=root/'dist'
 def read(p):return json.loads(p.read_bytes())
@@ -18,7 +20,7 @@ def get(s):
  assert events[-1]['event']=='escape'
  return events
 m=read(dist/f'LIVS-{version}-Win64.json')
-assert m['source']==('a2cba304a40db607596f3b0fad6d5024c6896a58' if current else '9fdb1898df26badd46dea1b392df4d9e200cb8d3')
+assert m['source']==('283b41d1afd3312189f39d30b174c98c911cb594' if fibers else 'a2cba304a40db607596f3b0fad6d5024c6896a58' if current else '9fdb1898df26badd46dea1b392df4d9e200cb8d3')
 for f,r in m['masters'].items():assert digest((root/'master'/f).read_bytes())==r
 p=dist/f'LIVS-{version}-Win64.zip'
 assert digest(p.read_bytes())==m['zip']
@@ -26,14 +28,14 @@ with ZipFile(p) as z:
  assert not z.testzip() and sorted(z.namelist())==sorted(m['files'])
  for k,v in m['files'].items():assert digest(z.read(k))==v
 print('PASS masters, ZIP, contents',m['zip'])
-old=read(ev.parent/('locks30/groom-result.json' if current else 'shoulder29/shoulder-result.json'))
+old=read(ev.parent/('axis42/full-result.json' if fibers else 'locks30/groom-result.json' if current else 'shoulder29/shoulder-result.json'))
 
 
-if current:
+if current and not fibers:
  prior=read(dist/'LIVS-P2.30-Win64.json')
  assert m['baked']==prior['baked'] and m['masters']==prior['masters']
 else:
- prior=read(dist/'LIVS-P2.29-Win64.json')
+ prior=read(dist/('LIVS-P2.42-Win64.json' if fibers else 'LIVS-P2.29-Win64.json'))
  assert {k for k in m['baked'] if m['baked'][k]!=prior['baked'][k]}=={f'{s}{n}.bin' for s in 'MF' for n in (1,2,3)}
  assert {k for k in m['masters'] if m['masters'][k]!=prior['masters'][k]}=={'Hair.blend'}
 assert old['exe_sha256']==m['files']['LIVS.exe']['sha256']
@@ -108,7 +110,7 @@ for r in f:
   print('region p05/p95',r['n'],{k:[round(x,3) for x in p[2:4]] for k,p in stats.items()})
 # Motion, shape and bounded contact regressions in the final records.
 for i in range(2):
- assert last('forearm')['models'][i]['bones']==last('FRONT')['models'][i]['bones']-12
+ assert last('forearm')['models'][i]['bones']==last('FRONT')['models'][i]['bones']-(18 if fibers else 12)
  assert last('forearm-far')['models'][i]['lod']==1
  assert last('forearm')['models'][i]['sex'].endswith('X')
  assert last('bare')['config']['hair'][i]==0
@@ -159,13 +161,13 @@ for style,lod in itertools.product([1,2,3],[0,1]):
     assert abs(v['models'][j]['swing']-w['models'][0]['swing'])<1e-5
    assert [v['turn'],v['blink'],v['pose']['74']]==[w['turn'],w['blink'],w['pose']['74']]
 print('PASS paired crown, face and tip views, 18 matched 72-frame turns, blink, jaw and settling')
-for table in [root/'locks/e-0.csv',root/'locks/e-1.csv',ev/'replay.csv']:
+for table in [root/('filaments/base.csv' if fibers else 'locks/e-0.csv'),root/('filaments/chest.csv' if fibers else 'locks/e-1.csv'),ev/'replay.csv']:
  rows=list(csv.DictReader(table.open()))
  replay=table.parent==ev
  assert len(rows)==(2592 if replay else 432)
  assert len({(r['rig_lod'],r['style'],r['profile'],r['frame']) for r in rows})==len(rows)
  for r in rows:
-  assert int(r['roots'])==(720 if r['rig_lod'][1]=='0' else 314)
+  assert int(r['roots'])==(720 if r['rig_lod'][1]=='0' else (416 if fibers else 314))
   assert float(r['max_root_mm'])<=1 and all(int(r[k])==0 for k in ('roots_gt_1mm','shaft_pairs','lining_pairs'))
   if replay:
    x=motion(int(r['style']),int(r['rig_lod'][1]),int(r['profile']))[int(r['frame'])]
@@ -217,3 +219,5 @@ for line in (ev/'media.sha256').read_text().splitlines():
  assert hashlib.sha256((ev/name).read_bytes()).hexdigest()==expected,name
  checked+=1
 print('PASS checksums',checked)
+if fibers:subprocess.run([sys.executable,root/'filaments/compare.py',ev],check=True)
+if fibers:subprocess.run([sys.executable,root/'filaments/flow_check.py',ev/'diagnostic'],check=True)

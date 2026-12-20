@@ -2,10 +2,12 @@
 from pathlib import Path
 import shutil,sys,json,itertools,subprocess,hashlib
 root=Path(__file__).resolve().parents[1]
-current='--coverage' in sys.argv
-if current:sys.argv.remove('--coverage')
-version='P2.31' if current else 'P2.30'
-folder='coverage31' if current else 'locks30'
+fibers='--fibers' in sys.argv
+if fibers:sys.argv.remove('--fibers')
+current=fibers or '--coverage' in sys.argv
+if '--coverage' in sys.argv:sys.argv.remove('--coverage')
+version='P2.43' if fibers else 'P2.31' if current else 'P2.30'
+folder='fibers43' if fibers else 'coverage31' if current else 'locks30'
 out=root/'evidence'/folder
 runs=Path(sys.argv[1])
 body=runs/'body'
@@ -29,7 +31,7 @@ shots={}
 for row in map(json.loads,(out/'groom-run.jsonl').read_bytes().splitlines()):
  if row['event']!='frame':continue
  name=row['stage']
- if name.startswith(('crown-','shape-','tips-','brow-')) or name=='shoulder-check':
+ if name.startswith(('crown-','shape-','tips-','brow-','matte-','luster-','fall-')) or name=='shoulder-check':
   shots[name]=row['n']
 for name,n in shots.items():shutil.copyfile(body/'groom'/f'{n:04d}.jpg',out/(name+'.jpg'))
 (out/'groom-stills.json').write_text(json.dumps(shots,indent=2)+'\n')
