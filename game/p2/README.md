@@ -1,28 +1,42 @@
-# LIVS P2.43 ｜ ヒトリヴの全身・個体差・リグ
+# LIVS P2.44 ｜ ヒトリヴの全身・個体差・リグ
 
-![成人男女の皮膚つき全身。正面、髪なし](evidence/fibers43/FRONT.jpg)
+![成人男女の皮膚つき全身。正面、髪なし](evidence/strip44/FRONT.jpg)
 
 | 横 | 背面 | 斜め |
 |---|---|---|
-| ![側面](evidence/fibers43/PROFILE.jpg) | ![背面](evidence/fibers43/BACK.jpg) | ![斜め](evidence/fibers43/3-4.jpg) |
+| ![側面](evidence/strip44/PROFILE.jpg) | ![背面](evidence/strip44/BACK.jpg) | ![斜め](evidence/strip44/3-4.jpg) |
 
 | 同じ成人の骨格 | 筋腱を表示 | 脂肪・支持の代理形状 | 皮膚 |
 |---|---|---|---|
-| ![骨](evidence/fibers43/Bone.jpg) | ![筋](evidence/fibers43/Muscle.jpg) | ![支持](evidence/fibers43/Support.jpg) | ![表面](evidence/fibers43/Surface.jpg) |
+| ![骨](evidence/strip44/Bone.jpg) | ![筋](evidence/strip44/Muscle.jpg) | ![支持](evidence/strip44/Support.jpg) | ![表面](evidence/strip44/Surface.jpg) |
 
 | 顔 | 耳 | 手 | 足 |
 |---|---|---|---|
-| ![顔](evidence/fibers43/FACE.jpg) | ![耳](evidence/fibers43/EAR.jpg) | ![手](evidence/fibers43/HAND.jpg) | ![足](evidence/fibers43/FEET.jpg) |
+| ![顔](evidence/strip44/FACE.jpg) | ![耳](evidence/strip44/EAR.jpg) | ![手](evidence/strip44/HAND.jpg) | ![足](evidence/strip44/FEET.jpg) |
 
 | 同一個体・髪なし | 短髪 | 長髪 | カール |
 |---|---|---|---|
-| ![素顔](evidence/fibers43/bare.jpg) | ![短髪](evidence/fibers43/hair-1.jpg) | ![長髪](evidence/fibers43/hair-2.jpg) | ![カール](evidence/fibers43/hair-3.jpg) |
+| ![素顔](evidence/strip44/bare.jpg) | ![短髪](evidence/strip44/hair-1.jpg) | ![長髪](evidence/strip44/hair-2.jpg) | ![カール](evidence/strip44/hair-3.jpg) |
 
 **中間試遊版。P2未完了。** 画像はエディターを介さずWindowsで起動した版の描画。成人MとFは互いの変形で作っていない。Blender Studioの別々のCC0外皮ケージを使用し、支点・形態・内部の代理形状を個別に構築した。人体・顔はスタイライズド、髪のみ写実寄りを目指す。頭髪の表現と人体の自然さは要修正。正式採用とP3は保留。
 
+[Win64 ZIP](https://raw.githubusercontent.com/mereep11001zzz-sketch/livs/9df0a747e4ecb6567ac7c16308b2ce87361d3df7/game/p2/dist/LIVS-P2.44-Win64.zip)　[髪と表情 68.0秒](https://raw.githubusercontent.com/mereep11001zzz-sketch/livs/9df0a747e4ecb6567ac7c16308b2ce87361d3df7/game/p2/evidence/strip44/groom.mp4)　[全身・保存・復元 42.3秒](https://raw.githubusercontent.com/mereep11001zzz-sketch/livs/9df0a747e4ecb6567ac7c16308b2ce87361d3df7/game/p2/evidence/strip44/P2.44.mp4)　[キー一覧](#試遊)　[資料台帳](PROTOCOL.md)　[髪の検証と手順](strips/README.md)　[再取得](evidence/strip44/retrieval.log)
+
+## P2.44　髪を動かしたときの折れ返り
+
+**Y** で髪型、**Tab** で個体を選ぶ。**F6** は顔、**O** は頭頂、**8** は髪の艶。**Q** で頭を振り、もう一度押して毛先が止まるまで見る。**N** で軽量表示、**U** で透過方式を切り替える。
+
+|P2.43 カールの毛先|P2.44 同じ頭部・画角・照明|P2.44 軽量|
+|---|---|---|
+|![旧](evidence/fibers43/fall-3-0.jpg)|![通常](evidence/strip44/fall-3-0.jpg)|![軽量](evidence/strip44/fall-3-1.jpg)|
+
+[隣り合う面の向き](strips/README.md)を調べ、静止時に90°を超えた箇所が合計844から0になった。近遠の毛先を含む画像の暖色領域は、Fのカールで一致度が92.38%から90.50%に低下した。生え際や耳との位置関係、側面で肩から離れる長髪、遠景の密度を引き続き確認する。
+
+### P2.43 の試遊一式
+
 [Win64 ZIP](https://raw.githubusercontent.com/mereep11001zzz-sketch/livs/ccb819a542c5cd9536cfe0e7e6ecd6cb52e9cfd5/game/p2/dist/LIVS-P2.43-Win64.zip)　[髪と表情 68.0秒](https://raw.githubusercontent.com/mereep11001zzz-sketch/livs/ccb819a542c5cd9536cfe0e7e6ecd6cb52e9cfd5/game/p2/evidence/fibers43/groom.mp4)　[全身・保存・復元 42.3秒](https://raw.githubusercontent.com/mereep11001zzz-sketch/livs/ccb819a542c5cd9536cfe0e7e6ecd6cb52e9cfd5/game/p2/evidence/fibers43/P2.43.mp4)　[キー一覧](#試遊)　[資料台帳](PROTOCOL.md)　[試験と失敗例](filaments/README.md)　[再取得](evidence/fibers43/retrieval.log)
 
-## P2.43　髪の艶、輪郭、毛先を比べる
+## P2.43　髪の艶、輪郭、毛先を比べる（P2.43の記録）
 
 **F6** で顔、**O** で頭頂。**Y** で選択した人の髪を替え、**8** で同じ髪の鏡面反射を切り替える。**N** は軽量表示、**Q** は首振り。正面で毛先が見切れたらホイールで引く。以下は同じカメラと照明で撮った実行版。動画の[フレーム番号](evidence/fibers43/groom-stills.json)は0始まり。
 
@@ -345,7 +359,7 @@ Windowsの自動操作で、両者の歩行・しゃがみ、腕と手、瞬き�
 
 ## 試遊
 
-ZIP内の全5ファイルを新規フォルダーへ展開し、`LIVS.exe` を起動。右上寄りの `P2.43` を確認する。Dの常設版は維持する。Godotエディターは不要。パネルはキーの案内。
+ZIP内の全5ファイルを新規フォルダーへ展開し、`LIVS.exe` を起動。右上寄りの `P2.44` を確認する。Dの常設版は維持する。Godotエディターは不要。パネルはキーの案内。
 
 | 操作 | キー |
 |---|---|
@@ -370,28 +384,28 @@ ZIP内の全5ファイルを新規フォルダーへ展開し、`LIVS.exe` を�
 | 01 成人基準 | 未達 | 同一の正投影・姿勢・光で双方の全身と寄りを確認。内部は[骨格](evidence/views/bone-angle.jpg)・[筋束](evidence/views/muscle-angle.jpg)・[支持](evidence/views/support-angle.jpg)の代理形状。全身の組織の厚みと付着から連続皮膚を生成する因果関係は未完成。外皮は複合体型の588姿勢で再検査。動作全区間は未検証 |
 | 02 個体差 | 未達 | 単独・中間・複合・別の組合せを実行。下表の対応範囲に限る。境界全域の検査と年齢別原本は不足 |
 | 03 動作・接触 | 未達 | 左右の上腕の90度挙上と[脇の伸縮](shoulder/README.md)を測定。P2.25で[左肘の3本の骨端](joint/README.md)を連続検査。 [解放のカメラ](framing/README.md)を修正。[手首・肘の角度と体表](elbow/README.md)、両側接触・運搬・解放を近景と軽量で検査。P2.23の近景で低摩擦と到達不足を確認。[支持足と体幹](gait/README.md)を再検査。[手の関節](digits/README.md)を再検査。[足の内部と接地](foot/README.md)を測定。[足指の屈伸・踵上げ](toes/README.md)を確認。[膝蓋骨と外皮の交差](knee/README.md)を修正。[歩行中の膝裏](flex/README.md)の伸縮は改善。[膝の隣接面](flex/creases.md)の90度超は解消。[親指の原本を調整](axis/README.md)。全動作の貫通検査と自然さは未達 |
-| 04 保存 | 合格（試験範囲） | [体型・顔・髪・視点](evidence/fibers43/full-saved.json)を[別PIDで復元](evidence/fibers43/restore-result.json)。把持・瞬き・一時ポーズは保存せず安静復帰。不正な髪番号・身長を拒否して正常ファイルを維持 |
-| 05 頭髪 | 未達 | [4方式](evidence/fibers43/optics.csv)を比較。3髪型と頭部3条件、近遠で首振り・瞬き・開口を検査。[動作2,592件](evidence/fibers43/replay.csv)と[基本・胸変更864件](filaments/README.md)で固定区間外の毛幹と下地の皮膚交差は0。生え際・つむじや毛束の動き、毛先の密度に課題 |
+| 04 保存 | 合格（試験範囲） | [体型・顔・髪・視点](evidence/strip44/full-saved.json)を[別PIDで復元](evidence/strip44/restore-result.json)。把持・瞬き・一時ポーズは保存せず安静復帰。不正な髪番号・身長を拒否して正常ファイルを維持 |
+| 05 頭髪 | 未達 | [4方式](evidence/strip44/optics.csv)・[艶の差](evidence/strip44/paired.csv)を再検査。3髪型と頭部3条件、近遠で首振り・瞬き・開口を検査。[動作2,592件](evidence/strip44/replay.csv)と[基本・胸変更864件](strips/README.md)で隣接面の90度超と固定区間外の毛幹・下地の皮膚交差は0。つむじの自然さと髪の垂れ方に課題 |
 | 06 軽量版 | 未達 | 実機の速度・メモリ予算は測定範囲で合格。近遠の実指と足裏も検査。毛先と見かけの密度が近遠で異なる。全個体の識別性と遠景の輪郭は未達 |
 
-[実測](evidence/fibers43/audit.log)は Core i9-10850K、GeForce RTX 2070 SUPER、1152×648。Windowsで同じ18条件を比較。[仮予算](PROTOCOL.md)の範囲内。画面外の個体も動作させたまま計測した。本人の試遊は未検証。
+[実測](evidence/strip44/audit.log)は Core i9-10850K、GeForce RTX 2070 SUPER、1152×648。Windowsで同じ18条件を比較。[仮予算](PROTOCOL.md)の範囲内。画面外の個体も動作させたまま計測した。本人の試遊は未検証。
 
-| 測定項目 | P2.38a | P2.39 | P2.40 | P2.41 | P2.42 | P2.43 |
-|---|---:|---:|---:|---:|---:| ---: |
-| 異なる4体の中央値 | 8.908 ms | 4.048 ms | 4.022 ms | 4.113 ms | 4.298 ms | 4.084 ms |
-| 画面外に4体追加した中央値 | 16.661 ms | 7.230 ms | 7.300 ms | 7.271 ms | 7.647 ms | 7.350 ms |
-| 18条件中の最大p95 | 18.797 ms | 7.622 ms | 8.282 ms | 7.931 ms | 8.163 ms | 8.068 ms |
-| 筋量変更の処理 | 33.805 ms | 37.778 ms | 38.280 ms | 39.075 ms | 41.404 ms | 39.531 ms |
-| 体節再設定の処理 | 38.114 ms | 41.305 ms | 41.412 ms | 42.406 ms | 44.647 ms | 43.002 ms |
-| 変更込みの最長フレーム | 46.704 ms | 45.465 ms | 45.496 ms | 46.466 ms | 48.910 ms | 47.266 ms |
-| 作業セットの標本最大 | 501.89 MiB | 536.15 MiB | 528.97 MiB | 527.63 MiB | 524.07 MiB | 616.75 MiB |
-| 専用GPUメモリの標本最大 | 240.83 MiB | 262.84 MiB | 262.83 MiB | 262.83 MiB | 260.83 MiB | 301.66 MiB |
+| 測定項目 | P2.38a | P2.39 | P2.40 | P2.41 | P2.42 | P2.43 | P2.44 |
+|---|---:|---:|---:|---:|---:| ---: | ---: |
+| 異なる4体の中央値 | 8.908 ms | 4.048 ms | 4.022 ms | 4.113 ms | 4.298 ms | 4.084 ms | 4.123 ms |
+| 画面外に4体追加した中央値 | 16.661 ms | 7.230 ms | 7.300 ms | 7.271 ms | 7.647 ms | 7.350 ms | 7.209 ms |
+| 18条件中の最大p95 | 18.797 ms | 7.622 ms | 8.282 ms | 7.931 ms | 8.163 ms | 8.068 ms | 8.153 ms |
+| 筋量変更の処理 | 33.805 ms | 37.778 ms | 38.280 ms | 39.075 ms | 41.404 ms | 39.531 ms | 38.704 ms |
+| 体節再設定の処理 | 38.114 ms | 41.305 ms | 41.412 ms | 42.406 ms | 44.647 ms | 43.002 ms | 41.419 ms |
+| 変更込みの最長フレーム | 46.704 ms | 45.465 ms | 45.496 ms | 46.466 ms | 48.910 ms | 47.266 ms | 45.557 ms |
+| 作業セットの標本最大 | 501.89 MiB | 536.15 MiB | 528.97 MiB | 527.63 MiB | 524.07 MiB | 616.75 MiB | 547.07 MiB |
+| 専用GPUメモリの標本最大 | 240.83 MiB | 262.84 MiB | 262.83 MiB | 262.83 MiB | 260.83 MiB | 301.66 MiB | 297.66 MiB |
 
 P2.39から足裏の計算経路を短くした。P2.40の膝の追加補正は出力時に計算する。端末やドライバーが異なる条件の余裕は未検証。
 
 ## H01〜H10
 
-下表の evidence/views はP2.08の画像。body16 はP2.16、thorax19 はP2.19、measure21 はP2.21、wrist22 はP2.22、elbow23 はP2.23、arm24 はP2.24、joint25 はP2.25、shoulder29 はP2.29、locks30 はP2.30、coverage31 はP2.31、distal32 はP2.32、gait33 と limb33 はP2.33、frame34 はP2.34、digits35 はP2.35、foot36 はP2.36、toes37 はP2.37、knee38 はP2.38a、flex39 はP2.39、crease40 はP2.40、thumb41 はP2.41、axis42 はP2.42、fibers43 は今回の画像。P2.19で胸郭から外皮の関係、脇の追従、長髪の補正を更新。[新版の回帰ログ](evidence/fibers43/full-run.jsonl)を参照。数値入力はノーマライズした −1〜1 の造形係数。実在者の身体計測値ではない。A、Xは専用の離散切替。正規の設計は[ヒトリヴ](../../docs/design/01-human-liv.md)と[可変素体](../../docs/design/01-human-liv-adaptation.md)を参照。
+下表の evidence/views はP2.08の画像。body16 はP2.16、thorax19 はP2.19、measure21 はP2.21、wrist22 はP2.22、elbow23 はP2.23、arm24 はP2.24、joint25 はP2.25、shoulder29 はP2.29、locks30 はP2.30、coverage31 はP2.31、distal32 はP2.32、gait33 と limb33 はP2.33、frame34 はP2.34、digits35 はP2.35、foot36 はP2.36、toes37 はP2.37、knee38 はP2.38a、flex39 はP2.39、crease40 はP2.40、thumb41 はP2.41、axis42 はP2.42、fibers43 はP2.43、strip44 は今回の画像。P2.19で胸郭から外皮の関係、脇の追従、長髪の補正を更新。[新版の回帰ログ](evidence/strip44/full-run.jsonl)を参照。数値入力はノーマライズした −1〜1 の造形係数。実在者の身体計測値ではない。A、Xは専用の離散切替。正規の設計は[ヒトリヴ](../../docs/design/01-human-liv.md)と[可変素体](../../docs/design/01-human-liv-adaptation.md)を参照。
 
 | ID | 変更・確認したもの | 不変条件と追従・不足 |
 |---|---|---|
@@ -407,6 +421,17 @@ P2.39から足裏の計算経路を短くした。P2.40の膝の追加補正は�
 | H10 部分合格 | [専用前腕](evidence/views/forearm.jpg)、[挙上・ひねり](evidence/views/forearm-raised.jpg)、[軽量](evidence/views/forearm-far.jpg) | 右手と指の骨を削除し前腕末端を新設。左手は保持。左手の[接触検査](extremities/32dv-samples.csv)は通過。[専用形状での把持・保存](limb/README.md)に加えてP2.35で[手の変更後に再検査](evidence/digits35/surfaces.csv)。専用の内部層、他の四肢差や日常動作全般は未達 |
 
 [複合例](evidence/views/heldout.jpg)は造形時に使わなかった入力値の組合せ。調整後の再試験なので独立した被験者評価や未知データでの検証には数えない。
+
+## P2.44 固定保存点
+
+- 起点 `bb2e74f66a2e0e174a323995937794d650efd16d`。[P2.43の保存点](https://github.com/mereep11001zzz-sketch/livs/tree/dfa2ff880b651cfcd8b7028f6dd1c5615a88853f/game/p2)を照合し、[検証ソース](https://github.com/mereep11001zzz-sketch/livs/tree/b5342a0a88687bbd241e4d089c2310564220a6c1/game/p2) `b5342a0a88687bbd241e4d089c2310564220a6c1` からWin64へ出力。編集原本5点と変換済み12点はP2.43と一致。
+- [固定成果物](https://github.com/mereep11001zzz-sketch/livs/tree/9df0a747e4ecb6567ac7c16308b2ce87361d3df7/game/p2) `9df0a747e4ecb6567ac7c16308b2ce87361d3df7`。[実行一式の内訳](dist/LIVS-P2.44-Win64.json)・[証拠ハッシュ](evidence/strip44/media.sha256)・[全身の動画フレーム](evidence/strip44/stills.json)・[髪の動画フレーム](evidence/strip44/groom-stills.json)・[再取得](evidence/strip44/retrieval.log)。番号は0始まり。本人の試遊は未検証。
+
+|取得先|バイト|SHA-256|
+|---|---:|---|
+|[Win64 ZIP](https://raw.githubusercontent.com/mereep11001zzz-sketch/livs/9df0a747e4ecb6567ac7c16308b2ce87361d3df7/game/p2/dist/LIVS-P2.44-Win64.zip)|47,232,731|`e612ecfa334dd4190afc67089a67c9de81a4ce765a634a43b0f80aeed2c9d2cf`|
+|[髪と表情 68.0秒](https://raw.githubusercontent.com/mereep11001zzz-sketch/livs/9df0a747e4ecb6567ac7c16308b2ce87361d3df7/game/p2/evidence/strip44/groom.mp4)|23,475,712|`70ee671661bbecac576a5b102ce371e9845000c4c41d6db82d758c445376307a`|
+|[全身・保存・復元 42.3秒](https://raw.githubusercontent.com/mereep11001zzz-sketch/livs/9df0a747e4ecb6567ac7c16308b2ce87361d3df7/game/p2/evidence/strip44/P2.44.mp4)|4,522,612|`8d87f908515b5c83acf45cbd29a024e7e2158682ca0f97c85e62c2bf14fbd4f5`|
 
 ## P2.43 固定保存点
 
