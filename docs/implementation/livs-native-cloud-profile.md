@@ -1,5 +1,7 @@
 # LIVS Native Engine Cloud：再現手順
 
+制作開始は [LIVS設計資料集](../design/README.md) と [共通制作・検証仕様](../design/production-standard.md) に従う。以下の既存スモークと試遊結果は技術基盤の検証であって、次の体験や造形を合格にするものではない。
+
 このプロファイルは LIVS 専用。既存の Godot 版プロファイルを変更しない。起点は GitHub の `codex/livs-native-engine`。検証報告は必ず実行した完全 SHA に固定する。
 
 ## Codex Cloud

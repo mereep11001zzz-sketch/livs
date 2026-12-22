@@ -1,3 +1,14 @@
+# LIVS（リヴズ）｜現在の入口
+
+- [LIVS設計資料集・全体地図](docs/design/README.md)
+- [全要素の共通制作・検証仕様](docs/design/production-standard.md)
+- [最初の実証案](docs/design/first-experience.md)（未実証・詳細設計前）
+- [独自エンジンの正本](docs/implementation/livs-native-engine.md) ／ [開発計画](docs/implementation/README.md)
+
+2026-12-22：設計資料集 → Codex Cloud → ゲーム内検証に統一。以下の旧レビュー・説明は履歴。新規制作・合格・採用の指示として扱わない。
+
+---
+
 # LIVS ｜ HL-00 r18　成人素体の部分提出
 
 [![M・F全身](https://raw.githubusercontent.com/mereep11001zzz-sketch/livs/3a5aee347bf5988f009d95da85e970e1151b04e2/docs/design/reviews/HL-00/r18/views/overview.png)](docs/design/reviews/HL-00/r18/README.md)

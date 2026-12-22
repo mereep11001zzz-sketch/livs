@@ -1,12 +1,14 @@
 # ゲーム本体
 
+**現行入口：[LIVS設計資料集](../docs/design/README.md)、[独自エンジン](../docs/implementation/livs-native-engine.md)、[Cloudセットアップ](../docs/implementation/livs-native-cloud-profile.md)。** 以下の旧P0/P1/P2記録・始め方は履歴であり、新規制作の開始指示ではない。Windows更新の固定起動先・安全な置換・セーブ分離の方針は引き続き参照する。
+
 [P2.08 ヒトリヴの全身・個体差・リグ｜中間試遊版・実機証拠・未達表](p2/README.md)
 
 [P1 ヒトリヴ検証室｜Win64試遊版・操作動画・A/B比較・判定表](p1/README.md)
 
 ここにはゲームのソースコード、実行用素材、テストを置く。[P0試遊版A/B・操作・動画・検証記録](p0/README.md)を参照。エンジンは未採用。
 
-- [設定資料集](../docs/design/README.md)：何を体験できるようにするか、その判断と合格条件の正本。
+- [LIVS設計資料集](../docs/design/README.md)：何を体験できるようにするか、その判断と合格条件の正本。
 - [実装フェーズ](../docs/implementation/README.md)：作る順番、対象の設定IDと参照コミット、起動手順と検証結果の記録先。
 
 同じ仕様は両方に書かない。試作中に設定を変えたほうがよいと分かった場合は、差分と理由を設定側のレビューへ戻し、採用された変更だけを正本に反映する。
