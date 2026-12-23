@@ -1,0 +1,29 @@
+"""Generate the independent F01 field, extract its surface, and export to NumPy."""
+from pathlib import Path
+import argparse
+import numpy as np
+from portrait import sculpt
+from figure import axial
+from digits import hands, feet
+from seams import build_body
+from garments import underwear
+from surface import package
+from landmarks import export_points
+
+VERSION = 'DV01-01'
+
+
+def main():
+    cmd = argparse.ArgumentParser()
+    cmd.add_argument('output',type=Path,help='A new destination for this revision')
+    out = cmd.parse_args().output
+    out.mkdir(parents=True,exist_ok=False)
+    p,t = build_body([axial(),*hands(),*feet(),sculpt()])
+    frame2,clothes = underwear(p,t)
+    package(out/'surface.npz',p,t,frame2,clothes)
+    export_points(out/'landmarks.json',p,VERSION)
+    print('Standing bounds (mm)',p.min(axis=0),p.max(axis=0))
+
+
+if __name__=='__main__':
+    main()

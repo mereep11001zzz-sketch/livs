@@ -57,6 +57,12 @@ def sections(lm,height,frame):
                 if k+sk not in f:continue
                 q=f[k+sk]
                 yield plane('S_'+tag+'_'+s,word+label,'sagittal',[q[0],0,0],(1,0,0),'設計点を通る矢状断面',local=True)
+            sign=1 if s=='R' else -1
+            x=sign*(79 if height==1800 else 70)
+            yield plane('S_ear_'+s,word+'耳介付近','sagittal',[x,0,0],(1,0,0),'耳付近の前後接続を調べる固定面',local=True)
+            xt=sign*(57 if height==1800 else 50)
+            yield plane('S_tm_'+s,word+'下顎枝付近','sagittal',[xt,0,0],(1,0,0),'下顎枝の配置を検討する固定面',local=True)
+        yield plane('N_axis','頸軸','neck',j['neck'],j['skull']-j['neck'],'頸部仮支点から頭蓋支点への長軸に垂直')
         for i,(tag,y) in enumerate([('中頭蓋',0),('耳前後',16),('下顎枝',32),('頬',pupil[1]-24),('眉間',pupil[1]-10)]):
             yield plane('C%02d'%i,tag,'coronal',[0,y,0],(0,1,0),'補完した頭蓋の前後方向を横切る',local=True)
     for i,(label,z,note) in enumerate([
@@ -70,11 +76,11 @@ def sections(lm,height,frame):
     for side,word in [('R','右'),('L','左')]:
         def at(k):return j[k+'.'+side]
         for tag,lab,a,b,seq in [
-                ('UA','上腕','shoulder','elbow',[.16,.35,.5,.72,.96]),
-                ('FA','前腕','elbow','wrist',[0,.24,.50,.82,1]),
+                ('UA','上腕','shoulder','elbow',[.16,.25,.5,.75,.96]),
+                ('FA','前腕','elbow','wrist',[0,.25,.50,.75,1]),
                 ('PA','手掌','wrist','palm',[.45,1,1.36]),
-                ('TH','大腿','hip','knee',[.22,.35,.5,.75,.93]),
-                ('SH','下腿','knee','ankle',[0,.18,.32,.55,.82,1])]:
+                ('TH','大腿','hip','knee',[.16,.25,.5,.75,.93]),
+                ('SH','下腿','knee','ankle',[0,.25,.50,.75,.82,1])]:
             if frame==2 and tag in ('TH','SH'):continue
             x,y=at(a),at(b)
             for idx,fraction in enumerate(seq):
@@ -82,6 +88,8 @@ def sections(lm,height,frame):
                 yield plane('%s%d_%s'%(tag,idx,side),word+lab+' '+('%g%%'%(100*fraction)),tag,pos,x-y,
                             f'{a}.{side} → {b}.{side} 支点線の {fraction*100:g}%。線に垂直')
         if frame==1:
+            knee=at('knee')
+            yield plane('SK_'+side,word+'膝矢状','knee',[knee[0],0,0],(1,0,0),'膝の提案支点を通る矢状面',local=True)
             ankle,toe=at('ankle'),at('toe')
             front=unit((toe-ankle)*[1,1,0])
             base=ankle.copy();base[2]=30
