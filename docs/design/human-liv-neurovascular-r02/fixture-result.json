@@ -1,0 +1,86 @@
+{
+  "status": "SYNTHETIC_ONLY",
+  "passed": 14,
+  "tests": {
+    "FX01_volume_closed_loop": true,
+    "FX02_oxygen_advected_conserved": true,
+    "FX03_source_capped_under_high_demand": true,
+    "FX04_branch_volume_distribution": true,
+    "FX05_reverse_oxygen_role": true,
+    "FX06_exchange_consumption_net": true,
+    "FX07_capped_metabolic_negative": true,
+    "FX08_blood_volume_invalid_edge": true,
+    "FX09_conduction_distance_ms": true,
+    "FX10_conduction_invalid_speed": true,
+    "FX11_deterministic_arrival": true,
+    "FX12_save_resume_queue": true,
+    "FX13_lod_preserves_volume_oxygen": true,
+    "FX14_cardio_unit_bpm_ml_to_L": true
+  },
+  "example": {
+    "start": {
+      "A": {
+        "v": 100,
+        "o": 15
+      },
+      "B": {
+        "v": 50,
+        "o": 5
+      },
+      "C": {
+        "v": 50,
+        "o": 4
+      }
+    },
+    "after": {
+      "A": {
+        "v": 64,
+        "o": 8.58
+      },
+      "B": {
+        "v": 74,
+        "o": 9.200000000000001
+      },
+      "C": {
+        "v": 62,
+        "o": 6.220000000000001
+      }
+    },
+    "high_demand": {
+      "A": {
+        "v": 98,
+        "o": 8.839999999999996
+      },
+      "B": {
+        "v": 66.66666666666667,
+        "o": 10.000000000000002
+      },
+      "C": {
+        "v": 35.33333333333334,
+        "o": 5.16
+      }
+    },
+    "oxygen_exchange": {
+      "A": {
+        "v": 64,
+        "o": 11.58
+      },
+      "B": {
+        "v": 74,
+        "o": 7.200000000000001
+      },
+      "C": {
+        "v": 62,
+        "o": 6.220000000000001
+      }
+    }
+  },
+  "not_verified": [
+    "real blood flow",
+    "actual human nerve positions and velocities",
+    "skin sensory thresholds",
+    "NPC/character movement",
+    "game runtime",
+    "performance"
+  ]
+}
