@@ -3,14 +3,14 @@ from pathlib import Path
 import argparse
 import numpy as np
 from portrait import sculpt
-from figure import axial
+from figure import axial, relaxed
 from digits import hands, feet
 from seams import build_body
 from garments import underwear
 from surface import package
 from landmarks import export_points
 
-VERSION = 'DV01-01'
+VERSION = 'DV01-02'
 
 
 def main():
@@ -19,6 +19,7 @@ def main():
     out = cmd.parse_args().output
     out.mkdir(parents=True,exist_ok=False)
     p,t = build_body([axial(),*hands(),*feet(),sculpt()])
+    p = relaxed(p)
     frame2,clothes = underwear(p,t)
     package(out/'surface.npz',p,t,frame2,clothes)
     export_points(out/'landmarks.json',p,VERSION)

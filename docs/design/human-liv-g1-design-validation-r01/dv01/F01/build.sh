@@ -8,3 +8,6 @@ python3 -B "$here/generate.py" "$out"
 env -u PYTHONPATH blender -b --factory-startup --disable-autoexec -t 2 \
     --python-exit-code 1 --python "$here/assemble.py" -- \
     "$out/surface.npz" "$out/source.blend"
+env -u PYTHONPATH blender -b --factory-startup --disable-autoexec -t 2 \
+    "$out/source.blend" --python-exit-code 1 --python "$here/verify.py" -- \
+    "$out/landmarks.json" "$out/controls.json"

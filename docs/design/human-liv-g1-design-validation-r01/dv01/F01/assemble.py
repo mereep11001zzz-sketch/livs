@@ -15,8 +15,8 @@ scene.frame_start, scene.frame_end = 1,2
 materials = []
 for name, level, rough in [
     ('Clay',.44,.68),('Arch',.057,.77),('Margin',.029,.76),
-    ('Vermilion',.288,.66),('Sclera',.594,.38),('Iris',.075,.38),
-    ('Limbus',.032,.34),('Pupil',.009,.35),('Knit',.24,.77), ('Binding',.198,.74)
+    ('Vermilion',.259,.66),('Sclera',.629,.34),('Iris',.081,.234),
+    ('Limbus',.029,.23),('Pupil',.008,.229),('Knit',.24,.77), ('Binding',.198,.74)
 ]:
     m = bpy.data.materials.new(name=name)
     m.use_nodes = True
@@ -70,7 +70,7 @@ for key in archive:
 scene.frame_set(1)
 bpy.context.view_layer.objects.active=bpy.data.objects['Body']
 scene['person'] = 'F01'
-scene['version'] = 'DV01-01'
+scene['version'] = 'DV01-02'
 scene['usage'] = 'Independent design study | 1 standing, 2 A pose'
 if len(args)>1:
     bpy.ops.wm.save_as_mainfile(filepath=str(Path(args[1]).resolve()), compress=True)

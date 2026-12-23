@@ -1,15 +1,16 @@
 """F01 | Proposed centres and neutral-pose surface points for R04."""
 import json
 import numpy as np
-from portrait import EX, EYE_Z, aperture, lips
-from figure import pose_A
+from portrait import EX, EYE_Z, aperture, lips, actual_height, lower_plane, HEAD_ADVANCE
+from figure import pose_A, relaxed
 from digits import centres, yaw
 from surface import globe
 
 
 def facial(p):
     q = p[p[:,2]>1460]
-    x,y,z = q.T
+    x,world_y,z = q.T
+    y = world_y-HEAD_ADVANCE
     face = {}
 
     def point(name,mask,score):
@@ -23,6 +24,11 @@ def facial(p):
         score += -.021*y if y0 is None else .17*(y-y0)**2
         point(name,y>ymin,score)
 
+    def feature(name,xx,zz,ymin=90.,y0=None):
+        h = actual_height(zz)
+        offset = lower_plane(0.,h)[0]
+        near(name,xx-offset,h,ymin,y0)
+
     for sign,suffix in [(1,'_screen_left'),(-1,'_screen_right')]:
         xx = sign*x
         ex = EX+.36*(sign<0)
@@ -32,31 +38,31 @@ def facial(p):
         high,low,_ = aperture(abs(pupil[0])-ex,sign)
         near('upper_lid'+suffix,pupil[0],ez+high,99.,103.7)
         near('lower_lid'+suffix,pupil[0],ez+low,99.,103.6)
-        near('outer_canthus'+suffix,sign*(ex+20.10+.80*(sign<0)),
-             ez+1.29+.53*(sign<0),88.,93.5)
+        near('outer_canthus'+suffix,sign*(ex+21.39+1.33*(sign<0)),
+             ez+1.58+.66*(sign<0),88.,93.5)
         near('inner_canthus'+suffix,sign*(ex-15.65),ez-6.37,100.,106.)
-        near('brow_inner'+suffix,sign*12.96,1597.14)
-        near('brow_outer'+suffix,sign*56.43,1597.65,68.)
-        near('nose_wing'+suffix,sign*16.42,1537.1,110.)
+        near('brow_inner'+suffix,sign*13.96,1594.63)
+        near('brow_outer'+suffix,sign*(55.41+3.71*(sign<0)),1595.34+1.53*(sign<0),68.)
+        feature('nose_wing'+suffix,sign*17.12,1537.1,110.)
         near('nostril'+suffix,sign*8.90,1534.47,114.,123.7)
-        near('mouth_corner'+suffix,sign*26.57,1511.6,96.)
-        near('cupid_peak'+suffix,sign*5.95,lips(5.95,1518)[2],105.)
-        point('cheek_outline'+suffix,(xx>59.)&(xx<68.9)&(y>39),
-              -xx+(z-1549.5)**2*.28)
-        point('jaw_turn'+suffix,(xx>43.)&(y>25),
-              -xx+(z-1502.5)**2*.42)
-        point('ear_rim_top'+suffix,(xx>73.8)&(y<31.)&(z<1591.),-z)
-        point('ear_rim_outer'+suffix,(xx>70.)&(y<33.),
+        feature('mouth_corner'+suffix,sign*29.35,1511.5,96.)
+        feature('cupid_peak'+suffix,sign*6.13,lips(6.13,1518)[2],105.)
+        point('cheek_outline'+suffix,(xx>59.)&(xx<70.1)&(y>32),
+              -xx+(z-1546.76)**2*.28)
+        point('jaw_turn'+suffix,(xx>43.)&(y>18),
+              -xx+(z-actual_height(1499.6))**2*.42)
+        point('ear_rim_top'+suffix,(xx>74.77)&(y<11.)&(z<1591.),-z)
+        point('ear_rim_outer'+suffix,(xx>70.)&(y<11.),
               -xx+(z-1539.)**2*.40)
-        point('ear_lobe'+suffix,(xx>68.6)&(y<36.),z)
+        point('ear_lobe'+suffix,(xx>68.6)&(y<10.),z)
         point('ear_root'+('_left' if sign==1 else '_right'),
-              (xx>61)&(xx<70)&(y>20),
-              (xx-66.5)**2+(y-31.)**2+(z-1548.)**2)
+              (xx>60)&(xx<71)&(y>-.3),
+              (xx-66.5)**2+(y-6.2)**2+(z-1548.)**2)
 
     point('nose_tip_projection',(z>1530.)&(z<1554.),-y)
-    near('subnasal_projection',0.,1529.7,114.)
-    near('lip_contact_mid',0.,lips(0.,1510)[1],114.)
-    near('lower_lip_bottom',0.,lips(0.,1510)[3],113.)
+    feature('subnasal_projection',0.,1529.7,114.)
+    feature('lip_contact_mid',0.,lips(0.,1510)[1],114.)
+    feature('lower_lip_bottom',0.,lips(0.,1510)[3],113.)
     point('chin_tip',(y>85.)&(z>1460),z+.002*x**2)
     point('skull_vertex',z>1690,-z)
     point('occiput',z>1500,y)
@@ -68,6 +74,7 @@ def facial(p):
 def planned():
     mid = dict(pelvis=[0,-1,943],lumbar=[0,-18,1084],thorax=[0,-19,1240],
                neck=[0,-1,1427],skull=[0,11,1566])
+    mid = {k:relaxed(np.array([v],float))[0].round(5).tolist() for k,v in mid.items()}
     changed = {}
     for sign,tag in [(1,'.R'),(-1,'.L')]:
         arm = dict(shoulder=[153.,-5.,1304.],elbow=[192.4,-18.,1087.],
@@ -76,6 +83,7 @@ def planned():
                    toe=[126.+121.*np.sin(yaw(sign)),121.*np.cos(yaw(sign)),18.])
         for k,v in {**arm,**leg}.items():
             xyz = np.array(v)*[sign,1.,1.]
+            xyz = relaxed(xyz[None,:])[0]
             mid[k+tag] = xyz.round(5).tolist()
             if k in arm:
                 changed[k+tag] = pose_A(xyz[None,:])[0].round(5).tolist()
@@ -84,6 +92,9 @@ def planned():
 
 def export_points(path,p,version):
     joints,changed = planned()
+    extra = centres()
+    extra['fingers_A'] = {key:pose_A(np.array(points,float)).round(5).tolist()
+                          for key,points in extra['fingers'].items()}
     report = dict(id='F01',version=version,unit='mm',face=facial(p),
-                  joints=joints,joints_A=changed,extra=centres())
+                  joints=joints,joints_A=changed,extra=extra)
     path.write_text(json.dumps(report,indent=2,ensure_ascii=False)+'\n',encoding='utf-8')

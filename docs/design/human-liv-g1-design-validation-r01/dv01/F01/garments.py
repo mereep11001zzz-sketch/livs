@@ -1,11 +1,12 @@
 """F01 | Closed offset shells cut along bra and brief pattern boundaries."""
 import numpy as np
-from field import gate, g, unit, normals, cut, union
+from field import gate, g, unit, normals, adjacency, connected_components
 from seams import rim_edges, ordered_loops
-from figure import pose_A,diffuse_A
+from figure import pose_A,diffuse_A,POSTURE
 
 
 def bra_pattern(x,y,z):
+    y = y-POSTURE(z)[0]
     a = np.abs(x)
     back = gate(y,40,-49)
     low = z - 1163.9 - 2.54*g(a/65.) - 2.7*back
@@ -16,12 +17,12 @@ def bra_pattern(x,y,z):
     inner -= 27.*gate(z,1368.,1294.)*back
     r = a/inner
     neckline = (75.6*r**2.74+74.1*r**8.62-h)/np.sqrt(1+sq_edge(r))
-    armhole = 128.9-12.8*gate(z,1179.+.22*np.abs(y),1209.+.34*np.abs(y))
-    armhole -= 12.6*gate(z,1230.+.50*np.abs(y),1270.+.94*np.abs(y))
+    armhole = 127.8-12.12*gate(z,1171.+.27*np.abs(y),1207.+.43*np.abs(y))
+    armhole -= 12.3*gate(z,1214.+.58*np.abs(y),1270.+.94*np.abs(y))
     armhole -= 9.36*back*gate(z,1202,1314)
-    armhole += 2.9*gate(z,1217,1184)
+    armhole += 2.41*gate(z,1209,1176)
     side = np.minimum(armhole,125.31)-a
-    return np.minimum(np.minimum(low,neckline),side), low
+    return np.minimum(np.minimum(low,neckline),np.minimum(side,1422.-z)), low
 
 
 def sq_edge(r):
@@ -30,8 +31,13 @@ def sq_edge(r):
 
 def brief_pattern(x,y,z):
     a = np.abs(x)
-    top = 993.4+11.7*gate(y,42,-97)-4.3*g(a/64.1)-z
-    bottom = z-786.3-11.56*gate(a,3,180)+1.36*g(y/56.)
+    y = y-POSTURE(z)[0]
+    top = 991.4+12.3*gate(y,42,-97)+7.9*gate(a,42,163)-6.3*g(a/64.1)-z
+    # Rounded sports leg openings. Preserve a broad fully covered saddle,
+    # follow the hamstring root behind, and lift the side toward the hip.
+    front = 824.3+102.8*gate(a,8.,164.)
+    rear = 807.4+25.1*gate(a,10.,99.)+80.6*gate(a,82.,176.)
+    bottom = z-rear-(front-rear)*gate(y,-67.,65.)
     trim = 192.-33.7*gate(z,886,980)-a
     return np.minimum(np.minimum(top,bottom),trim), top
 
@@ -69,10 +75,14 @@ def dress(p,t,n,name,weight):
     pattern = bra_pattern if name=='Bra' else brief_pattern
     margin,_ = pattern(*p.T)
     q,faces,direction,W = patch(p,t,n,margin,weight)
+    openings = len(ordered_loops(faces))
+    pieces = connected_components(adjacency(q,faces),directed=False,return_labels=False)
+    if pieces!=1 or openings!=(4 if name=='Bra' else 3):
+        raise RuntimeError((name, 'Unexpected pattern pieces or openings',pieces,openings))
     x,y,z = q.T
     edge,band = pattern(x,y,z)
     if name=='Bra':
-        support = 3.51*g(x/33.,(z-1232.)/48.)*gate(y,30.,90.)
+        support = 3.51*g(x/33.,(z-1232.)/48.)*gate(y-POSTURE(z)[0],30.,90.)
         gap = .97 + support
         thick = 2.23+.79*g((band-11.)/9.33)
         stripe = np.minimum(band-21.,edge-6.15)
@@ -93,7 +103,7 @@ def dress(p,t,n,name,weight):
     tris = np.vstack((faces,count+faces[:,::-1],walls))
     m = np.where(stripe[faces].mean(axis=1)<0,9,8)
     indices = np.r_[m,m,np.full(len(walls),9)]
-    print(name,len(coords),len(tris),'pattern openings',len(ordered_loops(faces)))
+    print(name,len(coords),len(tris),'pattern openings',openings)
     return coords,tris,indices,pose_A(coords,np.r_[W,W])
 
 

@@ -2,43 +2,43 @@
 Coordinates are local to each palm and foot. No external template is loaded."""
 import numpy as np
 from field import sq, g, gate, curve, loft, cut, union, shell, grid, clean
-from figure import arm,leg
+from figure import arm,leg,relaxed
 
 
 PALM = curve([
-    (749,8,5,8,6,4), (756,6,4,24,11.6,10.8),
-    (764,4.6,4.53,34.2,14.45,14.35), (776,4.1,5.37,38.9,16.1,16.3),
-    (791,4.3,4.28,38.4,15.98,17.6), (811,3.7,2.89,35.3,16.2,17.9),
+    (749,8,5,19,6,4), (756,6,4,32.2,11.6,10.8),
+    (764,4.6,4.53,37.6,14.25,14.35), (776,4.1,5.37,39.16,15.34,15.63),
+    (791,4.3,4.28,38.4,15.12,16.56), (811,3.7,2.89,35.3,16.2,17.9),
     (828,1.4,.84,31.1,17.97,18.19), (841,-.61,.16,28.69,20,18.71),
     (854,-2.5,-.6,26.9,20.4,20.5)
 ],False)
 # In each row: thumbward, dorsal, height, transverse and sagittal radii.
 FINGERS = {
     'index': [
-        (31.6,2.6,781,9.9,11.36),(32.4,4,764,9.54,10.03),
+        (31.6,2.6,781,9.9,11.36),(32.4,5.1,764,9.54,11.13),
         (33.7,3.2,746.6,8.22,8.91),(34.3,1.3,728.6,8.89,9.15),
         (34.8,-5,717.3,7.8,8.14),(34.9,-12.3,706.6,7.86,7.83),
         (35.2,-18.8,698.4,7.36,7.72),(35.7,-24.8,692.1,7.03,6.36)],
     'middle': [
-        (11.7,7,781,10.1,11.68),(12.5,7.3,762,9.43,10.51),
+        (11.7,7,781,10.1,11.68),(12.5,8.71,762,9.43,11.56),
         (13.2,6.26,741.1,8.78,9.37),(13.45,1.46,724.3,9.03,9.22),
         (13.7,-4.8,712.8,8.07,8.42),(14.1,-14.97,701.3,7.96,8.27),
         (14.6,-23.55,692.64,7.5,7.8),(14.9,-30.24,686.5,7.09,6.63)],
     'ring': [
-        (-8.6,6.52,784,9.73,11.16),(-7.8,7.42,766,9.14,9.95),
+        (-8.6,6.52,784,9.73,11.16),(-7.8,8.61,766,9.14,10.95),
         (-7.1,4.6,746.8,8.21,8.68),(-6.9,-.92,730.4,8.54,8.68),
         (-6.65,-8.1,719.5,7.56,7.79),(-6.12,-16.41,708.3,7.69,7.56),
         (-5.72,-25.6,699.27,7.18,7.31),(-5.3,-32.28,694,6.7,6.13)],
     'little': [
-        (-26.98,2.64,793.71,8.97,10.31),(-26.46,2.52,776.78,8.52,9.18),
+        (-26.98,2.64,793.71,8.97,10.31),(-26.46,3.71,776.78,8.52,10.21),
         (-26.,-.83,761.52,7.44,7.98),(-25.92,-6.68,746.78,7.59,8.01),
         (-25.86,-12.9,737.21,6.76,7.14),(-25.4,-20.08,729.9,6.79,7.24),
         (-24.96,-27.19,723,6.22,6.26),(-24.65,-33,718.51,5.87,5.26)],
     'thumb': [
-        (20.,-9,815,16.57,14.18),(29.4,-13.8,804,15.87,13.19),
-        (40.4,-19.7,789.3,12.87,11.54),(45.25,-22.74,779.6,11.57,10.71),
+        (20.,-11.83,815,17.2,14.66),(29.4,-17.14,804,15.87,13.19),
+        (40.4,-21.12,789.3,12.87,11.54),(45.25,-22.74,779.6,11.57,10.71),
         (48.05,-24.59,771.3,10.31,10.08),(51.14,-25.6,762.6,10.06,9.7),
-        (54.12,-25.76,755.6,9.42,9.84),(56.03,-26.31,749.3,8.62,8.96)]
+        (54.12,-25.76,754.6,9.42,9.84),(56.03,-26.31,746.3,8.62,8.96)]
 }
 FOOT = curve([
     (-67,1,2.3,32,34,30),(-65,.6,10.6,30.6,43,19),
@@ -54,38 +54,101 @@ FOOT = curve([
 TOES = {
     '1':[(-29.04,122,16.72,16.96,17.48),(-30.19,139.2,15.81,15.34,15.96),
          (-30.11,152.21,14.12,13.01,13.49),(-29.69,164.34,13.27,13.38,14.18),
-         (-29.2,175.82,12.48,12.21,13.41)],
+         (-28.91,177.57,12.25,12.47,13.81)],
     '2':[(-7.67,126.,16.6,11.72,15.54),(-6.3,140.,14.98,9.36,12.7),
-         (-5.43,154.1,13.88,8.34,11.28),(-5.52,165.14,11.03,8.17,10.94),
+         (-5.75,154.1,14.49,8.34,11.31),(-5.31,165.14,10.95,7.77,10.92),
          (-5.33,175.01,9.12,8.37,10.22)],
     '3':[(10.54,120.33,15.81,10.97,14.59),(11.76,134.61,14.31,9.1,11.83),
-         (12.87,147.62,12.52,7.98,11.27),(13.11,158.56,10.37,7.74,10.26),
-         (12.81,167.08,8.73,7.9,9.84)],
+         (12.87,147.62,13.49,8.17,11.33),(13.11,157.56,10.28,7.32,10.26),
+         (12.83,165.68,8.71,7.81,9.89)],
     '4':[(27.5,112.6,15.2,10.32,13.92),(29.04,128.36,13.34,8.83,11.22),
-         (30.44,141.1,11.54,7.41,10.1),(30.67,151.07,9.77,7.4,9.9),
-         (30.2,157.5,8.26,7.3,9.19)],
+         (30.44,139.36,12.58,7.71,10.47),(30.67,147.11,9.62,6.82,9.74),
+         (30.33,153.32,8.31,7.23,9.49)],
     '5':[(40.6,101.6,14.1,9.89,13.6),(43.85,115.68,12.97,8.13,11.86),
-         (45.5,126.6,10.34,7.51,10.1),(46.36,136.1,8.49,7.1,9.62),
-         (46.25,143.35,7.26,6.97,8.49)]
+         (45.66,123.52,11.61,7.56,10.43),(46.71,130.47,8.78,6.63,9.51),
+         (46.88,135.95,7.31,6.98,8.77)]
 }
 
 
-def sweep(u,v,w,points,toe=False):
-    # Project onto each phalangeal segment. Interpolate both thicknesses and
-    # soften the transition only around a true joint. Avoid tangled webs.
-    d = None
-    for aa,bb in zip(points,points[1:]):
-        x,y,z,ru,rv = aa
-        dx,dy,dz,du,dv = np.subtract(bb,aa)
-        along = np.clip(((u-x)*dx+(v-y)*dy+(w-z)*dz)/(dx*dx+dy*dy+dz*dz),0,1)
-        r = ru+du*along
-        h = rv+dv*along
-        a = (u-x-dx*along)/r
-        b = (v-y-dy*along)/(r if toe else h)
-        c = (w-z-dz*along)/h
-        val = (np.sqrt(a*a+b*b+c*c)-1)*(.5*(r+h))
-        d = val if d is None else union(d,val,.91)
-    return d
+def sweep(u,v,w,points,toe=False,thumb=False):
+    # Orthogonal sections travel along a smooth phalangeal centreline.
+    # The dorsal quadrant is cut back at the distal joint, including a low
+    # nail fold in the same field. Nothing is layered on top of the skin.
+    from scipy.interpolate import CubicSpline, PchipInterpolator
+    from field import unit
+    path = np.array(points)
+    centres = path[:,:3]
+    distances = np.linalg.norm(np.diff(centres,axis=0),axis=1)
+    knots = np.r_[0.,np.cumsum(distances)]
+    curve = CubicSpline(knots,centres,bc_type='natural')
+    widths = PchipInterpolator(knots,path[:,3:])
+    grid = np.broadcast_arrays(u,v,w)
+    pad = path[:,3:].max()+14.
+    keep = np.ones(grid[0].shape,dtype=bool)
+    for coord,reference in zip(grid,centres.T):
+        keep &= (coord>reference.min()-pad)&(coord<reference.max()+pad)
+    result = np.full(keep.shape,40.)
+    if not keep.any():
+        return result
+    positions = np.column_stack([a[keep] for a in grid])
+    if toe:
+        t = np.interp(positions[:,1],centres[:,1],knots)
+    else:
+        t = np.interp(-positions[:,2],-centres[:,2],knots)
+
+    def dot(a,b):
+        return np.einsum('ij,ij->i',a,b)
+
+    for _ in range(3):
+        d = curve(t,1)
+        t = np.clip(t+dot(positions-curve(t),d)/dot(d,d),0.,knots[-1])
+    offset = positions-curve(t)
+    tangent = unit(curve(t,1))
+    transverse = unit(np.array([1.,0.,0.])-tangent*tangent[:,:1])
+    dorsal = np.cross(transverse,tangent)
+    if thumb:
+        turn = (.38+.77*gate(t,0.,knots[-1]))[:,None]
+        transverse,dorsal = (transverse*np.cos(turn)-dorsal*np.sin(turn),
+                              transverse*np.sin(turn)+dorsal*np.cos(turn))
+    a,b,c = [dot(offset,q) for q in (transverse,dorsal,tangent)]
+    remainder = knots[-1]-t-c
+    rx,ry = widths(t).T
+    tip = path[-1,3]
+    distal = gate(remainder,2.61*tip,.33*tip)
+    back = gate(b,.02*ry,.83*ry)
+    lift = .131*ry*back*distal
+    # Nail beds are slightly wider on the hallux and the thumb.
+    broad = (toe and tip>10.) or thumb
+    nwidth = (.724 if broad else .703 if toe else .661)*tip
+    nlength = (.751 if toe else .902)*tip
+    nail_s = remainder - (.392 if toe else .432)*tip
+    nail = (np.abs(a/nwidth)**3.22+np.abs(nail_s/nlength)**3.22)**(1./3.22)
+    relief = 1.04*gate(nail,1.09,.73)-.58*g((nail-1.04)/.156)
+    relief *= gate(remainder,-.51*tip,-.24*tip)
+    # Knuckle compression and the volar creases face opposite sides.
+    for joint in ([2] if toe else [2,5] if thumb else [3,5]):
+        depth = t-knots[joint]+.077*a
+        relief += .96*g(depth/(tip*.48),a/(rx*.83))
+        b -= .86*g(depth/(tip*.28))*gate(b,0,-.79*ry)
+    back_coord = b.copy()
+    b += lift-back*relief
+    if not toe:
+        rx *= 1.-.062*distal
+        ry *= 1.-.042*distal
+    power = 2.04+(.66 if toe else .41)*distal
+    endcap = np.where(c<0.,rx,tip*(.811 if toe else .85))
+    val = (np.abs(a/rx)**power + np.abs(b/ry)**power +
+           np.abs(c/endcap)**power)**(1./power)
+    val = (val-1.)*(.5*(rx+ry))
+    if toe:
+        # A flattened dorsal plate and shallow curved fold, integral to each
+        # digit. Blend the corners back into the rounded transverse profile.
+        cover = gate(nail,1.34,1.02)*gate(back_coord,.42*ry,.71*ry)
+        bed = .837*ry+.24*g(a/nwidth)-.37*sq(a/nwidth)
+        bed += .29*g((nail-.67)/.18)-.92*g((nail-.928)/.166)+.22*g((nail-1.169)/.134)
+        val += cover*(back_coord-bed-val)
+    result[keep] = val
+    return result
 
 
 def palm_angle(z):
@@ -97,30 +160,36 @@ def hand(x,y,z):
     co,si = np.cos(angle),np.sin(angle)
     u = (y-35)*co-(x-247)*si
     v = (x-247)*co+(y-35)*si
-    uc,vc,width,outer,inner = PALM(z)
-    dorsal = 1.62*g((u-10.6)/13.9,(z-773.32)/14.7)
-    palm = 4.68*g((u-18.1)/15.73,(z-806.3)/24.4)
+    # The arch rises toward the small digit. The thenar eminence descends
+    # across the palm, while the dorsal metacarpals are more pronounced.
+    arch = gate(z,817.,778.)*(8.31+10.37*gate(u,6.,-29.)+1.98*gate(u,15.,35.))
+    uc,vc,width,outer,inner = PALM(z-arch)
+    outer += 2.46*g((z-814.)/20.7)
+    inner += 1.57*g((z-813.)/21.14)
+    vc += 1.18*g((z-799.)/25.91)
+    dorsal = .51*g((u-10.6)/13.9,(z-773.32)/14.7)
+    palm = 5.01*g((u-18.1+.297*(z-803.))/15.93,(z-806.3)/26.1)
     palm += 3.14*g((u+22.2)/13.57,(z-794.3)/23.98)
-    palm += 2.32*g((u-1.97)/28.5,(z-773.4)/10.93)
+    palm += 1.48*g((u-1.97)/28.5,(z-arch-769.4)/9.27)
     palm -= 1.72*g(u/12.74,(z-790.6)/12.32)
     for k,pts in FINGERS.items():
         if k=='thumb':
             continue
         a,b,c = pts[1][:3]
-        dorsal += 1.31*g((u-a)/6.11,(z-c-3)/8.22)
-        dorsal += .98*g((u-a*(1.-.005*(z-c)))/3.35,(z-c-32)/33.23)
-        palm += 1.35*g((u-a)/5.14,(z-c-7)/8.63)
+        dorsal += 3.47*g((u-a)/5.78,(z-c-7.4)/7.16)
+        dorsal += 1.79*g((u-a*(1.-.005*(z-c)))/3.93,(z-c-34)/30.89)
+        palm += 1.94*g((u-a)/6.16,(z-c-10)/8.36)
     vv = v-vc-dorsal*gate(v,3,14)+palm*gate(v,0,-11)
-    d = loft(u-uc,vv,width,np.where(v>vc,outer,inner),2.36)
-    d = cut(d,749.4-z,8.51)
+    d = loft(u-uc,vv,width,np.where(v>vc,outer,inner),2.94)
+    d = cut(d,749.4-z+arch,8.51)
     for k,pts in FINGERS.items():
         if z.min()>pts[0][2]+24 or z.max()<pts[-1][2]-16:
             continue
-        finger = sweep(u,v,z,pts)
+        finger = sweep(u,v,z,pts,thumb=(k=='thumb'))
         if k=='thumb':
-            blend = .46 + 10.72*gate(z,769,800)
+            blend = .46 + 12.48*gate(z,765,797)
         else:
-            blend = .21 + 6.85*gate(z,pts[1][2]-12,pts[1][2]+5)
+            blend = .21 + 5.84*gate(z,pts[1][2]-9,pts[1][2]+8)
         d = union(d,finger,blend)
     return d*(1.-gate(z,829,849))+arm(x,y,z)*gate(z,829,849)
 
@@ -141,11 +210,18 @@ def foot(x,y,z,side):
     dorsum -= 3.54*g((u-28.57)/21.58,(v-64.5)/24.68)
     for pts in TOES.values():
         a = pts[0][0]
-        dorsum += 1.17*g((u-a*(.6+.004*(v-50)))/4.69,(v-103.6)/33.1)
+        dorsum += 1.56*g((u-a*(.6+.004*(v-50)))/4.19,(v-103.6)/33.1)
     zv = z-mid-arch*gate(z,mid+7,mid-16)-dorsum*gate(z,mid,top)
     d = loft(u-uc,zv,width,np.where(z>mid,top-mid,mid-base),2.34)
     d = cut(d,-66.7-v,3.8)
     d = cut(d,v-153.7,4.4)
+    # The transverse metatarsal arch ends in a short, unequal web.
+    web_edge = 148.52-.149*u-.0101*u*u-.0041*sq(np.maximum(0,u))
+    web_front = np.maximum(web_edge-103.,.1)
+    web = loft(v-103.,z-14.4,web_front,8.87,2.97)
+    web = cut(web,np.abs(u-1.9)-42.1,7.18)
+    web = cut(web,108.-v,7.1)
+    d = union(d,web,5.74)
     for k,pts in TOES.items():
         if z.min()>41.:
             break
@@ -157,7 +233,7 @@ def foot(x,y,z,side):
     return d
 
 
-def hands(step=1.16):
+def hands(step=1.055):
     x = grid(184,293,step)
     y = grid(-27,125,step)
     z = grid(665,810,step,837,step*1.26,851.5,step*1.64)
@@ -165,7 +241,7 @@ def hands(step=1.16):
     return [(p,t),(p*np.array([-1.,1.,1.]),t[:,::-1])]
 
 
-def feet(step=1.46):
+def feet(step=1.25):
     x = grid(45,228,step)
     y = grid(-83.,84.,step*1.2,201,step*.89)
     z = grid(-14.,38.,step*.85,87.,step*1.27,147.,step*1.68)
@@ -188,7 +264,7 @@ def centres():
             a = palm_angle(z)
             x = sign*(247.+v*np.cos(a)-u*np.sin(a))
             y = 35.+v*np.sin(a)+u*np.cos(a)
-            hands[key+suffix] = np.column_stack((x,y,z)).round(4).tolist()
+            hands[key+suffix] = relaxed(np.column_stack((x,y,z))).round(4).tolist()
         for key,pts in TOES.items():
             indices = (0,2,4) if key=='1' else (0,2,3,4)
             u,v,z = np.array([pts[i] for i in indices]).T[:3]

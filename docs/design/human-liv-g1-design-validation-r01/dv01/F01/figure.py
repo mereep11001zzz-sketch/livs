@@ -1,7 +1,7 @@
 """DV01 F01. Axial body profiles and standing-to-A deformation, in mm."""
 import numpy as np
 from field import curve, g, gate, sq, loft, cut, union, shell, grid
-from portrait import neck
+from portrait import neck, HEAD_ADVANCE
 
 # z, lateral half breadth, depth of lateral point, anterior, posterior, exponent.
 TRUNK = curve([
@@ -9,8 +9,8 @@ TRUNK = curve([
     (858,83,7,82,-63,2.25), (882,135,-5,95,-98,2.35),
     (909,157,-5,100,-110,2.32), (937,156,-3,104,-106,2.26),
     (965,145,0,106,-99,2.22), (990,134,4,103,-93,2.15),
-    (1012,125,7,101,-87,2.08), (1049,109,9,97,-78,2.07),
-    (1085,100.2,10,96,-75,2.05), (1106,100.7,9.9,96,-76,2.075),
+    (1012,125,7,101,-87,2.08), (1049,110.6,9,97,-78,2.07),
+    (1085,102.3,10,96,-75,2.05), (1106,102.31,9.9,96,-76,2.075),
     (1146,109.5,7,96,-85,2.14), (1190,121.6,3,96,-95,2.23),
     (1236,125.4,-2,99,-103,2.29), (1280,124.8,-5,96,-102,2.29),
     (1313,126,-6,87.3,-97,2.27), (1339,134.2,-6,79,-90,2.29),
@@ -26,11 +26,11 @@ ARM = curve([
     (868,245,29,19.9,26.8,26.7), (891,242,23,22.3,28,28),
     (932,234.5,13,28.1,31.2,32.1), (971,224.6,3,35,37.6,37.8),
     (1011,213,-7,40.6,42.2,41), (1039,205,-13,42.3,41.3,41.9),
-    (1066,198,-16,40.8,38.5,41.5), (1087,192.4,-18,37.3,36.3,41.2),
-    (1102,188.8,-18,35,36.7,40.0), (1135,181.1,-14,37.5,39.4,45),
-    (1176,171.8,-10,39.5,45.5,49.6), (1207,167.3,-7,39.4,47,50.1),
-    (1238,165.6,-5,38.2,44.8,46.6), (1260,164.4,-4,40.3,50.6,51.5),
-    (1288,161.2,-4,43.5,56.7,57.8), (1312,156.6,-4,46.8,57,58.7),
+    (1066,198,-16,42.09,38.5,41.5), (1087,192.4,-18,38.66,36.3,41.2),
+    (1102,188.8,-18,36.45,36.7,40.0), (1135,181.1,-14,38.56,39.4,45),
+    (1176,171.8,-10,39.5,45.9,49.6), (1207,169.4,-7.4,40.23,47.86,50.9),
+    (1238,167.02,-5.51,39.39,48.47,50.88), (1260,164.4,-4.36,41.43,51.62,53.02),
+    (1288,161.2,-4,44.2,55.84,57.81), (1312,156.6,-4,46.4,57,58.43),
     (1335,149.8,-5,45.2,51.6,52.3), (1357,143.2,-5,38.5,39,42),
     (1370,140.4,-6,26.6,26.2,30.2), (1377,138.6,-7,13.4,13.2,15.1),
     (1380,138,-7,3,3,3),
@@ -58,9 +58,9 @@ def trunk(x,y,z):
     a = np.sqrt(x*x+129.0)
     w,c,f,b,p = TRUNK(z)
     # Ribcage with a unified modest chest plane and a shallow central valley.
-    front = 27.2*g((a-51.4+.07*(z-1233))/63.2, (z-1232)/51.9)
-    front += 11.5*g((a-71.4+.13*(z-1227))/46.2, (z-1226)/29.1)
-    front += 6.6*g((a-70.7+.17*(z-1275))/44.3,(z-1273)/51.1)
+    front = 27.37*g((a-51.4+.07*(z-1233))/63.2, (z-1238)/55.7)
+    front += 8.96*g((a-71.4+.13*(z-1227))/49.6, (z-1231)/36.3)
+    front += 7.21*g((a-70.7+.17*(z-1275))/48.7,(z-1272)/54.6)
     front -= 4.8*g(a/22.6,(z-1273)/63.3)
     front -= 2.53*g((a-61.8)/50.3,(z-1192-.10*(a-55))/11.5)
     # Deltopectoral line, collarbone and sternal notch.
@@ -91,21 +91,27 @@ def trunk(x,y,z):
 
 def arm(x,y,z):
     a = np.abs(x)
-    cx,cy,rx,rf,rb = ARM(z)
+    # The deltoid wraps obliquely onto the humerus. Relax the turn on
+    # the back and leave the acromion and elbow at their design heights.
+    shape = z - gate(z,1166,1222)*gate(z,1345,1292)*(
+        .191*np.clip(y+5.,-57.,57.)-.319*np.clip(a-160.,-35.,42.))
+    cx,cy,rx,rf,rb = ARM(shape)
     u,v = a-cx,y-cy
     # Deltoid cap, anterior and posterior upper arm, elbow and radial line.
-    outer = 2.16*g((z-1302)/45.7) - 1.22*g((z-1237)/16.4)
+    outer = 2.69*g((shape-1300)/46.9) - .96*g((shape-1234)/25.1)
     outer += 1.07*g((z-1053)/21)
     outer += 2.39*g((z-856)/8.9)
     inner = 2.42*g((z-1104)/20.) - 2.35*g((z-1140)/27.)
     w = rx + outer*gate(u,0,25) + inner*gate(u,-5,-31)
-    front = 4.77*g((u+7.8-.18*(z-1195))/25.7,(z-1185)/57.4)
-    front -= 2.67*g((u-13.7-.27*(z-1222))/7.4,(z-1226)/26.2)
+    front = 4.46*g((u+7.8-.18*(z-1195))/25.7,(z-1185)/64.8)
+    front -= 2.51*g((u-10.37+.449*(z-1223))/8.87,(z-1226)/37.6)
+    front += 2.85*g((u-13.13+.311*(z-1275))/20.5,(z-1275)/57.2)
     front -= 4.21*g(u/26.,(z-1093-.16*u)/11.3)
     front += 2.92*g((u-11.4-.13*(z-1037))/20.8,(z-1042)/57)
     front -= 2.14*g((u+4.6-.29*(z-1048))/7.4,(z-1043)/40)
     front += 1.86*g((u+7.3)/8.2,(z-914)/85)
-    back = 3.14*g((u+2.81)/24.,(z-1188)/53.)
+    back = 3.14*g((u+2.81)/24.,(z-1188)/60.)
+    back += 2.47*g((u-20.1+.398*(z-1257.))/17.56,(z-1261.)/53.5)
     back += 4.54*g((u-4.85)/13.1,(z-1093.5)/17)
     back += 1.88*g((u-12.5)/11.1,(z-966)/48.4)
     vv = v-front*gate(v,0,27)+back*gate(v,0,-29)
@@ -121,9 +127,9 @@ def leg(x,y,z):
     outer = 2.53*g((z-649)/76) + 1.81*g((z-901)/37)
     outer -= 1.7*g((z-564)/24.8)
     outer += 2.4*g((z-509)/14.3) - 1.15*g((z-473)/19.6)
-    outer += 2.74*g((z-373)/55.)
+    outer += 3.52*g((z-373)/62.) + 3.53*g((z-668)/80.1)
     outer += 3.21*g((z-74.)/16.6)
-    inner = 4.37*g((z-587)/40.9) - 1.4*g((z-549)/14.5)
+    inner = 4.37*g((z-587)/40.9) - 1.4*g((z-549)/14.5) + 1.31*g((z-666)/70.8)
     inner += 2.11*g((z-525)/17.6) + 3.5*g((z-341)/52)
     inner += 3.97*g((z-95)/14.4)
     rx = r + outer*gate(u,0,32) + inner*gate(u,0,-35)
@@ -186,8 +192,8 @@ def axial(step=3.65):
 POSE_BAND = curve([
     (638,187.,198.), (890,185.,198.), (933,169.,196.), (963,154.,181.),
     (1001,141.,167.), (1048,123.,155.), (1091,114.,149.), (1142,114.,139.),
-    (1172,118.,133.), (1190,121.,130.3), (1200,122.,129.), (1210,120.,130.),
-    (1225,115.,136.5), (1250,103.,151.), (1280,91.,173.), (1310,77.,199.),
+    (1172,118.,133.), (1190,123.,129.9), (1200,124.,129.), (1210,124.6,129.5),
+    (1225,122.1,135.5), (1250,107.,151.), (1280,91.,173.), (1310,77.,199.),
     (1340,70.,227.), (1416,68.,240.)
 ],False)
 
@@ -198,6 +204,38 @@ def weights_A(p):
     a = np.abs(x)
     lo,hi = POSE_BAND(z)
     return gate(a,lo,hi)*gate(z,611,654)*gate(z,1454,1377)
+
+
+# Sagittal balance. Keep the heel and ankle datum fixed while the knees,
+# pelvis and thorax settle over the supporting feet. The forearm follows a
+# slightly different path. Values between the R02 and R03 references remain
+# a proposed posture, not a thickness inferred from a garment silhouette.
+POSTURE = curve([
+    (0,0.,0.), (175,0.,0.), (314,-1.4,0.), (404,1.4,0.),
+    (528,11.96,0.), (649,14.83,22.35), (773,17.85,22.35),
+    (852,20.26,20.98), (917,21.33,16.47), (1008,21.79,12.26),
+    (1089,21.23,9.47), (1178,22.63,6.84), (1300,21.76,3.27),
+    (1355,19.71,5.53), (1417,15.86,15.86), (1442,HEAD_ADVANCE,HEAD_ADVANCE),
+    (1700,HEAD_ADVANCE,HEAD_ADVANCE)
+],False)
+
+
+def relaxed(p):
+    # A small difference in forearm abduction places the two resting
+    # wrists at unequal distances from the hips in the adopted drawing.
+    q = p.copy()
+    x,y,z = p.T
+    w = weights_A(p)*gate(z,1135.,844.)
+    q[:,0] -= np.where(x<0.,6.71,1.93)*w
+    trunk,arm = POSTURE(z)
+    # Blend without folding the shoulder or moving one side of a seam.
+    arm_weight = weights_A(p)
+    a = np.abs(x)
+    deltoid = gate(a,83.,184.)*gate(z,1410.,1358.)
+    w = gate(z,1132.,1260.)
+    arm_weight = arm_weight*(1.-w)+w*deltoid
+    q[:,1] += trunk+(arm-trunk)*arm_weight
+    return q
 
 
 def diffuse_A(p,t):
@@ -213,9 +251,16 @@ def diffuse_A(p,t):
     u = w[ids]
     scale = .64*gate(z[ids],1120,1170)*gate(z[ids],1442,1372)
     scale *= gate(np.abs(a[ids]),37,86)
-    for i in range(64):
+    for i in range(112):
         u += scale*((A@u)*norm-u)
-    w[ids] = u
+    # Distribute anterior rib movement more broadly below the armhole.
+    x = np.abs(a[ids])
+    free = gate(x,124.8,128.55) + gate(z[ids],1194.,1247.)
+    belt = gate(z[ids],1129.,1204.)*gate(x,49.,114.)
+    u += (belt*.044-u*.61)*gate(free,1.0,.0)
+    for _ in range(13):
+        u += scale*((A@u)*norm-u)
+    w[ids] = np.clip(u,0.,1.)
     return w
 
 
