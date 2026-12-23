@@ -321,3 +321,8 @@ Codex Cloud制作は最終的に Persistent（モデリング）で担当の作�
 [家計と社会生活の設計](../human-liv-social-ledger-r01/README.md)：HL-F101を分離帳簿/合意/権限/表示へ接続。SQLite実計算40/40、反復10/10で全40検査と残高一致。競合・重複・中断ロールバック・バックアップ・閲覧投影。19データ契約・24実ゲーム試験・UI3画面候補。実ゲーム・正式制度・家庭役割の回答待ちは別。
 
 ![架空家計UI](../human-liv-social-ledger-r01/household-ui.png)
+
+## 16. 05:50 全101方針の受入れ台帳 R01
+[個別比較・期待結果・必要証拠・未達理由](../human-liv-game-acceptance-r01/README.md) をHL-F01〜101に一対一に割当。101/101割当、0/101実ゲーム合格。9領域の既存設計証拠と18SA・7ゲートを接続し、試験前に実際の入力/版/数値閾値を確定する。人体・ゲームの合格は変更しない。
+
+![受入れ範囲](../human-liv-game-acceptance-r01/coverage.svg)
