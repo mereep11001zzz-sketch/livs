@@ -1,0 +1,134 @@
+{
+  "world": {
+    "id": "fixture-world",
+    "revision": 7,
+    "regions": [
+      "街",
+      "郊外",
+      "開拓地"
+    ],
+    "homes": [
+      "home-a",
+      "home-b",
+      "home-c"
+    ],
+    "active": true
+  },
+  "candidates": [
+    {
+      "id": "L01",
+      "name": "ミナ",
+      "age": 25,
+      "region": "街",
+      "activity": "創作",
+      "public_history": "街で暮らし、服飾を学んだ",
+      "live": true,
+      "controller": null,
+      "reserved": null,
+      "world": "fixture-world",
+      "revision": 4,
+      "private_memory": "fixture-private-1"
+    },
+    {
+      "id": "L02",
+      "name": "レオ",
+      "age": 29,
+      "region": "郊外",
+      "activity": "創作",
+      "public_history": "郊外で暮らし、木工を学んだ",
+      "live": true,
+      "controller": null,
+      "reserved": null,
+      "world": "fixture-world",
+      "revision": 2,
+      "private_memory": "fixture-private-2"
+    },
+    {
+      "id": "L03",
+      "name": "サラ",
+      "age": 34,
+      "region": "街",
+      "activity": "交流",
+      "public_history": "街で暮らし、地域活動に関わる",
+      "live": true,
+      "controller": null,
+      "reserved": null,
+      "world": "fixture-world",
+      "revision": 5,
+      "private_memory": "fixture-private-3"
+    },
+    {
+      "id": "L04",
+      "name": "予約済み例",
+      "age": 25,
+      "region": "街",
+      "activity": "創作",
+      "public_history": "既存リヴ",
+      "live": true,
+      "controller": "player-other",
+      "reserved": null,
+      "world": "fixture-world",
+      "revision": 9,
+      "private_memory": "not-shared"
+    },
+    {
+      "id": "L05",
+      "name": "別世界例",
+      "age": 26,
+      "region": "街",
+      "activity": "創作",
+      "public_history": "他世界",
+      "live": true,
+      "controller": null,
+      "reserved": null,
+      "world": "other-world",
+      "revision": 1
+    },
+    {
+      "id": "L06",
+      "name": "死亡例",
+      "age": 90,
+      "region": "街",
+      "activity": "創作",
+      "public_history": "過去の人生",
+      "live": false,
+      "controller": null,
+      "reserved": null,
+      "world": "fixture-world",
+      "revision": 1
+    }
+  ],
+  "prefs": {
+    "region": "街",
+    "activity": "創作",
+    "age": [
+      20,
+      35
+    ]
+  },
+  "new_history": {
+    "id": "NEW-01",
+    "age": 24,
+    "region": "郊外",
+    "home": "home-b",
+    "ownership_valid": true,
+    "relation_valid": true,
+    "events": [
+      {
+        "age": 0,
+        "id": "birth",
+        "rewrite_existing": false
+      },
+      {
+        "age": 17,
+        "id": "school",
+        "rewrite_existing": false
+      },
+      {
+        "age": 22,
+        "id": "experience",
+        "rewrite_existing": false
+      }
+    ]
+  }
+}

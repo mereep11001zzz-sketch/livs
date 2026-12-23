@@ -1,0 +1,14 @@
+ID,record,authority,fields/purpose,validation/visibility
+EC01,WorldSession,world authority,world_id world_revision policy_revision mode participants,既存世界ルール／地理／権限／時刻を確認
+EC02,PlayerPreference,player,region activity age_optional answer_revision,個人希望のみ／既存リヴと世界の状態を変えない
+EC03,CandidatePreview,world query,individual_id revision allowed_summary matched_reasons,適格候補・許可した要約のみ／隠れた内心や記憶を出さない
+EC04,Eligibility,world policy,world_id individual_id life_state current_controller eligibility_reason,世界／存命／操作権／その他世界条件を段階的に判定
+EC05,Reservation,world authority,individual_id player_id reservation_id expected_revision expiration,原子的な競合防止／取消失敗再開期限の実装検証
+EC06,AdjustmentDraft,body/personality/identity,individual_id base_revision parameter_deltas verified_intervals,個体別の寸法/形状/性格境界／初期以外には適用しない
+EC07,OriginRequest,player,age desired_region optional_history_preferences,希望と実際の世界事実を区別
+EC08,HistoryDraft,world＋individual draft,new_id start_age event_dates household education ownership skill relations,時系列／既存世界／参照先／世界内の成立条件
+EC09,BeginTransaction,world authority,expected_world_rev expected_liv_rev candidate_or_new res_id validated_draft,草案から確定／失敗時は部分書込みを残さない
+EC10,ControllerBinding,world authority,player_id individual_id start_event_id binding_revision,所有者とは別／世界の他プレイヤーの操作権を奪わない
+EC11,LifeHistory,world/individual/player views,individual_id experience_event_refs player_view_history,個体の経験とプレイヤーの閲覧履歴は別
+EC12,TransitionEligibility,world policy,old_individual_id event_type policy_revision allowed_targets,死亡/引退等の節目のみ／詳細は未決
+EC13,InheritanceOutcome,world ledger,source_id target_id lawful_asset_refs knowledge_events relation_events,世界内の成立した移譲・学習・関係のみ／能力コピー禁止
