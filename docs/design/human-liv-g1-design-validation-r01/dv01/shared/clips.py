@@ -46,7 +46,7 @@ def extract(study,cache):
              npz_sha256=digest(out/'clip.npz'),space='native camera pixels (centre 0,0), Body only',clips=info))
     print(md['person'],len(info),'cameras with near cut;',len(data),'visible loops')
 
-def hatch(study,im,stem):
+def hatch(study,im,stem,expanded_mm=None):
     f=study/'window'/'clip.json'
     if not f.exists():return im
     records=readj(f)['clips'].get(stem,{}).get('loops',[])
@@ -55,7 +55,12 @@ def hatch(study,im,stem):
     w,h=im.size;mask=Image.new('1',(2*w,2*h),0);d=ImageDraw.Draw(mask)
     with np.load(f.with_suffix('.npz')) as dta:
         for rec in sorted(records,key=lambda x:-abs(x['area_mm2'])):
-            q=2*dta[rec['id']]+.5
+            native=dta[rec['id']]
+            if expanded_mm is not None:
+                cfg=readj(study/'cameras.json')[stem.split('-',1)[1]]
+                assert cfg['projection']=='ORTHO' and cfg['shift']==[0,0] and w==h
+                native=(native+.5-cfg['n']/2)*(cfg['width_mm']/cfg['n'])*(w/expanded_mm)+w/2-.5
+            q=2*native+.5
             d.polygon(list(map(tuple,q)),fill=int(rec['area_mm2']>0))
     mask=mask.convert('L').resize((w,h),Image.Resampling.LANCZOS)
     swatch=Image.new('RGBA',(w,h),'#c3d4d2')

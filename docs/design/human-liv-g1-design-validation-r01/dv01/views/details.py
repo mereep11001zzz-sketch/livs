@@ -42,6 +42,17 @@ def render(pid,rev,k,pose=1,aux=False,hatching=True):
         im.putalpha(ImageChops.darker(im.getchannel('A'),Image.open(f).convert('L')))
     if hatching and (root/'window/clip.json').exists():im=hatch(root,im,path.stem)
     return im
+def longer_arm(pid,rev,k):
+    m=master(pid,rev)
+    root=m['root']
+    photo=root/'arms'/('2-'+k+'.png')
+    if not photo.exists():return render(pid,rev,k,pose=2)
+    meta=readj(root/'arms/margins.json')
+    rec=meta['measurements'][k]
+    assert meta['study_sha256']==m['sha'] and meta['cameras_sha256']==digest(root/'cameras.json')
+    assert digest(photo)==rec['png_sha256'] and not rec['wider']['out_of_frame_vertices']
+    image=Image.open(photo).convert('RGBA')
+    return hatch(root,image,photo.stem,rec['wider']['width_mm'])
 def clip(im,box):
     return im.crop(tuple(round(i*(im.width if j%2==0 else im.height)) for j,i in enumerate(box)))
 def stages(pid,rev,kind):

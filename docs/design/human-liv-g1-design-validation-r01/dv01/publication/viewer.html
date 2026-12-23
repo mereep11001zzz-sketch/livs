@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>断面を読む｜LIVS G1 · DV01</title>
+<style>/*STYLE*/</style>
+</head>
+<body>
+<header><div class="brand">LIVS <i></i> G1 <b>DV01</b></div><h1>断面を読む</h1>
+<p id="summary">断面データを読み込み中</p><button type="button" id="help">読み方</button></header>
+<noscript>この資料には JavaScript が必要です。静的な断面図と台帳も同梱しています。</noscript>
+<div id="loading" role="status">同梱した計測データを展開しています…</div>
+<main hidden>
+<section id="control" aria-label="表示条件">
+<label>原本<select id="person"><option value="M01">M01　成人男性</option><option value="F01">F01　成人女性</option></select></label>
+<label>版<select id="revision"></select></label>
+<label>姿勢<select id="pose"><option value="1">自然立位</option><option value="2">A ポーズ</option></select></label>
+<label>部位<select id="region"></select></label>
+<label>切断面<select id="plane"></select></label>
+<div class="step"><button id="prev" aria-label="前の断面">←</button><button id="next" aria-label="次の断面">→</button></div>
+</section>
+<div id="desk">
+<section id="board" aria-label="計測した断面">
+<div class="title"><div><h2 id="name"></h2><p id="note"></p></div>
+<label>輪郭を重ねる<select id="compare"></select></label></div>
+<div class="view">
+<canvas id="chart" tabindex="0" aria-label="断面。矢印で移動、プラスとマイナスで拡大縮小、0で局所表示。"></canvas>
+<div id="locator"><canvas id="actor" width="360" height="520"></canvas><small>正面への投影</small></div>
+<output id="reading"></output>
+</div>
+<div class="toolbar"><button id="fit">全輪郭</button><button id="focus">局所</button>
+<button id="minus" aria-label="縮小">−</button><button id="plus" aria-label="拡大">＋</button>
+<button id="ruler" aria-pressed="false">２点間を測る</button><button id="save" class="push">座標 CSV ↓</button></div>
+<div class="legend"><span class="main">選択輪郭</span><span class="aux">他の輪郭</span><span id="eye" class="eye">眼球</span><span class="other" id="vs"></span><span id="units"></span></div>
+</section>
+<aside>
+<section>
+<label>計測する輪郭<select id="loop"></select></label>
+<div class="metrics"><div>幅 U <strong id="du"></strong></div><div>幅 V <strong id="dv"></strong></div>
+<div>周長 <strong id="circ"></strong></div><div>符号付面積 <strong id="area"></strong></div></div>
+<p id="details"></p><div id="band"></div>
+</section>
+<section><h3>切断面の基底</h3><div id="axes"></div>
+<p id="mapping"></p></section>
+<section id="cp"></section>
+<section><h3>原本の識別</h3><p id="identity"></p></section>
+</aside>
+</div>
+</main>
+<dialog><form method="dialog"><button>閉じる</button></form>
+<h2>輪郭・数値の読み方</h2>
+<p>全断面をこの HTML に収録しました。外部への通信はありません。立位と A の切断面は別に選択します。画像は下着を着用した原本の位置を示し、切断対象は体表のみです。左右はすべて本人基準です。</p>
+<h3>どの面を見ているか</h3>
+<p>右が +U、上が +V。基底の数値は世界の X・Y・Z 順です。+X は本人の右、+Y は前、+Z は上です。正面図には同じ面の交線を重ねました。腕・脚・指の斜め断面は、関節の提案位置に対して定めています。画面の右が常に本人の右とは限りません。</p>
+<h3>重ね合わせと位置の差</h3>
+<p>同じ ID がある版・姿勢を、原点と局所軸が一致するように重ねます。輪郭を拡縮しません。面が体とともに移動すれば、同じ ID でも通る位置が変わります。図の下に二つの面の中心間距離と法線の角度を示します。差をすべて形状の変化と解釈することはできません。</p>
+<h3>全体と局所</h3>
+<p>「全輪郭」で離れた腕や脚も表示。「局所」で選択した輪郭か関心領域に戻ります。ドラッグで移動、ホイールまたは＋・−で拡大縮小できます。「２点間を測る」を押してから図上で２点を選ぶと、断面内の直線距離が出ます。測定は画面精度に依存し、輪郭上には自動吸着しません。Esc で解除します。</p>
+<h3>台帳との対応</h3>
+<p>数値は選択した１本の閉曲線が対象です。眼窩の奥、指の根元、腕と胸がつながる面などでは、輪郭の幅や周長は解剖上の部位寸法と一致しません。負の面積は向きの違いを示します。±2 mm の表は同じ法線方向に面をずらして測った参考値です。</p>
+<p>「座標 CSV」で現在の面の全交線を保存します。各輪郭は末尾から先頭へ閉じます。元の NPZ と同じ単精度の U・V と、保存した基底から戻した世界座標を出力します。重ね合わせ先はその版・姿勢を選択して書き出してください。右瞳・左瞳の矢状面では第2稿以降の眼球も別の輪郭として表示します。</p>
+<p>DV01 は設計検証用です。奥行、衣服下、内部は補完案で、原画からの観測値や本人採用の結果には含めません。</p>
+</dialog>
+<script id="catalog" type="application/json">/*BOOK*/</script>
+<script id="binary" type="application/octet-stream">/*RAW*/</script>
+<script>/*APP*/</script>
+</body></html>
