@@ -1,7 +1,7 @@
 """F01 | Material assignment and ocular reference shells."""
 import numpy as np
 from portrait import EX, EY, EYE_Z, RX, RY, RZ, lens, aperture, brow, lips, eye_uv
-from field import volume
+from field import volume, gate
 from portrait import lower_plane, lash_curve, HEAD_ADVANCE
 
 
@@ -40,6 +40,40 @@ def globe(side):
     return p, t, m
 
 
+def face_tones(p):
+    # Continuous boundaries only for existing neutral materials. These are
+    # reflectance values, independent of lighting and camera position.
+    value = np.full(len(p),.44,np.float32)
+    ids = np.flatnonzero((p[:,2]>1494)&(p[:,2]<1616)&(p[:,1]>73.))
+    x,y,z = p[ids].T
+    y -= HEAD_ADVANCE
+    u,v = eye_uv(x,z)
+    hi,lo,h = aperture(u,np.sign(x))
+    up = gate(h,.007,.058)*gate(h,1.031,.986)
+    up *= gate(v-hi,-.66,-.18)*gate(v-hi,1.69+1.14*h*h,.83+1.14*h*h)
+    wing = gate(h,.694,.803)*gate(h,1.196,1.16)*gate(y,92.23,94.1)
+    wing *= gate(np.abs(v-lash_curve(u,np.sign(x))),1.61,.84)
+    wet = gate(h,.638,.983)*gate(h,1.033,.995)
+    wet *= gate(lo-v,-.59,-.18)*gate(lo-v,.96,.23)
+    tone = .44 + (.029-.44)*np.maximum(np.maximum(up,wing),wet)
+    tone += (.057-tone)*gate(brow(x,z),.58,-.59)
+    xx,zz = lower_plane(x,z)
+    r,c,high,low = lips(xx,zz)
+    lip = gate(r,1.032,.924)*gate(zz-low,-.94,1.14)*gate(high-zz,-.83,1.04)
+    tone += (.259-tone)*lip
+    contact = gate(r,1.028,.937)*gate(np.abs(zz-c),.822,.18)
+    tone += (.029-tone)*contact
+    value[ids] = tone
+    return value
+
+
+def transition(m,tone,t):
+    # Keep constant regions editable through their original material slots.
+    indices = np.flatnonzero(np.ptp(tone[t],axis=1)>.0001)
+    m[indices] = 10
+    return m
+
+
 def face_finish(p,t):
     ids = np.flatnonzero((p[t[:,0],2]>1495)&(p[t[:,0],2]<1615)&(p[t[:,0],1]>75.))
     x,y,z = p[t[ids]].mean(axis=1).T
@@ -48,27 +82,30 @@ def face_finish(p,t):
     r,c,up,low = lips(xx,zz)
     u,v = eye_uv(x,z)
     hi, lo, h = aperture(u,np.sign(x))
-    lid = (h>.04)&(h<1.01)&(v-hi<1.27+1.04*h**2)&(v-hi>-.38)
+    lid = (h>.018)&(h<1.01)&(v-hi<1.22+1.12*h**2)&(v-hi>-.41)
     margin = lash_curve(u,np.sign(x))
     lid |= (h>.75)&(h<1.2)&(np.abs(v-margin)<1.43)&(y>94.1)
     # The outer lower wetline turns gently into the upper eyelid.
     lid |= (h>.732)&(h<1.01)&(lo-v>-.19)&(lo-v<.63*(h-.73)/.27)
     mouth = (r<1)&(zz>low)&(zz<up)
     m = np.zeros(len(t),np.int32)
-    m[ids] = np.select([brow(x,z)<0,lid, mouth&(np.abs(zz-c)<.48), mouth],
+    m[ids] = np.select([brow(x,z)<0,lid, mouth&(np.abs(zz-c)<.41), mouth],
                        [1,2,2,3],0)
     return m
 
 
 def package(path,p,t,frame2=None,clothes=None):
-    data = dict(Body=p,Body_T=t,Body_M=face_finish(p,t))
+    tone = face_tones(p)
+    data = dict(Body=p,Body_T=t,Body_M=transition(face_finish(p,t),tone,t),Body_G=tone)
     if frame2 is not None:
         data['Body_A'] = frame2
     for side, suffix in [(1,'R'),(-1,'L')]:
         name = 'Eye.'+suffix
         data[name],data[name+'_T'],data[name+'_M'] = globe(side)
     for name, pack in (clothes or {}).items():
-        data[name], data[name+'_T'], data[name+'_M'], data[name+'_A'] = pack
+        data[name], data[name+'_T'], data[name+'_M'], data[name+'_A'], tone = pack
+        data[name+'_G'] = tone
+        transition(data[name+'_M'],tone,data[name+'_T'])
     for key in tuple(data):
         if key.endswith('_T'):
             check_edges(data[key],key[:-2])

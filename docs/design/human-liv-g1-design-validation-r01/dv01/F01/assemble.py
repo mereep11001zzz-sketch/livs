@@ -16,7 +16,8 @@ materials = []
 for name, level, rough in [
     ('Clay',.44,.68),('Arch',.057,.77),('Margin',.029,.76),
     ('Vermilion',.259,.66),('Sclera',.629,.34),('Iris',.081,.234),
-    ('Limbus',.029,.23),('Pupil',.008,.229),('Knit',.24,.77), ('Binding',.198,.74)
+    ('Limbus',.029,.23),('Pupil',.008,.229),('Knit',.24,.77), ('Binding',.198,.74),
+    ('Neutral edge',.44,.71)
 ]:
     m = bpy.data.materials.new(name=name)
     m.use_nodes = True
@@ -25,6 +26,11 @@ for name, level, rough in [
     bs.inputs['Base Color'].default_value = m.diffuse_color
     bs.inputs['Roughness'].default_value = rough
     bs.inputs['IOR'].default_value = 1.40
+    if name=='Neutral edge':
+        tone = m.node_tree.nodes.new('ShaderNodeAttribute')
+        tone.attribute_name = 'NeutralTone'
+        tone.location = (-560,160)
+        m.node_tree.links.new(tone.outputs['Fac'],bs.inputs['Base Color'])
     materials.append(m)
 
 wear = bpy.data.collections.new('Underwear')
@@ -51,6 +57,9 @@ def add_mesh(name):
         me.materials.append(materials[int(idx)])
     me.polygons.foreach_set('material_index',remap.astype(np.int32).ravel())
     me.polygons.foreach_set('use_smooth',np.ones(len(t),bool))
+    if name+'_G' in archive:
+        value = me.attributes.new('NeutralTone','FLOAT','POINT')
+        value.data.foreach_set('value',archive[name+'_G'].astype(np.float32))
     me.update(calc_edges=True)
     if me.validate(verbose=True):
         raise RuntimeError(name+' required repair')
@@ -70,7 +79,7 @@ for key in archive:
 scene.frame_set(1)
 bpy.context.view_layer.objects.active=bpy.data.objects['Body']
 scene['person'] = 'F01'
-scene['version'] = 'DV01-02'
+scene['version'] = 'DV01-03'
 scene['usage'] = 'Independent design study | 1 standing, 2 A pose'
 if len(args)>1:
     bpy.ops.wm.save_as_mainfile(filepath=str(Path(args[1]).resolve()), compress=True)

@@ -51,9 +51,10 @@ def facial(p):
               -xx+(z-1546.76)**2*.28)
         point('jaw_turn'+suffix,(xx>43.)&(y>18),
               -xx+(z-actual_height(1499.6))**2*.42)
-        point('ear_rim_top'+suffix,(xx>74.77)&(y<11.)&(z<1591.),-z)
-        point('ear_rim_outer'+suffix,(xx>70.)&(y<11.),
-              -xx+(z-1539.)**2*.40)
+        point('ear_rim_top'+suffix,(xx>74.77)&(y<11.)&(z<1594.),-z)
+        # Geometric outermost helix. The visible hairline in the drawing
+        # may conceal this point, so report the two readings separately.
+        point('ear_rim_outer'+suffix,(xx>70.)&(y<11.)&(z>1520.)&(z<1594.),-xx)
         point('ear_lobe'+suffix,(xx>68.6)&(y<10.),z)
         point('ear_root'+('_left' if sign==1 else '_right'),
               (xx>60)&(xx<71)&(y>-.3),

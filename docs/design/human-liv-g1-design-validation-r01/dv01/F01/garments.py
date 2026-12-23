@@ -9,19 +9,21 @@ def bra_pattern(x,y,z):
     y = y-POSTURE(z)[0]
     a = np.abs(x)
     back = gate(y,40,-49)
-    low = z - 1163.9 - 2.54*g(a/65.) - 2.7*back
+    low = z - 1161.4 - 4.57*g(a/79.) - 2.97*back
     # Front and back necklines meet two straps over the clavicles.
-    low_neck = 1279.8 + 18.9*back
+    low_neck = 1291.4 + 6.4*back
     h = (z-low_neck)
-    inner = 84.25-9.63*back
-    inner -= 27.*gate(z,1368.,1294.)*back
+    inner = 85.74-6.91*back
+    inner -= 18.*gate(z,1368.,1294.)*back
     r = a/inner
     neckline = (75.6*r**2.74+74.1*r**8.62-h)/np.sqrt(1+sq_edge(r))
-    armhole = 127.8-12.12*gate(z,1171.+.27*np.abs(y),1207.+.43*np.abs(y))
-    armhole -= 12.3*gate(z,1214.+.58*np.abs(y),1270.+.94*np.abs(y))
-    armhole -= 9.36*back*gate(z,1202,1314)
-    armhole += 2.41*gate(z,1209,1176)
-    side = np.minimum(armhole,125.31)-a
+    # Carry the side panel higher across the ribs. A single U-shaped
+    # armhole turns from front to back with a horizontal tangent below.
+    sweep = np.hypot(y+1.46,19.6)-19.6
+    armhole = 127.17-19.71*gate(z,1175.+.18*sweep,1308.+.42*sweep)
+    armhole -= 3.89*gate(z,1273.,1374.)
+    armhole -= 6.83*back*gate(z,1213.,1331.)
+    side = np.minimum(armhole,125.51)-a
     return np.minimum(np.minimum(low,neckline),np.minimum(side,1422.-z)), low
 
 
@@ -32,11 +34,11 @@ def sq_edge(r):
 def brief_pattern(x,y,z):
     a = np.abs(x)
     y = y-POSTURE(z)[0]
-    top = 991.4+12.3*gate(y,42,-97)+7.9*gate(a,42,163)-6.3*g(a/64.1)-z
+    top = 1009.7+7.84*gate(y,42,-97)+6.1*gate(a,42,163)-6.98*g(a/77.18)-z
     # Rounded sports leg openings. Preserve a broad fully covered saddle,
     # follow the hamstring root behind, and lift the side toward the hip.
-    front = 824.3+102.8*gate(a,8.,164.)
-    rear = 807.4+25.1*gate(a,10.,99.)+80.6*gate(a,82.,176.)
+    front = 822.9+97.4*gate(a,5.,165.)
+    rear = 809.8+20.7*gate(a,10.,99.)+82.16*gate(a,82.,176.)
     bottom = z-rear-(front-rear)*gate(y,-67.,65.)
     trim = 192.-33.7*gate(z,886,980)-a
     return np.minimum(np.minimum(top,bottom),trim), top
@@ -104,7 +106,8 @@ def dress(p,t,n,name,weight):
     m = np.where(stripe[faces].mean(axis=1)<0,9,8)
     indices = np.r_[m,m,np.full(len(walls),9)]
     print(name,len(coords),len(tris),'pattern openings',openings)
-    return coords,tris,indices,pose_A(coords,np.r_[W,W])
+    tone = .198+(.24-.198)*gate(stripe,-1.91,1.86)
+    return coords,tris,indices,pose_A(coords,np.r_[W,W]),np.tile(tone,2).astype(np.float32)
 
 
 def underwear(p,t):

@@ -16,24 +16,24 @@ PALM = curve([
 FINGERS = {
     'index': [
         (31.6,2.6,781,9.9,11.36),(32.4,5.1,764,9.54,11.13),
-        (33.7,3.2,746.6,8.22,8.91),(34.3,1.3,728.6,8.89,9.15),
+        (33.7,3.2,746.6,8.22,8.91),(34.3,-.42,728.6,8.74,9.13),
         (34.8,-5,717.3,7.8,8.14),(34.9,-12.3,706.6,7.86,7.83),
         (35.2,-18.8,698.4,7.36,7.72),(35.7,-24.8,692.1,7.03,6.36)],
     'middle': [
         (11.7,7,781,10.1,11.68),(12.5,8.71,762,9.43,11.56),
-        (13.2,6.26,741.1,8.78,9.37),(13.45,1.46,724.3,9.03,9.22),
+        (13.2,6.26,741.1,8.78,9.37),(13.45,.97,724.3,8.98,9.26),
         (13.7,-4.8,712.8,8.07,8.42),(14.1,-14.97,701.3,7.96,8.27),
         (14.6,-23.55,692.64,7.5,7.8),(14.9,-30.24,686.5,7.09,6.63)],
     'ring': [
         (-8.6,6.52,784,9.73,11.16),(-7.8,8.61,766,9.14,10.95),
-        (-7.1,4.6,746.8,8.21,8.68),(-6.9,-.92,730.4,8.54,8.68),
+        (-7.1,4.6,746.8,8.21,8.68),(-6.9,-1.43,730.4,8.42,8.71),
         (-6.65,-8.1,719.5,7.56,7.79),(-6.12,-16.41,708.3,7.69,7.56),
         (-5.72,-25.6,699.27,7.18,7.31),(-5.3,-32.28,694,6.7,6.13)],
     'little': [
-        (-26.98,2.64,793.71,8.97,10.31),(-26.46,3.71,776.78,8.52,10.21),
-        (-26.,-.83,761.52,7.44,7.98),(-25.92,-6.68,746.78,7.59,8.01),
-        (-25.86,-12.9,737.21,6.76,7.14),(-25.4,-20.08,729.9,6.79,7.24),
-        (-24.96,-27.19,723,6.22,6.26),(-24.65,-33,718.51,5.87,5.26)],
+        (-26.27,4.41,790.71,8.97,10.67),(-26.03,6.17,773.18,8.52,10.19),
+        (-25.81,3.28,757.67,7.53,8.17),(-25.34,-1.16,742.31,7.51,8.21),
+        (-24.87,-6.43,732.54,6.97,7.42),(-24.19,-12.18,724.65,6.81,7.29),
+        (-23.36,-18.49,717.38,6.35,6.44),(-22.74,-22.79,712.29,5.89,5.64)],
     'thumb': [
         (20.,-11.83,815,17.2,14.66),(29.4,-17.14,804,15.87,13.19),
         (40.4,-21.12,789.3,12.87,11.54),(45.25,-22.74,779.6,11.57,10.71),
@@ -42,9 +42,9 @@ FINGERS = {
 }
 FOOT = curve([
     (-67,1,2.3,32,34,30),(-65,.6,10.6,30.6,43,19),
-    (-59,.43,20.61,30.8,54.44,5),(-47,.24,28.85,31.6,62,-2.9),
-    (-33,.24,31.75,33,68,-3.4),(-17,.85,32.5,33.1,74,-3.2),
-    (0,2.61,31.72,34,82,-1.5),(24,5.83,31.09,31.87,81.2,1.5),
+    (-59,.43,20.61,30.8,55.86,5),(-47,.24,28.85,31.6,69.31,-2.9),
+    (-33,.24,31.75,33,78.13,-3.4),(-17,.85,32.5,33.1,84.87,-3.2),
+    (0,2.61,31.72,34,86.87,-1.5),(24,5.83,31.09,31.87,81.2,1.5),
     (45,6.2,32.9,29.88,70.43,2.61),(68,5.38,37.48,27.02,56.71,1.86),
     (87,3.74,43.84,23.28,47.38,-1.12),(105,2.11,48.34,20.98,41.69,-3.21),
     (120,1.11,48.39,19.58,37.61,-2.77),(133,-5.94,40.39,17.94,34.1,.12),
@@ -114,39 +114,39 @@ def sweep(u,v,w,points,toe=False,thumb=False):
     remainder = knots[-1]-t-c
     rx,ry = widths(t).T
     tip = path[-1,3]
-    distal = gate(remainder,2.61*tip,.33*tip)
+    distal = gate(remainder,2.78*tip,.33*tip)
     back = gate(b,.02*ry,.83*ry)
-    lift = .131*ry*back*distal
+    lift = .096*ry*back*distal
     # Nail beds are slightly wider on the hallux and the thumb.
     broad = (toe and tip>10.) or thumb
-    nwidth = (.724 if broad else .703 if toe else .661)*tip
-    nlength = (.751 if toe else .902)*tip
-    nail_s = remainder - (.392 if toe else .432)*tip
-    nail = (np.abs(a/nwidth)**3.22+np.abs(nail_s/nlength)**3.22)**(1./3.22)
+    nwidth = (.706 if broad else .679 if toe else .665)*tip
+    nlength = (.717 if toe else .829)*tip
+    nail_s = remainder - (.418 if toe else .461)*tip
+    nail = (np.abs(a/nwidth)**2.74+np.abs(nail_s/nlength)**2.74)**(1./2.74)
     relief = 1.04*gate(nail,1.09,.73)-.58*g((nail-1.04)/.156)
     relief *= gate(remainder,-.51*tip,-.24*tip)
     # Knuckle compression and the volar creases face opposite sides.
     for joint in ([2] if toe else [2,5] if thumb else [3,5]):
         depth = t-knots[joint]+.077*a
-        relief += .96*g(depth/(tip*.48),a/(rx*.83))
-        b -= .86*g(depth/(tip*.28))*gate(b,0,-.79*ry)
+        relief += .73*g(depth/(tip*.76),a/(rx*.82))
+        relief -= .56*g((depth+.4-.038*sq(a))/1.27,a/(rx*.79))
+        b -= .61*g(depth/(tip*.39))*gate(b,0,-.79*ry)
     back_coord = b.copy()
     b += lift-back*relief
     if not toe:
         rx *= 1.-.062*distal
         ry *= 1.-.042*distal
-    power = 2.04+(.66 if toe else .41)*distal
-    endcap = np.where(c<0.,rx,tip*(.811 if toe else .85))
-    val = (np.abs(a/rx)**power + np.abs(b/ry)**power +
-           np.abs(c/endcap)**power)**(1./power)
-    val = (val-1.)*(.5*(rx+ry))
-    if toe:
-        # A flattened dorsal plate and shallow curved fold, integral to each
-        # digit. Blend the corners back into the rounded transverse profile.
-        cover = gate(nail,1.34,1.02)*gate(back_coord,.42*ry,.71*ry)
-        bed = .837*ry+.24*g(a/nwidth)-.37*sq(a/nwidth)
-        bed += .29*g((nail-.67)/.18)-.92*g((nail-.928)/.166)+.22*g((nail-1.169)/.134)
-        val += cover*(back_coord-bed-val)
+    power = 2.03+(.29 if toe else .21)*distal
+    endcap = np.where(c<0.,rx,tip*(.893 if toe else .894))
+    ellipse = (np.abs(a/rx)**power + np.abs(b/ry)**power)**(2./power)
+    val = (np.sqrt(ellipse+sq(c/endcap))-1.)*(.5*(rx+ry))
+    # A curved dorsal plate and shallow nail fold, integral to the digit.
+    # Reduce the plate width at the tip so the end arc stays rounded.
+    cover = gate(nail,1.284,1.012)*gate(back_coord,.33*ry,.66*ry)
+    cover *= gate(remainder,-.43*tip,-.199*tip)
+    bed = (.864 if toe else .88)*ry + .44*g(a/nwidth)-.91*sq(a/nwidth)
+    bed += .48*g((nail-.62)/.22)-1.31*g((nail-.93)/.147)+.39*g((nail-1.14)/.18)
+    val += cover*(back_coord-bed-val)
     result[keep] = val
     return result
 
@@ -162,7 +162,7 @@ def hand(x,y,z):
     v = (x-247)*co+(y-35)*si
     # The arch rises toward the small digit. The thenar eminence descends
     # across the palm, while the dorsal metacarpals are more pronounced.
-    arch = gate(z,817.,778.)*(8.31+10.37*gate(u,6.,-29.)+1.98*gate(u,15.,35.))
+    arch = gate(z,817.,778.)*(7.18+9.42*gate(u,6.,-29.)+3.45*gate(u,15.,35.))
     uc,vc,width,outer,inner = PALM(z-arch)
     outer += 2.46*g((z-814.)/20.7)
     inner += 1.57*g((z-813.)/21.14)
@@ -176,8 +176,8 @@ def hand(x,y,z):
         if k=='thumb':
             continue
         a,b,c = pts[1][:3]
-        dorsal += 3.47*g((u-a)/5.78,(z-c-7.4)/7.16)
-        dorsal += 1.79*g((u-a*(1.-.005*(z-c)))/3.93,(z-c-34)/30.89)
+        dorsal += 2.91*g((u-a)/6.31,(z-c-8.71)/9.62)
+        dorsal += 2.08*g((u-a*(1.-.005*(z-c)))/4.42,(z-c-34)/30.89)
         palm += 1.94*g((u-a)/6.16,(z-c-10)/8.36)
     vv = v-vc-dorsal*gate(v,3,14)+palm*gate(v,0,-11)
     d = loft(u-uc,vv,width,np.where(v>vc,outer,inner),2.94)
@@ -189,7 +189,7 @@ def hand(x,y,z):
         if k=='thumb':
             blend = .46 + 12.48*gate(z,765,797)
         else:
-            blend = .21 + 5.84*gate(z,pts[1][2]-9,pts[1][2]+8)
+            blend = .24 + 6.13*gate(z,pts[1][2]-8,pts[1][2]+8)
         d = union(d,finger,blend)
     return d*(1.-gate(z,829,849))+arm(x,y,z)*gate(z,829,849)
 
@@ -203,9 +203,9 @@ def foot(x,y,z,side):
     u,v = (x-126.)*co-y*si, (x-126.)*si+y*co
     uc,width,mid,top,base = FOOT(v)
     # Medial arch, plantar pads and dorsal extensor lines.
-    arch = 17.1*g((u+19.1)/24.1,(v-46.9)/41.4)
+    arch = 14.92*g((u+19.1)/23.03,(v-46.9)/41.4)
     arch += 2.74*g((u+4.0)/41.7,(v-137.5-.23*u)/10.3)
-    arch += 1.58*g((u-21.4)/15.7,(v-55.1)/30.8)
+    arch -= 3.98*g((u-19.42)/17.34,(v-51.4)/35.2)
     dorsum = 4.71*g((u+11.12)/18.88,(v-63.7)/32.69)
     dorsum -= 3.54*g((u-28.57)/21.58,(v-64.5)/24.68)
     for pts in TOES.values():
@@ -216,9 +216,9 @@ def foot(x,y,z,side):
     d = cut(d,-66.7-v,3.8)
     d = cut(d,v-153.7,4.4)
     # The transverse metatarsal arch ends in a short, unequal web.
-    web_edge = 148.52-.149*u-.0101*u*u-.0041*sq(np.maximum(0,u))
+    web_edge = 154.35-.249*u-.0091*u*u-.0016*sq(np.maximum(0,u))
     web_front = np.maximum(web_edge-103.,.1)
-    web = loft(v-103.,z-14.4,web_front,8.87,2.97)
+    web = loft(v-103.,z-14.4,web_front,9.52,2.84)
     web = cut(web,np.abs(u-1.9)-42.1,7.18)
     web = cut(web,108.-v,7.1)
     d = union(d,web,5.74)
@@ -226,14 +226,14 @@ def foot(x,y,z,side):
         if z.min()>41.:
             break
         toe = sweep(u,v,z,pts,True)
-        blend = .35+5.9*gate(v,pts[1][1]+12,pts[1][1]-8)
+        blend = .35+7.15*gate(v,pts[1][1]+17,pts[1][1]-3)
         d = union(d,toe,blend)
     ankle = cut(leg(x,y,z),32.4-z,19.)
     d = union(d,ankle,22.8)
     return d
 
 
-def hands(step=1.055):
+def hands(step=.967):
     x = grid(184,293,step)
     y = grid(-27,125,step)
     z = grid(665,810,step,837,step*1.26,851.5,step*1.64)
@@ -241,7 +241,7 @@ def hands(step=1.055):
     return [(p,t),(p*np.array([-1.,1.,1.]),t[:,::-1])]
 
 
-def feet(step=1.25):
+def feet(step=1.061):
     x = grid(45,228,step)
     y = grid(-83.,84.,step*1.2,201,step*.89)
     z = grid(-14.,38.,step*.85,87.,step*1.27,147.,step*1.68)

@@ -34,6 +34,34 @@ def controls(frame):
                 yield group+'.'+k+'.'+str(j),pt
 
 
+def local_profiles(body):
+    # Orthogonal probes at 1 mm intervals isolate visible ridges which
+    # a single frontal outline cannot describe. No pass threshold is implied.
+    def scan(axis, start, stop, origin, direction, component):
+        data = []
+        vec = Vector(direction)
+        for u in range(start,stop+1):
+            start_point = Vector(origin(u))*.001
+            hit,point,normal,_ = body.ray_cast(start_point,vec,distance=.35)
+            if not hit:
+                raise RuntimeError(('Missing profile sample',axis,u))
+            data.append(round(1000.*point[component],5))
+        delta = np.diff(data)
+        return dict(axis=axis, range_mm=[start,stop], step_mm=1, values_mm=data,
+                    first_min=round(float(delta.min()),5), first_max=round(float(delta.max()),5),
+                    second_max_abs=round(float(np.abs(np.diff(delta)).max()),5))
+    return {
+        'lid_to_cheek_R':scan('Y at X=35.02, Z=1570-u',0,17,
+                              lambda i:(35.02,220,1570-i),(0,-1,0),1),
+        'mandibular_turn_R':scan('X at Y=46.82, Z=u',1481,1502,
+                                 lambda i:(180,46.82,i),(-1,0,0),0),
+        'below_chin':scan('Z at X=0, Y=u+16.82',70,114,
+                          lambda i:(0,i+16.82,1420),(0,0,1),2),
+        'crown_R':scan('Z at X=u, Y=25.89',0,35,
+                       lambda i:(i,25.89,1800),(0,0,-1),2),
+    }
+
+
 def test_centres(body,frame):
     checks = {}
     for name,p in controls(frame):
@@ -73,6 +101,8 @@ for frame in (1,2):
     if any(not np.allclose(np.array(ob.matrix_world),np.eye(4)) for ob in obs.values()):
         raise RuntimeError('Expected identity transforms')
     body = obs['Body']
+    if frame==1:
+        result['local_profiles'] = local_profiles(body)
     centres = test_centres(body,frame)
     outside = [k for k,v in centres.items() if v['exits']<3]
     skin = read_coords(body.data,'co')*1000.
