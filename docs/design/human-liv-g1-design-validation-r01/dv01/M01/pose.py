@@ -1,0 +1,59 @@
+"""肩部の変形。自然立位の体表上でつながっている腕だけを求める。"""
+import numpy as np
+from scipy.sparse import coo_matrix
+from scipy.sparse.csgraph import connected_components, dijkstra
+
+from anatomy import ABDUCTION_DEG, SHOULDER
+from forms import ease
+
+
+def rotate(V, blend):
+    x,y,z = V.T
+    ax = np.abs(x)
+    a = np.radians(ABDUCTION_DEG) * blend
+    c,s = np.cos(a),np.sin(a)
+    u,h = ax-SHOULDER[0],z-SHOULDER[2]
+    W = V.copy()
+    W[:,0] = np.sign(x)*(SHOULDER[0]+u*c-h*s)
+    W[:,2] = SHOULDER[2]+h*c+u*s
+    W[blend==0.] = V[blend==0.]
+    return W
+
+
+def logic(V,Q,T):
+    x,y,z=V.T
+    n=len(V)
+    i=np.concatenate((Q.ravel(),T.ravel()))
+    j=np.concatenate((np.roll(Q,1,1).ravel(),np.roll(T,1,1).ravel()))
+    # 脇より下を切った面の連結成分を得る。
+    cut = 1220.
+    mask=(z[i]<cut)&(z[j]<cut)
+    graph=coo_matrix((np.ones(mask.sum(),'i1'),(i[mask],j[mask])),shape=(n,n)).tocsr()
+    labels=connected_components(graph,directed=False)[1]
+    arms=np.zeros(n,bool)
+    for side in (-1,1):
+        pick=np.argmin(np.linalg.norm(V - [253.*side,-31.,1130.],axis=1))
+        arms |= labels==labels[pick]
+    if np.any(arms & (z<650.)):
+        raise RuntimeError('腕と胴の分離を確認できません。')
+    w = arms.astype(float)
+    band=(z>1200.) & (z<1516.) & (np.abs(x)>64.)
+    mask=band[i] & band[j]
+    a,b = i[mask],j[mask]
+    idx=np.full(n,-1,int)
+    idx[band]=np.arange(band.sum())
+    D = np.linalg.norm(V[a]-V[b],axis=1)
+    shoulder = coo_matrix((D,(idx[a],idx[b])), shape=(band.sum(),band.sum())).tocsr()
+    # 内外のアンカーに至る体表経路長で肩の参加率を決める。
+    inner = band & (((z<cut)& ~arms) | (np.abs(x)<102.) | (z>1470.))
+    outer = band & (arms | (np.abs(x)>260.) | ((np.abs(x)>230.) & (z<1340.)))
+    def dist(mark):
+        return dijkstra(shoulder,indices=idx[mark],min_only=True,directed=False)
+    t,a = dist(inner),dist(outer)
+    w[band]=ease(t/np.maximum(t+a,1.e-8),.105,.895)
+    assert np.isfinite(w).all()
+    return w
+
+
+def abduct(V,Q,T):
+    return rotate(V,logic(V,Q,T))
