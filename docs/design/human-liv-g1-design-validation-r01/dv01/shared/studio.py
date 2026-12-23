@@ -135,8 +135,17 @@ def prepare(a):
     setup(s,l)
     co=collection('DV.Cameras',s)
     cs=guard_frame(readj(a.fixed) if a.fixed else cameras(a.id,lm),a.id)
+    if a.rev!='r01':
+        from optic import detail_clipping
+        cs=detail_clipping(cs,a.id)
     for k,spec in cs.items():cam_object(k,spec,co)
     wire(s,lm)
+    if a.rev!='r01':
+        import support
+        summary=support.build(s,lm,a.id,out/'internal')
+        s['dv_internal_sha256']=objhash(out/'internal/paths.json')
+        s['dv_routes']=summary['proposed_paths']
+        s['dv_internal_note']='DV.Structure.1 はフレーム1専用。経路の提案であり実骨格や組織ではない。'
     s.frame_set(1)
     s.render.filepath='//review.png'
     bpy.context.view_layer.update()
@@ -248,6 +257,24 @@ def collect(a):
     out=a.directory
     p=out/'study.blend'
     s=open_file(p)
+    if 'dv_internal_sha256' in s:
+        assert objhash(out/'internal/paths.json')==s['dv_internal_sha256']
+        routes=readj(out/'internal/paths.json')['routes']
+        found={}
+        for o in bpy.data.collections['DV.Structure.1'].objects:
+            if o.type=='EMPTY':continue
+            assert o.type=='CURVE' and o.hide_render
+            for label,sp in zip(o['spline_order'].split(';'),o.data.splines,strict=True):
+                found[label]=vec([list(k.co[:3]) for k in sp.points])*1000
+        err=max(np.abs(found[p['name']]-vec(p['points'])).max() for p in routes)
+        assert len(found)==len(routes)==s['dv_routes'] and err<.001
+        import csv
+        seeds=list(csv.DictReader((out/'internal/organ-inputs.csv').open()))
+        seed_error=max(np.abs(vec(s.objects['DV.Site.'+r['key']].location)*1000-vec([r[k] for k in ['x_mm','y_mm','z_mm']])).max() for r in seeds)
+        assert seed_error<.001
+        writej(out/'internal/readback.json',dict(study_sha256=objhash(p),routes=len(routes),organ_seeds=len(seeds),
+            max_seed_error_mm=float(seed_error),
+            paths_sha256=s['dv_internal_sha256'],max_component_error_mm=float(err)))
     lm,cs=readj(out/'landmarks.json'),readj(out/'cameras.json')
     assert s['dv_cameras_sha256']==objhash(out/'cameras.json')
     assert s['dv_landmarks_sha256']==objhash(out/'landmarks.json')

@@ -38,6 +38,7 @@ def run(a):
             blender(audit,root/'study.blend',root/'audit.json','--person',a.person,'--revision',a.revision,
                     '--readback',root/'readback.json',*extra)
         elif mode=='measure':py('measure.py',root,mesh)
+        elif mode=='limits':py('limits.py',root,mesh)
         elif mode=='preview':
             studio('render','--cache',work/'draft','--views','head_q35','head_right','art_head','body_front',
                    'body_right','eyes','ear_rear_R','nose_q','feet_q','hand_R_front','--pixels',640,'--samples',9,'--resume')
@@ -58,7 +59,7 @@ if __name__=='__main__':
     parser.add_argument('study',type=Path)
     parser.add_argument('work',type=Path)
     parser.add_argument('actions',nargs='+',choices=['prepare','collect','markers','inventory','audit','measure',
-                        'preview','initial','priority','final','identity'])
+                        'preview','initial','priority','final','identity','limits'])
     parser.add_argument('--threads',type=int,default=2)
     parser.add_argument('--fixed',type=Path)
     parser.add_argument('--source',type=Path)

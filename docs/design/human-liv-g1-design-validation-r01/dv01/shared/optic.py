@@ -139,3 +139,37 @@ def guard_frame(spec,pid):
     assert len(spec)==len(set(spec))
     assert set(AXES)==set(k[5:] for k in spec if k.startswith("body_") and k!='body_q')
     return spec
+
+def detail_clipping(spec,pid):
+    """Only previously unused detail shots. No change of direction, scale or aim.
+
+    Clip through the gap medial to the hand, and at the root for the arm
+    in pose 2. A far plane keeps the opposite limb out of the outer shot.
+    """
+    for side,outer,inner in [('R','right','left'),('L','left','right')]:
+        for part,x in [('hand',218 if pid=='M01' else 192),
+                       ('arm',206 if pid=='M01' else 153)]:
+            a=spec[part+'_'+side+'_'+inner]
+            b=spec[part+'_'+side+'_'+outer]
+            a['near_mm']=a['d_mm']-abs(a['center_mm'][0])+x
+            b['far_mm']=b['d_mm']+abs(b['center_mm'][0])-x
+        foot=spec['foot_'+side+'_bottom']
+        foot['far_mm']=foot['d_mm']-foot['center_mm'][2]+145
+    head=spec['head_top']
+    head['far_mm']=spec['head_bottom']['d_mm']*2-spec['head_bottom']['near_mm']
+    # The supplementary photographs are not calibrated cameras. Add approximate
+    # diagnostic views without changing the original comparison frames.
+    z=CENTER_Z[pid]
+    spec['head_high']=camera((0,25,z-13),376,axes(-21,27),896,label='顔を斜め上から')
+    spec['head_low']=camera((0,25,z-14),376,axes(33 if pid=='M01' else -19,-29),896,label='顔を斜め下から')
+    for side,sign in [('R',1),('L',-1)]:
+        palm=spec['hand_'+side+'_front']['center_mm']
+        ankle=spec['foot_'+side+'_front']['center_mm']
+        arm=spec['arm_'+side+'_front']['center_mm']
+        spec['hand_'+side+'_q']=camera(palm,312,axes(sign*51,9),768,label='自然に下ろした手',detail=True)
+        spec['foot_'+side+'_q']=camera(ankle,380,axes(sign*13,34),768,label='つま先側の斜め上',detail=True)
+        for tag,fac in [('ventral',-1),('dorsal',1)]:
+            spec['arm_'+side+'_'+tag]=camera(arm,848,axes(sign*fac*90,fac*42),808,
+                near=3890 if fac<0 else 5,far=4110 if fac>0 else 15000,pose=(2,),
+                label='Aポーズ上腕・前腕の長軸を含む斜め',detail=True)
+    return spec
