@@ -1,0 +1,171 @@
+{
+  "scope": "synthetic interval bookkeeping only",
+  "tests": {
+    "root_growth": true,
+    "treated_shift": true,
+    "tip_cut_exact": true,
+    "fade_base": true,
+    "curl_independent": true,
+    "event_idempotence": true,
+    "no_double_time": true,
+    "save_reload": true,
+    "temporary_not_permanent": true,
+    "temporary_restore": true,
+    "different_body_root": true,
+    "rejection_atomic": true,
+    "resting_no_growth": true,
+    "new_generation_same_follicle": true,
+    "length_accounting": true
+  },
+  "frames": [
+    [
+      "開始",
+      {
+        "root": "head-001",
+        "generation": 0,
+        "rate": 350,
+        "phase": "growing",
+        "day": 0,
+        "events": [],
+        "segments": [
+          {
+            "length_um": 100000,
+            "base": "natural",
+            "dye": null,
+            "curl": "natural"
+          }
+        ],
+        "temp": {
+          "wet": false,
+          "bedhead": false,
+          "sweat": false
+        }
+      }
+    ],
+    [
+      "施術後",
+      {
+        "root": "head-001",
+        "generation": 0,
+        "rate": 350,
+        "phase": "growing",
+        "day": 0,
+        "events": [
+          "1"
+        ],
+        "segments": [
+          {
+            "length_um": 100000,
+            "base": "lightened",
+            "dye": "colorA",
+            "curl": "treated"
+          }
+        ],
+        "temp": {
+          "wet": false,
+          "bedhead": false,
+          "sweat": false
+        }
+      }
+    ],
+    [
+      "14日後",
+      {
+        "root": "head-001",
+        "generation": 0,
+        "rate": 350,
+        "phase": "growing",
+        "day": 14,
+        "events": [
+          "1"
+        ],
+        "segments": [
+          {
+            "length_um": 4900,
+            "base": "natural",
+            "dye": null,
+            "curl": "natural"
+          },
+          {
+            "length_um": 100000,
+            "base": "lightened",
+            "dye": "colorA",
+            "curl": "treated"
+          }
+        ],
+        "temp": {
+          "wet": false,
+          "bedhead": false,
+          "sweat": false
+        }
+      }
+    ],
+    [
+      "カット後",
+      {
+        "root": "head-001",
+        "generation": 0,
+        "rate": 350,
+        "phase": "growing",
+        "day": 14,
+        "events": [
+          "1",
+          "2"
+        ],
+        "segments": [
+          {
+            "length_um": 4900,
+            "base": "natural",
+            "dye": null,
+            "curl": "natural"
+          },
+          {
+            "length_um": 60100,
+            "base": "lightened",
+            "dye": "colorA",
+            "curl": "treated"
+          }
+        ],
+        "temp": {
+          "wet": false,
+          "bedhead": false,
+          "sweat": false
+        }
+      }
+    ],
+    [
+      "28日後・退色",
+      {
+        "root": "head-001",
+        "generation": 0,
+        "rate": 350,
+        "phase": "growing",
+        "day": 28,
+        "events": [
+          "1",
+          "2",
+          "3"
+        ],
+        "segments": [
+          {
+            "length_um": 9800,
+            "base": "natural",
+            "dye": null,
+            "curl": "natural"
+          },
+          {
+            "length_um": 60100,
+            "base": "lightened",
+            "dye": null,
+            "curl": "treated"
+          }
+        ],
+        "temp": {
+          "wet": false,
+          "bedhead": false,
+          "sweat": false
+        }
+      }
+    ]
+  ]
+}
