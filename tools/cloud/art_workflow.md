@@ -110,3 +110,6 @@ CPU 基本ルートは Blender の形状編集、GLB 書き出し、固定角度
 - [Blender Studio: Snow の頭部](https://studio.blender.org/training/stylized-character-workflow/timelapse-sculpting-snows-head/)、[顔の面構成](https://studio.blender.org/training/stylized-character-workflow/live-face-retopology/)、[Hair Assets](https://studio.blender.org/training/geometry-nodes-from-scratch/introducing-hair-assets-in-blender-35/)
 - [Blender の CC0 素体](https://www.blender.org/download/demo-files/)は土台候補、[Z-Anatomy](https://github.com/Z-Anatomy/Models-of-human-anatomy)は解剖の参照のみ。
 
+
+## 2026-12-24｜現行の転送制約と完成モデル流用の明確化
+[Blender→独自エンジンの転送契約R01](../../docs/design/human-liv-transfer-contract-r01/README.md) に非人体GLB12種の実測、現行の受理/拒否、軸変換と実ゲーム試験を保存した。技術としてのOSSは活用するが、ヒトリヴを含むLIVSの完成アセットは既存人体土台や第三者の完成モデル(ライセンスの種類を問わず)を流用しないという最新方針を優先する。上のCC0土台候補は旧履歴であり本制作に使用しない。既存原画・原本の公開許可の範囲は共通ルールを守る。

@@ -1,0 +1,353 @@
+{
+  "scope": "isolated read-only compilation of current loader; no game run",
+  "checks": [
+    {
+      "id": "T01 12 exported fixtures",
+      "pass": true
+    },
+    {
+      "id": "T02 validator no errors",
+      "pass": true
+    },
+    {
+      "id": "T03 current loader six accepts six rejects",
+      "pass": true
+    },
+    {
+      "id": "T04 plain works",
+      "pass": true
+    },
+    {
+      "id": "T05 root skin accepted with no warnings",
+      "pass": true
+    },
+    {
+      "id": "T06 parented skin warns but accepted",
+      "pass": true
+    },
+    {
+      "id": "T07 skin actual procedural motion",
+      "pass": true
+    },
+    {
+      "id": "T08 sparse morph valid but rejected",
+      "pass": true
+    },
+    {
+      "id": "T09 dense morph valid but rejected",
+      "pass": true
+    },
+    {
+      "id": "T10 actual texture rejected",
+      "pass": true
+    },
+    {
+      "id": "T11 actual clip rejected",
+      "pass": true
+    },
+    {
+      "id": "T12 alpha blend rejected",
+      "pass": true
+    },
+    {
+      "id": "T13 combined valid but rejected",
+      "pass": true
+    },
+    {
+      "id": "T14 pbr factor-only material accepted but color sum unchanged",
+      "pass": true
+    },
+    {
+      "id": "T15 Blender default axis maps Y to minus Z",
+      "pass": true
+    },
+    {
+      "id": "T16 rotated fixture matches declared canonical glTF front",
+      "pass": true
+    },
+    {
+      "id": "T17 Blender source reopen plus combined GLB reimport",
+      "pass": true
+    }
+  ],
+  "pass": 17,
+  "total": 17,
+  "axis_translation_m": {
+    "axis-default": {
+      "Axis_Right": [
+        0.20000000298023224,
+        0,
+        0
+      ],
+      "Axis_Forward": [
+        0,
+        0,
+        -0.30000001192092896
+      ],
+      "Axis_Up": [
+        0,
+        0.4000000059604645,
+        0
+      ]
+    },
+    "axis-canonical": {
+      "Axis_Right": [
+        -0.20000000298023224,
+        0,
+        0
+      ],
+      "Axis_Forward": [
+        0,
+        0,
+        0.30000001192092896
+      ],
+      "Axis_Up": [
+        0,
+        0.4000000059604645,
+        0
+      ]
+    }
+  },
+  "rows": [
+    {
+      "file": "alpha.glb",
+      "loader": "REJECT",
+      "reason": "Require opaque triangle primitives",
+      "triangles": "",
+      "joints": "",
+      "skin_vertices": "",
+      "motion_joints": "",
+      "max_motion_m": "",
+      "color_sum": "",
+      "validator_errors": 0,
+      "validator_warnings": 0,
+      "textures": 0,
+      "skins": 0,
+      "animations": 0,
+      "sparse_accessors": 0,
+      "morph_targets": 0,
+      "alpha": "BLEND",
+      "file_sha256": "1c590ba64a6f822911093b8053cff0f84e56a086b1fdb238fbee58756bc246af"
+    },
+    {
+      "file": "axis-canonical.glb",
+      "loader": "ACCEPT",
+      "reason": "",
+      "triangles": 36,
+      "joints": 0,
+      "skin_vertices": 0,
+      "motion_joints": 0,
+      "max_motion_m": 0.0,
+      "color_sum": 409980672,
+      "validator_errors": 0,
+      "validator_warnings": 0,
+      "textures": 0,
+      "skins": 0,
+      "animations": 0,
+      "sparse_accessors": 0,
+      "morph_targets": 0,
+      "alpha": "",
+      "file_sha256": "b0290005ff695dc2dbd02466b6333eb96c572a3ba838c87e50cc71960b127660"
+    },
+    {
+      "file": "axis-default.glb",
+      "loader": "ACCEPT",
+      "reason": "",
+      "triangles": 36,
+      "joints": 0,
+      "skin_vertices": 0,
+      "motion_joints": 0,
+      "max_motion_m": 0.0,
+      "color_sum": 409980672,
+      "validator_errors": 0,
+      "validator_warnings": 0,
+      "textures": 0,
+      "skins": 0,
+      "animations": 0,
+      "sparse_accessors": 0,
+      "morph_targets": 0,
+      "alpha": "",
+      "file_sha256": "f2244889834738a21f803ce18fe9dd509faabde69bf6bf3f9fa025f159c38a24"
+    },
+    {
+      "file": "clip.glb",
+      "loader": "REJECT",
+      "reason": "Unsupported GLB: require embedded vertices and opaque untextured meshes; no clips or required extensions",
+      "triangles": "",
+      "joints": "",
+      "skin_vertices": "",
+      "motion_joints": "",
+      "max_motion_m": "",
+      "color_sum": "",
+      "validator_errors": 0,
+      "validator_warnings": 1,
+      "textures": 0,
+      "skins": 1,
+      "animations": 1,
+      "sparse_accessors": 0,
+      "morph_targets": 0,
+      "alpha": "OPAQUE",
+      "file_sha256": "e2a302e0409480b44cafb26f2f602b9822f95d6738e2d31164e81ef58f547483"
+    },
+    {
+      "file": "combined.glb",
+      "loader": "REJECT",
+      "reason": "Unsupported GLB: require embedded vertices and opaque untextured meshes; no clips or required extensions",
+      "triangles": "",
+      "joints": "",
+      "skin_vertices": "",
+      "motion_joints": "",
+      "max_motion_m": "",
+      "color_sum": "",
+      "validator_errors": 0,
+      "validator_warnings": 1,
+      "textures": 1,
+      "skins": 1,
+      "animations": 1,
+      "sparse_accessors": 2,
+      "morph_targets": 1,
+      "alpha": "BLEND",
+      "file_sha256": "8344a79d4c28b5d4a9583469739e26c6635a1057ab62ef0a74d42360be327499"
+    },
+    {
+      "file": "morph-dense.glb",
+      "loader": "REJECT",
+      "reason": "Instancing and morphing are outside the preview contract",
+      "triangles": "",
+      "joints": "",
+      "skin_vertices": "",
+      "motion_joints": "",
+      "max_motion_m": "",
+      "color_sum": "",
+      "validator_errors": 0,
+      "validator_warnings": 0,
+      "textures": 0,
+      "skins": 0,
+      "animations": 0,
+      "sparse_accessors": 0,
+      "morph_targets": 1,
+      "alpha": "OPAQUE",
+      "file_sha256": "761728c532f88feb65ad1cfc9177d7c1e5bc96bf2aebbb528e0438f446320f9e"
+    },
+    {
+      "file": "morph.glb",
+      "loader": "REJECT",
+      "reason": "Invalid GLB structure or accessor range",
+      "triangles": "",
+      "joints": "",
+      "skin_vertices": "",
+      "motion_joints": "",
+      "max_motion_m": "",
+      "color_sum": "",
+      "validator_errors": 0,
+      "validator_warnings": 0,
+      "textures": 0,
+      "skins": 0,
+      "animations": 0,
+      "sparse_accessors": 2,
+      "morph_targets": 1,
+      "alpha": "OPAQUE",
+      "file_sha256": "43a0937c767ff0d95adbc5355b57317bfe508d37c6266872ae3bc126200527be"
+    },
+    {
+      "file": "pbr-factors.glb",
+      "loader": "ACCEPT",
+      "reason": "",
+      "triangles": 36,
+      "joints": 0,
+      "skin_vertices": 0,
+      "motion_joints": 0,
+      "max_motion_m": 0.0,
+      "color_sum": 294127020,
+      "validator_errors": 0,
+      "validator_warnings": 0,
+      "textures": 0,
+      "skins": 0,
+      "animations": 0,
+      "sparse_accessors": 0,
+      "morph_targets": 0,
+      "alpha": "OPAQUE",
+      "file_sha256": "b020b8566ed90d1be401639e72ba20216c0eabca5142bdc9035adbb7c57e1bd4"
+    },
+    {
+      "file": "plain.glb",
+      "loader": "ACCEPT",
+      "reason": "",
+      "triangles": 36,
+      "joints": 0,
+      "skin_vertices": 0,
+      "motion_joints": 0,
+      "max_motion_m": 0.0,
+      "color_sum": 294127020,
+      "validator_errors": 0,
+      "validator_warnings": 0,
+      "textures": 0,
+      "skins": 0,
+      "animations": 0,
+      "sparse_accessors": 0,
+      "morph_targets": 0,
+      "alpha": "OPAQUE",
+      "file_sha256": "880d4f78f396c8c57c76c3558607db6d031844977e281c58c700b443ca0e4e74"
+    },
+    {
+      "file": "skin-root.glb",
+      "loader": "ACCEPT",
+      "reason": "",
+      "triangles": 36,
+      "joints": 2,
+      "skin_vertices": 72,
+      "motion_joints": 2,
+      "max_motion_m": 0.183468,
+      "color_sum": 294127020,
+      "validator_errors": 0,
+      "validator_warnings": 0,
+      "textures": 0,
+      "skins": 1,
+      "animations": 0,
+      "sparse_accessors": 0,
+      "morph_targets": 0,
+      "alpha": "OPAQUE",
+      "file_sha256": "72d66df5fa6f26ce28e06556bea4c879f97aa9ebaa466628846d5f7c8ff3fc2c"
+    },
+    {
+      "file": "skin.glb",
+      "loader": "ACCEPT",
+      "reason": "",
+      "triangles": 36,
+      "joints": 2,
+      "skin_vertices": 72,
+      "motion_joints": 2,
+      "max_motion_m": 0.183468,
+      "color_sum": 294127020,
+      "validator_errors": 0,
+      "validator_warnings": 1,
+      "textures": 0,
+      "skins": 1,
+      "animations": 0,
+      "sparse_accessors": 0,
+      "morph_targets": 0,
+      "alpha": "OPAQUE",
+      "file_sha256": "cae4e6b8c372a6486655b3218421d9dfb6902491b4dae57ba9fec7dd42f50474"
+    },
+    {
+      "file": "texture.glb",
+      "loader": "REJECT",
+      "reason": "Unsupported GLB: require embedded vertices and opaque untextured meshes; no clips or required extensions",
+      "triangles": "",
+      "joints": "",
+      "skin_vertices": "",
+      "motion_joints": "",
+      "max_motion_m": "",
+      "color_sum": "",
+      "validator_errors": 0,
+      "validator_warnings": 0,
+      "textures": 1,
+      "skins": 0,
+      "animations": 0,
+      "sparse_accessors": 0,
+      "morph_targets": 0,
+      "alpha": "OPAQUE",
+      "file_sha256": "aa553b0c93b3d7631771fd2d94161405e34f5d3e7afb56deb02a35c0e33c11c8"
+    }
+  ]
+}
