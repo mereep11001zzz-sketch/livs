@@ -152,7 +152,12 @@ Kind intersect(const Tri& a,const Tri& b,int shared) {
     line=line*(1/std::sqrt(sq(line)));
     double w=ac.along(a,a.p[0],line).width(bc.along(b,a.p[0],line));
     if (w < -eps || (shared && w <= eps)) return NONE;
-    return w > eps && ac.spans() && bc.spans() ? CROSS : TOUCH;
+    if (w > eps && ac.spans() && bc.spans()) return CROSS;
+    // At grazing angles, treating nearly on-plane vertices as endpoints can
+    // extend the projected cut. A separating axis still proves a gap. Pass
+    // shared=0 so this filter removes only strictly separated projections.
+    if (planar(a,b,n,0)==NONE || planar(a,b,m,0)==NONE) return NONE;
+    return TOUCH;
 }
 
 struct Node : Box {

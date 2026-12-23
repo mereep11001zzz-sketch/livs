@@ -140,6 +140,16 @@ def unit_tests(d, stress):
         contact("edge with asymmetric plane tolerances", (1,0,3), None,
                 p[:3]+[(0,-.1,9.95e-8)])
         contact("overlapping boxes separated triangles", (9,13,11), None)
+        # Nearly level faces. Plane residuals straddle eps, but the first
+        # pair is separated by x+y<=1 and x+y>=3 despite overlapping boxes.
+        ramp=[(0.,1.,0.),(1.,0.,0.),(0.,0.,4e-8)]
+        flat=[(1.,2.,0.),(2.,2.,0.),(2.,1.,0.)]
+        contact("level separated diagonal", (3,4,5), None, ramp+flat)
+        contact("level separated reversed", (3,4,5), None, flat+ramp)
+        contact("level actual point contact", (3,4,5), "touch", ramp+[(.5,.5,0.)]+flat[1:])
+        contact("level actual edge contact", (3,4,5), "touch", ramp+ramp[:2]+[flat[1]])
+        contact("shallow transverse crossing", (3,4,5), "cross",
+                [(0,0,-1e-6),(2,0,1e-6),(0,2,1e-6),(.2,.3,0),(1.5,.4,0),(.1,1.8,0)])
         a=mesh(p[:3], [(0,1,2)])
         b=mesh([p[k] for k in (6,7,13)], [(0,1,2)])
         check("different meshes same index labels", a.inspect(b)["cross"]["pairs"]==1)
