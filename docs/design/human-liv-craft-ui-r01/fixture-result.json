@@ -1,0 +1,161 @@
+{
+  "scope": "artificial design-preview and transaction fixture; no physical, traction, texture, actual treatment, skill variability or runtime tested",
+  "checks": [
+    {
+      "id": "CR01_preview_only",
+      "pass": true
+    },
+    {
+      "id": "CR02_seam",
+      "pass": true
+    },
+    {
+      "id": "CR03_invalid_seam",
+      "pass": true
+    },
+    {
+      "id": "CR_material",
+      "pass": true
+    },
+    {
+      "id": "CR_equipment",
+      "pass": true
+    },
+    {
+      "id": "CR_skill",
+      "pass": true
+    },
+    {
+      "id": "CR07_produced",
+      "pass": true
+    },
+    {
+      "id": "CR08_idempotence",
+      "pass": true
+    },
+    {
+      "id": "CR09_world_stale",
+      "pass": true
+    },
+    {
+      "id": "CR10_recipe_stale",
+      "pass": true
+    },
+    {
+      "id": "CR11_share_design_only",
+      "pass": true
+    },
+    {
+      "id": "CR12_import_needs_material",
+      "pass": true
+    },
+    {
+      "id": "CR13_new_product",
+      "pass": true
+    },
+    {
+      "id": "CR14_hair_draft",
+      "pass": true
+    },
+    {
+      "id": "CR15_cut_segments",
+      "pass": true
+    },
+    {
+      "id": "CR16_no_growth_by_cut",
+      "pass": true
+    },
+    {
+      "id": "CR17_negative",
+      "pass": true
+    },
+    {
+      "id": "CR18_invalid_region",
+      "pass": true
+    },
+    {
+      "id": "CR19_hair_rev",
+      "pass": true
+    },
+    {
+      "id": "CR20_hair_equipment",
+      "pass": true
+    },
+    {
+      "id": "CR21_hair_actual",
+      "pass": true
+    },
+    {
+      "id": "CR22_other_zone",
+      "pass": true
+    },
+    {
+      "id": "CR23_natural_traits",
+      "pass": true
+    },
+    {
+      "id": "CR24_hair_duplicate",
+      "pass": true
+    },
+    {
+      "id": "CR25_hair_stale",
+      "pass": true
+    },
+    {
+      "id": "CR26_roundtrip",
+      "pass": true
+    },
+    {
+      "id": "CR27_negative_resource",
+      "pass": true
+    },
+    {
+      "id": "CR28_negative_seam",
+      "pass": true
+    },
+    {
+      "id": "CR29_export_allowlist",
+      "pass": true
+    },
+    {
+      "id": "CR30_tampered_preview",
+      "pass": true
+    }
+  ],
+  "passed": 30,
+  "total": 30,
+  "hair_preview": {
+    "region": "front",
+    "base_rev": 3,
+    "target_mm": 65,
+    "segments": [
+      {
+        "length": 20,
+        "color": "natural"
+      },
+      {
+        "length": 45,
+        "color": "treated"
+      }
+    ],
+    "preview_only": true
+  },
+  "garment_preview": {
+    "design_id": "D01",
+    "design_rev": 2,
+    "seam_match": true,
+    "material": "cloth",
+    "needs": 2,
+    "equipment": "sew",
+    "skill": 2,
+    "preview_only": true
+  },
+  "actual_product": {
+    "status": "produced",
+    "id": "world-A:craft-1"
+  },
+  "recreated": {
+    "status": "produced",
+    "id": "world-B:craft-B"
+  }
+}

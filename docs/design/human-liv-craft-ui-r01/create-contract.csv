@@ -1,0 +1,15 @@
+ID,record,authority,data,verification
+CRD01,Design,creator,design_id revision kind parameters units component_ids dependencies,版と編集原本・形状機能・自由編集
+CRD02,Preview,UI projection,target_id design_rev subject_rev proposed_shape predicted_state confidence,未実行・実結果と区別
+CRD03,HairState,individual body,hair_id follicle_id strand_generation natural_color_curve_mm density regions,根・個体・自然特性を維持
+CRD04,HairTreatment,individual body,region segment_start_end type color_base natural_curve processed_curve timestamp,施術区間と成長に関する保存
+CRD05,GarmentPattern,design,pattern_id part_ids seam_edge_ids directions lengths grain allowances closures,対応辺の成立／縫い代と完成寸法を区別
+CRD06,Material,world catalog,material_id revision density thickness bend stretch hue print response,素材・形状・機能を区別
+CRD07,Product,world ledger,item_id design_id revision owner_world body_fit layer location,設計図と実物の別ID
+CRD08,ItemCondition,world ledger,item_id dirt wet wear damage care repair time,着用/手入れで変化・同じID
+CRD09,AppearanceLayer,individual body,individual_id layer_type surface_location geometry color duration attachment_id,化粧・爪・模様・装身具／身体と分離
+CRD10,Feasibility,world/body/skill,actor target design_rev current_rev materials equipment skill time constraints,recheck／不成立理由・物理量
+CRD11,CraftIntent,player or autonomous,actor purpose delegated_or_direct target expected_rev planned_action,直接と委任は同じ身体条件
+CRD12,Outcome,world/body ledger,event_id actual_state change resource time failure partial_effects,実行結果・中断・重複拒否
+CRD13,SharePackage,design data,design_id version allowed_design_fields origin rights compatibility,設計のみ共有・不正データ拒否
+CRD14,LearningCulture,individual/society,actor idea skill experience learned_from design_ver transfer route,自律創作と流行・伝達の記録
