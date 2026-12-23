@@ -1,0 +1,20 @@
+ID,データ,分離する内容,必要入力
+SC01,個体・世帯,個体の同一性と世帯の所属,actor_id household_id world_id valid_from
+SC02,所有,個人資産と共同資産,asset_id owner_id ownership_share source_event
+SC03,財布・口座,残高と権限,account_id owner currency balance version
+SC04,共同合意,家計方式・負担・権限,proposal version parties consent effective_tick
+SC05,取引,申請・結果・両側記録,event_id actor src dst amount currency rev tick status
+SC06,認識,実際の資産と本人の把握,observed_balance confidence history visibility
+SC07,雇用,職種・実能力・資格・契約,job_role employer qualification contract_id
+SC08,勤務,予定と実際の行動・成果,scheduled_hours actual_hours output event fatigue
+SC09,報酬,収入予定と支払履歴,contract_id obligation payment_event due tick
+SC10,負債・期日,借入と返済と資産,obligation_id principal schedule status
+SC11,住居,所有・賃貸・居住・費用,housing_id occupant owner rental_contract
+SC12,教育,知識技能資格と学習機会,education_record institution outcome
+SC13,支援,本人の意思・能力・代理権,recipient provider consent authority
+SC14,組織,所属・役割・行動・規則,org_id role policy valid_period
+SC15,評判,本人認識・集団評価・実際の事実,scope source belief confidence tick
+SC16,関係の変化,世帯所属と個人/共同財産変更,transition event prior_state settlement
+SC17,保存,世界内履歴と保存時点,world_id durable_id version tick snapshot
+SC18,管理,運営権限と個体の社会的権限,admin_id scope audit_event
+SC19,取引UI,表示許可・結果・拒否理由,viewer_id screen account_fields receipt

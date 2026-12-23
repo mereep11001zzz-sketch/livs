@@ -1,0 +1,41 @@
+test,expected,actual,passed
+initial_private_wallets,"('1000', '800', '0')","('1000', '800', '0')",True
+deposit-a,applied,applied,True
+deposit-b,applied,applied,True
+unapproved-partner-wallet,no_permission,no_permission,True
+nonmember,no_permission,no_permission,True
+over_initial_limit,over_limit,over_limit,True
+nonmember_cannot_consent,no_permission,no_permission,True
+a_sign,signed,signed,True
+one_signature_not_enough,await_consent,await_consent,True
+b_sign,signed,signed,True
+two_signatures_apply,applied,applied,True
+agreement_revision,1,1,True
+old_agreement_rejected,stale,stale,True
+stale-request,stale,stale,True
+shared-food,applied,applied,True
+shared-food,duplicate,duplicate,True
+shared-food,event_conflict,event_conflict,True
+personal-purchase,applied,applied,True
+earned-wage,applied,applied,True
+amount-invalid,invalid,invalid,True
+world-jump,world_or_account,world_or_account,True
+new-life-no-claim,no_permission,no_permission,True
+insufficient,insufficient,insufficient,True
+joint_before_race,340,340,True
+simultaneous_transactions,"['applied', 'insufficient']","['applied', 'insufficient']",True
+joint_after_race,140,140,True
+process_terminated_before_commit,71,71,True
+interrupted_transfer_rolled_back,"[('a-wallet', 1150, 0, 0), ('b-wallet', 500, 0, 0), ('joint', 140, 1, 0), ('new-wallet', 0, 0, 0), ('remote-wallet', 900, 0, 0), ('shop', 3460, 0, 0), ('work', 4550, 0, 0)]","[('a-wallet', 1150, 0, 0), ('b-wallet', 500, 0, 0), ('joint', 140, 1, 0), ('new-wallet', 0, 0, 0), ('remote-wallet', 900, 0, 0), ('shop', 3460, 0, 0), ('work', 4550, 0, 0)]",True
+no_partial_event,0,0,True
+balanced_and_integrity,True,True,True
+separation-pending,frozen,frozen,True
+private_a_unchanged_by_freeze,1150,1150,True
+private_b_unchanged_by_freeze,500,500,True
+final_invariant,True,True,True
+a_sees_only_own_and_joint,"['a-wallet', 'joint']","['a-wallet', 'joint']",True
+b_sees_only_own_and_joint,"['b-wallet', 'joint']","['b-wallet', 'joint']",True
+new_life_only_new_wallet,['new-wallet'],['new-wallet'],True
+remote_world_only_remote_wallet,['remote-wallet'],['remote-wallet'],True
+backup_logical_equal,matching table dump,matching table dump,True
+backup_integrity,True,True,True
