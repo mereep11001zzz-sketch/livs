@@ -1,0 +1,21 @@
+ID,データ,分離,入力
+MK01,地域,地理と市場の範囲,region_id currency_id market_id
+MK02,商品,設計と実物・品質,product_id instance_id quality inventory
+MK03,原価,材料設備人員と販売額,cost_breakdown currency unit
+MK04,供給,在庫と予定生産/輸送,stock reserve arrival_tick
+MK05,需要,世界需要と本人用途,need_id actor quantity value
+MK06,競合,提示と本人が知る候補,offer_id seller visible_source
+MK07,価格提示,提示と成立,quote_id amount currency rev expires
+MK08,選択,本人の目的/予算/情報,actor_id budget preference alternatives
+MK09,売買,合意と支払/引渡し,trade_id consent price payment delivery
+MK10,資産,個人共同事業・通貨別残高,owner asset_id currency amount
+MK11,通貨,地域の発行/最小単位,currency_id issuer smallest_unit
+MK12,レート,市場状態と提示版,rate_id pair numerator denominator tick rev
+MK13,両替,合意と実際の受渡し,exchange_id from_currency to_currency amount fee rounded
+MK14,現金,額面・物体ID・位置,coin_id value currency owner location
+MK15,預金,資金と口座を操作する権限,account_id currency owner balance
+MK16,カード電子決済,媒体と契約/権限,instrument_id account_ref authority active
+MK17,利用条件,店舗対応・通信と権限,merchant_id method accepted network_state
+MK18,失敗,支払い拒否・取消・再送,request_id reason outcome executed
+MK19,認識,実際の価格と本人の知識,source quote_known_at confidence
+MK20,保存,状態・履歴・再開,world_id snapshot schema event_id
