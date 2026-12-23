@@ -77,5 +77,31 @@ def abduct(V,Q,T):
     hood=free*B(u-194.,z-1358.,74.,96.)
     P[m,0]-=np.sign(x)*(7.6*pit+1.7*hood)
     P[m,1]-= np.tanh((y+18.)/46.)*(7.8*pit+5.55*hood)
-    P[m,2]+=17.4*pit
+    P[m,2]+=20.2*pit
+    return fair_abduction(P,Q,T)
+
+def fair_abduction(P,Q,T,steps=53):
+    """腋の折り返しと三角筋の上端に局所で連続な接線を与える。"""
+    u,z=np.abs(P[:,0]),P[:,2]
+    band=(u>102.)&(u<314.)&(z>1155.)&(z<1505.)
+    p=P[band]
+    x,y,z=p.T
+    u=np.abs(x)
+    # 胴と腕で向かい合う頂点が近くても、辺を共有する経路だけで補正する。
+    index=np.full(len(P),-1,int)
+    index[band]=np.arange(len(p))
+    a = np.concatenate((Q.ravel(), T.ravel()))
+    b = np.concatenate((np.roll(Q,1,axis=1).ravel(), np.roll(T,1,axis=1).ravel()))
+    valid=band[a]&band[b]
+    i,j=index[a[valid]],index[b[valid]]
+    scale=1./np.maximum(np.linalg.norm(p[i]-p[j],axis=1),.5)
+    hood=B(u-175.,z-1455.,49.,43.)
+    pit=B(u-201., z-1262.,39.,36.)
+    edge=ease(u,110.,138.)*ease(u,302.,268.)*ease(z,1165.,1206.)*ease(z,1495.,1467.)
+    strength=.73*edge*(pit+.83*hood)
+    weights=coo_matrix((scale,(i,j)),shape=(len(p),len(p))).tocsr()
+    inv=1./np.maximum(weights.sum(axis=1).A1,.001)
+    for _ in range(steps):
+        p+=strength[:,None]*((weights@p)*inv[:,None]-p)
+    P[band]=p
     return P

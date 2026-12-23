@@ -140,7 +140,7 @@ def deliver(archive,destination):
         s.timeline_markers.new('Standing',frame=1)
         s.timeline_markers.new('A',frame=2)
         ob['role'] = 'Continuous adult M01 surface'
-        s['revision'] = 'DV01-M01-03'
+        s['revision'] = 'DV01-M01-04'
         s['source_art'] = 'c9d777bff939f41ff35353ca043510a573b4aaa0'
         s['authority'] = 'Design study only. No production approval.'
         s['axis'] = '+X anatomical right, +Y anterior, +Z superior'

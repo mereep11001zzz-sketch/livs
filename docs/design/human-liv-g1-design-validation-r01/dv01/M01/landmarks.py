@@ -53,7 +53,7 @@ def face_points(V):
     marks['nose_tip_projection']=tip[tip[:,1].argmax()].tolist()
     fixed = {
         'subnasal_projection': (-.1,120.2,1634.2),
-        'lip_contact_mid': (-.35,117.,1611.7),
+        'lip_contact_mid': (-.35,114.56,1613.64),
         'lower_lip_bottom': (-.45,115.,1602.4),
         'chin_tip': (-.7,93.,1558.),
     }
@@ -91,7 +91,7 @@ def write_json(V,path):
             for name,rows in table.items():
                 group[name+code] = [stance.placed(convert(u,v,w,side)) for u,v,w,*_ in rows[1:]]
     data = {
-        'person':'M01', 'revision':'DV01-M01-03', 'units':'mm',
+        'person':'M01', 'revision':'DV01-M01-04', 'units':'mm',
         'face':face, 'joints':joints, 'joints_A':arms,
         'extra': {'fingers':fingers,'toes':toes,
                   'abduction_deg':ABDUCTION_DEG,

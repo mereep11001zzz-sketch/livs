@@ -128,8 +128,8 @@ def digit(u,v,w,table,thumb=False,toe=False,mark=False):
     g = 1. + .08*G(p+3.,7.)*ease(-y,0.,5.)
     distal = table[-1][3]
     for level in s[1:-1]:
-        g += (.085 if thumb else .094)*G(t-level,5.15)*ease(y,0.,6.)
-        g -= .083*G(t-level-.6,1.81)*ease(-y,0.,6.)
+        g += (.087 if toe else .054)*B(x,t-level,distal,5.18)*ease(y,0.,6.)
+        g -= (.078 if toe else .055)*B(x,t-level-.6,distal,1.87)*ease(-y,0.,6.)
     radius = np.maximum(1.,height*g)
     length=.625 if toe else .792
     nail = ((np.abs(x)/(distal*.712))**2.65 + (np.abs(p+distal*.23)/(distal*length))**2.65)**(1./2.65)
@@ -137,15 +137,17 @@ def digit(u,v,w,table,thumb=False,toe=False,mark=False):
         return (.069*ease(nail,1.01,.86)-.064*G(nail-1.04,.15))*ease(y,.24*distal,.56*distal)
     n = (.89*ease(nail,1.0,.83) - .92*G(nail-1.,.144))*ease(y,0.,4.)
     for level in s[1:-1]:
+        if not toe and level==s[1]:
+            continue
         crease = t-level-.57+.024*sq(x)
-        n -= .58*G(crease,1.08)*ease(y,0.,5.)*G(x,distal*.88)
+        n -= (.58 if toe else .42)*G(crease,1.08)*ease(y,0.,5.)*G(x,distal*.88)
         if not toe:
-            n -= .42*G(crease+3.7,1.1)*ease(y,0.,5.)*G(x,distal*.78)
+            n -= .30*G(crease+3.7,1.1)*ease(y,0.,5.)*G(x,distal*.78)
             n += .48*G(crease-2.1,1.01)*ease(-y,0.,4.)*G(x,distal*.86)
     n -= height*.150*G(x,.65*distal)*ease(nail,1.22,.79)*ease(y,1.,5.)
     # 近位節の腹と関節の間を絞り、力を抜いたときの節ごとの曲がりを出す。
     for a,b in zip(s[1:-1],s[2:]):
-        width *= 1. - .042*G(t-(a+b)*.5,.25*(b-a))
+        width *= 1. - (.042 if toe else .031)*G(t-(a+b)*.5,.25*(b-a))
     if toe:
         # 趾腹の丸みと、爪床に向かう上側の扁平な面を違える。
         f = ease(p,-distal*1.4,-distal*.47)
@@ -234,9 +236,12 @@ def feet(x,y,z):
     u = (np.abs(x)-FOOT_X)*FC-y*FS
     w = (np.abs(x)-FOOT_X)*FS+y*FC
     v = z
-    wl = w + 16.2*ease(u,12.,53.)*ease(w,87.,161.)
+    # 中足骨頭から近位趾節へ、母趾と小趾側で異なる指股の深さをとる。
+    wl = w + 15.3*ease(u,12.,53.)*ease(w,87.,161.)
+    wl -= 4.6*B(u-2.,w-174.,31.,23.)
     center, width, top, sole = at(wl,FOOT)
-    sole += 18.3*G(w-49.,45.)*ease(-u,-13.,33.)
+    sole += 18.8*G(w-49.,45.)*ease(-u,-13.,33.)
+    sole += 4.65*B(u+8.5,w-50.,27.,36.) + 1.15*B(u-18.,w-43.,27.,32.)
     sole -= 1.45*G(w-38.,38.)*G(u-28.,14.)
     # 踵から拇趾球へ渡る内側の絞り、第一・第五中足骨頭の下の異なる張り。
     width -= 4.62*G(w-46.,41.)*ease(-u,0.,27.)

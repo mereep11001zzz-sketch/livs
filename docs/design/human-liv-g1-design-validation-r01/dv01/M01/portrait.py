@@ -108,6 +108,11 @@ LIP_CURVE = (
 def lips(x, z, side):
     u = np.abs(x)
     seam, up, down = at(u, LIP_CURVE)
+    # 中央の口裂を持ち上げる。上下の外縁、側方と口角の位置を保つ。
+    lift = 1.94*ease(u,25.7,.8)
+    seam += lift
+    up -= lift
+    down += lift
     h = z - seam - .31*side*ease(u, 3., 31.)
     # 上唇の弓・縁から口裂に巻き込む面と、下唇の広い厚みを別断面で彫る。
     t = h / np.maximum(3.1,np.where(h>=0.,up,down))
@@ -143,9 +148,9 @@ def eyebrow(x, z, side):
 
 LID = (
     (14., -9., -5.8),
-    (16.7, -6.25, -6.75),
-    (18.4, -3., -7.05),
-    (21.5, .35, -6.79),
+    (16.7, -6.10, -6.53),
+    (18.4, -3., -6.71),
+    (21.5, .35, -6.61),
     (25., 3.3, -6.47),
     (30., 5.34, -6.87),
     (36., 6.16, -7.15),
@@ -167,23 +172,26 @@ def orbital(x, z, side):
     dx, dz = x-ex, z-ez
     # 涙丘側は鼻根に沿って奥に収まる。目尻の側はこめかみの面に回り込む。
     q = EYE_X + dx*side / (1.094 - side*.022*ease(-dx*side,3.,19.))
+    q -= .54*side*G(q-16.3,5.4)
     top, bottom = at(q, LID)
     inner = np.maximum(16.4-q, q-55.6)
     upper = dz - top + .73*G(q-36.,17.) + .28*G(q-26.,8.)
-    lower = bottom - dz - .79*G(q-37.,9.6) + .12*G(q-23.,5.)
+    lower = bottom - dz - .79*G(q-37.,9.6) + .12*G(q-23.,5.) - .38*G(q-16.3,3.4)
 
-    aperture = softmax(softmax(upper, lower, .67), inner, .70)
+    # 眉根側で上瞼の溝を弱め、内眼角まで深い刻みが回り込むのを防ぐ。
+    medial = ease(q,29.5,16.0)
+    aperture = softmax(softmax(upper, lower, .67+.88*medial), inner, .70+.62*medial)
     r = 1. - sq(dx/EYE_R[0]) - sq(dz/EYE_R[2])
     front = ey - EYE_SHEAR*(ax-EYE_X) + EYE_R[1] * np.sqrt(.5*(r + np.sqrt(r*r+.013)))
     # 眼球を包む上下のまぶたと睫毛側の縁。開口近傍を眼球前面に沿わせる。
     choose = ease(dz-.5*(top + bottom), -1.2, 1.2)
-    roll = 2.06 + choose * 1.38
-    roll += (.38 + .61*choose) * G(aperture-.8, 1.09)
-    roll += 1.57 * G(aperture-2.2, 1.82)*choose
-    roll += 1.87 * G(aperture-3.06, 3.38)*(1.-choose)
-    roll -= (2.93*choose+.04) * G(aperture-4.45, 1.14)
-    roll += 3.16 * B(ax-15., dz+8., 6.85, 6.25)
-    roll += 1.75 * B(ax-12., dz+5., 4.8, 11.)
+    roll = 2.06 + choose * 1.38*(1.-.60*medial)
+    roll += (.38 + .61*choose)*(1.-.65*medial) * G(aperture-.8, 1.09)
+    roll += 1.57 * G(aperture-2.2, 1.82)*choose*(1.-.77*medial)
+    roll += 1.87 * G(aperture-3.06, 3.38)*(1.-choose)*(1.-.24*medial)
+    roll -= (2.93*choose+.04)*(1.-.88*medial) * G(aperture-4.45, 1.14)
+    roll += 3.25 * B(ax-15., dz+7., 6.85, 7.65)
+    roll += 2.25 * B(ax-12., dz+5., 6.05, 10.3)
     goal = front + roll
     blend = ease(aperture, 10.35, 1.54) * ease(inner, 7.35, -.21)
     # 内眼角の下方から頬へ渡る浅い境界。
@@ -192,7 +200,7 @@ def orbital(x, z, side):
     fold = 2.36 * B(ax-32.4, curve, 19.6, 3.42)
     fold += 2.77 * B(ax-16.7, dz+11.64, 7.3, 3.71)
     fold -= .62 * B(ax-23., dz+12.45+.56*(ax-25.), 10.5, 2.42)
-    fold -= .98 * B(ax-39., aperture-4.1, 18., .87) * choose
+    fold -= .98 * B(ax-39., aperture-4.1, 18., .87) * choose*(1.-medial)
     return goal, blend, aperture, fold
 
 
@@ -208,8 +216,9 @@ def orbital_cut(x, y, z, side, aperture):
 
 # 鼻根から下端へ幅・前後を別々に設計。鼻翼は稜線の両側から回る。
 DORSUM = (
-    (1633.1,0., 1.2,101.5,93.), (1635.,0., 4.85,108.,92.),
-    (1637.,0., 6.0,113.2, 89.), (1640.,0., 7.45,117.1, 88.),
+    (1623.,0., 4.4, 89.1,86.), (1627.6,0., 4.4, 94.4,87.),
+    (1630.,0., 4.6, 97.8,88.), (1632.5,0., 4.9,102.1,88.),
+    (1634.,0., 5.4,105.8,88.), (1637.,0., 6.32,113.1, 88.), (1640.,0., 7.45,117.1, 88.),
     (1644.,0., 10.5,121.4, 86.), (1648.,0.,12.6,123.4, 85.),
     (1652.,0.,12.35,123.0, 84.), (1657.,0.,11.1,119.1, 83.),
     (1664.,0.,10.0,113.4, 81.), (1675.,0., 9.2,107.3, 80.),
@@ -228,16 +237,19 @@ def nose(d, x, y, z, side):
     p=ax-12.55 + 1.98*ease(h,-2.,11.) + .032*sq(h)*ease(h,-1.,10.)
     w=7.76-1.03*ease(h,2.,12.)
     q=(y-102.45+.29*h+.019*sq(h))/13.45
-    r=(h-.105*(y-102.15))/(7.86+3.18*ease(h,-2.,7.))
+    r=(h-(.105+.28*ease(h,1.,-6.))*(y-102.35))/(7.68+3.36*ease(h,-2.,7.))
     wing=(np.sqrt(sq(p/w)+sq(q)+sq(r))-1.)*8.7
     n=softmin(n,wing,5.25+2.95*ease(z,1648.,1662.))
-    d=softmin(d,n,4.15+5.2*ease(z,1648.,1672.)+5.*ease(z,1682.,1706.)+4.25*G(ax,7.)*G(z-1636.,8.))
+    # 鼻柱の下端は人中の奥に収め、鼻翼下面の折り返しを深さ方向へ分散する。
+    rjoin=4.15+5.2*ease(z,1648.,1672.)+5.*ease(z,1682.,1706.)
+    rjoin+=1.65*B(ax,z-1636.,7.,7.5)+4.65*B(ax-11.2,z-1640.2,8.5,5.35)
+    d=softmin(d,n,rjoin)
     # 鼻孔の入り口は斜め下方、最奥は短い盲端。
-    u=ax-10.92 + .10*(zz-1643.36) + .09*(y-110.8)
+    u=ax-10.83 + .10*(zz-1643.36) + .09*(y-110.8)
     v=.80*(zz-1643.36)+.60*(y-110.8)-.068*u+.043*sq(u)
     a=-.60*(zz-1643.36)+.80*(y-110.8)
-    hole=(np.sqrt(sq(u/4.21)+sq(v/1.79)+sq((a+1.13)/6.52))-1.)*3.6
-    return softmax(d,-hole,1.5)
+    hole=(np.sqrt(sq(u/4.26)+sq(v/1.72)+sq((a+1.13)/6.52))-1.)*3.6
+    return softmax(d,-hole,1.76)
 
 
 # 耳は頭部横に傾く局所面を一体で成形する。上下・前後の外耳輪幅は独立。
