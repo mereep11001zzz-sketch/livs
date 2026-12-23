@@ -1,0 +1,290 @@
+{
+  "initial": {
+    "world_min": 0,
+    "motion_s": 0,
+    "participants": 2,
+    "actors": {
+      "A": {
+        "force_n": 100,
+        "grip_mm": 100,
+        "fatigue": 0,
+        "caution": 0,
+        "knowledge": {},
+        "memory": []
+      },
+      "B": {
+        "force_n": 40,
+        "grip_mm": 100,
+        "fatigue": 0,
+        "caution": 0,
+        "knowledge": {},
+        "memory": []
+      },
+      "C": {
+        "force_n": 100,
+        "grip_mm": 100,
+        "fatigue": 0,
+        "caution": 1,
+        "knowledge": {},
+        "memory": []
+      }
+    },
+    "objects": {
+      "box": {
+        "mass_kg": 8,
+        "grip_mm": 70,
+        "rolling_n": 20,
+        "location": "floor",
+        "visible_to": [
+          "A",
+          "B",
+          "C"
+        ]
+      },
+      "unseen-vase": {
+        "mass_kg": 8,
+        "grip_mm": 70,
+        "rolling_n": 20,
+        "location": "floor",
+        "visible_to": [
+          "A",
+          "B",
+          "C"
+        ]
+      },
+      "concealed": {
+        "mass_kg": 3,
+        "grip_mm": 55,
+        "rolling_n": 10,
+        "location": "closet",
+        "visible_to": []
+      }
+    },
+    "actions": {},
+    "cart_lock": null,
+    "object_locks": {},
+    "alerts": []
+  },
+  "state": {
+    "world_min": 3,
+    "motion_s": 15,
+    "participants": 2,
+    "actors": {
+      "A": {
+        "force_n": 100,
+        "grip_mm": 100,
+        "fatigue": 12,
+        "caution": 0,
+        "knowledge": {
+          "box": {
+            "mass_kg": 8,
+            "grip_mm": 70,
+            "rolling_n": 20,
+            "location": "floor"
+          },
+          "unseen-vase": {
+            "mass_kg": 8,
+            "grip_mm": 70,
+            "rolling_n": 20,
+            "location": "floor"
+          }
+        },
+        "memory": [
+          {
+            "event": "observed",
+            "object": "box"
+          },
+          {
+            "event": "observed",
+            "object": "unseen-vase"
+          },
+          {
+            "event": "completed",
+            "object": "box",
+            "destination": "shelf"
+          }
+        ]
+      },
+      "B": {
+        "force_n": 40,
+        "grip_mm": 100,
+        "fatigue": 0,
+        "caution": 0,
+        "knowledge": {
+          "box": {
+            "mass_kg": 8,
+            "grip_mm": 70,
+            "rolling_n": 20,
+            "location": "floor"
+          }
+        },
+        "memory": [
+          {
+            "event": "observed",
+            "object": "box"
+          }
+        ]
+      },
+      "C": {
+        "force_n": 100,
+        "grip_mm": 100,
+        "fatigue": 0,
+        "caution": 1,
+        "knowledge": {
+          "box": {
+            "mass_kg": 8,
+            "grip_mm": 70,
+            "rolling_n": 20,
+            "location": "floor"
+          }
+        },
+        "memory": [
+          {
+            "event": "observed",
+            "object": "box"
+          }
+        ]
+      }
+    },
+    "objects": {
+      "box": {
+        "mass_kg": 8,
+        "grip_mm": 70,
+        "rolling_n": 20,
+        "location": "shelf",
+        "visible_to": [
+          "A",
+          "B",
+          "C"
+        ]
+      },
+      "unseen-vase": {
+        "mass_kg": 8,
+        "grip_mm": 70,
+        "rolling_n": 20,
+        "location": "floor",
+        "visible_to": [
+          "A",
+          "B",
+          "C"
+        ]
+      },
+      "concealed": {
+        "mass_kg": 3,
+        "grip_mm": 55,
+        "rolling_n": 10,
+        "location": "closet",
+        "visible_to": []
+      }
+    },
+    "actions": {},
+    "cart_lock": null,
+    "object_locks": {},
+    "alerts": []
+  },
+  "log": [
+    {
+      "id": "e1",
+      "seq": 1,
+      "intent": {
+        "kind": "observe",
+        "actor": "A",
+        "object": "box"
+      },
+      "after": "cc97ba212e956ac2d814fe1f6b4ca5d539dab8e66067447fe2eb7e02cf19639d"
+    },
+    {
+      "id": "e2",
+      "seq": 2,
+      "intent": {
+        "kind": "observe",
+        "actor": "B",
+        "object": "box"
+      },
+      "after": "5d65bd72378155f621b0d6ab3fbebfea11328153ecf236399341ccfb90a813d6"
+    },
+    {
+      "id": "e3",
+      "seq": 3,
+      "intent": {
+        "kind": "observe",
+        "actor": "C",
+        "object": "box"
+      },
+      "after": "d198498b51b9a9c17a33383fbd9ee19f7c8f7506b9df65b20e1450f297608c3e"
+    },
+    {
+      "id": "e4",
+      "seq": 4,
+      "intent": {
+        "kind": "observe",
+        "actor": "A",
+        "object": "unseen-vase"
+      },
+      "after": "096cc288eb2b10c36fce98c810d1b4c3cf37bcb443bc9e52679c3e1e49253905"
+    },
+    {
+      "id": "e5",
+      "seq": 5,
+      "intent": {
+        "kind": "begin",
+        "actor": "A",
+        "action": "carry",
+        "object": "box",
+        "id_action": "act",
+        "mode": "direct",
+        "destination": "shelf"
+      },
+      "after": "d8c9107913c63977e55acdcdf05c930009c09fb2de2cc47858cee273bd564630"
+    },
+    {
+      "id": "e6",
+      "seq": 6,
+      "intent": {
+        "kind": "begin",
+        "actor": "A",
+        "action": "talk",
+        "object": "box",
+        "id_action": "t",
+        "mode": "direct",
+        "destination": "shelf"
+      },
+      "after": "402a2702f71ce2b925363814bee15f5d2babfcd8d604fc29ac2ab900ce855a72"
+    },
+    {
+      "id": "e7",
+      "seq": 7,
+      "intent": {
+        "kind": "tick"
+      },
+      "after": "a2b0d42acdd7301f6fae9b5a534e0a1e012d7bf3fdeb4a323302a106df38654a"
+    },
+    {
+      "id": "e8",
+      "seq": 8,
+      "intent": {
+        "kind": "tick"
+      },
+      "after": "b010c30b12eb1ea59388d3cc026dcaf7fdc8d2558c1e56f8d7c140ad8153ae4a"
+    },
+    {
+      "id": "e9",
+      "seq": 9,
+      "intent": {
+        "kind": "tick"
+      },
+      "after": "dfd507ffdd8bb7b0a28a17fd9aadc51040c85835e95552bf9b4dc6c358bb55fd"
+    }
+  ],
+  "seen": {
+    "e1": "2ec5857106752b35a4bf6338c4e9b8cf201617e6a9118be334a14cba4fc305c8",
+    "e2": "2021c29998b46c978f27dfb6819c42e7fe5e3eaf20ca99a84506d711ffcc9ecf",
+    "e3": "a67ab575efe18360bf51100e57710fb33f18aa244727e461612db690fec0f1c1",
+    "e4": "2e3002af2fd5682a1a0398a6955e55eaf6ba50a37230bb40ce28348367b98bb1",
+    "e5": "0e8f6d5209e2b9c8f285b9ed0346cb7f9edb6d96b77c9a3547bfa416f1ed61e3",
+    "e6": "34e1ea39c7170560242083516c27f4e9db4f425f50dc4e03f1d8d9db4af1dd57",
+    "e7": "470af1d54e014c8e75a4fa9f735343db3febc1daf5388e3ccdbf72733b06ced1",
+    "e8": "470af1d54e014c8e75a4fa9f735343db3febc1daf5388e3ccdbf72733b06ced1",
+    "e9": "470af1d54e014c8e75a4fa9f735343db3febc1daf5388e3ccdbf72733b06ced1"
+  }
+}

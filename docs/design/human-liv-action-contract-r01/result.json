@@ -1,0 +1,299 @@
+{
+  "scope": "Artificial action ledger; not LIVS game or AI performance",
+  "pass": 31,
+  "total": 31,
+  "checks": [
+    {
+      "id": "AC01",
+      "pass": true,
+      "evidence": "same object, body difference and preference difference"
+    },
+    {
+      "id": "AC02",
+      "pass": true,
+      "evidence": "unknown identity requires observation"
+    },
+    {
+      "id": "AC03",
+      "pass": true,
+      "evidence": "new object with same known affordances reuses same action"
+    },
+    {
+      "id": "AC04",
+      "pass": true,
+      "evidence": "no omniscient observation"
+    },
+    {
+      "id": "AC05",
+      "pass": true,
+      "evidence": "direct input cannot override physical constraint"
+    },
+    {
+      "id": "AC06",
+      "pass": true,
+      "evidence": "one object reserved at once"
+    },
+    {
+      "id": "AC07",
+      "pass": true,
+      "evidence": "same hand resource cannot be reserved"
+    },
+    {
+      "id": "AC08",
+      "pass": true,
+      "evidence": "excess attention blocks concurrency"
+    },
+    {
+      "id": "AC09",
+      "pass": true,
+      "evidence": "carry+talk compatible"
+    },
+    {
+      "id": "AC10",
+      "pass": true,
+      "evidence": "two actions advance world clock once"
+    },
+    {
+      "id": "AC11",
+      "pass": true,
+      "evidence": "no completion until required steps"
+    },
+    {
+      "id": "AC12",
+      "pass": true,
+      "evidence": "one object changes location and reservation releases"
+    },
+    {
+      "id": "AC13",
+      "pass": true,
+      "evidence": "other actor not given completed-event knowledge"
+    },
+    {
+      "id": "AC14",
+      "pass": true,
+      "evidence": "interruption retains work already spent and releases reservation"
+    },
+    {
+      "id": "AC15",
+      "pass": true,
+      "evidence": "same physical rules for direct/delegated"
+    },
+    {
+      "id": "AC16",
+      "pass": true,
+      "evidence": "stale knowledge can select infeasible plan"
+    },
+    {
+      "id": "AC17",
+      "pass": true,
+      "evidence": "actual state must reject stale plan"
+    },
+    {
+      "id": "AC18",
+      "pass": true,
+      "evidence": "observing leads to alternative plan"
+    },
+    {
+      "id": "AC19",
+      "pass": true,
+      "evidence": "shared cart cannot be used twice"
+    },
+    {
+      "id": "AC20",
+      "pass": true,
+      "evidence": "cart adapts to body; releases lock"
+    },
+    {
+      "id": "AC21",
+      "pass": true,
+      "evidence": "multiplayer skip requires all participants"
+    },
+    {
+      "id": "AC22",
+      "pass": true,
+      "evidence": "same ticks/skip aggregate state"
+    },
+    {
+      "id": "AC23",
+      "pass": true,
+      "evidence": "important event breaks skip before boundary"
+    },
+    {
+      "id": "AC24",
+      "pass": true,
+      "evidence": "world paused when nobody playing"
+    },
+    {
+      "id": "AC25",
+      "pass": true,
+      "evidence": "reopen/replay with active action and paused clock"
+    },
+    {
+      "id": "AC26",
+      "pass": true,
+      "evidence": "duplicate command ignored"
+    },
+    {
+      "id": "AC27",
+      "pass": true,
+      "evidence": "same ID with different intent rejected"
+    },
+    {
+      "id": "AC28",
+      "pass": true,
+      "evidence": "stale write rejected"
+    },
+    {
+      "id": "AC29",
+      "pass": true,
+      "evidence": "mid-action capacity failure preserves fatigue"
+    },
+    {
+      "id": "AC30",
+      "pass": true,
+      "evidence": "tampered snapshot fails replay reconciliation"
+    },
+    {
+      "id": "AC31",
+      "pass": true,
+      "evidence": "resume after pause completes once"
+    }
+  ],
+  "cases": [
+    {
+      "case": "A",
+      "force_n": 100,
+      "caution": 0,
+      "choice": "carry"
+    },
+    {
+      "case": "B",
+      "force_n": 40,
+      "caution": 0,
+      "choice": "cart"
+    },
+    {
+      "case": "C",
+      "force_n": 100,
+      "caution": 1,
+      "choice": "cart"
+    }
+  ],
+  "example_final_state": {
+    "world_min": 3,
+    "motion_s": 15,
+    "participants": 2,
+    "actors": {
+      "A": {
+        "force_n": 100,
+        "grip_mm": 100,
+        "fatigue": 12,
+        "caution": 0,
+        "knowledge": {
+          "box": {
+            "mass_kg": 8,
+            "grip_mm": 70,
+            "rolling_n": 20,
+            "location": "floor"
+          },
+          "unseen-vase": {
+            "mass_kg": 8,
+            "grip_mm": 70,
+            "rolling_n": 20,
+            "location": "floor"
+          }
+        },
+        "memory": [
+          {
+            "event": "observed",
+            "object": "box"
+          },
+          {
+            "event": "observed",
+            "object": "unseen-vase"
+          },
+          {
+            "event": "completed",
+            "object": "box",
+            "destination": "shelf"
+          }
+        ]
+      },
+      "B": {
+        "force_n": 40,
+        "grip_mm": 100,
+        "fatigue": 0,
+        "caution": 0,
+        "knowledge": {
+          "box": {
+            "mass_kg": 8,
+            "grip_mm": 70,
+            "rolling_n": 20,
+            "location": "floor"
+          }
+        },
+        "memory": [
+          {
+            "event": "observed",
+            "object": "box"
+          }
+        ]
+      },
+      "C": {
+        "force_n": 100,
+        "grip_mm": 100,
+        "fatigue": 0,
+        "caution": 1,
+        "knowledge": {
+          "box": {
+            "mass_kg": 8,
+            "grip_mm": 70,
+            "rolling_n": 20,
+            "location": "floor"
+          }
+        },
+        "memory": [
+          {
+            "event": "observed",
+            "object": "box"
+          }
+        ]
+      }
+    },
+    "objects": {
+      "box": {
+        "mass_kg": 8,
+        "grip_mm": 70,
+        "rolling_n": 20,
+        "location": "shelf",
+        "visible_to": [
+          "A",
+          "B",
+          "C"
+        ]
+      },
+      "unseen-vase": {
+        "mass_kg": 8,
+        "grip_mm": 70,
+        "rolling_n": 20,
+        "location": "floor",
+        "visible_to": [
+          "A",
+          "B",
+          "C"
+        ]
+      },
+      "concealed": {
+        "mass_kg": 3,
+        "grip_mm": 55,
+        "rolling_n": 10,
+        "location": "closet",
+        "visible_to": []
+      }
+    },
+    "actions": {},
+    "cart_lock": null,
+    "object_locks": {},
+    "alerts": []
+  }
+}

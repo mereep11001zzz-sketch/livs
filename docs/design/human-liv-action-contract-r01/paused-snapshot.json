@@ -1,0 +1,187 @@
+{
+  "initial": {
+    "world_min": 0,
+    "motion_s": 0,
+    "participants": 2,
+    "actors": {
+      "A": {
+        "force_n": 100,
+        "grip_mm": 100,
+        "fatigue": 0,
+        "caution": 0,
+        "knowledge": {},
+        "memory": []
+      },
+      "B": {
+        "force_n": 40,
+        "grip_mm": 100,
+        "fatigue": 0,
+        "caution": 0,
+        "knowledge": {},
+        "memory": []
+      },
+      "C": {
+        "force_n": 100,
+        "grip_mm": 100,
+        "fatigue": 0,
+        "caution": 1,
+        "knowledge": {},
+        "memory": []
+      }
+    },
+    "objects": {
+      "box": {
+        "mass_kg": 8,
+        "grip_mm": 70,
+        "rolling_n": 20,
+        "location": "floor",
+        "visible_to": [
+          "A",
+          "B",
+          "C"
+        ]
+      },
+      "unseen-vase": {
+        "mass_kg": 8,
+        "grip_mm": 70,
+        "rolling_n": 20,
+        "location": "floor",
+        "visible_to": [
+          "A",
+          "B",
+          "C"
+        ]
+      },
+      "concealed": {
+        "mass_kg": 3,
+        "grip_mm": 55,
+        "rolling_n": 10,
+        "location": "closet",
+        "visible_to": []
+      }
+    },
+    "actions": {},
+    "cart_lock": null,
+    "object_locks": {},
+    "alerts": []
+  },
+  "state": {
+    "world_min": 1,
+    "motion_s": 5,
+    "participants": 0,
+    "actors": {
+      "A": {
+        "force_n": 100,
+        "grip_mm": 100,
+        "fatigue": 4,
+        "caution": 0,
+        "knowledge": {},
+        "memory": []
+      },
+      "B": {
+        "force_n": 40,
+        "grip_mm": 100,
+        "fatigue": 0,
+        "caution": 0,
+        "knowledge": {},
+        "memory": []
+      },
+      "C": {
+        "force_n": 100,
+        "grip_mm": 100,
+        "fatigue": 0,
+        "caution": 1,
+        "knowledge": {},
+        "memory": []
+      }
+    },
+    "objects": {
+      "box": {
+        "mass_kg": 8,
+        "grip_mm": 70,
+        "rolling_n": 20,
+        "location": "floor",
+        "visible_to": [
+          "A",
+          "B",
+          "C"
+        ]
+      },
+      "unseen-vase": {
+        "mass_kg": 8,
+        "grip_mm": 70,
+        "rolling_n": 20,
+        "location": "floor",
+        "visible_to": [
+          "A",
+          "B",
+          "C"
+        ]
+      },
+      "concealed": {
+        "mass_kg": 3,
+        "grip_mm": 55,
+        "rolling_n": 10,
+        "location": "closet",
+        "visible_to": []
+      }
+    },
+    "actions": {
+      "act": {
+        "actor": "A",
+        "kind": "carry",
+        "elapsed": 1,
+        "object": "box",
+        "destination": "shelf"
+      }
+    },
+    "cart_lock": null,
+    "object_locks": {
+      "box": "act"
+    },
+    "alerts": [
+      "important boundary"
+    ]
+  },
+  "log": [
+    {
+      "id": "e1",
+      "seq": 1,
+      "intent": {
+        "kind": "begin",
+        "actor": "A",
+        "action": "carry",
+        "object": "box",
+        "id_action": "act",
+        "mode": "direct",
+        "destination": "shelf"
+      },
+      "after": "a53c7550fb7e86e2dd417be825f76225b502db782ca63fe0b247c6e01de05c2e"
+    },
+    {
+      "id": "e2",
+      "seq": 2,
+      "intent": {
+        "kind": "skip",
+        "consented": 2,
+        "ticks": 4,
+        "important_boundary": 2
+      },
+      "after": "55b1e691d06f9c0819927b5c514e52cae4e733ff4e6c91fdb1c2e52183b50813"
+    },
+    {
+      "id": "e3",
+      "seq": 3,
+      "intent": {
+        "kind": "participants",
+        "count": 0
+      },
+      "after": "0618eaa1af62cc432f0a5e333bedc6c33d9317477405805d2352884c34e6cd59"
+    }
+  ],
+  "seen": {
+    "e1": "0e8f6d5209e2b9c8f285b9ed0346cb7f9edb6d96b77c9a3547bfa416f1ed61e3",
+    "e2": "9100f75afa2f1b5bf0227b668712db5e0ddbe33ac2f454b3d2dbc87fb77f3de8",
+    "e3": "b6c78ea8e89f9f0cf3aecbc6958aea26379533e357cf7bd4994d7fbc311bd569"
+  }
+}
