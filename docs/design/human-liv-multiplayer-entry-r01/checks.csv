@@ -1,0 +1,54 @@
+test,expected,actual,passed
+greedy would choose a and block P2,True,True,True
+joint matching finds family,"{'P1': 'b', 'P2': 'a', 'P3': 'c', 'P4': 'd'}","{'P1': 'b', 'P2': 'a', 'P3': 'c', 'P4': 'd'}",True
+occupied no family match,[],[],True
+four localhost TCP connections,4,4,True
+group proposal,applied,applied,True
+group proposal no control,{},{},True
+proposal id cannot overwrite,proposal_conflict,proposal_conflict,True
+reserved life cannot claim,reserved,reserved,True
+partial_P1,pending,pending,True
+partial_P2,pending,pending,True
+partial_P3,pending,pending,True
+three of four consent no commit,{},{},True
+fourth consent,accepted,accepted,True
+matching assigned ownership,"{'a': 'P2', 'b': 'P1', 'c': 'P3', 'd': 'P4'}","{'b': 'P1', 'a': 'P2', 'c': 'P3', 'd': 'P4'}",True
+request replay,duplicate,duplicate,True
+request collision,event_conflict,event_conflict,True
+same world own only,ok,ok,True
+private life projection,['b'],['b'],True
+no family match across incompatible candidates,no_match,no_match,True
+new world group reservation,applied,applied,True
+group rejected by one member,applied,applied,True
+group decline releases candidates,cancelled,cancelled,True
+concurrent claim one winner,"['applied', 'occupied']","['applied', 'occupied']",True
+separate world assets not copied,5,5,True
+separate world skill not copied,0,0,True
+setting proposal,applied,applied,True
+one sign pending,pending,pending,True
+before consent settings unchanged,1,1,True
+decline cancels,applied,applied,True
+cancelled cannot sign,permission_or_state,permission_or_state,True
+setting proposal again,applied,applied,True
+setting sign P1,pending,pending,True
+setting sign P2,pending,pending,True
+setting sign P3,pending,pending,True
+setting sign P4,accepted,accepted,True
+new revision,1,1,True
+setting applied same value,2,2,True
+old revision refused,stale,stale,True
+advance with four,advanced,advanced,True
+remaining players still active,3,3,True
+world step advances,advanced,advanced,True
+disconnected own life autonomous tick,1,1,True
+empty world paused,paused,paused,True
+empty world tick frozen,2,2,True
+reconnect same life,['d'],['d'],True
+reconnect retains autonomous record,1,1,True
+proposal before disconnect,applied,applied,True
+disconnect cancels pending proposal,cancelled,cancelled,True
+reload own life,['b'],['b'],True
+reload same world tick,2,2,True
+reload same setting,2,2,True
+reload prior request remains duplicate,duplicate,duplicate,True
+logical copy identical after reconnect cycle,same state,same state,True

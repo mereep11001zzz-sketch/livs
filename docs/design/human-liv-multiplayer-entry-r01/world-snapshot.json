@@ -1,0 +1,213 @@
+{
+  "W": {
+    "connected": {},
+    "events": {
+      "P1:G1": "{\"id\": \"G1\", \"op\": \"group\", \"preferences\": {\"P1\": [\"a\", \"b\"], \"P2\": [\"a\"], \"P3\": [\"c\", \"d\"], \"P4\": [\"d\", \"c\"]}, \"proposal\": \"group1\", \"relation\": \"family\"}",
+      "P1:S1": "{\"aging\": 2, \"base\": 0, \"id\": \"S1\", \"op\": \"settings\", \"proposal\": \"settingsA\"}",
+      "P1:S1P1": "{\"id\": \"S1P1\", \"op\": \"sign\", \"proposal\": \"settingsA\"}",
+      "P1:S2": "{\"aging\": 2, \"base\": 0, \"id\": \"S2\", \"op\": \"settings\", \"proposal\": \"settingsB\"}",
+      "P1:S2sign": "{\"id\": \"S2sign\", \"op\": \"sign\", \"proposal\": \"settingsB\"}",
+      "P1:approve": "{\"id\": \"approve\", \"op\": \"sign\", \"proposal\": \"group1\"}",
+      "P2:S2sign": "{\"id\": \"S2sign\", \"op\": \"sign\", \"proposal\": \"settingsB\"}",
+      "P2:approve": "{\"id\": \"approve\", \"op\": \"sign\", \"proposal\": \"group1\"}",
+      "P2:reject": "{\"id\": \"reject\", \"op\": \"decline\", \"proposal\": \"settingsA\"}",
+      "P3:S2sign": "{\"id\": \"S2sign\", \"op\": \"sign\", \"proposal\": \"settingsB\"}",
+      "P3:approve": "{\"id\": \"approve\", \"op\": \"sign\", \"proposal\": \"group1\"}",
+      "P4:S2sign": "{\"id\": \"S2sign\", \"op\": \"sign\", \"proposal\": \"settingsB\"}",
+      "P4:S3": "{\"aging\": 3, \"base\": 1, \"id\": \"S3\", \"op\": \"settings\", \"proposal\": \"settingsD\"}",
+      "P4:approve": "{\"id\": \"approve\", \"op\": \"sign\", \"proposal\": \"group1\"}"
+    },
+    "history": [
+      {
+        "revision": 1,
+        "setting": {
+          "aging": 2
+        },
+        "signed": [
+          "P1",
+          "P2",
+          "P3",
+          "P4"
+        ],
+        "tick": 0
+      }
+    ],
+    "lives": {
+      "a": {
+        "assets": 100,
+        "autonomous_ticks": 0,
+        "skill": 7
+      },
+      "b": {
+        "assets": 100,
+        "autonomous_ticks": 0,
+        "skill": 7
+      },
+      "c": {
+        "assets": 100,
+        "autonomous_ticks": 0,
+        "skill": 7
+      },
+      "d": {
+        "assets": 100,
+        "autonomous_ticks": 1,
+        "skill": 7
+      },
+      "e": {
+        "assets": 100,
+        "autonomous_ticks": 0,
+        "skill": 7
+      },
+      "f": {
+        "assets": 100,
+        "autonomous_ticks": 0,
+        "skill": 7
+      }
+    },
+    "owners": {
+      "a": "P2",
+      "b": "P1",
+      "c": "P3",
+      "d": "P4"
+    },
+    "proposals": {
+      "group1": {
+        "assignments": {
+          "P1": "b",
+          "P2": "a",
+          "P3": "c",
+          "P4": "d"
+        },
+        "kind": "group",
+        "required": [
+          "P1",
+          "P2",
+          "P3",
+          "P4"
+        ],
+        "signed": [
+          "P1",
+          "P2",
+          "P3",
+          "P4"
+        ],
+        "state": "accepted"
+      },
+      "settingsA": {
+        "aging": 2,
+        "base": 0,
+        "kind": "settings",
+        "required": [
+          "P1",
+          "P2",
+          "P3",
+          "P4"
+        ],
+        "signed": [
+          "P1"
+        ],
+        "state": "cancelled"
+      },
+      "settingsB": {
+        "aging": 2,
+        "base": 0,
+        "kind": "settings",
+        "required": [
+          "P1",
+          "P2",
+          "P3",
+          "P4"
+        ],
+        "signed": [
+          "P1",
+          "P2",
+          "P3",
+          "P4"
+        ],
+        "state": "accepted"
+      },
+      "settingsD": {
+        "aging": 3,
+        "base": 1,
+        "kind": "settings",
+        "required": [
+          "P1",
+          "P2",
+          "P3",
+          "P4"
+        ],
+        "signed": [],
+        "state": "cancelled"
+      }
+    },
+    "revision": 1,
+    "settings": {
+      "aging": 2
+    },
+    "tick": 2
+  },
+  "X": {
+    "connected": {},
+    "events": {
+      "P1:claim1": "{\"id\": \"claim1\", \"liv\": \"a\", \"op\": \"claim\"}",
+      "P1:xgroup": "{\"id\": \"xgroup\", \"op\": \"group\", \"preferences\": {\"P1\": [\"a\"], \"P2\": [\"b\"]}, \"proposal\": \"xgroup\", \"relation\": \"family\"}",
+      "P2:xdecline": "{\"id\": \"xdecline\", \"op\": \"decline\", \"proposal\": \"xgroup\"}"
+    },
+    "history": [],
+    "lives": {
+      "a": {
+        "assets": 5,
+        "autonomous_ticks": 0,
+        "skill": 0
+      },
+      "b": {
+        "assets": 5,
+        "autonomous_ticks": 0,
+        "skill": 0
+      },
+      "c": {
+        "assets": 5,
+        "autonomous_ticks": 0,
+        "skill": 0
+      },
+      "d": {
+        "assets": 5,
+        "autonomous_ticks": 0,
+        "skill": 0
+      },
+      "e": {
+        "assets": 5,
+        "autonomous_ticks": 0,
+        "skill": 0
+      },
+      "f": {
+        "assets": 5,
+        "autonomous_ticks": 0,
+        "skill": 0
+      }
+    },
+    "owners": {
+      "a": "P1"
+    },
+    "proposals": {
+      "xgroup": {
+        "assignments": {
+          "P1": "a",
+          "P2": "b"
+        },
+        "kind": "group",
+        "required": [
+          "P1",
+          "P2"
+        ],
+        "signed": [],
+        "state": "cancelled"
+      }
+    },
+    "revision": 0,
+    "settings": {
+      "aging": 1
+    },
+    "tick": 0
+  }
+}

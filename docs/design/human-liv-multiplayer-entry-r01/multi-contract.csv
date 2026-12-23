@@ -1,0 +1,21 @@
+ID,データ,分離,入力
+MP01,世界,世界IDと共通設定,world_id schema version tick
+MP02,個体,世界内個体とプレイヤー,world_id liv_id life_history
+MP03,参加,接続と世界参加権,player_id session world permission
+MP04,操作権,個体所有と操作許可,world liv player lease revision
+MP05,候補希望,各参加者の希望と必須条件,player preferred_constraints scope
+MP06,世界関係,実際の関係履歴と希望,liv_id other_liv relation history
+MP07,組合せ,候補一覧と提案の組,group_id matches score source_rev
+MP08,予約,候補暫定確保と操作確定,reservation_id liv expiry version
+MP09,合意,個別の参加意思・拒否,proposal_id participant response version
+MP10,確定,対象者と操作割当,assignment_id world player liv rev
+MP11,世界設定,個人設定と世界の共通設定,proposal_id base_rev effective_tick impact
+MP12,設定変更,提案と承認と反映,consent_set revision setting_history
+MP13,時刻,世界進行と運動の刻み,world_tick active_count clock
+MP14,不在自律,操作権と委任状態,liv_id autonomy_scope absence_tick
+MP15,通信,セッションと要求・結果,request_id seq retry response
+MP16,保存,状態と因果イベント,snapshot_version event_history checksum
+MP17,再参加,新規参加と既存の生活,world_id player liv resume_state
+MP18,共有,設計図と実物・技能・資産,blueprint_id version rights source_world
+MP19,閲覧,自分と共有/他者非公開情報,viewer_id scope projection
+MP20,管理,運営権限とリヴ本人の能力,admin action_scope audit_event
