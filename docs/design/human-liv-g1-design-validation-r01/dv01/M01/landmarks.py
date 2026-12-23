@@ -25,13 +25,13 @@ def face_points(V):
         for name, x,y,z in (
             ('outer_canthus',57.,94.,1689.8),
             ('inner_canthus',15.1,101.,1684.6),
-            ('upper_lid',35.9,104.5,1695.8),
+            ('upper_lid',35.9,104.5,1696.35),
             ('lower_lid',35.9,103.,1683.25),
             ('brow_outer',67.,81.,1702.6),
             ('brow_inner',10.5,120.,1704.),
-            ('nose_wing',20.3,122.,1645.6),
-            ('nostril',11.55,130.,1641.7),
-            ('mouth_corner',32.2,106.,1610.2),
+            ('nose_wing',19.9,122.,1647.65),
+            ('nostril',10.98,130.,1643.55),
+            ('mouth_corner',30.8,106.,1613.85),
             ('cupid_peak',8.,122.,1623.26),
             ('cheek_outline',74.2,38.,1657.5),
             ('jaw_turn',69.,32.,1592.1),
@@ -91,7 +91,7 @@ def write_json(V,path):
             for name,rows in table.items():
                 group[name+code] = [stance.placed(convert(u,v,w,side)) for u,v,w,*_ in rows[1:]]
     data = {
-        'person':'M01', 'revision':'DV01-M01-02', 'units':'mm',
+        'person':'M01', 'revision':'DV01-M01-03', 'units':'mm',
         'face':face, 'joints':joints, 'joints_A':arms,
         'extra': {'fingers':fingers,'toes':toes,
                   'abduction_deg':ABDUCTION_DEG,

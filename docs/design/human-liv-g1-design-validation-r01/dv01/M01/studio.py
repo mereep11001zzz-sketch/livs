@@ -70,7 +70,7 @@ def surface(V, Q, T):
     lips = (y > 80.+(portrait.FORWARD+stance.HEAD)) & (z > 1598.) & (z < 1625.) & (np.abs(x)<34.5)
     dx=x[lips]+.65*ease(z[lips],1643.,1565.)
     _,h,up,down=portrait.lips(dx,z[lips],np.sign(x[lips]))
-    tone[lips] -= .153*ease(np.maximum(h-up,-down-h),.6,-1.1)*ease(np.abs(dx),34.,30.)
+    tone[lips] -= .153*ease(np.maximum(h-up,-down-h),.6,-1.1)*ease(np.abs(dx),32.56,28.95)
     digits = ((z>683.) & (z<812.) & (np.abs(x)>225.)) | ((z<47.) & (y>96.))
     depth = y[digits]-stance.shift(x[digits],z[digits])
     tone[digits] += extremities.nail_tone(np.abs(x[digits]),depth,z[digits])
@@ -140,7 +140,7 @@ def deliver(archive,destination):
         s.timeline_markers.new('Standing',frame=1)
         s.timeline_markers.new('A',frame=2)
         ob['role'] = 'Continuous adult M01 surface'
-        s['revision'] = 'DV01-M01-02'
+        s['revision'] = 'DV01-M01-03'
         s['source_art'] = 'c9d777bff939f41ff35353ca043510a573b4aaa0'
         s['authority'] = 'Design study only. No production approval.'
         s['axis'] = '+X anatomical right, +Y anterior, +Z superior'

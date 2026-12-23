@@ -14,6 +14,41 @@ from ocular import clearance
 from pose import rotate
 
 
+def vertex_fans(m):
+    """各頂点を囲む面が一周で閉じることを検査。辺を共有しない点接触を検出する。"""
+    n = len(m.vertices)
+    start = np.empty(len(m.polygons), 'i4')
+    m.polygons.foreach_get('loop_start', start)
+    end = np.r_[start[1:], len(m.loops)] - 1
+    center = np.empty(len(m.loops), 'i4')
+    m.loops.foreach_get('vertex_index', center)
+    before = np.roll(center, 1)
+    after = np.roll(center, -1)
+    before[start] = center[end]
+    after[end] = center[start]
+    key = center.astype('i8') * n
+    incoming = key + before
+    outgoing = key + after
+    i, j = np.argsort(incoming), np.argsort(outgoing)
+    ordered = incoming[i]
+    if np.any(ordered[1:] == ordered[:-1]) or not np.array_equal(ordered, outgoing[j]):
+        raise RuntimeError(f'{m.name} に辺の重複または面の向きの不整合があります。')
+    # ループの直後の辺を逆向きに使う隣の面を求め、頂点を一巡する。
+    successor = np.empty(len(center), 'i4')
+    successor[j] = i
+    count = np.bincount(center, minlength=n)
+    if np.any(count < 3):
+        raise RuntimeError(f'{m.name} に面不足の頂点があります。')
+    initial = i[np.cumsum(count)-count]
+    current = initial.copy()
+    degree = np.zeros_like(count)
+    for step in range(1, int(count.max())+1):
+        current = successor[current]
+        done = (current == initial) & (degree == 0)
+        degree[done] = step
+    return int(np.count_nonzero(degree != count))
+
+
 def evaluated(ob):
     m=ob.data
     assert not ob.hide_render
@@ -31,9 +66,11 @@ def evaluated(ob):
     adjacency=coo_matrix((np.ones(len(endpoints),'i1'),endpoints.T),shape=(len(V),len(V)))
     count=int(connected_components(adjacency,directed=False,return_labels=False))
     assert count==1
+    split=vertex_fans(m)
+    assert split==0,(m.name,split)
     info={
         'vertices':len(V),'edges':len(m.edges),'faces':len(m.polygons),
-        'non_two_face_edges':bad,'components':count,'euler':chi,
+        'non_two_face_edges':bad,'split_vertex_fans':split,'components':count,'euler':chi,
         'min_mm':V.min(axis=0).tolist(),'max_mm':V.max(axis=0).tolist(),
     }
     return V,info
