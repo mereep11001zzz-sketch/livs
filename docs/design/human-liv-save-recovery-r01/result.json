@@ -1,0 +1,410 @@
+{
+  "sqlite": "3.55.0",
+  "passed": 50,
+  "tests": [
+    {
+      "test": "mid: process killed",
+      "actual": -9,
+      "expected": -9,
+      "passed": true
+    },
+    {
+      "test": "mid: atomic state",
+      "actual": [
+        100,
+        0,
+        "seller"
+      ],
+      "expected": [
+        100,
+        0,
+        "seller"
+      ],
+      "passed": true
+    },
+    {
+      "test": "mid: retry",
+      "actual": "PAID",
+      "expected": "PAID",
+      "passed": true
+    },
+    {
+      "test": "mid: state after retry",
+      "actual": [
+        70,
+        30,
+        "buyer"
+      ],
+      "expected": [
+        70,
+        30,
+        "buyer"
+      ],
+      "passed": true
+    },
+    {
+      "test": "mid: replay",
+      "actual": "REPLAY:PAID",
+      "expected": "REPLAY:PAID",
+      "passed": true
+    },
+    {
+      "test": "mid: one receipt",
+      "actual": 1,
+      "expected": 1,
+      "passed": true
+    },
+    {
+      "test": "mid: integrity",
+      "actual": "ok",
+      "expected": "ok",
+      "passed": true
+    },
+    {
+      "test": "before_commit: process killed",
+      "actual": -9,
+      "expected": -9,
+      "passed": true
+    },
+    {
+      "test": "before_commit: atomic state",
+      "actual": [
+        100,
+        0,
+        "seller"
+      ],
+      "expected": [
+        100,
+        0,
+        "seller"
+      ],
+      "passed": true
+    },
+    {
+      "test": "before_commit: retry",
+      "actual": "PAID",
+      "expected": "PAID",
+      "passed": true
+    },
+    {
+      "test": "before_commit: state after retry",
+      "actual": [
+        70,
+        30,
+        "buyer"
+      ],
+      "expected": [
+        70,
+        30,
+        "buyer"
+      ],
+      "passed": true
+    },
+    {
+      "test": "before_commit: replay",
+      "actual": "REPLAY:PAID",
+      "expected": "REPLAY:PAID",
+      "passed": true
+    },
+    {
+      "test": "before_commit: one receipt",
+      "actual": 1,
+      "expected": 1,
+      "passed": true
+    },
+    {
+      "test": "before_commit: integrity",
+      "actual": "ok",
+      "expected": "ok",
+      "passed": true
+    },
+    {
+      "test": "after_commit: process killed",
+      "actual": -9,
+      "expected": -9,
+      "passed": true
+    },
+    {
+      "test": "after_commit: atomic state",
+      "actual": [
+        70,
+        30,
+        "buyer"
+      ],
+      "expected": [
+        70,
+        30,
+        "buyer"
+      ],
+      "passed": true
+    },
+    {
+      "test": "after_commit: retry",
+      "actual": "REPLAY:PAID",
+      "expected": "REPLAY:PAID",
+      "passed": true
+    },
+    {
+      "test": "after_commit: state after retry",
+      "actual": [
+        70,
+        30,
+        "buyer"
+      ],
+      "expected": [
+        70,
+        30,
+        "buyer"
+      ],
+      "passed": true
+    },
+    {
+      "test": "after_commit: replay",
+      "actual": "REPLAY:PAID",
+      "expected": "REPLAY:PAID",
+      "passed": true
+    },
+    {
+      "test": "after_commit: one receipt",
+      "actual": 1,
+      "expected": 1,
+      "passed": true
+    },
+    {
+      "test": "after_commit: integrity",
+      "actual": "ok",
+      "expected": "ok",
+      "passed": true
+    },
+    {
+      "test": "first buy",
+      "actual": "PAID",
+      "expected": "PAID",
+      "passed": true
+    },
+    {
+      "test": "propose",
+      "actual": "PENDING",
+      "expected": "PENDING",
+      "passed": true
+    },
+    {
+      "test": "P1 vote",
+      "actual": "VOTED",
+      "expected": "VOTED",
+      "passed": true
+    },
+    {
+      "test": "outsider rejected",
+      "actual": "NOT_PARTICIPANT",
+      "expected": "NOT_PARTICIPANT",
+      "passed": true
+    },
+    {
+      "test": "one vote insufficient",
+      "actual": "NEED_CONSENT",
+      "expected": "NEED_CONSENT",
+      "passed": true
+    },
+    {
+      "test": "P2 vote",
+      "actual": "VOTED",
+      "expected": "VOTED",
+      "passed": true
+    },
+    {
+      "test": "approved rewind",
+      "actual": "REWOUND",
+      "expected": "REWOUND",
+      "passed": true
+    },
+    {
+      "test": "original revision/tick restored",
+      "actual": [
+        50,
+        0
+      ],
+      "expected": [
+        50,
+        0
+      ],
+      "passed": true
+    },
+    {
+      "test": "new generation/highwater",
+      "actual": [
+        2,
+        50,
+        0,
+        2
+      ],
+      "expected": [
+        2,
+        50,
+        0,
+        2
+      ],
+      "passed": true
+    },
+    {
+      "test": "audit retained",
+      "actual": 2,
+      "expected": 2,
+      "passed": true
+    },
+    {
+      "test": "save types",
+      "actual": [
+        "auto",
+        "manual",
+        "recovery"
+      ],
+      "expected": [
+        "auto",
+        "manual",
+        "recovery"
+      ],
+      "passed": true
+    },
+    {
+      "test": "old consent rejected",
+      "actual": "STALE_GENERATION",
+      "expected": "STALE_GENERATION",
+      "passed": true
+    },
+    {
+      "test": "old request rejected even with new generation",
+      "actual": "INVALID_REQUEST",
+      "expected": "INVALID_REQUEST",
+      "passed": true
+    },
+    {
+      "test": "restore coat and money",
+      "actual": [
+        100,
+        0,
+        "seller"
+      ],
+      "expected": [
+        100,
+        0,
+        "seller"
+      ],
+      "passed": true
+    },
+    {
+      "test": "old purchase rejected",
+      "actual": "STALE_GENERATION",
+      "expected": "STALE_GENERATION",
+      "passed": true
+    },
+    {
+      "test": "old event did not charge",
+      "actual": [
+        100,
+        0,
+        "seller"
+      ],
+      "expected": [
+        100,
+        0,
+        "seller"
+      ],
+      "passed": true
+    },
+    {
+      "test": "new intentional purchase",
+      "actual": "PAID",
+      "expected": "PAID",
+      "passed": true
+    },
+    {
+      "test": "new retry",
+      "actual": "REPLAY:PAID",
+      "expected": "REPLAY:PAID",
+      "passed": true
+    },
+    {
+      "test": "exact new state",
+      "actual": [
+        70,
+        30,
+        "buyer"
+      ],
+      "expected": [
+        70,
+        30,
+        "buyer"
+      ],
+      "passed": true
+    },
+    {
+      "test": "one new receipt",
+      "actual": 1,
+      "expected": 1,
+      "passed": true
+    },
+    {
+      "test": "new head",
+      "actual": 3,
+      "expected": 3,
+      "passed": true
+    },
+    {
+      "test": "success backup verified",
+      "actual": "MATCH",
+      "expected": "MATCH",
+      "passed": true
+    },
+    {
+      "test": "older backup explicit loss",
+      "actual": "LOSS_WARNING:3",
+      "expected": "LOSS_WARNING:3",
+      "passed": true
+    },
+    {
+      "test": "wrong world rejected",
+      "actual": "WORLD_MISMATCH",
+      "expected": "WORLD_MISMATCH",
+      "passed": true
+    },
+    {
+      "test": "new backup re-read",
+      "actual": [
+        70,
+        30,
+        "buyer"
+      ],
+      "expected": [
+        70,
+        30,
+        "buyer"
+      ],
+      "passed": true
+    },
+    {
+      "test": "preserved audit after recovery",
+      "actual": 3,
+      "expected": 3,
+      "passed": true
+    },
+    {
+      "test": "corruption rejected",
+      "actual": "CORRUPT",
+      "expected": "CORRUPT",
+      "passed": true
+    },
+    {
+      "test": "vote bound to head",
+      "actual": "HEAD_CHANGED",
+      "expected": "HEAD_CHANGED",
+      "passed": true
+    },
+    {
+      "test": "rewind old head denied",
+      "actual": "HEAD_CHANGED",
+      "expected": "HEAD_CHANGED",
+      "passed": true
+    }
+  ]
+}

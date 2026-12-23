@@ -33,7 +33,7 @@
 制作・コードは[ゲーム本体](../../game/README.md)、実行・試験順は[開発計画](../implementation/README.md)、ランタイムの正本は[LIVS独自エンジン](../implementation/livs-native-engine.md)。旧Godot試作、Minecraft版、Minepiaは履歴・比較用であり、自動採用しない。
 
 ## ヒトリヴの詳細設計（2026-12-24）
-[人生設計100項目の統合索引](human-liv-life-integration-r01/README.md)、[18対象の統合台帳](human-liv-integration-r01/README.md)、[共通行動契約](human-liv-action-contract-r01/README.md) を制作前の判断・図版・技術・合格条件の入口とする。既決の方針・未合格の3D/ゲームを区別。旧造形の再開を目的にしない。
+[人生設計115項目の統合索引](human-liv-life-integration-r01/README.md)、[18対象の統合台帳](human-liv-integration-r01/README.md)、[共通行動契約](human-liv-action-contract-r01/README.md) を制作前の判断・図版・技術・合格条件の入口とする。既決の方針・未合格の3D/ゲームを区別。旧造形の再開を目的にしない。
 
 ## ヒトリヴの統合制作正本 R01（制作準備版）
-[図・技術・データ・合格ゲートを集めた一冊の入口](human-liv-production-master-r01/README.md)。18SA/18V、100人生項目、既存実ファイル取得台帳をまとめた。原画のみ正式採用。人体3D・実ゲーム・G1の未決入力は合格扱いしない。
+[図・技術・データ・合格ゲートを集めた一冊の入口](human-liv-production-master-r01/README.md)。18SA/18V、115人生項目、既存実ファイル取得台帳をまとめた。原画のみ正式採用。人体3D・実ゲーム・G1の未決入力は合格扱いしない。

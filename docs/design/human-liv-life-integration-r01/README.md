@@ -1,6 +1,6 @@
 # ヒトリヴ 人生設計の統合索引 R01（HL-F01〜115）
 
-2026-12-24 02:32 JST。起点 R61 `0f8be70986cc7e1a36484c093faf5d15775f1ba1`。[序章](../01-experience.md)、[人生設計 R61](https://github.com/mereep11001zzz-sketch/livs/blob/0f8be70986cc7e1a36484c093faf5d15775f1ba1/docs/design/01-human-liv-life-foundations.md)、[身体の詳細](../01-human-liv.md)、[共通制作仕様](../production-standard.md)、[18対象の統合表](../human-liv-integration-r01/completion-matrix.csv)を結ぶ。115項目は方針・表示方向・レビュー案を含む決定台帳であって100機能が完成した意味ではない。既決の仕様は維持し、実装/数値/画像の合格を別に判定する。採用原画のみ正式採用、UIのレビュー案・人体実3D・ゲームは未達。
+2026-12-24 02:32 JST。起点 R61 `0f8be70986cc7e1a36484c093faf5d15775f1ba1`。[序章](../01-experience.md)、[人生設計 R61](https://github.com/mereep11001zzz-sketch/livs/blob/0f8be70986cc7e1a36484c093faf5d15775f1ba1/docs/design/01-human-liv-life-foundations.md)、[身体の詳細](../01-human-liv.md)、[共通制作仕様](../production-standard.md)、[18対象の統合表](../human-liv-integration-r01/completion-matrix.csv)を結ぶ。115項目は方針・表示方向・レビュー案を含む決定台帳であって115機能が完成した意味ではない。既決の仕様は維持し、実装/数値/画像の合格を別に判定する。採用原画のみ正式採用、UIのレビュー案・人体実3D・ゲームは未達。
 
 ## 9領域の制作・実ゲーム試験の入口
 | 領域 | 保持するデータ | 関連SA | 実ゲーム合格方向（未実施） | 現在の証拠 |
