@@ -1,0 +1,179 @@
+{
+  "scope": "synthetic UI state, no 3D/actual limits/game",
+  "tests": [
+    {
+      "name": "no selection rejects",
+      "pass": true
+    },
+    {
+      "name": "wrong target rejects",
+      "pass": true
+    },
+    {
+      "name": "select exact mark",
+      "pass": true
+    },
+    {
+      "name": "direct gesture updates",
+      "pass": true
+    },
+    {
+      "name": "slider reads same draft",
+      "pass": true
+    },
+    {
+      "name": "numeric edit updates",
+      "pass": true
+    },
+    {
+      "name": "slider shares value",
+      "pass": true
+    },
+    {
+      "name": "slider edits same draft",
+      "pass": true
+    },
+    {
+      "name": "atomic out of range",
+      "pass": true
+    },
+    {
+      "name": "nonfinite rejects",
+      "pass": true
+    },
+    {
+      "name": "immutable mark ID rejects",
+      "pass": true
+    },
+    {
+      "name": "original remains unchanged",
+      "pass": true
+    },
+    {
+      "name": "undo",
+      "pass": true
+    },
+    {
+      "name": "redo",
+      "pass": true
+    },
+    {
+      "name": "new edit clears redo",
+      "pass": true
+    },
+    {
+      "name": "reset exact",
+      "pass": true
+    },
+    {
+      "name": "undo reset retains edit",
+      "pass": true
+    },
+    {
+      "name": "stale prevents commit",
+      "pass": true
+    },
+    {
+      "name": "other world rejects",
+      "pass": true
+    },
+    {
+      "name": "correct commit",
+      "pass": true
+    },
+    {
+      "name": "history and ID unchanged",
+      "pass": true
+    },
+    {
+      "name": "save reload draft identical",
+      "pass": true
+    }
+  ],
+  "passed": 22,
+  "total": 22,
+  "fixture_limits": {
+    "u": [
+      0.35,
+      0.45
+    ],
+    "v": [
+      0.45,
+      0.55
+    ],
+    "diameter_mm": [
+      1.5,
+      2.5
+    ],
+    "opacity": [
+      0.4,
+      0.7
+    ]
+  },
+  "base": {
+    "individual": "F01-fixture",
+    "world": "W1",
+    "version": 3,
+    "history": [
+      "past-01"
+    ],
+    "family": [
+      "parent-01"
+    ],
+    "knowledge": [
+      "K01"
+    ],
+    "mark": {
+      "id": "M-07",
+      "region": "cheek.L",
+      "u": 0.4,
+      "v": 0.5,
+      "diameter_mm": 2.0,
+      "opacity": 0.55
+    }
+  },
+  "retained": {
+    "individual": "F01-fixture",
+    "world": "W1",
+    "version": 3,
+    "history": [
+      "past-01"
+    ],
+    "family": [
+      "parent-01"
+    ],
+    "knowledge": [
+      "K01"
+    ],
+    "mark": {
+      "id": "M-07",
+      "region": "cheek.L",
+      "u": 0.42,
+      "v": 0.52,
+      "diameter_mm": 2.3,
+      "opacity": 0.62
+    }
+  },
+  "committed": {
+    "individual": "F01-fixture",
+    "world": "W1",
+    "version": 4,
+    "history": [
+      "past-01"
+    ],
+    "family": [
+      "parent-01"
+    ],
+    "knowledge": [
+      "K01"
+    ],
+    "mark": {
+      "id": "M-07",
+      "region": "cheek.L",
+      "u": 0.42,
+      "v": 0.52,
+      "diameter_mm": 2.3,
+      "opacity": 0.61
+    }
+  }
+}
