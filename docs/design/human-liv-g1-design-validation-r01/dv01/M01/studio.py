@@ -6,7 +6,7 @@ import bpy
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import portrait
+import portrait, stance, extremities
 from forms import ease
 
 
@@ -61,16 +61,19 @@ def surface(V, Q, T):
     x, y, z = V.T
     # 眉弓上の実形レリーフに沿った無彩色の値。目印はメッシュとともに動く。
     tone = np.full(len(V), .44)
-    brow = (y > 53.+portrait.FORWARD) & (z > 1698.) & (z < 1721.) & (np.abs(x)<71.)
+    brow = (y > 53.+(portrait.FORWARD+stance.HEAD)) & (z > 1698.) & (z < 1721.) & (np.abs(x)<71.)
     dist = portrait.eyebrow(x[brow], z[brow], np.sign(x[brow]))
     tone[brow] -= .368*ease(dist, .36, -.55)
-    rim = (y > 71. + portrait.FORWARD) & (z > 1680.) & (z < 1701.) & (np.abs(x)<58.)
+    rim = (y > 71. + (portrait.FORWARD+stance.HEAD)) & (z > 1680.) & (z < 1701.) & (np.abs(x)<58.)
     aperture = portrait.orbital(x[rim], z[rim], np.sign(x[rim]))[2]
-    tone[rim] -= .15*ease(aperture, .8, .1)*ease(z[rim],1685.,1695.)
-    lips = (y > 80.+portrait.FORWARD) & (z > 1598.) & (z < 1625.) & (np.abs(x)<34.5)
+    tone[rim] -= .12*ease(aperture, .87, .1)*ease(z[rim],1685.,1695.)
+    lips = (y > 80.+(portrait.FORWARD+stance.HEAD)) & (z > 1598.) & (z < 1625.) & (np.abs(x)<34.5)
     dx=x[lips]+.65*ease(z[lips],1643.,1565.)
     _,h,up,down=portrait.lips(dx,z[lips],np.sign(x[lips]))
-    tone[lips] -= .068*ease(np.maximum(h-up,-down-h),.6,-1.0)*ease(np.abs(dx),34.,30.)
+    tone[lips] -= .153*ease(np.maximum(h-up,-down-h),.6,-1.1)*ease(np.abs(dx),34.,30.)
+    digits = ((z>683.) & (z<812.) & (np.abs(x)>225.)) | ((z<47.) & (y>96.))
+    depth = y[digits]-stance.shift(x[digits],z[digits])
+    tone[digits] += extremities.nail_tone(np.abs(x[digits]),depth,z[digits])
     g = ob.data.attributes.new("Clay", 'FLOAT', 'POINT')
     g.data.foreach_set("value", tone.astype("f4"))
     ob.data.materials.append(gray("Neutral clay", .44, attribute="Clay"))
@@ -80,16 +83,16 @@ def surface(V, Q, T):
 def eye(side, materials):
     """同一閉曲面に瞳孔・虹彩の領域を分ける。虹彩境界を正面で円とする。"""
     cx, cy, cz = portrait.eye_center(side)
-    cy += portrait.FORWARD
+    cy += (portrait.FORWARD+stance.HEAD)
     rx, ry, rz = portrait.EYE_R
     n = 96
     phi = np.arange(n)*2.*np.pi/n
     radial = 1./np.sqrt((np.cos(phi)/rx)**2 + (np.sin(phi)/rz)**2)
-    radii = np.array([1.6, 2.9, 3.7, 4.1, 4.9, 5.9, 6.9, 7.55, 8.25, 8.5, 9.4, 10.4, 11.3])
+    radii = np.array([1.6, 3.0, 4.0, 4.5, 5.25, 6.2, 7.1, 7.94, 8.55, 8.86, 9.4, 10.4, 11.3])
     angle = np.arcsin(radii[:, None]/radial[None, :])
     extra = np.linspace(angle[-1], np.full(n, np.pi), 38)[1:-1]
     th = np.concatenate((angle, extra))
-    v = np.stack((np.sin(th)*np.cos(phi)*radial+cx, np.cos(th)*ry+cy-.205*np.sin(th)*np.cos(phi)*radial*side, np.sin(th)*np.sin(phi)*radial+cz),axis=-1).reshape(-1,3)
+    v = np.stack((np.sin(th)*np.cos(phi)*radial+cx, np.cos(th)*ry+cy-portrait.EYE_SHEAR*np.sin(th)*np.cos(phi)*radial*side, np.sin(th)*np.sin(phi)*radial+cz),axis=-1).reshape(-1,3)
     poles = len(v)
     V = np.concatenate((v, [[cx,cy+ry,cz],[cx,cy-ry,cz]]))
     i = np.arange(poles-n)
@@ -109,7 +112,7 @@ def eye(side, materials):
 
 
 def eyes():
-    mats = [gray('Sclera', .63, .5), gray('Iris', .135, .37),
+    mats = [gray('Sclera', .418, .53), gray('Iris', .10, .39),
             gray('Limbus', .058, .46), gray('Pupil', .018, .34)]
     return [eye(side, mats) for side in (1.,-1.)]
 
@@ -137,7 +140,7 @@ def deliver(archive,destination):
         s.timeline_markers.new('Standing',frame=1)
         s.timeline_markers.new('A',frame=2)
         ob['role'] = 'Continuous adult M01 surface'
-        s['revision'] = 'DV01-M01-01'
+        s['revision'] = 'DV01-M01-02'
         s['source_art'] = 'c9d777bff939f41ff35353ca043510a573b4aaa0'
         s['authority'] = 'Design study only. No production approval.'
         s['axis'] = '+X anatomical right, +Y anterior, +Z superior'

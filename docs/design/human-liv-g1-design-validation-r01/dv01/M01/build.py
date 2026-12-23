@@ -9,7 +9,7 @@ from tempfile import TemporaryDirectory
 
 import numpy as np
 
-import anatomy
+import anatomy, stance
 from landmarks import write_json
 import nets
 from pose import abduct
@@ -26,12 +26,13 @@ def generate(out, work):
     V[:,2] = np.maximum(V[:,2],0.)
     V[:,2] += (1800.-np.max(V[:,2])) * anatomy.ease(V[:,2],1784.,1799.4)
     Vtr,Qtr,Ttr = nets.build(anatomy.underwear, anatomy.cloth_detail,
-                             [(-226.,226.),(-186.,185.),(754.,1117.)],scale=1.14,name="Trunks")
+                             [(-226.,226.),(-186.,185.),(728.,1088.)],scale=1.14,name="Trunks")
     # 3 つの開口部を持つ布に裏面と縁を与えた閉殻。
     assert nets.topology(Vtr,Qtr,Ttr,'Trunks') == (-2,0,True)
     Vtr = nets.relax(Vtr,Qtr,Ttr,[.64,.56,.48,.41,.35],n=5)
     A = abduct(V,Q,T)
     write_json(V,out/'landmarks.json')
+    stance.apply(V,A,Vtr)
     archive = work/'form.npz'
     np.savez(archive,V=V,Q=Q,T=T,Vtr=Vtr,Qtr=Qtr,Ttr=Ttr,A=A)
     return archive

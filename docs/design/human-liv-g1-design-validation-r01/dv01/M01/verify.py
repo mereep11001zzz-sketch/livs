@@ -1,55 +1,123 @@
-"""別プロセスで原本を開いて姿勢、閉鎖辺、外部参照、物体数を確認する。"""
+"""保存原本を別プロセスで評価し、両姿勢、内部中心、眼窩間隔を確認する。"""
 import json
 from pathlib import Path
 import sys
 
 import bpy
 import numpy as np
+from mathutils import Vector
+from scipy.sparse import coo_matrix
+from scipy.sparse.csgraph import connected_components
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from ocular import clearance
+from pose import rotate
+
+
+def evaluated(ob):
+    m=ob.data
+    assert not ob.hide_render
+    coordinates=np.empty((len(m.vertices),3),'f4')
+    m.vertices.foreach_get('co',coordinates.ravel())
+    V=coordinates.astype('f8')*1000.
+    assert np.isfinite(V).all()
+    edge=np.empty(len(m.loops),'i4')
+    m.loops.foreach_get('edge_index',edge)
+    bad=int(np.sum(np.bincount(edge,minlength=len(m.edges))!=2))
+    chi=len(V)-len(m.edges)+len(m.polygons)
+    assert bad==0 and chi==(-2 if ob.name=='Trunks' else 2)
+    endpoints=np.empty((len(m.edges),2),'i4')
+    m.edges.foreach_get('vertices',endpoints.ravel())
+    adjacency=coo_matrix((np.ones(len(endpoints),'i1'),endpoints.T),shape=(len(V),len(V)))
+    count=int(connected_components(adjacency,directed=False,return_labels=False))
+    assert count==1
+    info={
+        'vertices':len(V),'edges':len(m.edges),'faces':len(m.polygons),
+        'non_two_face_edges':bad,'components':count,'euler':chi,
+        'min_mm':V.min(axis=0).tolist(),'max_mm':V.max(axis=0).tolist(),
+    }
+    return V,info
+
+
+def polygons(m):
+    start=np.empty(len(m.polygons),'i4')
+    m.polygons.foreach_get('loop_start',start)
+    counts=np.diff(np.r_[start,len(m.loops)])
+    assert np.isin(counts,(3,4)).all()
+    index=np.empty(len(m.loops),'i4')
+    m.loops.foreach_get('vertex_index',index)
+    return tuple(index[start[counts==k,None]+np.arange(k)] for k in (4,3))
+
+
+def inside(ob,p):
+    rays=([1.,.182,.37],[-.31,1.,.13],[.21,-.23,1.])
+    pos=Vector(p)*.001
+    ok,hit,normal,_=ob.closest_point_on_mesh(pos)
+    assert ok
+    votes=0
+    for direction in rays:
+        u=Vector(direction).normalized()
+        hit_ray,_,n,_=ob.ray_cast(pos,u,distance=4.)
+        votes+=int(hit_ray and n.dot(u)>0.)
+    return votes,(pos-hit).length*1000.
+
+
+def centers(ob,marks,frame):
+    pts=marks['joints'].copy()
+    if frame==2:
+        pts.update(marks['joints_A'])
+    for group in ('fingers','toes'):
+        for name,rows in marks['extra'][group].items():
+            if frame==2 and group=='fingers':
+                rows=rotate(np.asarray(rows),np.ones(len(rows)))
+            pts.update({f'{group}.{name}.{k}':v for k,v in enumerate(rows)})
+    results={key:inside(ob,pt) for key,pt in pts.items()}
+    outside=[k for k,(votes,_) in results.items() if votes<2]
+    if outside:
+        raise RuntimeError(f'支持点が体表の外側 {outside}')
+    nearest=min(results,key=lambda k: results[k][1])
+    return {'tested':len(pts),'outside_by_exit_majority':outside,
+            'nearest':nearest,'nearest_mm':round(results[nearest][1],5),
+            'min_exit_votes':min(v for v,_ in results.values())}
 
 
 def main():
-    path = Path(bpy.data.filepath)
-    marks = json.loads(path.with_name('landmarks.json').read_text(encoding='utf-8'))
-    sc = bpy.context.scene
-    assert sc['revision'] == marks['revision']
+    path=Path(bpy.data.filepath)
+    marks=json.loads(path.with_name('landmarks.json').read_text(encoding='utf-8'))
+    scene=bpy.context.scene
+    assert scene['revision']==marks['revision']
     assert not bpy.data.libraries and not list(bpy.utils.blend_paths(absolute=True))
-    names = ('Body','Eye.R','Eye.L','Trunks')
-    assert {o.name for o in sc.objects if o.type=='MESH'} == set(names)
+    names=('Body','Eye.R','Eye.L','Trunks')
+    assert {o.name for o in scene.objects if o.type=='MESH'}==set(names)
     assert 'Trunks' in bpy.data.collections['Underwear'].objects
-    report = {'revision': sc['revision'], 'external_paths':0, 'poses':{}}
+    record={'revision':scene['revision'],'external_paths':0,'poses':{},
+            'eye_separation_lower_mm':{},'support_centers':{}}
     for frame in (1,2):
-        sc.frame_set(frame)
-        dg = bpy.context.evaluated_depsgraph_get()
-        info = {}
+        scene.frame_set(frame)
+        dg=bpy.context.evaluated_depsgraph_get()
+        info,vertices={},{}
         for name in names:
-            ob = bpy.data.objects[name].evaluated_get(dg)
-            mesh = ob.data
-            assert not ob.hide_render
-            V = np.empty((len(mesh.vertices),3),'f4')
-            mesh.vertices.foreach_get("co",V.ravel())
-            V *= 1000.
-            assert np.all(np.isfinite(V))
-            E = np.empty(len(mesh.loops),'i4')
-            mesh.loops.foreach_get("edge_index",E)
-            bad = int(np.sum(np.bincount(E,minlength=len(mesh.edges))!=2))
-            chi = len(V)-len(mesh.edges)+len(mesh.polygons)
-            assert bad==0 and chi==(-2 if name=='Trunks' else 2)
-            info[name] = {
-                'vertices':len(V),'edges':len(mesh.edges),'faces':len(mesh.polygons),
-                'non_two_face_edges':bad,'euler':chi,
-                'min_mm':V.min(axis=0).tolist(),'max_mm':V.max(axis=0).tolist(),
-            }
-            if name=='Body':
-                assert abs(V[:,2].max()-1800.)<.005 and abs(V[:,2].min())<.005
-                if frame==1:
-                    base=V.copy()
-                else:
-                    assert np.abs(V[:,0]).max()>600.
-                    assert np.allclose(base[base[:,2]>1520.],V[base[:,2]>1520.])
-        report['poses'][str(frame)] = info
+            ob=bpy.data.objects[name].evaluated_get(dg)
+            vertices[name],info[name]=evaluated(ob)
+        V=vertices['Body']
+        assert abs(V[:,2].max()-1800.)<.005 and abs(V[:,2].min())<.005
+        if frame==1:
+            base=V.copy()
+        else:
+            assert np.abs(V[:,0]).max()>600.
+            assert np.allclose(base[base[:,2]>1520.],V[base[:,2]>1520.])
+        body=scene.objects['Body'].evaluated_get(dg)
+        Q,T=polygons(body.data)
+        gaps={}
+        for side,name in ((1.,'Eye.R'),(-1.,'Eye.L')):
+            gaps[name]=clearance(V,Q,T,side,vertices[name])
+            assert gaps[name]>.08,(name,gaps[name])
+        record['eye_separation_lower_mm'][str(frame)]=gaps
+        record['support_centers'][str(frame)]=centers(body,marks,frame)
+        record['poses'][str(frame)]=info
     if '--' in sys.argv:
-        Path(sys.argv[sys.argv.index('--')+1]).write_text(json.dumps(report,indent=2)+'\n')
-    print('M01 REOPEN OK',sc['revision'])
+        Path(sys.argv[sys.argv.index('--')+1]).write_text(json.dumps(record,indent=2)+'\n')
+    print('M01 REOPEN OK',scene['revision'],record['eye_separation_lower_mm'])
 
 
 if __name__=='__main__':
