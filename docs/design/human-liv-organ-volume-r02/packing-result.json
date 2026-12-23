@@ -1,0 +1,43 @@
+{
+  "status": "SYNTHETIC_MATH_ONLY",
+  "cases": {
+    "OV01_contained_no_overlap": true,
+    "OV02_cavity_free_and_occupied_sum": true,
+    "OV03_detect_duplicate_wall": true,
+    "OV04_detect_outside_spill": true,
+    "OV05_solid_tissue_wall_lumen_partition": true,
+    "OV06_volume_units": true,
+    "OV07_nonnegative_free_fraction": true,
+    "OV08_blood_mass_once": true,
+    "OV09_conservation_synthetic_liquid": true,
+    "OV10_scale_volume_cubic": true
+  },
+  "example": {
+    "occupied_mm3": 686,
+    "capacity_mm3": 8000,
+    "overlap_mm3": 0,
+    "outside_mm3": 0,
+    "free_mm3": 7314
+  },
+  "overlap_negative": {
+    "occupied_mm3": 686,
+    "capacity_mm3": 8000,
+    "overlap_mm3": 218,
+    "outside_mm3": 0,
+    "free_mm3": 7314
+  },
+  "outside_negative": {
+    "occupied_mm3": 694,
+    "capacity_mm3": 8000,
+    "overlap_mm3": 0,
+    "outside_mm3": 7,
+    "free_mm3": 7313
+  },
+  "not_verified": [
+    "actual organ shape or location",
+    "actual organ volume",
+    "human physiology",
+    "material/contact simulation",
+    "game"
+  ]
+}
