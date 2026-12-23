@@ -30,3 +30,11 @@
 
 ## 2026-12-24 08:09 JST｜基準造形の着装を統一
 成人の基準素体/体格比較は常に男性パンツのみ・女性ブラとパンツを別メッシュで着用。頭部の局所資料は衣服が画角に入らないように比較し、着衣が必要な他種の資料や衣服そのものの設計・原画照合、年齢相応の子どもの図は別扱い。採用原画は上書きしない。既存の着衣原画/候補は原画比較用・履歴とし、基準体表寸法の資料を混同しない。
+
+## 08:22 JST｜原画観測の確実性別判定（独立再集計）
+固定 [DV01 R01](https://github.com/mereep11001zzz-sketch/livs/tree/04513df7026d9ea796f7a3600beef118a8e2f762/docs/design/human-liv-g1-design-validation-r01/dv01) の [男性顔点](https://github.com/mereep11001zzz-sketch/livs/blob/04513df7026d9ea796f7a3600beef118a8e2f762/docs/design/human-liv-g1-design-validation-r01/dv01/M01/r01/comparison/face.csv)・[女性顔点](https://github.com/mereep11001zzz-sketch/livs/blob/04513df7026d9ea796f7a3600beef118a8e2f762/docs/design/human-liv-g1-design-validation-r01/dv01/F01/r01/comparison/face.csv)から位置合わせ2点を除外し、status/visibilityとwithin_read_intervalを別集計。
+|個体|明確に見える点（読取幅内）|見えるが推定（読取幅内）|遮蔽|未観測|
+|---|---:|---:|---:|---:|
+|M01|31/32|3/3|3|1|
+|F01|20/24|6/7|7|1|
+男性の画面右目頭6.986px、女性の右目尻7.083px・右口角7.360px・下唇7.120px・顎先8.302pxは明確な点で読取幅外。女性右耳輪外端31.047pxは髪越しの推定点であり、裸耳最大外端とは同じ位置を保証しない。耳の位置を差分だけで移動しない。各版の同じfeature集合・分類・読取幅・除外理由を維持し、変更が必要なら旧集計も併記して比較。見た目の合格、原画一致、技術判定、実ゲームを別にする。明確な観測点の一致や補完の一致を人物同一性の完成と扱わない。現在のG1修正版は作業中でこの表に新しい版の合否を混ぜていない。
