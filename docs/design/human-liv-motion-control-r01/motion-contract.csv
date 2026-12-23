@@ -1,0 +1,15 @@
+ID,データ,必須分離,単位または形式,失敗処理
+MC01,目的,世界の事実と本人の意図,goal_id target_ref confidence,対象不明なら観察
+MC02,骨格,解剖骨格と制御リグ,joint_id parent axis length_m,不整合を拒否
+MC03,可動域,左右個体差と姿勢依存,rad min max,範囲外を再計画
+MC04,筋力,能力と実際の負荷,N Nm kg,力不足なら補助または中止
+MC05,疲労,瞬間負荷と持続疲労,bodypart state tick,回復待ち
+MC06,対象,形状機能と本人の知識,mesh_ref surface contact_id known,未知なら調べる
+MC07,接触計画,意図した点と実際の接触,position_m normal force_N,滑りや離脱で再評価
+MC08,運動計画,目的と各個体の計画,plan_id constraints pose trajectory,不可能を明示
+MC09,動作進行,制御入力と物理結果,pose rad velocity contacts tick,中断可能
+MC10,能力,知識・技能・資格・身体,skill_id experience uncertainty,経験で補うが身体を無視しない
+MC11,行動結果,企図成功と観測成功,error_m status reason contact,部分成功と失敗を記録
+MC12,協力,各主体の意思と資源予約,actor_id reservation ownership,競合・不成立を解決
+MC13,本人特性,性格の選択と力学計算,personality values motivation,選択が違っても物理は共通
+MC14,履歴保存,予定と実行・事実を分離,causal_id save_version event tick,再開時照合
