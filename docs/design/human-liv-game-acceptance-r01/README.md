@@ -1,10 +1,10 @@
-# ヒトリヴの全109方針を実ゲームで確かめる受入れ表 R01
+# ヒトリヴの全110方針を実ゲームで確かめる受入れ表 R01
 
-2026-12-24 JST。起点 eedfe52312d77c983ea924c2efe084bb50b52494。ユーザーが決めたHL-F01〜109をそのまま維持。最新の家計・家庭役割分担・報酬/交渉・応募/採用/独立・経営/委任・価格形成・地域別通貨・決済手段・借入/返済の決定まで含む。**109方針に比較手順・期待結果・必要証拠・未達要因を割り当てた。実ゲーム合格は0/109（全て未実施）。** 造形、仕様詳細、閾値、技術、実機、性能の合格をこの表の完成と混同しない。
+2026-12-24 JST。起点 eedfe52312d77c983ea924c2efe084bb50b52494。ユーザーが決めたHL-F01〜110をそのまま維持。最新の家計・家庭役割分担・報酬/交渉・応募/採用/独立・経営/委任・価格形成・地域別通貨・決済手段・借入/返済・税/保険/給付/公共サービスの決定まで含む。**110方針に比較手順・期待結果・必要証拠・未達要因を割り当てた。実ゲーム合格は0/110（全て未実施）。** 造形、仕様詳細、閾値、技術、実機、性能の合格をこの表の完成と混同しない。
 
 ![9領域の進捗地図](coverage.svg)
 
-[全109行の実ゲーム受入れ台帳](acceptance.csv) ／ [体験の決定正本](../01-human-liv-life-foundations.md) ／ [統合制作正本](../human-liv-production-master-r01/README.md) ／ [18対象の合否](../human-liv-integration-r01/completion-matrix.csv)。
+[全110行の実ゲーム受入れ台帳](acceptance.csv) ／ [体験の決定正本](../01-human-liv-life-foundations.md) ／ [統合制作正本](../human-liv-production-master-r01/README.md) ／ [18対象の合否](../human-liv-integration-r01/completion-matrix.csv)。
 
 ## 領域別に比較する
 | 領域 | 割当数 | 実ゲーム合格 | 既存の設計証拠（人工/非人体/案） |
@@ -16,7 +16,7 @@
 | H05 全身制御・操作・協力 | 13 | 0 | [motion-control-r01](../human-liv-motion-control-r01/README.md)・[hand-foot-quant-r02](../human-liv-hand-foot-quant-r02/README.md)・[action-contract-r01](../human-liv-action-contract-r01/README.md)・[transfer-contract-r01](../human-liv-transfer-contract-r01/README.md) |
 | H06 外見・髪・衣服と創作 | 12 | 0 | [hair-quant-r02](../human-liv-hair-quant-r02/README.md)・[cloth-quant-r02](../human-liv-cloth-quant-r02/README.md)・[craft-ui-r01](../human-liv-craft-ui-r01/README.md) |
 | H07 感覚・言語・音声 | 6 | 0 | [head-quant-r02](../human-liv-head-quant-r02/README.md)・[communication-r01](../human-liv-communication-r01/README.md)・[organ-volume-r02](../human-liv-organ-volume-r02/README.md) |
-| H08 生活・仕事・社会 | 14 | 0 | [social-ledger-r01](../human-liv-social-ledger-r01/README.md)・[learning-r01](../human-liv-learning-r01/README.md)・[action-contract-r01](../human-liv-action-contract-r01/README.md) |
+| H08 生活・仕事・社会 | 15 | 0 | [social-ledger-r01](../human-liv-social-ledger-r01/README.md)・[learning-r01](../human-liv-learning-r01/README.md)・[action-contract-r01](../human-liv-action-contract-r01/README.md) |
 | H09 表示・入出力・実行・管理 | 9 | 0 | [ui-contract-r03](../human-liv-ui-contract-r03/README.md)・[entry-ui-r01](../human-liv-entry-ui-r01/README.md)・[social-ledger-r01](../human-liv-social-ledger-r01/README.md)・[transfer-contract-r01](../human-liv-transfer-contract-r01/README.md) |
 
 既存リンクは固定起点のREADME全19件を取得して確認した。これらは各領域全体の参考であって個別ケース合格ではない。
@@ -31,6 +31,6 @@
 
 ## 再現・証拠管理上の不足
 
-受入れ表は手順の入口であり、ゲーム実行可能なスクリプト/全109状態仕様の確定入力ではない。特にG1の成人男女同一3D、髪なし/髪あり四面・細部・内部断面・部位別実寸、原画非観測の補完根拠、組織と動作/外見の連続変形、独自実行環境の転送/機能不足は未解決。H03の人格/記憶/関係の具体数値とモデル、H09のマルチ/再接続・Windows性能、H08の制度/価格・役割の具体条件も未決/未実装。**資料集の全合格・人体模型の本制作はまだ宣言しない。**
+受入れ表は手順の入口であり、ゲーム実行可能なスクリプト/全110状態仕様の確定入力ではない。特にG1の成人男女同一3D、髪なし/髪あり四面・細部・内部断面・部位別実寸、原画非観測の補完根拠、組織と動作/外見の連続変形、独自実行環境の転送/機能不足は未解決。H03の人格/記憶/関係の具体数値とモデル、H09のマルチ/再接続・Windows性能、H08の制度/価格・役割の具体条件も未決/未実装。**資料集の全合格・人体模型の本制作はまだ宣言しない。**
 
-履歴の109件は採用方向とUIレビュー案を含む。ユーザーの選択済み内容は再確認不要。未決の仕様だけ選択が必要。既決内容の設計・制作準備は自動継続。
+履歴の110件は採用方向とUIレビュー案を含む。ユーザーの選択済み内容は再確認不要。未決の仕様だけ選択が必要。既決内容の設計・制作準備は自動継続。
