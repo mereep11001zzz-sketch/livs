@@ -1,0 +1,49 @@
+{
+  "scope": "synthetic annular volume bookkeeping, NOT anatomy or game",
+  "tests": {
+    "equal_total_L": true,
+    "volume_roundtrip": true,
+    "fixed_cores": true,
+    "independent_shape": true,
+    "zero_shell": true,
+    "reject_negative": true,
+    "fixed_mass_not_fixed_volume": true,
+    "independent_side": true,
+    "serialization": true,
+    "median_nonadditivity": true
+  },
+  "results": {
+    "A優先": {
+      "A": {
+        "L": 2.4,
+        "r_mm": 80.0,
+        "length_mm": 200.0,
+        "R_mm": 101.09262403462228,
+        "recovered_L": 2.400000000000001
+      },
+      "B": {
+        "L": 0.6,
+        "r_mm": 60.0,
+        "length_mm": 300.0,
+        "R_mm": 65.08932149260416,
+        "recovered_L": 0.6
+      }
+    },
+    "B優先": {
+      "A": {
+        "L": 0.6,
+        "r_mm": 80.0,
+        "length_mm": 200.0,
+        "R_mm": 85.76088653081527,
+        "recovered_L": 0.6
+      },
+      "B": {
+        "L": 2.4,
+        "r_mm": 60.0,
+        "length_mm": 300.0,
+        "R_mm": 78.39948398727077,
+        "recovered_L": 2.4
+      }
+    }
+  }
+}
