@@ -1,0 +1,227 @@
+{
+  "scope": "necessary 2D mask intersection only; old 3D coordinate proxies; not human geometry or acceptance",
+  "tests": [
+    {
+      "id": "J01_input_digests",
+      "pass": true
+    },
+    {
+      "id": "J02_mask_grid",
+      "pass": true
+    },
+    {
+      "id": "J03_axis_sign",
+      "pass": true
+    },
+    {
+      "id": "J04_signed_inside",
+      "pass": true
+    },
+    {
+      "id": "J05_signed_outside",
+      "pass": true
+    },
+    {
+      "id": "J06_gap_not_filled",
+      "pass": true
+    },
+    {
+      "id": "J07_one_offset_per_pair",
+      "pass": true
+    },
+    {
+      "id": "J08_exhaustive_grid",
+      "pass": true
+    },
+    {
+      "id": "J09_not_per_point_fit",
+      "pass": true
+    },
+    {
+      "id": "J10_four_samples_per_point",
+      "pass": true
+    },
+    {
+      "id": "J11_exclusions",
+      "pass": true
+    },
+    {
+      "id": "J12_ambiguous_cross_section",
+      "pass": true
+    },
+    {
+      "id": "J13_no_coordinate_replacement",
+      "pass": true
+    },
+    {
+      "id": "J14_status_never_anatomy",
+      "pass": true
+    },
+    {
+      "id": "J15_finite",
+      "pass": true
+    },
+    {
+      "id": "J16_jaw_conflict_certificate",
+      "pass": true
+    },
+    {
+      "id": "J17_global_sensitivity_only",
+      "pass": true
+    }
+  ],
+  "passed": 17,
+  "total": 17,
+  "pair_summary": [
+    {
+      "individual": "M01",
+      "projection_pair": "front-back",
+      "points": 28,
+      "original_center_supported": 27,
+      "best_single_global_offset_mm": 8,
+      "best_supported": 28,
+      "all_joint_common_offset_ranges_mm": "8:16",
+      "best_count_ranges_mm": "8:16",
+      "sum_outside_at_best_mm": 0.0,
+      "scope": "old drawing mask; necessary only, not geometry"
+    },
+    {
+      "individual": "M01",
+      "projection_pair": "left-right",
+      "points": 28,
+      "original_center_supported": 26,
+      "best_single_global_offset_mm": 10,
+      "best_supported": 28,
+      "all_joint_common_offset_ranges_mm": "10:70",
+      "best_count_ranges_mm": "10:70",
+      "sum_outside_at_best_mm": 0.0,
+      "scope": "old drawing mask; necessary only, not geometry"
+    },
+    {
+      "individual": "F01",
+      "projection_pair": "front-back",
+      "points": 28,
+      "original_center_supported": 26,
+      "best_single_global_offset_mm": -10,
+      "best_supported": 27,
+      "all_joint_common_offset_ranges_mm": "NONE",
+      "best_count_ranges_mm": "-10:-4",
+      "sum_outside_at_best_mm": 13.0,
+      "scope": "old drawing mask; necessary only, not geometry"
+    },
+    {
+      "individual": "F01",
+      "projection_pair": "left-right",
+      "points": 28,
+      "original_center_supported": 26,
+      "best_single_global_offset_mm": 14,
+      "best_supported": 28,
+      "all_joint_common_offset_ranges_mm": "14:44",
+      "best_count_ranges_mm": "14:44",
+      "sum_outside_at_best_mm": 0.0,
+      "scope": "old drawing mask; necessary only, not geometry"
+    }
+  ],
+  "joint_summary": [
+    {
+      "person": "M01",
+      "points": 28,
+      "inside_all_four": 28,
+      "outside_ids": [],
+      "common_offset_both_axis_exists": true
+    },
+    {
+      "person": "F01",
+      "points": 28,
+      "inside_all_four": 27,
+      "outside_ids": [
+        "TM_L"
+      ],
+      "common_offset_both_axis_exists": false
+    }
+  ],
+  "jaw_sensitivity": [
+    {
+      "common_vertical_shift_mm": -10,
+      "right_feasible_mm": "-20:82",
+      "left_feasible_mm": "-130:-28",
+      "shared_feasible_mm": "NONE",
+      "shared_count": 0
+    },
+    {
+      "common_vertical_shift_mm": -8,
+      "right_feasible_mm": "-20:82",
+      "left_feasible_mm": "-130:-28",
+      "shared_feasible_mm": "NONE",
+      "shared_count": 0
+    },
+    {
+      "common_vertical_shift_mm": -6,
+      "right_feasible_mm": "-20:82",
+      "left_feasible_mm": "-130:-28",
+      "shared_feasible_mm": "NONE",
+      "shared_count": 0
+    },
+    {
+      "common_vertical_shift_mm": -4,
+      "right_feasible_mm": "-20:86",
+      "left_feasible_mm": "-130:-24",
+      "shared_feasible_mm": "NONE",
+      "shared_count": 0
+    },
+    {
+      "common_vertical_shift_mm": -2,
+      "right_feasible_mm": "-20:86",
+      "left_feasible_mm": "-130:-24",
+      "shared_feasible_mm": "NONE",
+      "shared_count": 0
+    },
+    {
+      "common_vertical_shift_mm": 0,
+      "right_feasible_mm": "-20:86",
+      "left_feasible_mm": "-130:-24",
+      "shared_feasible_mm": "NONE",
+      "shared_count": 0
+    },
+    {
+      "common_vertical_shift_mm": 2,
+      "right_feasible_mm": "-20:86",
+      "left_feasible_mm": "-130:-24",
+      "shared_feasible_mm": "NONE",
+      "shared_count": 0
+    },
+    {
+      "common_vertical_shift_mm": 4,
+      "right_feasible_mm": "-28:-28;-22:88",
+      "left_feasible_mm": "-138:-138;-132:-22",
+      "shared_feasible_mm": "-28:-28;-22:-22",
+      "shared_count": 2
+    },
+    {
+      "common_vertical_shift_mm": 6,
+      "right_feasible_mm": "-34:94",
+      "left_feasible_mm": "-144:-16",
+      "shared_feasible_mm": "-34:-16",
+      "shared_count": 10
+    },
+    {
+      "common_vertical_shift_mm": 8,
+      "right_feasible_mm": "-36:96",
+      "left_feasible_mm": "-146:-14",
+      "shared_feasible_mm": "-36:-14",
+      "shared_count": 12
+    },
+    {
+      "common_vertical_shift_mm": 10,
+      "right_feasible_mm": "-36:98",
+      "left_feasible_mm": "-146:-12",
+      "shared_feasible_mm": "-36:-12",
+      "shared_count": 13
+    }
+  ],
+  "ambiguity_fixture": {
+    "full_area_pixels": 117,
+    "plus_area_pixels": 21,
+    "same_two_axis_projections": true
+  }
+}
