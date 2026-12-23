@@ -385,3 +385,10 @@ Codex Cloud制作は最終的に Persistent（モデリング）で担当の作�
 [マルチ参加実通信の設計試験](../human-liv-multiplayer-entry-r01/README.md)：5組合せ候補条件、localhost TCP4接続＋別世界競合、25要求記録・53/53・5反復で世界W状態/3表一致。全員同意、再参加/不在/停止、設定版と合意、別世界財産の非転送。20記録/24実ゲーム試験/3画面設計。外部通信・認証・実ゲームは未実装。
 
 ![マルチ参加画面案](../human-liv-multiplayer-entry-r01/multiplayer-ui.png)
+
+## 34. 07:07 四面候補の同時制約・局所断面入力 R01
+[最大占有範囲とG1追加入力](../human-liv-envelope-constraints-r01/README.md)：既存補完2mm格子で投影交差を計算、8ビュー・1692高さ行・10帯・14断面、29/29・別起動5出力一致。正面/反転背面等の両立しないセルと、四角い占有上限では体表曲面/内部断面未決のことを示す。10局所設計ゲート。人体・実ゲーム未合格、原画を変更しない。
+
+![M01四面の最大制約](../human-liv-envelope-constraints-r01/M01-envelope.png)
+
+![F01四面の最大制約](../human-liv-envelope-constraints-r01/F01-envelope.png)
