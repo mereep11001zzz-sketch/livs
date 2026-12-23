@@ -1,0 +1,776 @@
+{
+  "tasks": [
+    [
+      "breakfast",
+      0,
+      [
+        0
+      ],
+      3,
+      100
+    ],
+    [
+      "school_pickup",
+      3,
+      [
+        3
+      ],
+      2,
+      150
+    ],
+    [
+      "shopping",
+      0,
+      [
+        1,
+        2
+      ],
+      2,
+      30
+    ],
+    [
+      "laundry",
+      0,
+      [
+        2,
+        3,
+        4
+      ],
+      1,
+      20
+    ],
+    [
+      "dinner",
+      1,
+      [
+        4,
+        5
+      ],
+      3,
+      100
+    ],
+    [
+      "support_visit",
+      2,
+      [
+        5
+      ],
+      2,
+      150
+    ]
+  ],
+  "actors": {
+    "A": {
+      "skills": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "available": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "cap": 8,
+      "willing": [
+        "breakfast",
+        "school_pickup",
+        "shopping",
+        "laundry",
+        "dinner",
+        "support_visit"
+      ]
+    },
+    "B": {
+      "skills": [
+        0,
+        1,
+        3
+      ],
+      "available": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "cap": 8,
+      "willing": [
+        "breakfast",
+        "school_pickup",
+        "shopping",
+        "laundry",
+        "dinner",
+        "support_visit"
+      ]
+    },
+    "S": {
+      "skills": [
+        2,
+        3
+      ],
+      "available": [
+        3,
+        5
+      ],
+      "cap": 4,
+      "willing": [
+        "school_pickup",
+        "support_visit"
+      ]
+    }
+  },
+  "preferences": {
+    "A": {
+      "breakfast": 1,
+      "school_pickup": 1,
+      "shopping": 3,
+      "laundry": 5,
+      "dinner": 6,
+      "support_visit": 1
+    },
+    "B": {
+      "breakfast": 5,
+      "school_pickup": 5,
+      "shopping": 2,
+      "laundry": 1,
+      "dinner": 1,
+      "support_visit": 5
+    },
+    "S": {
+      "school_pickup": 3,
+      "support_visit": 3
+    }
+  },
+  "scenarios": {
+    "normal": [
+      {
+        "A": {
+          "skills": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "available": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "cap": 8,
+          "willing": [
+            "breakfast",
+            "school_pickup",
+            "shopping",
+            "laundry",
+            "dinner",
+            "support_visit"
+          ]
+        },
+        "B": {
+          "skills": [
+            0,
+            1,
+            3
+          ],
+          "available": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "cap": 8,
+          "willing": [
+            "breakfast",
+            "school_pickup",
+            "shopping",
+            "laundry",
+            "dinner",
+            "support_visit"
+          ]
+        },
+        "S": {
+          "skills": [
+            2,
+            3
+          ],
+          "available": [
+            3,
+            5
+          ],
+          "cap": 4,
+          "willing": [
+            "school_pickup",
+            "support_visit"
+          ]
+        }
+      },
+      0,
+      false,
+      {}
+    ],
+    "A_ill": [
+      {
+        "A": {
+          "skills": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "available": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "cap": 2,
+          "willing": [
+            "breakfast",
+            "school_pickup",
+            "shopping",
+            "laundry",
+            "dinner",
+            "support_visit"
+          ]
+        },
+        "B": {
+          "skills": [
+            0,
+            1,
+            3
+          ],
+          "available": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "cap": 8,
+          "willing": [
+            "breakfast",
+            "school_pickup",
+            "shopping",
+            "laundry",
+            "dinner",
+            "support_visit"
+          ]
+        },
+        "S": {
+          "skills": [
+            2,
+            3
+          ],
+          "available": [
+            3,
+            5
+          ],
+          "cap": 4,
+          "willing": [
+            "school_pickup",
+            "support_visit"
+          ]
+        }
+      },
+      0,
+      false,
+      {}
+    ],
+    "A_ill_support": [
+      {
+        "A": {
+          "skills": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "available": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "cap": 2,
+          "willing": [
+            "breakfast",
+            "school_pickup",
+            "shopping",
+            "laundry",
+            "dinner",
+            "support_visit"
+          ]
+        },
+        "B": {
+          "skills": [
+            0,
+            1,
+            3
+          ],
+          "available": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "cap": 8,
+          "willing": [
+            "breakfast",
+            "school_pickup",
+            "shopping",
+            "laundry",
+            "dinner",
+            "support_visit"
+          ]
+        },
+        "S": {
+          "skills": [
+            2,
+            3
+          ],
+          "available": [
+            3,
+            5
+          ],
+          "cap": 4,
+          "willing": [
+            "school_pickup",
+            "support_visit"
+          ]
+        }
+      },
+      8,
+      true,
+      {}
+    ],
+    "A_ill_no_consent": [
+      {
+        "A": {
+          "skills": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "available": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "cap": 2,
+          "willing": [
+            "breakfast",
+            "school_pickup",
+            "shopping",
+            "laundry",
+            "dinner",
+            "support_visit"
+          ]
+        },
+        "B": {
+          "skills": [
+            0,
+            1,
+            3
+          ],
+          "available": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "cap": 8,
+          "willing": [
+            "breakfast",
+            "school_pickup",
+            "shopping",
+            "laundry",
+            "dinner",
+            "support_visit"
+          ]
+        },
+        "S": {
+          "skills": [
+            2,
+            3
+          ],
+          "available": [
+            3,
+            5
+          ],
+          "cap": 4,
+          "willing": [
+            "school_pickup",
+            "support_visit"
+          ]
+        }
+      },
+      8,
+      false,
+      {}
+    ],
+    "A_ill_no_budget": [
+      {
+        "A": {
+          "skills": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "available": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "cap": 2,
+          "willing": [
+            "breakfast",
+            "school_pickup",
+            "shopping",
+            "laundry",
+            "dinner",
+            "support_visit"
+          ]
+        },
+        "B": {
+          "skills": [
+            0,
+            1,
+            3
+          ],
+          "available": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "cap": 8,
+          "willing": [
+            "breakfast",
+            "school_pickup",
+            "shopping",
+            "laundry",
+            "dinner",
+            "support_visit"
+          ]
+        },
+        "S": {
+          "skills": [
+            2,
+            3
+          ],
+          "available": [
+            3,
+            5
+          ],
+          "cap": 4,
+          "willing": [
+            "school_pickup",
+            "support_visit"
+          ]
+        }
+      },
+      0,
+      true,
+      {}
+    ],
+    "B_work": [
+      {
+        "A": {
+          "skills": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "available": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "cap": 8,
+          "willing": [
+            "breakfast",
+            "school_pickup",
+            "shopping",
+            "laundry",
+            "dinner",
+            "support_visit"
+          ]
+        },
+        "B": {
+          "skills": [
+            0,
+            1,
+            3
+          ],
+          "available": [
+            0,
+            1,
+            2
+          ],
+          "cap": 8,
+          "willing": [
+            "breakfast",
+            "school_pickup",
+            "shopping",
+            "laundry",
+            "dinner",
+            "support_visit"
+          ]
+        },
+        "S": {
+          "skills": [
+            2,
+            3
+          ],
+          "available": [
+            3,
+            5
+          ],
+          "cap": 4,
+          "willing": [
+            "school_pickup",
+            "support_visit"
+          ]
+        }
+      },
+      0,
+      false,
+      {}
+    ],
+    "both_unavailable": [
+      {
+        "A": {
+          "skills": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "available": [],
+          "cap": 8,
+          "willing": [
+            "breakfast",
+            "school_pickup",
+            "shopping",
+            "laundry",
+            "dinner",
+            "support_visit"
+          ]
+        },
+        "B": {
+          "skills": [
+            0,
+            1,
+            3
+          ],
+          "available": [],
+          "cap": 8,
+          "willing": [
+            "breakfast",
+            "school_pickup",
+            "shopping",
+            "laundry",
+            "dinner",
+            "support_visit"
+          ]
+        },
+        "S": {
+          "skills": [
+            2,
+            3
+          ],
+          "available": [
+            3,
+            5
+          ],
+          "cap": 4,
+          "willing": [
+            "school_pickup",
+            "support_visit"
+          ]
+        }
+      },
+      0,
+      false,
+      {}
+    ],
+    "B_declines_dinner": [
+      {
+        "A": {
+          "skills": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "available": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "cap": 8,
+          "willing": [
+            "breakfast",
+            "school_pickup",
+            "shopping",
+            "laundry",
+            "dinner",
+            "support_visit"
+          ]
+        },
+        "B": {
+          "skills": [
+            0,
+            1,
+            3
+          ],
+          "available": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "cap": 8,
+          "willing": [
+            "breakfast",
+            "school_pickup",
+            "shopping",
+            "laundry",
+            "support_visit"
+          ]
+        },
+        "S": {
+          "skills": [
+            2,
+            3
+          ],
+          "available": [
+            3,
+            5
+          ],
+          "cap": 4,
+          "willing": [
+            "school_pickup",
+            "support_visit"
+          ]
+        }
+      },
+      0,
+      false,
+      {}
+    ],
+    "midday_change": [
+      {
+        "A": {
+          "skills": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "available": [
+            0,
+            3,
+            4,
+            5
+          ],
+          "cap": 8,
+          "willing": [
+            "breakfast",
+            "school_pickup",
+            "shopping",
+            "laundry",
+            "dinner",
+            "support_visit"
+          ]
+        },
+        "B": {
+          "skills": [
+            0,
+            1,
+            3
+          ],
+          "available": [
+            1,
+            2,
+            3,
+            5
+          ],
+          "cap": 8,
+          "willing": [
+            "breakfast",
+            "school_pickup",
+            "shopping",
+            "laundry",
+            "dinner",
+            "support_visit"
+          ]
+        },
+        "S": {
+          "skills": [
+            2,
+            3
+          ],
+          "available": [
+            3,
+            5
+          ],
+          "cap": 4,
+          "willing": [
+            "school_pickup",
+            "support_visit"
+          ]
+        }
+      },
+      0,
+      false,
+      {
+        "breakfast": [
+          "A",
+          0
+        ]
+      }
+    ]
+  },
+  "numpy": "2.3.5",
+  "scipy": "1.17.0"
+}

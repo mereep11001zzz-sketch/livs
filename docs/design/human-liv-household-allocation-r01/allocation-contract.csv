@@ -1,0 +1,17 @@
+ID,記録,分離,入力
+AC01,必要行為,生活の必要と提案,task_id window urgency reason
+AC02,本人状態,能力と疲労・体調,actor_id body capacity attention
+AC03,本人意思,選好と拒否,actor_id willing choice known_context
+AC04,予定,予定と実行,calendar_id occupied_slots actual
+AC05,候補,技能・道具・権限,actor task qualification resource constraint
+AC06,外部支援,合意と実行,provider_id consent budget contract
+AC07,家計,予算と支払実行,account_id reserved funds amount event
+AC08,提案,候補計算と確定分担,proposal_id version assignment expected_unmet
+AC09,承諾,世帯と外部支援の各意思,proposal_id signer scope timestamp
+AC10,確定,新規と古い版,assignment_id revision actors status
+AC11,完了,予定と実際の行動,task_id executed event outcome effort
+AC12,再相談,発生条件と本人の判断,trigger event new_proposal reason
+AC13,未充足,失敗と代替支援,task_id error severity notification
+AC14,自律設定,本人の意思と操作許可,actor_id permission mode
+AC15,保存,履歴・時点・版,world_id tick version causal_id
+AC16,UI,本人と共同の情報,viewer_id visible_fields choices reason
