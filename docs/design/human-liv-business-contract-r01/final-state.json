@@ -1,0 +1,118 @@
+{
+  "actors": {
+    "A": {
+      "credential": true,
+      "portfolio": [
+        "sample_A"
+      ],
+      "skill": 4
+    },
+    "B": {
+      "credential": false,
+      "portfolio": [
+        "sample_B"
+      ],
+      "skill": 2
+    }
+  },
+  "cash": {
+    "A": 245,
+    "B": 120,
+    "company": 490,
+    "customer": 240,
+    "escrow": 0,
+    "supplier": 825
+  },
+  "contracts": {
+    "P1": {
+      "pay": 145,
+      "status": "paid",
+      "work": 3,
+      "worker": "A"
+    }
+  },
+  "delegation": {
+    "manager": {
+      "active": false,
+      "purchase_cap": 15,
+      "rev": 2
+    }
+  },
+  "equipment": {
+    "company": true
+  },
+  "events": {
+    "P1": "{\"actor\":\"company\",\"candidate\":\"A\",\"id\":\"P1\",\"kind\":\"propose\",\"pay\":130,\"rev\":0}",
+    "P2": "{\"actor\":\"company\",\"candidate\":\"A\",\"id\":\"P2\",\"kind\":\"propose\",\"pay\":130,\"rev\":0}",
+    "P3": "{\"actor\":\"company\",\"candidate\":\"A\",\"id\":\"P3\",\"kind\":\"propose\",\"pay\":135,\"rev\":0}",
+    "P_high": "{\"actor\":\"company\",\"candidate\":\"A\",\"id\":\"P_high\",\"kind\":\"propose\",\"pay\":130,\"rev\":0}",
+    "counter": "{\"actor\":\"A\",\"id\":\"counter\",\"kind\":\"counter\",\"pay\":145,\"proposal\":\"P1\"}",
+    "counter_high": "{\"actor\":\"A\",\"id\":\"counter_high\",\"kind\":\"counter\",\"pay\":200,\"proposal\":\"P_high\"}",
+    "decline": "{\"actor\":\"A\",\"id\":\"decline\",\"kind\":\"decline\",\"proposal\":\"P2\"}",
+    "delegate_purchase": "{\"actor\":\"manager\",\"cost\":25,\"count\":2,\"id\":\"delegate_purchase\",\"kind\":\"buy_material\",\"rev\":1}",
+    "pay": "{\"actor\":\"company\",\"contract\":\"P1\",\"id\":\"pay\",\"kind\":\"settle\"}",
+    "produce1": "{\"actor\":\"A\",\"contract\":\"P1\",\"id\":\"produce1\",\"kind\":\"work\",\"units\":1}",
+    "produce2": "{\"actor\":\"A\",\"contract\":\"P1\",\"id\":\"produce2\",\"kind\":\"work\",\"units\":2}",
+    "revoke": "{\"actor\":\"company\",\"delegate\":\"manager\",\"id\":\"revoke\",\"kind\":\"revoke\",\"rev\":1}",
+    "sale": "{\"actor\":\"company\",\"count\":2,\"customer_consent\":true,\"id\":\"sale\",\"kind\":\"sale\",\"total\":160}",
+    "sign": "{\"actor\":\"company\",\"id\":\"sign\",\"kind\":\"sign\",\"pay\":145,\"proposal\":\"P1\"}"
+  },
+  "goods": {
+    "company": 1,
+    "customer": 2
+  },
+  "job": {
+    "credential": true,
+    "demand": 3,
+    "id": "J",
+    "open": false,
+    "rev": 1,
+    "skill_min": 3,
+    "work": 10
+  },
+  "proposals": {
+    "P1": {
+      "candidate": "A",
+      "pay": 145,
+      "rev": 0,
+      "signed": [
+        "A",
+        "company"
+      ],
+      "state": "accepted"
+    },
+    "P2": {
+      "candidate": "A",
+      "pay": 130,
+      "rev": 0,
+      "signed": [
+        "company"
+      ],
+      "state": "declined"
+    },
+    "P3": {
+      "candidate": "A",
+      "pay": 135,
+      "rev": 0,
+      "signed": [
+        "company"
+      ],
+      "state": "proposed"
+    },
+    "P_high": {
+      "candidate": "A",
+      "pay": 200,
+      "rev": 0,
+      "signed": [
+        "A"
+      ],
+      "state": "countered"
+    }
+  },
+  "tick": 0,
+  "wood": {
+    "company": 2,
+    "consumed": 6,
+    "supplier": 10
+  }
+}

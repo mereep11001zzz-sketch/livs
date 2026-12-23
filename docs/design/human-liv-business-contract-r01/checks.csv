@@ -1,0 +1,69 @@
+test,expected,actual,passed
+initial_conservation,True,True,True
+same_work_more_skill,True,True,True
+same_skill_more_demand,True,True,True
+same_skill_more_work,True,True,True
+funds_limit,130,130,True
+no_offer_if_insufficient,,,True
+bad_qualification,requirements_unmet,requirements_unmet,True
+bad_qualification no state mutation,same state,same state,True
+P1,applied,applied,True
+P_high,applied,applied,True
+counter_high,applied,applied,True
+counter_reject_limit,funds_or_limit,funds_or_limit,True
+counter_reject_limit no state mutation,same state,same state,True
+P3,applied,applied,True
+offer_does_not_create_job,0,0,True
+counter,applied,applied,True
+counter_does_not_create_job,0,0,True
+stale_terms,stale_terms,stale_terms,True
+stale_terms no state mutation,same state,same state,True
+P2,applied,applied,True
+decline,applied,applied,True
+declined_sign,not_authorized,not_authorized,True
+declined_sign no state mutation,same state,same state,True
+sign,applied,applied,True
+agreed_reserves_cash,145,145,True
+stale_open_offer,stale_or_unavailable,stale_or_unavailable,True
+stale_open_offer no state mutation,same state,same state,True
+equipment_failure,resources,resources,True
+equipment_failure_no_mutation,True,True,True
+skill_only_insufficient,requirements_unmet,requirements_unmet,True
+credential_only_insufficient,requirements_unmet,requirements_unmet,True
+sign,duplicate,duplicate,True
+sign no state mutation,same state,same state,True
+sign,event_conflict,event_conflict,True
+sign no state mutation,same state,same state,True
+early_pay,not_payable,not_payable,True
+early_pay no state mutation,same state,same state,True
+wrong_worker,contract_not_active,contract_not_active,True
+wrong_worker no state mutation,same state,same state,True
+produce2,applied,applied,True
+quota,resources,resources,True
+quota no state mutation,same state,same state,True
+produce1,applied,applied,True
+only_completed_goods,3,3,True
+pay,applied,applied,True
+actual_worker_paid_once,245,245,True
+pay,duplicate,duplicate,True
+pay no state mutation,same state,same state,True
+second_pay_id,not_payable,not_payable,True
+second_pay_id no state mutation,same state,same state,True
+no_sale_agreement,no_agreement,no_agreement,True
+no_sale_agreement no state mutation,same state,same state,True
+stock_fail,stock,stock,True
+stock_fail no state mutation,same state,same state,True
+sale,applied,applied,True
+delegate_purchase,applied,applied,True
+over_delegation,over_cap,over_cap,True
+over_delegation no state mutation,same state,same state,True
+unauthorized,permission,permission,True
+unauthorized no state mutation,same state,same state,True
+revoke,applied,applied,True
+revoked_purchase,permission,permission,True
+revoked_purchase no state mutation,same state,same state,True
+final_currency_material_conservation,True,True,True
+final_company_cash,490,490,True
+final_company_goods,1,1,True
+final_company_material,2,2,True
+reload_next_event_equal,True,True,True

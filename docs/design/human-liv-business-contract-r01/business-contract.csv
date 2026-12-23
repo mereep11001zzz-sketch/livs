@@ -1,0 +1,21 @@
+ID,記録,分離,入力
+BC01,求人需要,世界の需要と本人認識,job_id job_scope source need_tick
+BC02,候補,資格・実力・公開実績,actor_id skill credential portfolio visibility
+BC03,応募・営業,本人意思と相手の判断,application_id actor target purpose evidence
+BC04,報酬提示,見積と合意済み条件,offer_id job_rev amount scope valid_period
+BC05,交渉,初期提示と反対提案,counter_id offer_version requesting_actor terms
+BC06,双方同意,要求と署名・成立,contract_id participants signature version
+BC07,契約条件,仕事内容・期限・報酬・解除,contract_id scope quality due payable
+BC08,仕事,予定と実行または失敗,work_id contract actor event tick actual time
+BC09,身体状態,実力と疲労・技術,body_state skill fatigue result
+BC10,成果,予定数量と実品質,artifact_id design_id material quality inspection
+BC11,材料,入庫と消費・残在庫,lot_id owner amount move_event
+BC12,設備,所有・利用権と故障/稼働状態,equipment_id permission state
+BC13,事業,所有と資金・個人/共同家計,business_id account owner world
+BC14,支払い,債務と実際の支払い,obligation_id event_id payer payee amount
+BC15,受注販売,契約と在庫と所有の移動,order_id buyer quote consent delivery
+BC16,委任,権限・担当と所有,delegate_id scope limits rev expiry revoke
+BC17,情報,本人の認識と実際の事業状態,source confidence observed_tick
+BC18,履歴,事業イベントと投影状態,event_id schema_version snapshot
+BC19,失敗,不成立理由と再検討,reason retry alternative notification
+BC20,UI,閲覧権限・本人判断・決定履歴,viewer_id visible_fields decision_state
