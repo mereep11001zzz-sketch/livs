@@ -1,0 +1,225 @@
+{
+  "scope": "artificial permission, visibility, knowledge and dialogue proposal checks; not acoustics/ASR/LLM/real translation",
+  "original": {
+    "status": "heard",
+    "event_id": "speech-01",
+    "speaker": "A",
+    "language": "fixture-lang",
+    "heard": [
+      "luma",
+      "tava",
+      "seni"
+    ],
+    "understood": [
+      {
+        "form": "luma",
+        "meaning": "水",
+        "status": "known"
+      },
+      {
+        "form": "tava",
+        "meaning": null,
+        "status": "unknown"
+      },
+      {
+        "form": "seni",
+        "meaning": null,
+        "status": "unknown"
+      }
+    ],
+    "translation": []
+  },
+  "translation_example": {
+    "status": "heard",
+    "event_id": "speech-01",
+    "speaker": "A",
+    "language": "fixture-lang",
+    "heard": [
+      "luma",
+      "tava",
+      "seni"
+    ],
+    "understood": [
+      {
+        "form": "luma",
+        "meaning": "水",
+        "status": "known"
+      },
+      {
+        "form": "tava",
+        "meaning": null,
+        "status": "unknown"
+      },
+      {
+        "form": "seni",
+        "meaning": null,
+        "status": "unknown"
+      }
+    ],
+    "translation": [
+      {
+        "form": "luma",
+        "meaning": "水",
+        "source": "fixture-device",
+        "status": "translation"
+      },
+      {
+        "form": "tava",
+        "meaning": "持ってきて",
+        "source": "fixture-device",
+        "status": "translation"
+      },
+      {
+        "form": "seni",
+        "meaning": "あとで",
+        "source": "fixture-device",
+        "status": "translation"
+      }
+    ]
+  },
+  "learned": {
+    "status": "heard",
+    "event_id": "speech-02",
+    "speaker": "A",
+    "language": "fixture-lang",
+    "heard": [
+      "luma",
+      "tava",
+      "seni"
+    ],
+    "understood": [
+      {
+        "form": "luma",
+        "meaning": "水",
+        "status": "known"
+      },
+      {
+        "form": "tava",
+        "meaning": "持ってきて",
+        "status": "known"
+      },
+      {
+        "form": "seni",
+        "meaning": "あとで",
+        "status": "known"
+      }
+    ],
+    "translation": []
+  },
+  "tests": [
+    {
+      "id": "CO01_near",
+      "pass": true
+    },
+    {
+      "id": "CO02_partial",
+      "pass": true
+    },
+    {
+      "id": "CO03_no_hidden",
+      "pass": true
+    },
+    {
+      "id": "CO04_occlusion",
+      "pass": true
+    },
+    {
+      "id": "CO05_no_subtitle_leak",
+      "pass": true
+    },
+    {
+      "id": "CO06_far",
+      "pass": true
+    },
+    {
+      "id": "CO07_sense_difference",
+      "pass": true
+    },
+    {
+      "id": "CO08_world",
+      "pass": true
+    },
+    {
+      "id": "CO09_device_permission",
+      "pass": true
+    },
+    {
+      "id": "CO10_wrong_endpoint",
+      "pass": true
+    },
+    {
+      "id": "CO11_disabled_device",
+      "pass": true
+    },
+    {
+      "id": "CO12_translation_not_free",
+      "pass": true
+    },
+    {
+      "id": "CO13_translation_label",
+      "pass": true
+    },
+    {
+      "id": "CO14_translation_no_skill",
+      "pass": true
+    },
+    {
+      "id": "CO15_heard_not_world_truth",
+      "pass": true
+    },
+    {
+      "id": "CO16_event_duplicate",
+      "pass": true
+    },
+    {
+      "id": "CO17_unconfirmed_no_learning",
+      "pass": true
+    },
+    {
+      "id": "CO18_learning",
+      "pass": true
+    },
+    {
+      "id": "CO19_learning_once",
+      "pass": true
+    },
+    {
+      "id": "CO20_improved_understanding",
+      "pass": true
+    },
+    {
+      "id": "CO21_report_not_verified",
+      "pass": true
+    },
+    {
+      "id": "CO22_context_scoped",
+      "pass": true
+    },
+    {
+      "id": "CO23_candidate_world_mutation_rejected",
+      "pass": true
+    },
+    {
+      "id": "CO24_unknown_action",
+      "pass": true
+    },
+    {
+      "id": "CO25_unverified_claim",
+      "pass": true
+    },
+    {
+      "id": "CO26_clarify_allowed",
+      "pass": true
+    },
+    {
+      "id": "CO27_same_world_rules",
+      "pass": true
+    },
+    {
+      "id": "CO28_roundtrip",
+      "pass": true
+    }
+  ],
+  "passed": 28,
+  "total": 28
+}

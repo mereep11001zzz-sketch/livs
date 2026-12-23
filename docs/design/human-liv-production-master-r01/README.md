@@ -298,3 +298,8 @@ Codex Cloud制作は最終的に Persistent（モデリング）で担当の作�
 ![髪の編集](../human-liv-craft-ui-r01/01-hair.jpg)
 
 ![衣服設計](../human-liv-craft-ui-r01/03-pattern.jpg)
+
+## 11. 04:55 会話・言語・音声と知覚 R01
+[音声/言語契約](../human-liv-communication-r01/README.md)：公式技術9候補、OpenAL Soft 1.24.2で非ゲーム人工音8出力/10検査・再実行WAVハッシュ全一致。14データ契約・28/28人工会話/知識/権限検査・21実ゲーム試験。実音声STT/TTS・自然言語生成/学習・実ゲーム・人体の発話は未合格。聞こえた内容・理解した内容・翻訳・世界の事実を分離する。
+
+![会話・言語UI](../human-liv-communication-r01/language-ui.png)

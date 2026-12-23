@@ -1,0 +1,10 @@
+ID,source,technology,license_reference,current_result,limits
+T01,https://github.com/ggml-org/whisper.cpp,local ASR C/C++,MIT repo,未実行,個体認識と音声文字化は別
+T02,https://github.com/openai/whisper/blob/main/model-card.md,original model recognition/translation,MIT source and weights,未実行,幻覚と日本語/他言語認識精度
+T03,https://huggingface.co/hexgrad/Kokoro-82M,TTS 82M model,Apache-2.0 card,未実行,音声権利・各言語・G2P・声質と感情
+T04,https://github.com/myshell-ai/MeloTTS,Japanese CPU speech candidate,MIT code,未実行,重み学習素材の別確認
+T05,https://k2-fsa.github.io/sherpa/onnx/c-api/html/tts.html,offline TTS C API,実配布パッケージの条件別確認,未実行,既成英中Kokoroで日本語を保証しない
+T06,https://github.com/ggml-org/llama.cpp/blob/master/grammars/README.md,local C++ inference structured output,MIT repo,未実行,生成JSONの構文と世界検証を分離
+T07,https://huggingface.co/Qwen/Qwen3-0.6B,multilingual local text candidate,Apache-2.0 card,未実行,実対話の品質/速度と情報制約
+T08,https://github.com/kcat/openal-soft,3D positional and HRTF audio,LGPL repo+HRTF別ライセンス,1.24.2実ループバック8出力,実音声/マイク/ゲーム/物理遮蔽未検証
+T09,https://valvesoftware.github.io/steam-audio/doc/capi/index.html,acoustic propagation/occlusion/reflection,Apache-2.0 repo https://github.com/ValveSoftware/steam-audio,候補未実行,独自エンジンに実環境音響/性能検証

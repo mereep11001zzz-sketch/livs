@@ -1,0 +1,15 @@
+ID,record,authority,data,verification
+VC01,SpeechInput,player,input_id mode language audio/text consent timestamp,音声認識と世界内発話を区別
+VC02,Utterance,individual intent,speaker_id event_id language tokens intended_meaning volume time route,文字/音声/選択肢で同じ世界ルール
+VC03,Propagation,world acoustic,source_pos listener_pos occluder path materials direction gain time,物理音響実測と個人の理解は独立
+VC04,CommunicationMedium,world/ownership,device_id endpoints active network permission range,接続/通信相手・権限・切断
+VC05,Perception,individual sense,listener_id event_id heard_chunks threshold source time confidence,聞こえない内容を露出しない
+VC06,LanguageKnowledge,individual,language_id vocabulary/grammar confidence learning_event provenance,個体ごとの習得と未習得
+VC07,Comprehension,individual,heard_form understood_tokens unknown inference source,部分理解・不明・誤解区分
+VC08,Translation,world device/interpreter,event_id text interpreted meaning provider confidence,翻訳を本人知識へ自動コピーしない
+VC09,LearningEvent,individual,time language token confirmation exposure skill_before_after,学習/再確認と経験
+VC10,BeliefMemory,individual,claim subject source evidence confidence confirmed_world_fact_ref,他者の主張と世界の事実を分離
+VC11,DialogueProposal,local generation,actor scoped_context action text evidence uncertain_terms,生成提案だけで世界更新禁止
+VC12,DialogueOutcome,world ledger,Intent/Action/Outcome event_id result interruption,同じ世界権限/接触/資源条件で実行
+VC13,VoiceProfile,individual body,voice_id locale age timbre pitch tempo emotion state rights revision,個体維持・声の権利・品質検証
+VC14,SpeechPose,rig/audio,phoneme timing viseme expression gaze breathing audio sequence,同一発話の音・口・顔・身体を同期
