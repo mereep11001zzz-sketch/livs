@@ -16,3 +16,5 @@
 優先する試験は「独自エンジンで本当に遊べるか」と「モデル修正が次の試遊版へどれだけ早く届くか」。プロジェクトの要件に不要な大型依存や有料環境は追加しない。
 
 - **UIはLIVSの体験を起点にする。** 全UIの設計・画面・検証は [livs-ui-ux](.agents/skills/livs-ui-ux/SKILL.md) と [全UI共通基準](docs/design/ui-interaction-standard-r01/README.md) を使う。対象・意図・反応の操作性を先に検証、後から独自の見た目を作る。UIの外観不採用と操作試験を混同しない。生成画像を実ゲームの証拠にしない。
+
+- **造形はLIVS専用の形状・外観スキルを使う。** [livs-modeling-art-direction](.agents/skills/livs-modeling-art-direction/SKILL.md) を全造形、[livs-organic-sculpt](.agents/skills/livs-organic-sculpt/SKILL.md) を有機形状、[livs-production-mesh](.agents/skills/livs-production-mesh/SKILL.md) を変形用・製品化の該当工程に用いる。[技術と評価](docs/design/modeling-skill-standard-r01/README.md)。ランドマーク・穴・数値の合格から外観を推定しない。原画、複数方向、面/量感/曲率/接続と独立レビューを先に行う。
