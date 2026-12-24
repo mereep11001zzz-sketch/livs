@@ -1,0 +1,64 @@
+表	ID	扱い	確認した範囲	不足・今回の境界	表示先
+統合	SA01	正本照合	原画のGitオブジェクトと顔の原寸切り出しを確認。	自由視点、隠れた部位や採用後の見え方は含まない。	START.md inputs.json
+統合	SA02	外観未合格	別の成人2人を空シーンから造形。立位とA、六方向、原画角、寄りを同じ撮影版から取得。	眉間・眼窩・鼻口・頬顎に本人像の差。髪の下や衣類下は補完。	views/r09/{p}-portraits.jpg {p}/r09/review.jpg qa/index-r09.md
+統合	SA03	配置案	頭蓋の外面と下顎角を切断。左右の顎関節中心を仮置き。	頭蓋骨、上顎・下顎骨と軟部の境界や骨厚、歯列は未実体化。	{p}/r09/internal/joint-clearance.csv qa/surface/track-r09/plates/{p}-core.png
+統合	SA04	部分検証	両眼球とまぶたの位置、耳、鼻、口、下顎を同一原本で比較。	眼球は作風上の形状。完全閉眼は試作で交差。耳道、鼻腔、咬合と下顎軌道は未検証。	{p}/r09/internal/eye-sections.csv parts/h02/README.md qa/surface/track-r09/plates/{p}-mouth-R.png
+統合	SA05	部分検証	顔の支持面と法線を照合。眼裂と折れは左右別に一時変形。	表情筋と脂肪の分離、皮膚の折り畳みと滑り、連動する表情は未実証。	qa/surface/focus/plates/{p}-focus.png parts/h02/fold/README.md
+統合	SA06	配置案	関節中心と体節の長さ、姿勢別の位置、体表までの余地を記録。	全骨の体積や軟骨、回転軸、限界角、骨格運動は未検証。	{p}/r09/internal/joint-clearance.csv {p}/r09/internal/pose-change.csv
+統合	SA07	配置案	脊柱・肩帯・肋骨・骨盤の経路案と体表断面を対応。	胸腹内部の分割、骨形状、肩甲骨の滑走、呼吸を検証していない。	{p}/r09/internal/paths.json views/r09/{p}-sections-trunk.jpg
+統合	SA08	部分検証	肩から手指までを両側で追い、上腕・前腕・掌・指節の実断面と幅を調べた。	回内外、掌側の腱、母指対立と物体の把持は未検証。	views/r09/{p}-detail-hand.jpg {p}/r09/measure/local/arm-sweep.csv
+統合	SA09	部分検証	脚と足の別方向、膝と各趾の断面、足底の高さ別外形を確認。	重心、接地圧、踵のつぶれ、歩行と足指の踏み返しは未検証。	views/r09/{p}-detail-foot.jpg {p}/r09/measure/local/foot-slices.csv
+統合	SA10	配置案	既存の筋群と部位IDを関連付け、経路案と体表との距離を記録。	起始・停止の付着面、筋腱・筋膜の形、収縮や滑走は未実証。	parts/r09/links.csv {p}/r09/internal/path-clearance.csv
+統合	SA11	仮定の試算	指定位置で皮膚と脂肪の仮定厚を変えて残る余地を計算。	各脂肪区画の形、支持靱帯と個人別の厚さ・質量は不明。	{p}/r09/internal/layer-sensitivity.csv
+統合	SA12	部分検証	体表を連続した閉面とし、灰色と単一材、仮の明度・色、光の向きを比較。	皮膚の独立した厚みや変形、材質の仕上げ、年齢による変化は対象外。	views/r09/{p}-finish.jpg qa/lighting.csv qa/registered/register.json
+統合	SA13	配置案	器官などの位置案と経路の断面交点、外面までの距離を計算。	個別器官、神経と血管の断面・接触・機能・組織の収支は未検証。	{p}/r09/internal/organ-inputs.csv {p}/r09/internal/sections/crossings.csv
+統合	SA14	対象外	髪なしの頭頂・耳根と原画で遮蔽された位置を区別。	頭髪や体毛の造形、毛根・分け目や皮膚との接続は行わない。	qa/review-r09-face.md
+統合	SA15	部分検証	男性パンツ、女性ブラとパンツを別メッシュとして両静止姿勢で距離・交差を検査。	縁の段差、裏の見栄え、着脱、中間動作での接触と圧力は未合格。	qa/review-r09-edges.md qa/review-r09-technical.md
+統合	SA16	対象外	成人2人の設計基準に限る。	他の年齢、成長と加齢は未実施。	CONTRACT.md
+統合	SA17	操作試験	同じ人の片側・両側や複合変更、他部位の保全と復元を検査。	複数の独立個体を生成できる証拠、年齢、家系、入力の安定域なし。	parts/README.md parts/h02/axis-evidence.csv
+統合	SA18	対象外	体験仕様の識別数を入力で確認。実ゲームは0/115。	ゲーム、エンジン、実機・実時間操作、保存互換、性能は検証していない。	START.md
+図版	V-B01	外観未合格	成人の四面、上下、斜めと姿勢比較。	原画の本人像と衣服下の正確さが未達。	{p}/r09/review.jpg views/r09/{p}-change-body1.jpg
+図版	V-B02	対象外	成人基準のみ。	7段階の同一人物は未実施。	CONTRACT.md
+図版	V-B03	対象外	異なる成人2人の基準身長と体節寸法を区別。	身長・骨格だけを変更した同一人物の変化は未検証。	{p}/r09/measure/lengths.csv
+図版	V-B04	仮定の試算	厚さを変えたときの残りの距離を試算。	筋肉量や脂肪量と連動する立体変化は未実証。	{p}/r09/internal/layer-sensitivity.csv
+図版	V-L01	配置案	関節・経路の設計座標、姿勢別位置、断面交点。	骨と関節面の実体・駆動は未実証。	{p}/r09/internal/joint-clearance.csv
+図版	V-L02	配置案	筋群の参照先と検討経路を記録。	筋の実体積・腱と筋膜の滑りは未検証。	{p}/r09/internal/path-clearance.csv
+図版	V-L03	部分検証	見える体表の実断面と条件付きの厚さ試算。	独立した組織境界や厚さの保証なし。	{p}/r09/internal/layer-sensitivity.csv
+図版	V-L04	配置案	主要器官の基点と体表までの距離。	接触、収支、機能を持つ実体なし。	{p}/r09/internal/organ-inputs.csv
+図版	V-L05	配置案	神経・血管関連の識別枠と断面に対する位置関係。	経路網と個々の太さの実証なし。	parts/r09/structures.csv {p}/r09/internal/paths.json
+図版	V-H01	外観未合格	頭部六方向、原画と同角度、実際の両斜め、局所、断面を比較。	本人性と見えない奥行きに確証がない。	views/r09/{p}-portraits.jpg views/r09/{p}-sections-head.jpg
+図版	V-H02	操作試験	中立の眼窩・上下まぶたと試験的な変形を比較。	閉じ切れない。表情の駆動と直接編集を実装していない。	parts/h02/README.md
+図版	V-H03	部分検証	灰色・仮材質で面の影響を分離。	髪は制作せず、肌材質・色を確定しない。	views/r09/{p}-finish.jpg
+図版	V-E01	部分検証	左右の手足と体幹の局所撮影・断面。	つかむ、踏む、体をひねる動作と接触は未検証。	views/r09/{p}-detail-hand.jpg views/r09/{p}-detail-foot.jpg
+図版	V-W01	部分検証	下着と体の投影・裾を別々に照合。	着脱・試着や連続的なずれは未試験。	qa/review-r09-edges.md views/r09/{p}-S01.jpg
+図版	V-M01	姿勢限定	立位とAの同一人物の静止形状を照合。	途中の挙動や全身動作としての成立は未検証。	views/r09/{p}-change-body2.jpg
+図版	V-D01	部分検証	生成手順、別起動、原本の座標と材質区分を照合。	ゲーム用の生成と保存互換は対象外。	qa/replay-{p}-r09.json
+図版	V-U01	対象外	レビュー用の断面・原画ビューアのみ。	ゲームUIや直触りの操作は未実装。	output/browser-check.json output/portrait-check.json
+図版	V-Q01	部分検証	試作の不合格理由を実画と同じ範囲の再検査に結び付けた。	採用例や製品の合否基準を定めるには不足。	qa/index-r09.md qa/surface/README.md
+断面	GI01	部分検証	頭部の横断、矢状、冠状と耳の裏の実像、左右の面の向き。	髪で隠れた頭蓋冠と耳輪、頭皮厚は未確定。	views/r09/{p}-sections-head.jpg qa/surface/track-r09/plates/{p}-core.png
+断面	GI02	外観未合格	眼球断面、まぶたと頬の面、鼻翼・唇と顎の形を左右と斜めで確認。	眉間・白目・目頭の形と瞳の見え方は複合要因。完全閉眼は未達。	qa/support/{p}-review.jpg qa/eye-light/README.md qa/surface/track-r09/plates/{p}-face-L.png
+断面	GI03	部分検証	立位とAの肩帯、腋窩、首を切断。縦の検査窓から外れた肩の4点を再取得。	肩を上げる途中の体積維持、肩甲骨の滑りと脇の畳みは未実証。	views/r09/{p}-change-joints.jpg qa/surface/r08-r09/window-check.csv
+断面	GI04	部分検証	胸郭外周から背、上腹、腹部の表面と経路の断面交点。	背面は補完。呼吸・体幹のひねり、内部器官の厚みなし。	views/r09/{p}-sections-trunk.jpg {p}/r09/internal/sections/crossings.csv
+断面	GI05	部分検証	体幹の輪と手、左右大腿の輪を面の基準点と高さで区別。裾を体表と分けた。	骨盤の内部と股関節回転時の衣服・大腿の接触は未検証。	{p}/r09/measure/sections-1.csv qa/review-r09-edges.md
+断面	GI06	部分検証	上腕から前腕、指の局所断面とA姿勢の投影を照合。	指股・付け根と手首、回内外、把持時の支持と接触は未合格。	{p}/r09/measure/local/arm-sweep.csv views/r09/{p}-detail-hand.jpg
+断面	GI07	部分検証	膝・すねから足趾と足底を確認。足元から離れた輪を高さで区別。	接地圧は不明。立位の足の面に頭部の輪を含む例あり。	views/r09/{p}-detail-foot.jpg {p}/r09/measure/local/foot-slices.csv qa/review-r09-technical.md
+断面	GI08	配置案	関節点と経路の断面交点、仮厚の感度と体表の余地。	連続体としての骨・筋腱・神経・血管・脂肪と皮膚の組織境界は未実証。	{p}/r09/internal/path-clearance.csv {p}/r09/internal/layer-sensitivity.csv
+断面	GI09	部分検証	指定の下着を別構造で表示し、裾と脇、体表との境界を検査。	髪と着脱は対象外。衣服下の体形は推定。	views/r09/{p}-S01.jpg qa/review-r09-edges.md
+断面	GI10	基準個体のみ	成人2人の寸法、外周と計測位置、局所変形後の差。	同じ個体の局所操作から複数個体・年齢の分布や成立範囲は推定できない。	{p}/r09/measure/dimensions.json parts/h02/fold/README.md
+投影	GI01	原画照合	顔の原画座標と実投影。見える点と遮蔽・推定点を区別。	原画に視差と実カメラ値がない。顔の数値と本人の印象を別に扱う。	views/r09/{p}-facial.jpg {p}/r09/render-points.json qa/review-r09-face.md
+投影	GI02	補完	頭部と全身の四面を同じ個体から投影し、各補完図と重ねた。	真横・後面・髪の下の形は案。補完図同士にも姿勢や衣服差がある。	views/r09/{p}-H02.jpg views/r09/{p}-R03.jpg views/r09/opposing.csv
+投影	GI03	配置案	両姿勢の関節点案から体表までの余地と移動量を記録。	関節面と回転軸の解剖学的一意性は未実証。	{p}/r09/internal/joint-clearance.csv {p}/r09/internal/pose-change.csv
+投影	GI04	配置案	左右の顎関節案、耳根と下顎角を含む断面および別照明。	耳輪外端と隠れた原画の点の対応は不明。関節面、耳道、咬合と顎運動は未検証。	views/r09/{p}-sections-head.jpg views/r09/{p}-change-mirror.jpg
+投影	GI05	部分検証	眼球とまぶたの表面、頬と鼻口の接続を断面と光線で確認。	感覚器内部の実形と運動は未確認。	{p}/r09/internal/eye-sections.csv parts/h02/README.md views/r09/{p}-detail-head.jpg
+投影	GI06	実測と推定	基準身長の実形から体節長、断面の幅・奥行き・外周を算出。	ランドマーク位置は設計案。分節姿勢、原画の奥行きと人体母集団の真値ではない。	{p}/r09/measure/lengths.csv {p}/r09/measure/sections-1.csv
+投影	GI07	部分検証	閉曲線面積、領域別の体表内面積と仮定した厚さの影響。	体表内を組織別に分解した質量・体積、圧縮・滑走、内部構成比は未確定。	{p}/r09/internal/regional-areas.csv {p}/r09/internal/layer-sensitivity.csv
+投影	GI08	姿勢限定	自然立位とA姿勢の静止形状を同条件で比較。	中間の運動、重心移動、荷重と接触は未合格。	views/r09/{p}-change-body1.jpg views/r09/{p}-change-body2.jpg {p}/r09/internal/pose-change.csv
+投影	GI09	検証版のみ	編集版を別起動で読み、再生成した座標と材質区分、局所差と非対象部位を照合。	表情・全身リグ、変形用トポロジー、ゲーム形式と性能は未検証。	qa/replay-{p}-r09.json qa/review-r09-technical.md qa/support/README.md
+追加	GIR01	原画照合	採用原画と髪なし正面、両斜めを並べた。	髪あり表示は原画のみ。髪の制作は対象外。	views/r09/{p}-portraits.jpg qa/review-r09-face.md
+追加	GIR02	補完	頭部の実投影、上下と補完の斜め、耳の裏を照合。	補完画角は同一個体と保証できず、原画が見せない頭形は案。	views/r09/{p}-detail-head.jpg views/r09/{p}-H02.jpg views/r09/{p}-sections-head.jpg
+追加	GIR03	補完	補完図の下着四面、旧四面、基準姿勢の輪郭と体節位置を比較。	手と体幹の重なり、体形・姿勢・衣服の差が残る。	views/r09/{p}-S01.jpg views/r09/{p}-R02.jpg views/r09/{p}-R03.jpg views/r09/{p}-anchors.jpg
+追加	GIR04	部分検証	左右の手と指、親指側と手のひら側の補完および実断面。	細部の付け根、母指対立・把持・接触は未合格。	views/r09/{p}-detail-hand.jpg {p}/r09/internal/cp-index.csv
+追加	GIR05	部分検証	足趾・踵・足裏の実投影と補完、床高別の占有幅。	左右や側面条件が補完図で一定ではない。蹴り出しや荷重は未検証。	views/r09/{p}-detail-foot.jpg {p}/r09/measure/local/foot-slices.csv
+追加	GIR06	配置案	主要層の識別、断面と経路配置、仮厚の影響。	組織別の実形、質量の収支と変形は未検証。	parts/r09/structures.csv {p}/r09/internal/sections/crossings.csv
+追加	GIR07	成人のみ	下着を別に保ち、成人2人の基準形および片側の局所変更を検査。	髪、他年齢、独立した個体生成は対象外。	qa/review-r09-edges.md parts/h02/axis-evidence.csv
+追加	GIR08	対象外	静止姿勢、眼の一時操作と資料閲覧を検査。	運動・操作UI・独自エンジンでの動作は実証していない。	parts/h02/README.md output/browser-check.json
