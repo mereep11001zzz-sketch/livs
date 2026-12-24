@@ -12,6 +12,8 @@ from scipy.sparse.csgraph import connected_components
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from ocular import clearance
 from pose import rotate
+import brow_control as bc
+from brow_release import read, validate, EXPECTED_COORDS, REVISION, ANCHORS
 
 
 def vertex_fans(m):
@@ -122,7 +124,19 @@ def main():
     path=Path(bpy.data.filepath)
     marks=json.loads(path.with_name('landmarks.json').read_text(encoding='utf-8'))
     scene=bpy.context.scene
-    assert scene['revision']==marks['revision']
+    assert scene['revision']==marks['revision']==REVISION
+    log=json.loads(path.with_name('brow-r06.json').read_text())
+    assert log['base_source_sha256']==bc.BASE and log['revision']==REVISION
+    with np.load(path.with_name('brow-r06.npz'),allow_pickle=False) as patch:
+        ids,old,new=[patch[key] for key in ('id','old_m','new_m')]
+    assert (bc.digest(ids),bc.digest(old),bc.digest(new))==(log['index_sha256'],log['before_sha256'],log['after_sha256'])
+    m=scene.objects['Body'].data
+    validate(m)
+    for key in m.shape_keys.key_blocks:
+        a=read(key.data,expected=log['pose_keys_sha256_after'][key.name])
+        assert np.array_equal(a[ids],new)
+        a[ids]=old
+        assert bc.digest(a)==bc.POSE[key.name]
     assert not bpy.data.libraries and not list(bpy.utils.blend_paths(absolute=True))
     names=('Body','Eye.R','Eye.L','Trunks')
     assert {o.name for o in scene.objects if o.type=='MESH'}==set(names)
@@ -144,6 +158,12 @@ def main():
             assert np.abs(V[:,0]).max()>600.
             assert np.allclose(base[base[:,2]>1520.],V[base[:,2]>1520.])
         body=scene.objects['Body'].evaluated_get(dg)
+        tag='Standing' if frame==1 else 'A'
+        coords=read(body.data.vertices,expected=EXPECTED_COORDS[tag])
+        assert np.array_equal(coords[ids],new)
+        validate(body.data)
+        for name,i in ANCHORS.items():
+            assert np.max(abs(V[i]-marks['face'][name]))<.001
         Q,T=polygons(body.data)
         gaps={}
         for side,name in ((1.,'Eye.R'),(-1.,'Eye.L')):
@@ -152,6 +172,7 @@ def main():
         record['eye_separation_lower_mm'][str(frame)]=gaps
         record['support_centers'][str(frame)]=centers(body,marks,frame)
         record['poses'][str(frame)]=info
+    record['local_edit_verified']=EXPECTED_COORDS
     if '--' in sys.argv:
         Path(sys.argv[sys.argv.index('--')+1]).write_text(json.dumps(record,indent=2)+'\n')
     print('M01 REOPEN OK',scene['revision'],record['eye_separation_lower_mm'])

@@ -91,7 +91,7 @@ def write_json(V,path):
             for name,rows in table.items():
                 group[name+code] = [stance.placed(convert(u,v,w,side)) for u,v,w,*_ in rows[1:]]
     data = {
-        'person':'M01', 'revision':'DV01-M01-05', 'units':'mm',
+        'person':'M01', 'revision':'DV01-M01-06', 'units':'mm',
         'face':face, 'joints':joints, 'joints_A':arms,
         'extra': {'fingers':fingers,'toes':toes,
                   'abduction_deg':ABDUCTION_DEG,

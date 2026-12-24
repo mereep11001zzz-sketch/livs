@@ -140,7 +140,7 @@ def deliver(archive,destination):
         s.timeline_markers.new('Standing',frame=1)
         s.timeline_markers.new('A',frame=2)
         ob['role'] = 'Continuous adult M01 surface'
-        s['revision'] = 'DV01-M01-05'
+        s['revision'] = 'DV01-M01-06'
         s['source_art'] = 'c9d777bff939f41ff35353ca043510a573b4aaa0'
         s['authority'] = 'Design study only. No production approval.'
         s['axis'] = '+X anatomical right, +Y anterior, +Z superior'
@@ -151,8 +151,11 @@ def deliver(archive,destination):
                 area.spaces.active.region_3d.view_distance = 3.
                 area.spaces.active.region_3d.view_location = (0.,0.,.925)
                 area.spaces.active.shading.color_type='MATERIAL'
+        # 姿勢キーと無彩色の値を確定した後に、両姿勢の同じ頭部だけに適用する。
+        from brow_release import install
         target = Path(destination).resolve()
         target.mkdir(parents=True,exist_ok=True)
+        install(ob, target)
         bpy.ops.wm.save_as_mainfile(filepath=str(target/'source.blend'),compress=True,check_existing=False)
 
 
