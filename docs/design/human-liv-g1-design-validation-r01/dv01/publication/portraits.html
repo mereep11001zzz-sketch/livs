@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>顔を照らし合わせる｜LIVS G1 · DV01</title>
+<style>/*CSS*/</style>
+</head>
+<body>
+<header><span class="brand">LIVS <i></i> G1　<b>DV01</b></span><h1>顔を照らし合わせる</h1>
+<span class="caution">設計検証　／　外観未合格</span><button id="help">読み方</button></header>
+<noscript>この操作には JavaScript が必要です。同梱の PDF でも対応点を確認できます。</noscript>
+<p id="busy" role="status">画像を展開しています…</p>
+<main hidden>
+<section id="choices" aria-label="比較の選択">
+<label>対象<select id="who"><option value="M01">M01　成人男性</option><option value="F01">F01　成人女性</option></select></label>
+<label>基準の像<select id="lhs"></select></label>
+<label>比べる立体<select id="rhs"></select></label>
+<label>表示<select id="view"><option value="pair">横に並べる</option><option value="wipe">境を動かす</option><option value="fade">重ねる</option></select></label>
+<label>目印<select id="marks"><option value="one">注目点</option><option value="all">観測した点</option><option value="off">隠す</option></select></label>
+<label>読取幅を加算<select id="width">
+<option value="1">原画 ＋ 立体</option><option value=".5">原画 ＋ 立体の半分</option><option value="0">原画のみ</option>
+</select></label>
+</section>
+<section id="work" aria-label="原画と実投影">
+<div id="images">
+<div id="imagelabel"><b id="aName"></b><b id="bName"></b></div>
+<div class="canvas"><canvas tabindex="0" id="board" aria-label="基準と立体。クリックで目印を選択。ドラッグまたは矢印キーで移動。プラス、マイナスで拡縮。"></canvas></div>
+<div id="blend" hidden><label id="kind" for="mix">境の位置</label>
+<input id="mix" type="range" min="0" max="100" value="50"><output id="part" for="mix">50%</output></div>
+<div id="actions"><button id="minus" aria-label="縮小">−</button><button id="plus" aria-label="拡大">＋</button><button id="full">全顔</button><button id="focus">局所</button>
+<button id="clean" aria-pressed="false">目印を隠す</button><span id="how">ドラッグで移動　／　目印を選んで拡大</span></div>
+<p id="key"><span>明瞭点</span><span>推定点</span><span>両瞳</span>　白い小円は原画の点。四角は選択中の読取幅。</p>
+</div>
+<aside>
+<h2>原画との距離</h2><p id="rule"></p>
+<div id="totals"><div><small>明瞭点</small><b id="visible"></b></div><div><small>推定点</small><b id="guess"></b></div><div><small>未評価</small><b id="unknown"></b></div></div>
+<div class="section-top">
+<label>注目点<select id="feature"></select></label>
+<div class="turn"><button id="prev" aria-label="前の目印">‹</button><button id="next" aria-label="次の目印">›</button></div></div>
+<div id="status" role="status"></div>
+<table id="values"><caption>画面の座標　原画 px</caption>
+<thead><tr><th>像</th><th>横 u</th><th>縦 v</th><th>±幅</th></tr></thead><tbody></tbody></table>
+<p id="comment"></p>
+<div id="history"><h3>各稿の横差と縦差</h3>
+<canvas id="chart" width="900" height="420" aria-label="初稿から第7稿の横と縦の差。単位は原画 px。"></canvas>
+<p>同じ高さを選べなかった場合にも差が出ます。</p></div>
+<button id="save">全稿の読取表を CSV で保存</button>
+</aside>
+</section>
+<details><summary>同じ画角かを確認する</summary><div id="origin"></div></details>
+</main>
+<dialog aria-labelledby="guide"><form method="dialog"><button>閉じる</button></form>
+<h2 id="guide">この図の使い方</h2>
+<h3>まず顔全体を、目印を隠して比較</h3>
+<p>採用原画と、髪を外した 7 稿の Cycles 画像を収録しました。まぶたと頬、鼻翼、口元、顎、耳のつながりに注目します。「基準の像」を前の稿にすると、立体どうしも比較できます。</p>
+<h3>同じ位置を拡大</h3>
+<p>両瞳の中央を原点にし、保存時のカメラを維持します。横並びでは左右の拡大と移動が連動します。「局所」で注目点へ移動。境を動かしたり重ねたりする場合は画像下のスライダーを使います。スライダーが右端なら、境では基準の像、重ねでは比べる立体を全面に表示します。</p>
+<h3>座標と読取幅</h3>
+<p>右が横の正、下が縦の正です。立体の初読と原画の位置の差が、横・縦とも読取幅の和の内側かを確認します。右欄の数値は常に原画と選択した立体の比較です。原画だけの幅でも再集計できます。各点の元の幅は表に維持します。</p>
+<p>瞳は位置合わせに使ったため集計外。髪で隠れる点と観測のない点は「未評価」にまとめました。目盛りも読取幅も原画の px 単位です。寸法、奥行き、同一性の許容値には換算できません。</p>
+<h3>キーボードと保存</h3>
+<p>画像にフォーカスして矢印で移動、＋・−で拡大縮小、0 で全顔へ。現在の選択は URL の # 以降に残せます。全稿の表には初回の横と縦の読み、画角内の座標、選択した幅での判定と元の判定を併記します。</p>
+</dialog>
+<script type="application/json" id="catalog">/*DATA*/</script>
+<script>/*JS*/</script>
+</body></html>
