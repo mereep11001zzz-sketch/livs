@@ -2,6 +2,30 @@
 
 2026-12-24 09:23 JST：本人選択B「担当別スキル＋共通・専門技術スキルを組み合わせる」。今までの7スキルと既決方針を保持する。以下は体系・担当割当の設計候補であり、未作成スキルを発見済み・インストール済み・Cloudで実行済みと扱わない。既存の造形・柔軟物の設計検証は中断せず、同じ成果を再制作しない。
 
+## 2026-12-24 16:53 JST｜造形スキルを実行能力で再設計（本人決定 A）
+**制作は停止中。** 今回の許可は既存スキルの整理と、以下3本の実行機能・入出力・評価を具体化する設計だけ。新しいモデル制作・技術導入・実行・スキルの正式採用はまだ行わない。既存の技能や原本、個体生成方針を残す。新規の説明書や技能名の量産はしない。
+
+### 実物から判明した不足
+[初回方式比較の固定証拠3e38e72](https://github.com/mereep11001zzz-sketch/livs/tree/3e38e72f0ce85f731e47c227f2fd6492b6233409/docs/design/human-liv-m01-two-method-trial-r01) の A（src/loft.py）は CRANIAL・NOSE・ALA_Y/Z・LIP・CHIN 等のM01固有の座標列、B（src/cage.py）は固定Z列・dimensions/relief・mandible・sculpt_nose等のM01固有の幅/支持/補正値から形成。どちらの make() も現時点で主な入力は修正フラグで、独立する個体仕様の変更を受け取る共通形状生成インターフェースではない。曲面とケージで表面評価方法は異なるが、主要形状の成立は人ごとの数値記述へ依存している。匿名13面比較はC（R09）＞B＞A、すべて外観不合格。既存の候補スキルは「造形で何をすべきか」の指示が主体で、視覚的な指摘を実際の操作・再利用可能な生成制御へ移すこと、別個体で品質を証明することが未確立。個体差の生成に成功したことを示す証拠はない。
+
+### 3本の実行能力（実装名は仮、既存技能の拡張）
+|実行能力|既存スキルへの統合|入力→実行→出力|
+|---|---|---|
+|P0-S1 立体造形操作|organic-sculpt / face-anatomy-sculpt / surface-integration|編集可能原本・局所解剖ID・支持/固定範囲・目的を入力。複製上で対象領域を選び、大域の量感・局所の押し引き、弾性変形、面の方向/曲率の調整、体積や支持を保つ平滑化、接続の調整を実行。操作前後の原本/差分・選択領域・影響量・断面と再現データを返す。|
+|P0-S2 個体生成・連動|anatomical-variation / anatomical-part-design / surface-integration|共通の部位IDと局所フレーム、個体仕様（骨格と支持組織・生来値・seed・年齢/状態・外見目標・固定値）を入力。形状に応じて接続位置と局所変形場を計算、必要な独立構造と連続面を生成。妥当性、変更/非変更部位、連動理由、失敗理由、編集可能原本・レシピを出力。個別の最終頂点座標を書き直す方式を採用しない。|
+|P0-S3 視覚差→造形修正|reference-reconstruction / modeling-art-direction / visual-quality-review|原画・補助参照と可視性/信頼領域・固定投影・比較用レンダーを入力。差を「どの部位のどの主要面/厚み/方向/支持が違うか」に帰属し、S1/S2で扱える修正目標へ変換。正面だけの点合わせ、見えない形の唯一解化、材質での隠蔽を禁止。操作候補を別原本へ適用、同条件の全体/局所/斜め/断面を比較し、改善・退行・不明を返して採用/復帰を判定。独立レビュー担当は編集せず判定する。|
+
+**実行インターフェース案（未実装）**：
+- S1: `inspect(region_id, views, sections)` → `edit(region_id, operation, target, radius, anchors, limits)` → `validate_and_save(before, after, replay)`。部位のローカル座標、操作マスク、方向・範囲・固定境界が必要。操作対象外の形状が動くか、接触・体積・局所面が破綻するかを返す。意味のない一律スムーズ、手作業頂点列の累積を避ける。Blender [Grab](https://docs.blender.org/manual/en/4.3/sculpt_paint/sculpting/brushes/grab.html)、[Elastic Deform](https://docs.blender.org/manual/en/4.3/sculpt_paint/sculpting/brushes/elastic_deform.html)、[Smooth](https://docs.blender.org/manual/en/4.3/sculpt_paint/sculpting/brushes/smooth.html)、[Multires](https://docs.blender.org/manual/en/4.3/modeling/modifiers/generate/multiresolution.html)の操作能力が参考。Cloud headless で同じブラシAPIが動くと仮定せず、実行可能なデータAPI/数理操作と比較して確認する。
+- S2: `generate(individual_spec, recipe_version)`、`change(handle_id, target, locked)`、`check_constraints()`。解剖フレーム/アンカー、局所変形場、局所目標、表面/接続を別データとして、既存[117項目一次分類と個体生成決定](../human-liv-integration-r01/README.md)へ接続。ライブラリ候補 [libiglの形状変形・bounded biharmonic weights/ARAP等](https://libigl.github.io/tutorial/) を独立評価する。他者の完成モデル/外部人体重みの流用は禁止。同じコードと異なる入力から、見た目が異なる別個体と局所的な差を成立させる。
+- S3: `compare(reference, candidate, fixed_camera, visibility)` → `propose(region, direction, support, expected, confidence)` → S1/S2で限定試作 → `review(before, after, holdout_views)` → 改善時だけ変更を保持。それぞれ形状・画像/断面・照明情報に対応付け。可視点・輪郭・信頼度付き制約への適合は [SciPy 1.17 least_squares](https://docs.scipy.org/doc/scipy-1.17.0/reference/generated/scipy.optimize.least_squares.html) 等を候補とし、点一致だけを品質目的にしない。盲検の人間/独立視覚判定を別ゲートとして維持。
+
+### スキル自体の実証の順序（再開後にだけ実施）
+1. 既存の評価系と使えるCloudの版・CPU・容量・依存/ライセンスを確認。既存の認識/静的ファイル検査は効果の証拠にしない。新規機能を既存技能の補助スクリプト/API候補として整理。ユーザーのWindowsや有料サービスを前提にしない。
+2. 小さい既知形状でS1が狙った量感/面を変更し固定部分を守るか、別実行で再現するかを確認。S2は異なる構造入力で意味ある形状差を生む小規模試験、同じコード/入力・未知組合せ・不成立/ロック・修正再現。S3は欠陥注入と修正前後比較で、正しい部位・操作・副作用を特定し退行を拒否するか確認。人工形状は人体の外観合格とは別で、巨大な比較集を作らない。
+3. 合格した機能の組合せで、再開承認後に**頭蓋・輪郭の可変性と顔の基本接続**へ。M01だけに合わせるのでなく、独立して指定した別の形状でも同じ生成ルール・操作が再利用できることを少数の実3Dで確認。本人固有のレシピ差分と共通ルールの改善を区別。個体ごとにコードを改変する、似た顔を量産する、かけ離れた形状を多数作り誤りを除外する、外観不合格のまま個体数を増やす方法は採用しない。
+4. 合格は（a）機能が実行可能、（b）見た目が改善し退行なし、（c）同一生成ルールで別入力にも成立し、再現可能、の全条件。実物画像、両者の差・不合格原因、必要な編集原本と再現レシピ、現実の処理時間・容量を小さな証拠セットにまとめる。実行の成功・品質・汎用性・正式採用は別。条件未達なら原因から再設計し、同じ方法の反復やスキル追加数を進捗としない。
+
 ## 1. 三層の構造
 
 - C 共通：全担当に適用するLIVSの判断、設計正本、証拠・品質基準、Cloudと公開可能なGitHub実ファイル。AGENTS.mdは共通ルールの短い入口。
