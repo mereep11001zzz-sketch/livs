@@ -45,6 +45,14 @@ function reset(local=true){
   else if (k==="sagittal") extent([-108,198,H-315,H+4]);
   else if (k==="coronal") extent([-120,120,-H-4,315-H]);
   else if (k==="knee") extent([-155,155,H*.22,H*.36]);
+  else if (k==="foot" && pick===cut.selected) {
+    extent([-110,110,cut.center[2]-142,cut.center[2]+15]);
+  }
+  else if (k==="sole" && cut.v[2]>.9) extent([-184,198,-49,120]);
+  else if (pick===cut.selected && cut.probe?.flags.includes("joined")) {
+    const r=({fingers:33,toes:32,UA:153,FA:128,PA:82,TH:170,SH:110})[k]||128;
+    extent([-r,r,-r,r]);
+  }
   else {
     const choice=[cut.curves[pick]];
     if(cmp && cmp.selected!==null && pick===cut.selected)choice.push(cmp.curves[cmp.selected]);
@@ -70,12 +78,12 @@ function grid(){
   C.fillStyle="#5c736d";C.font="11px ui-monospace, monospace";
   for(let k=Math.ceil(x0/step);k<=Math.floor(x1/step);k++){
     const x=at(k*step,0)[0];
-    line(C,x,0,x,h,k?"#dbe4df":"#b8cec5",k?.75:1.4);
+    line(C,x,0,x,h,k?"#dbe4df":"#b8cec5",k ? .75 : 1.4);
     if(x>39&&x<w-30)C.fillText(nfmt(k*step,digits),x+4,h-12);
   }
   for(let k=Math.ceil(y0/step);k<=Math.floor(y1/step);k++){
     const y=at(0,k*step)[1];
-    line(C,0,y,w,y,k?"#dbe4df":"#b8cec5",k?.75:1.4);
+    line(C,0,y,w,y,k?"#dbe4df":"#b8cec5",k ? .75 : 1.4);
     if(y>33&&y<h-35)C.fillText(nfmt(k*step,digits),6,y-3);
   }
   C.fillStyle="#33625a";C.fillText("+V ↑",7,18);C.fillText("+U →",w-36,h-12);
@@ -108,6 +116,8 @@ function draw(){
   path(C,cut.curves[pick].pos,at,primary,2.35,false,true);
   (cut.eye||[]).forEach(r=>path(C,r,at,iris,2,false,true));
   if(cmp)cmp.curves.forEach(r=>path(C,r.pos,at,orange,1.5,true));
+  internal();
+  lineMeasure();
   if(measuring && measure.length){
     const b=measure[1]||last||measure[0];
     line(C,...at(...measure[0]),...at(...b),"#9c4165",2);
@@ -121,6 +131,42 @@ function coordinate(){
     const xyz=world(cut,...last);
     text("reading","U・V　"+vec(last,2)+"　／　XYZ　"+vec(xyz,1)+" mm");
   } else text("reading","ドラッグで移動　／　ホイールで拡大・縮小");
+}
+const layers={axis:["骨軸","#305a99"],muscle:["筋の経路","#b8492d"],passage:["通路","#42836b"],tendon:["腱","#986324"],rib:["肋骨","#3f7192"],digit:["指・趾","#714985"]};
+function internal(){
+  const marks=cut.marks||[], selected=$("point").value;
+  if(marks.length && selected!=="none"){
+    const drawMark=(m,i)=>{
+      const [name,type,u,v,edge,ok]=m;
+      const [x,y]=at(u,v),active=String(i)===selected;
+      if(!active && selected!=="all") C.globalAlpha=.32;
+      C.beginPath();C.arc(x,y,active?6:3.7,0,Math.PI*2);
+      C.fillStyle=ok?layers[type][1]:"#f00";C.fill();C.lineWidth=active?2:1.15;
+      C.strokeStyle=active?"#162c2b":"#fff";C.stroke();C.globalAlpha=1;
+    };
+    marks.forEach(drawMark);
+    if(selected!=="all"&&marks[Number(selected)])drawMark(marks[Number(selected)],Number(selected));
+  }
+  if(cut.layer){
+    const {direction,span,fat}=cut.layer;
+    const skin=Number($("skin").value),sat=fat[Number($("adipose").value)];
+    const lineAt=(p,q,col,sw)=>line(C,...at(...direction.map(d=>p*d)),...at(...direction.map(d=>q*d)),col,sw);
+    lineAt(0,span,"#305a99",1.9);
+    lineAt(span,span-skin,"#70559d",6);
+    lineAt(span-skin,span-skin-sat,"#af7017",5);
+  }
+}
+function showTrack(){
+  const m=(cut.marks||[])[Number($("point").value)];
+  let prompt="点は中心線の交点。青は骨・肋骨、赤茶は筋、緑は通路、紫は指趾、黄土は腱の案。";
+  if(m)prompt=layers[m[1]][0]+"の案　"+m[0]+"　U "+nfmt(m[2],2)+"、V "+nfmt(m[3],2)+" mm。最も近い交線まで面内 "+nfmt(m[4],2)+" mm。"+(m[5]?"":"体表外・要確認。")+(m[6]==="coplanar_vertex"?"面に沿う線の端点。":"");
+  text("tracknote",prompt);
+  if(cut.layer){
+    const {code,site,span,fat}=cut.layer;
+    const sk=Number($("skin").value),sat=fat[Number($("adipose").value)];
+    text("scenario",code+"　"+site+"。軸から外面まで "+nfmt(span,1)+" mm。仮の皮膚 "+nfmt(sk)+" mm と資料の脂肪 "+nfmt(sat)+" mm を引くと "+nfmt(span-sk-sat,1)+" mm 残ります。実際の組織厚は未検証です。");
+  }
+  draw();
 }
 function reload(newRegion=false, requested=""){
   const old=$("plane").value, key=body();
@@ -170,7 +216,64 @@ function select(){
   }
   text("identity",[$("person").value,ed($("revision").value),poses[$("pose").value]].join(" ／ ")+"　study.blend SHA-256　"+model.sha);
   text("summary",Object.keys(model.planes).length+" 断面　／　"+model.h+" mm　／　単位 mm");
-  loop();
+  const marks=cut.marks||[];
+  $("tracks").hidden=!marks.length;
+  $("density").hidden=!cut.layer;
+  fill($("point"),[["all","全て表示　"+marks.length+" 点"],["none","表示しない"],...marks.map((m,i)=>[String(i),String(i+1)+" "+m[0]])],"all");
+  const options = [["off","非表示"]];
+  if(cut.footHeights){
+    cut.footHeights.forEach(([z,v,segs],i)=>options.push([String(i),"床上 "+z+" mm ・ "+segs.length+" 区間"]));
+  }else if(cut.probe){
+    cut.probe.ranges.forEach((a,i)=>{if(a)options.push([String(i),"原点を通る "+(i===0?"U":"V")+" 方向"]);});
+  }
+  fill($("axis"),options,cut.footHeights?"3":"off");
+  loop();showTrack();
+}
+function measuredLines(){
+  if(!cut.probe || cut.selected!==pick || $("axis").value==="off")return [];
+  const k=Number($("axis").value);
+  if(cut.footHeights){
+    const [,v,segs]=cut.footHeights[k];
+    return segs.map(([a,b])=>[[a,v],[b,v]]);
+  }
+  const [a,b]=cut.probe.ranges[k];
+  return k?[[[0,a],[0,b]]]:[[[a,0],[b,0]]];
+}
+function lineMeasure(){
+  for (const [a,b] of measuredLines()){
+    const m=at(...a),n=at(...b);
+    line(C,...m,...n,"#fffdf6",6);
+    line(C,...m,...n,"#a23c61",2.7);
+    [m,n].forEach(q=>{C.beginPath();C.arc(...q,4,0,2*Math.PI);C.fillStyle="#a23c61";C.fill();});
+  }
+}
+function describeMeasure(){
+  const active=cut.probe && pick===cut.selected;
+  const flags=active?cut.probe.flags:[];
+  let warning="";
+  if(flags.includes("vertical_foot"))warning="縦に長い面です。脚・胴まで同一輪郭に含む場合があるため、足の幅は下の高さ別の測線で読んでください。";
+  else if(flags.includes("arms"))warning="中央の輪郭は上腕の中心線案も囲みます。胴だけの寸法には使えません。";
+  else if(flags.includes("neck_base"))warning="肩へ広がる範囲です。頸部の単独寸法には使えません。";
+  else if(flags.includes("check_ears"))warning="この高さの輪郭には耳が入る場合があります。";
+  else if(flags.includes("outside"))warning="基準点は内側にありません。最も近い輪郭を示します。";
+  text("warning",warning);$("warning").hidden=!warning;
+  $("chords").hidden=!active||$("axis").options.length<2;
+  $("bridge").hidden=!active||!cut.join?.length;
+  if(cut.join?.length){
+    const parts=cut.join.map(([side,a,b])=>(side==="R"?"右":"左")+nfmt(a,2)+" 〜 "+nfmt(b,2));
+    text("bridge","上腕の軸と胴が同じ輪郭に入る高さの区間　"+parts.join("、")+" mm。断面を上下にずらした結果です。");
+  }
+  const lines=measuredLines();
+  let desc="原点から両側で最初に出会う体表までを合わせて測ります。";
+  if(lines.length){
+    const total=lines.reduce((s,[a,b])=>s+norm(sub(a,b)),0);
+    const full=norm(sub(lines[0][0],lines.at(-1)[1]));
+    desc=lines.length>1?"外端間 "+nfmt(full,2)+" mm。隙間を除いた合計 "+nfmt(total,2)+" mm。":
+         "線の長さ "+nfmt(total,2)+" mm。輪郭全体の最大幅とは異なります。";
+  }else if(cut.footHeights){
+    desc=$("axis").value==="off"?"床からの高さを選びます。":"この高さでは体表を横切りません。";
+  }
+  text("chordValue",desc);
 }
 function metric(id,d,unit){
   const cell=$(id);cell.textContent=nfmt(d,2)+" ";
@@ -178,6 +281,7 @@ function metric(id,d,unit){
 }
 function loop(){
   pick=Number($("loop").value);
+  describeMeasure();
   const c=cut.curves[pick],d=c.d;
   metric("du",d[0],"mm");metric("dv",d[1],"mm");metric("circ",d[2],"mm");metric("area",d[3],"mm²");
   text("details",c.role==="joined_region"?"隣接部とつながった面。１本の指や腕だけの寸法には使えません。":
@@ -245,6 +349,8 @@ function onresize(){
 function listen(){
   ["person","revision","pose"].forEach(k=>$(k).onchange=()=>reload());
   $("region").onchange=()=>reload(true);$("plane").onchange=select;
+  ["point","skin","adipose"].forEach(key=>$(key).onchange=showTrack);
+  $("axis").onchange=()=>{describeMeasure();draw();};
   $("compare").onchange=overlay;$("loop").onchange=loop;
   $("plus").onclick=()=>zoom(1.32);$("minus").onclick=()=>zoom(1/1.32);
   $("fit").onclick=()=>reset(false);$("focus").onclick=()=>reset(true);

@@ -38,10 +38,24 @@
 <aside>
 <section>
 <label>計測する輪郭<select id="loop"></select></label>
-<div class="metrics"><div>幅 U <strong id="du"></strong></div><div>幅 V <strong id="dv"></strong></div>
+<p id="warning" hidden></p>
+<div class="metrics"><div>全幅 U <strong id="du"></strong></div><div>全幅 V <strong id="dv"></strong></div>
 <div>周長 <strong id="circ"></strong></div><div>符号付面積 <strong id="area"></strong></div></div>
 <p id="details"></p><div id="band"></div>
 </section>
+<section id="chords" hidden>
+<label>面内の測線<select id="axis"></select></label>
+<p id="chordValue"></p><p id="bridge" hidden></p>
+</section>
+<section id="tracks" hidden>
+<label>内部経路案と断面の交点<select id="point"></select></label>
+<p id="tracknote"></p>
+</section>
+<section id="density" hidden>
+<h3>１本の測線で層を試す</h3>
+<div class="layers"><label>皮膚の仮定<select id="skin"><option>0.8</option><option selected>1.5</option><option>2.2</option></select></label>
+<label>皮下脂肪の参考値<select id="adipose"><option value="0">下限例</option><option value="1" selected>中央値</option><option value="2">上限例</option></select></label></div>
+<p id="scenario"></p></section>
 <section><h3>切断面の基底</h3><div id="axes"></div>
 <p id="mapping"></p></section>
 <section id="cp"></section>
@@ -58,6 +72,10 @@
 <p>同じ ID がある版・姿勢を、原点と局所軸が一致するように重ねます。輪郭を拡縮しません。面が体とともに移動すれば、同じ ID でも通る位置が変わります。図の下に二つの面の中心間距離と法線の角度を示します。差をすべて形状の変化と解釈することはできません。</p>
 <h3>全体と局所</h3>
 <p>「全輪郭」で離れた腕や脚も表示。「局所」で選択した輪郭か関心領域に戻ります。ドラッグで移動、ホイールまたは＋・−で拡大縮小できます。「２点間を測る」を押してから図上で２点を選ぶと、断面内の直線距離が出ます。測定は画面精度に依存し、輪郭上には自動吸着しません。Esc で解除します。</p>
+<h3>内部の配置案</h3>
+<p>輪郭全体の幅と、原点を通る１本の線で測った幅を区別します。測線は選択した部位の原点を含む区間です。隣接部との境界は決められません。足の横断は床からの高さを選び、本人左側と右側を世界座標の X で分けて、実際に体表が囲む各区間を示します。</p>
+<p>立位の内部経路案がある面では、色点が経路と断面の交点です。右の一覧で選択できます。同一平面に含まれる線分は端点を数えます。点の位置と体表までの面内最短距離は、骨の太さや組織の厚みを示しません。</p>
+<p>層の試算がある面では、測線の外側から皮膚を紫、皮下脂肪を黄土色で示します。値を切り替えて、中心側に残る長さを確認できます。皮膚は仮定の厚み、皮下脂肪は別の人を測った資料中の例です。体表の法線方向とは限らず、当人の層を測った値として使えません。</p>
 <h3>台帳との対応</h3>
 <p>数値は選択した１本の閉曲線が対象です。眼窩の奥、指の根元、腕と胸がつながる面などでは、輪郭の幅や周長は解剖上の部位寸法と一致しません。負の面積は向きの違いを示します。±2 mm の表は同じ法線方向に面をずらして測った参考値です。</p>
 <p>「座標 CSV」で現在の面の全交線を保存します。各輪郭は末尾から先頭へ閉じます。元の NPZ と同じ単精度の U・V と、保存した基底から戻した世界座標を出力します。重ね合わせ先はその版・姿勢を選択して書き出してください。右瞳・左瞳の矢状面では第2稿以降の眼球も別の輪郭として表示します。</p>

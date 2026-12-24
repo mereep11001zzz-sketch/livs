@@ -26,7 +26,40 @@ def check(f, cache):
         latest = page.locator('#revision').input_value()
         page.select_option('#compare', 'M01r011')
         page.screenshot(path=str(cache / 'first.png'), full_page=True)
+        assert page.locator('#tracks').is_visible()
+        page.select_option('#point','0')
+        assert '面内' in page.locator('#tracknote').text_content()
+        page.select_option('#point','none')
+        page.select_option('#region','torso')
+        page.select_option('#plane','T06')
+        page.select_option('#axis','0')
+        assert '線の長さ' in page.locator('#chordValue').text_content()
+        assert '同じ輪郭に入る高さ' in page.locator('#bridge').text_content()
+        if latest == 'r04':
+            assert '上腕' in page.locator('#warning').text_content()
+            assert '337.57' in page.locator('#chordValue').text_content()
+        page.screenshot(path=str(cache / 'bridge.png'), full_page=True)
+        page.select_option('#region','foot')
+        page.select_option('#plane','FT0_R')
+        assert '床' in page.locator('#axis option:checked').text_content()
+        assert '足の幅' in page.locator('#warning').text_content()
+        page.select_option('#axis','1')
+        foot=page.locator('#chordValue').text_content()
+        page.screenshot(path=str(cache / 'slice.png'), full_page=True)
+        page.select_option('#axis','2')
+        assert page.locator('#chordValue').text_content()!=foot
+        assert page.evaluate("measuredLines().length>0")
         page.select_option('#person', 'F01')
+        page.select_option('#region','UA')
+        page.select_option('#plane','UA2_R')
+        assert page.locator('#density').is_visible()
+        original=page.locator('#scenario').text_content()
+        page.select_option('#skin','2.2')
+        page.select_option('#adipose','2')
+        altered=page.locator('#scenario').text_content()
+        assert '2.2' in altered and original!=altered
+        page.select_option('#point','0')
+        page.screenshot(path=str(cache / 'arm.png'), full_page=True)
         page.select_option('#region', 'sagittal')
         page.select_option('#plane', 'S_eye_R')
         page.select_option('#compare', 'F01r011')
@@ -109,6 +142,9 @@ def check(f, cache):
         assert totals['maxPerimeterDiffMm'] < 0.02, totals
         assert not remote and not errors, (remote, errors)
         totals.update(csv_points=n, mobile_overflow_px=over, restored=saved.split('#')[-1], browser=browser.version,
+                      checks=['internal intersection', 'arm and trunk', 'foot chord', 'skin and SAT',
+                              'eye section', 'ruler', 'compare poses', 'downloaded XYZ', 'hash restore'],
+                      delivery='Chromium offline set_content from the exact HTML. Direct file navigation not tested.',
                       remote_requests=len(remote),js_errors=len(errors))
         browser.close()
     return totals

@@ -105,6 +105,44 @@ def collect(revisions):
                             assert p['u'] == [0, 1, 0] and p['v'] == [0, 0, 1]
                             p['eye'] = [register(eyes[tag + '__' + str(i)].astype('<f4'))
                                         for i in range(int(rec['loops']))]
+                internal = root / 'internal'
+                crossings = internal / 'sections/crossings.csv'
+                if frame == 1 and crossings.is_file():
+                    check = load(crossings.with_name('summary.json'))
+                    assert check['study_sha256'] == dim['study_sha256']
+                    events = rows(crossings)
+                    assert check['events'] == len(events)
+                    for r in events:
+                        planes[r['plane']].setdefault('marks', []).append([
+                            r['name'], r['layer'], float(r['u_mm']), float(r['v_mm']),
+                            float(r['nearest_planar_edge_mm']), r['in_body'] == 'True', r['event']])
+                if frame == 1 and (internal/'layer-sensitivity.csv').is_file():
+                    for r in rows(internal/'layer-sensitivity.csv'):
+                        if float(r['skin_scenario_mm']) != 1.5:
+                            continue
+                        planes[r['section']]['layer'] = dict(
+                            code=r['reference'], site=r['reference_location'],
+                            direction=[int(r['dir_u']), int(r['dir_v'])], span=float(r['axis_to_body_mm']),
+                            fat=[float(r['observed_SAT_'+q+'_mm']) for q in ('min','median','max')])
+                local = root / 'measure/local'
+                if (local/'span.json').exists():
+                    assert load(local/'span.json')['study_sha256'] == dim['study_sha256']
+                    for row in rows(local/'anchor-chords.csv'):
+                        if int(row['frame']) != frame:
+                            continue
+                        p = planes[row['plane']]
+                        assert p['id']+'__'+str(p['selected']) == row['curve']
+                        p['probe'] = dict(flags=row['flags'].split('|'), arms=row['arms_in_center_loop'],
+                            ranges=[[float(row[ax+'_neg_mm']), float(row[ax+'_pos_mm'])]
+                                    if row[ax+'_chord_mm'] else None for ax in ('u', 'v')])
+                    if frame == 1:
+                        for row in rows(local/'foot-slices.csv'):
+                            planes[row['plane']].setdefault('footHeights', []).append([
+                                float(row['z_mm']), float(row['axis_v']), json.loads(row['intervals_u_mm'])])
+                    planes['T06']['join'] = [
+                        [row['side'], float(row['z_low_mm']), float(row['z_high_mm'])]
+                        for row in rows(local/'arm-transitions.csv')
+                        if int(row['frame']) == frame and row['joined_above']=='True']
                 checks = rows(root / f'measure/placement-{frame}.csv')
                 for r in checks:
                     planes[r['id']].setdefault('bands', []).append(
@@ -135,6 +173,6 @@ def assemble(out, revs):
 if __name__ == '__main__':
     ap = argparse.ArgumentParser()
     ap.add_argument('output', type=Path)
-    ap.add_argument('--revisions', nargs='+', default=['r01', 'r02', 'r03'])
+    ap.add_argument('--revisions', nargs='+', default=['r01', 'r02', 'r03', 'r04'])
     a = ap.parse_args()
     assemble(a.output, a.revisions)
