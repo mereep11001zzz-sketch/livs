@@ -70,7 +70,7 @@ def proof(pid,revs,out):
     name='成人男性' if pid=='M01' else '成人女性'
     text(d,61,91,name+'　両瞳で固定した原画角',54,True)
     text(d,W-60,51,'自然立位　／　Cycles CPU　／　1000 px から同範囲を表示',25,False,QUIET,'rt')
-    text(d,W-60,104,'同一性は未合格' if revs[-1]=='r06' else '外観は独立審査中',32,True,HOT,'rt')
+    text(d,W-60,104,'同一性は未合格' if int(revs[-1][1:])>=6 else '外観は独立審査中',32,True,HOT,'rt')
     d.line((60,172,W-60,172),fill=LIGHT,width=2)
     paths=[DV/pid/r for r in revs]
     src=source(pid)
