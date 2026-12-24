@@ -35,7 +35,7 @@ def orbit(e):
     A=xyz(e['cx']+x,e['dc']+depth,e['cz']+z,e['s'])
     return A.reshape(-1,3),gridfaces(*t.shape,True)
 
-def layers(e,G):
+def layers(e,G,anterior=False):
     """Signed globe clearance plus local tissue reserve bound the admissible plates."""
     n=G.shape[1]
     radius=e['radius']
@@ -50,7 +50,11 @@ def layers(e,G):
         R=radius+.16
         y=np.sqrt(np.maximum(R*R-r*r,0.))
         tangent=(R-.8*r)/.6
-        return e['dc']+np.where(r<.8*R,y,np.logaddexp(tangent*1.45,0)/1.45)
+        result=e['dc']+np.where(r<.8*R,y,np.logaddexp(tangent*1.45,0)/1.45)
+        if anterior:
+            edge=-res['Orbit'][0][0,1]+.30
+            result=np.logaddexp(result*2.8,edge*2.8)/2.8
+        return result
     def under(A,nominal,offset=0.):
         inner=floor(A,extend=offset>0)+offset
         space=-A[...,1]-inner
@@ -76,6 +80,10 @@ def layers(e,G):
     x=C[:,0]-e['center'][0]
     span=np.maximum(0,1-(x/(radius*.9))**2)
     A[...,1]=-floor(A,extend=True)-(.12+.23*span)*(1-t[...,0])-.42*t[...,0]
+    if anterior:
+        # The first row docks at the plate end, not through its front wall.
+        edge=res['UpperPlate'][0].reshape(2,*top.shape)[:,-1].mean(0)
+        A[0]=edge
     res['Lift']=(A.reshape(-1,3),gridfaces(*A.shape[:2]))
     pad=G[band(41):band(48)+1,ids,:].astype(float)
     taper=.35+.65*np.sin(np.linspace(0,np.pi,len(pad)))[:,None]

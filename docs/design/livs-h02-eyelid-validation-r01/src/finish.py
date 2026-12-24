@@ -87,7 +87,7 @@ def tapered(paths,radii,sides=5):
     fs=gridfaces(steps,sides,True)[None,:,:]+np.arange(count)[:,None,None]*(steps*sides)
     return vs.reshape(-1,3),fs.reshape(-1,4)
 
-def lashes(e,G):
+def lashes(e,G,style=None):
     """Shafts use barycentric roots on the moving lip. Upper and lower are generated separately."""
     up,dn,gauge,curl,count=e['p']['lash']
     rng=np.random.default_rng(e['p']['seed']+101*e['s'])
@@ -97,17 +97,25 @@ def lashes(e,G):
     pts=np.linspace(0,1,8)[None,:]
     for upper,N in ((True,count),(False,int(.55*count))):
         u=np.linspace(.12,.99,N)+rng.uniform(-.0055,.0055,N)
+        if style is not None:
+            # Shift towards irregularly spaced tufts, with common roots in all poses.
+            u+=.0085*np.sin(39*np.pi*u)+.005*np.cos(23*np.pi*u)
         u=np.clip(u,0,.999)
         qidx=np.arccos(1-2*u)*G.shape[1]/(2*np.pi)
         if not upper:
             qidx=G.shape[1]-qidx
         k=qidx.astype(int)
-        row=4 if upper else LIP
+        row=4 if upper and style is None else LIP
         root=lerp(G[row,k],G[row,k+1],(qidx-k)[:,None])
         growth=(up if upper else dn)*(.38+.68*smooth(.11,.76,u))*rng.uniform(.64,1.25,N)*(1+q(30))
         lateral=(u-.32)*1.19+rng.normal(0,.11,N) + .19*np.sin(41*np.pi*u)
         rise=rng.normal(.066 if upper else -.37,.105,N)
         b=e['blink']
+        if style is not None:
+            growth*=style['lash_scale'][int(not upper)]*(.93+.22*np.cos(43*u)+.11*np.sin(78*u))
+            if not upper:
+                rise+=.16*np.sin(17*u)+.07
+                lateral+=.19*np.cos(23*u)
         if upper:
             rise-=.89*b
             lateral*=1+.28*u
@@ -119,22 +127,35 @@ def lashes(e,G):
         if upper:
             hood=smooth(.68,.98,e['cover_profile'][k])[:,None]
             delta[:,:,1]-=1.98*hood*(1-np.exp(-5*pts))
+            if style is not None:
+                # Emerge under the overhang first, before turning upward.
+                delta[:,:,1]-=(.24+.80*hood)*(1-np.exp(-9*pts))
             delta[:,:,2]=lerp(delta[:,:,2],delta[:,:,2]*smooth(.11,.68,pts)-.22*np.sin(pts*np.pi),hood)
         paths.append(root[:,None,:]+delta)
         diam.append(gauge*(1.62 if upper else .52)*rng.uniform(.7,1.17,(N,1))*(1-.955*pts**1.24))
+        if style is not None:
+            diam[-1]*=style['lash_gauge'][int(not upper)]
     return tapered(np.vstack(paths),np.vstack(diam))
 
-def brow(e,tree):
+def brow(e,tree,style=None):
     """A brow pad and individual locks, bound to the underlying forehead by depth queries."""
     base=np.array(e['b']['brow'],float)
     base[:,1]+=e['q'](28)*np.array([.25,.55,.85,1,.65,.3])
     x0,x1=base[0,0],base[-1,0]
     def point(t,h,d):
         x=lerp(x0,x1,t)
-        z,w=np.moveaxis(polylut(x,base),-1,0)
+        z,w=np.moveaxis(polylut(x,base,style is not None),-1,0)
         taper=np.sqrt(np.maximum(.0001,1-np.maximum(0,1-t/.078)**2))
-        z=z+h*w*.5*taper
-        x=x+(.25*h+1.12*h*h)*(1-smooth(0,.17,t))
+        if style is None:
+            z=z+h*w*.5*taper
+            x=x+(.25*h+1.12*h*h)*(1-smooth(0,.17,t))
+        else:
+            # A rounded medial cap preserves the centre line and avoids a pointed apex.
+            taper=.70+.30*smooth(0,.08,t)
+            z=z+h*w*.5*taper
+            if e['id']=='M01':
+                z+=1.52*smooth(22,29,x)*smooth(43,36,x)*np.maximum(-h,0)**2
+            x=x+style['brow_head_curve']*(h*h+.08*h)*(1-smooth(.0,.18,t))
         shape=x.shape
         proj=[tree.ray_cast((float(xx*e['s']),-100.,float(zz)),(0.,1.,0.))[0]
               for xx,zz in zip(x.flat,z.flat)]
@@ -142,9 +163,11 @@ def brow(e,tree):
             raise ValueError('brow lost its anchor')
         ground=-np.array([p[1] for p in proj]).reshape(shape)
         depth=taper*(1.2-.48*t)*np.maximum(.0,1-h*h)**.72*smooth(1,.91,t)
+        if style is not None:
+            depth*=style['brow_rise']*smooth(-.02,.07,t)
         return xyz(x,ground+depth+d,z,e['s'])
     h,t=np.meshgrid(np.linspace(-1,1,13),np.linspace(0,1,91))
-    v=point(t,h,.018-.078*np.abs(h)**4)
+    v=point(t,h,.018-.078*np.abs(h)**4 if style is None else .065)
     f=gridfaces(*t.shape)
     if e['s']==1:
         f=f[:,::-1]
@@ -157,6 +180,10 @@ def brow(e,tree):
     curve=rt+np.minimum(dt,.999-rt)*u
     h2=hh*(1-.19*u)+(.68-.98*rt)*u+.17*np.sin(np.pi*u)
     h2-=.48*u**2
-    hair=point(curve,np.clip(h2,-1.03,1.03),.017+.078*np.sin(np.pi*u))
-    r=.11*(1+e['q'](29))*rng.uniform(.72,1.2,(N,1))*(1-.94*u**1.5)
+    if style is None:
+        hair=point(curve,np.clip(h2,-1.03,1.03),.017+.078*np.sin(np.pi*u))
+    else:
+        h2+=.24*np.sin(np.pi*u)*(1-smooth(.03,.26,rt))
+        hair=point(curve,np.clip(h2,-1.055,1.055),.080+.14*np.sin(np.pi*u))
+    r=(.11 if style is None else style['fiber_gauge'])*(1+e['q'](29))*rng.uniform(.72,1.2,(N,1))*(1-.94*u**1.5)
     return (v.reshape(-1,3),f),tapered(hair,r,4)

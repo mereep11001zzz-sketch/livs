@@ -32,12 +32,16 @@ def xyz(x,d,z,s):
 def lerp(a,b,t):
     return a+(b-a)*t
 
-def polylut(t,points):
+def polylut(t,points,monotone=False):
     """Catmull-like cubic Hermite on increasing x knots."""
     q=np.asarray(points,float)
     h=np.diff(q[:,0])
     slopes=np.diff(q[:,1:],axis=0)/h[:,None]
     m=np.vstack((slopes[0],(slopes[:-1]+slopes[1:])*0.5,slopes[-1]))
+    if monotone:
+        a,b=slopes[:-1],slopes[1:]
+        same=a*b>0
+        m[1:-1]=np.divide(2*a*b,a+b,out=np.zeros_like(a),where=same)
     k=np.clip(np.searchsorted(q[:,0],t)-1,0,len(h)-1)
     h=h[k,None]
     u=((np.clip(t,q[0,0],q[-1,0])-q[k,0])[...,None]/h)
