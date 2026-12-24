@@ -22,3 +22,6 @@
 ## 上瞼折れの視覚候補 R01（生成補助図）
 ![男女の折れの可視性と幅の比較候補](eyelid-crease-comparison-r01.png)
 原画B成人の目周囲を参照した8候補（M01/F01各4）。折れ線を無くす、被覆/狭い露出、中・広い露出の比較を意図。**男性は形の差が見えやすいが、女性の「NO VISIBLE CREASE」には薄い折れ線が残る。眼の開き、瞼縁/眉や皮膚質感が完全に固定されたことも証明されていない。** この画像は不完全な補完候補で、可変範囲・形状別の確定見本・実3Dの数値には使用不可。女性一重候補の実形状、閉眼/側面/断面、分離した各幅と厚み/眼角、同一原本の各軸・複合変形をCloudで再構築して比較する。原画の同一性を変えない。生成候補をユーザーへ直接送信済み、採用未承認。
+
+## 12:04 JST｜独立H02 Cloud実制作の途中確認
+[実Blender局所基準レンダー](https://github.com/mereep11001zzz-sketch/livs/blob/251f47b384db9b0bd3f364fcab7f8ba81f41f724/docs/design/livs-h02-eyelid-validation-r01/stages/coverage/F01-base-detail.png)・[折れが見えにくい候補](https://github.com/mereep11001zzz-sketch/livs/blob/251f47b384db9b0bd3f364fcab7f8ba81f41f724/docs/design/livs-h02-eyelid-validation-r01/stages/coverage/F01-mono-detail.png)を固定コミットから取得し、Git blob SHA照合。以前の画像生成候補と異なる実3Dの制作途中。折れの帯が局所で弱まることは確認したが目頭/眼球/瞼のつながり、上瞼の内側に残る段、厚み/睫毛、原画の自然な量感・色材質、一重の成立/機能の実証は未合格。目の拡大だけで全顔同一性を判断しない。元の原画と同じ倍率、局所断面、閉眼から開眼・視線、軸の単独/複合と2個体比較を続ける。別作業のG1 R08 [独立採点](https://github.com/mereep11001zzz-sketch/livs/blob/a0aa6284026bf6796e7bc6071ce779b726f18b10/docs/design/human-liv-g1-design-validation-r01/dv01/qa/review-r08-initial.md)では体幹の接続溝や目尻などに改善が一部あるが、男女外観とも不合格、目の局所も要修正。G1へH02実原本をそのまま移植しない。独立技術・入力/支持/曲面の確認として結ぶ。今回の2画像を本人に添付済み。
