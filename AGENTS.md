@@ -32,3 +32,5 @@
 - **スキル・技術の自律改善（本人決定）**：[改善サイクル](docs/design/livs-skill-architecture-r01/continuous-improvement.md)。失敗の因果を分け、技術/スキル/設計入力を改善し、隔離比較・独立再検証・退行確認・固定保存を繰り返す。未観測部分や不可逆・範囲外の変更を勝手に確定しない。改善できない場合は原因と次の成立する方法を記録し、同じ失敗の無限反復を避ける。
 
 - **対象に応じ最適な技術を選び検証する（本人決定）。** [スキル体系](docs/design/livs-skill-architecture-r01/README.md)、[T05/T13/T09専門候補](docs/design/livs-skill-architecture-r01/anatomy-motion-material-r01.md)。共通基準を守り、全技術の総当たりをせず、選定理由と限定比較・性能制約を残す。解剖と個体差、自然運動、マテリアル/シェーディングの新規3候補の定義を使用対象に応じて比較検証する。正式採用は未検証。
+
+- **ランタイムと世界の制作技能候補。** [技術選定・3候補](docs/design/livs-skill-architecture-r01/runtime-action-state-r01.md)。独自ランタイム、個体の自律行動、世界状態の保存・同期を別責務として必要な候補を比較検証。ゲーム/外観・GPU性能/Windows試遊を未実施のまま合格にしない。
