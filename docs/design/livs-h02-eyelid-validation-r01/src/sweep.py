@@ -42,7 +42,8 @@ def run(out):
                 b=surface(points,ids)
                 low=contact(small,index,loweyes,closed)
                 meta=dict(preview_contact=low['valid_contact'],preview_self=low['self_pairs'],preview_min_mm=low['min_globe_mm'])
-                c=contact(*pair(person,recipe,blink=1.)[:3],True) if 'E31' not in recipe else a
+                forced={key:value for key,value in recipe.items() if key!='E31'}
+                c=a if closed else contact(*pair(person,forced,blink=1.),True)
                 checks.append({**row,**a,**b,**meta,'closure_valid':c['valid_contact'],'closure_self':c['self_pairs'],'closure_gap':c['min_globe_mm']})
                 for j,(side,eye) in enumerate(eyes.items()):
                     hi=points[ids[j]]
