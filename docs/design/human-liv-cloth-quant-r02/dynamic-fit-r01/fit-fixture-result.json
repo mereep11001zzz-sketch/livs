@@ -1,0 +1,89 @@
+{
+  "scope": "Synthetic scalar and cache key demonstration only",
+  "beforeReach": {
+    "key": "[\"J1\",1,1,1,\"L1\",1,1,\"base1\",\"reach\",\"shelf1\",1]",
+    "stretch": 0.08,
+    "passes": true,
+    "bodyControl": true
+  },
+  "afterReach": {
+    "key": "[\"J1\",1,1,1,\"L1\",2,1,\"base1\",\"reach\",\"shelf1\",1]",
+    "stretch": 0.13,
+    "passes": false,
+    "bodyControl": true
+  },
+  "tailoredReach": {
+    "key": "[\"J1\",2,1,1,\"L1\",2,1,\"base1\",\"reach\",\"shelf1\",1]",
+    "stretch": 0.07619048,
+    "passes": true,
+    "bodyControl": true
+  },
+  "passed": 16,
+  "count": 16,
+  "checks": [
+    [
+      "both rests pass",
+      true
+    ],
+    [
+      "before reach passes and after reach fails",
+      true
+    ],
+    [
+      "body-only control unaffected",
+      true
+    ],
+    [
+      "growth alone invalidates old fit",
+      true
+    ],
+    [
+      "untested pose unknown",
+      true
+    ],
+    [
+      "layer change invalidates",
+      true
+    ],
+    [
+      "condition change invalidates",
+      true
+    ],
+    [
+      "material change invalidates",
+      true
+    ],
+    [
+      "body ability change invalidates",
+      true
+    ],
+    [
+      "solver change invalidates",
+      true
+    ],
+    [
+      "unrelated time or item change does not invalidate",
+      true
+    ],
+    [
+      "saved old result remains stale after growth",
+      true
+    ],
+    [
+      "tailoring restores synthetic reach and key changes",
+      true
+    ],
+    [
+      "tailor same item identity and append history",
+      true
+    ],
+    [
+      "twin unchanged",
+      true
+    ],
+    [
+      "growth does not resize garment",
+      true
+    ]
+  ]
+}
