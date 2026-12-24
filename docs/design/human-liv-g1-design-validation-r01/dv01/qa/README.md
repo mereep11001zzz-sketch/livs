@@ -2,6 +2,8 @@
 
 対象は [DV01 の取り決め](../CONTRACT.md) に従う成人 M01 / F01。作業枝は `work/livs-g1-design-validation-r01`、設計起点は `a75259de77c13d53f226f7858a8a1692f8fa199f`。採用原画は [B の成人男女](../../../human-liv-adult-reference-r02/original-concept.png)（blob `c9d777bff939f41ff35353ca043510a573b4aaa0`）。この検査は形状と保存版を対象にする。外観、原画との同一性、内部組織の正しさ、正式採用、実ゲームは判定しない。
 
+[第9稿の目視と技術検査](index-r09.md) ・ [再現手順](../REPRODUCE.md) ・ [4原本の開き直し](open-files.json)
+
 ## 再実行
 
 Linux、Blender 4.3.2 とその Python / NumPy、g++ 14.2.0 で確認。独立した Blender プロセスが自動実行を無効にして原本を読み、検査専用の [C++17 実装](mesh_check.cpp) を一時領域でコンパイルして呼ぶ。外部モデル、ダウンロード、MCP の拡張は不要。下記は `dv01` ディレクトリから実行する例。作業版に応じて元のファイルと撮影版の相対パスを指定する。検査用 JSON の出力先は書き込み可能な作業領域を使う。
@@ -13,9 +15,9 @@ python3 -B qa/test_audit.py "$out/tests.json" --stress
 blender -b --factory-startup --disable-autoexec -t 1 --python-exit-code 1 \
   -P qa/audit.py -- M01/source.blend "$out/source.json"
 blender -b --factory-startup --disable-autoexec -t 1 --python-exit-code 1 \
-  -P qa/audit.py -- M01/r01/study.blend "$out/study.json" \
-  --person M01 --revision r01 --source-report "$out/source.json" \
-  --readback M01/r01/readback.json
+  -P qa/audit.py -- M01/r09/study.blend "$out/study.json" \
+  --person M01 --revision r09 --source-report "$out/source.json" \
+  --readback M01/r09/readback.json
 ```
 
 [監査スクリプト](audit.py) の必須引数は入力 `.blend` と出力 `.json`。原本は上書きしない。`--person` と `--revision` は期待値。`source.blend` では個体名を親ディレクトリからも識別できる。`study.blend` にはシーン内の個体・版を要求する。`--source-report` と `--readback` は任意。指定した際に原本 SHA と評価メッシュを照合し、差を `crosscheck` に残す。撮影版のシーンにあるカメラ・ランドマーク SHA は同じフォルダの各 JSON と照合する。
@@ -44,8 +46,8 @@ Blender 4.3.2 の再起動を含む49件を実行した。最初の高密度フ�
 ```sh
 out=$(mktemp -d)
 blender -b --factory-startup --disable-autoexec -t 1 --python-exit-code 1 \
-  -P qa/verify_sections.py -- "$out/check.json" M01/r01 F01/r01
-cmp "$out/check.json" qa/section-test-r01.json
+  -P qa/verify_sections.py -- "$out/check.json" M01/r09 F01/r09
+cmp "$out/check.json" qa/section-test-r09.json
 ```
 
 出力先の後に同じ版の個体ディレクトリを1〜2個指定する。`sections-1` と `sections-2` の JSON に保存した断面の中心と面内軸を使い、NPZ の各点 (s, t) を `center + s × u + t × v` に戻す。対象部位を通る平面が別の部位を横切った場合も、保存された全輪郭を検査する。各点から体表三角形までの最近距離の絶対値、最大差の位置、保存精度から見込める差の上限を記録する。

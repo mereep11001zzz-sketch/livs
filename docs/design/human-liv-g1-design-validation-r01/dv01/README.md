@@ -1,24 +1,43 @@
-# ヒトリヴ設計検証 DV01
+# ヒトリヴ G1　立体と断面　第9稿
 
-作業枝 `work/livs-g1-design-validation-r01`。起点 `a75259de77c13d53f226f7858a8a1692f8fa199f`。2026-12-24 JST の [本人決定 B](../README.md) に基づく中間原本。採用原画の変更、製品モデル、実ゲームの合格は含まない。実ゲームは 0/115。
+**成人 M01 と F01 の設計検証用原本を提出する。両者とも、原画の本人としての外観は未合格。** [採用原画](../../human-liv-adult-reference-r02/original-concept.png) と同じ画角で髪を外した顔を見てから、左右の斜め、全身、実寸の断面へ進める。二人の造形はそれぞれ別の空シーンから始めた。
 
-[初版の指摘と再検査](qa/review-r01.md) ／ [追加決定と補完四面](views/README.md)
+[資料集を開く　PDF・93ページ](output/pdf/review.pdf)　｜　[顔を重ねる](output/portraits.html)　｜　[断面を選ぶ](output/sections.html)　｜　[設計の78項目と証拠](EVIDENCE.md)　｜　[開き方と再現手順](REPRODUCE.md)
 
-## r01 の中間結果
+大きなファイルや HTML は GitHub のファイル画面で **Download raw file** を選び、保存して開く。PDF は5ページに顔、26・37ページに男女別の全身、85〜87ページに採用を見送った形状と照明の検査、93ページに原本がある。HTML はオフラインで使える。検査では Chromium に保存済み HTML の内容を渡した。各端末でのファイル直接起動と GitHub の画面上の動作は未確認。
 
-空シーンから別々に設計した成人の身長は M01 が 1800 mm、F01 が 1700 mm。フレーム1の自然立位と2のAポーズで同じ体表を調べる。初回の保存では、眼窩・眼球と周囲の面の検査で修正点を確認した。男性は眼球と目頭近くの交差、女性は両眼の極の面の向きに問題がある。いずれも技術・外観は未合格。原画にない横顔や後頭部、奥行と内部の提案も未採用。
+## 四面、原画角、左右の斜め
 
-[受入時の実動作と資料](START.md) ／ [座標と撮影の取り決め](CONTRACT.md) ／ [独立検査](qa/README.md)
+|開くもの|M01　1800 mm|F01　1700 mm|
+|---|---|---|
+|原画と実物・四面・断面の一覧|[男性の1枚](M01/r09/review.jpg)|[女性の1枚](F01/r09/review.jpg)|
+|採用原画と第9稿の顔|[比較](views/r09/M01-portraits.jpg) ・ [原画角](M01/r09/renders/1-art_head.png) ・ [右35°](M01/r09/renders/1-head_q35.png) ・ [左35°](M01/r09/renders/1-head_q-35.png)|[比較](views/r09/F01-portraits.jpg) ・ [原画角](F01/r09/renders/1-art_head.png) ・ [右35°](F01/r09/renders/1-head_q35.png) ・ [左35°](F01/r09/renders/1-head_q-35.png)|
+|頭部と補完四面|[頭部](views/r09/M01-H02.jpg) ・ [局所](views/r09/M01-detail-head.jpg) ・ [断面](views/r09/M01-sections-head.jpg)|[頭部](views/r09/F01-H02.jpg) ・ [局所](views/r09/F01-detail-head.jpg) ・ [断面](views/r09/F01-sections-head.jpg)|
+|原本の全身四面|[前](M01/r09/renders/1-body_front.png) ・ [右](M01/r09/renders/1-body_right.png) ・ [後](M01/r09/renders/1-body_back.png) ・ [左](M01/r09/renders/1-body_left.png)|[前](F01/r09/renders/1-body_front.png) ・ [右](F01/r09/renders/1-body_right.png) ・ [後](F01/r09/renders/1-body_back.png) ・ [左](F01/r09/renders/1-body_left.png)|
+|上面・下面・手・足|[上](M01/r09/renders/1-body_top.png) ・ [下](M01/r09/renders/1-body_bottom.png) ・ [手](views/r09/M01-detail-hand.jpg) ・ [足](views/r09/M01-detail-foot.jpg)|[上](F01/r09/renders/1-body_top.png) ・ [下](F01/r09/renders/1-body_bottom.png) ・ [手](views/r09/F01-detail-hand.jpg) ・ [足](views/r09/F01-detail-foot.jpg)|
+|第8稿 → 第9稿の同条件差|[顔](views/r09/M01-change-face.jpg) ・ [局所](views/r09/M01-change-local.jpg) ・ [立位四面](views/r09/M01-change-body1.jpg) ・ [A姿勢四面](views/r09/M01-change-body2.jpg)|[顔](views/r09/F01-change-face.jpg) ・ [局所](views/r09/F01-change-local.jpg) ・ [立位四面](views/r09/F01-change-body1.jpg) ・ [A姿勢四面](views/r09/F01-change-body2.jpg)|
+|編集用とカメラ付きの原本|[編集 .blend](M01/source.blend) ・ [撮影 .blend](M01/r09/study.blend) ・ [男性の生成記録](M01/README.md)|[編集 .blend](F01/source.blend) ・ [撮影 .blend](F01/r09/study.blend) ・ [女性の生成記録](F01/README.md)|
+|寸法と断面の台帳|[長さ](M01/r09/measure/lengths.csv) ・ [寸法](M01/r09/measure/dimensions.json) ・ [立位](M01/r09/measure/sections-1.csv) ・ [A姿勢](M01/r09/measure/sections-2.csv) ・ [局所対応](M01/r09/internal/cp-index.csv)|[長さ](F01/r09/measure/lengths.csv) ・ [寸法](F01/r09/measure/dimensions.json) ・ [立位](F01/r09/measure/sections-1.csv) ・ [A姿勢](F01/r09/measure/sections-2.csv) ・ [局所対応](F01/r09/internal/cp-index.csv)|
 
-[初版保存点](https://github.com/mereep11001zzz-sketch/livs/tree/04513df7026d9ea796f7a3600beef118a8e2f762/docs/design/human-liv-g1-design-validation-r01/dv01) の `source.blend` は作者の出力。撮影・計測用の `r01/study.blend` は同じ形状にカメラ、照明、非表示の関節中心案を加えたもの。Blender 4.3.2 で開く。GitHub のプレビューには対応していないため、該当版を取得してファイルを開く。
+右・左は本人の側。顔点の `screen_right` は画像右。原画の顔と全身は別の透視、診断用の四面と上下は正投影。成人の表示は男性パンツ、女性ブラとパンツ。衣服は別メッシュ。衣服や髪で隠れた奥行き、横顔、後頭部・耳根は補完案とする。[補完図と姿勢差](views/README.md)を優先順位とともに残した。
 
-|r01|四面・顔・断面|編集用|同じ体表に撮影条件を追加|台帳|独立検査|
-|---|---|---|---|---|---|
-|M01|[比較図](M01/r01/review.jpg)|[初版原本](https://github.com/mereep11001zzz-sketch/livs/blob/04513df7026d9ea796f7a3600beef118a8e2f762/docs/design/human-liv-g1-design-validation-r01/dv01/M01/source.blend)|[撮影版](M01/r01/study.blend)|[寸法](M01/r01/measure/dimensions.json)・[全断面](M01/r01/measure/sections-1.csv)|[監査](M01/r01/audit.json)・[顔](M01/r01/comparison/face.csv)|
-|F01|[比較図](F01/r01/review.jpg)|[初版原本](https://github.com/mereep11001zzz-sketch/livs/blob/04513df7026d9ea796f7a3600beef118a8e2f762/docs/design/human-liv-g1-design-validation-r01/dv01/F01/source.blend)|[撮影版](F01/r01/study.blend)|[寸法](F01/r01/measure/dimensions.json)・[全断面](F01/r01/measure/sections-1.csv)|[監査](F01/r01/audit.json)・[顔](F01/r01/comparison/face.csv)|
+## 見た目の判定
 
-各28枚の実レンダーは [男性](M01/r01/renders) と [女性](F01/r01/renders)。両者とも立位182断面、Aポーズ35断面。全断面の座標は `measure/sections-1.npz` と `sections-2.npz`、断面の原点と軸は同名 JSON に残した。骨格と外形は別。周径には凹凸を含み、手・胴・腿の別輪郭を足さない。耳介を横断する部位は耳を含む。Aポーズでの体表包囲体積変化は男性 +0.65%、女性 +0.21%。質量や筋肉量ではない。
+|人物|第9稿で改善した箇所|未合格の理由|
+|---|---|---|
+|[M01](qa/review-r09-M01-first.md)|目頭から鼻側への短い陰と、上腕から脇へ落ちる二重の影が弱まった。|眉間と鼻底の暗部、頬から口角、顎下から首への広い陰が残る。手の親指の厚みとパンツの裾も再検討が必要。|
+|[F01](qa/review-r09-F01-first.md)|眉頭と下唇から顎へのつながりがなじみ、外腿の脚口端の突起が小さくなった。|上まぶたの縁、視線と口裂が強い。肩紐付近の陰と手指の重なりが残る。耳輪の推定点は対応が未証明。|
 
-実レンダーを格子上で読んだ点は `render-points.json`。瞳2点を各人の位置合わせに用い、原画に戻した座標での残差の中央値は M01 が3.8 px（35点）、F01 が4.0 px（31点）。目印の描画位置は計918点で最大0.39 px以内。撮影の計算が合っていても外観上の修正点がある。女性の画面右の耳の外周は、原画で髪から見える下縁と、頭髪を外した画像の最大外形では対応位置が異なる。差を消すために耳を下げない。
+[別担当が第8・9稿の230対を比較](qa/index-r09.md)した。両瞳の中心を登録に使い除外すると、直接見える顔点は男性32/32・女性24/24が読取幅内、平面距離の中央値はそれぞれ 2.5685、1.7515 原画 px。[顔の所見](qa/review-r09-face.md)のとおり、女性の明瞭な耳垂は幅内。髪で隠れた推定耳輪と裸耳最大外端の差 37.848 px を耳全体の移動根拠にしていない。
 
-初回の検査で両者とも体表は各1連結で境界辺なし。男性の両眼の干渉、女性の左右各288辺の面向き矛盾は修正対象。原本と撮影版の２姿勢の形状照合に差はない。`crosscheck/source_report` の失敗理由は、読み込み元に不具合があったため（`source_defects`）。灰色の版を先に確認し、上まぶた・頬、鼻口の面、耳根後縁、肩と脇、手指・足趾の造形も次版で見直す。
+**採用を見送った案も残した。** [眉間](qa/support/M01-review.jpg)では新しい弧が生じ、[まぶた](qa/support/F01-review.jpg)では目頭下に反りが出た。[匿名20対の結果](qa/support/README.md)から、次に調べるのは正中と両側の縦断面、目頭へ収束する上下の支持面とした。[瞳の明部](qa/eye-light/README.md)は補助光の位置と反射で大きく変わる。光を動かした像や仮の色を形の合格根拠にしていない。
+
+## 技術検査と限界
+
+- [原本4件の直接起動](qa/open-files.json) と [独立した再生成・形状検査](qa/review-r09-technical.md)。Blender 4.3.2 で両姿勢の体表、眼球、下着に外部参照や意図しない開放辺・自己交差・部品間交差を検出せず。撮影版を直接開いた正面は男女とも保存画像と全画素一致。全角度の再描画一致や動作時の接触を保証しない。
+- [434平面・1,440輪郭・786,447点](qa/section-test-r09.json) を同版の体表へ戻した。離れた部位を横切る輪を区別した。[別の断面と法線](qa/surface/README.md)で四面の外形に出ない差を追った。内部の関節点・経路・仮厚は配置の提案。骨、筋、臓器の実形、質量や機能は未検証。
+- [21領域の設計](parts/README.md)は形状を分断する指示ではない。[目の操作](parts/h02/README.md)と[折れの試験](parts/h02/fold/README.md)は一部のみ。第8稿の完全閉眼で交差し、第9稿でも動作の合格は出していない。個体群の生成、髪、リグ、製品用モデル、実ゲーム 0/115 は今回の対象外。
+
+[本人決定と起点](../README.md) ・ [実行環境と MCP](START.md) ・ [座標と撮影](CONTRACT.md) ・ [初版の記録](FIRST.md) ・ [材料と照明](qa/render-contract-r09.md) ・ [検査コード](qa/release_check.py) ・ [PDFの各ページの出典](output/pdf/sources.json)
+
+作業枝は `work/livs-g1-design-validation-r01`。正式採用、正本の変更、main・製品への反映は行っていない。
