@@ -15,15 +15,18 @@ def array(obj,attr='co'):
     data.foreach_get(attr,out)
     return out.reshape(-1,3)
 
-def rig(person,recipe,moving=False,n=FINE):
+def rig(person,recipe,moving=False,n=FINE,hood=None):
+    if hood is not None and (moving or recipe!='partial'):
+        raise ValueError('Hood redistribution is a static partial-only trial')
     sc=setup()
-    v,ids,eyes=pair(person,recipe,n)
-    actors=dress(v,ids,eyes,mesh,material)
+    v,ids,eyes=pair(person,recipe,n,hood=hood)
+    anchor=pair(person,recipe,n)[0] if hood is not None else None
+    actors=dress(v,ids,eyes,mesh,material,anchor)
     coll=bpy.data.collections.new("H02.L2 | reveal for dissection")
     sc.collection.children.link(coll)
     coll.hide_render=coll.hide_viewport=True
     for ix,(side,e) in zip(ids,eyes.items()):
-        for name,(coords,faces) in layers(e,v[ix]).items():
+        for name,(coords,faces) in layers(e,v[ix],anterior=hood is not None).items():
             tag=name+'.'+side
             mat=bpy.data.materials.get('Layer.'+name) or material('Layer.'+name,SWATCH[name])
             actors[tag]=mesh(tag,coords,faces,mat,coll)
@@ -47,6 +50,9 @@ def rig(person,recipe,moving=False,n=FINE):
     sc['ring_points']=n
     sc['rest_digest']=digest(v)
     sc['motion']=moving
+    if hood is not None:
+        sc['hood_profile']=json.dumps(hood)
+        bpy.data.texts.new('H02.hood.json').write(json.dumps(dict(transition=hood,anterior=True)))
     info=bpy.data.texts.new("H02.study.json")
     info.write(json.dumps(dict(person=person,model=STUDY[person],edit=expand(recipe),layer=SCULPT[person],
                                chart=sc['chart'],units='mm constructed',timeline=TIME if moving else None),indent=2))

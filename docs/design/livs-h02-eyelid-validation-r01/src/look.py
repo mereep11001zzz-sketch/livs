@@ -29,8 +29,11 @@ def colorize(ob,colors,kind):
         p.inputs['Subsurface Scale'].default_value=.97
     return p
 
-def dress(v,ix,eyes,mesh,material):
-    tree=BVHTree.FromPolygons(v.tolist(),chart_faces(ix).tolist())
+def dress(v,ix,eyes,mesh,material,brow_source=None):
+    # For the partial-coverage control only, anchor the eyebrow geometry to the
+    # very same surface used by the paired previous example.
+    target=v if brow_source is None else brow_source
+    tree=BVHTree.FromPolygons(target.tolist(),chart_faces(ix).tolist())
     ob=mesh('H02.Surface',v,chart_faces(ix),material('Skin | orbit',eyes['L']['p']['skin'],.57,.23))
     colorize(ob,attr_skin(v,ix,eyes),'skin')
     actors={ob.name:ob}

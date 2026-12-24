@@ -159,7 +159,11 @@ def skin(e,n=FINE,blink=0.,pitch=0.):
     width=lerp(np.where(top,width,3.35),2.8,cant)
     T=lerp(np.where(top,e['TU'],e['TL']),1.24,cant)
     cover=e['cover']
-    c=np.clip(cover-0.66*a*4*cover*(1-cover)+q(23)*0.15,0,1)*(1-blink*0.89)
+    c=np.clip(cover-0.66*a*4*cover*(1-cover)+q(23)*0.15,0,1)
+    if e.get('hood') is not None:
+        low,high=e['hood']
+        c=smooth(low,high,c)
+    c=c*(1-blink*0.89)
     c=np.where(top,c,0.)
     hood_tip=c*smooth(.59,.85,j)
     c=c*(1-smooth(.74,.846,j))
@@ -256,11 +260,12 @@ def chart_faces(idx):
         it.append(shell if side=='L' else shell[:,::-1])
     return np.vstack(it)
 
-def pair(person,recipe='base',n=FINE,blink=0.,pitch=0.):
+def pair(person,recipe='base',n=FINE,blink=0.,pitch=0.,hood=None):
     cfg=expand(recipe)
     eyes={side:params(person,side,cfg[side]) for side in SIDES}
     grid=[]
     for side,e in eyes.items():
+        e['hood']=hood
         data,meta=skin(e,n, cfg[side].get('E31',blink),pitch)
         e.update(meta)
         grid.append(data)
