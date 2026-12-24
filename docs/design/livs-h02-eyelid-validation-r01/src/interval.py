@@ -5,7 +5,7 @@ sys.path.insert(0,str(Path(__file__).resolve().parent))
 from hood import records,load_source,writecsv,dip,crease,dec,SUBJECTS,SIDES,build_tree,np,extract,digest,pair,bpy
 from release_check import sample
 
-def compare(before,intermediate,final,out):
+def compare(before,intermediate,final,out,ticks=(1,11,12,13,14,17,20,96)):
     out.mkdir(exist_ok=True,parents=True)
     rows=[]
     overview=[]
@@ -15,7 +15,7 @@ def compare(before,intermediate,final,out):
         base={}
         for name,source in [('focus',before),('release',intermediate),('glide',final)]:
             sc=load_source(source/(p+'-mono.blend'))
-            for t in (1,11,12,13,14,17,20,96):
+            for t in ticks:
                 v,_=sample(sc,t)
                 if t in (1,96):
                     if t==1 and name=='focus':
@@ -52,4 +52,8 @@ def compare(before,intermediate,final,out):
             writecsv(out/'valleys.csv',rows)
 
 if __name__=='__main__':
-    compare(*map(Path,sys.argv[sys.argv.index('--')+1:]))
+    args=sys.argv[sys.argv.index('--')+1:]
+    if args[-1]=='blink':
+        compare(*map(Path,args[:-1]),ticks=range(9,25))
+    else:
+        compare(*map(Path,args))

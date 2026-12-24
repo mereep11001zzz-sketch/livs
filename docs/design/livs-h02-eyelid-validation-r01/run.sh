@@ -3,12 +3,12 @@
 set -euo pipefail
 umask 077
 if test "$#" -lt 1; then
-    echo 'bash run.sh <absent-directory> [verify|regenerate|full]' >&2
+    echo 'bash run.sh <absent-directory> [verify|regenerate|blink|full]' >&2
     exit 2
 fi
 out=$(realpath -m -- "$1")
 mode=${2:-verify}
-case "$mode" in verify|regenerate|full) ;; *) echo 'Unknown mode' >&2; exit 2;; esac
+case "$mode" in verify|regenerate|blink|full) ;; *) echo 'Unknown mode' >&2; exit 2;; esac
 cd "$(dirname "$0")"
 case "$out/" in "$PWD/"*) echo 'Use a new directory outside the study' >&2; exit 2;; esac
 test ! -e "$out" && test ! -L "$out" || { echo 'An unused directory is required' >&2; exit 2; }
@@ -33,6 +33,11 @@ blender_job() {
     fi
     grep -E '^(MATCH|TOTAL|PEAK_RSS|REOPEN|ACTION|DETAILS|EXPOSE|PROJECT|EDIT |SLICES|CLAY|TONE |GLOBE |OBSERVATIONS|ATTRIBUTES|ALERT|FLAG)' "$log" | tail -n 4 || true
 }
+if test "$mode" = blink; then
+    source src/blink.sh
+    echo 'H02 blink OK'
+    exit 0
+fi
 cases=(base mono partial narrow wide fan one mix)
 blender_job clay clay_check "$out/clay.csv"
 blender_job read recheck "$PWD" "$out/read"
@@ -58,5 +63,6 @@ blender_job lod lod "$out/lod.csv"
 python3 src/verify.py "$out"
 if test "$mode" = full; then
     source src/full.sh
+    source src/blink.sh
 fi
 echo "H02 $mode OK"

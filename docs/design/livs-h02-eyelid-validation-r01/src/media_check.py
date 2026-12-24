@@ -60,5 +60,7 @@ if __name__=='__main__':
     if sys.flags.optimize:
         raise SystemExit('Do not disable Python assertions')
     movie()
+    from blink_movie import check
+    check(ROOT/'blink')
     colour()
     links()

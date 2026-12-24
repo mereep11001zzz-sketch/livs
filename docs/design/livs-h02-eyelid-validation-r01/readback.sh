@@ -3,13 +3,13 @@
 set -euo pipefail
 umask 077
 if test "$#" -lt 2 || ! [[ "$1" =~ ^[a-f0-9]{40}$ ]]; then
-    echo 'bash readback.sh <40-hex-SHA> <absent-directory> [verify|regenerate|full]' >&2
+    echo 'bash readback.sh <40-hex-SHA> <absent-directory> [verify|regenerate|blink|full]' >&2
     exit 2
 fi
 sha=$1
 out=$(realpath -m -- "$2")
 mode=${3:-verify}
-case "$mode" in verify|regenerate|full) ;; *) exit 2;; esac
+case "$mode" in verify|regenerate|blink|full) ;; *) exit 2;; esac
 test ! -e "$out" && test ! -L "$out" || { echo 'An unused directory is required' >&2; exit 2; }
 mkdir -p -- "$out"
 cd "$out"

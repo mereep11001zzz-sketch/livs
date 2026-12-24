@@ -2,7 +2,7 @@
 
 **内・中・外をつないだ二重幅と、皮膚が折れを覆う量は、同じ人の形を保ちながら変えられた。** ただし折れを隠しても、上瞼に別の谷が残る。とくに瞬きの途中と目尻側で目立つ。一重・奥二重の見本や人体の完成品としての採用は保留。
 
-[無音の動作映像　4秒](media/H02-motion.mp4)　／　[数値と判定理由](results.md)　／　[編集と再現](reproduce.md)　／　[事前の判定条件](protocol.md)　／　[全ファイルの照合表](SHA256SUMS)
+[視線と瞬き　4秒](media/H02-motion.mp4)　／　[全面被覆のスロー比較　4秒](blink/H02-blink.mp4) ・ [16時刻の結果](blink.md)　／　[数値と判定理由](results.md)　／　[編集と再現](reproduce.md)　／　[事前の判定条件](protocol.md)　／　[全ファイルの照合表](SHA256SUMS)
 
 ![左が原画Bの成人男女、右が新しく構成した目周囲の中立静止形。髪や顔全体は含まない](media/tone/reference.png)
 
@@ -16,6 +16,7 @@
 |眉・睫毛・内部支持を修正した動作形|[Blender](focus/M01-base.blend) ・ [視線と閉眼](media/M01-blink.png)|[Blender](focus/F01-base.blend) ・ [視線と閉眼](media/F01-blink.png)|
 |映像と同じ比較元。内部交差あり|[Blender](originals/M01-base.blend) ・ [6時刻×3形](media/M01-synchronous.png)|[Blender](originals/F01-base.blend) ・ [6時刻×3形](media/F01-synchronous.png)|
 |全面被覆で瞬き途中から折れを解放|[Blender](glide/M01-mono.blend) ・ [3案](media/M01-interval.png)|[Blender](glide/F01-mono.blend) ・ [3案](media/F01-interval.png)|
+|全面被覆の瞬きの比較元|[Blender](focus/M01-mono.blend) ・ [16時刻](blink/overview.png)|[Blender](focus/F01-mono.blend) ・ [16時刻](blink/overview.png)|
 |目尻だけを露出させる中立候補|[Blender](paired/M01-taper.blend) ・ [比較](media/M01-paired.png)|[Blender](paired/F01-taper.blend) ・ [比較](media/F01-paired.png)|
 
 Blenderでは自動スクリプト実行を無効にして開く。本人の左眼は正面画像の右。動画を開けない場合は上表の6時刻の図と[動作曲線](media/tracking.png)で確認できる。単位は全て設計用の仮のmm。

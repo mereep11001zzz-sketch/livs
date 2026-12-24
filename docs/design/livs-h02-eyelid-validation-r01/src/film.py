@@ -3,6 +3,28 @@ from plates import *
 import hashlib,subprocess
 from fractions import Fraction
 
+def silent(tmp,dest,w,h,count,fps):
+    """Encode, check timebase and absence of audio, and compare decoded frames to the actual slates."""
+    subprocess.run(['ffmpeg','-v','error','-y','-framerate',str(fps),'-start_number','1','-i',str(tmp/'f%03d.png'),
+                    '-frames:v',str(count),'-an','-c:v','libx264','-threads','2','-crf','15','-preset','medium',
+                    '-pix_fmt','yuv420p','-movflags','+faststart',str(dest)],check=True)
+    probe=json.loads(subprocess.check_output(['ffprobe','-v','error','-count_frames','-show_streams','-show_frames',
+                                           '-show_entries','stream=codec_type,codec_name,width,height,nb_read_frames,avg_frame_rate,duration:frame=best_effort_timestamp_time',
+                                           '-of','json',str(dest)]))
+    stream,=probe['streams']
+    assert (stream['codec_type'],stream['width'],stream['height'],stream['nb_read_frames'])==('video',w,h,str(count))
+    assert Fraction(stream['avg_frame_rate'])==fps and abs(float(stream['duration'])-count/fps)<=1e-6
+    times=[float(f['best_effort_timestamp_time']) for f in probe['frames']]
+    assert len(times)==count and np.max(abs(np.array(times)-np.arange(count)/fps))<=1e-6
+    decoder=subprocess.Popen(['ffmpeg','-v','error','-threads','2','-i',str(dest),'-f','rawvideo','-pix_fmt','rgb24','-'],stdout=subprocess.PIPE)
+    errors=[]
+    for i in range(1,count+1):
+        expected=np.asarray(Image.open(tmp/f'f{i:03d}.png'),dtype=np.int16)
+        decoded=np.frombuffer(decoder.stdout.read(w*h*3),dtype=np.uint8).reshape(h,w,3)
+        errors.append(round(float(np.mean(abs(expected-decoded))),4))
+    assert decoder.stdout.read()==b'' and decoder.wait()==0
+    return stream,times,errors
+
 def compose(frames,data,out,tmp):
     out.mkdir(exist_ok=True,parents=True)
     tmp.mkdir(exist_ok=True,parents=True)
@@ -36,24 +58,7 @@ def compose(frames,data,out,tmp):
         writer.writerow(['frame','seconds','subject','blink','yaw','pitch','surface','raw_rgb_sha256'])
         writer.writerows(stamps)
     dest=out/'H02-motion.mp4'
-    subprocess.run(['ffmpeg','-v','error','-y','-framerate','24','-start_number','1','-i',str(tmp/'f%03d.png'),
-                    '-frames:v','96','-an','-c:v','libx264','-threads','2','-crf','15','-preset','medium',
-                    '-pix_fmt','yuv420p','-movflags','+faststart',str(dest)],check=True)
-    probe=json.loads(subprocess.check_output(['ffprobe','-v','error','-count_frames','-show_streams','-show_frames',
-                                           '-show_entries','stream=codec_type,codec_name,width,height,nb_read_frames,avg_frame_rate,duration:frame=best_effort_timestamp_time',
-                                           '-of','json',str(dest)]))
-    stream,=probe['streams']
-    assert (stream['codec_type'],stream['width'],stream['height'],stream['nb_read_frames'])==('video',w,h,'96')
-    assert Fraction(stream['avg_frame_rate'])==24 and float(stream['duration'])==4.
-    times=[float(f['best_effort_timestamp_time']) for f in probe['frames']]
-    assert len(times)==96 and np.max(abs(np.array(times)-np.arange(96)/24))<=1e-6
-    decoder=subprocess.Popen(['ffmpeg','-v','error','-threads','2','-i',str(dest),'-f','rawvideo','-pix_fmt','rgb24','-'],stdout=subprocess.PIPE)
-    errors=[]
-    for i in range(1,97):
-        expected=np.asarray(Image.open(tmp/f'f{i:03d}.png'),dtype=np.int16)
-        decoded=np.frombuffer(decoder.stdout.read(w*h*3),dtype=np.uint8).reshape(h,w,3)
-        errors.append(round(float(np.mean(abs(expected-decoded))),4))
-    assert decoder.stdout.read()==b'' and decoder.wait()==0
+    stream,times,errors=silent(tmp,dest,w,h,96,24)
     record=dict(stream=stream,frames=len(times),last_seconds=times[-1],decoded_mae_8bit=errors,
                 subjects={p:dict(unique_rgb=len({r[-1] for r in stamps if r[2]==p}),
                     raw_rest_equal=stamps[j][-1]==stamps[-2+j][-1]) for j,p in enumerate(SUBJECTS)})
