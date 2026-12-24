@@ -1,0 +1,134 @@
+{
+  "fixture": "H04/H03 parameter transaction",
+  "synthetic_only": true,
+  "unit": "arbitrary dimensionless integers; no anatomy/geometry/UI claims",
+  "D04": "conditional preset path unapproved",
+  "tests": [
+    {
+      "id": "H0401-order",
+      "pass": true,
+      "details": "Canonical neutral input and support equivalent for valid reverse path."
+    },
+    {
+      "id": "H0402-conditional-preset-path",
+      "pass": true,
+      "details": "Hypothetical preset then drag; D04 awaiting decision."
+    },
+    {
+      "id": "H0403-undo",
+      "pass": true,
+      "details": "Undo restores full prior draft exactly."
+    },
+    {
+      "id": "H0404-reapply",
+      "pass": true,
+      "details": "Redo produces same synthetic state."
+    },
+    {
+      "id": "H0405-reload",
+      "pass": true,
+      "details": "Save/reload plus smile proxy preserves support and canonical geometry."
+    },
+    {
+      "id": "H0406-axis-alone",
+      "pass": true,
+      "details": "Endpoints alone pass: synthetic support 5."
+    },
+    {
+      "id": "H0407-combined-reject",
+      "pass": true,
+      "details": "Both endpoints combine into 2 < 3; preserve last valid draft; report actual coupled boundary."
+    },
+    {
+      "id": "H0408-reverse-invalid",
+      "pass": true,
+      "details": "Reversed invalid path preserves its own last valid state; no silent correction."
+    },
+    {
+      "id": "H0409-asymmetry",
+      "pass": true,
+      "details": "Left and right not unintentionally mirrored."
+    },
+    {
+      "id": "H0410-non-target",
+      "pass": true,
+      "details": "Untouched properties and identity anchored."
+    },
+    {
+      "id": "H0411-expression",
+      "pass": true,
+      "details": "Temporary expression does not overwrite neutral state."
+    },
+    {
+      "id": "H0412-two-independent",
+      "pass": true,
+      "details": "Different independently defined fixtures remain distinct with same normalized edits."
+    },
+    {
+      "id": "H0413-range-identity-axis",
+      "pass": true,
+      "details": "Reject out-of-range, wrong identity, unrecognized axis."
+    }
+  ],
+  "passed": 13,
+  "total": 13,
+  "example": {
+    "individual": {
+      "bridge": 0,
+      "leftWing": 3,
+      "rightWing": 0,
+      "cheek": 0
+    },
+    "rejected": {
+      "left": 2,
+      "minimum": 3,
+      "allowance": 5
+    },
+    "independent": [
+      {
+        "identity": "adult-independent-A",
+        "anchor": "A-stable",
+        "other": {
+          "eye": 2,
+          "ear": -1,
+          "body": 4
+        },
+        "neutralProxy": [
+          -3,
+          5,
+          7
+        ],
+        "support": [
+          5,
+          8
+        ],
+        "expressionProxy": [
+          5,
+          7
+        ]
+      },
+      {
+        "identity": "adult-independent-B",
+        "anchor": "B-stable",
+        "other": {
+          "eye": -3,
+          "ear": 2,
+          "body": 1
+        },
+        "neutralProxy": [
+          -1,
+          8,
+          10
+        ],
+        "support": [
+          6,
+          9
+        ],
+        "expressionProxy": [
+          8,
+          10
+        ]
+      }
+    ]
+  }
+}
