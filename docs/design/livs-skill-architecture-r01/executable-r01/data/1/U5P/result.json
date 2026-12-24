@@ -1,0 +1,77 @@
+{
+  "source": "fc0744eec642d6f064a282608f66cc7bf6eb28805474193d5e8741f69c45e640",
+  "region": "Maple",
+  "evidence": {
+    "Larch": {
+      "coverage": 1.0,
+      "hits": 0,
+      "energy": 0.0
+    },
+    "Maple": {
+      "coverage": 1.0,
+      "hits": 415,
+      "energy": 3462.3791427178967
+    },
+    "Cedar": {
+      "coverage": 1.0,
+      "hits": 0,
+      "energy": 0.0
+    }
+  },
+  "projection": {
+    "front": {
+      "mask_pixels": 29,
+      "joint_pixels": 11786,
+      "depth_rms_mm": 1.7499511115973887,
+      "mean_normal_deg": 2.349578260880945
+    },
+    "right": {
+      "mask_pixels": 0,
+      "joint_pixels": 7617,
+      "depth_rms_mm": 2.570842840159145,
+      "mean_normal_deg": 3.4448521941635626
+    },
+    "back": {
+      "mask_pixels": 29,
+      "joint_pixels": 11786,
+      "depth_rms_mm": 0.002002652422579235,
+      "mean_normal_deg": 0.010413995315314178
+    },
+    "left": {
+      "mask_pixels": 0,
+      "joint_pixels": 7617,
+      "depth_rms_mm": 0.0,
+      "mean_normal_deg": 0.009927987683666092
+    }
+  },
+  "inferred_indices": [],
+  "inference": "curvature of the residual on enclosed holes only",
+  "action": "restore_support",
+  "operation": {
+    "op": "fit",
+    "region": "Maple",
+    "center": [
+      0,
+      0
+    ],
+    "radius": 1.5,
+    "locked": []
+  },
+  "center_uv": [
+    -0.007358717002352597,
+    0.00815135082965847
+  ],
+  "half_radius_deg": 14.557278005009374,
+  "recommended_peak_mm": 5.548911359245899,
+  "actual_peak_mm": 5.548887246609084,
+  "changed": 999,
+  "support_delta_mm": 3.9956555020148246,
+  "affected_pixels": {
+    "front": 1870,
+    "right": 1570,
+    "back": 0,
+    "left": 0
+  },
+  "expected": "reduce depth and normal discrepancy without moving locked supports",
+  "candidate": "330da8438aa790d6b23ce4f044d161eee414ed492e3158a9daad5904012de91f"
+}

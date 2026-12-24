@@ -153,9 +153,28 @@ def propose(item, reference_file, before_file, locked=()):
         gain = min(gain,LIMIT['max_move_mm'],18.-support['height'])
         if gain>0:
             prior = change(item,{name+'.height':support['height']+gain},locked)
-    active = (domain & seen) | (prior.r!=item.r)
-    r = estimate(item,A,distances,confidence,active,prior.r)
-    r[~seen] = item.r[~seen]
+    # A pinned isolated hole in a moving support creates a new crease. Permit
+    # only one- or two-vertex islands completely surrounded by observed,
+    # editable support. This changes neither coverage nor observation counts.
+    # Larger gaps, missing boundaries and locked vertices remain immutable.
+    from scipy.sparse.csgraph import connected_components
+    graph = laplace(item.level).copy()
+    graph.setdiag(0)
+    graph.eliminate_zeros()
+    graph.data[:] = 1.
+    holes = np.flatnonzero(domain & ~seen)
+    fill = np.zeros_like(seen)
+    if holes.size:
+        n,labels = connected_components(graph[holes][:,holes],directed=False)
+        touches = (graph@(~domain).astype(float))[holes]>0
+        boundary = np.bincount(labels,weights=touches,minlength=n)>0
+        small = np.bincount(labels,minlength=n)<=2
+        fill[holes] = (small & ~boundary)[labels]
+    active = domain & (seen | fill)
+    adjusted = np.where(active,prior.r,item.r)
+    r = estimate(item,A,distances,confidence,active,adjusted)
+    report['inferred_indices'] = np.flatnonzero(fill).tolist()
+    report['inference'] = 'curvature of the residual on enclosed holes only'
     result = check_delta(prior,r,domain)
     check_delta(item,r,domain & ~fixed)
     changed = abs(r-item.r)
