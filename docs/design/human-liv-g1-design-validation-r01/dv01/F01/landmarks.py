@@ -7,7 +7,7 @@ from digits import centres, yaw
 from surface import globe
 
 
-def facial(p,rest):
+def facial(p,rest,pre_alar):
     q = p[p[:,2]>1460]
     # Follow the selected eyelid vertices as the tarsus turns.
     guide = rest[p[:,2]>1460]
@@ -51,7 +51,14 @@ def facial(p,rest):
         seam('inner_canthus'+suffix,sign*(ex+inner),ez+aperture(inner,sign)[0],100.,106.)
         near('brow_inner'+suffix,sign*13.96,1594.63)
         near('brow_outer'+suffix,sign*(55.41+3.71*(sign<0)),1595.34+1.53*(sign<0),68.)
-        feature('nose_wing'+suffix,sign*17.12,1537.1,110.)
+        # Select the existing DV01-06 support in its original coordinates.
+        # Keep the same vertex when the lateral face and crease move.
+        aux=pre_alar[p[:,2]>1460]
+        xx0,yy0,zz0=aux.T
+        yy0=yy0-HEAD_ADVANCE
+        zh=actual_height(1537.1)
+        xh=sign*17.12-lower_plane(0.,zh)[0]
+        point('nose_wing'+suffix,yy0>110.,(xx0-xh)**2+(zz0-zh)**2-.021*yy0)
         near('nostril'+suffix,sign*8.90,1534.47,114.,123.7)
         feature('mouth_corner'+suffix,sign*29.35,1511.5,96.)
         feature('cupid_peak'+suffix,sign*6.13,lips(6.13,1518)[2],105.)
@@ -99,11 +106,11 @@ def planned():
     return mid, changed
 
 
-def export_points(path,p,version,rest):
+def export_points(path,p,version,rest,pre_alar):
     joints,changed = planned()
     extra = centres()
     extra['fingers_A'] = {key:pose_A(np.array(points,float)).round(5).tolist()
                           for key,points in extra['fingers'].items()}
-    report = dict(id='F01',version=version,unit='mm',face=facial(p,rest),
+    report = dict(id='F01',version=version,unit='mm',face=facial(p,rest,pre_alar),
                   joints=joints,joints_A=changed,extra=extra)
     path.write_text(json.dumps(report,indent=2,ensure_ascii=False)+'\n',encoding='utf-8')

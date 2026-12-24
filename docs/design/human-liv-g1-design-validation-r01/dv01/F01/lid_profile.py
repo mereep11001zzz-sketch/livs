@@ -1,4 +1,4 @@
-"""Sample projected upper-lid silhouette from the stored F01 DV01-05 or DV01-06 blend.
+"""Sample projected upper-lid silhouette from F01 DV01-05 to DV01-07.
 Run with Blender -P on a fresh copy in memory; never write the input.
 Orthographic columns are in the original 544-px close-up frame. Perspective
 positions are in the original registered 400-px comparison frame (not mm).
@@ -34,7 +34,8 @@ scene=bpy.context.scene
 scene.frame_set(1)
 dep=bpy.context.evaluated_depsgraph_get()
 hashes={'DV01-05':'84e86f4c8999b2154d685f20ccc18d603d9c9da6a892ffe8c3b5eb49ce65d9b9',
-        'DV01-06':'ec5d8d4bf6b49fc95a4603ed25fe4a3ecaadc1b8c2384bbe64fa9fc9b39f26a0'}
+        'DV01-06':'ec5d8d4bf6b49fc95a4603ed25fe4a3ecaadc1b8c2384bbe64fa9fc9b39f26a0',
+        'DV01-07':'cdc9e87088cfb753dae210bd779769ebbf2569cf6014838555dcbc21a6718d93'}
 demand(scene.get('person')=='F01' and scene.get('version') in hashes,'source')
 views=json.loads((home/'lid-views.json').read_text())
 mesh=scene.objects['Body'].evaluated_get(dep).data
