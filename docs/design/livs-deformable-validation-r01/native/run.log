@@ -1,0 +1,106 @@
+LIVS | C++17 | cloth + revised hair, independent runs
+xpbd.cpp sha256 = 3bf2c7a45d06d47f2e764fceb76a4f5ab57d205dd3a720512ead38b3be0f0a76
+=== cloth ===
+$ g++ -std=c++17 -O3 -ffp-contract=off -Wall -Wextra -pedantic -Werror src/xpbd.cpp -o xpbd
+exit=0
+$ xpbd native/input/cloth_base.shape native/input/cloth_base.cfg native/input/cloth_drive.keys raw/cloth_base
+exit=0  R01 nodes=255 links=926 bends=446 step=0..1920 finite=1
+$ xpbd native/input/cloth_base.shape native/input/cloth_base.cfg native/input/cloth_drive.keys raw/cloth_repeat
+exit=0  R01 nodes=255 links=926 bends=446 step=0..1920 finite=1
+$ xpbd native/input/cloth_base.shape native/input/cloth_base.cfg native/input/cloth_drive.keys raw/cloth_resume raw/cloth_base/moving.txt
+exit=0  R01 nodes=255 links=926 bends=446 step=1200..1920 finite=1
+$ xpbd native/input/cloth_base.shape native/input/cloth_base.cfg native/input/cloth_still.keys raw/cloth_still raw/cloth_base/fork.txt
+exit=0  R01 nodes=255 links=926 bends=446 step=480..1920 finite=1
+$ xpbd native/input/cloth_base.shape native/input/cloth_base.cfg native/input/cloth_no_pose.keys raw/cloth_no_pose raw/cloth_base/fork.txt
+exit=0  R01 nodes=255 links=926 bends=446 step=480..1920 finite=1
+$ xpbd native/input/cloth_base.shape native/input/cloth_base.cfg native/input/cloth_no_wind.keys raw/cloth_no_wind raw/cloth_base/fork.txt
+exit=0  R01 nodes=255 links=926 bends=446 step=480..1920 finite=1
+$ xpbd native/input/cloth_base.shape native/input/cloth_base.cfg native/input/cloth_no_motion.keys raw/cloth_no_motion raw/cloth_base/fork.txt
+exit=0  R01 nodes=255 links=926 bends=446 step=480..1920 finite=1
+$ xpbd native/input/cloth_base.shape native/input/cloth_base.cfg native/input/cloth_reverse.keys raw/cloth_reverse raw/cloth_base/fork.txt
+exit=0  R01 nodes=255 links=926 bends=446 step=480..1920 finite=1
+$ xpbd native/input/cloth_base.shape native/input/cloth_frictionless.cfg native/input/cloth_drive.keys raw/cloth_frictionless
+exit=0  R01 nodes=255 links=926 bends=446 step=0..1920 finite=1
+$ xpbd native/input/cloth_base.shape native/input/cloth_pass_through.cfg native/input/cloth_drive.keys raw/cloth_pass_through
+exit=0  R01 nodes=255 links=926 bends=446 step=0..1920 finite=1
+$ xpbd native/input/cloth_base.shape native/input/cloth_dt60.cfg native/input/cloth_drive.keys raw/cloth_dt60
+exit=0  R01 nodes=255 links=926 bends=446 step=0..120 finite=1
+$ xpbd native/input/cloth_base.shape native/input/cloth_dt120.cfg native/input/cloth_drive.keys raw/cloth_dt120
+exit=0  R01 nodes=255 links=926 bends=446 step=0..240 finite=1
+$ xpbd native/input/cloth_base.shape native/input/cloth_dt240.cfg native/input/cloth_drive.keys raw/cloth_dt240
+exit=0  R01 nodes=255 links=926 bends=446 step=0..480 finite=1
+$ xpbd native/input/cloth_base.shape native/input/cloth_dt480.cfg native/input/cloth_drive.keys raw/cloth_dt480
+exit=0  R01 nodes=255 links=926 bends=446 step=0..960 finite=1
+$ xpbd native/input/cloth_base.shape native/input/cloth_iter4.cfg native/input/cloth_drive.keys raw/cloth_iter4
+exit=0  R01 nodes=255 links=926 bends=446 step=0..1920 finite=1
+$ xpbd native/input/cloth_base.shape native/input/cloth_iter32.cfg native/input/cloth_drive.keys raw/cloth_iter32
+exit=0  R01 nodes=255 links=926 bends=446 step=0..1920 finite=1
+$ xpbd native/input/cloth_coarse.shape native/input/cloth_base.cfg native/input/cloth_drive.keys raw/cloth_coarse
+exit=0  R01 nodes=72 links=239 bends=110 step=0..1920 finite=1
+$ xpbd native/input/cloth_fine.shape native/input/cloth_base.cfg native/input/cloth_drive.keys raw/cloth_fine
+exit=0  R01 nodes=957 links=3644 bends=1790 step=0..1920 finite=1
+$ xpbd native/input/cloth_base.shape native/input/cloth_bend_soft.cfg native/input/cloth_drive.keys raw/cloth_bend_soft
+exit=0  R01 nodes=255 links=926 bends=446 step=0..1920 finite=1
+$ xpbd native/input/cloth_base.shape native/input/cloth_bend_hard.cfg native/input/cloth_drive.keys raw/cloth_bend_hard
+exit=0  R01 nodes=255 links=926 bends=446 step=0..1920 finite=1
+$ xpbd native/input/cloth_base.shape native/input/cloth_grain90.cfg native/input/cloth_drive.keys raw/cloth_grain90
+exit=0  R01 nodes=255 links=926 bends=446 step=0..1920 finite=1
+$ xpbd native/input/cloth_base.shape native/input/cloth_weak_shear.cfg native/input/cloth_drive.keys raw/cloth_weak_shear
+exit=0  R01 nodes=255 links=926 bends=446 step=0..1920 finite=1
+$ xpbd native/input/cloth_base.shape native/input/cloth_base.cfg native/input/cloth_overlap.keys reject
+exit=2  initial contact or intersection rejected
+$ xpbd native/input/cloth_base.shape native/input/cloth_base.cfg native/input/cloth_drive.keys reject truncated.txt
+exit=2  state node
+$ xpbd native/input/cloth_fine.shape native/input/cloth_base.cfg native/input/cloth_drive.keys reject raw/cloth_base/moving.txt
+exit=2  state contract mismatch
+=== hair ===
+$ g++ -std=c++17 -O3 -ffp-contract=off -Wall -Wextra -pedantic -Werror src/xpbd.cpp -o xpbd
+exit=0
+$ xpbd native/input/hair_base.shape native/input/hair_base.cfg native/input/hair_drive.keys raw/hair_base
+exit=0  R01 nodes=100 links=96 bends=92 step=0..1920 finite=1
+$ xpbd native/input/hair_base.shape native/input/hair_base.cfg native/input/hair_drive.keys raw/hair_repeat
+exit=0  R01 nodes=100 links=96 bends=92 step=0..1920 finite=1
+$ xpbd native/input/hair_base.shape native/input/hair_base.cfg native/input/hair_drive.keys raw/hair_resume raw/hair_base/moving.txt
+exit=0  R01 nodes=100 links=96 bends=92 step=1200..1920 finite=1
+$ xpbd native/input/hair_base.shape native/input/hair_base.cfg native/input/hair_still.keys raw/hair_still raw/hair_base/fork.txt
+exit=0  R01 nodes=100 links=96 bends=92 step=480..1920 finite=1
+$ xpbd native/input/hair_base.shape native/input/hair_base.cfg native/input/hair_no_pose.keys raw/hair_no_pose raw/hair_base/fork.txt
+exit=0  R01 nodes=100 links=96 bends=92 step=480..1920 finite=1
+$ xpbd native/input/hair_base.shape native/input/hair_base.cfg native/input/hair_no_wind.keys raw/hair_no_wind raw/hair_base/fork.txt
+exit=0  R01 nodes=100 links=96 bends=92 step=480..1920 finite=1
+$ xpbd native/input/hair_base.shape native/input/hair_base.cfg native/input/hair_no_motion.keys raw/hair_no_motion raw/hair_base/fork.txt
+exit=0  R01 nodes=100 links=96 bends=92 step=480..1920 finite=1
+$ xpbd native/input/hair_base.shape native/input/hair_base.cfg native/input/hair_reverse.keys raw/hair_reverse raw/hair_base/fork.txt
+exit=0  R01 nodes=100 links=96 bends=92 step=480..1920 finite=1
+$ xpbd native/input/hair_base.shape native/input/hair_frictionless.cfg native/input/hair_drive.keys raw/hair_frictionless
+exit=0  R01 nodes=100 links=96 bends=92 step=0..1920 finite=1
+$ xpbd native/input/hair_base.shape native/input/hair_pass_through.cfg native/input/hair_drive.keys raw/hair_pass_through
+exit=0  R01 nodes=100 links=96 bends=92 step=0..1920 finite=1
+$ xpbd native/input/hair_base.shape native/input/hair_dt60.cfg native/input/hair_drive.keys raw/hair_dt60
+exit=0  R01 nodes=100 links=96 bends=92 step=0..120 finite=1
+$ xpbd native/input/hair_base.shape native/input/hair_dt120.cfg native/input/hair_drive.keys raw/hair_dt120
+exit=0  R01 nodes=100 links=96 bends=92 step=0..240 finite=1
+$ xpbd native/input/hair_base.shape native/input/hair_dt240.cfg native/input/hair_drive.keys raw/hair_dt240
+exit=0  R01 nodes=100 links=96 bends=92 step=0..480 finite=1
+$ xpbd native/input/hair_base.shape native/input/hair_dt480.cfg native/input/hair_drive.keys raw/hair_dt480
+exit=0  R01 nodes=100 links=96 bends=92 step=0..960 finite=1
+$ xpbd native/input/hair_base.shape native/input/hair_iter4.cfg native/input/hair_drive.keys raw/hair_iter4
+exit=0  R01 nodes=100 links=96 bends=92 step=0..1920 finite=1
+$ xpbd native/input/hair_base.shape native/input/hair_iter32.cfg native/input/hair_drive.keys raw/hair_iter32
+exit=0  R01 nodes=100 links=96 bends=92 step=0..1920 finite=1
+$ xpbd native/input/hair_coarse.shape native/input/hair_base.cfg native/input/hair_drive.keys raw/hair_coarse
+exit=0  R01 nodes=56 links=52 bends=48 step=0..1920 finite=1
+$ xpbd native/input/hair_fine.shape native/input/hair_base.cfg native/input/hair_drive.keys raw/hair_fine
+exit=0  R01 nodes=196 links=192 bends=188 step=0..1920 finite=1
+$ xpbd native/input/hair_base.shape native/input/hair_bend_soft.cfg native/input/hair_drive.keys raw/hair_bend_soft
+exit=0  R01 nodes=100 links=96 bends=92 step=0..1920 finite=1
+$ xpbd native/input/hair_base.shape native/input/hair_bend_hard.cfg native/input/hair_drive.keys raw/hair_bend_hard
+exit=0  R01 nodes=100 links=96 bends=92 step=0..1920 finite=1
+$ xpbd native/input/hair_thick.shape native/input/hair_thick.cfg native/input/hair_drive.keys raw/hair_thick
+exit=0  R01 nodes=100 links=96 bends=92 step=0..1920 finite=1
+$ xpbd native/input/hair_base.shape native/input/hair_base.cfg native/input/hair_overlap.keys reject
+exit=2  initial contact or intersection rejected
+$ xpbd native/input/hair_base.shape native/input/hair_base.cfg native/input/hair_drive.keys reject truncated.txt
+exit=2  state node
+$ xpbd native/input/hair_fine.shape native/input/hair_base.cfg native/input/hair_drive.keys reject raw/hair_base/moving.txt
+exit=2  state contract mismatch

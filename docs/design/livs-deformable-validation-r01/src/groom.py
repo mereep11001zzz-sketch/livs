@@ -62,7 +62,12 @@ def attach_curves(obj,proxy):
     wire(inp,'Geometry',setpos,'Geometry')
     wire(half,0,setpos,'Position')
     wire(off,'Attribute',setpos,'Offset')
-    wire(setpos,'Geometry',out,'Geometry')
+    # Convert evaluated splines via a typed node. Straight edges match the measured chords.
+    poly=node('GeometryNodeCurveSplineType',680,300)
+    poly.spline_type='POLY'
+    out.location=(915,300)
+    wire(setpos,'Geometry',poly,'Curve')
+    wire(poly,'Curve',out,'Geometry')
     obj.modifiers.new('Read simulated rails','NODES').node_group=g
 
 def lines(lib,carrier,proxy,paths,followers,info):
@@ -77,7 +82,7 @@ def lines(lib,carrier,proxy,paths,followers,info):
     mapping=[];uv=[];ids=[];p=[];a=[];offset=[];radii=[]
     for idx,path in enumerate(paths):
         for k in range(followers or 1):
-            dx,dy=(rng.uniform(-.005,.005),rng.uniform(-.004,.004)) if followers else (0.,0.)
+            dx,dy=(rng.uniform(-.00145,.00145),rng.uniform(-.0012,.0012)) if followers else (0.,0.)
             uv.append((.5+(ROOTS[idx]+dx)/.48,.5+dy/.09))
             ids.append(idx+101)
             mapping.append(dict(id=(1001+len(mapping) if followers else idx+101),guide_id=idx+101,uv=uv[-1]))
@@ -128,7 +133,7 @@ def groom(lib,case):
             v.extend([(cx,cy-WIDTH/2,cz),(cx,cy+WIDTH/2,cz)])
             if j: f.append((i-2,i-1,i+1,i))
     info['pins']=pins
-    center=[.121,.008,.275]
+    center=[.113,.008,.275]
     info['support']=dict(type='sphere',center=center,r=.042)
     lib.sphere(center,.042)
     o=lib.mesh('Specimen',v,f)
@@ -167,6 +172,8 @@ def hair_frame(vs,info):
         ob=b.data.objects[name].evaluated_get(dg)
         assert len(ob.data.curves)==len(info[name])
         roots=error=0.
+        center=Vector(info['support']['center'])
+        nearest=1.e9
         for i,mp in enumerate(info[name]):
             u,v=mp['uv']
             target=mx@Vector(((u-.5)*.48,(v-.5)*.09,Z))
@@ -174,9 +181,17 @@ def hair_frame(vs,info):
             for j in range(N):
                 k=i*N+j
                 vertex=ob.matrix_world@ob.data.points[k].position
+                if j:
+                    edge=vertex-last
+                    t=max(0.,min(1.,(center-last).dot(edge)/max(edge.length_squared,1e-20)))
+                    nearest=min(nearest,(last+edge*t-center).length-info['support']['r'])
+                last=vertex
                 l=2*((mp['guide_id']-101)*N+j)
                 aim=(vs[l]+vs[l+1])*.5+ob.data.attributes['fiber_offset'].data[k].vector
                 error=max(error,(vertex-aim).length)
         out[name+'_binding_m']=error
         out[name+'_root_m']=roots
+        out[name+'_gap_m']=nearest
+        if b.context.scene.frame_current==1 and nearest<.004:
+            raise ValueError('Insufficient initial display clearance')
     return out

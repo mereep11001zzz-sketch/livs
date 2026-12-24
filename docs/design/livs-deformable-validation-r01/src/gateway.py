@@ -60,7 +60,8 @@ def serve():
             payload={'error':{'code':-32600,'message':'Unsupported request'}}
         print(json.dumps({'jsonrpc':'2.0','id':req.get('id') if isinstance(req,dict) else None,**payload}),flush=True)
 
-def batch(mode,folder):
+def batch(mode,folder,selected=CASES):
+    if not selected or not set(selected)<=set(CASES):raise ValueError('Unknown case')
     if mode not in ('fresh','saved'):raise ValueError('Use fresh or saved')
     if folder.exists():raise FileExistsError('Choose a new empty path')
     folder.mkdir(parents=True)
@@ -69,7 +70,7 @@ def batch(mode,folder):
     if mode=='saved':
         for kind in ('assets','contract'):
             (folder/kind).mkdir()
-        for case in CASES:
+        for case in selected:
             for sub,ext in [('assets','blend'),('contract','json')]:
                 p=HERE.parent/sub/(case+'.'+ext)
                 shutil.copyfile(p,folder/sub/p.name)
@@ -95,7 +96,7 @@ def batch(mode,folder):
             for q in ({'case':'../x'},{'case':'pin','code':'disabled'},{'case':'pin','path':'disabled'}):
                 if not rpc('tools/call',{'name':names[0],'arguments':q})['isError']:raise RuntimeError('Invalid input accepted')
             write(dict(negative_probes_rejected=3))
-            for case in CASES:
+            for case in selected:
                 for name in names:
                     r=rpc('tools/call',{'name':name,'arguments':{'case':case}})
                     if r['isError']:raise RuntimeError(r['content'][0]['text'])
@@ -104,5 +105,5 @@ def batch(mode,folder):
     if server.returncode:raise SystemExit(server.returncode)
 if __name__=='__main__':
     if sys.argv[1:] == ['stdio']:serve()
-    elif len(sys.argv)==3:batch(sys.argv[1],P(sys.argv[2]).resolve())
+    elif len(sys.argv)>=3:batch(sys.argv[1],P(sys.argv[2]).resolve(),sys.argv[3:] or CASES)
     else:raise SystemExit('gateway.py fresh|saved NEW_DIRECTORY')
