@@ -9,9 +9,10 @@ from seams import build_body
 from garments import underwear
 from surface import package
 from supports import refine
+from outer_lid import compose
 from landmarks import export_points
 
-VERSION = 'DV01-05'
+VERSION = 'DV01-06'
 
 
 def main():
@@ -23,6 +24,7 @@ def main():
     rest = relaxed(p)
     p = refine(rest)
     frame2,clothes = underwear(p,t)
+    p,frame2 = compose(out,p,t,frame2)
     package(out/'surface.npz',p,t,frame2,clothes,rest)
     export_points(out/'landmarks.json',p,VERSION,rest)
     print('Standing bounds (mm)',p.min(axis=0),p.max(axis=0))

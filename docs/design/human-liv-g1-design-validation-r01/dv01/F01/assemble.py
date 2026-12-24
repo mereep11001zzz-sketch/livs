@@ -79,7 +79,7 @@ for key in archive:
 scene.frame_set(1)
 bpy.context.view_layer.objects.active=bpy.data.objects['Body']
 scene['person'] = 'F01'
-scene['version'] = 'DV01-05'
+scene['version'] = 'DV01-06'
 scene['usage'] = 'Independent design study | 1 standing, 2 A pose'
 if len(args)>1:
     bpy.ops.wm.save_as_mainfile(filepath=str(Path(args[1]).resolve()), compress=True)

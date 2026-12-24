@@ -1,6 +1,6 @@
-# F01 成人女性の設計検証原本 DV01-05
+# F01 成人女性の設計検証原本 DV01-06
 
-作業枝 `work/livs-g1-design-validation-r01`、固定起点 `a75259de77c13d53f226f7858a8a1692f8fa199f`。[本人決定 B](../../README.md) に基づく第5稿。初版は `04513df7026d9ea796f7a3600beef118a8e2f762` に保全した。正式採用、製品モデル、エンジン実装、ゲーム試験には進めていない。
+作業枝 `work/livs-g1-design-validation-r01`、固定起点 `a75259de77c13d53f226f7858a8a1692f8fa199f`。[本人決定 B](../../README.md) に基づく第6稿。初版は `04513df7026d9ea796f7a3600beef118a8e2f762` に保全した。正式採用、製品モデル、エンジン実装、ゲーム試験には進めていない。
 
 ## 開き方と範囲
 
@@ -48,7 +48,7 @@ bash build.sh "$PWD/rebuild"
 blender --background --factory-startup --disable-autoexec -t 2 rebuild/source.blend
 ```
 
-- [build.sh](build.sh) から [generate.py](generate.py) を実行し、作業用の `surface.npz` と `landmarks.json` を出力する。[assemble.py](assemble.py) が空の Blender シーンに取り込み、無彩色の材質、下着の別コレクション、同一頂点の変形キーを作り、圧縮した `source.blend` を保存する。NPZ は再生成時の中間物。保存後の Blender 原本の表示に不要。
+- [build.sh](build.sh) から [generate.py](generate.py) を実行し、作業用の `surface.npz` と設計点 `landmarks.json`、局所修正の `lid-layer.npz` と `lid-layer.json` を出力する。[assemble.py](assemble.py) が空の Blender シーンに取り込み、無彩色の材質、下着の別コレクション、同一頂点の変形キーを作り、圧縮した `source.blend` を保存する。NPZ は再生成時の中間物。保存後の Blender 原本の表示に不要。
 - [portrait.py](portrait.py) で頭蓋・顎・頬・眉稜・鼻唇・耳輪を高さ別の断面と局所形状で記述し、眼の外形と上下瞼を同じ眼球曲面で設計した。[figure.py](figure.py) は頸部、肩帯、胸郭、骨盤、上肢、下肢の断面を連続させる。[digits.py](digits.py) は左右の手指・足趾、足底支持域とアーチを別々の輪郭で加える。[field.py](field.py) の曲線補間と符号つき形状場から [scikit-image の marching_cubes](https://scikit-image.org/docs/0.25.x/api/skimage.measure.html#skimage.measure.marching_cubes) を用いて各領域を抽出し、[seams.py](seams.py) で手首・脚・首の断面ループを縫合した。
 - [surface.py](surface.py) の `Eye.R` と `Eye.L` は眼窩と対応する別の閉曲面。虹彩と瞳は同一眼球面上の灰色の明度差で区別。眼瞼、眉の隆起、口裂、鼻孔のくぼみと耳は `Body` の一部。[garments.py](garments.py) は同じ体表から襟ぐり・肩紐・脇・腰・裾を切り出し、内外面と端を閉じる。肩を左右それぞれ約 31.5° 広げる際、実際につながる体表上の重みを用いてブラに追随させる。パンツには腕の変形を与えない。[landmarks.py](landmarks.py) で自然立位の顔点、提案中心と腕の変更点を出す。
 - 統括の MCP 動作確認と分け、本原本は既存 MCP の関節試験用 model_blockout を使用せず、同じ Cloud の Blender CLI と bpy を使用。外部ファイル参照やスクリプトの自動実行は表示に不要。処理には [NumPy](https://numpy.org/doc/stable/)、[SciPy](https://docs.scipy.org/doc/scipy/)、scikit-image の公開 API を用いた。各ライブラリの再配布や外部のモデル素材は含まない。
@@ -105,19 +105,60 @@ blender -b --factory-startup --disable-autoexec -t 2 source.blend --python-exit-
 - **耳垂**　[旧稿と原画を同じ行で比べた図](../qa/visibility-r04/F01-lobe.jpg)で、原画の下縁が頬から離れて丸く見えることを確認した。第3稿と第4稿で切れ込みの読み方が異なるため、目視台帳を変えず、別に同一高さでの外縁を記録した。第4稿では V = 218 で顎の輪郭を先に拾う。耳垂の自由端を外側へ開き、最初の試作で尖った下縁を広く巻き込んだ。耳輪の頂点と最大外端は維持し、根元の設計点の移動は両側とも 0.015 mm 未満。第5稿の外縁は V = 219.00 と 219.25 の間で顎へ切り替わる。原画の[観測外縁](../qa/visibility-r04/lobe-scan.csv)は V = 214 / 218 で約 263.28 / 258.58 px。両方とも原画より内側に残る。髪で隠れた範囲から耳全体の大きさや位置を決めていない。
 - **後頭部と頸**　頸部の断面曲線を Z = 1543 mm で止めていたため、その高さに水平の薄い帯があった。前後 9 mm で断面の進み方を徐々に減らし、両端で二階微分までつないだ。顔と肩を保ちながら、後ろの面だけを Y 方向へ最大 0.208 mm 未満調整した。保存光の後ろ斜めと左右反転光の背面で横帯が弱くなった。補完した奥行や曲率そのものの正しさは確定していない。
 
-[眼の計測](contours.json)と[前稿](contours-r04.json)、[後頭部と外縁の計測](joins.json)と[前稿](joins-r04.json)は、保存した各原本を別起動の Blender で読み取った結果。後頭部は X = 0、±10、±20、±30、±40、±48 mm で後方から +Y に向け、Z = 1527〜1559 mm を 0.5 mm 刻みで測る。隣り合う区間の Y / Z 傾斜角の差を取り、両姿勢の標本一致も確認した。外縁は原画角の右側から光線を走査した最初の体表交点。耳垂の設計点、原画上の肌と髪の境界とは測定の定義が異なる。
+[第5稿の眼の計測](contours-r05.json)と[前稿](contours-r04.json)、[第5稿の後頭部と外縁の計測](joins-r05.json)と[前稿](joins-r04.json)は、保存した各原本を別起動の Blender で読み取った結果。下記の F05 には第5稿の固定ファイルを置いた F01 ディレクトリを指定する。後頭部は X = 0、±10、±20、±30、±40、±48 mm で後方から +Y に向け、Z = 1527〜1559 mm を 0.5 mm 刻みで測る。隣り合う区間の Y / Z 傾斜角の差を取り、両姿勢の標本一致も確認した。外縁は原画角の右側から光線を走査した最初の体表交点。耳垂の設計点、原画上の肌と髪の境界とは測定の定義が異なる。
 
 ```sh
-blender -b --factory-startup --disable-autoexec -t 2 source.blend --python-exit-code 1 -P contours.py -- check-contours-05.json r04/cameras.json
-blender -b --factory-startup --disable-autoexec -t 2 source.blend --python-exit-code 1 -P joins.py -- check-joins-05.json r04/cameras.json
+blender -b --factory-startup --disable-autoexec -t 2 "$F05/source.blend" --python-exit-code 1 -P contours.py -- check-contours-05.json r04/cameras.json
+blender -b --factory-startup --disable-autoexec -t 2 "$F05/source.blend" --python-exit-code 1 -P joins.py -- check-joins-05.json r04/cameras.json
 ```
 
-第3〜5稿でカメラ表の SHA-256 は一致する。第5稿の [controls.json](controls.json) にある `lid_to_cheek_R` の先頭 Z = 1570 mm は眼球が露出する高さで、体表単体の光線が眼窩の奥に当たる。第4稿でも同様。先頭から次点への差を瞼と頬の段差とは読めない。
+第3〜5稿でカメラ表の SHA-256 は一致する。第5稿の [controls.json](https://github.com/mereep11001zzz-sketch/livs/blob/98349a1a16042ed172a0ca4c9a11f46871588a98/docs/design/human-liv-g1-design-validation-r01/dv01/F01/controls.json) にある `lid_to_cheek_R` の先頭 Z = 1570 mm は眼球が露出する高さで、体表単体の光線が眼窩の奥に当たる。第4稿でも同様。先頭から次点への差を瞼と頬の段差とは読めない。
+
+## 第6稿の上瞼外側
+
+[第5稿の固定原本](https://github.com/mereep11001zzz-sketch/livs/tree/98349a1a16042ed172a0ca4c9a11f46871588a98/docs/design/human-liv-g1-design-validation-r01/dv01/F01)と[原画の顔](../../../human-liv-baseline-r03/approved-F01-face-crop.png)を見比べると、両眼とも虹彩の外側で白目が丸く広がり、目尻の直前で上縁が急に曲がっていた。第6稿では上瞼が目尻へ向けて早めに収束するようにした。瞳の上、目頭、眉、耳の形は保持した。画面右に残る開き、目尻の暗い返し、真横の小さな三角面は要審査。原画の暗線には睫毛や塗りの効果があるため、その濃さや高さを合わせるためにさらに目を狭める根拠は乏しい。
+
+[本人決定の編集と再生成手順](https://github.com/mereep11001zzz-sketch/livs/blob/c1b1441af01cd99132f0c20ef6b378e98c1b6209/docs/design/livs-skill-architecture-r01/hybrid-sculpt-workflow.md)に従い、元の生成工程と局所の修正を分けた。第5稿を読み込んだ比較試験では、Aで内壁の三角形23枚の法線が90°を超えて変わり、描画前に戻した。Bでは眼球の奥行を考慮したが斜めで上縁に短い水平部が残った。Cは左右の上瞼の残り高をもとに下げ幅を変えた。Dは眼球表面から前方に1.40mmを超えて離れた上瞼の外面のうち1,440頂点で、Cから上に最大0.223mm戻した。CとDは顔全体での違いが小さく、斜め42°の寄りでDの弧を追いやすかった。独立した目視でも同様の所見。正面と真横の別光・単一材ではDに大きな退行を認めず、今回の比較原本をDとした。ゲームへの採用、別体型への転用、スキルの自動起動や性能は評価していない。
+
+### 実測と残差
+
+[第5稿の投影列](lid-profile-r05.csv)と[第6稿の投影列](lid-profile.csv)で、眼球と体表の前後をレイで調べた。カメラは[同じ登録](lid-views.json)を維持。原画の列を使う表の左が本人右眼。原画角は透視、位置と焦点距離は絵から一意に求まらない。面の比較に照明や材質の明暗は入れていない。
+
+| 原画角の測定、px | 第5稿 | 第6稿 |
+|---|---:|---:|
+| 原画の瞳の列 X = 136 / 213 の開き | 17.62 / 17.52 | 17.62 / 17.52 |
+| 外側 X = 116 / 233 の開き | 10.59 / 12.47 | 8.73 / 10.27 |
+| 同じ外側の上縁 V | 155.66 / 153.62 | 157.52 / 155.81 |
+| 同じ外側の下縁 V | 166.25 / 166.09 | 166.25 / 166.09 |
+| 虹彩上端の隠れ | 2.62 / 2.35 | 2.62 / 2.35 |
+
+表の開きは0.125pxごとの縦走査で眼球が見える区間の上下を二分探索し、原画の列まで線形補間した。[従来の測定](contours.json)は X = 135.65 / 213.35 で縦0.05px刻みのため、両稿とも17.65 / 17.55pxとなる。外眼角間隔127.6pxと目頭座標は不変。画面左で眼球が見える最外列 X = 111.75 の中点だけが V = 160.875 から161.0へ移った。探索の縦刻みは0.25px。画面右の耳垂下の[外縁と後頭部の11断面](joins.json)は第5稿と同値。髪の裏の耳輪上端は補完のまま。
+
+斜めの寄りは画幅76mm、544px正投影、仰角8°。上縁の折れが見えた X = 170〜195px で、0.5pxごとに測った投影輪郭から中心差分で接線角と曲率を推定した。画面下向きを正とし、前後各1.956mmで求めた接線角の標準偏差は第5稿1.56°、Bは5.03°、Cは2.07°、第6稿は1.06°。最小の符号付き曲率は順に −0.053、−0.135、−0.078、−0.045 /mm。輪郭の傾きが一度平らになってから立ち上がる現象が弱まった。真横 X = 255〜300px の別区間では同じ指標がCの3.44°から第6稿の3.92°へわずかに増えた。画像上の差は小さい。これらは投影輪郭の推定で、三次元の面の主曲率を表さない。
+
+### 原本と差分の照合
+
+[局所処理](outer_lid.py)は第5稿と同じ基礎生成・衣類・姿勢計算の直後に適用する。旧立体や差分ファイルは生成入力に使わない。[変位と境界](lid-layer.npz)にゼロ始まりの選択頂点 `ids`、元のmm座標 `base`、XYZ変位 `delta`、触れる三角形 `face_ids`、周囲の固定点 `ring_fixed` を記録した。[適用条件とハッシュ](lid-layer.json)は元の体表2姿勢と三角形の配列に対応する。体幅のみ1%変更、身長のみ1%変更、頂点順の入替、面を1枚外した場合をそれぞれ別に試し、不一致を拒否することを確認した。別体型、別ポーズ、別トポロジーへ自動追従する方式ではない。
+
+[第5稿との再読込比較](lid-check.json)では、両姿勢とも4,292頂点を選択し、9,029三角形に触れ、外周449頂点を固定。Xは変えず、体表の他の全座標、三角形、材質割当て、濃淡属性、眼球、下着は一致した。全41個の顔の設計点と関節中心の台帳は版名以外に差がない。元の三角形と修正後の法線内積の最小値0.455、面積比0.457〜1.541。共通頂点のない同一メッシュ内の三角形と、メッシュ間のBVH交差は両姿勢とも未検出。
+
+試作Dの変位ファイルと再生成した変位はバイト単位で一致した。第5稿のfloat32に加算した試作では4,280頂点、丸める前に加算した第6稿では4,278頂点でBlenderの座標値が変わった。両者の最大座標差0.000120mm未満、原画角の上縁の差は0.00014px未満。第6稿は元のmm座標と記録した変位を加算してm単位のfloat32にした場合と全選択頂点で一致した。
+
+第5稿の固定ファイルを別の場所に置き、環境変数 `F05` にそのF01ディレクトリを指定する。出力先は未使用の名前にする。[照合処理](check_lid.py)は比較後に両原本のハッシュを再確認する。[眼瞼の計測](lid_profile.py)の `--render` は比較用14サンプル、seed 421で原画角、単一材・左右反転光の正面、保存材質の斜め、単一材・左右反転光の真横を描画する。共通の全身撮影は別工程。
+
+```sh
+export OPENBLAS_NUM_THREADS=1
+blender -b --factory-startup --disable-autoexec -t 2 source.blend --python-exit-code 1 -P check_lid.py -- "$F05/source.blend" lid-layer.npz check-lid.json
+blender -b --factory-startup --disable-autoexec -t 2 source.blend --python-exit-code 1 -P lid_profile.py -- check-lid.csv --render check-lid-views
+blender -b --factory-startup --disable-autoexec -t 2 "$F05/source.blend" --python-exit-code 1 -P lid_profile.py -- check-lid-05.csv --render check-lid-views-05
+blender -b --factory-startup --disable-autoexec -t 2 source.blend --python-exit-code 1 -P contours.py -- check-contours-06.json r05/cameras.json
+blender -b --factory-startup --disable-autoexec -t 2 source.blend --python-exit-code 1 -P joins.py -- check-joins-06.json r05/cameras.json
+```
 
 ## 保存原本の検査と保留
 
-- 体表 805,139 頂点、1,610,274 三角形。1 連結、オイラー標数 2。頭頂 1700 mm、足底 0 mm。初版の両眼で各 288 辺に向きの不一致があったため、極の面順を直し、全物体で全辺に向きが逆の相手が一つだけあるか生成時に検査するようにした。耳位置を変えた途中の試作でブラの型紙が耳の一部まで選んだため、選択範囲と布の連結数、型紙の周縁数も検査する。第5稿のブラは 1 枚 4 周縁、パンツは 1 枚 3 周縁からそれぞれ厚みを付けた閉じたメッシュ。
+- 体表 805,139 頂点、1,610,274 三角形。1 連結、オイラー標数 2。頭頂 1700 mm、足底 0 mm。初版の両眼で各 288 辺に向きの不一致があったため、極の面順を直し、全物体で全辺に向きが逆の相手が一つだけあるか生成時に検査するようにした。耳位置を変えた途中の試作でブラの型紙が耳の一部まで選んだため、選択範囲と布の連結数、型紙の周縁数も検査する。第5稿と第6稿のブラは 1 枚 4 周縁、パンツは 1 枚 3 周縁からそれぞれ厚みを付けた閉じたメッシュ。
 - [verify.py](verify.py) が保存後に別の Blender から同じ原本を開いて調べる。[再読込結果](controls.json)は各姿勢 99 中心のうち体表外の検出 0。中心から 5 方向への最初の交点を取り、3 方向以上で外向きに出るかを見た。皮膚頂点の外向き法線で 18 mm 以内に布があるかも確認した。ブラの前面は |X| ≤ 85、Y ≥ 75、1174 ≤ Z ≤ 1274 mm。パンツの中央は |X| ≤ 26、832 ≤ Z ≤ 978 mm。ブラで立位 2,945 点、A 2,924 点、パンツで両姿勢各 3,235 点の全てに交点があった。指定範囲の標本であり、全周の被覆と動作時の安全性を保証しない。
 - 別起動の Blender で両姿勢の 5 メッシュを評価。共通頂点のない同一メッシュ三角形同士、物体間の BVH 検査で交差を検出しなかった。共有辺の局所的な折れ返り、頂点間の全ての誤差、姿勢間の連続変形を証明するものではない。
-- 共通の[内部検査](r05/internal/path-clearance.csv)を自然立位に適用。提案 100 経路の 6,046 標本に体表外は検出されず、表面との最小距離は 5.058 mm。内部配置の起点 13 点も体表内にあった。経路の点と起点だけの検査で、内部組織の厚み、質量収支や器官間の干渉を確認していない。
+- 第5稿の[内部検査](r05/internal/path-clearance.csv)を第5稿の自然立位に適用。提案 100 経路の 6,046 標本に体表外は検出されず、表面との最小距離は 5.058 mm。内部配置の起点 13 点も体表内にあった。経路の点と起点だけの検査で、内部組織の厚み、質量収支や器官間の干渉を確認していない。
 - この版は設計検証用の静止 2 姿勢。形状、正本人物との同一性、技術検査、本人採用は別判定。耳の上下位置、後頭から頸の奥行、目頭・目尻、鼻翼直下の陰、A の脇、掌の前後位置、母指と足趾の爪、足裏荷重は審査・補完が必要。角膜と瞬目、骨・筋・脂肪・皮膚・内臓の実体分離、表情、把持、歩行、布と動作の物理、実ゲームは未検証。
