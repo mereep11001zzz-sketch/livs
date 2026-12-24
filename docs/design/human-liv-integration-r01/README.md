@@ -376,3 +376,6 @@
 
 ## 10:49〜10:54 JST｜R07独立検査・スキル比較R01終了・接客仕様
 [R07独立レビュー](../human-liv-g1-design-validation-r01/README.md)両者外観未合格、顔局所改善・同原本断面と別光検査。[スキル比較R01](../livs-skill-architecture-r01/README.md) 8区画復元・明示2/2確認、独立A/Bはモデル応答未取得0組。非人体の4面輪郭差0でも10.419mmの局所へこみを幾何条件で見逃し、局所断面探索で8.066mm差発見、閾値未採用。本人の衣服・ブランド・デザイナー・店内実在庫・VIP社会関係・多様な反応を設計へ保存した。[服](../human-liv-cloth-quant-r02/README.md)・[デザイン](../livs-brand-creator-r01/README.md)・[店舗](../livs-store-service-r01/README.md)。実ゲーム0/115。
+
+## 11:01 JST｜ヒトリヴの造形レビューを最優先
+[R07の実画像レビュー](../human-liv-g1-design-validation-r01/visual-review-r07-next.md)。男女の外観を未合格とし、原画に接近するため顔・身体の中間スケール曲面を優先、手足/局所・材質を別試験。店舗/ブランドなどの既決記録は保存し他章の詳細設計を保留。実ゲーム未合格。

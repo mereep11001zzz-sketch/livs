@@ -77,3 +77,6 @@ M01の口角両側5.692/6.017px、画面左耳輪上端12.002pxは新規の明�
 
 ## 10:49 JST｜R07全体独立レビュー・別照明の初回検査
 [独立第7稿](https://github.com/mereep11001zzz-sketch/livs/blob/37e0afceffb7c54cfd7c873a60cc404e36e9c245/docs/design/human-liv-g1-design-validation-r01/dv01/qa/review-r07-initial.md)を取得。両者外観未合格/同一人物性保留。男性の下瞼の二重線改善（縦断急変最大右1.3721→0.9931mm、左1.4254→0.9925mm）、女性小鼻から頬への戻り改善。男性の眉頭/目頭の硬さ、女性の外眼角から頬骨の切り返し、全身脇・膝・布端は残る。22画像の同版原本/カメラ/ハッシュ確認を記録。F推定頬左右の旧手読み違いは同高さの遮蔽計測で退行と断定しない。[同原本断面](https://github.com/mereep11001zzz-sketch/livs/blob/37e0afceffb7c54cfd7c873a60cc404e36e9c245/docs/design/human-liv-g1-design-validation-r01/dv01/qa/section-test-r07.json)783,302点、前稿幅と同一基準の丸め範囲。さらに[別光初回検査](https://github.com/mereep11001zzz-sketch/livs/blob/37e0afceffb7c54cfd7c873a60cc404e36e9c245/docs/design/human-liv-g1-design-validation-r01/dv01/qa/review-light-first.md)はR03男女/F04各16枚計48の実画像、3モード各15の不整合拒否、男性の鼻・膝の局所が反転光でも残る事実を確認。旧版の再検査であり新稿の全別光・動的検査・解剖の合格ではない。Cloudは既存同一G1ターン作業継続。
+
+## 11:01 JST｜本人要望・R07全体外観レビュー
+[修正優先順位と根拠画像](visual-review-r07-next.md)：男女とも不合格。全体の質量・顔の面のつなぎ/手足の局所形状・材質と造形の区別。本人の意向でヒトリヴ中心に戻り、店舗や他章の詳細化は保留。既存Cloud作業はR07を保存し、原画と局所実物の比較を優先。
