@@ -40,11 +40,19 @@ def layers(e,G):
     n=G.shape[1]
     radius=e['radius']
     b=e['blink']
-    def floor(A):
+    def floor(A,extend=False):
         v=A-e['center']
-        return e['dc']+np.sqrt(np.maximum((radius+.16)**2-v[...,0]**2-v[...,2]**2,0.))
+        # Continue the spherical bearing with a tangent near its equator. A hard
+        # sqrt cutoff previously buckled the posterior pad and lift triangles.
+        if not extend:
+            return e['dc']+np.sqrt(np.maximum((radius+.16)**2-v[...,0]**2-v[...,2]**2,0.))
+        r=np.sqrt(v[...,0]**2+v[...,2]**2)
+        R=radius+.16
+        y=np.sqrt(np.maximum(R*R-r*r,0.))
+        tangent=(R-.8*r)/.6
+        return e['dc']+np.where(r<.8*R,y,np.logaddexp(tangent*1.45,0)/1.45)
     def under(A,nominal,offset=0.):
-        inner=floor(A)+offset
+        inner=floor(A,extend=offset>0)+offset
         space=-A[...,1]-inner
         if space.min()<=.055:
             raise ValueError(f"{e['side']} layer reserve {space.min()}")
@@ -67,7 +75,7 @@ def layers(e,G):
     A=lerp(C,goal,t)
     x=C[:,0]-e['center'][0]
     span=np.maximum(0,1-(x/(radius*.9))**2)
-    A[...,1]=-floor(A)-(.12+.23*span)*(1-t[...,0])-.42*t[...,0]
+    A[...,1]=-floor(A,extend=True)-(.12+.23*span)*(1-t[...,0])-.42*t[...,0]
     res['Lift']=(A.reshape(-1,3),gridfaces(*A.shape[:2]))
     pad=G[band(41):band(48)+1,ids,:].astype(float)
     taper=.35+.65*np.sin(np.linspace(0,np.pi,len(pad)))[:,None]
