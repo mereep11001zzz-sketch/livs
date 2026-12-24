@@ -50,3 +50,7 @@ M01の口角両側5.692/6.017px、画面左耳輪上端12.002pxは新規の明�
 
 ## 08:48 JST｜R03数値照合と造形スキル強化（本人要望）
 [専門スキルと制作基準](../modeling-skill-standard-r01/README.md)。固定作業枝824ecf5のR03顔点は明確M32/32・F24/24、推定M3/3・F6/7、元点と分類はR01と同一。監査の範囲で指摘なし。R03比較図は固定版に未保存なので視覚未確認。女性推定耳36.649pxは対応点不明、耳を移動する根拠にしない。[独立集計](visibility-audit-r03.json)。外観を合格にせず、原画と面/量感、局所接続の見た目を独立判定。既存Cloud検証範囲内の修正だけを続け、正式採用・製品化・実ゲームに移行しない。
+
+## 09:05 JST｜R03実画像・別担当の造形レビューを確認
+固定版 [第三稿独立レビュー](https://github.com/mereep11001zzz-sketch/livs/blob/6dab5c7934d1d2581fe0368db01c7e4cbece4362/docs/design/human-liv-g1-design-validation-r01/dv01/qa/review-r03.md)、[男性R03図](https://github.com/mereep11001zzz-sketch/livs/blob/6dab5c7934d1d2581fe0368db01c7e4cbece4362/docs/design/human-liv-g1-design-validation-r01/dv01/M01/r03/review.jpg)・[女性R03図](https://github.com/mereep11001zzz-sketch/livs/blob/6dab5c7934d1d2581fe0368db01c7e4cbece4362/docs/design/human-liv-g1-design-validation-r01/dv01/F01/r03/review.jpg) を再取得して開いた。顔の明確な測定点 M32/32・F24/24、推定 M3/3・F6/7。別担当はR03の制作版/撮影版男女4件を別起動で再検査し、保存監査JSONと一致を記録。技術上の検査対象は静止2姿勢に限る。
+**男女とも造形不合格／同一人物判定保留。** 目視：男性は下瞼の帯・耳輪の点改善に対し、明らかに笑って見える口裂、鼻翼下の二重の線、眉の平板な太さ、顎下の急な折返し。女性は下瞼と顎耳下の連続が改善したが、目尻の上瞼が硬く突き出て鼻翼下面に影が重なる。顔の輪郭/頬から顎への量感と横顔も要修正。全身は肩/脇の段・膝/指の局所、衣類の端の厚みと接触が不足。独立班が根拠の局所図/断面・次稿の対策まで記録した。外観に髪/肌の色を付けた実3Dと実ゲームは未実施。R04は作業中。 [R03再集計](visibility-audit-r03.json) に実画像の保存点を追記。
