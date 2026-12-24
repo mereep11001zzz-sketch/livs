@@ -43,7 +43,7 @@ def linked(data,name,col=None):
 
 def mesh(name,vs,fs,mat=None,col=None):
     m=bpy.data.meshes.new(name)
-    m.from_pydata(vs.tolist(),[],fs.tolist())
+    m.from_pydata(vs.tolist(),[],fs if isinstance(fs,list) else fs.tolist())
     m.update()
     m.polygons.foreach_set("use_smooth",np.ones(len(m.polygons),dtype=bool))
     if mat:
@@ -135,6 +135,7 @@ def main():
     pa.add_argument('--samples',type=int,default=12)
     pa.add_argument('--blink',type=float,default=0.)
     pa.add_argument('--save',action='store_true')
+    pa.add_argument('--look',action='store_true')
     a=pa.parse_args(sys.argv[sys.argv.index('--')+1:])
     out=a.out.resolve()
     out.mkdir(exist_ok=True,parents=True)
@@ -142,9 +143,13 @@ def main():
         for rec in a.recipes:
             sc=setup()
             v,ids,eyes=pair(person,rec,blink=a.blink)
-            skin=mesh('H02.Surface',v,chart_faces(ids),material('Clay',(.36,.33,.31)))
-            iris=material('Pearl',(.47,.45,.42),.22)
-            for e in eyes.values(): sphere(e,iris)
+            if a.look:
+                from look import dress
+                actors=dress(v,ids,eyes,mesh,material)
+            else:
+                skin=mesh('H02.Surface',v,chart_faces(ids),material('Clay',(.36,.33,.31)))
+                iris=material('Pearl',(.47,.45,.42),.22)
+                for e in eyes.values(): sphere(e,iris)
             lighting()
             key=person+'-'+rec
             shot(sc,'front')
