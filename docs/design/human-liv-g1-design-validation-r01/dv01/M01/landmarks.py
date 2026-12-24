@@ -31,8 +31,8 @@ def face_points(V):
             ('brow_inner',10.5,120.,1704.),
             ('nose_wing',19.9,122.,1647.65),
             ('nostril',10.98,130.,1643.55),
-            ('mouth_corner',30.8,106.,1613.85),
-            ('cupid_peak',8.,122.,1623.26),
+            ('mouth_corner',30.9,106.,1612.91),
+            ('cupid_peak',8.,123.5,1624.02),
             ('cheek_outline',74.2,38.,1657.5),
             ('jaw_turn',69.,32.,1592.1),
         ):
@@ -42,7 +42,7 @@ def face_points(V):
             if name in ('upper_lid','lower_lid','outer_canthus','inner_canthus'):
                 z += .16*side
             if name == 'mouth_corner':
-                z += .37*side
+                z += .10*side
             marks[name+'_'+screen] = nearest(P,(sx,y,z))
         # 耳は外周の高さ・幅の極値を直接採る。根元は原画から読めない。
         ear=P[(P[:,0]*side>80.5)&(P[:,2]>1614.)&(P[:,2]<1694.)]
@@ -53,8 +53,8 @@ def face_points(V):
     marks['nose_tip_projection']=tip[tip[:,1].argmax()].tolist()
     fixed = {
         'subnasal_projection': (-.1,120.2,1634.2),
-        'lip_contact_mid': (-.35,114.56,1613.64),
-        'lower_lip_bottom': (-.45,115.,1602.4),
+        'lip_contact_mid': (-.35,117.6,1615.06),
+        'lower_lip_bottom': (-.45,115.,1603.48),
         'chin_tip': (-.7,93.,1558.),
     }
     for name,pt in fixed.items():
@@ -91,7 +91,7 @@ def write_json(V,path):
             for name,rows in table.items():
                 group[name+code] = [stance.placed(convert(u,v,w,side)) for u,v,w,*_ in rows[1:]]
     data = {
-        'person':'M01', 'revision':'DV01-M01-04', 'units':'mm',
+        'person':'M01', 'revision':'DV01-M01-05', 'units':'mm',
         'face':face, 'joints':joints, 'joints_A':arms,
         'extra': {'fingers':fingers,'toes':toes,
                   'abduction_deg':ABDUCTION_DEG,
