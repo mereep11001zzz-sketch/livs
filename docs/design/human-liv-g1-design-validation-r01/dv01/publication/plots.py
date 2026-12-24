@@ -113,7 +113,7 @@ def curves(pid, rev, frame=1):
 
 
 def cut(pid, rev, key, title, *, frame=1, rect=None, eye=False, chord=False, compare=None,
-        points=False, span=20, w=418, h=289, selected=False, subtitle=None, grid=20):
+        points=False, span=20, w=418, h=289, selected=False, subtitle=None, grid=20, levels=()):
     """No arbitrary axis scaling. rect = explicit (u0,v0,u1,v1) in plane coordinates."""
     p, lines = curves(pid, rev, frame)[key]
     item = p['selected']
@@ -127,8 +127,13 @@ def cut(pid, rev, key, title, *, frame=1, rect=None, eye=False, chord=False, com
     pv = (ymin+ymax)*.5
     area_h = h-85
     factor = min((w-44)/(xmax-xmin), (area_h-12)/(ymax-ymin))
+    # The foot study defines local +V toward the floor. Draw world up on
+    # the measured height plates. All coordinates in the ledger stay in UV.
+    if levels:
+        assert key.startswith('FT') and key.endswith('_R') and frame==1
+        assert np.allclose(p['v'],[0,0,-1]) and abs(p['u'][2])<1.e-5
     def transform(a):
-        return (np.array(a)-[pu,pv])*[factor,-factor]+[w/2,43+area_h/2]
+        return (np.array(a)-[pu,pv])*[factor,factor if levels else -factor]+[w/2,43+area_h/2]
     def coords(x,y):
         return transform([x,y])
     clip = f'dv-{pid}-{rev}-{frame}-{key}-{w}-{h}-{title.encode().hex()}'
@@ -149,6 +154,21 @@ def cut(pid, rev, key, title, *, frame=1, rect=None, eye=False, chord=False, com
             g.curve(transform(q), HOT, 2.1, '5 3', True)
     for j,q in enumerate(lines):
         g.curve(transform(q), TEAL if item is None or j==item else SUB, 1.85,'',True)
+    if levels:
+        floor_v=-p['center'][2]/p['v'][2]
+        floor=coords(0.,floor_v)[1]
+        g.line(7,floor,w-7,floor,SUB,1.4,'4 3')
+        g.label(12,floor-5,'床',SUB,14)
+        for row in levels:
+            assert row['plane']==key and row['frame']==str(frame)
+            v=float(row['axis_v'])
+            assert abs(p['center'][2]+v*p['v'][2]-float(row['z_mm']))<.0002
+            ranges=json.loads(row['intervals_u_mm'])
+            assert len(ranges)==int(row['pieces'])
+            assert abs(sum(b-a for a,b in ranges)-float(row['material_u_mm'] or 0.))<.0006
+            for a,b in ranges:
+                assert xmin<a<b<xmax and ymin<v<ymax
+                g.line(*coords(a,v),*coords(b,v),HOT,2.2)
     if eye:
         assert frame == 1 and key == 'S_eye_R'
         root = DV/pid/rev/'internal'

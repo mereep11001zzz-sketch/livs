@@ -94,7 +94,7 @@ def head_plates(b):
     notes=prose('<h3>眼球の大きさを読み違えない</h3>',
         t('緑は右の瞳を通る体表、青は同じ面の眼球メッシュ。表は眼球の三次元の最大幅と前後径。参照値には資料に記載された成人 CT 値を使った。'),
         table(['右眼','横径 mm','前後径 mm'],values,'metrics compact',(0,2)),
-        note('構造上の未達','作画に合わせて横長に設計した。眼球の形は成人の寸法と大きく異なる。まぶたが動いて接触する条件や、眼窩の骨壁の成立は未検証。',True))
+        note('構造上の未達','作画に合わせて横長に設計した。眼球の形は成人の寸法と大きく異なる。閉じたときの接触は未合格。眼窩の骨壁の成立も未検証。',True))
     b.add('eye-section',group,'瞼と眼球のすき間を断面で見る','横から見た本人右眼　／　緑が体表、青が眼球',
           grid([v(*items),notes],'1.03fr 1fr',gap=37),
           '眼球は別物体。静止時に面が交差しないことと、眼瞼の裏面が閉眼中も適切に沿うことは別の検査になる。',
@@ -105,7 +105,7 @@ def head_plates(b):
             x=66 if k=='H05' else 49
             y=(142 if pid=='M01' else 127)+(9 if k!='H05' else 0)
             panels.append(contour(b,pid,k,pid+'　'+name,rect=(-x,y-34,x,y+35),span=10,grid=10,
-                                   compare='r06' if b.n>=7 else 'r02',subtitle='顔の前方を抜粋'))
+                                   compare=f'r{b.n-1:02}' if b.n>=7 else 'r02',subtitle='顔の前方を抜粋'))
     b.add('facial-change',group,'前稿と重ねて変化の及んだ位置を見る','緑は今回の輪郭　／　橙の破線は前稿　／　全て同じ高さ',
           grid(panels,3,2),
           '上段は男性、下段は女性。重なって見えない破線は差が小さい箇所。局所の変位量は頂点の差分と投影方向の測定でも確認した。',
@@ -160,9 +160,11 @@ def limbs(b,pid):
           '膝、下腿、足は断面の向きが異なる。皮膚からの距離が取れても膝蓋骨やアキレス腱の幅、曲げたときの軌道は確定しない。',
           pid+'　　図中の幅と厚みは緑の輪郭全体　　／　　指趾の回転軸と荷重は未検証')
     parts=[]
-    for key,tag in [('FT0_R','踵付近'),('FT3_R','足の中央'),('FT5_R','趾の基部付近'),('FT6_R','前足部')]:
-        parts.append(contour(b,pid,key,tag,rect=(-77,-80,77,36),span=20,grid=20,subtitle='床付近の抜粋'))
     q=data(b,DV/pid/b.rev/'measure/local/foot-slices.csv')
+    for key,tag in [('FT0_R','踵付近'),('FT3_R','足の中央'),('FT5_R','趾の基部付近'),('FT6_R','前足部')]:
+        levels=[pick(q,plane=key,frame='1',z_mm=str(float(z))) for z in (3,9,16)] if b.n==9 else []
+        parts.append(contour(b,pid,key,tag,rect=(-77,-80,77,36),span=20,grid=20,levels=levels,
+                             subtitle='上が頭側　／　床付近' if levels else '床付近の抜粋'))
     data_rows=[]
     for k in range(7):
         line=['FT'+str(k)]
@@ -174,9 +176,10 @@ def limbs(b,pid):
     notes=prose('<h3>高さ別の占有幅　mm</h3>',
           t('水平線が足の内側を通る区間だけを足した。指の間などの空白は含まない。横棒はその高さに区間がない場合。','small'),
           table(['右足','3 mm','9 mm','16 mm'],data_rows,'metrics compact'),
-          note('足幅と混同しやすい例','踵を通る面が胴や頭まで切る場合がある。ここでは足元だけに表示を限定した。',True))
+          note('足元だけを数える理由',(('左の FT4 と右の FT5 に頭部の輪郭が各1周増えた。' if pid=='M01' else '左の FT6 で頭部の輪郭が1周減った。')+'足の基準点を囲む輪郭は第8稿と一致。') if b.n==9 else '踵を通る面が胴や頭まで切る場合がある。ここでは足元だけに表示を限定した。',True))
     b.add(pid+'-sole',group,'足裏の輪郭を床からの高さ別に測る','FT0〜6　／　目盛は 20 mm　／　本人右足',
           grid([grid(parts,2,2),notes],'1.9fr 1fr',gap=26),
+          '橙は床から 3・9・16 mm の実際の区間。空白では足を横切らない。上側は表示を切っている。接地圧や蹴り出しは未検証。' if b.n==9 else
           '各平面で床高を局所座標に変換した。踵が床から離れる動作、接地圧や筋肉の変形はこのモデルで判断できない。',
           pid+'　　measure/local/foot-slices.csv　　／　　足の前後 7 箇所 × 左右 × 床から 7 高度')
 

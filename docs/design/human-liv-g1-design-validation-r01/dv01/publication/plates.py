@@ -42,6 +42,9 @@ def front(b):
         'qa':('どこまで再現できたか','検査と未達'),
         'files':('原本を開いて確認する','ファイルと手順')
     }
+    if b.n==9:
+        b.index.update({'first-look':('原画と第9稿の顔を見比べる','左右の斜め'),
+                        'anatomy':('部位と目の操作を検証する','21領域と眼瞼')})
     summary = []
     for p in PEOPLE:
         root,_ = studio(p,b.rev)
@@ -86,7 +89,7 @@ def faces(b,pid,study):
     male=pid=='M01'
     group=pid+'　　／　　頭部'
     p=b.panel
-    earlier='r05' if b.n>=6 else 'r02'
+    earlier=f'r{b.n-1:02}' if b.n>=8 else ('r05' if b.n>=6 else 'r02')
     name=NAMES[pid]
     panels=[]
     for rev,label in [('art','採用原画'),('r02','第2稿'),(earlier,draft_num(earlier)),(b.rev,draft_num(b.rev))]:
@@ -131,12 +134,16 @@ def faces(b,pid,study):
         grid(panels,3,2),
         '下瞼の明線、鼻孔下の陰、耳根と頬骨の境を観察する。細い陰だけから穴や離れを判定しない。',
         pid+'　　eyes 158　／　eye_q 106　／　nose 130　／　nose_q 134　／　ear_R 162　／　ear_rear_R 168　　　単位 mm')
-    b.add(pid+'-sculpt',group,'眉間の折れを短くし、両側を眼窩へ下ろす' if male else
-          '上瞼の外側を早く下ろし、瞳の上を保つ','第5稿 → 第6稿　／　同じ透視カメラでの測定',
-          sculpt(b,pid,study),
-          '原画に奥行きの実測値はない。手前を正とした Y の差で、鼻根を挟んだ支持面の変化だけを読む。' if male else
-          '眼球の見える範囲は白目・虹彩・瞳孔を含む。0.5 px 間隔で探索後に境界を二分した。より細い区間を見逃す可能性がある。',
-          pid+'　　visibility　　／　　同一原本へのレイ計測　　／　　局所試作の A〜D は独立した全身の版ではない')
+    if b.n==9:
+        from revision9 import face_changes
+        face_changes(b,pid)
+    else:
+        b.add(pid+'-sculpt',group,'眉間の折れを短くし、両側を眼窩へ下ろす' if male else
+              '上瞼の外側を早く下ろし、瞳の上を保つ','第5稿 → 第6稿　／　同じ透視カメラでの測定',
+              sculpt(b,pid,study),
+              '原画に奥行きの実測値はない。手前を正とした Y の差で、鼻根を挟んだ支持面の変化だけを読む。' if male else
+              '眼球の見える範囲は白目・虹彩・瞳孔を含む。0.5 px 間隔で探索後に境界を二分した。より細い区間を見逃す可能性がある。',
+              pid+'　　visibility　　／　　同一原本へのレイ計測　　／　　局所試作の A〜D は独立した全身の版ではない')
     if b.n==7:
         from revisions import final_faces
         final_faces(b,pid)

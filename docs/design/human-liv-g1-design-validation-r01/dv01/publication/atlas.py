@@ -20,10 +20,15 @@ def compose(rev, commit, draft, plates_only):
     assert re.fullmatch(r'r[0-9]{2}',rev)
     b = Atlas(rev, commit)
     front(b)
+    if b.n==9:
+        from revision9 import first_look, body_changes, anatomy
+        first_look(b)
     for pid in PEOPLE:
         faces(b,pid,draft)
     for pid in PEOPLE:
         bodies(b,pid,draft)
+        if b.n==9:
+            body_changes(b,pid)
     if plates_only:
         assert draft
         b.index = {k:v for k,v in b.index.items() if any(k==p['id'] for p in b.pages)}
@@ -31,6 +36,8 @@ def compose(rev, commit, draft, plates_only):
         from chapters import references, measurements, verdict
         references(b)
         measurements(b)
+        if b.n==9:
+            anatomy(b)
         verdict(b)
     assert not b.pending
     return b

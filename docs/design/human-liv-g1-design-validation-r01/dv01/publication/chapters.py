@@ -151,23 +151,32 @@ def checked(b,path,kind='data'):
 
 
 def verdict(b):
-    assert b.rev=='r07'
+    assert b.rev in ('r07','r09')
+    current=b.rev=='r09'
+    edition=draft_num(b.rev)
     review=DV/'qa'
     title='REVIEW　　／　　判定'
     portrait=[]
     for pid in PEOPLE:
         portrait.append(figure(img(b.face(pid,'art'),pid+' 原画'),pid+'　原画'))
-        portrait.append(figure(img(b.face(pid),pid+' 第7稿'),pid+'　第7稿'))
+        portrait.append(figure(img(b.face(pid),pid+' '+edition),pid+'　'+edition))
     standards=prose('<h3>二人の原画照合は未合格</h3>',
         t('M01 は下瞼直下の二重の明線が弱まった。眉頭から目頭が硬く、鼻柱の点と顎下の角も残る。眼窩上部から鼻根へ自然につながるかが第一の課題。'),
         t('F01 は小鼻の外で面が短く返る。外眼角は鋭く、頬骨へ斜めに渡る明線が強い。下瞼の支えと頬の厚みを一緒に見る必要がある。'),
         note('どこで止めたか','原画の一点に合わせると、別角度で目袋や鼻の深い溝に見える。試作の副作用と未観測の奥行きを残したまま、設計検証の資料として提出する。',True))
-    b.track(review/'review-r07-initial.md','decision')
+    if current:
+        standards=prose('<h3>顔の本人らしさは二人とも未合格</h3>',
+            t('男性は鼻の横の短い陰が弱まり、下唇から顎へ広くつながる。両眉の間の横線と鼻柱の下の点状の陰は、単一材にしても気にかかる。'),
+            t('女性は眉の下の縦の陰が薄れ、顎先への流れはなだらかになった。上瞼の縁が外まで張って見え、視線と口元が原画より硬い。'),
+            note('判断した範囲','別の担当が原画、通常撮影、単一材の両光、斜めを照合した。原画にない耳の奥行き、後頭部、衣服下の形は設計上の補完。',True))
+    reports=('index-r09','review-r09-local','review-r09-technical') if current else ('review-r07-initial','review-ala-r07','review-sections-r07')
+    for f in reports:
+        b.track(review/(f+'.md'),'decision')
     b.add('qa',title,'実物で改善した所と、なお残る違い','原画角　／　独立レビューと計測の総合',
           grid([grid(portrait,2,2,gap=10),standards],'1.41fr 1fr',gap=34),
           '両瞳を合わせた後の顔点が読取幅に入っても、眉間、目の下、鼻翼や頬の面がつくる表情までは保証しない。',
-          '独立レビュー　　'+link(b.ref('qa/review-r07-initial.md'),'顔・全身四面')+'　　／　　'+
-          link(b.ref('qa/review-ala-r07.md'),'鼻翼')+'　　／　　'+link(b.ref('qa/review-sections-r07.md'),'断面・別起動'))
+          '独立レビュー　　'+link(b.ref('qa/'+reports[0]+'.md'),'顔・全身四面')+'　　／　　'+
+          link(b.ref('qa/'+reports[1]+'.md'),'目頭と目尻' if current else '鼻翼')+'　　／　　'+link(b.ref('qa/'+reports[2]+'.md'),'断面・別起動'))
     judgement=[
       ['眉・眼窩','眉間の長い横線が短くなった。内眼角の切れ込みと下瞼の白い面が残る。','外側の開きは抑えた。目尻が鋭く、斜めで頬との境が強い。'],
       ['鼻・口・下顎','口角の上がりは弱まった。鼻柱の下に点状の陰、喉の手前に角がある。','小鼻と鼻孔の暗部が離れた。見上げると陰が重なる。顎先の奥行きは補完。'],
@@ -175,14 +184,25 @@ def verdict(b):
       ['肩・脇・胸','腕の付け根と肘の内側に溝が見える。A 姿勢で筋肉が移る量は未検証。','肩とブラの紐の境に切れ込み。上腕と体側の狭い隙間は立位と A で異なる。'],
       ['腰・股・脚','パンツの太い縁と腰の隙間、膝前に二段の陰。脚を上げる際の変形は未試験。','横からの骨盤位置と背面の丸みが補完図により異なる。股の生地の追従は未試験。'],
       ['手・足','親指は側面で独立。正背では各指の曲がりがそろう。接地の力は不明。','手首の向きは補完。つま先が均等に並び、趾ごとの荷重や踏み返しは未検証。']]
+    if current:
+        judgement=[
+            ['眉・眼窩','目頭の斜めの陰が弱まった。眉間から鼻根を横切る影と左の縦線が残る。','眉下に広がりが出た。上縁と虹彩の境や、外寄りの細い段が目につく。'],
+            ['鼻・口・下顎','顎の上の溝が浅くなった。鼻柱下に暗点が残り、上唇の山が口角まで強い。','下唇下の陰が浅くなった。鼻翼から頬への境が曖昧で、口裂の暗さが強い。'],
+            ['耳根・首','耳輪と耳垂は見える。耳根の帯と顎から首に返る面の硬さは残る。','耳垂の見える点は幅内。髪の奥の耳輪と、髪なしの外端の対応は不明。'],
+            ['肩・脇・腕','両姿勢で脇の短い陰が弱まった。肩から上腕への広い面の差は小さい。','ブラの袖ぐり直下で細い陰が残る。衣服の裏側が浮くかは判断できない。'],
+            ['腰・股・脚','パンツの太い裾と膝前の陰が残る。脚を曲げたときの変形は未検証。','両脚口の突起が弱まった。布端の内側の黒線と右後ろの短い折れが残る。'],
+            ['手・足','手の各指の曲がりがそろい、足趾の先が丸い。接地時の荷重は不明。','横からは手首と骨盤が重なる。指や爪の動きと足指の踏み返しは未検証。']]
+        for f in ('full','face','edges'):
+            b.track(review/('review-r09-'+f+'.md'),'decision')
     b.add('regions',title,'部位ごとに残る課題','見える形と、動かして初めて判定できること',
           prose(table(['領域','男性　M01','女性　F01'],judgement),
              note('再検討の条件','男性は眉の濃淡を外した両側光と鼻根断面、女性は目尻と頬の支持面を通る斜めの断面を優先する。全身では下着の縁と肌を別々に追い、肩・股・指の動きは別工程で評価する。')),
           '見えない形の正解をこの二体だけで決めない。体格差、表情、髪、衣装の追従、運動時の再現は今回の合格範囲に入れない。',
-          'DV01　第7稿　　／　　正式採用・製品用メッシュ・実ゲームへの移行は保留')
-    readings=data(b,review/'visibility-r07/read-classes.csv')
+          'DV01　'+edition+'　　／　　正式採用・製品用メッシュ・実ゲームへの移行は保留')
+    readings=data(b,review/('visibility-'+b.rev)/'read-classes.csv')
     ledger=[]
-    for r in ('r01','r02','r03','r04','r05','r06','r07'):
+    for i in range(1,b.n+1):
+        r=f'r{i:02}'
         vals=[]
         for pid in PEOPLE:
             for cat in ['visible','estimate_visible']:
@@ -191,22 +211,22 @@ def verdict(b):
                 if cat=='visible':
                     vals.append(f"{float(q['median_px']):.2f}")
         ledger.append([draft_num(r),*vals])
-    body=prose(table(['原本','男 明瞭','中央','推定','女 明瞭','中央','推定'],ledger,'metrics',(6,)),
+    body=prose(table(['原本','男 明瞭','中央','推定','女 明瞭','中央','推定'],ledger,'metrics',(b.n-1,)),
         t('中央は明瞭点の平面距離の中央値。単位は原画 px。原画角の顔は同じカメラ。第1稿は 16 サンプル、第2稿以降は 48 サンプルで撮影した。','small muted'))
     detail=prose('<h3>同じ点を選べたか</h3>',
           t('原画と立体の読取幅の和を取り、横と縦の両方が収まる点を数えた。登録した両瞳と、遮蔽・未観測の点を除いた。'),
           t('第5稿と第6稿の女性は鼻翼の初読が異なる。追跡した 7,700 本の光線は同じ場所に当たり、形が変わらなくても読みは動いた。'),
           note('盲検の限界','別担当の最初の目視、画像差の数値、設計点の投影を分けた。担当者は旧稿や試作も見ている。未知の人物を当てる実験はしていない。',True))
-    b.add('log',title,'七つの版を通して、点の読み方を確かめる','立体に割り当てた設計点と人の初読を区別',
+    b.add('log',title,f'{b.n}つの版を通して、点の読み方を確かめる','立体に割り当てた設計点と人の初読を区別',
         grid([body,detail],'1.52fr 1fr',gap=42),
         '読取幅は観測の曖昧さを扱う目安。推定点は明瞭点に合算せず、点の一致を外観の点数に置き換えない。',
-        'qa/visibility-r07/read-classes.csv　　／　　'+link(b.ref('qa/review-ala-r06.md'),'同じ形を異なる位置で読んだ例'))
+        'qa/visibility-'+b.rev+'/read-classes.csv　　／　　'+link(b.ref('qa/review-ala-r06.md'),'同じ形を異なる位置で読んだ例'))
     technology(b)
     access(b)
 
 
 def technology(b):
-    section=checked(b,DV/'qa/section-test-r07.json')
+    section=checked(b,DV/'qa'/('section-test-'+b.rev+'.json'))
     measurements=[]
     checks=[]
     replay=[]
@@ -241,9 +261,10 @@ def technology(b):
         assert rec['pose_signature_agreement'] and rec['replay_audit_matches_source']
         assert rec['study_sha256']==meta['blend_sha256'] and rec['source_sha256']==meta['source_sha256']
         replay.append([pid,rec['source_commit'][:10],str(sum(len(v) for v in rec['signatures'].values())),'一致'])
+    counts=[sum(int(f[k]) for r in section['studies'] for f in r['frames'].values()) for k in ('planes','curves','points')]
     sec=prose('<h3>断面点を体表へ戻す</h3>',
            table(['対象','平面','輪郭','点数','最大差 mm'],measurements,'metrics'),
-           t('面内の二軸と中心から三次元に戻し、同じ撮影版の体表三角形までの距離を検査。計 434 平面、1,449 本、783,302 点。座標の保存精度を考慮した範囲外の点は 0。'),
+           t(f'面内の二軸と中心から三次元に戻し、同じ撮影版の体表三角形までの距離を検査。計 {counts[0]:,} 平面、{counts[1]:,} 本、{counts[2]:,} 点。座標の保存精度を考慮した範囲外の点は 0。'),
            note('検査の範囲','断面と撮影原本は同じ形状を指している。採用原画にこの寸法や隠れた形の指定があるわけではない。'))
     cam=prose('<h3>点を撮影して投影と照らす</h3>',
         table(['対象','画角','標識','最大差 px'],checks,'metrics'),
@@ -254,18 +275,18 @@ def technology(b):
     b.add('technical','TECHNICAL　　／　　検査','同じ形を、別起動・別の方法で確かめる','Blender 4.3.2　／　Cycles CPU　／　スクリプト自動実行は無効',
         grid([sec,cam],'1.1fr 1fr',gap=49),
         '編集原本と撮影版はどちらも外部ファイル参照 0 件。同一環境の再生成で検証した。他環境や別版の Blender では未検証。',
-        'qa/section-test-r07.json　　　calibration/summary.json　　　qa/replay-*-r07.json')
+        f'qa/section-test-{b.rev}.json　　　calibration/summary.json　　　qa/replay-*-{b.rev}.json')
     contact=prose('<h3>体表に最も近い標本</h3>',
         table(['部品','立位 mm','A 姿勢 mm'],distances,'metrics compact'),
         t('眼球と下着の全頂点・全三角形の重心を標本とし、体表までの最短距離を各姿勢で記録した。','small muted'))
     limits=prose('<h3>確認したこと</h3>',
         t('制作原本・撮影版の両方を保存後に開き直した。対象メッシュはそれぞれ一つにつながり、開放辺、表裏のずれ、自己交差、他のメッシュとの交差を検出しなかった。'),
         t('別工程で三角形の接触と交差を調べた。左の表の距離は離散的な標本に対する値で、連続した二面の厳密な最小距離は示さない。'),
-        note('外観と運動の限界','隙間が小さくても、瞼と眼球が自然に接して見えるとは限らない。瞬きの途中、関節を曲げたときの食い込み、下着の圧迫やずれ、接地時のつぶれは未検証。',True))
+        note('外観と運動の限界','隙間が小さくても、瞼と眼球が自然に接して見えるとは限らない。閉眼の成立、関節の途中の干渉、下着の圧迫やずれ、接地時のつぶれは保証できない。',True))
     b.add('contact','TECHNICAL　　／　　検査','交差がなくても、自然に見えるとは限らない','立位と A 姿勢の二つの静止形状に限定',
         grid([contact,limits],'1fr 1.25fr',gap=54),
         '眉・まぶた・鼻・唇・耳の形と接続の自然さは、単一の灰色材、別角度、面の向き、実断面でも確認する。',
-        'M01・F01　　r07/audit.json　　／　　'+link(b.ref('qa/README.md'),'検査対象と再実行手順'))
+        f'M01・F01　　{b.rev}/audit.json　　／　　'+link(b.ref('qa/README.md'),'検査対象と再実行手順'))
 
 
 def access(b):
@@ -280,7 +301,7 @@ def access(b):
     left=prose('<h3>同じ版の編集原本と撮影版</h3>',
           table(['原本','BLEND','MiB','SHA-256 先頭'],files),
           t('リンクは証拠一式の固定コミット。「保存」で .blend を取得し、別名のコピーを開く。男女でファイル名が共通なので、M01 と F01 を別フォルダーに保存する。'),
-          note('版の確認','各原本の SHA-256 全桁、カメラ、計測、断面の照合先は '+link(b.ref('M01/r07/readback.json'),'M01')+' と '+link(b.ref('F01/r07/readback.json'),'F01')+' の readback.json に記録。'))
+          note('版の確認','各原本の SHA-256 全桁、カメラ、計測、断面の照合先は '+link(b.ref('M01/'+b.rev+'/readback.json'),'M01')+' と '+link(b.ref('F01/'+b.rev+'/readback.json'),'F01')+' の readback.json に記録。'))
     right=prose('<h3>立体と資料を照らす順序</h3>',
           t('<b>01</b>　制作原本で立位はフレーム 1、A 姿勢は 2。同じ人の二つの静止姿勢を確認する。'),
           t('<b>02</b>　撮影版を開き、同じフレームでカメラを選ぶ。脚や手の陰を隠す画角では近接面の切断に注意する。'),
