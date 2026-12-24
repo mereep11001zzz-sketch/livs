@@ -26,3 +26,5 @@
 - **スキルの採用は実際の比較検証を条件とする（本人決定）。** [評価基準R01](docs/design/livs-skill-architecture-r01/skill-eval-standard.md) と対象の評価ケースを使い、Cloudで発見・実行・品質改善・再現性を区別し、必須条件に退行がないことを確認。未実行や資料掲載だけで正式採用としない。
 
 - **外部技術はLIVS向けに最適化する（本人決定）。** [原画再構築・独立視覚評価の候補技術](docs/design/livs-skill-architecture-r01/reconstruction-review-r01.md)。新規の [livs-reference-reconstruction](.agents/skills/livs-reference-reconstruction/SKILL.md)・[livs-visual-quality-review](.agents/skills/livs-visual-quality-review/SKILL.md) は評価候補（Cloud起動/比較を未確認）。既存の制作・評価を継続し、外部ライブラリの導入と採用は事前評価。正式採用と混同しない。
+
+- **全造形の制作方式（本人決定B）**：[ハイブリッド造形・再生成契約](docs/design/livs-skill-architecture-r01/hybrid-sculpt-workflow.md)。プロシージャルを基本に局所スカルプト・曲面制御を併用。編集前ベース/差分/原本/合成・再生成/回帰証拠を保存し、一律のパラメータ変更だけで造形品質を保証しない。

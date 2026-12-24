@@ -119,3 +119,6 @@ CPU 基本ルートは Blender の形状編集、GLB 書き出し、固定角度
 
 ## 08:52–08:57 JST｜髪/衣服制作と物理
 [布・髪・柔軟物](../../docs/design/livs-deformable-physics-skills-r01/README.md)を適用する。Blenderの編集原本・試着/グルームと独自ランタイムの物理を分離。現行CPUで可能な小試験を先に実施し、GPUのみの機能は別。Humanoit/GroomLab/GarmentCode/PBD等は技術候補。ライセンス/版を確認して独自原本へ適用し、完成モデル・配布資産の流用は禁止。
+
+## 2026-12-24 09:30 JST｜プロシージャル＋局所編集（本人決定）
+[ハイブリッド造形](../../docs/design/livs-skill-architecture-r01/hybrid-sculpt-workflow.md)。生成ベースに必要な局所スカルプト・曲面制御を加え、編集原本、差分と対応、適用範囲、再生成と独立照合を残す。主要形/面が似ないときは局所あるいは生成方式を変更できる。Blender MCP/CPU/headlessの現行API制約とセキュリティルールは維持。
