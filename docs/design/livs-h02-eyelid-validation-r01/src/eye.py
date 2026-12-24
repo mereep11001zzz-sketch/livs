@@ -11,6 +11,10 @@ SUBJECTS = ('M01', 'F01')
 SIDES = {'R': -1, 'L': 1}
 FINE, QUICK = 256, 128
 RIM, LIP, FOLD = 0, 5, 15
+# Subdivide the steep brow/bridge roll-off without changing its control field.
+BANDS=np.unique(np.r_[np.arange(47),np.arange(5.5,27,1.)])
+def band(n):
+    return 29+int(np.searchsorted(BANDS,n-29))
 
 def digest(x):
     return hashlib.sha256(np.ascontiguousarray(x, dtype='<f4').tobytes()).hexdigest()
@@ -86,9 +90,9 @@ def face(e,x,z):
     d+=(4.3 if e['id']=='M01' else 3.65)*g(lat,z,32,14.7,22.4,7.55)
     d+=1.72*g(lat,z,13,17,10,7.7)-2.40*g(lat,z,56,5,10,10)
     d+=1.30*g(lat,z,31,-15,17,8)+1.15*g(lat,z,43,-13,15,6)
-    d-=furrow*g(lat,z,6+0.018*(z-16)**2,17,1.45,5.6)
+    d-=furrow*g(lat,z,6+0.018*(z-16)**2,17,1.8,6.2)
     d+=g(lat,z,0,-18,width+0.003*(z+6)**2,24)*(nose+8.8-0.22*(z+17))
-    d+=7.6*g(lat,z,0,-35,10,8)+4*g(lat,z,11,-39,5.8,6.0)
+    d+=7.6*g(lat,z,0,-35,10,9.8)+4*g(lat,z,11,-39,5.8,6.0)
     d+=1.9*g(lat,z,17,-21,9,21)
     d+=1.36*g(lat,z,0,-3,6.8,10)-1.1*g(lat,z,8.2,-10,3.6,10)
     if SCULPT['chart']!='H02.surface.v1':
@@ -152,8 +156,14 @@ def skin(e,n=FINE,blink=0.,pitch=0.):
     T=lerp(np.where(top,e['TU'],e['TL']),1.24,cant)
     cover=e['cover']
     c=np.clip(cover-0.66*a*4*cover*(1-cover)+q(23)*0.15,0,1)*(1-blink*0.89)
-    c=np.where(top,c,0.)*(1-smooth(0.60,0.90,j))
-    strength=(1-cant)*np.where(top,1-0.88*blink,1)
+    c=np.where(top,c,0.)
+    hood_tip=c*smooth(.59,.85,j)
+    c=c*(1-smooth(.74,.846,j))
+    # The fold tucks into the canthal pad rather than terminating in a deep exposed notch.
+    initial_width=width
+    decay=hood_tip*(1-smooth(.86,.995,j))
+    width=lerp(width,.59,decay)
+    strength=(1-cant)*np.where(top,1-0.88*blink,1)*(1-hood_tip*smooth(.79,.95,j))
     dx=x-cx
     dz=z-cz
     safe=(R+0.092)**2-dx*dx-dz*dz
@@ -175,16 +185,17 @@ def skin(e,n=FINE,blink=0.,pitch=0.):
         u0=k/10
         w=lerp(.25,width,u0)
         wlist.append(w)
-        upper=(.32+.11*a)*np.sin(u0*np.pi)-valley*smooth(.5,1,u0)
+        upper=((.32+.11*a)*np.sin(u0*np.pi)-valley*smooth(.5,1,u0))*(1-hood_tip)
         lower=roll*.55*np.sin(u0*1.85)
         dlist.append(plane(x+nx*w,z+nz*w)+strength*np.where(top,upper,lower))
     # A continuous buried sulcus. The outer return doubles back over the inner lamina.
     for k in range(1,15):
         v=k/14
         step=1.85*v
-        w=width+step-c*(width+1.37)*smooth(.21,.86,v)
+        w=lerp(initial_width+step-c*(initial_width+1.21)*smooth(.21,.86,v),.59+.45*v,decay)
         wlist.append(w)
         rise=lerp(-valley,e['fat']+.56*c,lerp(smooth(.02,.85,v),smooth(-.025,1.14,v),c))
+        rise=lerp(rise, .23*v,hood_tip)
         lower=roll*.55*np.sin(1.85+v*1.35)
         dlist.append(plane(x+nx*w,z+nz*w)+strength*np.where(top,rise,lower))
     end=wlist[-1]
@@ -194,27 +205,27 @@ def skin(e,n=FINE,blink=0.,pitch=0.):
     zt=height*b/lim
     # The support and neighboring planes take over gradually.
     weights=[0.]*len(wlist)
-    for v in np.linspace(0,1,47)[1:]:
+    for v in BANDS[1:]/46.:
         k=18*v+18*v*v
         w=end+k
         wlist.append(w)
         fall=.45+(.55*np.exp(-(k/4.8)**2))
-        rise=(e['fat']+.56*c)*fall+q(1)*smooth(0,4,k)
+        rise=lerp(e['fat']+.56*c,.23,hood_tip)*fall+q(1)*smooth(0,4,k)
         lower=roll*(.55*np.sin(3.20)*np.exp(-k)-.42*np.exp(-((k-2.55-a*.4)/1.75)**2))
         hood=plane(x+nx*w,z+nz*w)+strength*np.where(top,rise,lower)
         dlist.append(hood)
         weights.append(smooth(.02,.80,v))
     w=np.array(wlist)
     h=np.array(weights)[:,None]
-    v=np.r_[np.zeros(29),np.linspace(0,1,47)][:,None]
-    u=np.maximum(w-end,0)
+    v=np.r_[np.zeros(29),BANDS/46.][:,None]
+    u=np.where(v>0,w-end,0)
     out=w-u+6*np.tanh(u/6)
     X=lerp(x+nx*out,xt+(half/2-xt)*.23*(1-v),h)
     Z=lerp(z+nz*out,zt*(1-.23*(1-v)),h)
     X[-1],Z[-1]=xt,zt
-    blend=smooth(0.35,10.5+1.2*a,w-end)
+    blend=smooth(0.35,10.5+1.2*a,u)
     bridge=smooth(20,7.4,X)*smooth(.28,4.1,w)
-    brow_support=np.where(top,smooth(0.,6.85,w-end)*smooth(.91,.59,j),0.)
+    brow_support=np.where(top,smooth(0.,6.85,u)*smooth(.91,.59,j),0.)
     blend=1-(1-blend)*(1-bridge)*(1-brow_support)
     D=lerp(np.array(dlist),face(e,X,Z),blend)
     # A protective orbital substrate, smoothly under the softer face transition.

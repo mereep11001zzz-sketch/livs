@@ -21,7 +21,7 @@ def selftest(p,rec,b):
  bad=[]
  for i,j in overlaps:
   if i<j and not set(fx[i]).intersection(fx[j]):
-   if b==1 and (i//256)%75==0 and (j//256)%75==0:continue
+   if b==1 and (i//256)%(ix.shape[1]-1)==0 and (j//256)%(ix.shape[1]-1)==0:continue
    bad.append((i,j))
  gap=[tree.find_nearest(eye['center'])[-1]-eye['radius'] for eye in e.values()]
  print(p,rec,b,'overlap',len(overlaps),'bad',len(bad),'first',[(divmod(i,256),divmod(j,256)) for i,j in bad[:4]],'gap',min(gap),flush=True)

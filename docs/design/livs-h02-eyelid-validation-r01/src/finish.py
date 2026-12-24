@@ -19,7 +19,7 @@ def attr_skin(verts,index,eyes):
         r=np.arange(ix.shape[0])[:,None]
         occl=g(x,z,e['cx'],4,20.6,14)
         rouge=g(x,z,41,-18,13,9)
-        near=smooth(58,25,r)
+        near=smooth(band(58),25,r)
         cols=np.broadcast_to(base,ix.shape+(3,)).copy()
         for mask,ratio in (
           (occl, (.57,.60,.64)), (rouge, (1.07,.81,.82)),
@@ -102,7 +102,8 @@ def lashes(e,G):
         if not upper:
             qidx=G.shape[1]-qidx
         k=qidx.astype(int)
-        root=lerp(G[LIP,k],G[LIP,k+1],(qidx-k)[:,None])
+        row=4 if upper else LIP
+        root=lerp(G[row,k],G[row,k+1],(qidx-k)[:,None])
         growth=(up if upper else dn)*(.38+.68*smooth(.11,.76,u))*rng.uniform(.64,1.25,N)*(1+q(30))
         lateral=(u-.32)*1.19+rng.normal(0,.11,N) + .19*np.sin(41*np.pi*u)
         rise=rng.normal(.066 if upper else -.37,.105,N)
@@ -115,6 +116,10 @@ def lashes(e,G):
         delta=xyz(path(lateral)+path(.27*u)*pts,
             path(1-.38*lateral**2)-path(np.full(N,.17))*pts,
             path(rise)+path(np.full(N,curl if upper else -.22))*pts**1.65,e['s'])
+        if upper:
+            hood=smooth(.68,.98,e['cover_profile'][k])[:,None]
+            delta[:,:,1]-=1.98*hood*(1-np.exp(-5*pts))
+            delta[:,:,2]=lerp(delta[:,:,2],delta[:,:,2]*smooth(.11,.68,pts)-.22*np.sin(pts*np.pi),hood)
         paths.append(root[:,None,:]+delta)
         diam.append(gauge*(1.62 if upper else .52)*rng.uniform(.7,1.17,(N,1))*(1-.955*pts**1.24))
     return tapered(np.vstack(paths),np.vstack(diam))

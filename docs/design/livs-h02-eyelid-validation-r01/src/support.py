@@ -62,14 +62,14 @@ def layers(e,G):
     res['LowerPlate']=under(bottom,.37*e['TL'])
     # The lift ribbon connects the plate footprint to a superior support point.
     C=top[-1]
-    goal=G[44,ids,:].astype(float)
+    goal=G[band(44),ids,:].astype(float)
     t=np.linspace(0,1,26)[:,None,None]
     A=lerp(C,goal,t)
     x=C[:,0]-e['center'][0]
     span=np.maximum(0,1-(x/(radius*.9))**2)
     A[...,1]=-floor(A)-(.12+.23*span)*(1-t[...,0])-.42*t[...,0]
     res['Lift']=(A.reshape(-1,3),gridfaces(*A.shape[:2]))
-    pad=G[41:49,ids,:].astype(float)
+    pad=G[band(41):band(48)+1,ids,:].astype(float)
     taper=.35+.65*np.sin(np.linspace(0,np.pi,len(pad)))[:,None]
     thickness=e['fat']*(1+.66*e['cover'])*(1-.29*b)*taper*(.52+.48*span[None,:])
     res['Pad']=under(pad,thickness,offset=.63)
