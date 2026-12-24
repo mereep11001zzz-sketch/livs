@@ -18,3 +18,5 @@
 - **UIはLIVSの体験を起点にする。** 全UIの設計・画面・検証は [livs-ui-ux](.agents/skills/livs-ui-ux/SKILL.md) と [全UI共通基準](docs/design/ui-interaction-standard-r01/README.md) を使う。対象・意図・反応の操作性を先に検証、後から独自の見た目を作る。UIの外観不採用と操作試験を混同しない。生成画像を実ゲームの証拠にしない。
 
 - **造形はLIVS専用の形状・外観スキルを使う。** [livs-modeling-art-direction](.agents/skills/livs-modeling-art-direction/SKILL.md) を全造形、[livs-organic-sculpt](.agents/skills/livs-organic-sculpt/SKILL.md) を有機形状、[livs-production-mesh](.agents/skills/livs-production-mesh/SKILL.md) を変形用・製品化の該当工程に用いる。[技術と評価](docs/design/modeling-skill-standard-r01/README.md)。ランドマーク・穴・数値の合格から外観を推定しない。原画、複数方向、面/量感/曲率/接続と独立レビューを先に行う。
+
+- **布・髪・柔軟物は形状・物性・実時間の物理を分離。** [livs-cloth-tailoring](.agents/skills/livs-cloth-tailoring/SKILL.md)、[livs-hair-groom-dynamics](.agents/skills/livs-hair-groom-dynamics/SKILL.md)、[livs-deformable-physics](.agents/skills/livs-deformable-physics/SKILL.md) と [技術候補/合格基準](docs/design/livs-deformable-physics-skills-r01/README.md)を該当作業で使用。Blenderのベイクをリアルタイムゲーム物理としない。毛根・型紙/縫合・物性とゲーム状態を保ち、身体/衣服/毛の接触を実際に検査。
