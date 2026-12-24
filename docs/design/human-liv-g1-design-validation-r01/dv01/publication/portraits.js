@@ -158,7 +158,7 @@ function graph(i){
   if(!known(aa))return;
   const data=editions.map(v=>p.records[v].points[i].d);
   const max=Math.max(4,Math.ceil(Math.max(...data.flat().map(Math.abs))/2)*2);
-  const x=j=>116+118*j, y=a=>208-116*a/max;
+  const x=j=>116+708*j/Math.max(1,editions.length-1), y=a=>208-116*a/max;
   C.clearRect(0,0,900,420);
   C.lineJoin="round";C.lineCap="round";C.font='32px "Noto Sans CJK JP",sans-serif';
   C.textAlign="right";C.fillStyle="#45625c";
@@ -217,11 +217,11 @@ function details(){
     append("立体 − 原画",[...b.d.map(q=>fmt(q)),"—"]);
     note="右・下への差が正。";
     if(a.cls==="reference")note+="両瞳は判定に含みません。";
-    if(who()==="F01"&&a.k.startsWith("cheek"))note+="第6稿と第7稿で初読の高さが異なります。原画の行 195 で測った横位置は両稿で同じです。";
+    if(who()==="F01"&&a.k.startsWith("cheek"))note+="第6稿と第7稿で初読の高さが異なります。原画の行 195 で測った横位置は両稿で同じです。第8・9稿はこの高さで記録しています。";
     else if(who()==="F01"&&a.k.includes("ear_rim"))note+="髪の縁と裸耳の最外端が同じ場所かは未確認です。";
     else if(who()==="F01"&&a.k.includes("ear_lobe"))note+="見えている耳垂です。髪に隠れる耳輪とは区別します。";
     else if(who()==="F01"&&a.k.includes("nose_wing"))note+="第5・6稿では同じ形を別の位置で読みました。第7稿は面の傾きを変更しています。";
-    else if(who()==="M01"&&a.k.includes("lower_lid"))note+="第7稿の主な変化は下瞼の下の明線と頬の勾配です。";
+    else if(who()==="M01"&&a.k.includes("lower_lid"))note+="第7稿で下瞼下の明線と頬の勾配を修正。第8稿から第9稿までの正面の開きは、0.25 mm 刻みの全断面で同じです。";
     else if(a.cls==="estimate_visible")note+="輪郭や陰から推定した位置です。";
     else note+="初読のばらつきと面の広がりを分けて見ます。";
   }else note="原画からは位置を特定できません。立体側の設計点を原画の観測値として数えていません。";

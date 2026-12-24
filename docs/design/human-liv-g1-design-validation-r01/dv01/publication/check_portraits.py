@@ -7,6 +7,7 @@ import shutil
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 from reader import DV, rows, sha, load
+from portraits import EDITIONS
 
 
 def inspect(path,out):
@@ -44,14 +45,14 @@ def inspect(path,out):
               }
               return [sum,n];
             }""")
-        assert val("who")=="M01" and val("rhs")=="r07"
+        assert val("who")=="M01" and val("rhs")==EDITIONS[-1]
         assert [label(k) for k in ['visible','guess','unknown']]==['32 / 32','3 / 3','4 点']
         assert pixels()[1]>1000
         image('male')
         sel("marks","all");page.click("#clean")
         assert val("marks")=="off"
         page.click("#clean");assert val("marks")=="all"
-        sel("lhs","r06")
+        sel("lhs",EDITIONS[-2])
         page.click("#focus")
         assert page.evaluate("mag>2")
         image('male-revisions')
@@ -60,9 +61,14 @@ def inspect(path,out):
         page.keyboard.press("+")
         assert page.evaluate("mag>1")
         sel("who","F01");sel("lhs","art")
-        assert [label(k) for k in ['visible','guess','unknown']]==['24 / 24','4 / 7','8 点']
+        assert [label(k) for k in ['visible','guess','unknown']]==['24 / 24','6 / 7','8 点']
         sel("feature","cheek_outline_screen_right")
-        assert '195' in label("comment") and '外' in label("status")
+        assert '195' in label("comment") and '中' in label("status")
+        sel('rhs','r07')
+        assert '外' in label("status") and label("guess")=='4 / 7'
+        sel('rhs',EDITIONS[-1])
+        assert '中' in label("status")
+        assert page.evaluate("C.getImageData(811,399,28,10).data.some((v,i)=>i%4===3 && v>0)")
         image('female')
         sel("feature","ear_rim_outer_screen_right")
         assert '同じ場所' in label('comment') and '外' in label('status')
@@ -102,13 +108,12 @@ def inspect(path,out):
         over=page.evaluate("document.documentElement.scrollWidth-innerWidth")
         assert over<=0
         deep=page.url.split('#',1)[1]
-        ref=rows(DV/'views/r07/face-reading-widths.csv')
+        ref=rows(DV/'views'/EDITIONS[-1]/'face-reading-widths.csv')
         exported=0;tests=0
         page.set_viewport_size(dict(width=1360,height=970))
         for pid in ('M01','F01'):
             sel('who',pid)
-            for edition in range(1,8):
-                rev=f'r{edition:02}'
+            for rev in EDITIONS:
                 sel('rhs',rev)
                 assert page.evaluate('cache[who()+$("rhs").value].width===1000')
                 for width in ['0','.5','1']:
@@ -121,9 +126,8 @@ def inspect(path,out):
             sel('width','.5')
             with page.expect_download() as req:page.click('#save')
             table=list(csv.DictReader(io.StringIO(req.value.path().read_text())))
-            assert len(table)==41*7
-            for edition in range(1,8):
-                rev=f'r{edition:02}'
+            assert len(table)==41*len(EDITIONS)
+            for rev in EDITIONS:
                 root=DV/pid/rev
                 reads=load(root/'render-points.json')
                 values=rows(root/'comparison/face.csv')
@@ -146,7 +150,7 @@ def inspect(path,out):
         page=opened(deep)
         assert val("who")=="F01" and val("feature")=="nose_wing_screen_left" and val("width")==".5"
         assert not errors and not remote,(errors,remote)
-        result=dict(browser=br.version,sha256=sha(path),bytes=path.stat().st_size,editions=7,people=2,
+        result=dict(browser=br.version,sha256=sha(path),bytes=path.stat().st_size,editions=len(EDITIONS),people=2,
             interval_checks=tests,csv_rows=exported,remote_requests=len(remote),js_errors=len(errors),
             delivery='Chromium, offline set_content from exact HTML. Direct file launch not tested.',
             mobile_overflow_px=over,restored=deep,checks=['linked zoom','wipe and opacity endpoints',

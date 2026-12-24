@@ -11,7 +11,7 @@ from optic import FACE_N, reg, SOURCE
 from identity import digest
 
 SRC=DV.parents[1]/'human-liv-baseline-r03'
-EDITIONS=[f'r{i:02d}' for i in range(1,8)]
+EDITIONS=[f'r{i:02d}' for i in range(1,10)]
 
 
 def png(path,expected,side):
@@ -33,7 +33,7 @@ def collect(pid):
     centre=reg(pid)[0].tolist()
     obs=None
     records={}
-    truth=[q for q in rows(DV/'views/r07/face-reading-widths.csv')
+    truth=[q for q in rows(DV/'views'/EDITIONS[-1]/'face-reading-widths.csv')
            if q['group']=='all' and q['person']==pid]
     for rev in EDITIONS:
         root=DV/pid/rev
