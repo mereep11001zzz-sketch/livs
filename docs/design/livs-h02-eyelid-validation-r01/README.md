@@ -2,7 +2,7 @@
 
 **内・中・外をつないだ二重幅と、皮膚が折れを覆う量は、同じ人の形を保ちながら変えられた。** ただし折れを隠しても、上瞼に別の谷が残る。とくに瞬きの途中と目尻側で目立つ。一重・奥二重の見本や人体の完成品としての採用は保留。
 
-[視線と瞬き　4秒](media/H02-motion.mp4)　／　[全面被覆のスロー比較　4秒](blink/H02-blink.mp4) ・ [16時刻の結果](blink.md)　／　[数値と判定理由](results.md)　／　[編集と再現](reproduce.md)　／　[事前の判定条件](protocol.md)　／　[全ファイルの照合表](SHA256SUMS)
+[視線と瞬き　4秒](media/H02-motion.mp4)　／　[全面被覆のスロー比較　4秒](blink/H02-blink.mp4) ・ [16時刻の結果](blink.md) ・ [測定範囲の影響](blink/bounds.png)　／　[数値と判定理由](results.md)　／　[編集と再現](reproduce.md)　／　[事前の判定条件](protocol.md)　／　[全ファイルの照合表](SHA256SUMS)
 
 ![左が原画Bの成人男女、右が新しく構成した目周囲の中立静止形。髪や顔全体は含まない](media/tone/reference.png)
 
@@ -12,6 +12,7 @@
 
 |用途と原本の範囲|M01 成人男性|F01 成人女性|
 |---|---|---|
+|[材質を移した動作形](action.md)。目頭に追加面なし|[Blender](action/M01-base.blend) ・ [照合](action/fixed.csv)|[Blender](action/F01-base.blend) ・ [支持](action/links.csv)|
 |上の静止形。開眼のみ|[Blender](tone/M01-tone.blend) ・ [等倍](media/tone/M01-base-front-001.png)|[Blender](tone/F01-tone.blend) ・ [等倍](media/tone/F01-base-front-001.png)|
 |眉・睫毛・内部支持を修正した動作形|[Blender](focus/M01-base.blend) ・ [視線と閉眼](media/M01-blink.png)|[Blender](focus/F01-base.blend) ・ [視線と閉眼](media/F01-blink.png)|
 |映像と同じ比較元。内部交差あり|[Blender](originals/M01-base.blend) ・ [6時刻×3形](media/M01-synchronous.png)|[Blender](originals/F01-base.blend) ・ [6時刻×3形](media/F01-synchronous.png)|

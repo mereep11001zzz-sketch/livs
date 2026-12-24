@@ -62,5 +62,7 @@ if __name__=='__main__':
     movie()
     from blink_movie import check
     check(ROOT/'blink')
+    from window_plate import load
+    load(ROOT/'blink')
     colour()
     links()

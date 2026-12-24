@@ -25,3 +25,16 @@ if cmp -s blink/H02-blink.mp4 "$blink_out/H02-blink.mp4"; then
 else
     echo 'BLINK encoder output has different bytes'
 fi
+blender_job slow-window window "$blink_source" "$blink_out"
+python3 src/window_plate.py "$blink_out"
+for name in window.csv station.csv; do
+    cmp "blink/$name" "$blink_out/$name"
+done
+python3 - "$blink_out" <<'PY'
+import sys
+from pathlib import Path
+sys.path.insert(0,'src')
+from atlas import sha,rgb
+assert sha(rgb('blink/bounds.png'))==sha(rgb(Path(sys.argv[1])/'bounds.png'))
+print('BLINK window tables and chart matched')
+PY

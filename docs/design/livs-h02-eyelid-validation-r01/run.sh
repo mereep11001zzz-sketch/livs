@@ -43,11 +43,16 @@ blender_job clay clay_check "$out/clay.csv"
 blender_job read recheck "$PWD" "$out/read"
 blender_job again details "$PWD" "$out/read"
 blender_job tone-check tone "$PWD" "$out/read/tone" verify "$PWD/tone"
+blender_job action-check action "$PWD" "$out/read/action" "$PWD/action"
 if test "$mode" = verify; then echo 'H02 VERIFY OK'; exit 0; fi
 fresh="$out/fresh"
 mkdir -p "$fresh"
 blender_job new studio "$fresh/originals" orig --cases "${cases[@]}"
 blender_job finish groom "$fresh/originals" "$fresh/focus"
+blender_job transfer action "$fresh" "$fresh/action"
+for table in action/{links,fixed,registration}.csv action/*-manifest.json; do
+    cmp "$table" "$fresh/$table"
+done
 blender_job close release "$fresh/focus" "$fresh/release"
 blender_job glide release "$fresh/focus" "$fresh/glide" glide
 blender_job hood hood "$fresh/originals" "$fresh/partial"
