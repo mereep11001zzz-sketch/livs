@@ -26,11 +26,11 @@ def data(path):
         return list(csv.DictReader(f))
 
 
-def header(pid,title,caption,w,h):
+def header(pid,title,caption,w,h,revision='r08'):
     can=Image.new('RGB',(w,h),PAPER)
     d=ImageDraw.Draw(can)
     d.rectangle((0,0,w,11),fill=ACCENT)
-    text(d,51,46,'LIVS    /    DV01     +     R08     /     '+pid+'     +     H02',26,True,ACCENT,lat=True)
+    text(d,51,46,'LIVS    /    DV01     +     '+revision.upper()+'     /     '+pid+'     +     H02',26,True,ACCENT,lat=True)
     text(d,w-50,46,'成人　／　眼球固定　／　立位',25,False,QUIET,'rt')
     text(d,51,93,title,48,True)
     text(d,w-50,106,caption,26,True,HOT,'rt')
@@ -42,15 +42,21 @@ def validate(root,pid):
     report=readj(root/'distances.json')
     assert all(digest(root/k)==v for k,v in report['inputs'].items() if pid in k)
     assert all(digest(root/k)==v for k,v in report['files'].items())
-    study=DV/pid/'r08'
+    return validate_sets(root,pid,'r08',('test','rim'),22)
+
+
+def validate_sets(root,pid,rev,cases,count):
+    study=DV/pid/rev
     meta=readj(study/'readback.json')
     allviews={};tested=[];sets={}
-    for case in ('test','rim'):
+    for case in cases:
         area=root/case/pid
         checks=readj(area/'check.json')
         results=readj(area/'results.json')
         assert all(digest(area/k)==v for k,v in results['files'].items())
         r=readj(area/'renders/renders.json')
+        assert (r['person'],r['revision'])==(pid,rev)
+        assert (checks['person'],checks['revision'])==(pid,rev)
         assert r['study_sha256']==checks['study_sha256']==meta['blend_sha256']==digest(study/'study.blend')
         assert r['cameras_sha256']==digest(study/'cameras.json')==meta['cameras_sha256']
         assert r['audit_sha256']==digest(area/'check.json')
@@ -73,7 +79,7 @@ def validate(root,pid):
     for view,other in [('art_head','finish/original-art_head.png'),('eye_q','relief/mirror/eye_q.png')]:
         neutral=Image.open(allviews['rest',view])
         assert np.array_equal(np.asarray(neutral),np.asarray(Image.open(study/other)))
-    assert len(allviews)==22
+    assert len(allviews)==count
     return allviews,tested
 
 
