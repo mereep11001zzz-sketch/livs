@@ -1,0 +1,762 @@
+[
+  {
+    "accounts": {
+      "A-Y": 150,
+      "B-Y": 0,
+      "S-Y": 60
+    },
+    "commands": [
+      {
+        "actor": "A",
+        "amount": 60,
+        "consent": true,
+        "id": "shelf",
+        "item": "G01",
+        "mode": "direct",
+        "op": "buy",
+        "path": "direct",
+        "rev": 0,
+        "wallet": "A-Y",
+        "world": "W"
+      },
+      {
+        "actor": "B",
+        "amount": 60,
+        "consent": true,
+        "id": "list",
+        "item": "G01",
+        "mode": "direct",
+        "op": "buy",
+        "path": "list",
+        "rev": 0,
+        "wallet": "B-Y",
+        "world": "W"
+      }
+    ],
+    "elapsed_ms": 36.901,
+    "guest": "B",
+    "postings": [
+      {
+        "account_id": "B-Y",
+        "delta": -60,
+        "event_id": "list"
+      },
+      {
+        "account_id": "S-Y",
+        "delta": 60,
+        "event_id": "list"
+      }
+    ],
+    "ready": 2,
+    "released_first": "direct",
+    "results": [
+      {
+        "ok": false,
+        "reason": "stale"
+      },
+      {
+        "delivered": "hand",
+        "ok": true,
+        "owner": "B",
+        "paid_Y": 60,
+        "received": "G01"
+      }
+    ],
+    "round": 1,
+    "sale": [
+      {
+        "amount": 60,
+        "buyer": "B",
+        "delivered": "hand",
+        "item": "G01",
+        "old_owner": "S",
+        "path": "list",
+        "payment": "list"
+      }
+    ]
+  },
+  {
+    "accounts": {
+      "A-Y": 90,
+      "B-Y": 60,
+      "S-Y": 60
+    },
+    "commands": [
+      {
+        "actor": "A",
+        "amount": 60,
+        "consent": true,
+        "id": "shelf",
+        "item": "G01",
+        "mode": "direct",
+        "op": "buy",
+        "path": "direct",
+        "rev": 0,
+        "wallet": "A-Y",
+        "world": "W"
+      },
+      {
+        "actor": "B",
+        "amount": 60,
+        "consent": true,
+        "id": "list",
+        "item": "G01",
+        "mode": "direct",
+        "op": "buy",
+        "path": "list",
+        "rev": 0,
+        "wallet": "B-Y",
+        "world": "W"
+      }
+    ],
+    "elapsed_ms": 40.486,
+    "guest": "A",
+    "postings": [
+      {
+        "account_id": "A-Y",
+        "delta": -60,
+        "event_id": "shelf"
+      },
+      {
+        "account_id": "S-Y",
+        "delta": 60,
+        "event_id": "shelf"
+      }
+    ],
+    "ready": 2,
+    "released_first": "list",
+    "results": [
+      {
+        "delivered": "hand",
+        "ok": true,
+        "owner": "A",
+        "paid_Y": 60,
+        "received": "G01"
+      },
+      {
+        "ok": false,
+        "reason": "stale"
+      }
+    ],
+    "round": 2,
+    "sale": [
+      {
+        "amount": 60,
+        "buyer": "A",
+        "delivered": "hand",
+        "item": "G01",
+        "old_owner": "S",
+        "path": "direct",
+        "payment": "shelf"
+      }
+    ]
+  },
+  {
+    "accounts": {
+      "A-Y": 90,
+      "B-Y": 60,
+      "S-Y": 60
+    },
+    "commands": [
+      {
+        "actor": "A",
+        "amount": 60,
+        "consent": true,
+        "id": "shelf",
+        "item": "G01",
+        "mode": "direct",
+        "op": "buy",
+        "path": "direct",
+        "rev": 0,
+        "wallet": "A-Y",
+        "world": "W"
+      },
+      {
+        "actor": "B",
+        "amount": 60,
+        "consent": true,
+        "id": "list",
+        "item": "G01",
+        "mode": "direct",
+        "op": "buy",
+        "path": "list",
+        "rev": 0,
+        "wallet": "B-Y",
+        "world": "W"
+      }
+    ],
+    "elapsed_ms": 34.151,
+    "guest": "A",
+    "postings": [
+      {
+        "account_id": "A-Y",
+        "delta": -60,
+        "event_id": "shelf"
+      },
+      {
+        "account_id": "S-Y",
+        "delta": 60,
+        "event_id": "shelf"
+      }
+    ],
+    "ready": 2,
+    "released_first": "direct",
+    "results": [
+      {
+        "delivered": "hand",
+        "ok": true,
+        "owner": "A",
+        "paid_Y": 60,
+        "received": "G01"
+      },
+      {
+        "ok": false,
+        "reason": "stale"
+      }
+    ],
+    "round": 3,
+    "sale": [
+      {
+        "amount": 60,
+        "buyer": "A",
+        "delivered": "hand",
+        "item": "G01",
+        "old_owner": "S",
+        "path": "direct",
+        "payment": "shelf"
+      }
+    ]
+  },
+  {
+    "accounts": {
+      "A-Y": 90,
+      "B-Y": 60,
+      "S-Y": 60
+    },
+    "commands": [
+      {
+        "actor": "A",
+        "amount": 60,
+        "consent": true,
+        "id": "shelf",
+        "item": "G01",
+        "mode": "direct",
+        "op": "buy",
+        "path": "direct",
+        "rev": 0,
+        "wallet": "A-Y",
+        "world": "W"
+      },
+      {
+        "actor": "B",
+        "amount": 60,
+        "consent": true,
+        "id": "list",
+        "item": "G01",
+        "mode": "direct",
+        "op": "buy",
+        "path": "list",
+        "rev": 0,
+        "wallet": "B-Y",
+        "world": "W"
+      }
+    ],
+    "elapsed_ms": 23.779,
+    "guest": "A",
+    "postings": [
+      {
+        "account_id": "A-Y",
+        "delta": -60,
+        "event_id": "shelf"
+      },
+      {
+        "account_id": "S-Y",
+        "delta": 60,
+        "event_id": "shelf"
+      }
+    ],
+    "ready": 2,
+    "released_first": "list",
+    "results": [
+      {
+        "delivered": "hand",
+        "ok": true,
+        "owner": "A",
+        "paid_Y": 60,
+        "received": "G01"
+      },
+      {
+        "ok": false,
+        "reason": "stale"
+      }
+    ],
+    "round": 4,
+    "sale": [
+      {
+        "amount": 60,
+        "buyer": "A",
+        "delivered": "hand",
+        "item": "G01",
+        "old_owner": "S",
+        "path": "direct",
+        "payment": "shelf"
+      }
+    ]
+  },
+  {
+    "accounts": {
+      "A-Y": 90,
+      "B-Y": 60,
+      "S-Y": 60
+    },
+    "commands": [
+      {
+        "actor": "A",
+        "amount": 60,
+        "consent": true,
+        "id": "shelf",
+        "item": "G01",
+        "mode": "direct",
+        "op": "buy",
+        "path": "direct",
+        "rev": 0,
+        "wallet": "A-Y",
+        "world": "W"
+      },
+      {
+        "actor": "B",
+        "amount": 60,
+        "consent": true,
+        "id": "list",
+        "item": "G01",
+        "mode": "direct",
+        "op": "buy",
+        "path": "list",
+        "rev": 0,
+        "wallet": "B-Y",
+        "world": "W"
+      }
+    ],
+    "elapsed_ms": 23.812,
+    "guest": "A",
+    "postings": [
+      {
+        "account_id": "A-Y",
+        "delta": -60,
+        "event_id": "shelf"
+      },
+      {
+        "account_id": "S-Y",
+        "delta": 60,
+        "event_id": "shelf"
+      }
+    ],
+    "ready": 2,
+    "released_first": "direct",
+    "results": [
+      {
+        "delivered": "hand",
+        "ok": true,
+        "owner": "A",
+        "paid_Y": 60,
+        "received": "G01"
+      },
+      {
+        "ok": false,
+        "reason": "stale"
+      }
+    ],
+    "round": 5,
+    "sale": [
+      {
+        "amount": 60,
+        "buyer": "A",
+        "delivered": "hand",
+        "item": "G01",
+        "old_owner": "S",
+        "path": "direct",
+        "payment": "shelf"
+      }
+    ]
+  },
+  {
+    "accounts": {
+      "A-Y": 150,
+      "B-Y": 0,
+      "S-Y": 60
+    },
+    "commands": [
+      {
+        "actor": "A",
+        "amount": 60,
+        "consent": true,
+        "id": "shelf",
+        "item": "G01",
+        "mode": "direct",
+        "op": "buy",
+        "path": "direct",
+        "rev": 0,
+        "wallet": "A-Y",
+        "world": "W"
+      },
+      {
+        "actor": "B",
+        "amount": 60,
+        "consent": true,
+        "id": "list",
+        "item": "G01",
+        "mode": "direct",
+        "op": "buy",
+        "path": "list",
+        "rev": 0,
+        "wallet": "B-Y",
+        "world": "W"
+      }
+    ],
+    "elapsed_ms": 26.985,
+    "guest": "B",
+    "postings": [
+      {
+        "account_id": "B-Y",
+        "delta": -60,
+        "event_id": "list"
+      },
+      {
+        "account_id": "S-Y",
+        "delta": 60,
+        "event_id": "list"
+      }
+    ],
+    "ready": 2,
+    "released_first": "list",
+    "results": [
+      {
+        "ok": false,
+        "reason": "stale"
+      },
+      {
+        "delivered": "hand",
+        "ok": true,
+        "owner": "B",
+        "paid_Y": 60,
+        "received": "G01"
+      }
+    ],
+    "round": 6,
+    "sale": [
+      {
+        "amount": 60,
+        "buyer": "B",
+        "delivered": "hand",
+        "item": "G01",
+        "old_owner": "S",
+        "path": "list",
+        "payment": "list"
+      }
+    ]
+  },
+  {
+    "accounts": {
+      "A-Y": 90,
+      "B-Y": 60,
+      "S-Y": 60
+    },
+    "commands": [
+      {
+        "actor": "A",
+        "amount": 60,
+        "consent": true,
+        "id": "shelf",
+        "item": "G01",
+        "mode": "direct",
+        "op": "buy",
+        "path": "direct",
+        "rev": 0,
+        "wallet": "A-Y",
+        "world": "W"
+      },
+      {
+        "actor": "B",
+        "amount": 60,
+        "consent": true,
+        "id": "list",
+        "item": "G01",
+        "mode": "direct",
+        "op": "buy",
+        "path": "list",
+        "rev": 0,
+        "wallet": "B-Y",
+        "world": "W"
+      }
+    ],
+    "elapsed_ms": 29.818,
+    "guest": "A",
+    "postings": [
+      {
+        "account_id": "A-Y",
+        "delta": -60,
+        "event_id": "shelf"
+      },
+      {
+        "account_id": "S-Y",
+        "delta": 60,
+        "event_id": "shelf"
+      }
+    ],
+    "ready": 2,
+    "released_first": "direct",
+    "results": [
+      {
+        "delivered": "hand",
+        "ok": true,
+        "owner": "A",
+        "paid_Y": 60,
+        "received": "G01"
+      },
+      {
+        "ok": false,
+        "reason": "stale"
+      }
+    ],
+    "round": 7,
+    "sale": [
+      {
+        "amount": 60,
+        "buyer": "A",
+        "delivered": "hand",
+        "item": "G01",
+        "old_owner": "S",
+        "path": "direct",
+        "payment": "shelf"
+      }
+    ]
+  },
+  {
+    "accounts": {
+      "A-Y": 90,
+      "B-Y": 60,
+      "S-Y": 60
+    },
+    "commands": [
+      {
+        "actor": "A",
+        "amount": 60,
+        "consent": true,
+        "id": "shelf",
+        "item": "G01",
+        "mode": "direct",
+        "op": "buy",
+        "path": "direct",
+        "rev": 0,
+        "wallet": "A-Y",
+        "world": "W"
+      },
+      {
+        "actor": "B",
+        "amount": 60,
+        "consent": true,
+        "id": "list",
+        "item": "G01",
+        "mode": "direct",
+        "op": "buy",
+        "path": "list",
+        "rev": 0,
+        "wallet": "B-Y",
+        "world": "W"
+      }
+    ],
+    "elapsed_ms": 31.218,
+    "guest": "A",
+    "postings": [
+      {
+        "account_id": "A-Y",
+        "delta": -60,
+        "event_id": "shelf"
+      },
+      {
+        "account_id": "S-Y",
+        "delta": 60,
+        "event_id": "shelf"
+      }
+    ],
+    "ready": 2,
+    "released_first": "list",
+    "results": [
+      {
+        "delivered": "hand",
+        "ok": true,
+        "owner": "A",
+        "paid_Y": 60,
+        "received": "G01"
+      },
+      {
+        "ok": false,
+        "reason": "stale"
+      }
+    ],
+    "round": 8,
+    "sale": [
+      {
+        "amount": 60,
+        "buyer": "A",
+        "delivered": "hand",
+        "item": "G01",
+        "old_owner": "S",
+        "path": "direct",
+        "payment": "shelf"
+      }
+    ]
+  },
+  {
+    "accounts": {
+      "A-Y": 150,
+      "B-Y": 0,
+      "S-Y": 60
+    },
+    "commands": [
+      {
+        "actor": "A",
+        "amount": 60,
+        "consent": true,
+        "id": "shelf",
+        "item": "G01",
+        "mode": "direct",
+        "op": "buy",
+        "path": "direct",
+        "rev": 0,
+        "wallet": "A-Y",
+        "world": "W"
+      },
+      {
+        "actor": "B",
+        "amount": 60,
+        "consent": true,
+        "id": "list",
+        "item": "G01",
+        "mode": "direct",
+        "op": "buy",
+        "path": "list",
+        "rev": 0,
+        "wallet": "B-Y",
+        "world": "W"
+      }
+    ],
+    "elapsed_ms": 25.098,
+    "guest": "B",
+    "postings": [
+      {
+        "account_id": "B-Y",
+        "delta": -60,
+        "event_id": "list"
+      },
+      {
+        "account_id": "S-Y",
+        "delta": 60,
+        "event_id": "list"
+      }
+    ],
+    "ready": 2,
+    "released_first": "direct",
+    "results": [
+      {
+        "ok": false,
+        "reason": "stale"
+      },
+      {
+        "delivered": "hand",
+        "ok": true,
+        "owner": "B",
+        "paid_Y": 60,
+        "received": "G01"
+      }
+    ],
+    "round": 9,
+    "sale": [
+      {
+        "amount": 60,
+        "buyer": "B",
+        "delivered": "hand",
+        "item": "G01",
+        "old_owner": "S",
+        "path": "list",
+        "payment": "list"
+      }
+    ]
+  },
+  {
+    "accounts": {
+      "A-Y": 150,
+      "B-Y": 0,
+      "S-Y": 60
+    },
+    "commands": [
+      {
+        "actor": "A",
+        "amount": 60,
+        "consent": true,
+        "id": "shelf",
+        "item": "G01",
+        "mode": "direct",
+        "op": "buy",
+        "path": "direct",
+        "rev": 0,
+        "wallet": "A-Y",
+        "world": "W"
+      },
+      {
+        "actor": "B",
+        "amount": 60,
+        "consent": true,
+        "id": "list",
+        "item": "G01",
+        "mode": "direct",
+        "op": "buy",
+        "path": "list",
+        "rev": 0,
+        "wallet": "B-Y",
+        "world": "W"
+      }
+    ],
+    "elapsed_ms": 56.331,
+    "guest": "B",
+    "postings": [
+      {
+        "account_id": "B-Y",
+        "delta": -60,
+        "event_id": "list"
+      },
+      {
+        "account_id": "S-Y",
+        "delta": 60,
+        "event_id": "list"
+      }
+    ],
+    "ready": 2,
+    "released_first": "list",
+    "results": [
+      {
+        "ok": false,
+        "reason": "stale"
+      },
+      {
+        "delivered": "hand",
+        "ok": true,
+        "owner": "B",
+        "paid_Y": 60,
+        "received": "G01"
+      }
+    ],
+    "round": 10,
+    "sale": [
+      {
+        "amount": 60,
+        "buyer": "B",
+        "delivered": "hand",
+        "item": "G01",
+        "old_owner": "S",
+        "path": "list",
+        "payment": "list"
+      }
+    ]
+  }
+]

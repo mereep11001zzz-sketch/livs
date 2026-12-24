@@ -1,0 +1,235 @@
+[
+  {
+    "input": [
+      "MK02",
+      "商品",
+      "設計と実物・品質",
+      "product_id instance_id quality inventory"
+    ],
+    "record": "MK02",
+    "source": "market-currency-r01/market-contract",
+    "subset": "item + version"
+  },
+  {
+    "input": [
+      "MK04",
+      "供給",
+      "在庫と予定生産/輸送",
+      "stock reserve arrival_tick"
+    ],
+    "record": "MK04",
+    "source": "market-currency-r01/market-contract",
+    "subset": "stock + hold"
+  },
+  {
+    "input": [
+      "MK09",
+      "売買",
+      "合意と支払/引渡し",
+      "trade_id consent price payment delivery"
+    ],
+    "record": "MK09",
+    "source": "market-currency-r01/market-contract",
+    "subset": "sale + event"
+  },
+  {
+    "input": [
+      "MK10",
+      "資産",
+      "個人共同事業・通貨別残高",
+      "owner asset_id currency amount"
+    ],
+    "record": "MK10",
+    "source": "market-currency-r01/market-contract",
+    "subset": "account"
+  },
+  {
+    "input": [
+      "MK18",
+      "失敗",
+      "支払い拒否・取消・再送",
+      "request_id reason outcome executed"
+    ],
+    "record": "MK18",
+    "source": "market-currency-r01/market-contract",
+    "subset": "history"
+  },
+  {
+    "input": [
+      "MK20",
+      "保存",
+      "状態・履歴・再開",
+      "world_id snapshot schema event_id"
+    ],
+    "record": "MK20",
+    "source": "market-currency-r01/market-contract",
+    "subset": "world + backup"
+  },
+  {
+    "input": [
+      "BC08",
+      "仕事",
+      "予定と実行または失敗",
+      "work_id contract actor event tick actual time"
+    ],
+    "record": "BC08",
+    "source": "business-contract-r01/business-contract",
+    "subset": "job"
+  },
+  {
+    "input": [
+      "BC10",
+      "成果",
+      "予定数量と実品質",
+      "artifact_id design_id material quality inspection"
+    ],
+    "record": "BC10",
+    "source": "business-contract-r01/business-contract",
+    "subset": "version"
+  },
+  {
+    "input": [
+      "BC11",
+      "材料",
+      "入庫と消費・残在庫",
+      "lot_id owner amount move_event"
+    ],
+    "record": "BC11",
+    "source": "business-contract-r01/business-contract",
+    "subset": "fabric + cut"
+  },
+  {
+    "input": [
+      "BC14",
+      "支払い",
+      "債務と実際の支払い",
+      "obligation_id event_id payer payee amount"
+    ],
+    "record": "BC14",
+    "source": "business-contract-r01/business-contract",
+    "subset": "event + posting"
+  },
+  {
+    "input": [
+      "BC15",
+      "受注販売",
+      "契約と在庫と所有の移動",
+      "order_id buyer quote consent delivery"
+    ],
+    "record": "BC15",
+    "source": "business-contract-r01/business-contract",
+    "subset": "sale"
+  },
+  {
+    "input": [
+      "Individual",
+      "individual_id+body_revision",
+      "structure/age/measurements/capacity/fatigue/skills/values; local coordinate/regional state",
+      "body+individual state",
+      "H01 H02 H03 H05 SA06 SA10",
+      "fixture scalar only",
+      "production pending"
+    ],
+    "record": "Individual",
+    "source": "action-contract-r01/production-fields",
+    "subset": "person"
+  },
+  {
+    "input": [
+      "Intent",
+      "command_id",
+      "actor/goal/target/decision origin/direct-or-delegated/expected revision/reason",
+      "player or autonomous agent",
+      "H03 H05 HL-F28 F29 F89",
+      "pure command fixture",
+      "production pending"
+    ],
+    "record": "Intent",
+    "source": "action-contract-r01/production-fields",
+    "subset": "history.request"
+  },
+  {
+    "input": [
+      "Affordance",
+      "object_id+design_revision",
+      "shape/contact geometry/mass/size/reach/functional state/material/conditions/knowledge",
+      "world object",
+      "H04 H05 V-D01 SA18",
+      "synthetic mass/grip/rolling force",
+      "production pending"
+    ],
+    "record": "Affordance",
+    "source": "action-contract-r01/production-fields",
+    "subset": "design + item"
+  },
+  {
+    "input": [
+      "Action",
+      "action_id",
+      "actor/target/goal/requirements/reservations/phase/clock/abort and alternative conditions",
+      "world runtime",
+      "H04 H05 HL-F93",
+      "artificial action state and transitions",
+      "production pending"
+    ],
+    "record": "Action",
+    "source": "action-contract-r01/production-fields",
+    "subset": "job + hold"
+  },
+  {
+    "input": [
+      "Constraint",
+      "individual_id+resource_id",
+      "body parts/joints/contact/force/attention/space/time/ownership and consent",
+      "body/object/world runtimes",
+      "H05 SA08 SA09 SA10",
+      "scalar body resources and locks",
+      "production pending"
+    ],
+    "record": "Constraint",
+    "source": "action-contract-r01/production-fields",
+    "subset": "job + hold"
+  },
+  {
+    "input": [
+      "Outcome",
+      "world_event_id",
+      "actual effects/data deltas/observed result/causal intent/failure reason/consumption/time",
+      "world ledger",
+      "H01 H03 H04 H05",
+      "atomic artificial commit and readback",
+      "production pending"
+    ],
+    "record": "Outcome",
+    "source": "action-contract-r01/production-fields",
+    "subset": "history.result"
+  },
+  {
+    "input": [
+      "Time",
+      "world_id+tick_id",
+      "world_min/action_seconds/participants/skip consent/interrupt; scheduler version",
+      "world authority",
+      "H05 H09",
+      "synthetic 5s action timestep/1 min",
+      "production pending"
+    ],
+    "record": "Time",
+    "source": "action-contract-r01/production-fields",
+    "subset": "world"
+  },
+  {
+    "input": [
+      "Save",
+      "world_id+checkpoint_id",
+      "version/event offset/schema/object and individual states/locks/checksum and recovery",
+      "world authority",
+      "H09 HL-F91 F97 F98",
+      "replay snapshot fixture without real disk persistence",
+      "production pending"
+    ],
+    "record": "Save",
+    "source": "action-contract-r01/production-fields",
+    "subset": "backup"
+  }
+]

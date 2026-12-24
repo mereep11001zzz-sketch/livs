@@ -1,0 +1,800 @@
+{
+  "H01": {
+    "inner": {
+      "abrasion": 1454,
+      "damage": 0,
+      "edition": 1,
+      "id": "G01",
+      "layer": 0,
+      "owner": "A",
+      "place": "worn",
+      "soil": 1454,
+      "wearer": "A",
+      "wet": 0,
+      "worn_min": 1454
+    },
+    "outer": {
+      "abrasion": 3,
+      "damage": 0,
+      "edition": 1,
+      "id": "G03",
+      "layer": 1,
+      "owner": "A",
+      "place": "worn",
+      "soil": 3,
+      "wearer": "A",
+      "wet": 0,
+      "worn_min": 3
+    },
+    "removed": [
+      {
+        "abrasion": 3,
+        "damage": 0,
+        "edition": 1,
+        "id": "G03",
+        "layer": null,
+        "owner": "A",
+        "place": "folded",
+        "soil": 3,
+        "wearer": null,
+        "wet": 0,
+        "worn_min": 3
+      },
+      {
+        "abrasion": 1454,
+        "damage": 0,
+        "edition": 1,
+        "id": "G01",
+        "layer": null,
+        "owner": "A",
+        "place": "folded",
+        "soil": 1454,
+        "wearer": null,
+        "wet": 0,
+        "worn_min": 1454
+      }
+    ],
+    "reopened": "79841058a62d9ecf5ce0dd8d5a69dde0f4aadff7127f524f070517a7bce0c9ae"
+  },
+  "T01": {
+    "balances": {
+      "A-Y": 90,
+      "B-Y": 60,
+      "S-Y": 60
+    },
+    "postings": [
+      {
+        "account_id": "A-Y",
+        "delta": -60,
+        "event_id": "one"
+      },
+      {
+        "account_id": "S-Y",
+        "delta": 60,
+        "event_id": "one"
+      }
+    ],
+    "time": [
+      {
+        "id": "W",
+        "motion_s": 25,
+        "participants": 1,
+        "tick": 5
+      }
+    ]
+  },
+  "T02": {
+    "direct": [
+      {
+        "amount": 60,
+        "design": "D.1",
+        "id": "G01",
+        "rev": 0,
+        "spec": "{\"arm\":200,\"cloth\":\"C1\",\"depth\":80,\"hem\":640,\"left\":260,\"mark\":\"bar\",\"neck\":160,\"right\":260,\"width\":480}"
+      },
+      {
+        "amount": 60,
+        "design": "D.1",
+        "id": "G02",
+        "rev": 0,
+        "spec": "{\"arm\":200,\"cloth\":\"C1\",\"depth\":80,\"hem\":640,\"left\":260,\"mark\":\"bar\",\"neck\":160,\"right\":260,\"width\":480}"
+      }
+    ],
+    "listed": [
+      {
+        "amount": 60,
+        "design": "D.1",
+        "id": "G01",
+        "rev": 0,
+        "spec": "{\"arm\":200,\"cloth\":\"C1\",\"depth\":80,\"hem\":640,\"left\":260,\"mark\":\"bar\",\"neck\":160,\"right\":260,\"width\":480}"
+      },
+      {
+        "amount": 60,
+        "design": "D.1",
+        "id": "G02",
+        "rev": 0,
+        "spec": "{\"arm\":200,\"cloth\":\"C1\",\"depth\":80,\"hem\":640,\"left\":260,\"mark\":\"bar\",\"neck\":160,\"right\":260,\"width\":480}"
+      }
+    ]
+  },
+  "T03": {
+    "released": {
+      "completed": [
+        [
+          "expired",
+          "G01"
+        ]
+      ],
+      "ok": true,
+      "tick": 5
+    },
+    "reservation": [
+      {
+        "item": "G01",
+        "stage": "trial",
+        "until_tick": 5,
+        "who": "A"
+      }
+    ],
+    "trial": {
+      "abrasion": 0,
+      "damage": 0,
+      "edition": 1,
+      "id": "G01",
+      "layer": null,
+      "owner": "S",
+      "place": "trial",
+      "soil": 0,
+      "wearer": null,
+      "wet": 0,
+      "worn_min": 0
+    }
+  },
+  "T04": {
+    "balances": {
+      "A-Y": 30,
+      "B-Y": 60,
+      "S-Y": 120
+    },
+    "sales": [
+      {
+        "amount": 60,
+        "buyer": "A",
+        "delivered": "hand",
+        "item": "G01",
+        "old_owner": "S",
+        "path": "direct",
+        "payment": "one"
+      },
+      {
+        "amount": 60,
+        "buyer": "A",
+        "delivered": "hand",
+        "item": "G02",
+        "old_owner": "S",
+        "path": "list",
+        "payment": "two"
+      }
+    ]
+  },
+  "T05": {
+    "before": "70758c3d1a377d8fbeb609b69a95ac1e599258ef211d55a845284c45c98246b5",
+    "insufficient": {
+      "ok": false,
+      "reason": "funds"
+    },
+    "low_balance_Y": 59,
+    "refused": [
+      {
+        "ok": false,
+        "reason": "stale"
+      },
+      {
+        "ok": false,
+        "reason": "consent"
+      },
+      {
+        "ok": false,
+        "reason": "permission"
+      },
+      {
+        "ok": false,
+        "reason": "world"
+      },
+      {
+        "ok": false,
+        "reason": "price"
+      },
+      {
+        "ok": false,
+        "reason": "price"
+      }
+    ]
+  },
+  "T06": {
+    "conflict": {
+      "ok": false,
+      "reason": "changed-intent"
+    },
+    "original": {
+      "delivered": "hand",
+      "ok": true,
+      "owner": "A",
+      "paid_Y": 60,
+      "received": "G01"
+    },
+    "replay": {
+      "delivered": "hand",
+      "ok": true,
+      "owner": "A",
+      "paid_Y": 60,
+      "received": "G01"
+    },
+    "sold": {
+      "ok": false,
+      "reason": "gone"
+    }
+  },
+  "T07": {
+    "refused": [
+      {
+        "ok": false,
+        "reason": "unavailable"
+      },
+      {
+        "ok": false,
+        "reason": "ownership"
+      },
+      {
+        "ok": false,
+        "reason": "occupied"
+      },
+      {
+        "ok": false,
+        "reason": "stale-layer"
+      }
+    ],
+    "worn": {
+      "abrasion": 0,
+      "damage": 0,
+      "edition": 1,
+      "id": "G01",
+      "layer": 0,
+      "owner": "A",
+      "place": "worn",
+      "soil": 0,
+      "wearer": "A",
+      "wet": 0,
+      "worn_min": 0
+    }
+  },
+  "T08": {
+    "first": {
+      "abrasion": 1451,
+      "damage": 0,
+      "edition": 1,
+      "id": "G01",
+      "layer": 0,
+      "owner": "A",
+      "place": "worn",
+      "soil": 1451,
+      "wearer": "A",
+      "wet": 0,
+      "worn_min": 1451
+    },
+    "paused": {
+      "business": "1d3a49c0c682cd42ef14c9f96a341cfd0b93a7c8db7e7902ac99aa823b3a0b5b",
+      "digest": "193054720974e468117ec0b9e20abefbaa7c4ee1c60b3a1b19ccf21135a0b360",
+      "journal": "delete",
+      "ledger": {
+        "roll-01": {
+          "in_items_mm2": 2292800,
+          "recovered_mm2": 0,
+          "total_mm2": 3892800,
+          "unused_mm2": 1600000
+        },
+        "roll-02": {
+          "in_items_mm2": 1615200,
+          "recovered_mm2": 0,
+          "total_mm2": 3615200,
+          "unused_mm2": 2000000
+        }
+      },
+      "schema": 1,
+      "world": {
+        "id": "W",
+        "motion_s": 7280,
+        "participants": 0,
+        "tick": 1456
+      }
+    },
+    "second": {
+      "abrasion": 0,
+      "damage": 0,
+      "edition": 1,
+      "id": "G02",
+      "layer": null,
+      "owner": "A",
+      "place": "hand",
+      "soil": 0,
+      "wearer": null,
+      "wet": 0,
+      "worn_min": 0
+    }
+  },
+  "T09": {
+    "current": {
+      "abrasion": 22,
+      "damage": 0,
+      "edition": 1,
+      "id": "G02",
+      "layer": 0,
+      "owner": "A",
+      "place": "worn",
+      "soil": 22,
+      "wearer": "A",
+      "wet": 0,
+      "worn_min": 22
+    },
+    "dry": {
+      "abrasion": 1454,
+      "damage": 0,
+      "edition": 1,
+      "id": "G01",
+      "layer": null,
+      "owner": "A",
+      "place": "folded",
+      "soil": 0,
+      "wearer": null,
+      "wet": 0,
+      "worn_min": 1454
+    },
+    "during": {
+      "abrasion": 1454,
+      "damage": 0,
+      "edition": 1,
+      "id": "G01",
+      "layer": null,
+      "owner": "A",
+      "place": "wash",
+      "soil": 1454,
+      "wearer": null,
+      "wet": 0,
+      "worn_min": 1454
+    },
+    "washed": {
+      "abrasion": 1454,
+      "damage": 0,
+      "edition": 1,
+      "id": "G01",
+      "layer": null,
+      "owner": "A",
+      "place": "folded",
+      "soil": 0,
+      "wearer": null,
+      "wet": 10,
+      "worn_min": 1454
+    }
+  },
+  "T10": {
+    "complete": {
+      "abrasion": 1467,
+      "damage": 0,
+      "edition": 1,
+      "id": "G01",
+      "layer": null,
+      "owner": "A",
+      "place": "folded",
+      "soil": 13,
+      "wearer": null,
+      "wet": 0,
+      "worn_min": 1467
+    },
+    "interruption": {
+      "ok": true,
+      "spent_min": 2,
+      "started_by": "repair-one",
+      "stopped": "repair"
+    },
+    "partial": {
+      "abrasion": 1467,
+      "damage": 1,
+      "edition": 1,
+      "id": "G01",
+      "layer": null,
+      "owner": "A",
+      "place": "folded",
+      "soil": 13,
+      "wearer": null,
+      "wet": 0,
+      "worn_min": 1467
+    }
+  },
+  "T13": {
+    "cancelled": "cancelled",
+    "invalid": {
+      "applicable": false,
+      "draft": "bad-opening",
+      "ok": true,
+      "problem": "opening"
+    },
+    "stale": {
+      "ok": false,
+      "reason": "stale-draft"
+    }
+  },
+  "T14": {
+    "after": {
+      "abrasion": 1468,
+      "damage": 0,
+      "edition": 4,
+      "id": "G01",
+      "layer": null,
+      "owner": "A",
+      "place": "folded",
+      "soil": 14,
+      "wearer": null,
+      "wet": 0,
+      "worn_min": 1468
+    },
+    "before": {
+      "abrasion": 1468,
+      "damage": 0,
+      "edition": 1,
+      "id": "G01",
+      "layer": null,
+      "owner": "A",
+      "place": "folded",
+      "soil": 14,
+      "wearer": null,
+      "wet": 0,
+      "worn_min": 1468
+    },
+    "crash": {
+      "before": "c455885a581b6b1da2e0b4627456921efc96a0c643b666e6ce22f4e98ebb9635",
+      "command": {
+        "actor": "A",
+        "draft": "right",
+        "id": "4",
+        "item": "G01",
+        "mode": "direct",
+        "op": "remake",
+        "rev": 28,
+        "world": "W"
+      },
+      "phase": "cut",
+      "reopened": "c455885a581b6b1da2e0b4627456921efc96a0c643b666e6ce22f4e98ebb9635",
+      "status": 74,
+      "stderr": "cut",
+      "stdout": ""
+    },
+    "cuts": [
+      {
+        "clock": {
+          "completed": [],
+          "tick": 1511
+        },
+        "design": "D.2",
+        "edition": 2,
+        "item": "G01",
+        "minutes": 8,
+        "ok": true,
+        "returned_mm2": 76800,
+        "used_mm2": 0
+      },
+      {
+        "clock": {
+          "completed": [],
+          "tick": 1519
+        },
+        "design": "D.3",
+        "edition": 3,
+        "item": "G01",
+        "minutes": 8,
+        "ok": true,
+        "returned_mm2": 120000,
+        "used_mm2": 0
+      },
+      {
+        "clock": {
+          "completed": [],
+          "tick": 1527
+        },
+        "design": "D.4",
+        "edition": 4,
+        "item": "G01",
+        "minutes": 8,
+        "ok": true,
+        "returned_mm2": 179200,
+        "used_mm2": 230400
+      }
+    ],
+    "versions": [
+      {
+        "command": "origin",
+        "design": "D.1",
+        "edition": 1,
+        "item": "G01",
+        "maker": "M",
+        "reason": "create"
+      },
+      {
+        "command": "2",
+        "design": "D.2",
+        "edition": 2,
+        "item": "G01",
+        "maker": "A",
+        "reason": "remake"
+      },
+      {
+        "command": "3",
+        "design": "D.3",
+        "edition": 3,
+        "item": "G01",
+        "maker": "A",
+        "reason": "remake"
+      },
+      {
+        "command": "4",
+        "design": "D.4",
+        "edition": 4,
+        "item": "G01",
+        "maker": "A",
+        "reason": "remake"
+      }
+    ]
+  },
+  "T15": {
+    "lot": {
+      "cloth": "C1",
+      "lot": "roll-01",
+      "offcut_mm2": 376000,
+      "opening_mm2": 1600000,
+      "owner": "A",
+      "unused_mm2": 368800
+    },
+    "made": {
+      "clock": {
+        "completed": [],
+        "tick": 1555
+      },
+      "design": "D.4",
+      "edition": 1,
+      "item": "G04",
+      "minutes": 28,
+      "ok": true,
+      "returned_mm2": 0,
+      "used_mm2": 1000800
+    },
+    "new": {
+      "abrasion": 0,
+      "damage": 0,
+      "edition": 1,
+      "id": "G04",
+      "layer": null,
+      "owner": "A",
+      "place": "folded",
+      "soil": 0,
+      "wearer": null,
+      "wet": 0,
+      "worn_min": 0
+    },
+    "refused": [
+      {
+        "ok": false,
+        "reason": "ownership"
+      },
+      {
+        "ok": false,
+        "reason": "existing-id"
+      },
+      {
+        "ok": false,
+        "reason": "fabric"
+      }
+    ]
+  },
+  "T16": {
+    "record": "races.json",
+    "rounds": 10,
+    "winners": [
+      "B",
+      "A",
+      "A",
+      "A",
+      "A",
+      "B",
+      "A",
+      "A",
+      "B",
+      "B"
+    ]
+  },
+  "T17": {
+    "before_commit": [
+      {
+        "before": "e44c96be11d146dd65c24ba56ee44b765035480178ef8f32ab82783a7086f00d",
+        "command": {
+          "actor": "A",
+          "amount": 60,
+          "consent": true,
+          "id": "only",
+          "item": "G01",
+          "mode": "direct",
+          "op": "buy",
+          "path": "direct",
+          "rev": 0,
+          "wallet": "A-Y",
+          "world": "W"
+        },
+        "final": "dd3d9c4d532b70989f90aaa4bf77f1d86d2d8ec3ae56d5cfc3453bd77c2426da",
+        "phase": "debit",
+        "reopened": "e44c96be11d146dd65c24ba56ee44b765035480178ef8f32ab82783a7086f00d",
+        "retry": {
+          "delivered": "hand",
+          "ok": true,
+          "owner": "A",
+          "paid_Y": 60,
+          "received": "G01"
+        },
+        "status": 71,
+        "stderr": "debit",
+        "stdout": ""
+      },
+      {
+        "before": "e44c96be11d146dd65c24ba56ee44b765035480178ef8f32ab82783a7086f00d",
+        "command": {
+          "actor": "A",
+          "amount": 60,
+          "consent": true,
+          "id": "only",
+          "item": "G01",
+          "mode": "direct",
+          "op": "buy",
+          "path": "direct",
+          "rev": 0,
+          "wallet": "A-Y",
+          "world": "W"
+        },
+        "final": "dd3d9c4d532b70989f90aaa4bf77f1d86d2d8ec3ae56d5cfc3453bd77c2426da",
+        "phase": "owner",
+        "reopened": "e44c96be11d146dd65c24ba56ee44b765035480178ef8f32ab82783a7086f00d",
+        "retry": {
+          "delivered": "hand",
+          "ok": true,
+          "owner": "A",
+          "paid_Y": 60,
+          "received": "G01"
+        },
+        "status": 72,
+        "stderr": "owner",
+        "stdout": ""
+      },
+      {
+        "before": "c455885a581b6b1da2e0b4627456921efc96a0c643b666e6ce22f4e98ebb9635",
+        "command": {
+          "actor": "A",
+          "draft": "right",
+          "id": "4",
+          "item": "G01",
+          "mode": "direct",
+          "op": "remake",
+          "rev": 28,
+          "world": "W"
+        },
+        "phase": "cut",
+        "reopened": "c455885a581b6b1da2e0b4627456921efc96a0c643b666e6ce22f4e98ebb9635",
+        "status": 74,
+        "stderr": "cut",
+        "stdout": ""
+      }
+    ]
+  },
+  "T18": {
+    "manufacture": {
+      "before": "27269ea6cc40aaca048c597476054d9242b637f97dfedfde030e2cb32fd9de4d",
+      "command": {
+        "actor": "A",
+        "id": "new",
+        "item": "G01",
+        "mode": "direct",
+        "new": "G04",
+        "op": "make",
+        "rev": 29,
+        "world": "W"
+      },
+      "phase": "committed",
+      "reopened": "c4274b9ce38ec434ca4ec05e4466bb1929be80f285f44d1a660f0dafc55c5205",
+      "status": 73,
+      "stderr": "committed",
+      "stdout": ""
+    },
+    "sale": {
+      "before": "e44c96be11d146dd65c24ba56ee44b765035480178ef8f32ab82783a7086f00d",
+      "command": {
+        "actor": "A",
+        "amount": 60,
+        "consent": true,
+        "id": "only",
+        "item": "G01",
+        "mode": "direct",
+        "op": "buy",
+        "path": "direct",
+        "rev": 0,
+        "wallet": "A-Y",
+        "world": "W"
+      },
+      "final": "dd3d9c4d532b70989f90aaa4bf77f1d86d2d8ec3ae56d5cfc3453bd77c2426da",
+      "phase": "committed",
+      "reopened": "dd3d9c4d532b70989f90aaa4bf77f1d86d2d8ec3ae56d5cfc3453bd77c2426da",
+      "retry": {
+        "delivered": "hand",
+        "ok": true,
+        "owner": "A",
+        "paid_Y": 60,
+        "received": "G01"
+      },
+      "status": 73,
+      "stderr": "committed",
+      "stdout": ""
+    }
+  },
+  "T19": {
+    "rejected": {
+      "status": 1,
+      "stderr": "RuntimeError: unsupported schema",
+      "stdout": ""
+    },
+    "resumed": "c8b8a91e2d2f360fd0b35ce2ca6b107688f4cfb0c49c2476b38d05a6d9f03241",
+    "uninterrupted": "c8b8a91e2d2f360fd0b35ce2ca6b107688f4cfb0c49c2476b38d05a6d9f03241"
+  },
+  "T20": {
+    "attempt_count": 73,
+    "events": 71,
+    "final": {
+      "business": "51141ae97347e963b7633dffefab4f4c5d9d31564325efe85e8e8684ad67cf22",
+      "digest": "dbe886eefd4cb7e925fc1876d409333cf21cd8de65bc28e691a2dbee7208dfa7",
+      "journal": "delete",
+      "ledger": {
+        "roll-01": {
+          "in_items_mm2": 3148000,
+          "recovered_mm2": 376000,
+          "total_mm2": 3892800,
+          "unused_mm2": 368800
+        },
+        "roll-02": {
+          "in_items_mm2": 1615200,
+          "recovered_mm2": 0,
+          "total_mm2": 3615200,
+          "unused_mm2": 2000000
+        }
+      },
+      "schema": 1,
+      "world": {
+        "id": "W",
+        "motion_s": 7775,
+        "participants": 1,
+        "tick": 1555
+      }
+    },
+    "logical_sha256": {
+      "final": [
+        "dbe886eefd4cb7e925fc1876d409333cf21cd8de65bc28e691a2dbee7208dfa7",
+        "dbe886eefd4cb7e925fc1876d409333cf21cd8de65bc28e691a2dbee7208dfa7"
+      ],
+      "layered": [
+        "79841058a62d9ecf5ce0dd8d5a69dde0f4aadff7127f524f070517a7bce0c9ae",
+        "79841058a62d9ecf5ce0dd8d5a69dde0f4aadff7127f524f070517a7bce0c9ae"
+      ],
+      "paused": [
+        "193054720974e468117ec0b9e20abefbaa7c4ee1c60b3a1b19ccf21135a0b360",
+        "193054720974e468117ec0b9e20abefbaa7c4ee1c60b3a1b19ccf21135a0b360"
+      ],
+      "washing": [
+        "0dd8f70824f616df556d1c1603e3c5ce82a65d5edd044e706798c02090ae4152",
+        "0dd8f70824f616df556d1c1603e3c5ce82a65d5edd044e706798c02090ae4152"
+      ]
+    },
+    "schema_tables": 20
+  }
+}
