@@ -1,0 +1,17 @@
+Traceback (most recent call last):
+  File "src/clay_check.py", line 30, in <module>
+    read(Path(sys.argv[sys.argv.index('--')+1]))
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "src/clay_check.py", line 23, in read
+    topology=faces,contract=token(manifest(sc)),fcurves=count,animation=curves))
+                                  ~~~~~~~~^^^^
+  File "src/examine.py", line 43, in manifest
+    return dict(subject=sc['subject'],recipe=sc['input'],fps=sc.render.fps,frames=sc.frame_end if sc['motion'] else 1,
+                        ~~^^^^^^^^^^^
+KeyError: 'bpy_struct[key]: key "subject" not found'
+
+Error: script failed, file: 'src/clay_check.py', exiting.
+Blender 4.3.2
+Read blend: "stages/primary/M01-base.blend"
+
+Blender quit
