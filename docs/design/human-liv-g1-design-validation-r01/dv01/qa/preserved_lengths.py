@@ -1,11 +1,12 @@
-"""Link measured guide deltas to the evaluated R07/R08 regression."""
-import csv
+"""Link measured guide deltas to one paired evaluated regression."""
+import argparse,csv
+from pathlib import Path
 from layer_replay import DV,readj,digest
 from cut import table,json_save
 
 
-def run(pid):
-    out=DV/'qa/surface/track'/pid
+def run(pid,root=DV/'qa/surface/track'):
+    out=root/pid
     d=readj(out/'verification.json')
     roots=[DV/pid/x for x in d['revisions']]
     files=[root/'measure/lengths.csv' for root in roots]
@@ -32,5 +33,9 @@ def run(pid):
 
 
 if __name__=='__main__':
-    for name in ('M01','F01'):
-        run(name)
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument('--root',type=Path,default=DV/'qa/surface/track')
+    p.add_argument('--people',nargs='+',choices=('M01','F01'),default=['M01','F01'])
+    opts=p.parse_args()
+    for name in opts.people:
+        run(name,opts.root)

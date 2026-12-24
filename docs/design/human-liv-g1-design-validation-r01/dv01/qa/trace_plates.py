@@ -67,8 +67,8 @@ WIDTH=531
 HEIGHT=412
 
 
-def field(pid,rev,frame,layer):
-    return PLAN/'r07-r08'/pid/rev/(str(frame)+'-'+layer+'-vertical.npz')
+def field(pid,rev,frame,layer,pair):
+    return PLAN/'-'.join(pair)/pid/rev/(str(frame)+'-'+layer+'-vertical.npz')
 
 
 @lru_cache(None)
@@ -81,7 +81,7 @@ def to_local(pl,uv):
     return np.asarray(pl['center'])+uv[0]*np.asarray(pl['u'])+uv[1]*np.asarray(pl['v'])+.00073*np.asarray(pl['n'])
 
 
-def plot(pid,frame,name,pl,center,width,links):
+def plot(pid,frame,name,pl,center,width,links,pair,track):
     ortho=width/WIDTH
     center=np.asarray(center)
     half=np.array([WIDTH,HEIGHT])/2
@@ -115,13 +115,13 @@ def plot(pid,frame,name,pl,center,width,links):
         return shown
 
     def load(rev,layer):
-        path=field(pid,rev,frame,layer)
+        path=field(pid,rev,frame,layer,pair)
         links.add(path)
         return arrays(path)
 
-    ref=load('r07','Body')
-    target=load('r08','Body')
-    tr=PLAN/'track'/pid/'transport.npz'
+    ref=load(pair[0],'Body')
+    target=load(pair[1],'Body')
+    tr=track/pid/'transport.npz'
     links.add(tr)
     transfer=arrays(tr)[str(frame)+'_Body_'+name]
     uv=ref[name]
@@ -146,10 +146,10 @@ def plot(pid,frame,name,pl,center,width,links):
             d.line([pt(anchor),pt(tip)],fill=color,width=3)
     seen={}
     for layer in (['Eye.R','Eye.L'] if frame==1 else [])+(['Trunks'] if pid=='M01' else ['Briefs','Bra']):
-        f=field(pid,'r08',frame,layer)
+        f=field(pid,pair[1],frame,layer,pair)
         if not f.exists():
             continue
-        v=load('r08',layer)
+        v=load(pair[1],layer)
         if name in v:
             shown=line(EYE if layer.startswith('Eye') else CLOTH,4,unpack(v,name))
             if shown:seen[layer]=shown
@@ -208,7 +208,7 @@ def index_image(path,cam,pl,point,width,kind):
     return card
 
 
-def page(pid,kind,side,frame,source,dest,rows,links):
+def page(pid,kind,side,frame,source,dest,rows,links,pair,track):
     w,h=1800,1890
     image=Image.new('RGB',(w,h),PAPER)
     d=ImageDraw.Draw(image)
@@ -217,14 +217,15 @@ def page(pid,kind,side,frame,source,dest,rows,links):
     title+='　／　'+('立位' if frame==1 else 'Aポーズ')
     path=dest/(pid+'-'+kind+('-'+side if side else '')+'.png')
     planfile=PLAN/(pid+'-plan.json')
-    cams=DV/pid/'r08/cameras.json'
+    cams=DV/pid/pair[1]/'cameras.json'
     plns=readj(planfile)['frames'][str(frame)]['sections']
     camera=readj(cams)
     links.update([planfile,cams])
-    text(d,49,38,f'LIVS    /    DV01     +     {pid}      /      R07   –   R08',24,True,ACCENT,lat=True)
+    old,new=[int(x[1:]) for x in pair]
+    text(d,49,38,f'LIVS    /    DV01     +     {pid}      /      R{old:02}   –   R{new:02}',24,True,ACCENT,lat=True)
     text(d,1754,40,'実断面と表面の追跡　　'+title,24,True,QUIET,'rt')
     text(d,47,83,TITLES[kind],46,True)
-    for x,color,label in [(867,BEFORE,'第7稿'),(1064,AFTER,'第8稿'),(1266,EYE,'眼球 8'),(1466,CLOTH,'下着 8')]:
+    for x,color,label in [(867,BEFORE,f'第{old}稿'),(1064,AFTER,f'第{new}稿'),(1266,EYE,f'眼球 {new}'),(1466,CLOTH,f'下着 {new}')]:
         d.line((x,120,x+55,120),fill=color,width=5)
         text(d,x+67,107,label,23,True,color)
     d.line((45,160,w-45,160),fill=LIGHT,width=2)
@@ -232,10 +233,10 @@ def page(pid,kind,side,frame,source,dest,rows,links):
         name=prefix+('.'+side if side else '')
         pl=plns[name]
         shot=str(frame)+'-'+view+'.png'
-        loc=(source/pid if source else DV/pid/'r08')/'renders'/shot
+        loc=(source/pid if source else DV/pid/pair[1])/'renders'/shot
         assert loc.is_file(),loc
         center=to_local(pl,(u,v))
-        plotimg,data=plot(pid,frame,name,pl,(float(u),float(v)),width,links)
+        plotimg,data=plot(pid,frame,name,pl,(float(u),float(v)),width,links,pair,track)
         a,b=46+864*(i%2),197+514*(i//2)
         text(d,a,b,f'{i+1:02}',22,True,ACCENT,lat=True)
         text(d,a+44,b-3,label,27,True)
@@ -258,7 +259,7 @@ def page(pid,kind,side,frame,source,dest,rows,links):
         rows.append(dict(person=pid,plate=path.name,item=i+1,frame=frame,section=name,reference=shot,
                          render_sha256=digest(loc),world_X=center[0],world_Y=center[1],world_Z=center[2],**data))
         d.line((a,b+481,a+815,b+481),fill=LIGHT,width=1)
-    text(d,48,1759,'線は同じ平面での切り直し。短い針は第7稿の辺上の点と、第8稿で追った位置の表面法線を投影したもの。',23,True)
+    text(d,48,1759,f'線は同じ平面での切り直し。短い針は第{old}稿の辺上の点と、第{new}稿で追った位置の表面法線を投影したもの。',23,True)
     text(d,48,1803,'赤丸は窓内の最大移動点。数値は旧断面の点を3Dで追跡。法線は向きの変化で、曲率や良し悪しを表す値ではない。',21,False,QUIET)
     text(d,48,1842,'小図の赤点と線は表示窓の中心・高さを投影。背面や衣服の下では、手前の面に重なる。上は頭側、右は前または外前方。',21,False,QUIET)
     image.save(path,compress_level=4)
@@ -271,14 +272,22 @@ def main():
     p.add_argument('--kinds',nargs='+',choices=list(PAGES),default=list(PAGES))
     p.add_argument('--people',nargs='+',default=['M01','F01'])
     p.add_argument('--sides',nargs='+',default=['R','L'])
+    p.add_argument('--pair',choices=('r07-r08','r08-r09'),default='r07-r08')
     a=p.parse_args()
     a.dest.mkdir(parents=True,exist_ok=True)
     rows=[];links=set()
+    pair=a.pair.split('-')
+    track=PLAN/('track' if pair[1]=='r08' else 'track-'+pair[1])
     for pid in a.people:
+        meta=track/pid/'verification.json'
+        r=readj(meta)
+        assert r['person']==pid and r['revisions']==pair
+        if pair[1]!='r08':
+            links.add(meta)
         for kind in a.kinds:
             for side in ([''] if kind=='core' else a.sides):
                 page(pid,kind,side,2 if kind=='pose' else 1,
-                     a.renders,a.dest,rows,links)
+                     a.renders,a.dest,rows,links,pair,track)
         print(pid,'windows',len(rows),'empty',sum(r['old_points']==0 for r in rows),flush=True)
     table(a.dest/'index.csv',rows)
     json_save(a.dest/'sources.json',dict(files={str(p.relative_to(DV)):digest(p) for p in sorted(links)},
