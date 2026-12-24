@@ -2,7 +2,9 @@
 
 このファイルは LIVS 独自エンジンの作業ブランチに適用する。最初に [LIVS設計資料集](docs/design/README.md)、[共通制作・検証仕様](docs/design/production-standard.md)、[Cloudセットアップ](docs/implementation/livs-native-cloud-profile.md)、[独自エンジンの合格基準](docs/implementation/livs-native-engine.md)、[3D制作標準](tools/cloud/art_workflow.md) を読む。環境や依存が変わる場合は該当する仕様と一次資料を確認し、選定理由・実行結果を記録する。
 
-- **設計資料集を起点にする。** 全体地図から対象体験を選び、その詳細仕様・全必須のモデリング／ゲーム開発画像・図面、技術の根拠、合否見本と試験を揃えてから着手する。旧資料が新方針と矛盾する場合は新しい正本を優先し、必須の不足は設計に戻す。別の Codex Cloud タスクで資料のみから再現し、実ゲームで検証するまで合格にしない。旧P0〜P7と旧Godot資料は履歴。
+**現在は制作停止中。** 2026-12-24本人指示でCloud制作・レンダー・自動進行を停止。本人の再開指示までは設計の整理と既存資料照合のみ。[停止記録](docs/design/human-liv-integration-r01/pause-summary-20261224.md)と[頭部比較試験仕様](docs/design/human-liv-integration-r01/README.md)参照。
+
+- **設計資料集を起点にする。** 最新の[共通制作・検証仕様](docs/design/production-standard.md#現行の開発工程本人決定)を優先。必要な設計・画像・比較条件→小規模実物検証→独立レビュー・修正→基礎→部位・機能→組合せ→実ゲーム。試作と本制作を区別し、必要な入力を省かず、確定資料は合格後に集約。別Codex Cloudタスクによる独立再現と実ゲーム検証まで完成としない。旧P0〜P7・旧Godot資料は履歴。
 - **起点を固定する。** 作業ブランチと完全SHA、対象原本の版を冒頭で記録。Godot/Unreal/Unityを新ランタイムに持ち込まない。旧版、main、Steam、本番セーブは明示された範囲以外で変更しない。ライセンス未確認の素材・モデル重み、私的原本、機密、ローカルキャッシュは公開GitHubに入れない。
 - **公開GitHubを制作の受け渡しに使う。** この公開リポジトリへコミットするファイルは、作業枝も含めて誰でも取得できるものとして扱う。公開権を確認できた制作資料・原画・モデル・描画・検査結果は、Codex Cloud が対象リポジトリのチェックアウトから実ファイルを読める場所へ保存する。まだ非公開の原本、権利不明の参照、個人情報・鍵・セーブ・秘密付きURLはコミットしない。公開範囲の指定は main への統合やゲームの正式採用を意味しない。
 - **ファイルは開けるところまで確認する。** 受け渡しには完全コミット SHA、リポジトリ内の相対パス、用途・版を記録する。索引の相対リンクと固定コミットからの取得を確認し、PDF・画像は読み込み、アーカイブは展開検査、Blender 原本は別プロセスで開き直す。GitHubでプレビューできない形式は、ダウンロード先と対応アプリを明記する。サブモジュール、LFS ポインタ、期限付きアーティファクト、外部リンクは、目的のファイル本体が取得できたことを確認するまで合格にしない。リンクだけで済ませず、公開可能な成果物は実ファイルを優先する。公開不可の入力が必須なら作業を止め、置き換えて合格としない。
@@ -21,11 +23,11 @@
 
 - **布・髪・柔軟物は形状・物性・実時間の物理を分離。** [livs-cloth-tailoring](.agents/skills/livs-cloth-tailoring/SKILL.md)、[livs-hair-groom-dynamics](.agents/skills/livs-hair-groom-dynamics/SKILL.md)、[livs-deformable-physics](.agents/skills/livs-deformable-physics/SKILL.md) と [技術候補/合格基準](docs/design/livs-deformable-physics-skills-r01/README.md)を該当作業で使用。Blenderのベイクをリアルタイムゲーム物理としない。毛根・型紙/縫合・物性とゲーム状態を保ち、身体/衣服/毛の接触を実際に検査。
 
-- **スキルは三層で構成する（本人決定）。** [全開発スキル体系](docs/design/livs-skill-architecture-r01/README.md)を参照。共通・担当別・専門技術を組み合わせる。既存の登録7スキルはそのまま使用し、未作成候補を利用可能と扱わない。既存Cloud作業は中断せず、同じ処理を再実行しない。
+- **スキルは三層で構成する（本人決定）。** [全開発スキル体系](docs/design/livs-skill-architecture-r01/README.md)を参照。共通・担当別・専門技術を組み合わせる。既存の登録7スキルはそのまま使用し、未作成候補を利用可能と扱わない。制作停止の指示を優先し、同じ処理を再実行しない。
 
 - **スキルの採用は実際の比較検証を条件とする（本人決定）。** [評価基準R01](docs/design/livs-skill-architecture-r01/skill-eval-standard.md) と対象の評価ケースを使い、Cloudで発見・実行・品質改善・再現性を区別し、必須条件に退行がないことを確認。未実行や資料掲載だけで正式採用としない。
 
-- **外部技術はLIVS向けに最適化する（本人決定）。** [原画再構築・独立視覚評価の候補技術](docs/design/livs-skill-architecture-r01/reconstruction-review-r01.md)。新規の [livs-reference-reconstruction](.agents/skills/livs-reference-reconstruction/SKILL.md)・[livs-visual-quality-review](.agents/skills/livs-visual-quality-review/SKILL.md) は評価候補（Cloud起動/比較を未確認）。既存の制作・評価を継続し、外部ライブラリの導入と採用は事前評価。正式採用と混同しない。
+- **外部技術はLIVS向けに最適化する（本人決定）。** [原画再構築・独立視覚評価の候補技術](docs/design/livs-skill-architecture-r01/reconstruction-review-r01.md)。新規の [livs-reference-reconstruction](.agents/skills/livs-reference-reconstruction/SKILL.md)・[livs-visual-quality-review](.agents/skills/livs-visual-quality-review/SKILL.md) は評価候補（Cloud起動/比較を未確認）。再開承認後、外部ライブラリの導入と採用は事前評価。正式採用と混同しない。
 
 - **全造形の制作方式（本人決定B）**：[ハイブリッド造形・再生成契約](docs/design/livs-skill-architecture-r01/hybrid-sculpt-workflow.md)。プロシージャルを基本に局所スカルプト・曲面制御を併用。編集前ベース/差分/原本/合成・再生成/回帰証拠を保存し、一律のパラメータ変更だけで造形品質を保証しない。
 

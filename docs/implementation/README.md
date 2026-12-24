@@ -1,6 +1,6 @@
 # LIVS｜開発計画
 
-**現行の入口：[LIVS設計資料集](../design/README.md)。** [共通制作・検証仕様](../design/production-standard.md) に従い、全体地図 → [プレイヤーのゲーム体験を決定](../design/01-experience.md) → 必要な要素の洗い出し → 一体験の詳細設計（必要画像・図・技術・試験を含む） → Codex Cloud制作 → 独自エンジン上のゲーム内検証 → 次の体験、の順で進める。[最初の実証案](../design/first-experience.md) は保留中の検証候補、未実証。先に体験を決め、必要な場合だけ採用して使う。具体的な公開版範囲と実装技術はまだ決定しない。
+**現行の入口：[LIVS設計資料集](../design/README.md)。** [現行の共通制作・検証工程](../design/production-standard.md#現行の開発工程本人決定)を優先。必要な設計・画像、小規模実物検証、段階合格、実ゲーム、確定資料集へ進む。[最初の実証案](../design/first-experience.md)は保留中の検証候補。2026-12-24本人指示で制作停止中。[頭部比較試験](../design/human-liv-integration-r01/README.md)は再開承認前の設計のみ。本制作と発売範囲・技術採用を先取りしない。
 
 新ランタイムの正本は [LIVS独自エンジン](livs-native-engine.md)。Godot・UE・Unity等のゲームエンジンは新ランタイムに採用しない。旧フェーズの技術試験は回帰用の履歴であり、新方針の合格を意味しない。既存章・HL・P番号は履歴参照のため保持する。
 
