@@ -97,7 +97,9 @@ def onset(out,views,data):
                             d.ellipse((X-r,Y-r,X+r,Y+r),outline=c,width=n)
                             d.line((A-4,B,A+4,B),fill=c,width=n)
                             d.line((A,B-4,A,B+4),fill=c,width=n)
-        if (data/'corners.csv').is_file():
+        if (data/'fixed.csv').is_file():
+            note='開眼時の目頭と材質を調整した静止原本。対応点は後縁や眉の芯で、影と表面の色は別に比較。奥行き、人物の同一性、実寸は未確定。'
+        elif (data/'corners.csv').is_file():
             note='目頭に面を加えた静止試作。対応点は同じ後縁の座標で、追加面の端は採点に含めない。奥行き、本人同一性、実寸は未確定。'
         elif revised:
             test=next(r for r in rows if r['subject']=='F01' and r['side']=='L' and r['landmark']=='browPeak')
