@@ -6,15 +6,16 @@ from attachments import *
 from groom import assert_same
 from motion import TIME
 
-def unwrap(G,eye,b):
+def unwrap(G,eye,b,i=9,interval=False):
     # A short meridian of the return. At closure only, match its adjacent slopes.
     # Endpoints and every point of the two free margins are held exactly.
     P=G.astype(float)
-    i,j=9,29
+    j=29
     W=eye['w']
     span=W[j]-W[i]
     assert span.min()>0
-    weight=(smooth(.55,1,b)*smooth(.92,.62,abs(eye['a']))*eye['upper'])[None,:,None]
+    gain=smooth(.035,.345,b) if interval else smooth(.55,1,b)
+    weight=(gain*smooth(.92,.62,abs(eye['a']))*eye['upper'])[None,:,None]
     a,c=P[i],P[j]
     u=np.arange(1,j-i)[:,None]/(j-i)
     u=.55*u+.45*(1-(1-u)**3)
@@ -25,35 +26,43 @@ def unwrap(G,eye,b):
     P[i+1:j]=lerp(P[i+1:j],new,weight)
     return P.astype('f')
 
-def augment(p,blink):
+def relaxed(G,e,b):
+    if b>=1.:
+        return unwrap(G,e,b)
+    short=unwrap(G,e,b,i=6,interval=True)
+    if b<.50:
+        return short
+    return lerp(short,unwrap(G,e,b,i=9,interval=True),smooth(.5,1,b)).astype('f')
+
+def augment(p,blink,glide=False):
     original,idx,eyes=pair(p,'mono',blink=blink)
     updated=original.copy()
     changes={}
     for ring,(side,e) in zip(idx,eyes.items()):
-        patch=unwrap(original[ring],e,blink)
+        patch=(relaxed if glide else unwrap)(original[ring],e,blink)
         updated[ring]=patch
         for k,(v,f) in layers(e,patch,anterior=True).items():
             if k in ('UpperPlate','Lift'):
                 changes[k+'.'+side]=v
     return {'H02.Surface':updated,**changes}
 
-def write(src,out,check=False):
+def write(src,out,check=False,glide=False):
     out.mkdir(exist_ok=True,parents=True)
     for p in SUBJECTS:
         filename=p+'-mono.blend'
         sc=load_source(src/filename)
         before=manifest(sc)
         selected=[]
-        for n in range(5,9):
+        for n in range(1 if glide else 5,9):
             b=n/8
-            values=augment(p,b)
+            values=augment(p,b,glide)
             k='Blink.%02d'%n
             for tag,v in values.items():
                 key=sc.objects[tag].data.shape_keys.key_blocks[k]
                 key.data.foreach_set('co',np.ascontiguousarray(v,dtype='f').ravel())
                 sc.objects[tag].data.update()
             selected.append(k)
-        sc['action_note']='Closed test. Upper return only. '+', '.join(selected)
+        sc['action_note']=('Early glide. ' if glide else 'Closed test. ')+'Upper return only. '+', '.join(selected)
         bpy.context.view_layer.update()
         assert_same(before,manifest(sc),set(values))
         if check:
@@ -95,14 +104,14 @@ def fold_trace(p,frame,side,kind,ring):
             largest_turn_deg=dec(turn.max()),total_turn_deg=dec(turn.sum())))
     return rows
 
-def trial(out):
+def trial(out,glide=False):
     out.mkdir(parents=True,exist_ok=True)
     pts=[]
     report=[]
     for p in SUBJECTS:
-        for b in (.625,.75,.875,1):
+        for b in (np.arange(1,9)/8 if glide else (.625,.75,.875,1)):
             v,ids,eyes=pair(p,'mono',blink=b)
-            fixed=augment(p,b)['H02.Surface']
+            fixed=augment(p,b,glide)['H02.Surface']
             tree,fs=build_tree(fixed,ids)
             a=contact(fixed,ids,eyes,b==1,tree,fs)
             for ix,(s,e) in zip(ids,eyes.items()):
@@ -118,6 +127,6 @@ def trial(out):
 if __name__=='__main__':
     args=sys.argv[sys.argv.index('--')+1:]
     if args[0]=='test':
-        trial(Path(args[1]))
+        trial(Path(args[1]),'glide' in args)
     else:
-        write(Path(args[0]).resolve(),Path(args[1]).resolve(),'preview' in args)
+        write(Path(args[0]).resolve(),Path(args[1]).resolve(),'preview' in args,'glide' in args)

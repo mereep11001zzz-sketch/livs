@@ -10,7 +10,7 @@ def sample(sc,t):
     dg=bpy.context.evaluated_depsgraph_get()
     return extract(sc.objects['H02.Surface'].evaluated_get(dg)),dg
 
-def check(src,dest,out,quick):
+def check(src,dest,out,quick,glide=False):
     out.mkdir(exist_ok=True,parents=True)
     raw=[]
     folds=[]
@@ -31,7 +31,8 @@ def check(src,dest,out,quick):
         bpy.data.collections['H02.L2 | reveal for dissection'].hide_viewport=False
         _,ix,eyes=pair(p,'mono')
         allowed=np.zeros(len(samples[0]),dtype=bool)
-        allowed[ix[:,10:29,1:FINE//2]]=True
+        start=7 if glide else 10
+        allowed[ix[:,start:29,1:FINE//2]]=True
         fs=chart_faces(ix)
         prev=None
         cache={}
@@ -44,7 +45,7 @@ def check(src,dest,out,quick):
             drive=classify_motion(sc,v,ix,eyes,b,y,pitch)
             err=norm(v-old)
             unchanged=np.array_equal(v[~allowed],old[~allowed])
-            assert unchanged and (b>.5 or digest(old)==sha)
+            assert unchanged and (b>(0. if glide else .5) or digest(old)==sha)
             integer=t==int(t)
             step=dec(norm(prev-v).max()) if integer and prev is not None else None
             if integer:
@@ -77,7 +78,7 @@ def check(src,dest,out,quick):
                      rim_delta_mm=dec(err[ix[:,:6]].max()),frame_step_mm=step,**cache[sha])
             if t==14:
                 for ring,s in zip(ix,SIDES):
-                    for key,G in [('focus',old),('release',v)]:
+                    for key,G in [('focus',old),('glide' if glide else 'release',v)]:
                         folds+=fold_trace(p,14,s,key,G[ring])
             raw.append(row)
             if not row['valid_contact'] or row['zero_tri'] or row['rotation_error_deg']>.001:
@@ -92,4 +93,4 @@ def check(src,dest,out,quick):
 
 if __name__=='__main__':
     args=sys.argv[sys.argv.index('--')+1:]
-    check(*map(Path,args[:3]),quick='quick' in args)
+    check(*map(Path,args[:3]),quick='quick' in args,glide='glide' in args)
