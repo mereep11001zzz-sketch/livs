@@ -111,3 +111,6 @@ P0：原画からの3D再構築、視覚品質診断、人体/個体差、運動
 ## 10:51 JST｜スキル比較R01を終了（効能比較未実施）
 [固定版報告](https://github.com/mereep11001zzz-sketch/livs/blob/c006115357c9d22b43a9f279b5b4d7dc6018a659/docs/design/livs-skill-eval-r01/README.md)を再取得。[効能結果](https://github.com/mereep11001zzz-sketch/livs/blob/c006115357c9d22b43a9f279b5b4d7dc6018a659/docs/design/livs-skill-eval-r01/logs/efficacy.json) はG1・S01とも0組（各予定2組）、空欄・未採用。12スキルの隔離環境での認識、明示本文2/2、8区画の独立パッケージ復元、G1既存測定132件照合、S01の実Blender新規非人体原本・GLB・7ビュー画素の別生成一致は確認された（blendバイト不一致）。独立性の確認担当に以前の案件が見え、別起動公式CLIはプロキシ403等で実推論未取得。暗黙選択と実品質効果/反復は試験未達。正式採用しない。
 重要な検査器の負例：[局所見逃し図](https://github.com/mereep11001zzz-sketch/livs/blob/c006115357c9d22b43a9f279b5b4d7dc6018a659/docs/design/livs-skill-eval-r01/judge/form/local/limit.png)・[原因と改良候補](https://github.com/mereep11001zzz-sketch/livs/blob/c006115357c9d22b43a9f279b5b4d7dc6018a659/docs/design/livs-skill-eval-r01/findings.md)。既定幾何検査が最大頂点移動10.419mmの局所へこみを見逃した（4面輪郭差各0画素、伏せ3面平均P95 1.47mm）。45断面/約5mm弧の探索的局所RMS最大8.066mmで発見。他の小変形では識別限界があり、一律の数値合格閾値を採用しない。正例1と既定の不良5/5、追加斜めへこみを検出した記録と、見逃した記録を保持し後からスコアを改変しない。次の比較には陰影差と局所断面の一文追加を候補に留め、旧版/変更案の独立比較が成立してから採用を判断。実ゲーム0/115。
+
+## 11:10 JST｜部位分解と直接編集
+[部位分解・編集の新設計](../human-liv-part-decomposition-r01/README.md)に対してT01/T05部位契約、T04/T06曲面統合の2候補SKILL.mdを追加（合計17候補/既存を含む）。個体差とUIは既存スキルを拡張。新候補の実Cloud起動・比較と採用は未実施。既存の品質評価やG1の合否は変更しない。
