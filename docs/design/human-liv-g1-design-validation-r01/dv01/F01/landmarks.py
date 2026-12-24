@@ -7,8 +7,9 @@ from digits import centres, yaw
 from surface import globe
 
 
-def facial(p,rest,pre_alar):
-    q = p[p[:,2]>1460]
+def facial(p,rest,pre_alar,current=None,ledger=None):
+    original_ids=np.flatnonzero(p[:,2]>1460)
+    q = p[original_ids]
     # Follow the selected eyelid vertices as the tarsus turns.
     guide = rest[p[:,2]>1460]
     x,world_y,z = q.T
@@ -16,7 +17,12 @@ def facial(p,rest,pre_alar):
     face = {}
 
     def point(name,mask,score):
-        entry = q[np.argmin(np.where(mask,score,np.inf))]
+        j = np.argmin(np.where(mask,score,np.inf))
+        i = original_ids[j]
+        entry = p[i] if current is None else current[i]
+        if ledger is not None:
+            ledger[name]=dict(vertex=int(i),pre=p[i].round(8).tolist(),
+                              post=entry.round(8).tolist(),mm=float(np.linalg.norm(entry-p[i])))
         if not np.any(mask):
             raise ValueError('No vertices for '+name)
         face[name] = np.round(entry,5).tolist()
@@ -106,11 +112,19 @@ def planned():
     return mid, changed
 
 
-def export_points(path,p,version,rest,pre_alar):
+def export_points(path,p,version,rest,pre_alar,pre_surface):
     joints,changed = planned()
     extra = centres()
     extra['fingers_A'] = {key:pose_A(np.array(points,float)).round(5).tolist()
                           for key,points in extra['fingers'].items()}
-    report = dict(id='F01',version=version,unit='mm',face=facial(p,rest,pre_alar),
+    ledger={}
+    face=facial(pre_surface,rest,pre_alar,p,ledger)
+    if len(ledger)!=39 or any(v['mm']!=0 for k,v in ledger.items()
+                               if k.startswith(('ear','nose','nostril','occiput','skull'))):
+        raise ValueError('Protected facial reference changed')
+    log=dict(mesh='Body',index_origin=0,unit='mm',points=ledger,
+             eyes='Both pupils remain on vertex 0 of their separate, fixed globe.')
+    path.with_name('support-points.json').write_text(json.dumps(log,indent=2)+'\n')
+    report = dict(id='F01',version=version,unit='mm',face=face,
                   joints=joints,joints_A=changed,extra=extra)
     path.write_text(json.dumps(report,indent=2,ensure_ascii=False)+'\n',encoding='utf-8')

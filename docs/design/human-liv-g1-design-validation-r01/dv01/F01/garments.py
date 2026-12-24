@@ -73,7 +73,7 @@ def patch(p,t,n,level,weight):
             unit(interpolate(n)),interpolate(weight[:,None]).ravel())
 
 
-def dress(p,t,n,name,weight):
+def dress(p,t,n,name,weight,transport=None):
     pattern = bra_pattern if name=='Bra' else brief_pattern
     margin,_ = pattern(*p.T)
     q,faces,direction,W = patch(p,t,n,margin,weight)
@@ -141,10 +141,26 @@ def dress(p,t,n,name,weight):
     print(name,len(coords),len(tris),'pattern openings',openings)
     tone = .198+(.24-.198)*gate(stripe,-1.91,1.86)
     tones = np.r_[tone,tone,np.full(len(coords)-2*count,.198)]
-    return coords,tris,indices,pose_A(coords,np.concatenate(weights)),tones.astype(np.float32)
+    angles=np.concatenate(weights)
+    if transport is not None:
+        transport[name]=angles
+        # R08 stores paired cloth samples. No change to the generated
+        # R07 coordinates, pose weights, loop order, material or coverage.
+        seam_ids=[np.arange(count),np.arange(count)]
+        if name=='Bra':
+            for loop in loops:
+                seam_ids.extend([loop]*4)
+        idx=np.concatenate(seam_ids)
+        n=direction[idx]
+        axial=((coords-inner[idx])*n).sum(axis=1)
+        fraction=np.clip(axial/thick[idx],0.,1.)
+        transport[name+'_binding']=(q[idx],n,fraction,edge[idx],band[idx])
+    return coords,tris,indices,pose_A(coords,angles),tones.astype(np.float32)
 
 
-def underwear(p,t):
+def underwear(p,t,transport=None):
     n = normals(p,t)
     w = diffuse_A(p,t)
-    return pose_A(p,w),{key:dress(p,t,n,key,w) for key in ('Bra','Briefs')}
+    if transport is not None:
+        transport['Body']=w
+    return pose_A(p,w),{key:dress(p,t,n,key,w,transport) for key in ('Bra','Briefs')}
