@@ -352,3 +352,6 @@
 
 ## 09:05 JST｜R03実原本のレビューを統合
 [DV01原画照合とR03独立レビュー](../human-liv-g1-design-validation-r01/README.md) をSA02・顔/四肢/衣類の設計検証に接続、原画の観測点は全て読取幅内だが男女の外観は未合格。一次構造・寸法・関節/内部の提案は外観修正と独立して検証中。SA14/15は[柔軟物技術候補](../livs-deformable-physics-skills-r01/README.md)に基づき別Codex Cloudで独立検証を起動、実物理・ゲームは未実施。正式採用・実ゲームを合格扱いしない。
+
+## 09:19 JST｜R04途中確認・柔軟物Cloudの作業再開を確認
+[原画点と顔比較](../human-liv-g1-design-validation-r01/README.md) はM01明確32/32、F01 23/24（耳垂退行）。外観未合格・別担当R04レビュー待ち。[柔軟物Cloud固定版](https://github.com/mereep11001zzz-sketch/livs/tree/0aa06858de5e70c7ca8a11c59945aca5c928b243/docs/design/livs-deformable-validation-r01) ではBlender布/毛の実試験作成コードと独立stdio検査コードを保存。実行結果・原本/画像・CPU独自動作証拠の保存は未確認。両作業とも継続中、課金・製品採用・実ゲーム合格なし。
