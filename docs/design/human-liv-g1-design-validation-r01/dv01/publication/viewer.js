@@ -42,6 +42,7 @@ function reset(local=true){
   const k=cut.region,H=model.h;
   const curves=cmp ? [...cut.curves,...cmp.curves] : cut.curves;
   if(!local || k==="head" || k==="torso" || k==="contact") extent(limits(curves));
+  else if (k==="sagittal" && !$("align").hidden) extent([98,179,1493,1575]);
   else if (k==="sagittal") extent([-108,198,H-315,H+4]);
   else if (k==="coronal") extent([-120,120,-H-4,315-H]);
   else if (k==="knee") extent([-155,155,H*.22,H*.36]);
@@ -303,14 +304,27 @@ function loop(){
   loc();overlay();
 }
 function overlay(){
-  cmp=B.book[$("compare").value]?.planes[cut.id];
+  const peer=$("compare").value, original=B.book[peer]?.planes[cut.id];
+  const has=Boolean(cut.fixed && cut.fixed.peer===peer);
+  $("align").hidden=!has;
+  if(!has)$("which").value="fixed";
+  const match=has && $("which").value==="fixed";
+  cmp=match?{...original,center:cut.center,curves:cut.fixed.curves}:original;
   $("vs").hidden=!cmp;
-  text("vs",cmp?$("compare").selectedOptions[0].text:"");
-  text("units",cmp?"局所軸を合わせて表示。中心間 "+nfmt(norm(sub(cut.center,cmp.center)),2)+
-       " mm、法線差 "+nfmt(deg(cut.normal,cmp.normal),2)+"°。":"体表の実測値。下着と内部構造は計測対象外。");
+  text("vs",cmp?$("compare").selectedOptions[0].text+(match?"・再切断":""):"");
+  if(has)text("message","選択版 X = "+nfmt(cut.center[0],3)+" mm。比較版の鼻翼点は X = "+
+         nfmt(original.center[0],3)+" mm。"+(match?"比較版も選択版と同じ位置で切り直しました。":
+         "各版の鼻翼点を通る別々の断面です。奥行きの差には切る位置の移動も含まれます。"));
+  const moved=cmp && ["center","u","v","normal"].some(k=>norm(sub(cut[k],cmp[k]))>1e-6);
+  $("units").classList.toggle("shifted",Boolean(moved));
+  text("units",!cmp?"体表の実測値。下着と内部構造は計測対象外。":moved?
+       "原点または軸が異なります。局所軸で比較。中心間 "+nfmt(norm(sub(cut.center,cmp.center)),3)+
+       " mm、法線差 "+nfmt(deg(cut.normal,cmp.normal),2)+"°。同じ位置での変化量には使えません。":
+       "同じ原点、同じ軸の断面です。寸法と座標 CSV は選択版の値です。");
   reset();
   const q=new URLSearchParams({id:$("person").value,rev:$("revision").value,frame:$("pose").value,cut:cut.id});
   if(cmp)q.set("compare",$("compare").value);
+  if(has && !match)q.set("align","moving");
   try {history.replaceState(null,"","#"+q.toString());} catch {}
 }
 function file(){
@@ -351,7 +365,8 @@ function listen(){
   $("region").onchange=()=>reload(true);$("plane").onchange=select;
   ["point","skin","adipose"].forEach(key=>$(key).onchange=showTrack);
   $("axis").onchange=()=>{describeMeasure();draw();};
-  $("compare").onchange=overlay;$("loop").onchange=loop;
+  $("compare").onchange=()=>{$("which").value="fixed";overlay();};
+  $("which").onchange=overlay;$("loop").onchange=loop;
   $("plus").onclick=()=>zoom(1.32);$("minus").onclick=()=>zoom(1/1.32);
   $("fit").onclick=()=>reset(false);$("focus").onclick=()=>reset(true);
   $("prev").onclick=()=>step(-1);$("next").onclick=()=>step(1);
@@ -388,7 +403,7 @@ async function ready(){
   const stream=new Blob([buf]).stream().pipeThrough(new DecompressionStream("gzip"));
   const raw=await new Response(stream).arrayBuffer();
   points=new Float32Array(raw);
-  if(points.length!==2*B.points)throw Error("収録点数の不一致");
+  if(points.length!==2*B.stored)throw Error("収録点数の不一致");
   if(window.crypto?.subtle){
     const check=new Uint8Array(await crypto.subtle.digest("SHA-256",raw));
     const sha=Array.from(check,x=>x.toString(16).padStart(2,"0")).join("");
@@ -401,7 +416,9 @@ async function ready(){
   $("loading").hidden=true;document.querySelector("main").hidden=false;
   listen();onresize();reload(false,args.get("cut")||"H06");
   if([...$("compare").options].some(o=>o.value===args.get("compare"))){
-    $("compare").value=args.get("compare");overlay();
+    $("compare").value=args.get("compare");
+    if(args.get("align")==="moving")$("which").value="moving";
+    overlay();
   }
   document.documentElement.dataset.ready="true";
 }

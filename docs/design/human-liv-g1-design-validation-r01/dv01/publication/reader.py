@@ -55,14 +55,19 @@ def collect(revisions):
     book = {}
     cp = {}
     nc = np0 = 0
+    # Store an unchanged ring once. Existing shots, measured plane definitions and
+    # indices stay distinct. No rounding, resampling, reordering or geometry transfer.
+    offsets = {}
 
     def register(data):
         nonlocal np0
-        at = len(raw) // 4
         assert data.dtype == np.dtype('<f4') and data.shape[1] == 2
-        raw.extend(data.tobytes(order='C'))
+        segment = data.tobytes(order='C')
+        if segment not in offsets:
+            offsets[segment] = len(raw) // 4
+            raw.extend(segment)
         np0 += len(data)
-        return [at, len(data)]
+        return [offsets[segment], len(data)]
 
     for pid in ('M01', 'F01'):
         for rev in revisions:
@@ -150,7 +155,28 @@ def collect(revisions):
                 book[pid + rev + str(frame)] = dict(planes=planes, h=1800 if pid == 'M01' else 1700,
                                                    pic=front(root, frame), sha=dim['study_sha256'],
                                                    geom=index['body_geometry_sha256'])
-    package = dict(editions=revisions, book=book, cp=cp, count=nc, points=np0,
+    if {'r06','r07'}.issubset(revisions):
+        src=DV/'qa/fixed-ala'
+        detail=load(src/'meta.json')
+        assert sha(src/'curves.npz')==detail['curves_sha256']
+        assert sha(DV/'qa/section-delta-r06-r07.json')==detail['independent_table_sha256']
+        assert detail['person']=='F01' and detail['frame']==1 and len(detail['figures'])==4
+        with np.load(src/'curves.npz',allow_pickle=False) as archive:
+            for g in detail['figures']:
+                a,b=g['fixed_by'],g['model']
+                fixed=book['F01'+a+'1']
+                other='F01'+b+'1'
+                assert fixed['sha']==detail['hashes'][a] and book[other]['sha']==detail['hashes'][b]
+                origin=fixed['planes'][g['id']]
+                assert origin['center']==g['center'] and origin['normal']==[1,0,0]
+                extra=[]
+                for r in g['curves']:
+                    xy=archive[r['key']]
+                    assert len(xy)==r['n'] and np.isfinite(xy).all()
+                    measures=[*np.ptp(xy.astype(float),axis=0),r['perimeter']]
+                    extra.append(dict(pos=register(xy),d=measures))
+                origin['fixed']=dict(peer=other,curves=extra)
+    package = dict(editions=revisions, book=book, cp=cp, count=nc, points=np0, stored=len(raw)//8,
                    digest=hashlib.sha256(raw).hexdigest())
     return package, raw
 
@@ -167,12 +193,12 @@ def assemble(out, revs):
     out.parent.mkdir(exist_ok=True, parents=True)
     out.write_text(html, encoding='utf-8')
     print(out.name, out.stat().st_size, 'bytes', book['count'], 'body loops,',
-          book['points'], 'points incl. eyes, raw SHA-256', book['digest'])
+          book['points'], 'points incl. eyes and matched recuts, raw SHA-256', book['digest'])
 
 
 if __name__ == '__main__':
     ap = argparse.ArgumentParser()
     ap.add_argument('output', type=Path)
-    ap.add_argument('--revisions', nargs='+', default=['r01', 'r02', 'r03', 'r04'])
+    ap.add_argument('--revisions', nargs='+', default=[f'r{i:02d}' for i in range(1,8)])
     a = ap.parse_args()
     assemble(a.output, a.revisions)

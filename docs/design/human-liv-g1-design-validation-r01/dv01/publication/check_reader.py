@@ -36,7 +36,7 @@ def check(f, cache):
         page.select_option('#axis','0')
         assert '線の長さ' in page.locator('#chordValue').text_content()
         assert '同じ輪郭に入る高さ' in page.locator('#bridge').text_content()
-        if latest in ('r04', 'r05', 'r06'):
+        if int(latest[1:])>=4:
             assert '上腕' in page.locator('#warning').text_content()
             assert '337.57' in page.locator('#chordValue').text_content()
         page.screenshot(path=str(cache / 'bridge.png'), full_page=True)
@@ -62,7 +62,33 @@ def check(f, cache):
         page.select_option('#point','0')
         page.screenshot(path=str(cache / 'arm.png'), full_page=True)
         page.select_option('#region', 'sagittal')
+        fixed_count=0
+        if page.evaluate('B.editions.includes("r06") && B.editions.includes("r07")'):
+            for edition,peer in [('r07','r06'),('r06','r07')]:
+                page.select_option('#revision',edition)
+                for side in ['R','L']:
+                    page.select_option('#plane','S_ala_'+side)
+                    page.select_option('#compare','F01'+peer+'1')
+                    assert page.locator('#align').is_visible()
+                    assert page.locator('#which').input_value()=='fixed'
+                    assert '再切断' in page.locator('#vs').text_content()
+                    assert '同じ原点' in page.locator('#units').text_content()
+                    assert page.evaluate('cmp.curves === cut.fixed.curves && cmp.center === cut.center')
+                    keep = page.locator('#loop').input_value()
+                    if side=='R' and edition=='r07':
+                        page.screenshot(path=str(cache / 'recut.png'),full_page=True)
+                    page.select_option('#which','moving')
+                    assert '別々の断面' in page.locator('#message').text_content()
+                    assert 'align=moving' in page.url
+                    assert '変化量には使えません' in page.locator('#units').text_content()
+                    assert page.evaluate('cmp.curves !== cut.fixed.curves && Math.abs(cmp.center[0]-cut.center[0])>.8')
+                    assert page.locator('#loop').input_value()==keep
+                    page.select_option('#which','fixed')
+                    assert 'align=' not in page.url
+                    fixed_count+=1
+            page.select_option('#revision',latest)
         page.select_option('#plane', 'S_eye_R')
+        assert page.locator('#align').is_hidden()
         page.select_option('#compare', 'F01r011')
         page.screenshot(path=str(cache / 'eye.png'), full_page=True)
         assert page.locator('#eye').is_visible()
@@ -119,14 +145,16 @@ def check(f, cache):
         assert page.locator('#plane').input_value() == 'F_index_R_1'
         assert page.locator('#person').input_value() == 'F01'
         totals = page.evaluate("""() => {
-            let n=0, m=0, pointsUsed=0, maxError=0;
+            let n=0, m=0, recuts=0, pointsUsed=0, maxError=0;
             for(let entry of Object.values(B.book)) {
               for(let p of Object.values(entry.planes)) {
                 n++;
-                for(let r of p.curves) {
+                m+=p.curves.length;
+                if(p.fixed)recuts++;
+                for(let r of [...p.curves,...(p.fixed?.curves||[])]) {
                   const xy=arr(r.pos);
                   if(!xy.length) throw Error(p.id);
-                  m++;pointsUsed+=xy.length/2;
+                  pointsUsed+=xy.length/2;
                   let sum=0, prev=xy.length-2;
                   for(let i=0;i<xy.length;i+=2){
                     sum+=Math.hypot(xy[i]-xy[prev],xy[i+1]-xy[prev+1]);prev=i;
@@ -136,15 +164,17 @@ def check(f, cache):
                 for(let v of p.eye||[]){pointsUsed+=arr(v).length/2;}
               }
             }
-            return {editions:B.editions, planes:n,bodyCurves:m,points:pointsUsed,expected:B.points,
-                    maxPerimeterDiffMm:maxError,sha256:B.digest};
+            return {editions:B.editions, planes:n,bodyCurves:m,recuts,points:pointsUsed,expected:B.points,
+                    stored:B.stored,maxPerimeterDiffMm:maxError,sha256:B.digest};
         }""")
         assert totals['points'] == totals['expected']
+        assert totals['recuts'] == fixed_count
         assert totals['maxPerimeterDiffMm'] < 0.02, totals
         assert not remote and not errors, (remote, errors)
         totals.update(csv_points=n, mobile_overflow_px=over, restored=saved.split('#')[-1], browser=browser.version,
                       checks=['internal intersection', 'arm and trunk', 'foot chord', 'skin and SAT',
-                              'eye section', 'ruler', 'compare poses', 'downloaded XYZ', 'hash restore'],
+                              'eye section', 'ruler', 'compare poses', 'downloaded XYZ', 'hash restore']
+                             +(['same X and tracked ala on both sides in both directions'] if fixed_count else []),
                       delivery='Chromium offline set_content from the exact HTML. Direct file navigation not tested.',
                       remote_requests=len(remote),js_errors=len(errors))
         browser.close()

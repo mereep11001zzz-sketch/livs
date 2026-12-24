@@ -25,6 +25,11 @@
 <section id="board" aria-label="計測した断面">
 <div class="title"><div><h2 id="name"></h2><p id="note"></p></div>
 <label>輪郭を重ねる<select id="compare"></select></label></div>
+<div id="align" hidden>
+<label>鼻翼の測定位置<select id="which">
+<option value="fixed">同じ X で両稿を切る</option>
+<option value="moving">各版の鼻翼点を追う</option></select></label>
+<p id="message" aria-live="polite"></p></div>
 <div class="view">
 <canvas id="chart" tabindex="0" aria-label="断面。矢印で移動、プラスとマイナスで拡大縮小、0で局所表示。"></canvas>
 <div id="locator"><canvas id="actor" width="360" height="520"></canvas><small>正面への投影</small></div>
@@ -70,6 +75,8 @@
 <p>右が +U、上が +V。基底の数値は世界の X・Y・Z 順です。+X は本人の右、+Y は前、+Z は上です。正面図には同じ面の交線を重ねました。腕・脚・指の斜め断面は、関節の提案位置に対して定めています。画面の右が常に本人の右とは限りません。</p>
 <h3>重ね合わせと位置の差</h3>
 <p>同じ ID がある版・姿勢を、原点と局所軸が一致するように重ねます。輪郭を拡縮しません。面が体とともに移動すれば、同じ ID でも通る位置が変わります。図の下に二つの面の中心間距離と法線の角度を示します。差をすべて形状の変化と解釈することはできません。</p>
+<h3>同じ位置で比べる</h3>
+<p>F01 の立位で第6・7稿の S_ala_R または S_ala_L を重ねると、選択した版の X で両原本を切った図が出ます。比較する側の線は橙の破線です。「各版の鼻翼点を追う」では切断面も移動します。2本の差は変位量には使えません。数値と CSV は常に選択した版の原断面です。</p>
 <h3>全体と局所</h3>
 <p>「全輪郭」で離れた腕や脚も表示。「局所」で選択した輪郭か関心領域に戻ります。ドラッグで移動、ホイールまたは＋・−で拡大縮小できます。「２点間を測る」を押してから図上で２点を選ぶと、断面内の直線距離が出ます。測定は画面精度に依存し、輪郭上には自動吸着しません。Esc で解除します。</p>
 <h3>内部の配置案</h3>
