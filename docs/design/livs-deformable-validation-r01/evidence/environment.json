@@ -1,0 +1,66 @@
+{
+  "platform": "Linux x86_64",
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "cpus_in_affinity": 5,
+  "cpu_max": "400000 100000",
+  "ram_proc": "MemTotal:       18440076 kB",
+  "ram_cgroup_bytes": "17179869184",
+  "nvidia_smi": false,
+  "gpu_devices": [],
+  "cpp": "g++ (Debian 14.2.0-19) 14.2.0",
+  "cplusplus": "201703",
+  "python": "3.12.14",
+  "packages": {
+    "numpy": "2.3.5",
+    "Pillow": "13.0.0",
+    "scipy": "1.17.0"
+  },
+  "ffmpeg": "ffmpeg version 7.1.5-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers",
+  "blender": {
+    "version": "4.3.2",
+    "python": "3.13.5",
+    "cycles": [
+      "CPU"
+    ],
+    "hair_curves": true,
+    "curve_dynamics_flag": false,
+    "particle_hair_dynamics": true,
+    "cloth_fields": [
+      "vertex_group_mass",
+      "pin_stiffness",
+      "tension_stiffness",
+      "tension_stiffness_max",
+      "compression_stiffness",
+      "compression_stiffness_max",
+      "shear_stiffness",
+      "shear_stiffness_max",
+      "sewing_force_max",
+      "vertex_group_structural_stiffness",
+      "vertex_group_shear_stiffness",
+      "bending_stiffness",
+      "bending_stiffness_max",
+      "use_sewing_springs",
+      "internal_tension_stiffness",
+      "internal_tension_stiffness_max",
+      "internal_compression_stiffness",
+      "internal_compression_stiffness_max"
+    ],
+    "self_collision": true
+  },
+  "mcp_server": {
+    "name": "livs-blender",
+    "version": "0.2.0"
+  },
+  "mcp_tools": [
+    "model_blockout",
+    "define_bones",
+    "bind_rig",
+    "shade_pbr",
+    "inspect_rig",
+    "export_glb",
+    "inspect_approved",
+    "geometry_fence_v1",
+    "check_fence_v1",
+    "export_fence_v1"
+  ]
+}
