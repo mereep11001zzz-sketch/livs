@@ -50,7 +50,7 @@ def cable(name, material, n, radius):
     return update
 
 
-def photograph(folder, key, dest, log, test=False):
+def photograph(folder, key, dest, log, test=False, match=False):
     b.ops.wm.read_factory_settings(use_empty=True)
     row=TRIALS[key]
     s=b.context.scene
@@ -63,10 +63,10 @@ def photograph(folder, key, dest, log, test=False):
     hair=row['kind']=='hair'
     if hair:
         target,d,width=(.002,0,.325),(.15,-1,.24),.735
-        if key in TESTS:target,width=(.038,0,.325),1.015
+        if match or key in TESTS:target,width=(.038,0,.325),1.015
     else:
         target,d,width=(0,-.08,.254),(1,-.68,.64),.668
-        if key in TESTS:target,width=(0,-.12,.254),.707
+        if match or key in TESTS:target,width=(0,-.12,.254),.707
     lighting(s,target,576,18)
     camera(s,target,d,width)
     rock=mat('Contact surface',ROCK)
@@ -88,7 +88,7 @@ def photograph(folder, key, dest, log, test=False):
         cloth=geo('Solver faces',[v[:3] for v in frames[0]],faces,mat('Weave',AQUA))
         for p in cloth.data.polygons:p.use_smooth=True
         rail=cable('Kinematic row',mat('Anchors',CORAL),nx,.0025)
-    indices=[48] if test else (range(61) if key in SERIES else [23,35,44,49,60])
+    indices=[48] if test else (range(61) if key in SERIES and not match else [23,35,44,49,60])
     for j in indices:
         state=frames[j*2]
         record=logs[j*2]
@@ -102,19 +102,20 @@ def photograph(folder, key, dest, log, test=False):
             cloth.data.update()
             rail(state[:nx])
         b.context.view_layer.update()
-        shot(s,dest/key/f'{j+1:03d}.png',key,j+1,'solver',log,stamps[j*2])
+        name=row["kind"]+"_match" if match else key
+        shot(s,dest/name/f'{j+1:03d}.png',name,j+1,'solver',log,stamps[j*2])
 
 
 def main():
     mode,inputs,output,*cases=sys.argv[sys.argv.index('--')+1:]
-    assert mode in ('native','testcpu')
+    assert mode in ('native','testcpu','match')
     folder=P(inputs).resolve()
     dest=P(output).resolve()
     dest.mkdir(exist_ok=True,parents=True)
     with (dest/(mode+'.jsonl')).open('a') as fp:
-        for key in cases or SERIES+TESTS:
+        for key in cases or (['cloth_base','hair_base'] if mode=='match' else SERIES+TESTS):
             if key not in SERIES+TESTS: raise ValueError(key)
-            photograph(folder,key,dest,fp,mode=='testcpu')
+            photograph(folder,key,dest,fp,mode=='testcpu',mode=='match')
 
 
 if __name__=='__main__':main()
