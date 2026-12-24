@@ -79,11 +79,15 @@ def face(e,x,z):
     d+=2.1*g(lat,z,52,-10,12,10)
     d-=1.35*g(lat,z,58,10,10,17)
     d-=hollow*g(lat,z,31,0,18,12)
-    d+=1.6*g(lat,z,0,14,13.5,9)
+    d+=2.15*g(lat,z,0,14,13.5,9)
+    d+=1.65*g(lat,z,24,12,20,5.1)+1.15*g(lat,z,11,9,6,7.5)
+    d-=1.35*g(lat,z,37,6,18,7)+.74*g(lat,z,21,-3,6.8,6)
+    d+=1.30*g(lat,z,31,-15,17,8)+1.15*g(lat,z,43,-13,15,6)
     d-=furrow*g(lat,z,6+0.018*(z-16)**2,17,1.45,5.6)
     d+=g(lat,z,0,-18,width+0.003*(z+6)**2,24)*(nose+8.8-0.22*(z+17))
     d+=7.6*g(lat,z,0,-35,10,8)+4*g(lat,z,11,-39,5.8,6.0)
     d+=1.9*g(lat,z,17,-21,9,21)
+    d+=1.36*g(lat,z,0,-3,6.8,10)-1.1*g(lat,z,8.2,-10,3.6,10)
     return d
 
 def loop(e,n,blink=0.,pitch=0.):
@@ -112,7 +116,10 @@ def loop(e,n,blink=0.,pitch=0.):
     look=e['radius']*np.sin(np.deg2rad(pitch))*extent
     zu+=look*0.59
     zl+=look*0.29
-    seam=0.22*zu+0.78*zl-1.06*extent
+    zl+=.76*np.exp(-((a+.65)/.21)**2)*extent - .56*np.exp(-((a-.29)/.45)**2)*extent
+    zu-=.63*extent*np.exp(-((a+.79)/.12)**2)
+    target=.22*e['top']+.78*e['low']-1.28+.35*look
+    seam=lerp(target,np.where(a<0,med,lat),smooth(0,1,j))
     zopen=np.where(top,zu,zl)
     z=lerp(zopen,seam,blink)
     z=np.where(blink==1,seam,z)
@@ -148,7 +155,7 @@ def skin(e,n=FINE,blink=0.,pitch=0.):
     initial=dc+np.sqrt(safe)
     def plane(X,Z):
         # Posterior orbital roll-off, lateral corner set back from medial.
-        return dc+R+T - (0.69*(X-cx)**2+0.87*(Z-cz)**2)/(2*R) - 1.25*smooth(.3,1,a) + (0.65+q(20))*epi
+        return dc+R+T - (0.69*(X-cx)**2+0.87*(Z-cz)**2)/(2*R) - 2.38*smooth(.33,1,a) + (0.35+q(20))*epi - .46*smooth(.76,1,-a)
     lip=plane(x,z)
     wlist=[]
     dlist=[]
@@ -156,21 +163,21 @@ def skin(e,n=FINE,blink=0.,pitch=0.):
         wlist.append(w+0*a)
         dlist.append(lerp(initial,lip,f))
     valley=person['foldDeep']+q(22)
-    roll=person['lowerRoll']+q(21)
+    roll=(person['lowerRoll']+q(21))*(.60+.40*np.exp(-((a-.15)/.54)**2))
     for k in range(1,11):
         u0=k/10
         w=lerp(.25,width,u0)
         wlist.append(w)
-        upper=.32*np.sin(u0*np.pi)-valley*smooth(.5,1,u0)
+        upper=(.32+.11*a)*np.sin(u0*np.pi)-valley*smooth(.5,1,u0)
         lower=roll*.55*np.sin(u0*1.85)
         dlist.append(plane(x+nx*w,z+nz*w)+strength*np.where(top,upper,lower))
     # A continuous buried sulcus. The outer return doubles back over the inner lamina.
     for k in range(1,15):
         v=k/14
         step=1.85*v
-        w=width+step-c*(width+1.70)*smooth(.21,.93,v)
+        w=width+step-c*(width+1.37)*smooth(.21,.86,v)
         wlist.append(w)
-        rise=lerp(-valley,e['fat']+.56*c,smooth(.02,.83,v))
+        rise=lerp(-valley,e['fat']+.56*c,lerp(smooth(.02,.85,v),smooth(-.025,1.14,v),c))
         lower=roll*.55*np.sin(1.85+v*1.35)
         dlist.append(plane(x+nx*w,z+nz*w)+strength*np.where(top,rise,lower))
     end=wlist[-1]
@@ -186,7 +193,7 @@ def skin(e,n=FINE,blink=0.,pitch=0.):
         wlist.append(w)
         fall=.45+(.55*np.exp(-(k/4.8)**2))
         rise=(e['fat']+.56*c)*fall+q(1)*smooth(0,4,k)
-        lower=roll*(.55*np.sin(3.20)*np.exp(-k)-.68*np.exp(-((k-2.8)/2.0)**2))
+        lower=roll*(.55*np.sin(3.20)*np.exp(-k)-.42*np.exp(-((k-2.55-a*.4)/1.75)**2))
         hood=plane(x+nx*w,z+nz*w)+strength*np.where(top,rise,lower)
         dlist.append(hood)
         weights.append(smooth(.02,.80,v))
@@ -198,7 +205,7 @@ def skin(e,n=FINE,blink=0.,pitch=0.):
     X=lerp(x+nx*out,xt+(half/2-xt)*.23*(1-v),h)
     Z=lerp(z+nz*out,zt*(1-.23*(1-v)),h)
     X[-1],Z[-1]=xt,zt
-    blend=smooth(0.4,11.8,w-end)
+    blend=smooth(0.35,10.5+1.2*a,w-end)
     D=lerp(np.array(dlist),face(e,X,Z),blend)
     # A protective orbital substrate, smoothly under the softer face transition.
     r2=(X-cx)**2+(Z-cz)**2
