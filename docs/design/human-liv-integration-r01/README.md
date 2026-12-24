@@ -379,3 +379,6 @@
 
 ## 11:01 JST｜ヒトリヴの造形レビューを最優先
 [R07の実画像レビュー](../human-liv-g1-design-validation-r01/visual-review-r07-next.md)。男女の外観を未合格とし、原画に接近するため顔・身体の中間スケール曲面を優先、手足/局所・材質を別試験。店舗/ブランドなどの既決記録は保存し他章の詳細設計を保留。実ゲーム未合格。
+
+## 13:36 JST｜G1 R09・全設計要件の証拠の現在位置
+[G1作業枝固定のEVIDENCE](https://github.com/mereep11001zzz-sketch/livs/blob/48a924a9b28ac8743d7fcf18b0c25888c22bad04/docs/design/human-liv-g1-design-validation-r01/dv01/EVIDENCE.md) を確認。統合18・図版18・断面10・投影9・補完8・局所15の計78行を証拠/不足に対応。全18項目の合格ではない。器官は[専用配置点差分](../human-liv-part-decomposition-r01/i01-internal-organ-variation-r01/README.md)で12/41構造、26配置点のみ。H02独立枝 cfe8625000f4226d53215689b668a33cb95d8219 は[SHA256一覧](https://github.com/mereep11001zzz-sketch/livs/blob/cfe8625000f4226d53215689b668a33cb95d8219/docs/design/livs-h02-eyelid-validation-r01/SHA256SUMS)869行を保存（一覧件数確認、まだ独立再生成結果を確認していない）。人体外観・生理・全身動作・実物衣服・実ゲームは未合格。D19[動的服フィット](../human-liv-cloth-quant-r02/dynamic-fit-r01/README.md)は人工16/16、実人体未実施。
