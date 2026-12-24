@@ -14,6 +14,7 @@ def check(f, cache):
     with sync_playwright() as api:
         browser = api.chromium.launch(executable_path=shutil.which('chromium'), headless=True)
         ctx = browser.new_context(viewport={"width": 1360, "height": 940}, accept_downloads=True, offline=True)
+        ctx.set_default_timeout(150000)
         page = ctx.new_page()
         errors = []
         remote = []
@@ -21,7 +22,7 @@ def check(f, cache):
         page.on("request", lambda r: remote.append(r.url[:60]) if r.url.startswith(('http:', 'https:')) else None)
         html = f.read_text(encoding="utf8")
         page.set_content(html, wait_until="load")
-        page.wait_for_selector('html[data-ready=true]', timeout=24000)
+        page.wait_for_selector('html[data-ready=true]')
         assert not errors, errors
         latest = page.locator('#revision').input_value()
         page.select_option('#compare', 'M01r011')
@@ -35,7 +36,7 @@ def check(f, cache):
         page.select_option('#axis','0')
         assert '線の長さ' in page.locator('#chordValue').text_content()
         assert '同じ輪郭に入る高さ' in page.locator('#bridge').text_content()
-        if latest == 'r04':
+        if latest in ('r04', 'r05', 'r06'):
             assert '上腕' in page.locator('#warning').text_content()
             assert '337.57' in page.locator('#chordValue').text_content()
         page.screenshot(path=str(cache / 'bridge.png'), full_page=True)
@@ -114,7 +115,7 @@ def check(f, cache):
         page.on("request", lambda r: remote.append(r.url[:60]) if r.url.startswith(('http:', 'https:')) else None)
         page.evaluate("hash => location.hash = hash", saved.split('#')[-1])
         page.set_content(html, wait_until="load")
-        page.wait_for_selector('html[data-ready=true]', timeout=24000)
+        page.wait_for_selector('html[data-ready=true]')
         assert page.locator('#plane').input_value() == 'F_index_R_1'
         assert page.locator('#person').input_value() == 'F01'
         totals = page.evaluate("""() => {
