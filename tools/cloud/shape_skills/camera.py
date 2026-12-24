@@ -5,6 +5,10 @@ import subprocess
 import sys
 import tempfile
 
+if __name__ == '__main__':
+    sys.dont_write_bytecode = True
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+
 import numpy as np
 
 from geometry import CAM, HERE, LIMIT, camera_frame, canon, digest, require, save_arrays, save_json
@@ -75,7 +79,7 @@ def scene_for(obj):
     sc.render.resolution_x=sc.render.resolution_y=CAM['rgb_pixels']
     sc.render.resolution_percentage=100
     sc.render.use_persistent_data=True
-    sc.view_settings.view_transform='Standard'
+    sc.view_settings.view_transform='AgX'
     sc.world=bpy.data.worlds.new('Grey')
     sc.world.color=(CAM['world'],)*3
     mesh=bpy.data.meshes.new('Surface')
