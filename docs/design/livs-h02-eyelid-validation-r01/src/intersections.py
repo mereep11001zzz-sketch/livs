@@ -52,6 +52,9 @@ def main(src,out,groom=False,spot=False):
         rec=json.loads(sc['input'])
         animated=sc['motion']
         _,ids,eyes=pair(p,rec)
+        if filename.stem==p+'-taper':
+            assert rec=='partial' and 'hood_profile' in sc
+            rec='taper'
         coll=bpy.data.collections['H02.L2 | reveal for dissection']
         coll.hide_viewport=False
         times=sorted(set([f for f,*_ in path(p)] + [i/2 for i in range(2,193)])) if animated else [1]

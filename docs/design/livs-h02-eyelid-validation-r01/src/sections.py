@@ -50,6 +50,7 @@ def cut(pts,fs,axis,plane):
 def read(sc,folder,rows,report):
     person=sc['subject']
     recipe=json.loads(sc['input'])
+    tag_case='taper' if Path(bpy.data.filepath).stem==person+'-taper' else recipe
     bpy.data.collections['H02.L2 | reveal for dissection'].hide_viewport=False
     _,ids,eyes=pair(person,recipe)
     times=[1,12,14,37,63] if sc['motion'] else [1]
@@ -91,7 +92,7 @@ def read(sc,folder,rows,report):
                     origin=0 if tag=='Lateral' else 56
                     base_dist=dec(norm(v[:8].mean(0)-g[2,dock]))
                     tip_dist=dec(norm(v[-8:].mean(0)-components['Orbit'][0][origin]))
-                rows.append(dict(subject=person,case=recipe,frame=frame,side=side,proxy=tag,
+                rows.append(dict(subject=person,case=tag_case,frame=frame,side=side,proxy=tag,
                                  min_gap_mm=dec(gap),globe_radial_error_mm=dec(globe_error),
                                  skin_pairs=overlap,self_pairs=pairs,volume_mm3=volume,
                                  depth_min_mm=tmin,depth_max_mm=tmax,rim_anchor_err_mm=base_dist,
@@ -99,7 +100,7 @@ def read(sc,folder,rows,report):
             n=len(ix[0])
             for sector,indices in [('upper',np.arange(n//12,n//2-n//12+1)),('lower',np.arange(n//12,n//2-n//12+1)*-1)]:
                 thickness=norm(g[LIP,indices]-g[0,indices])
-                report.append(dict(subject=person,case=recipe,frame=frame,side=side,lid=sector,stations=len(indices),
+                report.append(dict(subject=person,case=tag_case,frame=frame,side=side,lid=sector,stations=len(indices),
                                    lip_min=dec(thickness.min()),lip_max=dec(thickness.max()),lip_median=dec(np.median(thickness)),
                                    posterior_globe_gap=dec((norm(g[0,indices]-ctr)-eye['radius']).max())))
         planes={'horizontal':(2,0.001)}
@@ -112,7 +113,7 @@ def read(sc,folder,rows,report):
             records[f'{frame}/{label}']=dict(axis=ax,plane_mm=dec(value),segments=subset)
         print('SECTIONS',person,recipe,frame,len(planes),flush=True)
     raw=json.dumps(records,separators=(',',':'),allow_nan=False).encode()
-    (folder/(person+'-'+recipe+'.json.gz')).write_bytes(gzip.compress(raw,compresslevel=6,mtime=0))
+    (folder/(person+'-'+tag_case+'.json.gz')).write_bytes(gzip.compress(raw,compresslevel=6,mtime=0))
 
 if __name__=='__main__':
     src,out=map(Path,sys.argv[sys.argv.index('--')+1:])
