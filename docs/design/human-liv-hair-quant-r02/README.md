@@ -33,3 +33,6 @@
 
 ## 08:52–08:57 JST｜髪の造形・物理専門スキルとOSS
 [共通柔軟物基準](../livs-deformable-physics-skills-r01/README.md)・[Humanoitソース調査](../livs-deformable-physics-skills-r01/humanoit-source-review.md)。ガイド曲線の物理、頭/身体/布との接触、毛根ID、曲率・ねじれ、成長/カット/施術、LOD/保存の動的検査を追加した。実物・実ゲームは未合格。
+
+## 14:22 JST｜D25 色編集範囲（本人B）
+生来色と異なる施術状態を分け、部位・毛束・根元から毛先への弧長区間に色や施術を自由に指定する。自然色は処理で上書きしない。既存区間フィクスチャ15/15は単一人工毛の基本動作の証拠であり、多毛/複数部位やグラデーションの描画証拠ではない。[D25とS01/G01](../human-liv-part-decomposition-r01/s01-g01-surface-variation-r01/README.md)に比較・根対応・非選択区間・重なり・成長/カット・保存を追加。物性・色境界・UI・ゲーム未合格。
