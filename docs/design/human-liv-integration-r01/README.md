@@ -355,3 +355,6 @@
 
 ## 09:19 JST｜R04途中確認・柔軟物Cloudの作業再開を確認
 [原画点と顔比較](../human-liv-g1-design-validation-r01/README.md) はM01明確32/32、F01 23/24（耳垂退行）。外観未合格・別担当R04レビュー待ち。[柔軟物Cloud固定版](https://github.com/mereep11001zzz-sketch/livs/tree/0aa06858de5e70c7ca8a11c59945aca5c928b243/docs/design/livs-deformable-validation-r01) ではBlender布/毛の実試験作成コードと独立stdio検査コードを保存。実行結果・原本/画像・CPU独自動作証拠の保存は未確認。両作業とも継続中、課金・製品採用・実ゲーム合格なし。
+
+## 09:34 JST｜R05と柔軟物の途中確認
+[成人R05顔](../human-liv-g1-design-validation-r01/README.md) 明確M32/32・F24/24、女性耳垂退行修正、外観未合格/別担当R05レビュー待ち。[布髪の独立Cloud試験](../livs-deformable-physics-skills-r01/README.md) はBlender11ケースの再読込/再生成軌跡一致、独自C++39試行・同一開始の入力変更10件、保存/再実行4/4。性能・接触の不良条件が残る。実ゲーム0/115、両Cloud作業継続中。
