@@ -111,6 +111,12 @@ def check_archive():
     for row in checked('data/tone/fixed.csv',2):
         assert float(row['maximum_fixed_rgb'])==0 and int(row['fixed_colors'])==5093
     assert table(ROOT/'data/tone/registration.csv')==table(ROOT/'data/edge/registration.csv')
+    assert count['.blend']==40
+    assert checked('action/registration.csv',36)==table(ROOT/'data/focus/registration.csv')
+    for row in checked('action/fixed.csv',2):
+        assert int(row['eye_states'])==430 and int(row['fcurves'])==272
+        assert float(row['fixed_max'])==0 and int(row['fixed_colors'])==4543
+        assert int(row['changed_colors'])==45568 and float(row['gaze_error'])<=.001
     axes={(r['subject'],r['case']):(r['mesh'],r['rig']) for r in checked('data/axes/targets.csv')}
     views=checked('data/axes/renders.csv',192)
     assert len({r['image'] for r in views})==192 and len({r['rgb_sha256'] for r in views})==190
@@ -158,7 +164,9 @@ def replay(out):
     assert (out/'read/details.csv').read_bytes()==(out/'fresh/details.csv').read_bytes()
     assert table(out/'read/tone/fixed.csv')==table(out/'fresh/tone/fixed.csv')
     tone_match(out/'fresh/tone',out)
-    print('REBUILD 26 core and 10 static Blender contracts, matched controls, exposure comparisons',len(stats)+2)
+    for name in ('registration.csv','fixed.csv','links.csv'):
+        assert (out/'fresh/action'/name).read_bytes()==(out/'read/action'/name).read_bytes()
+    print('REBUILD 26 core, 10 static and 2 animated palette contracts, matched controls, exposure comparisons',len(stats)+2)
     assert all(r['pixels_changed']==0 for r in stats),'Pixel mismatch. Inspect pixels.csv before interpreting.'
 
 if __name__=='__main__':

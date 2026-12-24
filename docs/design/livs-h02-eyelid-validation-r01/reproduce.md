@@ -64,6 +64,8 @@ blender -b --factory-startup --disable-autoexec --threads 4 --python-exit-code 1
 |瞬き中の皮膚の戻り|[閉眼時の解放](src/release.py)、[時間検査](src/release_check.py)、[谷の測定](src/interval.py)|[終盤の2件](release/)、[早い解放の2件](glide/)、[閉眼条件](release.md)、[途中条件](interval.md)|
 |開眼時の目頭と頬|[追加面](src/corner.py)、[端の丸み](src/edge.py)|[条件](corner.md)、[初回2件](corner/)、[形を変えた2件](edge/)|
 |材質だけを調整|[ノード・点色](src/tone.py)、[補正前後の測定](src/appearance.py)|[条件](tone.md)、[静止2件](tone/)、[局所の比較](media/tone-regions.png)|
+|仕上げた動作の材質|[共通の材質と動作照合](src/action.py)、[撮影と時系列](src/action_proof.py)|[原本2件](action/)、[比較と失敗](action.md)、[860眼時点](action/links.csv)|
+|全面被覆の途中|[一回の開閉](src/blink_movie.py)、[測定下端](src/window.py)|[無音動画](blink/H02-blink.mp4)、[16時刻](blink/overview.png)、[下端と1/8コマの影響](blink/bounds.png)|
 |編集・軽量表示|[入力と保存](src/edit.py)、[面の距離](src/lod.py)、[比較撮影](src/preview.py)|[変更履歴](data/edits/)、[画像差](data/preview/pixels.csv)|
 
 入力を変える場合は複製した作業先で [study.json](inputs/study.json) の `recipes` を編集し、対象だけを再生成する。例として `wide` ではE14からE16に1.25、1.35、1.25を加え、`one` ではL側だけに変更を与えた。眼角を含む複合は `mix`。E13だけは絶対の被覆量。試験範囲の外や成立しない組合せを自動で丸めない。変更した入力は固定版のSHA検査で失敗するため、同一版の再生検査と新しい試作は分ける。
@@ -77,6 +79,7 @@ Cyclesの乱数は34791、個体の基準はM01＝210499、F01＝178319。正面
 ## 初回の失敗と実測した回復
 
 - [初期閉眼での交差](logs/early-contact-failure.log)、[上向き時の局所交差](logs/early-motion.log)、[内部支持](logs/layers-before.csv)、[眉の浮き](logs/brow-gap.csv)、[境界色](logs/targets-before.csv)は修正前のまま残した。[過程の画像](stages/)は当時の見本。[灰色の初稿](stages/primary/)2件は個体IDを追加する前で、[現行用の検査は停止](logs/clay-schema.log)。[初稿専用の開き直し](data/clay.csv)では形・配置・面を確認した。
+- [全面被覆の動画の追試](logs/blink-rerun.log)は `2e34742440d85a0e058b18fb140ce5e7de57dd6a` の40枚を再撮影。既存24枚と合わせた64枚はRGB同値、動画は同一バイト列。さらに[下端の追試](logs/window-regeneration.log)では再生成した4原本で位置ごとの測定・集計が同一。
 - [最初の取得](logs/readback-first.log)では当時の女性正面・拡大の2ファイル未収録で照合停止。追加後は同じ照合コードで[6枚のRGB差0](data/readback/first-pixels.csv)。
 - [別取得の中間版](logs/readback-r2.log) `cfe8625000f4226d53215689b668a33cb95d8219` で869件のSHAを確認し、当時の34原本を再生成。[26件の開き直し](data/readback/r2-read-reopen.csv)と[再生成後](data/readback/r2-rebuilt-reopen.csv)、[静止8件](data/readback/r2-fresh-details.csv)、[6枚の画像](data/readback/r2-pixels.csv)を照合。再生成した目頭の原本から材質試作2件も生成し、[正面の画素](data/readback/tone-pixels.csv)を別途比較した。
 

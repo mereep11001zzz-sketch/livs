@@ -12,7 +12,7 @@
 
 |用途と原本の範囲|M01 成人男性|F01 成人女性|
 |---|---|---|
-|[材質を移した動作形](action.md)。目頭に追加面なし|[Blender](action/M01-base.blend) ・ [照合](action/fixed.csv)|[Blender](action/F01-base.blend) ・ [支持](action/links.csv)|
+|[材質を移した動作形](action.md)。目頭に追加面なし|[Blender](action/M01-base.blend) ・ [比較](action/view/M01-pair.png)|[Blender](action/F01-base.blend) ・ [比較](action/view/F01-pair.png)|
 |上の静止形。開眼のみ|[Blender](tone/M01-tone.blend) ・ [等倍](media/tone/M01-base-front-001.png)|[Blender](tone/F01-tone.blend) ・ [等倍](media/tone/F01-base-front-001.png)|
 |眉・睫毛・内部支持を修正した動作形|[Blender](focus/M01-base.blend) ・ [視線と閉眼](media/M01-blink.png)|[Blender](focus/F01-base.blend) ・ [視線と閉眼](media/F01-blink.png)|
 |映像と同じ比較元。内部交差あり|[Blender](originals/M01-base.blend) ・ [6時刻×3形](media/M01-synchronous.png)|[Blender](originals/F01-base.blend) ・ [6時刻×3形](media/F01-synchronous.png)|

@@ -64,5 +64,7 @@ if __name__=='__main__':
     check(ROOT/'blink')
     from window_plate import load
     load(ROOT/'blink')
+    from action_proof import render_comparison
+    render_comparison(ROOT/'action',ROOT/'action/view',False)
     colour()
     links()
