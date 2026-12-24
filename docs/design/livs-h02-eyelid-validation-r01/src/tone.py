@@ -116,6 +116,8 @@ def run(root,out,mode,src=None):
         print('TONE',p,'held',fixed(new),'changed',sorted(changed),flush=True)
         if mode=='test':
             capture(sc,out/(p+'-test.png'),'front',(640,304),8)
+        if mode=='regenerate':
+            capture(sc,out/(p+'-tone-front.png'),'front',(840,400),16)
         if mode=='render':
             for shot in ['front','detail','oblique']:
                 capture(sc,out/(p+'-tone-'+shot+'.png'),shot,(840,400),16)
