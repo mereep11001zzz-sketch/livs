@@ -24,3 +24,5 @@
 - **スキルは三層で構成する（本人決定）。** [全開発スキル体系](docs/design/livs-skill-architecture-r01/README.md)を参照。共通・担当別・専門技術を組み合わせる。既存の登録7スキルはそのまま使用し、未作成候補を利用可能と扱わない。既存Cloud作業は中断せず、同じ処理を再実行しない。
 
 - **スキルの採用は実際の比較検証を条件とする（本人決定）。** [評価基準R01](docs/design/livs-skill-architecture-r01/skill-eval-standard.md) と対象の評価ケースを使い、Cloudで発見・実行・品質改善・再現性を区別し、必須条件に退行がないことを確認。未実行や資料掲載だけで正式採用としない。
+
+- **外部技術はLIVS向けに最適化する（本人決定）。** [原画再構築・独立視覚評価の候補技術](docs/design/livs-skill-architecture-r01/reconstruction-review-r01.md)。新規の [livs-reference-reconstruction](.agents/skills/livs-reference-reconstruction/SKILL.md)・[livs-visual-quality-review](.agents/skills/livs-visual-quality-review/SKILL.md) は評価候補（Cloud起動/比較を未確認）。既存の制作・評価を継続し、外部ライブラリの導入と採用は事前評価。正式採用と混同しない。

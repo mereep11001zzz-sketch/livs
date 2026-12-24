@@ -29,3 +29,6 @@ DV01 R01・R02で、位置合わせした顔のランドマーク、穴・交差
 
 ## 08:52–08:57 JST｜布/髪/柔軟物の専門化と追加OSS探索
 [全技術・OSS候補20件と試験17件、専用3スキル](../livs-deformable-physics-skills-r01/README.md)、[Humanoitの固定版ソース/ライセンス調査](../livs-deformable-physics-skills-r01/humanoit-source-review.md)。他の完成モデル・外部重み・有料サービスは導入せず、技術だけ活用。独自エンジンでの実時間物理は技術比較後の検証対象。実物・実ゲーム未合格。
+
+## 09:28 JST｜原画→3D再構築と独立視覚診断の専門候補
+[新規2候補と技術選定](../livs-skill-architecture-r01/reconstruction-review-r01.md)。既存3件の責務を保持し、再構築の入力・形状制約、独立レビューの根拠/誤差/退行を専門化。Cloudでの効果は未検証。
