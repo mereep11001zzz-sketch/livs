@@ -1,7 +1,7 @@
 """F01 | Proposed centres and neutral-pose surface points for R04."""
 import json
 import numpy as np
-from portrait import EX, EYE_Z, aperture, lips, actual_height, lower_plane, HEAD_ADVANCE
+from portrait import EX, EYE_Z, canthi, aperture, lips, actual_height, lower_plane, HEAD_ADVANCE
 from figure import pose_A, relaxed
 from digits import centres, yaw
 from surface import globe
@@ -38,9 +38,10 @@ def facial(p):
         high,low,_ = aperture(abs(pupil[0])-ex,sign)
         near('upper_lid'+suffix,pupil[0],ez+high,99.,103.7)
         near('lower_lid'+suffix,pupil[0],ez+low,99.,103.6)
-        near('outer_canthus'+suffix,sign*(ex+21.39+1.33*(sign<0)),
-             ez+1.58+.66*(sign<0),88.,93.5)
-        near('inner_canthus'+suffix,sign*(ex-15.65),ez-6.37,100.,106.)
+        inner,outer = canthi(sign)
+        near('outer_canthus'+suffix,sign*(ex+outer),
+             ez+aperture(outer,sign)[0],81.,89.2-2.41*(sign<0))
+        near('inner_canthus'+suffix,sign*(ex+inner),ez+aperture(inner,sign)[0],100.,106.)
         near('brow_inner'+suffix,sign*13.96,1594.63)
         near('brow_outer'+suffix,sign*(55.41+3.71*(sign<0)),1595.34+1.53*(sign<0),68.)
         feature('nose_wing'+suffix,sign*17.12,1537.1,110.)

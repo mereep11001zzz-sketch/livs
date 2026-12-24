@@ -1,7 +1,7 @@
 """F01 | Closed offset shells cut along bra and brief pattern boundaries."""
 import numpy as np
 from field import gate, g, unit, normals, adjacency, connected_components
-from seams import rim_edges, ordered_loops
+from seams import ordered_loops
 from figure import pose_A,diffuse_A,POSTURE
 
 
@@ -19,11 +19,11 @@ def bra_pattern(x,y,z):
     neckline = (75.6*r**2.74+74.1*r**8.62-h)/np.sqrt(1+sq_edge(r))
     # Carry the side panel higher across the ribs. A single U-shaped
     # armhole turns from front to back with a horizontal tangent below.
-    sweep = np.hypot(y+1.46,19.6)-19.6
-    armhole = 127.17-19.71*gate(z,1175.+.18*sweep,1308.+.42*sweep)
+    sweep = np.hypot(y+1.46,23.8)-23.8
+    armhole = 127.87-20.41*gate(z,1178.+.15*sweep,1308.+.42*sweep)
     armhole -= 3.89*gate(z,1273.,1374.)
     armhole -= 6.83*back*gate(z,1213.,1331.)
-    side = np.minimum(armhole,125.51)-a
+    side = np.minimum(armhole,125.94)-a
     return np.minimum(np.minimum(low,neckline),np.minimum(side,1422.-z)), low
 
 
@@ -77,7 +77,8 @@ def dress(p,t,n,name,weight):
     pattern = bra_pattern if name=='Bra' else brief_pattern
     margin,_ = pattern(*p.T)
     q,faces,direction,W = patch(p,t,n,margin,weight)
-    openings = len(ordered_loops(faces))
+    loops = ordered_loops(faces)
+    openings = len(loops)
     pieces = connected_components(adjacency(q,faces),directed=False,return_labels=False)
     if pieces!=1 or openings!=(4 if name=='Bra' else 3):
         raise RuntimeError((name, 'Unexpected pattern pieces or openings',pieces,openings))
@@ -87,6 +88,9 @@ def dress(p,t,n,name,weight):
         support = 3.51*g(x/33.,(z-1232.)/48.)*gate(y-POSTURE(z)[0],30.,90.)
         gap = .97 + support
         thick = 2.23+.79*g((band-11.)/9.33)
+        # Soften the folded edge below the resting upper arm. The same
+        # section remains continuous when the shoulder opens.
+        thick -= .58*g((y-POSTURE(z)[0]+9.)/31.,(z-1206.)/18.)*gate(np.abs(x),98.,118.)
         stripe = np.minimum(band-21.,edge-6.15)
     else:
         # Gradually roll down the thickness at the saddle between the legs.
@@ -98,16 +102,46 @@ def dress(p,t,n,name,weight):
     outer = q+(gap+thick)[:,None]*direction
     inner = q+gap[:,None]*direction
     count = len(q)
-    u,v = rim_edges(faces).T
-    walls = np.vstack((np.stack((v,u,count+u),axis=1),
-                       np.stack((v,count+u,count+v),axis=1)))
-    coords = np.vstack((outer,inner))
+    # The underband and straps have a narrow rounded binding. Work in
+    # arc length along the actual pattern, independent of sampling density.
+    coords = [outer,inner]
+    weights = [W,W]
+    walls = []
+    def bridge(a,b):
+        u,v = a,np.roll(a,-1)
+        r,s = b,np.roll(b,-1)
+        walls.extend((np.stack((v,u,r),axis=1),np.stack((v,r,s),axis=1)))
+    pos = 2*count
+    for loop in loops:
+        prev = loop
+        if name=='Bra':
+            mids = (outer[loop]+inner[loop])*.5
+            mids = np.vstack((mids,mids[0]))
+            along = np.r_[0.,np.cumsum(np.linalg.norm(np.diff(mids,axis=0),axis=1))]
+            def sample(delta):
+                val = (along[:-1]+delta)%along[-1]
+                return np.column_stack([np.interp(val,along,col) for col in mids.T])
+            normal = direction[loop]
+            outward = unit(np.cross(sample(5.12)-sample(-5.12),normal))
+            r = .83
+            for dx,depth in ((.68,.24),(1.,.91),(1.,-.91),(.68,-.24)):
+                base = outer[loop] if depth>0 else inner[loop]
+                coords.append(base+r*(dx*outward-depth*normal))
+                weights.append(W[loop])
+                curr = pos+np.arange(len(loop))
+                bridge(prev,curr)
+                pos += len(loop)
+                prev = curr
+        bridge(prev,loop+count)
+    coords = np.vstack(coords)
+    walls = np.vstack(walls)
     tris = np.vstack((faces,count+faces[:,::-1],walls))
     m = np.where(stripe[faces].mean(axis=1)<0,9,8)
     indices = np.r_[m,m,np.full(len(walls),9)]
     print(name,len(coords),len(tris),'pattern openings',openings)
     tone = .198+(.24-.198)*gate(stripe,-1.91,1.86)
-    return coords,tris,indices,pose_A(coords,np.r_[W,W]),np.tile(tone,2).astype(np.float32)
+    tones = np.r_[tone,tone,np.full(len(coords)-2*count,.198)]
+    return coords,tris,indices,pose_A(coords,np.concatenate(weights)),tones.astype(np.float32)
 
 
 def underwear(p,t):

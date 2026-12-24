@@ -10,7 +10,7 @@ from garments import underwear
 from surface import package
 from landmarks import export_points
 
-VERSION = 'DV01-03'
+VERSION = 'DV01-04'
 
 
 def main():

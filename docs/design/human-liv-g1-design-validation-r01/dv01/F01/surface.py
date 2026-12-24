@@ -1,6 +1,7 @@
 """F01 | Material assignment and ocular reference shells."""
 import numpy as np
-from portrait import EX, EY, EYE_Z, RX, RY, RZ, lens, aperture, brow, lips, eye_uv
+from portrait import EX, EYE_Z, RX, RY, RZ, plane, lens, aperture, brow, lips, eye_uv
+from portrait import PUPIL_U, PUPIL_V
 from field import volume, gate
 from portrait import lower_plane, lash_curve, HEAD_ADVANCE
 
@@ -9,8 +10,8 @@ def globe(side):
     # The analytic globe and the orbit share a local frame.
     nu = 144
     theta = np.arange(nu)*2*np.pi/nu
-    radius = np.r_[np.linspace(.51,4.41,8),np.linspace(4.91,8.25,8),8.85,9.41]
-    x0, z0 = 1.67, .40
+    radius = np.r_[np.linspace(.50,4.04,8),np.linspace(4.53,7.91,8),8.43,8.92]
+    x0, z0 = PUPIL_U, PUPIL_V
     u = (x0+radius[:,None]*np.cos(theta))/RX
     v = (z0+radius[:,None]*np.sin(theta))/RZ
     w = np.sqrt(1.-u*u-v*v)
@@ -23,7 +24,7 @@ def globe(side):
     nv = len(u)
     x, z, depth = [np.r_[a, ar.ravel(), b] for ar, a, b in
                    ((u*RX,x0,0),(v*RZ,z0,0),(w,np.sqrt(1.-(x0/RX)**2-(z0/RZ)**2),-1))]
-    p = np.stack((side*(EX+.36*(side<0)+x), EY+HEAD_ADVANCE+RY*depth-.301*x+lens(x,z),
+    p = np.stack((side*(EX+.36*(side<0)+x), plane(x,z)+HEAD_ADVANCE+RY*depth+lens(x,z),
                   EYE_Z+.21*(side<0)+z),axis=1)
     q = np.arange(nu*nv).reshape(nv,nu)+1
     u = np.roll(q,-1,axis=1)
@@ -36,7 +37,7 @@ def globe(side):
     # Material indices 4–7 on the same closed geometry, with a limbal rim.
     x, z = x[t].mean(axis=1), z[t].mean(axis=1)
     r = np.hypot(x-x0,z-z0)
-    m = np.select([depth[t].mean(axis=1)<0, r<4.41, r<8.25, r<9.41], [4,7,5,6], 4)
+    m = np.select([depth[t].mean(axis=1)<0, r<4.04, r<7.91, r<8.92], [4,7,5,6], 4)
     return p, t, m
 
 
@@ -49,12 +50,13 @@ def face_tones(p):
     y -= HEAD_ADVANCE
     u,v = eye_uv(x,z)
     hi,lo,h = aperture(u,np.sign(x))
-    up = gate(h,.007,.058)*gate(h,1.031,.986)
-    up *= gate(v-hi,-.66,-.18)*gate(v-hi,1.69+1.14*h*h,.83+1.14*h*h)
-    wing = gate(h,.694,.803)*gate(h,1.196,1.16)*gate(y,92.23,94.1)
-    wing *= gate(np.abs(v-lash_curve(u,np.sign(x))),1.61,.84)
-    wet = gate(h,.638,.983)*gate(h,1.033,.995)
-    wet *= gate(lo-v,-.59,-.18)*gate(lo-v,.96,.23)
+    up = gate(h,.004,.037)*gate(h,1.031,.986)
+    up *= gate(v-hi,-.66,-.18)*gate(v-hi,1.76+.49*h*h,.75+.49*h*h)
+    wing = gate(h,.694,.81)*gate(h,1.125,1.089)*gate(y,73.,81.)
+    width = .19 + .99*gate(h,1.115,.923)
+    wing *= gate(np.abs(v-lash_curve(u,np.sign(x))),width+.42,width-.36)
+    wet = gate(h,.441,.972)*gate(h,1.033,.995)
+    wet *= gate(lo-v,-.59,-.18)*gate(lo-v,1.03,.17)
     tone = .44 + (.029-.44)*np.maximum(np.maximum(up,wing),wet)
     tone += (.057-tone)*gate(brow(x,z),.58,-.59)
     xx,zz = lower_plane(x,z)
@@ -82,9 +84,10 @@ def face_finish(p,t):
     r,c,up,low = lips(xx,zz)
     u,v = eye_uv(x,z)
     hi, lo, h = aperture(u,np.sign(x))
-    lid = (h>.018)&(h<1.01)&(v-hi<1.22+1.12*h**2)&(v-hi>-.41)
+    lid = (h>.018)&(h<1.01)&(v-hi<1.21+.49*h**2)&(v-hi>-.41)
     margin = lash_curve(u,np.sign(x))
-    lid |= (h>.75)&(h<1.2)&(np.abs(v-margin)<1.43)&(y>94.1)
+    wing_width = .19 + .99*gate(h,1.115,.923)
+    lid |= (h>.75)&(h<1.107)&(np.abs(v-margin)<wing_width)&(y>81.)
     # The outer lower wetline turns gently into the upper eyelid.
     lid |= (h>.732)&(h<1.01)&(lo-v>-.19)&(lo-v<.63*(h-.73)/.27)
     mouth = (r<1)&(zz>low)&(zz<up)

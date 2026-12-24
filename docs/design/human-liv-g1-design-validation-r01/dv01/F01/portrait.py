@@ -12,10 +12,10 @@ HEAD_ADVANCE = 16.82
 CRANIUM = curve([
     (1466.0,  1.1,101,102,100,2.2), (1467.5,11.2,100,108.7,91,2.27),
     (1472,20,94,113.9,74,2.28), (1479,30.2,82,116.5,49,2.31),
-    (1488,42.27,60,117.2,22,2.31), (1496,51.77,35.04,117.86,4,2.3),
-    (1505,57.24,24.12,118.01,-13.3,2.38), (1515,60.49,18.22,119.12,-23.,2.42),
-    (1530,64.27,15.57,116.4,-41.41,2.43), (1549,67.81,14,115.6,-59.78,2.49),
-    (1564,70.54,14,115.1,-70.47,2.47), (1582,70.66,14,111.6,-77.8,2.48),
+    (1488,42.27,60,117.2,22,2.31), (1496,52.47,35.04,117.86,4,2.3),
+    (1505,59.36,24.12,118.01,-13.3,2.38), (1515,62.85,18.22,119.12,-23.,2.42),
+    (1530,65.76,15.57,116.4,-41.41,2.43), (1549,69.13,14,115.6,-59.78,2.49),
+    (1564,71.03,14,115.1,-70.47,2.47), (1582,70.66,14,111.6,-77.8,2.48),
     (1600,74.19,14,113.7,-81.47,2.5), (1617,76.23,13,113.15,-81.32,2.52),
     (1638,74.79,12,108.2,-77.42,2.45), (1654,70.11,11,102.2,-72.4,2.35),
     (1671,60.57,10,89,-62.5,2.33), (1684,47.54,9.3,72,-48,2.23),
@@ -34,7 +34,7 @@ BRIDGE = curve([
     (1584,5.7,9.7), (1593,3.96,12.7), (1605,2.12,13.1), (1625,0.,16.)
 ], False)
 # orbital aperture | skin follows the globe on either side of the opening
-RX, RY, RZ = 23.71, 12.7, 17.8
+RX, RY, RZ = 27.36, 12.7, 17.8
 EY = 89.53
 EX = 33.35
 
@@ -46,27 +46,47 @@ def eye_uv(x, z):
     return u, v
 
 
-def lens(u, v):
-    return .94*g(u/7.66, v/7.86)
+PUPIL_U, PUPIL_V = 1.67,.40
+# Preserve the original registration point. The anterior normal of each
+# iris faces forward while the temporal sclera follows the orbit behind it.
+AXIAL = np.sqrt(1.-sq(PUPIL_U/RX)-sq(PUPIL_V/RZ))
+AXIS_Y = EY-.301*PUPIL_U + .94*g(PUPIL_U/7.66,PUPIL_V/7.86) - 1.14
+
+
+def plane(u,v):
+    d = u-PUPIL_U
+    w = v-PUPIL_V
+    tilt = (RY/AXIAL)*(d*PUPIL_U/RX**2 + w*PUPIL_V/RZ**2)
+    return AXIS_Y + tilt - .0147*sq(np.maximum(0.,d-1.)) + 1.94*gate(d,-5.,-20.)
+
+
+def lens(u,v):
+    return 1.14*g((u-PUPIL_U)/7.55,(v-PUPIL_V)/8.42)
+
+
+def canthi(side):
+    return -16.26, 23.85 + 1.94*(side<0)
 
 
 def aperture(u, side):
     # Medial and lateral corners are at unequal heights.
-    r = (u+15.65)/(37.04+1.33*(side<0))
+    inner,outer = canthi(side)
+    r = (u-inner)/(outer-inner)
     t = np.clip(r, 0., 1.)
     b = np.maximum(0, 4*t*(1-t))
-    centre = -6.37 + 7.95*t + .66*(side<0)*t - .54*g(t/.123)
-    up = centre + b**.76*(9.57 + 2.28*(.5-t)) - .51*t*g((t-.08)/.17)
-    lo = centre - b**.84*(5.97 + 1.47*(t-.5))
+    centre = -6.86 + 7.63*t + .95*(side<0)*t - 1.16*g(t/.149)
+    up = centre + b**(.88-.26*t)*(11.73 + 3.76*(.5-t)) - .88*t*g((t-.08)/.17)
+    up -= .81*b*g((t-.451)/.206)
+    lo = centre - b**(.85-.37*t)*(6.34 + 1.81*(t-.5)) + .57*b*g((t-.43)/.249)
     return up, lo, r
 
 
 def eye_sdf(x, y, z):
     u, v = eye_uv(x, z)
     hi, lo, r = aperture(u, np.sign(x))
-    globe = (np.sqrt(sq(u/RX)+sq(v/RZ)+sq((y-EY+.301*u-lens(u, v))/RY))-1)*RY
-    tunnel = cut(cut(v-hi, lo-v, .74), np.abs(r-.5)*36-18, .9)
-    cavity = union(globe-.33, cut(tunnel, EY+.75-.301*u-y, .9), 1.15)
+    globe = (np.sqrt(sq(u/RX)+sq(v/RZ)+sq((y-plane(u,v)-lens(u, v))/RY))-1)*RY
+    tunnel = cut(cut(v-hi, lo-v, .74), np.abs(r-.5)*40-20, .9)
+    cavity = union(globe-.26, cut(tunnel, plane(u,v)+.75-y, .9), 1.15)
     return cavity
 
 
@@ -78,14 +98,14 @@ def lids(x, z, yf):
     # Shrink the frontal volume under the arch and soften the lateral canthus.
     yf = yf - 5.6*g((u-1)/22, (v-1)/12) - 1.65*g((u-24)/12, (v-4)/16)
     yf += 1.73*g((u+14)/6.4, (v+5)/6.8)
-    globe = EY-.301*u+lens(u, v)+RY*np.sqrt(np.maximum(.015, 1-sq(u/RX)-sq(v/RZ)))
+    globe = plane(u,v)+lens(u, v)+RY*np.sqrt(np.maximum(.015, 1-sq(u/RX)-sq(v/RZ)))
     contact = globe + 1.86 + .68*gate(v, -5, 5)
     target = contact + 1.77*g((v1-1.45)/2.03)
     radial = np.sqrt(sq(u/RX)+sq(v/RZ))
     # Follow the lower tarsus into the cheek. Below the lid the guide is
     # the tissue at the actual rim, not the receding bottom of the globe.
-    tarsus = EY-.301*u+lens(u,lo)+RY*np.sqrt(np.maximum(.04, 1-sq(u/RX)-sq(lo/RZ)))
-    cheek = tarsus + 2.66 + .29*v2 + .46*g((v2-1.08)/1.98)
+    tarsus = plane(u,lo)+lens(u,lo)+RY*np.sqrt(np.maximum(.04, 1-sq(u/RX)-sq(lo/RZ)))
+    cheek = tarsus + 2.75 + .29*v2 + .59*g((v2-1.19)/2.18)
     target += (cheek-target)*gate(v2,-1.95,.63)
     edge = np.hypot(u/RX,np.maximum(v,lo)/RZ)
     falloff = gate(edge, 1.05, .77)*gate(v1, 8.73, 2)*gate(v2, 16.9, .91)
@@ -94,16 +114,31 @@ def lids(x, z, yf):
     # Keep the globe fully enclosed both at the orbital corners and off-axis.
     lower_bound = globe+1.93
     yf += np.maximum(0,lower_bound-yf)*gate(radial,1.09,.92)
-    yf -= .94*g((v1-4.3)/1.45)*scale*gate(r,.021,.24)
-    yf += 2.48*g((v1-7.76)/4.22)*scale*gate(r,-.11,.14)
+    yf -= .82*g((v1-4.3)/1.75)*scale*gate(r,.021,.24)
+    yf += 2.16*g((v1-8.14)/4.44)*scale*gate(r,-.11,.14)
     yf -= .34*g((v2-4.84)/3.16)*scale
     yf += 1.08*g((v2-9.4)/6.87)*scale
-    yf += .57*g((r+.013)/.128, (v+4.1)/4.29)
-    skin_support = 1.-sq(u/26.9)-sq(v/21.76)
-    lower = EY-.295*u + 14.91*np.sqrt(np.maximum(.05,skin_support))
+    yf += .73*g((r+.013)/.167, (v+4.1)/5.12)
+    skin_support = 1.-sq(u/30.54)-sq(v/21.76)
+    lower = plane(u,v)+.71 + 14.91*np.sqrt(np.maximum(.05,skin_support))
     yf += (cut(yf,lower,2.2)-yf)*gate(skin_support,-.20,.10)
     yf += .87*g((v1-1.71)/1.73)*scale*gate(r,-.02,.17) + .76*g((v2-1.33)/1.43)*scale
-    yf -= .83*g((u+15.13)/5.83,(v-3.1)/9.68)
+    yf -= .32*g((u+15.72)/6.94,(v-3.1)/10.28)
+    # Carry the bridge into the medial orbital rim. The iris normal and
+    # lid edge retain their own directions, independent of this pad.
+    pad = 102.17 + 6.91*gate(u,-6.12,-23.47)
+    pad += 3.76*gate(v,-9.4,3.14)*gate(u,-5.19,-15.31)
+    reach = gate(u,-3.,-13.)*gate(v,-21.,-12.)*gate(v,18.,8.)
+    yf += (cut(yf,pad,2.56)-yf)*reach
+    # Smooth the transition in transverse sections before forming the
+    # aperture. Keep the true margin in the intersection with the globe.
+    from scipy.ndimage import gaussian_filter1d
+    smooth = gaussian_filter1d(yf,3.87,axis=0)
+    yf += (smooth-yf)*.91*g((u+15.5)/9.81,(v+.14)/12.56)
+    # The end of the outer lid is one continuous relief on the temporal
+    # plane. Its height recedes into the skin as the margin narrows.
+    relief = g((v-lash_curve(u,np.sign(x)))/1.08)
+    yf += 1.46*relief*gate(r,.69,.955)*gate(r,1.119,.986)
     return yf
 
 
@@ -133,20 +168,9 @@ def actual_height(target):
 
 
 def lash_curve(u,side):
-    _,_,r = aperture(u,side)
-    return 4.23 + 4.66*gate(r,.982,.684) + 3.38*gate(r,.936,1.192)
-
-
-def lash(x,y,z):
-    u,v = eye_uv(x,z)
-    side = np.sign(x)
-    _,_,r = aperture(u,side)
-    lift = lash_curve(u,side)
-    ry = 2.28+1.17*g((r-.905)/.139)-1.17*gate(r,.939,1.163)
-    cy = 99.36-6.06*gate(r,.672,1.128)
-    rz = 1.21+.18*g((r-.917)/.089)-.72*gate(r,.91,1.15)
-    f = (np.sqrt(sq((y-cy)/ry)+sq((v-lift)/rz))-1.)*rz
-    return cut(f,np.abs(r-.955)*37.1-7.29,1.38)
+    hi,_,r = aperture(u,side)
+    arc = 2.68 + .87*(side<0) + 123.*sq(r-1.004)
+    return hi+.72 + (arc-hi-.72)*gate(r,.842,.985)
 
 
 def lips(x, z):
@@ -189,9 +213,9 @@ def muzzle(x, z):
 def features(x, z, yf):
     a = np.abs(x)
     # Zygomatic eminence, buccal plane, perioral pad, masseter turn.
-    yf += 6.94*g((a-42.3)/20.54,(z-1557-.18*(a-39))/16.82)
+    yf += 7.68*g((a-42.3)/21.35,(z-1556-.18*(a-39))/18.72)
     yf += 2.89*g((a-25)/17.5,(z-1548)/15.87)
-    yf -= 2.43*g((a-46)/11.2,(z-1521-.53*(a-44))/15.8)
+    yf -= 1.97*g((a-46)/12.9,(z-1521-.53*(a-44))/16.7)
     yf += 1.63*g((a-38)/11.4,(z-1508)/10.7)
     yf -= 1.26*g((a-19.7+.41*(z-1533))/4.52, (z-1530)/11.6)
     yf -= .61*g((a-22+.36*(z-1505))/4.99,(z-1500)/8.7)
@@ -210,7 +234,7 @@ def features(x, z, yf):
     yf += 4.46*g((a-13.46)/5.66,(z-1537.71)/5.54)
     yf += 1.37*g((a-13.1)/4.36,(z-1542.13)/8.84)
     yf -= 1.46*g((a-18.61+.15*(z-1537))/2.42,(z-1537.4)/6.27)
-    yf -= .58*g((a-11.3)/5.35,(z-1531.1)/3.89)
+    yf += .21*g((a-10.82)/5.35,(z-1531.1)/4.47)
     yf += muzzle(x,z)
     # A very low sculpted brow relief. Its materials are confined to the ridge.
     yf += .61*gate(brow(x,z), 1.97, -2.82)
@@ -222,9 +246,9 @@ def nose_relief(x,y,z,cranial):
     # roots back from the tip, and keeps the floor of each nostril blind.
     a = np.abs(x)
     t = .18*(a-11.31)
-    wing = (np.sqrt(sq((a-11.91)/6.79)+sq((y-120.42+.25*(a-11.91))/8.42)
-                    +sq((z-1537.07-t)/6.15))-1)*6.13
-    edge = union(wing,cranial,4.47)
+    wing = (np.sqrt(sq((a-11.91)/6.79)+sq((y-119.56+.29*(a-11.91))/9.08)
+                    +sq((z-1537.53-t)/5.93))-1)*6.13
+    edge = union(wing,cranial,6.68)
     tip = (np.sqrt(sq(a/9.67)+sq((y-125.97+.038*a*a)/11.67)
                    +sq((z-1540.39-.022*a*a)/7.44))-1)*8.96
     return union(tip,edge,4.76)
@@ -232,12 +256,12 @@ def nose_relief(x,y,z,cranial):
 
 def nose_void(x, y, z):
     # A blind pocket under each ala. Ellipse axis leans up and toward the skull.
-    a = np.abs(x)-9.36
-    depth = y-125.68
-    height = z-1533.87-.156*a+.029*a*a
-    u = .634*depth+.773*height
-    v = -.773*depth+.634*height
-    return (np.sqrt(sq(a/4.16)+sq(u/2.23)+sq(v/5.31))-1)*2.68
+    a = np.abs(x)-9.68
+    depth = y-124.31
+    height = z-1532.82-.197*a+.025*a*a
+    u = .531*depth+.847*height
+    v = -.847*depth+.531*height
+    return (np.sqrt(sq(a/4.21)+sq(u/2.36)+sq(v/5.79))-1)*2.68
 
 
 def pinna(x,y,z,cranial):
@@ -304,6 +328,7 @@ def head(x,y,z):
     fairing = sum(w*CRANIUM(z+j) for j,w in
                   ((-7.,.083),(-3.5,.242),(0.,.35),(3.5,.242),(7.,.083)))
     r,c,f,b,p = raw+(fairing-raw)*gate(z,1471.,1490.)*gate(z,1690.,1670.)
+    r = r + .93*g((z-1517.)/28.)*gate(x,0.,-46.)
     yf0 = c+(f-c)*np.maximum(0.,1.-np.abs(x/r)**p)**(1/p)
     diff = features(xface,z,yf0.copy())-yf0
     yv = y-c-diff*gate(y,c,c+32)*gate(np.abs(x)/r,1.,.87)
@@ -320,16 +345,13 @@ def head(x,y,z):
     if z.max()>1516 and z.min()<1599:
         i = slice(np.searchsorted(y.ravel(), -51.),np.searchsorted(y.ravel(), 32.))
         d[:,i,:] = pinna(x,y[:,i,:],z,d[:,i,:])
-    if z.max()>1580 and z.min()<1593:
-        i = slice(np.searchsorted(y.ravel(), 85.),np.searchsorted(y.ravel(),109.))
-        d[:,i,:] = union(d[:,i,:],lash(x,y[:,i,:],z),.86)
     if z.max()>1555 and z.min()<1602:
         i = slice(np.searchsorted(y.ravel(), 62.),None)
         d[:,i,:] = cut(d[:,i,:],-eye_sdf(x,y[:,i,:],z),.95)
     if z.max()>1523 and z.min()<1555:
         i = slice(np.searchsorted(y.ravel(), 103.),None)
         d[:,i,:] = nose_relief(x,y[:,i,:],z,d[:,i,:])
-        d[:,i,:] = cut(d[:,i,:],-nose_void(x,y[:,i,:],z),1.88)
+        d[:,i,:] = cut(d[:,i,:],-nose_void(x,y[:,i,:],z),3.53)
     return d
 
 
@@ -346,6 +368,11 @@ def sculpt(scale=1.):
     a,b,h = p.T
     p[:,2] += (2.88*gate(b,108,61)*gate(b,23,54)*gate(h,1433,1461)*
                gate(h,1504,1472)*gate(np.abs(a),58,25))
+    # Blend the inferior alar margin into the subnasal plane. Keep the
+    # deep, blind recess and its enclosing turn above this transition.
+    a,b,h = p.T
+    ridge = 1.82*g((np.abs(a)-9.51)/6.08,(h-1530.87-.196*(np.abs(a)-10.))/2.48)
+    p[:,1] -= ridge*gate(b,104.,116.)*gate(b,132.,124.)
     # Round the menton's lowest cap only. The grid ends at a horizontal
     # sample there, while the visible undersurface must turn into the throat.
     from field import adjacency
