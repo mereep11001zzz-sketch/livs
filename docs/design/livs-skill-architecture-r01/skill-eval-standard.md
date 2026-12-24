@@ -19,3 +19,6 @@
 
 ## 最初の実例
 [既存7スキルの評価台帳](skill-eval-cases.csv)。G1は [固定R03レビュー](https://github.com/mereep11001zzz-sketch/livs/blob/6dab5c7934d1d2581fe0368db01c7e4cbece4362/docs/design/human-liv-g1-design-validation-r01/dv01/qa/review-r03.md)、[R04顔比較](https://github.com/mereep11001zzz-sketch/livs/blob/b3a2a199a0f184506edd17949f49fc21a930f4ed/docs/design/human-liv-g1-design-validation-r01/dv01/qa/visibility-r04/read-classes.csv) を入力として、顔だけの数値合格を外観合格にしない/女性の耳垂退行と不確かな耳輪対応を分けるケースを採用。評価者用の正答を作業側へ直接渡さない。実際の画像比較から根拠・修正工程を記録。原画に似た本番人体の別個の合格証拠がない限り本番モデルにはしない。
+
+## 09:32 JST 本人決定B
+[継続改善](continuous-improvement.md)。品質が改善しなければ原因に応じスキル/技術/資料を改良し、旧版と比較して独立再検証。旧版保持、不合格を明記。適用対象・原画・体験・権限を無断変更しない。

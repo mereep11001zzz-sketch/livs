@@ -28,3 +28,5 @@
 - **外部技術はLIVS向けに最適化する（本人決定）。** [原画再構築・独立視覚評価の候補技術](docs/design/livs-skill-architecture-r01/reconstruction-review-r01.md)。新規の [livs-reference-reconstruction](.agents/skills/livs-reference-reconstruction/SKILL.md)・[livs-visual-quality-review](.agents/skills/livs-visual-quality-review/SKILL.md) は評価候補（Cloud起動/比較を未確認）。既存の制作・評価を継続し、外部ライブラリの導入と採用は事前評価。正式採用と混同しない。
 
 - **全造形の制作方式（本人決定B）**：[ハイブリッド造形・再生成契約](docs/design/livs-skill-architecture-r01/hybrid-sculpt-workflow.md)。プロシージャルを基本に局所スカルプト・曲面制御を併用。編集前ベース/差分/原本/合成・再生成/回帰証拠を保存し、一律のパラメータ変更だけで造形品質を保証しない。
+
+- **スキル・技術の自律改善（本人決定）**：[改善サイクル](docs/design/livs-skill-architecture-r01/continuous-improvement.md)。失敗の因果を分け、技術/スキル/設計入力を改善し、隔離比較・独立再検証・退行確認・固定保存を繰り返す。未観測部分や不可逆・範囲外の変更を勝手に確定しない。改善できない場合は原因と次の成立する方法を記録し、同じ失敗の無限反復を避ける。
