@@ -1,6 +1,7 @@
 """Offline acceptance test, through a real browser at desktop and handset widths."""
 import argparse
 import csv
+import csv
 import io
 import json
 import shutil
@@ -38,9 +39,24 @@ def check(f, cache):
         assert '同じ輪郭に入る高さ' in page.locator('#bridge').text_content()
         if int(latest[1:])>=4:
             assert '上腕' in page.locator('#warning').text_content()
-            assert '337.57' in page.locator('#chordValue').text_content()
+            ledger=Path(__file__).resolve().parents[1]/'M01'/latest/'measure/local/anchor-chords.csv'
+            with ledger.open() as fp:
+                row,=[r for r in csv.DictReader(fp) if r['plane']=='T06' and r['frame']=='1']
+            assert f"{float(row['u_chord_mm']):.2f}" in page.locator('#chordValue').text_content()
         page.screenshot(path=str(cache / 'bridge.png'), full_page=True)
         page.select_option('#region','foot')
+        if latest=='r09':
+            page.select_option('#plane','FT4_L')
+            assert '基準の輪郭' in page.locator('#warning').text_content()
+            anchor=page.locator('#loop').input_value()
+            aux=page.evaluate("cut.curves.findIndex(c=>c.role==='aux' && Math.abs(worldHeight(c)[0]-1572.85)<.01)")
+            assert aux>=0
+            page.select_option('#loop',str(aux))
+            warning=page.locator('#warning').text_content()
+            assert '補助輪郭' in warning and '1572.85' in warning and '1580.39' in warning
+            page.screenshot(path=str(cache/'remote-section.png'),full_page=True)
+            page.select_option('#loop',anchor)
+            assert '基準の輪郭' in page.locator('#warning').text_content()
         page.select_option('#plane','FT0_R')
         assert '床' in page.locator('#axis option:checked').text_content()
         assert '足の幅' in page.locator('#warning').text_content()
@@ -174,7 +190,8 @@ def check(f, cache):
         totals.update(csv_points=n, mobile_overflow_px=over, restored=saved.split('#')[-1], browser=browser.version,
                       checks=['internal intersection', 'arm and trunk', 'foot chord', 'skin and SAT',
                               'eye section', 'ruler', 'compare poses', 'downloaded XYZ', 'hash restore']
-                             +(['same X and tracked ala on both sides in both directions'] if fixed_count else []),
+                             +(['same X and tracked ala on both sides in both directions'] if fixed_count else [])
+                             +(['FT4_L auxiliary loop height and anchor restoration'] if latest=='r09' else []),
                       delivery='Chromium offline set_content from the exact HTML. Direct file navigation not tested.',
                       remote_requests=len(remote),js_errors=len(errors))
         browser.close()

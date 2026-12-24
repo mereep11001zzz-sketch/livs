@@ -199,6 +199,6 @@ def assemble(out, revs):
 if __name__ == '__main__':
     ap = argparse.ArgumentParser()
     ap.add_argument('output', type=Path)
-    ap.add_argument('--revisions', nargs='+', default=[f'r{i:02d}' for i in range(1,8)])
+    ap.add_argument('--revisions', nargs='+', default=[f'r{i:02d}' for i in range(1,10)])
     a = ap.parse_args()
     assemble(a.output, a.revisions)

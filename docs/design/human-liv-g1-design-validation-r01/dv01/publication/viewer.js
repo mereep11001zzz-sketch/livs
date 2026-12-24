@@ -248,6 +248,16 @@ function lineMeasure(){
     [m,n].forEach(q=>{C.beginPath();C.arc(...q,4,0,2*Math.PI);C.fillStyle="#a23c61";C.fill();});
   }
 }
+function worldHeight(r){
+  const xy=arr(r.pos);
+  let lo=Infinity,hi=-Infinity;
+  for(let i=0;i<xy.length;i+=2){
+    const z=world(cut,xy[i],xy[i+1])[2];
+    lo=Math.min(lo,z);
+    hi=Math.max(hi,z);
+  }
+  return [lo,hi];
+}
 function describeMeasure(){
   const active=cut.probe && pick===cut.selected;
   const flags=active?cut.probe.flags:[];
@@ -257,6 +267,12 @@ function describeMeasure(){
   else if(flags.includes("neck_base"))warning="肩へ広がる範囲です。頸部の単独寸法には使えません。";
   else if(flags.includes("check_ears"))warning="この高さの輪郭には耳が入る場合があります。";
   else if(flags.includes("outside"))warning="基準点は内側にありません。最も近い輪郭を示します。";
+  if(cut.region==="foot"){
+    const [lo,hi]=worldHeight(cut.curves[pick]);
+    const role=pick===cut.selected?"基準の輪郭":"補助輪郭";
+    const range=role+"　床から "+nfmt(lo,2)+"〜"+nfmt(hi,2)+" mm。";
+    warning=range+(pick===cut.selected?warning:"同じ平面が別の位置を横切った結果です。足の基準寸法には加えません。");
+  }
   text("warning",warning);$("warning").hidden=!warning;
   $("chords").hidden=!active||$("axis").options.length<2;
   $("bridge").hidden=!active||!cut.join?.length;
