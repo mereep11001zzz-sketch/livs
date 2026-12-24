@@ -162,6 +162,9 @@ def deliver(archive,destination):
         # 空シーンから再構成した同一個体の体表と下着へ第8稿の支持面を適用。
         import support_release
         support_release.install(s,target)
+        # 元と同じ第8稿を得た場合のみ、目頭・顔の支持と前腋の修正に進む。
+        import junction_release
+        junction_release.install(s,target)
         bpy.ops.wm.save_as_mainfile(filepath=str(target/'source.blend'),compress=True,check_existing=False)
 
 

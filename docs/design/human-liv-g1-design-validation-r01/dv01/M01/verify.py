@@ -13,11 +13,12 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from ocular import clearance
 from pose import rotate
 import brow_control as bc
-from brow_release import read, validate, ANCHORS
+from brow_release import read, ANCHORS
 import orbit_control as oc
 from orbit_release import DESIGN
 import support_release as support
-from support_release import REVISION
+import junction_release as junction
+from junction_release import REVISION
 
 
 def vertex_fans(m):
@@ -144,15 +145,28 @@ def main():
     assert not np.intersect1d(ids,orbit_ids).size
     assert np.array_equal(orbit_before[:,::2],orbit_after[:,::2]) and np.all(orbit_before[:,1]!=orbit_after[:,1])
     m=scene.objects['Body'].data
-    validate(m)
+    junction.topology(m,junction.EXPECTED['Clay'])
+    final=json.loads(path.with_name('junction-r09.json').read_text())
+    assert final['revision']==REVISION and final['base_revision']==support.REVISION
+    assert final['base_sha256']==junction.BASE and final['applied']==list(junction.SELECTED)
+    latest={key.name:read(key.data) for key in m.shape_keys.key_blocks}
+    latest['Clay']=read(m.attributes['Clay'].data,'value',1)
+    assert np.array_equal(latest['Standing'],read(m.vertices))
+    with np.load(path.with_name('junction-r09.npz'),allow_pickle=False) as pack:
+        stage8={key:junction.previous(v,key,pack,final) for key,v in latest.items()}
     current=json.loads(path.with_name('support-r08.json').read_text())
-    assert current['revision']==REVISION and current['base']==support.BASE and current['design']==support.DESIGN
+    assert current['revision']==support.REVISION and current['base']==support.BASE and current['design']==support.DESIGN
     with np.load(path.with_name('support-r08.npz'),allow_pickle=False) as source:
         delta={k:source[k] for k in source.files}
     shorts=read(scene.objects['Trunks'].data.vertices,expected=support.AFTER['Trunks'])
     support.previous(shorts,'Trunks',delta,current)
+    stage7={'Standing':support.previous(stage8['Standing'],'Standing',delta,current)}
+    faceids=final['face_vertex_ids_unchanged']
+    assert faceids=={k:v['id'] for k,v in current['face_vertices'].items()}
+    replay=junction.calc(stage7,stage8,faceids,junction.controls.weights(junction.SELECTED))
+    assert all(np.array_equal(replay[key],latest[key]) for key in replay)
     for key in m.shape_keys.key_blocks:
-        changed=read(key.data,expected=support.AFTER[key.name])
+        changed=stage8[key.name]
         a=support.previous(changed,key.name,delta,current)
         assert bc.digest(a)==local['pose_keys_sha256_after'][key.name]
         assert np.array_equal(a[orbit_ids],orbit_after)
@@ -187,12 +201,12 @@ def main():
             assert np.allclose(base[base[:,2]>1520.],V[base[:,2]>1520.])
         body=scene.objects['Body'].evaluated_get(dg)
         tag='Standing' if frame==1 else 'A'
-        coords=read(body.data.vertices,expected=current['keys'][tag]['evaluated'])
+        coords=read(body.data.vertices,expected=final['changes'][tag]['evaluated'])
         assert np.max(np.abs(coords-read(m.shape_keys.key_blocks[tag].data)))<2.e-7
         assert np.array_equal(vertices['Trunks'],shorts.astype('f8')*1000.)
         for name,row in current['face_vertices'].items():
             assert np.max(abs(V[row['id']]-marks['face'][name]))<.001
-        validate(body.data)
+        junction.topology(body.data,junction.EXPECTED['Clay'])
         for name,i in ANCHORS.items():
             assert np.max(abs(V[i]-marks['face'][name]))<.001
         Q,T=polygons(body.data)
@@ -203,7 +217,10 @@ def main():
         record['eye_separation_lower_mm'][str(frame)]=gaps
         record['support_centers'][str(frame)]=centers(body,marks,frame)
         record['poses'][str(frame)]=info
-    record['local_edit_verified']={k:r['evaluated'] for k,r in current['keys'].items()}
+    record['local_edit_verified']={k:final['changes'][k]['evaluated'] for k in ('Standing','A')}
+    record['junction_r09_raw']=junction.EXPECTED
+    record['reversed_to_r08']=junction.INITIAL
+    record['junction_replayed']=True
     record['support_r08_raw']=support.AFTER
     record['reversed_to_r07']=support.POSE
     record['face_vertices_checked']=len(current['face_vertices'])

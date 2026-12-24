@@ -45,7 +45,7 @@ def main(first, second, destination):
     rev, poses = signatures(first)
     other_rev, other_poses = signatures(second)
     assert (rev, poses) == (other_rev, other_poses), (rev, poses, other_rev, other_poses)
-    for file in ('landmarks.json', 'reopen.json', 'brow-r06.json', 'orbit-r07.json', 'support-r08.json'):
+    for file in ('landmarks.json', 'reopen.json', 'brow-r06.json', 'orbit-r07.json', 'support-r08.json', 'junction-r09.json'):
         assert (first/file).read_bytes() == (second/file).read_bytes(), file
     for file in ('brow-r06.npz','orbit-r07.npz'):
         with np.load(first/file,allow_pickle=False) as a, np.load(second/file,allow_pickle=False) as b:
@@ -55,7 +55,12 @@ def main(first, second, destination):
     with np.load(first/path,allow_pickle=False) as a, np.load(second/path,allow_pickle=False) as b:
         assert a.files==b.files==[t+'_'+k for t in ('Standing','A','Trunks') for k in ('id','old_m','new_m')]
         assert all(np.array_equal(a[k],b[k]) for k in a.files)
+    path='junction-r09.npz'
+    with np.load(first/path,allow_pickle=False) as a, np.load(second/path,allow_pickle=False) as b:
+        assert a.files==b.files==[t+'_'+k for t in ('Standing','A','Clay') for k in ('id','before','after')]
+        assert all(np.array_equal(a[k],b[k]) for k in a.files)
     data = {
+        'junction_patch_and_report_match': True,
         'support_patch_and_report_match': True,
         'revision': rev,
         'source_sha256': sha256((first/'source.blend').read_bytes()).hexdigest(),
