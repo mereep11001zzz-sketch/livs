@@ -54,6 +54,12 @@ def apply(v,t,idx,delta,before,after):
 def selection(pid,before,after,v):
     x,y,z=v.T
     a=np.abs(x)
+    # Independent spatial guards on the pre-edit surface. Use the bounds of
+    # the recorded controls and additionally verify the permitted axes.
+    if (before,after,pid)==('r05','r06','M01'):
+        return {'glabella_to_orbit':(a<34)&(y>136.8)&(z>1677)&(z<1733)}
+    if (before,after,pid)==('r05','r06','F01'):
+        return {'upper_lateral_lid':(a>38)&(a<61)&(y>89)&(z>1571)&(z<1600)}
     if (before,after,pid)==('r04','r05','F01'):
         return {
             'occiput_neck':(a<57)&(y<-10)&(abs(z-1543)<14),
@@ -113,6 +119,10 @@ def against(pid,before,after,cache,dest):
         supports=selection(pid,before,after,v)
         idx=np.flatnonzero(np.any(w!=v,axis=1)).astype('<i4')
         delta=w[idx]-v[idx]
+        if (before,after)==('r05','r06'):
+            locked=[0,2] if pid=='M01' else [0]
+            assert np.all(delta[:,locked]==0.)
+            rec['locked_axes']=['XYZ'[k] for k in locked]
         active=sum(a[idx].astype('i1') for a in supports.values())
         assert len(idx)>0 and (active==1).all()
         rec['changed_vertices']=len(idx)
