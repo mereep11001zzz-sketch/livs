@@ -1,6 +1,6 @@
-# F01 成人女性の設計検証原本 DV01-08
+# F01 成人女性の設計検証原本 DV01-09
 
-作業枝 `work/livs-g1-design-validation-r01`、固定起点 `a75259de77c13d53f226f7858a8a1692f8fa199f`。[本人決定 B](../../README.md) に基づく第8稿。初版は `04513df7026d9ea796f7a3600beef118a8e2f762` に保全した。正式採用、製品モデル、エンジン実装、ゲーム試験には進めていない。
+作業枝 `work/livs-g1-design-validation-r01`、固定起点 `a75259de77c13d53f226f7858a8a1692f8fa199f`。[本人決定 B](../../README.md) に基づく第9稿。初版は `04513df7026d9ea796f7a3600beef118a8e2f762` に保全した。正式採用、製品モデル、エンジン実装、ゲーム試験には進めていない。
 
 ## 開き方と範囲
 
@@ -17,15 +17,51 @@ Linux。初回環境の Python 3.12.14、NumPy 2.3.5、SciPy 1.17.0、scikit-ima
 ```sh
 export OPENBLAS_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1
 bash build.sh "$PWD/rebuild"
-python3 replay8.py rebuild
-python3 sections8.py rebuild
-blender --background --factory-startup --disable-autoexec -t 2 rebuild/source.blend
+python3 replay9.py rebuild
+python3 sections9.py rebuild
+env -u PYTHONPATH blender --background --factory-startup --disable-autoexec -t 2 \
+  rebuild/source.blend --python-exit-code 1 --python read9.py -- rebuild r09/cameras.json
 ```
 
-- [build.sh](build.sh) から [generate.py](generate.py) を実行し、作業用の `surface.npz` と設計点 `landmarks.json`、眼瞼の修正 `lid-layer.npz` と `lid-layer.json`、鼻翼の修正 `alar-layer.npz` と `alar-layer.json`、第8稿の支持面 `support-layer.npz` と `support-layer.json`、`support-points.json` を出力する。[assemble.py](assemble.py) が空の Blender シーンに取り込み、無彩色の材質、下着の別コレクション、同一頂点の変形キーを作り、圧縮した `source.blend` を保存する。NPZ は再生成時の中間物。保存後の Blender 原本の表示に不要。
+- [build.sh](build.sh) から [generate.py](generate.py) を実行し、作業用の `surface.npz` と設計点 `landmarks.json`、眼瞼の修正 `lid-layer.npz` と `lid-layer.json`、鼻翼の修正 `alar-layer.npz` と `alar-layer.json`、第8稿の支持面 `support-layer.npz` と `support-layer.json`、`support-points.json` を出力する。続けて第9稿の接続 `connection-layer.npz` と `connection-layer.json`、`connection-points.json` を書き出す。[assemble.py](assemble.py) が空の Blender シーンに取り込み、無彩色の材質、下着の別コレクション、同一頂点の変形キーを作り、圧縮した `source.blend` を保存する。NPZ は再生成時の中間物。保存後の Blender 原本の表示に不要。
 - [portrait.py](portrait.py) で頭蓋・顎・頬・眉稜・鼻唇・耳輪を高さ別の断面と局所形状で記述し、眼の外形と上下瞼を同じ眼球曲面で設計した。[figure.py](figure.py) は頸部、肩帯、胸郭、骨盤、上肢、下肢の断面を連続させる。[digits.py](digits.py) は左右の手指・足趾、足底支持域とアーチを別々の輪郭で加える。[field.py](field.py) の曲線補間と符号つき形状場から [scikit-image の marching_cubes](https://scikit-image.org/docs/0.25.x/api/skimage.measure.html#skimage.measure.marching_cubes) を用いて各領域を抽出し、[seams.py](seams.py) で手首・脚・首の断面ループを縫合した。
 - [surface.py](surface.py) の `Eye.R` と `Eye.L` は眼窩と対応する別の閉曲面。虹彩と瞳は同一眼球面上の灰色の明度差で区別。眼瞼、眉の隆起、口裂、鼻孔のくぼみと耳は `Body` の一部。[garments.py](garments.py) は同じ体表から襟ぐり・肩紐・脇・腰・裾を切り出し、内外面と端を閉じる。肩を左右それぞれ約 31.5° 広げる際、実際につながる体表上の重みを用いてブラに追随させる。パンツには腕の変形を与えない。[landmarks.py](landmarks.py) で自然立位の顔点、提案中心と腕の変更点を出す。
 - 統括の MCP 動作確認と分け、本原本は既存 MCP の関節試験用 model_blockout を使用せず、同じ Cloud の Blender CLI と bpy を使用。外部ファイル参照やスクリプトの自動実行は表示に不要。処理には [NumPy](https://numpy.org/doc/stable/)、[SciPy](https://docs.scipy.org/doc/scipy/)、scikit-image の公開 API を用いた。各ライブラリの再配布や外部のモデル素材は含まない。
+
+## 第9稿で検証した接続
+
+[第8稿の原本](https://github.com/mereep11001zzz-sketch/livs/tree/30e10aa2dbf0f81ebfd20164b4c46a63f186bcd5/docs/design/human-liv-g1-design-validation-r01/dv01/F01)、[原画の観測範囲](../../../human-liv-baseline-r03/approved-F01-face-crop.png)、同じ原本の通常光・反転光、頭部を単一材にした画で、面の違いと無彩色の明度差を分けて調べた。正面と両斜めで下唇から顎への丸みがつながり、眉頭の下の陰が短くなった。原画に対して白目が目頭側に長く、目尻の暗い縁に跳ねがあり、視線が強い。下唇の中央だけが丸く盛り上がる印象も残る。外観は再検討を含む**設計検証候補**。本人の採用判断やゲームでの見え方は未確認。
+
+### 形を変えた理由
+
+| 対象 | 比較と採った処理 | 限界・副作用 |
+|---|---|---|
+| [外眼角](canthus9.py) | 第8稿で上瞼の外側に短い折れが増えた。頂点を単純に平均する試みでは細い三角形が潰れた。辺の長さ、面積、向きと位置を保つ項を設け、角度の大きい対に強く効く A を採った。389 頂点、最大 0.091 mm。 | 強い B との見た目の差は小さい。目尻の急な折れは少し緩んだが、斜めの拡大像では中央寄りに小さい段が残る。 |
+| [眉頭と眼窩](brow9.py) | 眉の濃度を肌に揃えても、目頭上に急な縦陰と白い弧が残った。眉稜の前面から上瞼へ渡る面を厚くし、眉頭の内側に傾きをつけた C を採った。12,636 頂点、最大 2.077 mm。 | D では白線とともに瞼の薄い折れまで弱くなった。E は眉頭の上角を丸めると単一材でも三角の陰が強まった。眉の濃度、眼球、虹彩、上下の露出縁と眼角の登録点を保った。 |
+| [唇から顎](labial9.py) | 下唇下に深い半月形の陰が出ていた。奥行だけを変え、下唇の脇から口角・顎先上までを連続させた C を採った。26,190 頂点、最大 2.224 mm。 | A と B は横から顎にもう一つ山が見えた。C も口角寄りで下唇の曲がりが増える箇所がある。口幅と高さ、顎先下端は同じ。 |
+| [脚口](leg9.py) | 肌との間隔を詰めた A、縁と周辺を一緒に薄くした B、左右それぞれの脚口の高さに沿って最後の約 6.8 mm で外面の傾きを変えた C を照合。正面の突起が B と C でやや弱まり、身頃と内面を保てる C を採った。637 頂点、最大 0.918 mm。 | 真横で長い弧はほぼ同じ。脚口の下の短い暗線は残る。右脚口の後方に 90° を超える辺が 1 本増えた。 |
+| 変更を見送った箇所 | 右袖ぐりの明るい部分は肌、そのすぐ下は布の端面だった。袖ぐりと脇の裾は衣類案 A と B の差が小さく、ブラを維持した。 | A ポーズの脇に局所的な張りと陰が残る。服の伸び、圧力、運動時の接触を検証していない。 |
+
+### 再現と復元
+
+[部位と局所軸](connection-regions.csv) の 4 処理はすべて、同じ手順で生成した第8稿の座標を読む。第8稿の 21 配列が [既存の値](anchors8.json) と一致することを確認し、[第9稿の処理](connection9.py) を重ならない頂点群に適用して [今回の値](anchors9.json) と照合する。眼球、体表のうち Z が 1465 mm 未満の 455,667 頂点、ブラ、パンツの内面、三角形の順序、材質と無彩色の属性値は維持。両姿勢の手足の寸法、関節と指趾の提案中心、身長 1700 mm も維持した。目の開きや瞬目の制御、視線の変更は行っていない。
+
+- [差分記録](connection-layer.json) と [圧縮配列](connection-layer.npz) の頂点・面 ID は 0 始まり。各処理の `_rows` は対応する物体の `_ids` 内の行番号。変位の単位は mm。立位と A の座標を別々に戻す。顔と服の左右は本人右が `.R`、左が `.L`。中央をまたぐ口元だけ `.M` の寄与を |X| が 0〜7 mm の範囲で左右の寄与へ滑らかに移す。各処理は本人の元の左右差を使う。
+- [復元試験](replay9.py) で `base,final = load(folder)` とし、`spec = connection9.fields(base)`、`connection9.combine(base,spec,{'H02.arch.R':1.0})` の順に呼ぶと、本人右の眉頭支持だけを検査できる。空の辞書は全解除、省略した係数は 0、辞書自体を省略した場合は全て 1。[検査結果](connection-replay.json) は単独 9 件と左右別・半量・再適用など 8 設定を含む。反対側への変更は 0。解除時に第8稿の全配列、再適用時に第9稿の全配列が一致した。第8稿の差分を逆に適用すると第7稿の該当座標も一致した。全係数の組み合わせの干渉は未検証。
+- [登録点](connection-points.json) で両眉頭、左右の上唇の山と口角、口裂中央、下唇下端が動いた。瞳、内外眼角、上下瞼中央、鼻と耳、顎先下端の登録点は不変。差分の固定境界は体表 1,565 頂点、脚口 483 頂点。隣接面を含む体表の法線変化の 95 パーセンタイルは 0.259°、最大は 13.076°。移動点に接する面の面積比は体表で 0.577〜1.861、脚口で 0.548〜1.059。局所的には変化が大きい。
+
+### 断面、折れ、衣類の確認
+
+[断面と辺の検査](sections9.py) は生成時の倍精度座標を使い、[再読込](read9.py) は保存した Blender 原本の実形状と [共通カメラ](r09/cameras.json) を使う。両者は精度が異なる。
+
+- [断面 2,733 標本](connection-sections.csv) は顔の前方 +Y 側から最初に当たる体表面の交点と三角形 ID。0.5 mm 刻みで、眉・眼窩は X 方向の前後各 3 mm、口元は Z 方向の上下各 5 mm の弦が作る方向差を求めた。[最大方向差](connection-turns.csv) は絶対値。眉・眼窩の列位置は各側の |X| を使う。顔の正中や対称性を仮定していない。
+- Z = 1590 mm の内側から上瞼にかけての方向差は右 60.19° → 41.21°、左 61.11° → 42.16°。一方 Z = 1586 mm では右 58.54° → 64.92°、左 42.85° → 57.37°。口元の X = −1.15 mm で下唇下の谷は 43.83° → 32.78°、その下の顎は 17.33° → 18.02°。右 X = 18.85 mm の下唇は 44.45° → 55.21°。明暗の改善だけで一様な滑らかさを主張できない。
+- [隣接面の二面角](connection-bends.json) は各処理の変更点に接する全ての三角形、及び隣り合う固定面との間で計算した。[個別の辺](connection-edges.csv) で、目尻に 90° を超える辺は両姿勢とも 10 → 0、最大 125.82° → 75.06°。眉支持の最大は 64.05° → 70.14°、口元は 42.57° → 46.53°。脚口は内側を含む 2,871 辺のうち 328 → 164 辺。端面と外面の境界で両端の頂点を動かした 310 辺に限ると中央値は 90.50° → 79.05°、90° 超は 167 → 3 辺。
+- [投影検査](connection-visibility.csv) は画面左上の画素中心を (0,0) とし、両側の三角形へ各 3 点をわずかに寄せ、最初に当たる面を照合した。右脚口後方の 19524–19523 は 86.06° → 93.54°、第9稿の長さ 0.183 mm。骨盤正面では隠れ、背面の全身で 0.122 px、右脚後面で 0.146 px。実際の線の太さはこの投影長からは決まらない。
+- [縁の対応点](connection-seams.csv) で、正面の脚口外側の厚みは約 2.09 → 1.22 mm、内面から肌までの距離は約 0.938 mm を維持。右袖ぐり 16625・16626 は内面から肌までの距離が立位 0.953 mm、A で 0.761〜0.783 mm。脇裾 16336・16337 は両姿勢とも約 0.97 mm。厚みは外内の対応点間の距離、空間は布の点から体表への最短距離で、測る方向が異なる。
+- [原本の再検査](connection-inspection.json) で、保存頂点・姿勢キー・三角形順と灰色属性を再照合した。評価後の位置と格納精度に丸めた設計値との差は最大 0.000030 mm。[提案中心と被覆](controls.json) で両姿勢の 99 点は全て体表内、ブラ 2,945 点と A の 2,924 点、パンツ各 3,235 点の指定域で被覆漏れは 0。[近接検査](connection-proximity.json) で部品頂点と面重心から体表への最短標本は、右眼 0.2503、左眼 0.2512、ブラ 0.8749 と A で 0.4650、パンツ 0.1440 mm。視覚上の隙間や瞬目時の密閉、衣類の動作中の被覆を保証する値ではない。
+
+以下は各版当時の記録。過去の再生成にはその版の固定ファイル一式を用いる。
 
 ## 第8稿の造形判断
 
