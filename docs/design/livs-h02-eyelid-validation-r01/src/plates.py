@@ -97,7 +97,9 @@ def onset(out,views,data):
                             d.ellipse((X-r,Y-r,X+r,Y+r),outline=c,width=n)
                             d.line((A-4,B,A+4,B),fill=c,width=n)
                             d.line((A,B-4,A,B+4),fill=c,width=n)
-        if revised:
+        if (data/'corners.csv').is_file():
+            note='目頭に面を加えた静止試作。対応点は同じ後縁の座標で、追加面の端は採点に含めない。奥行き、本人同一性、実寸は未確定。'
+        elif revised:
             test=next(r for r in rows if r['subject']=='F01' and r['side']=='L' and r['landmark']=='browPeak')
             note=f"眉と睫毛の仕上げ版。女性本人の左眉山の投影誤差は {float(test['delta_px']):.3f} px。瞳孔は登録用。実寸・奥行き・同一人物性は未確定。"
         else:
