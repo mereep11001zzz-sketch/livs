@@ -156,6 +156,9 @@ def deliver(archive,destination):
         target = Path(destination).resolve()
         target.mkdir(parents=True,exist_ok=True)
         install(ob, target)
+        # 第6稿までの実形状と台帳を照合してから、下眼瞼と頬だけを変える。
+        import orbit_release
+        orbit_release.install(s, ob, target)
         bpy.ops.wm.save_as_mainfile(filepath=str(target/'source.blend'),compress=True,check_existing=False)
 
 

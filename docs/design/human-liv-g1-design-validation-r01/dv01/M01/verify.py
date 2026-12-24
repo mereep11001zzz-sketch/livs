@@ -13,7 +13,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from ocular import clearance
 from pose import rotate
 import brow_control as bc
-from brow_release import read, validate, EXPECTED_COORDS, REVISION, ANCHORS
+from brow_release import read, validate, ANCHORS
+import orbit_control as oc
+from orbit_release import EXPECTED_COORDS, REVISION, DESIGN
 
 
 def vertex_fans(m):
@@ -126,14 +128,30 @@ def main():
     scene=bpy.context.scene
     assert scene['revision']==marks['revision']==REVISION
     log=json.loads(path.with_name('brow-r06.json').read_text())
-    assert log['base_source_sha256']==bc.BASE and log['revision']==REVISION
+    assert log['base_source_sha256']==bc.BASE and log['revision']==oc.VERSION
     with np.load(path.with_name('brow-r06.npz'),allow_pickle=False) as patch:
         ids,old,new=[patch[key] for key in ('id','old_m','new_m')]
     assert (bc.digest(ids),bc.digest(old),bc.digest(new))==(log['index_sha256'],log['before_sha256'],log['after_sha256'])
+    local=json.loads(path.with_name('orbit-r07.json').read_text())
+    assert local['revision']==REVISION and local['design']==DESIGN
+    assert local['base_source_sha256']==oc.BASE and local['pose_keys_sha256_before']==oc.POSE
+    with np.load(path.with_name('orbit-r07.npz'),allow_pickle=False) as patch:
+        orbit_ids,orbit_before,orbit_after=[patch[key] for key in ('id','old_m','new_m')]
+    assert (bc.digest(orbit_ids),bc.digest(orbit_before),bc.digest(orbit_after))==(
+        local['index_sha256'],local['before_sha256'],local['after_sha256'])
+    assert not np.intersect1d(ids,orbit_ids).size
+    assert np.array_equal(orbit_before[:,::2],orbit_after[:,::2]) and np.all(orbit_before[:,1]!=orbit_after[:,1])
     m=scene.objects['Body'].data
     validate(m)
     for key in m.shape_keys.key_blocks:
-        a=read(key.data,expected=log['pose_keys_sha256_after'][key.name])
+        a=read(key.data,expected=local['pose_keys_sha256_after'][key.name])
+        assert np.array_equal(a[orbit_ids],orbit_after)
+        a[orbit_ids]=orbit_before
+        assert bc.digest(a)==oc.POSE[key.name]==log['pose_keys_sha256_after'][key.name]
+        if key.name=='Standing':
+            recalculated,changed,guards=oc.patch(a,DESIGN)
+            assert np.array_equal(changed,orbit_ids) and np.array_equal(recalculated[orbit_ids],orbit_after)
+            assert guards==local['aperture_and_socket']
         assert np.array_equal(a[ids],new)
         a[ids]=old
         assert bc.digest(a)==bc.POSE[key.name]
@@ -160,7 +178,7 @@ def main():
         body=scene.objects['Body'].evaluated_get(dg)
         tag='Standing' if frame==1 else 'A'
         coords=read(body.data.vertices,expected=EXPECTED_COORDS[tag])
-        assert np.array_equal(coords[ids],new)
+        assert np.array_equal(coords[ids],new) and np.array_equal(coords[orbit_ids],orbit_after)
         validate(body.data)
         for name,i in ANCHORS.items():
             assert np.max(abs(V[i]-marks['face'][name]))<.001

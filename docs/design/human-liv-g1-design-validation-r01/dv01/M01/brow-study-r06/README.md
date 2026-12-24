@@ -1,6 +1,8 @@
 # M01 の眉頭から鼻根、内眼窩への連続面
 
-[第6稿の全身原本](../source.blend) には試案 **D** を適用した。眉を載せる面を作り、中央のやや低い位置で鼻根へ折り、左右では目頭の上から奥へ回す。原画では眉間の縦の絞り、鼻根の短い陰、その両側の後退が一続きに見える。第5稿は額と鼻根が一枚の面に近く、内眼角の上に細い明るい縁が目立った。試案では眉色と眼の位置を固定し、明度を均一にした体表と別方向の光でも面が読めるかを見た。
+[第6稿の原本・生成手順・試作一式](https://github.com/mereep11001zzz-sketch/livs/tree/5857d8d217f6acf9b665207108465069a9e2d498/docs/design/human-liv-g1-design-validation-r01/dv01/M01) は 5857d8d2 で固定した。
+
+[第6稿の全身原本](https://github.com/mereep11001zzz-sketch/livs/blob/5857d8d217f6acf9b665207108465069a9e2d498/docs/design/human-liv-g1-design-validation-r01/dv01/M01/source.blend) には試案 **D** を適用した。眉を載せる面を作り、中央のやや低い位置で鼻根へ折り、左右では目頭の上から奥へ回す。原画では眉間の縦の絞り、鼻根の短い陰、その両側の後退が一続きに見える。第5稿は額と鼻根が一枚の面に近く、内眼角の上に細い明るい縁が目立った。試案では眉色と眼の位置を固定し、明度を均一にした体表と別方向の光でも面が読めるかを見た。
 
 | [正本の顔の切り出し](../../../../human-liv-baseline-r03/approved-M01-face-crop.png) | 第5稿 | 第6稿に用いた D |
 |---|---|---|
@@ -25,7 +27,7 @@
 - **B**　眉弓の支えを外へ分散し、内眼窩の壁を下げた。丸い突出は弱まったが、中央と左右が同じ高さで立ち上がるため両眉を結ぶ陰が一本の水平な帯に見えた。
 - **C**　正中で低く、左右で高く面を切り替えた。短い陰と縦筋が斜めでも読め、原画角では眉間を寄せ過ぎた印象は弱い。一方、独立レビューで真横の眉間の輪郭が二段に見えるとの指摘があった。前方へ最も張り出す箇所が、中央から眉の内側へ急に切り替わる位置に一致する。
 - **D**　鼻根の底と眼窩の落ち込みを保ち、切り替わりの前後だけで中央の支えを増し、眉弓の内側を少し戻した。[C の横](C/profile.png) で角度が一度折れ返った位置が [D の横](D/profile.png) で一続きになった。独立レビューでも D の斜めと反転光で短い中央の陰が残り、眉間の突出の再発や怒りの強まりは目立たなかった。
-- **保留**　体表を一色にすると眉の縦筋が細く立つ。下からは目頭の明るい縁がまだ読める。正中の縦断で面の向きの変化が第5稿より大きい。眉を寄せた際の表情、見えない眼窩壁、実際の横顔との対応、同一人物と感じるかは未確定。眉と眼以外の評価は [全身の検討記録](../README.md) に残す。
+- **保留**　体表を一色にすると眉の縦筋が細く立つ。下からは目頭の明るい縁がまだ読める。正中の縦断で面の向きの変化が第5稿より大きい。眉を寄せた際の表情、見えない眼窩壁、実際の横顔との対応、同一人物と感じるかは未確定。眉と眼以外の評価は [全身の検討記録](https://github.com/mereep11001zzz-sketch/livs/blob/5857d8d217f6acf9b665207108465069a9e2d498/docs/design/human-liv-g1-design-validation-r01/dv01/M01/README.md) に残す。
 
 ## 断面と副作用
 
@@ -52,23 +54,24 @@
 
 [参照復元](https://github.com/mereep11001zzz-sketch/livs/blob/c1b1441af01cd99132f0c20ef6b378e98c1b6209/.agents/skills/livs-reference-reconstruction/SKILL.md) と [局所編集の運用](https://github.com/mereep11001zzz-sketch/livs/blob/c1b1441af01cd99132f0c20ef6b378e98c1b6209/docs/design/livs-skill-architecture-r01/hybrid-sculpt-workflow.md) を読み、対象、目的、変更量、非対応条件、画角、周辺への影響を分けて記録した。手順の自動発動やツール単独の有効性は未検証。
 
-- 試案の元は [第5稿](https://github.com/mereep11001zzz-sketch/livs/tree/4ee08178952595c6fde20ea456fc95d67f5c26ad/docs/design/human-liv-g1-design-validation-r01/dv01/M01) の `DV01-M01-05`、SHA-256 `341db33b8786e27b4b60ec0547d55994d01f5c691912a0761733017b8bddf9eb`。第6稿の原本は `9b79ce0a290dd25b4297acdff1de438f3ad6d4f1bce3698eba3ce87bfccd7cf8`。[再実行検査](inspect_brow.py)・[両原本と試作の照合](inspect-brow.json)・[第6稿の差分台帳](../brow-r06.json)・[第6稿の実差分](../brow-r06.npz)。
-- [制御値](../brow_control.py) の表は正中からの距離 0、3.6、5.8、7.8、11、15.5、20、26、34 mm の 9 列と高さの行で構成する。表の値は前方 +Y へ動かす mm 数。両端で傾きを 0 にした三次スプラインを縦横に適用する。D は C の面に `JOIN` で高さ 1696〜1716 mm の正中側と眉弓側の支持を別々に加えた。C に対して 11,802 頂点、−0.610〜+0.676 mm。試案 A〜D は互いに積み重ねない。
-- 範囲は |X| < 34、Y > 136.8、1677 < Z < 1733 mm。Y 136.8〜145、Z は下端 `1682 + 0.78 max(|X|−9,0)` から 6.5 mm 上まで緩やかに重みを増す。B 以降では [左右の眼裂を作る式](../portrait.py) の `orbital` 第 3 戻り値の左右で小さい方が 1.65 以下なら固定し、5.25 まで徐々に重みを戻す。眼裂を近似するこの値は三次元の最近距離と異なる。
+- 試案の元は [第5稿](https://github.com/mereep11001zzz-sketch/livs/tree/4ee08178952595c6fde20ea456fc95d67f5c26ad/docs/design/human-liv-g1-design-validation-r01/dv01/M01) の `DV01-M01-05`、SHA-256 `341db33b8786e27b4b60ec0547d55994d01f5c691912a0761733017b8bddf9eb`。第6稿の原本は `9b79ce0a290dd25b4297acdff1de438f3ad6d4f1bce3698eba3ce87bfccd7cf8`。[再実行検査](inspect_brow.py)・[両原本と試作の照合](inspect-brow.json)・[第6稿の差分台帳](https://github.com/mereep11001zzz-sketch/livs/blob/5857d8d217f6acf9b665207108465069a9e2d498/docs/design/human-liv-g1-design-validation-r01/dv01/M01/brow-r06.json)・[第6稿の実差分](https://github.com/mereep11001zzz-sketch/livs/blob/5857d8d217f6acf9b665207108465069a9e2d498/docs/design/human-liv-g1-design-validation-r01/dv01/M01/brow-r06.npz)。
+- [制御値](https://github.com/mereep11001zzz-sketch/livs/blob/5857d8d217f6acf9b665207108465069a9e2d498/docs/design/human-liv-g1-design-validation-r01/dv01/M01/brow_control.py) の表は正中からの距離 0、3.6、5.8、7.8、11、15.5、20、26、34 mm の 9 列と高さの行で構成する。表の値は前方 +Y へ動かす mm 数。両端で傾きを 0 にした三次スプラインを縦横に適用する。D は C の面に `JOIN` で高さ 1696〜1716 mm の正中側と眉弓側の支持を別々に加えた。C に対して 11,802 頂点、−0.610〜+0.676 mm。試案 A〜D は互いに積み重ねない。
+- 範囲は |X| < 34、Y > 136.8、1677 < Z < 1733 mm。Y 136.8〜145、Z は下端 `1682 + 0.78 max(|X|−9,0)` から 6.5 mm 上まで緩やかに重みを増す。B 以降では [左右の眼裂を作る式](https://github.com/mereep11001zzz-sketch/livs/blob/5857d8d217f6acf9b665207108465069a9e2d498/docs/design/human-liv-g1-design-validation-r01/dv01/M01/portrait.py) の `orbital` 第 3 戻り値の左右で小さい方が 1.65 以下なら固定し、5.25 まで徐々に重みを戻す。眼裂を近似するこの値は三次元の最近距離と異なる。
 - `Body` の 737,262 頂点のうち D で動いた 25,195 点の変更前の範囲は X −33.955〜+33.964、Y 136.840〜154.690、Z 1682.037〜1732.830 mm。Y だけ −3.880〜+2.241 mm。各案の `patch.npz` に 0 始まりの同一頂点番号 `id` と変更前後 `old_m`、`new_m` を m 単位で格納。両姿勢に同じ差が入り、残る 712,067 頂点、面の順序、明度、左右の眼球、パンツ、内部中心、手指・足趾の設計点は維持した。
 - 画面左の眉頭 678201 番と右の 649951 番の Y は −0.953 と −0.958 mm 変化した。原画角で同じ頂点を投影した際の変化は横・縦とも 0.009 px 未満。眉の X・Z は固定。実レンダーで人が読む眉頭の位置は陰で変わり得る。
-- [D の局所検査](D/check.json) では変位に触れる 25,645 面で四角面の両方の対角を検査し、面積比は 0.484〜1.489、法線変化の最大は 51.94°、90° 以上は 0。立位の変位域を囲む箱の評価三角形 59,741 枚を対象に、頂点を共有しない組のうち変位面を含む重なりは 0。隣接面や全身の自己交差については独立検査を参照する。立位と A の生の姿勢キーと評価後の体表を別に照合した。全身を別起動で調べた結果は [再読込記録](../reopen.json)。
+- [D の局所検査](D/check.json) では変位に触れる 25,645 面で四角面の両方の対角を検査し、面積比は 0.484〜1.489、法線変化の最大は 51.94°、90° 以上は 0。立位の変位域を囲む箱の評価三角形 59,741 枚を対象に、頂点を共有しない組のうち変位面を含む重なりは 0。隣接面や全身の自己交差については独立検査を参照する。立位と A の生の姿勢キーと評価後の体表を別に照合した。全身を別起動で調べた結果は [再読込記録](https://github.com/mereep11001zzz-sketch/livs/blob/5857d8d217f6acf9b665207108465069a9e2d498/docs/design/human-liv-g1-design-validation-r01/dv01/M01/reopen.json)。
 
 ## 再生成手順と制限
 
-全身を新しく作る場合は [原本の手順](../README.md) を使う。この工程では画像、既存の原本、差分ファイルを入力にしない。独自に記述した形状式から空シーンで第5稿までと同じ基礎面を作り、面と頂点の同一性を確認後、[第6稿の編集手順](../brow_release.py) で制御値から D を再計算する。
+全身を新しく作る場合は [原本の手順](https://github.com/mereep11001zzz-sketch/livs/blob/5857d8d217f6acf9b665207108465069a9e2d498/docs/design/human-liv-g1-design-validation-r01/dv01/M01/README.md) を使う。この工程では画像、既存の原本、差分ファイルを入力にしない。独自に記述した形状式から空シーンで第5稿までと同じ基礎面を作り、面と頂点の同一性を確認後、[第6稿の編集手順](https://github.com/mereep11001zzz-sketch/livs/blob/5857d8d217f6acf9b665207108465069a9e2d498/docs/design/human-liv-g1-design-validation-r01/dv01/M01/brow_release.py) で制御値から D を再計算する。
 
-次の例は **試案だけ** を追試する場合。第5稿の原本とカメラの両方が入った [固定版 e548865f](https://github.com/mereep11001zzz-sketch/livs/tree/e548865f100b1613a5a176a2d68e57eb13b1182a/docs/design/human-liv-g1-design-validation-r01/dv01/M01) を別に展開し、その `M01` ディレクトリを環境変数 `BASE` に設定する。兄弟ディレクトリの `shared/lighting.py` も同じ版が必要。コマンドはこの README のディレクトリで実行する。出力先は新規の `rerun` と `archive` を使う。
+次の例は **試案だけ** を追試する場合。第5稿の原本とカメラの両方が入った [固定版 e548865f](https://github.com/mereep11001zzz-sketch/livs/tree/e548865f100b1613a5a176a2d68e57eb13b1182a/docs/design/human-liv-g1-design-validation-r01/dv01/M01) を別に展開し、その `M01` ディレクトリを環境変数 `BASE` に設定する。兄弟ディレクトリの `shared/lighting.py` も同じ版が必要。第6稿は上記の 5857d8d2 を別に展開し、その `M01` を環境変数 `R06` に設定する。コマンドはこの README のディレクトリで実行する。出力先は新規の `rerun` と `archive` を使う。
 
 ```bash
 set -eu
 export OPENBLAS_NUM_THREADS=1
 test -d "${BASE:?第5稿の M01 ディレクトリを指定}"
+test -d "${R06:?第6稿の M01 ディレクトリを指定}"
 test ! -e rerun
 test ! -e archive
 for code in R05 A B C D
@@ -82,7 +85,7 @@ python3 -B brow_sections.py rerun R05 A B C D
 inkscape rerun/planes.svg --export-filename=rerun/planes.png
 python3 -B brow_archive.py rerun archive
 blender -b --factory-startup --disable-autoexec -t 2 --python-exit-code 1 \
-    -P inspect_brow.py -- "$BASE" .. archive archive/inspect-brow.json
+    -P inspect_brow.py -- "$BASE" "$R06" archive archive/inspect-brow.json
 ```
 
 - [試案生成](brow_trial.py) は固定版の SHA-256、版、顔の計算式、カメラ、照明を照合する。編集対象は `Body` の `Standing` と `A` のみ。頂点数、並び、座標、接続、明度が違うメッシュや別人への適用には非対応。制御値は Blender 4.3.2 の当該メッシュとその配列順に結び付く。[局所検査](brow_audit.py) では頂点が 1 個足りない場合、別姿勢の配列を渡した場合、逆順にした場合を実際に拒否することも確かめた。頂点番号の推定で続行しない。

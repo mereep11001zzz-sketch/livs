@@ -45,16 +45,17 @@ def main(first, second, destination):
     rev, poses = signatures(first)
     other_rev, other_poses = signatures(second)
     assert (rev, poses) == (other_rev, other_poses), (rev, poses, other_rev, other_poses)
-    for file in ('landmarks.json', 'reopen.json', 'brow-r06.json'):
+    for file in ('landmarks.json', 'reopen.json', 'brow-r06.json', 'orbit-r07.json'):
         assert (first/file).read_bytes() == (second/file).read_bytes(), file
-    with np.load(first/'brow-r06.npz',allow_pickle=False) as a, np.load(second/'brow-r06.npz',allow_pickle=False) as b:
-        assert a.files==b.files==['id','old_m','new_m']
-        assert all(np.array_equal(a[k],b[k]) for k in a.files)
+    for file in ('brow-r06.npz','orbit-r07.npz'):
+        with np.load(first/file,allow_pickle=False) as a, np.load(second/file,allow_pickle=False) as b:
+            assert a.files==b.files==['id','old_m','new_m']
+            assert all(np.array_equal(a[k],b[k]) for k in a.files)
     data = {
         'revision': rev,
         'source_sha256': sha256((first/'source.blend').read_bytes()).hexdigest(),
         'method': 'SHA256 of evaluated coordinates <f4, loop vertices / polygon starts / material IDs <i4, Body Clay <f4, in this order',
-        'match': True, 'brow_patch_and_report_match': True,
+        'match': True, 'brow_patch_and_report_match': True, 'orbit_patch_and_report_match': True,
         'poses': poses,
         'landmarks_and_reopen_byte_identical': True,
     }
