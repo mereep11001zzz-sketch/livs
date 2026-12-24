@@ -65,6 +65,7 @@ def onset(out,views,data):
     spec=json.loads((ROOT/'inputs/registration.json').read_text())
     concept=Image.open(ROOT/spec['path'])
     rows=table(data/'registration.csv')
+    revised=any(data.glob('*-groom-only.json'))
     for marks in (False,True):
         im,d=page(1696,1136,'01   /   B' if not marks else '02   /   B',
                   '成人の目元　原画Bと正面像' if not marks else '原画座標に戻した対応点',
@@ -96,7 +97,12 @@ def onset(out,views,data):
                             d.ellipse((X-r,Y-r,X+r,Y+r),outline=c,width=n)
                             d.line((A-4,B,A+4,B),fill=c,width=n)
                             d.line((A,B-4,A,B+4),fill=c,width=n)
-        footer(im,d,'瞳孔は登録用。比較は各16項目。女性本人の左眉山は3.010 pxで読取半径3 pxを超過。奥行き、同一人物性、実寸は未確定。')
+        if revised:
+            test=next(r for r in rows if r['subject']=='F01' and r['side']=='L' and r['landmark']=='browPeak')
+            note=f"眉と睫毛の仕上げ版。女性本人の左眉山の投影誤差は {float(test['delta_px']):.3f} px。瞳孔は登録用。実寸・奥行き・同一人物性は未確定。"
+        else:
+            note='瞳孔は登録用。比較は各16項目。女性本人の左眉山は3.010 pxで読取半径3 pxを超過。奥行き、同一人物性、実寸は未確定。'
+        footer(im,d,note)
         im.save(out/('landmarks.png' if marks else 'reference.png'))
 
 def grid(out,name,tag,title,sub,note,items,cols=2,w=712,h=338):
