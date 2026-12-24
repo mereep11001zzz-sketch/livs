@@ -205,12 +205,16 @@ def layering(inner, outer, dy=0, dz=20):
     cost = (SWATCH[inner["cloth"]]["mm"] + SWATCH[outer["cloth"]]["mm"])/2
     # Edge distance alone cannot tell whether the order is inverted.
     half = (outer["width"]-inner["width"])/2
+    # Cuffs and hems are open. The distance by which one opening extends
+    # beyond another is not a thickness clearance or a collision surface.
+    overhang = {k: half+outer[k]-inner[k] for k in ("left", "right")}
+    overhang["hem"] = outer["hem"]-inner["hem"]-dz
     nesting = min(half, (outer["depth"]-inner["depth"])/2-abs(dy), dz,
-                  outer["hem"]-inner["hem"]-dz, outer["arm"]-inner["arm"]-dz,
-                  *(half+outer[k]-inner[k] for k in ("left", "right")))
+                  outer["arm"]-inner["arm"]-dz)
     gap = round(shortest-cost, 6)
     return dict(pairs=len(gaps), near=[a, b], gap_mm=gap,
-                containment_mm=round(nesting-cost, 6), fits=min(nesting, shortest) >= cost)
+                containment_mm=round(nesting-cost, 6), overhang_mm=overhang,
+                fits=min(nesting, shortest) >= cost)
 
 
 def block(d, y=0):
