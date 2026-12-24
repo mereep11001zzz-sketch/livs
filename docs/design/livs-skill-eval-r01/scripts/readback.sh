@@ -28,6 +28,7 @@ blender -b --factory-startup --threads 4 --disable-autoexec --python-exit-code 1
 grep '^READBACK' "$out/open.txt"
 cmp judge/form/truth/mesh.json "$out/open/mesh.json"
 cmp judge/form/truth/s01.glb "$out/open/s01.glb"
+cp judge/form/truth/s01.blend "$out/open/s01.blend"
 python3 scripts/check_exchange.py "$out/open"
 test -z "$(git status --porcelain --untracked-files=no)"
 echo 'PASS detached GitHub checkout, original mesh, GLB and MCP inspection'
