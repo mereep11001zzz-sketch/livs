@@ -94,6 +94,16 @@ def check_archive():
         report=json.loads(dst.read_text())
         assert report['sha256']==digest_file(path)
         assert len(report['result']['report']['mesh_objects'])==23
+    for folder,n in [('paired',4),('corner',2),('edge',2)]:
+        paths=list((ROOT/folder).glob('*.blend'))
+        assert len(paths)==n
+        for path in paths:
+            dst=ROOT/'data'/folder/'mcp'/(path.stem+'.json')
+            assert digest_file(path)==json.loads(dst.read_text())['sha256']
+    assert all(not r['status'] and float(r['max_edge'])<=.20 for r in checked('data/paired/paired.csv',8))
+    for tag,name in [('corner','corners'),('edge','edges')]:
+        assert all(r['geometry_ok']=='1' and abs(float(r['max_shift']))<=.50 for r in checked(f'data/{tag}/{name}.csv',4))
+    assert all(float(r['max_old'])==float(r['rgb_old'])==0 for r in checked('data/edge/held.csv',2))
     print('ARCHIVE',samples,'motion and static samples, 128 endpoint comparisons, 159 edit checks')
     print('EXPECTED NEGATIVES initial 31/32 landmarks and intersecting baseline carriers retained')
 
@@ -117,7 +127,8 @@ def replay(out):
     for name in ('relief','scan'):
         assert table(out/f'fresh/partial/{name}.csv')==table(ROOT/f'data/partial/{name}.csv')
     assert table(out/'fresh/focus/registration.csv')==table(ROOT/'data/focus/registration.csv')
-    print('REBUILD 26 Blender contracts, matched controls, exposure comparisons',len(stats))
+    assert (out/'read/details.csv').read_bytes()==(out/'fresh/details.csv').read_bytes()
+    print('REBUILD 26 core and 8 static Blender contracts, matched controls, exposure comparisons',len(stats))
     assert all(r['pixels_changed']==0 for r in stats),'Pixel mismatch. Inspect pixels.csv before interpreting.'
 
 if __name__=='__main__':
