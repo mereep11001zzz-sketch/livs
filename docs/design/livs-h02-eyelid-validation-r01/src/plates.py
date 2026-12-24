@@ -111,14 +111,14 @@ def grid(out,name,tag,title,sub,note,items,cols=2,w=712,h=338):
     footer(im,d,note)
     im.save(out/name)
 
-def viewsheets(out,views,data):
+def viewsheets(out,views,data,subjects=SUBJECTS):
     measure=table(data/'eyes.csv')
-    for p in SUBJECTS:
+    for p in subjects:
         def image(tag='front',rec='base'):
             return views/(p+'-'+rec+'-'+tag+'.png')
-        pairs=[('正面','front'),('左斜め 37°','oblique'),('右斜め 37°','reverse'),('切り出し裏面','back'),
+        pairs=[('正面','front'),('左斜め 37°　仰角 6°','oblique'),('右斜め 37°　仰角 6°','reverse'),('切り出し裏面','back'),
                ('本人の右側','other'),('本人の左側','profile'),('上方 32°','up'),('下方 32°','down'),
-               ('中立灰色　整形確認','clay-front'),('光源を左へ移動','rake')]
+               ('中立灰色　面の確認','clay-front'),('光源を左へ移動','rake')]
         grid(out,p+'-views.png','03   /   ORBIT',p+'　同一原本を回り込む',
              '額から頬までの開いた局所面。同じ中立入力と光で比較し、最下段だけ材質、光の順に変更。',
              '側・斜め・上下と裏側は原画で読めない奥行きの候補。切断境界と内部は頭部全体の完成形を表していない。',
@@ -141,10 +141,10 @@ def viewsheets(out,views,data):
               ('base','中立　斜め','oblique'),('mix','複合　斜め','oblique'),
               ('base','中立　下からの拡大','slope'),('mix','複合　下からの拡大','slope')]])
         grid(out,p+'-anatomy.png','06   /   LAYERS',p+'　眼瞼と眼窩の構成',
-             '左眼の同一原本。外面と眼球を順に非表示にして内部の試験形状を確認。接線や交差の検査は別台帳。',
+             '左眼の中立原本。外面と眼球を順に非表示にし、最下段だけ被覆版と比較。内部同士の交差は仕上げ版へ引き継いで修正。',
              '青緑は瞼板、黄は支持脂肪、赤は挙筋側の支持、紫は眼角の付着、砂色は眼窩。色は構造識別用。',
              [('開眼',image('detail')),('閉眼',image('closed-detail')),('眼球と支え',image('layers')),('支持形状',image('layers-only')),
-              ('眼球側の被覆　露出',image('profile')),('眼球側の被覆　全被覆',image('profile','mono'))],w=738,h=436)
+              ('側面　中立',image('profile')),('側面　全面被覆',image('profile','mono'))],w=738,h=436)
         history=[(s,ROOT/'stages'/key/(p+'-base-'+cam+'.png')) for cam in ['front','oblique']
                  for key,s in [('primary','一次面'),('refined','瞼と頬の接続を調整')]]
         history+=[(s,ROOT/'stages'/key/(p+'-base-front.png')) for key,s in [
