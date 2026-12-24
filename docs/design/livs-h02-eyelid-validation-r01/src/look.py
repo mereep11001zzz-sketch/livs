@@ -25,23 +25,23 @@ def colorize(ob,colors,kind):
         bump.inputs['Distance'].default_value=.045
         link(tex.outputs['Fac'],bump.inputs['Height'])
         link(bump.outputs['Normal'],p.inputs['Normal'])
-        p.inputs['Subsurface Weight'].default_value=.095
-        p.inputs['Subsurface Scale'].default_value=1.25
+        p.inputs['Subsurface Weight'].default_value=.022
+        p.inputs['Subsurface Scale'].default_value=.97
     return p
 
 def dress(v,ix,eyes,mesh,material):
     tree=BVHTree.FromPolygons(v.tolist(),chart_faces(ix).tolist())
-    ob=mesh('H02.Surface',v,chart_faces(ix),material('Skin | alveolar',eyes['L']['p']['skin'],.54,.29))
+    ob=mesh('H02.Surface',v,chart_faces(ix),material('Skin | orbit',eyes['L']['p']['skin'],.57,.23))
     colorize(ob,attr_skin(v,ix,eyes),'skin')
     actors={ob.name:ob}
     for idx,e in zip(ix,eyes.values()):
         side=e['side']
         p=e['p']
         pts,fs,fans,colors=optical(e)
-        globe=mesh('Globe.'+side,pts,fs.tolist()+fans.tolist(),material('Iris.'+side,p['iris'],.29,.29))
+        globe=mesh('Globe.'+side,pts,fs.tolist()+fans.tolist(),material('Iris.'+side,p['iris'],.255,.21))
         globe.location=e['center']
         bsdf=colorize(globe,colors,'globe')
-        bsdf.inputs['Coat Weight'].default_value=.50+e['q'](27)
+        bsdf.inputs['Coat Weight'].default_value=.39+e['q'](27)
         bsdf.inputs['Coat Roughness'].default_value=.095
         bsdf.inputs['Coat IOR'].default_value=1.38
         actors[globe.name]=globe

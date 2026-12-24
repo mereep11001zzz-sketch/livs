@@ -82,6 +82,8 @@ def face(e,x,z):
     d+=2.15*g(lat,z,0,14,13.5,9)
     d+=1.65*g(lat,z,24,12,20,5.1)+1.15*g(lat,z,11,9,6,7.5)
     d-=1.35*g(lat,z,37,6,18,7)+.74*g(lat,z,21,-3,6.8,6)
+    d+=(4.3 if e['id']=='M01' else 3.65)*g(lat,z,32,14.7,22.4,7.55)
+    d+=1.72*g(lat,z,13,17,10,7.7)-2.40*g(lat,z,56,5,10,10)
     d+=1.30*g(lat,z,31,-15,17,8)+1.15*g(lat,z,43,-13,15,6)
     d-=furrow*g(lat,z,6+0.018*(z-16)**2,17,1.45,5.6)
     d+=g(lat,z,0,-18,width+0.003*(z+6)**2,24)*(nose+8.8-0.22*(z+17))
@@ -206,6 +208,9 @@ def skin(e,n=FINE,blink=0.,pitch=0.):
     Z=lerp(z+nz*out,zt*(1-.23*(1-v)),h)
     X[-1],Z[-1]=xt,zt
     blend=smooth(0.35,10.5+1.2*a,w-end)
+    bridge=smooth(20,7.4,X)*smooth(.28,4.1,w)
+    brow_support=np.where(top,smooth(0.,6.85,w-end)*smooth(.91,.59,j),0.)
+    blend=1-(1-blend)*(1-bridge)*(1-brow_support)
     D=lerp(np.array(dlist),face(e,X,Z),blend)
     # A protective orbital substrate, smoothly under the softer face transition.
     r2=(X-cx)**2+(Z-cz)**2

@@ -22,12 +22,14 @@ def attr_skin(verts,index,eyes):
         near=smooth(58,25,r)
         cols=np.broadcast_to(base,ix.shape+(3,)).copy()
         for mask,ratio in (
-          (occl, (.73,.63,.61)), (rouge, (1.07,.81,.82)),
+          (occl, (.59,.61,.64)), (rouge, (1.07,.81,.82)),
           (g(x,z,0,-5,6,16), (1.04,1.03,1.0)),
-          (g(x,z,20,9,10,13),(.81,.72,.70)),
+          (g(x,z,20,9,10,13),(.78,.81,.88)),
           ((1+q(32))*g(x,z,e['cx']-4,-8.5,15,5),(.88,.73,.71)),
-          (near*upper*(1-smooth(7,13,r)), (.81,.65,.64)),
-          (near*np.exp(-((t+.89)/.115)**2), (.88,.55,.54)),
+          (near*upper*(1-smooth(7,13,r)), (.70,.57,.56)),
+          (upper*(1-smooth(5,8,r)),(.25,.17,.16)),
+          (g(x,z,33,8,23,5),(.65,.61,.58)),
+          (near*np.exp(-((t+.89)/.115)**2), (.82,.79,.84)),
           ((1-smooth(3,6,r))*np.where(upper,.90,.83), (.78,.52,.63)),
         ):
             cols*=1+mask[...,None]*(np.asarray(ratio)-1)
@@ -50,14 +52,14 @@ def optical(e,segments=192):
     fiber=.075*np.sin(45*t+.55*np.sin(8*t)+u*5)+.097*np.sin(82*t+1.8*u)+.108*radial
     edge=1+.013*np.sin(23*t)+.025*fiber
     collarette=.31*np.exp(-((u-.60-.014*np.cos(27*t))/.09)**2)
-    value=.66+.65*smooth(-.60,.75,-np.sin(t))+.16*np.cos(4*t+u)+collarette+fiber
+    value=.51+.83*smooth(-.60,.75,-np.sin(t))+.16*np.cos(4*t+u)+collarette+fiber
     value*=1-.83*smooth(.85,edge-.04,u)
     body=np.array(e['p']['iris'])*np.maximum(.12,value[...,None])
     body*=lerp(np.array([.85,.88,.86]),np.array([1.1,.98,.90]),smooth(.92,.46,u)[...,None])
-    pupil=np.asarray([.004,.002,.002])
+    pupil=np.asarray([.002,.0009,.0005])
     pigment=lerp(pupil,body,smooth(e['pupil']-.012,e['pupil']+.006,u)[...,None])
     pink=smooth(.46,.95,np.abs(x)/R)
-    white=np.array([.69,.61,.515])*(1-pink[...,None]*np.array([.18,.36,.36]))
+    white=np.array([.36,.265,.211])*(.77 if e['id']=='M01' else 1.)*(1-pink[...,None]*np.array([.18,.36,.36]))
     cloudy=smooth(edge-.018,edge+.036,u)
     col=lerp(pigment,white,np.where(ph<np.pi/2,cloudy,1)[...,None])
     pts=np.stack((x,y,z),-1).reshape(-1,3)
@@ -94,16 +96,16 @@ def lashes(e,G):
     diam=[]
     pts=np.linspace(0,1,8)[None,:]
     for upper,N in ((True,count),(False,int(.55*count))):
-        u=np.linspace(.12,.99,N)+rng.uniform(-.003,.003,N)
+        u=np.linspace(.12,.99,N)+rng.uniform(-.0055,.0055,N)
         u=np.clip(u,0,.999)
         qidx=np.arccos(1-2*u)*G.shape[1]/(2*np.pi)
         if not upper:
             qidx=G.shape[1]-qidx
         k=qidx.astype(int)
         root=lerp(G[LIP,k],G[LIP,k+1],(qidx-k)[:,None])
-        growth=(up if upper else dn)*(.38+.68*smooth(.11,.76,u))*rng.uniform(.7,1.22,N)*(1+q(30))
-        lateral=(u-.32)*1.16+rng.normal(0,.079,N)
-        rise=rng.normal(.12 if upper else -.36,.07,N)
+        growth=(up if upper else dn)*(.38+.68*smooth(.11,.76,u))*rng.uniform(.64,1.25,N)*(1+q(30))
+        lateral=(u-.32)*1.19+rng.normal(0,.11,N) + .19*np.sin(41*np.pi*u)
+        rise=rng.normal(.066 if upper else -.37,.105,N)
         b=e['blink']
         if upper:
             rise-=.89*b
@@ -114,7 +116,7 @@ def lashes(e,G):
             path(1-.38*lateral**2)-path(np.full(N,.17))*pts,
             path(rise)+path(np.full(N,curl if upper else -.22))*pts**1.65,e['s'])
         paths.append(root[:,None,:]+delta)
-        diam.append(gauge*(1.2 if upper else .67)*rng.uniform(.7,1.17,(N,1))*(1-.955*pts**1.24))
+        diam.append(gauge*(1.62 if upper else .52)*rng.uniform(.7,1.17,(N,1))*(1-.955*pts**1.24))
     return tapered(np.vstack(paths),np.vstack(diam))
 
 def brow(e,tree):
@@ -127,7 +129,7 @@ def brow(e,tree):
         z,w=np.moveaxis(polylut(x,base),-1,0)
         taper=np.sqrt(np.maximum(.0001,1-np.maximum(0,1-t/.078)**2))
         z=z+h*w*.5*taper
-        x=x+(.70*h+.6*h*h)*(1-smooth(0,.1,t))
+        x=x+(.25*h+1.12*h*h)*(1-smooth(0,.17,t))
         shape=x.shape
         proj=[tree.ray_cast((float(xx*e['s']),-100.,float(zz)),(0.,1.,0.))[0]
               for xx,zz in zip(x.flat,z.flat)]
@@ -141,15 +143,15 @@ def brow(e,tree):
     f=gridfaces(*t.shape)
     if e['s']==1:
         f=f[:,::-1]
-    N=245
+    N=376
     rng=np.random.default_rng(e['p']['seed']+41*e['s'])
     rt=rng.uniform(.014,.943,(N,1))
-    hh=rng.uniform(-.96,.95,(N,1))
+    hh=rng.uniform(-1.04,1.02,(N,1))
     u=np.linspace(0,1,6)
     dt=rng.uniform(.088,.24,(N,1))*(.7+.3*smooth(0,.36,rt))
     curve=rt+np.minimum(dt,.999-rt)*u
-    h2=hh*(1-.29*u)+(.95-1.22*rt)*u+.16*np.sin(np.pi*u)
+    h2=hh*(1-.19*u)+(.68-.98*rt)*u+.17*np.sin(np.pi*u)
     h2-=.48*u**2
-    hair=point(curve,np.clip(h2,-1.03,1.03),.031+.112*np.sin(np.pi*u))
+    hair=point(curve,np.clip(h2,-1.03,1.03),.017+.078*np.sin(np.pi*u))
     r=.11*(1+e['q'](29))*rng.uniform(.72,1.2,(N,1))*(1-.94*u**1.5)
     return (v.reshape(-1,3),f),tapered(hair,r,4)
