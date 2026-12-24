@@ -20,3 +20,5 @@
 - **造形はLIVS専用の形状・外観スキルを使う。** [livs-modeling-art-direction](.agents/skills/livs-modeling-art-direction/SKILL.md) を全造形、[livs-organic-sculpt](.agents/skills/livs-organic-sculpt/SKILL.md) を有機形状、[livs-production-mesh](.agents/skills/livs-production-mesh/SKILL.md) を変形用・製品化の該当工程に用いる。[技術と評価](docs/design/modeling-skill-standard-r01/README.md)。ランドマーク・穴・数値の合格から外観を推定しない。原画、複数方向、面/量感/曲率/接続と独立レビューを先に行う。
 
 - **布・髪・柔軟物は形状・物性・実時間の物理を分離。** [livs-cloth-tailoring](.agents/skills/livs-cloth-tailoring/SKILL.md)、[livs-hair-groom-dynamics](.agents/skills/livs-hair-groom-dynamics/SKILL.md)、[livs-deformable-physics](.agents/skills/livs-deformable-physics/SKILL.md) と [技術候補/合格基準](docs/design/livs-deformable-physics-skills-r01/README.md)を該当作業で使用。Blenderのベイクをリアルタイムゲーム物理としない。毛根・型紙/縫合・物性とゲーム状態を保ち、身体/衣服/毛の接触を実際に検査。
+
+- **スキルは三層で構成する（本人決定）。** [全開発スキル体系](docs/design/livs-skill-architecture-r01/README.md)を参照。共通・担当別・専門技術を組み合わせる。既存の登録7スキルはそのまま使用し、未作成候補を利用可能と扱わない。既存Cloud作業は中断せず、同じ処理を再実行しない。
