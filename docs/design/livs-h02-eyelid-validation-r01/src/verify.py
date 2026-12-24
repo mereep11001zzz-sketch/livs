@@ -94,7 +94,7 @@ def check_archive():
         report=json.loads(dst.read_text())
         assert report['sha256']==digest_file(path)
         assert len(report['result']['report']['mesh_objects'])==23
-    for folder,n in [('paired',4),('corner',2),('edge',2)]:
+    for folder,n in [('paired',4),('corner',2),('edge',2),('tone',2)]:
         paths=list((ROOT/folder).glob('*.blend'))
         assert len(paths)==n
         for path in paths:
@@ -104,8 +104,36 @@ def check_archive():
     for tag,name in [('corner','corners'),('edge','edges')]:
         assert all(r['geometry_ok']=='1' and abs(float(r['max_shift']))<=.50 for r in checked(f'data/{tag}/{name}.csv',4))
     assert all(float(r['max_old'])==float(r['rgb_old'])==0 for r in checked('data/edge/held.csv',2))
+    checks=checked('data/docks.csv',344)
+    assert all(r['at_skin']=='0' and r['at_orbit']=='17' and r['review']=='0' for r in checks)
+    assert sum(int(r['rim_pairs']) for r in checks)==3573
+    assert sum(int(r['socket_pairs']) for r in checks)==349
+    for row in checked('data/tone/fixed.csv',2):
+        assert float(row['maximum_fixed_rgb'])==0 and int(row['fixed_colors'])==5093
+    assert table(ROOT/'data/tone/registration.csv')==table(ROOT/'data/edge/registration.csv')
+    axes={(r['subject'],r['case']):(r['mesh'],r['rig']) for r in checked('data/axes/targets.csv')}
+    views=checked('data/axes/renders.csv',192)
+    assert len({r['image'] for r in views})==192 and len({r['rgb_sha256'] for r in views})==190
+    for r in views:
+        frame=rgb(ROOT/'media/axes'/r['image'])
+        assert (r['mesh'],r['geometry_and_nodes'])==axes[(r['subject'],r['case'])]
+        assert frame.shape==(int(r['height']),int(r['width']),3)
+        assert sha(frame)==r['rgb_sha256'],r['image']
     print('ARCHIVE',samples,'motion and static samples, 128 endpoint comparisons, 159 edit checks')
     print('EXPECTED NEGATIVES initial 31/32 landmarks and intersecting baseline carriers retained')
+
+def tone_match(folder,archive):
+    stats=[]
+    for p in SUBJECTS:
+        label=p+'-tone-front.png'
+        target=folder/label
+        reference=ROOT/'media'/'tone'/label
+        v,w=rgb(target),rgb(reference)
+        stats.append(dict(image=label,reference_file=digest_file(reference),new_file=digest_file(target),
+                          reference_rgb=sha(w),new_rgb=sha(v),**diff(v,w)))
+        print('RGB',label,stats[-1]['pixels_changed'],'max',stats[-1]['max_rgb'],'mae',stats[-1]['mae_rgb'])
+    write(archive/'tone-pixels.csv',stats)
+    assert all(not row['pixels_changed'] for row in stats)
 
 def replay(out):
     stats=[]
@@ -128,7 +156,9 @@ def replay(out):
         assert table(out/f'fresh/partial/{name}.csv')==table(ROOT/f'data/partial/{name}.csv')
     assert table(out/'fresh/focus/registration.csv')==table(ROOT/'data/focus/registration.csv')
     assert (out/'read/details.csv').read_bytes()==(out/'fresh/details.csv').read_bytes()
-    print('REBUILD 26 core and 8 static Blender contracts, matched controls, exposure comparisons',len(stats))
+    assert table(out/'read/tone/fixed.csv')==table(out/'fresh/tone/fixed.csv')
+    tone_match(out/'fresh/tone',out)
+    print('REBUILD 26 core and 10 static Blender contracts, matched controls, exposure comparisons',len(stats)+2)
     assert all(r['pixels_changed']==0 for r in stats),'Pixel mismatch. Inspect pixels.csv before interpreting.'
 
 if __name__=='__main__':

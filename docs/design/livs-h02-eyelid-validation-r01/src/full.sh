@@ -44,6 +44,21 @@ blender_job open-r focus_render "$fresh/release" "$media/release/after" opening
 blender_job slide focus_render "$fresh/glide" "$media/glide" glide
 blender_job covered hood "$fresh/originals" "$fresh/partial" render
 cp "$fresh/partial/"*.png "$media/partial/"
+mkdir -p "$media"/{paired,edge,corner,tone}
+blender_job match anchor "$fresh" "$media/paired" 35 render "$fresh/paired"
+blender_job corner corner "$fresh/focus" "$media/corner" render "$fresh/corner"
+blender_job edge edge "$fresh" "$media/edge" render "$fresh/edge"
+blender_job finish-tone tone "$fresh" "$media/tone" render "$fresh/tone"
+for phase in paired corner edge tone; do
+    mkdir -p "$data/$phase"
+    cp "$fresh/$phase/"*.csv "$fresh/$phase/"*.json "$data/$phase/"
+    python3 src/inventory.py "$fresh/$phase" "$data/$phase/mcp" > "$out/logs/mcp-$phase.log"
+done
+blender_job pairsections sections "$fresh/paired" "$data/paired/sections"
+blender_job pairdetails intersections "$fresh/paired" "$data/paired/sections"
+python3 src/refinements.py "$media" "$data"
+python3 src/appearance.py "$media" "$data"
+python3 src/swatches.py "$media" "$data"
 python3 src/plates.py intro "$media/raw" "$data" "$media"
 python3 src/plates.py views "$media/raw" "$data" "$media"
 python3 src/cutsheets.py "$data" "$media"

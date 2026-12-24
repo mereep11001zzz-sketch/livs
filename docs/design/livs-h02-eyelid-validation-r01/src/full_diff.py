@@ -19,8 +19,10 @@ def compare(out):
         return [{k:v for k,v in r.items() if k not in ignore} for r in table(path)]
     names=['eyes','width-curves','registration','sweep','axes/sensitivity','axes/targets','axes/renders',
            'color-boundary','preview/preview','preview/pixels','glide/interval','glide/valleys',
-           'focus/registration','focus/focus-times','focus/focus-links']
-    for phase in ('','focus/','release/','glide/','partial/'):
+           'focus/registration','focus/focus-times','focus/focus-links','paired/profile','paired/paired',
+           'edge/edges','edge/held','edge/registration','corner/corners','corner/registration',
+           'tone/fixed','tone/registration','tone/appearance']
+    for phase in ('','focus/','release/','glide/','partial/','paired/'):
         names.extend(phase+'sections/'+stem for stem in ('pairs','hairs','support','rim-thickness'))
     for phase in ('release','glide'):
         names.extend(phase+'/'+stem for stem in ('times','changed-support','trace'))

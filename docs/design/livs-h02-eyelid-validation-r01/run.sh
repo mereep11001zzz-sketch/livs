@@ -19,6 +19,7 @@ unset PYTHONOPTIMIZE
 sha256sum -c --quiet SHA256SUMS
 echo "SHA256 $(wc -l < SHA256SUMS) matched"
 python3 src/verify.py
+python3 src/media_check.py
 bash src/probe.sh > "$out/logs/probe.log"
 head -n 11 "$out/logs/probe.log"
 blender_job() {
@@ -30,11 +31,13 @@ blender_job() {
         tail -n 30 "$log" >&2
         return 1
     fi
-    grep -E '^(MATCH|TOTAL|PEAK_RSS|REOPEN|ACTION|DETAILS|EXPOSE|PROJECT|EDIT |SLICES|GLOBE |OBSERVATIONS|ATTRIBUTES|ALERT|FLAG)' "$log" | tail -n 4 || true
+    grep -E '^(MATCH|TOTAL|PEAK_RSS|REOPEN|ACTION|DETAILS|EXPOSE|PROJECT|EDIT |SLICES|CLAY|TONE |GLOBE |OBSERVATIONS|ATTRIBUTES|ALERT|FLAG)' "$log" | tail -n 4 || true
 }
 cases=(base mono partial narrow wide fan one mix)
+blender_job clay clay_check "$out/clay.csv"
 blender_job read recheck "$PWD" "$out/read"
 blender_job again details "$PWD" "$out/read"
+blender_job tone-check tone "$PWD" "$out/read/tone" verify "$PWD/tone"
 if test "$mode" = verify; then echo 'H02 VERIFY OK'; exit 0; fi
 fresh="$out/fresh"
 mkdir -p "$fresh"
@@ -45,6 +48,9 @@ blender_job glide release "$fresh/focus" "$fresh/glide" glide
 blender_job hood hood "$fresh/originals" "$fresh/partial"
 blender_job rebuilt recheck "$fresh" "$out/rebuilt"
 blender_job static details "$fresh" "$fresh" rebuild
+blender_job tone-new tone "$fresh" "$fresh/tone" regenerate
+blender_job ties docks "$fresh" "$out/docks.csv"
+cmp "$out/docks.csv" data/docks.csv
 blender_job neutral studio "$out/images" expose --source "$fresh/originals" --shots front detail
 blender_job closed studio "$out/images" expose --source "$fresh/release" --cases mono --shots front --frames 14 --samples 12 --res 640 304
 blender_job edit edit "$out/edits"
