@@ -1,0 +1,265 @@
+{
+  "scope": "Synthetic JS design counterexample from R01 sample data. Does not execute Python fixture, runtime, game UI or free-text parser. Adaptive follow-up output, actual reservation and transport authority tests remain open.",
+  "checks": [
+    {
+      "id": "EP01",
+      "pass": true,
+      "description": "Visible output unchanged with private-only mutation, excluding authoritative revision"
+    },
+    {
+      "id": "EP02",
+      "pass": true,
+      "description": "Negative-control private scorer alters ranking despite no secret in output; reject scorer"
+    },
+    {
+      "id": "EP03",
+      "pass": true,
+      "description": "Positive control: public region changes match reasons"
+    },
+    {
+      "id": "EP04",
+      "pass": true,
+      "description": "Positive control: actual eligibility changes candidate count"
+    },
+    {
+      "id": "EP05",
+      "pass": true,
+      "description": "Separate authoritative version changed; visible output isn't reservation authority"
+    }
+  ],
+  "passed": 5,
+  "total": 5,
+  "ranking": {
+    "base": [
+      "L01",
+      "L02",
+      "L03"
+    ],
+    "privateOnly": [
+      "L01",
+      "L02",
+      "L03"
+    ],
+    "badPrivateScorer": [
+      "L02",
+      "L01",
+      "L03"
+    ],
+    "visibleRegionChange": [
+      "L01",
+      "L02",
+      "L03"
+    ],
+    "eligibleChange": [
+      "L01",
+      "L03"
+    ]
+  },
+  "counts": {
+    "base": 3,
+    "privateOnly": 3,
+    "badPrivateScorer": 3,
+    "eligibleChange": 2
+  },
+  "visibleOutput": {
+    "base": {
+      "count": 3,
+      "visible": [
+        {
+          "id": "L01",
+          "name": "ミナ",
+          "age": 25,
+          "region": "街",
+          "activity": "創作",
+          "public_history": "街で暮らし、服飾を学んだ",
+          "matching": [
+            "region",
+            "activity",
+            "age"
+          ]
+        },
+        {
+          "id": "L02",
+          "name": "レオ",
+          "age": 29,
+          "region": "郊外",
+          "activity": "創作",
+          "public_history": "郊外で暮らし、木工を学んだ",
+          "matching": [
+            "activity",
+            "age"
+          ]
+        },
+        {
+          "id": "L03",
+          "name": "サラ",
+          "age": 34,
+          "region": "街",
+          "activity": "交流",
+          "public_history": "街で暮らし、地域活動に関わる",
+          "matching": [
+            "region",
+            "age"
+          ]
+        }
+      ]
+    },
+    "privateOnly": {
+      "count": 3,
+      "visible": [
+        {
+          "id": "L01",
+          "name": "ミナ",
+          "age": 25,
+          "region": "街",
+          "activity": "創作",
+          "public_history": "街で暮らし、服飾を学んだ",
+          "matching": [
+            "region",
+            "activity",
+            "age"
+          ]
+        },
+        {
+          "id": "L02",
+          "name": "レオ",
+          "age": 29,
+          "region": "郊外",
+          "activity": "創作",
+          "public_history": "郊外で暮らし、木工を学んだ",
+          "matching": [
+            "activity",
+            "age"
+          ]
+        },
+        {
+          "id": "L03",
+          "name": "サラ",
+          "age": 34,
+          "region": "街",
+          "activity": "交流",
+          "public_history": "街で暮らし、地域活動に関わる",
+          "matching": [
+            "region",
+            "age"
+          ]
+        }
+      ]
+    },
+    "badPrivateScorer": {
+      "count": 3,
+      "visible": [
+        {
+          "id": "L02",
+          "name": "レオ",
+          "age": 29,
+          "region": "郊外",
+          "activity": "創作",
+          "public_history": "郊外で暮らし、木工を学んだ",
+          "matching": [
+            "activity",
+            "age"
+          ]
+        },
+        {
+          "id": "L01",
+          "name": "ミナ",
+          "age": 25,
+          "region": "街",
+          "activity": "創作",
+          "public_history": "街で暮らし、服飾を学んだ",
+          "matching": [
+            "region",
+            "activity",
+            "age"
+          ]
+        },
+        {
+          "id": "L03",
+          "name": "サラ",
+          "age": 34,
+          "region": "街",
+          "activity": "交流",
+          "public_history": "街で暮らし、地域活動に関わる",
+          "matching": [
+            "region",
+            "age"
+          ]
+        }
+      ]
+    },
+    "visibleRegionChange": {
+      "count": 3,
+      "visible": [
+        {
+          "id": "L01",
+          "name": "ミナ",
+          "age": 25,
+          "region": "街",
+          "activity": "創作",
+          "public_history": "街で暮らし、服飾を学んだ",
+          "matching": [
+            "region",
+            "activity",
+            "age"
+          ]
+        },
+        {
+          "id": "L02",
+          "name": "レオ",
+          "age": 29,
+          "region": "街",
+          "activity": "創作",
+          "public_history": "郊外で暮らし、木工を学んだ",
+          "matching": [
+            "region",
+            "activity",
+            "age"
+          ]
+        },
+        {
+          "id": "L03",
+          "name": "サラ",
+          "age": 34,
+          "region": "街",
+          "activity": "交流",
+          "public_history": "街で暮らし、地域活動に関わる",
+          "matching": [
+            "region",
+            "age"
+          ]
+        }
+      ]
+    },
+    "eligibleChange": {
+      "count": 2,
+      "visible": [
+        {
+          "id": "L01",
+          "name": "ミナ",
+          "age": 25,
+          "region": "街",
+          "activity": "創作",
+          "public_history": "街で暮らし、服飾を学んだ",
+          "matching": [
+            "region",
+            "activity",
+            "age"
+          ]
+        },
+        {
+          "id": "L03",
+          "name": "サラ",
+          "age": 34,
+          "region": "街",
+          "activity": "交流",
+          "public_history": "街で暮らし、地域活動に関わる",
+          "matching": [
+            "region",
+            "age"
+          ]
+        }
+      ]
+    }
+  }
+}
