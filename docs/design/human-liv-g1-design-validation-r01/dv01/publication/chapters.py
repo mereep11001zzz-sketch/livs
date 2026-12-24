@@ -291,6 +291,16 @@ def technology(b):
 
 def access(b):
     files=[]
+    more=''
+    camera='撮影版を開き、同じフレームでカメラを選ぶ。脚や手の陰を隠す画角では近接面の切断に注意する。'
+    if b.n==9:
+        for path in ('qa/open-files.json','qa/reading-retest.json','REPRODUCE.md','EVIDENCE.md','coverage.csv',
+                     'qa/render-contract-r09.md','qa/coverage-sources.json','qa/release_check.py'):
+            b.track(DV/path,'replay')
+        camera='撮影版の初期カメラは正面。シーンプロパティから DV.art_head を選び、顔の原画角は 1000 角・立位で確認する。'
+        more='　　　　'+'　　　'.join(link(b.ref(path),label) for path,label in (
+              ('REPRODUCE.md','再現手順'),('EVIDENCE.md','設計78項目'),('qa/open-files.json','4原本の起動'),
+              ('qa/reading-retest.json','原画角の再描画'),('qa/render-contract-r09.md','照明と材料')))
     for pid in PEOPLE:
         root,meta=studio(pid,b.rev)
         b.track(root.parent/'source.blend','source',meta['source_sha256'])
@@ -304,11 +314,11 @@ def access(b):
           note('版の確認','各原本の SHA-256 全桁、カメラ、計測、断面の照合先は '+link(b.ref('M01/'+b.rev+'/readback.json'),'M01')+' と '+link(b.ref('F01/'+b.rev+'/readback.json'),'F01')+' の readback.json に記録。'))
     right=prose('<h3>立体と資料を照らす順序</h3>',
           t('<b>01</b>　制作原本で立位はフレーム 1、A 姿勢は 2。同じ人の二つの静止姿勢を確認する。'),
-          t('<b>02</b>　撮影版を開き、同じフレームでカメラを選ぶ。脚や手の陰を隠す画角では近接面の切断に注意する。'),
+          t('<b>02</b>　'+camera),
           t('<b>03</b>　断面ビューアで人物・版・姿勢を合わせ、輪郭を選ぶ。XYZ と面内の UV は mm 単位で CSV に保存できる。'),
           t('<b>04</b>　'+link(b.ref('qa/hybrid.md'),'局所のベースと制御')+'、'+link(b.ref('M01/README.md'),'男性の生成')+'、'+link(b.ref('F01/README.md'),'女性の生成')+' から変更前と照合する。'),
           note('利用範囲','設計資料の照合まで。実ゲーム 0 / 115。正式採用、製品実装、main への変更は行っていない。',True))
     b.add('files','FILES　　／　　再現','原本を開き、断面と撮影位置をたどる','ブラウザーでファイルを保存　／　Blender 4.3.2',
           grid([left,right],'1.04fr 1fr',gap=51),
           '資料内のリンクは元データの固定版を指す。再生成するときは空の作業先を使い、保存済みの原本と分ける。',
-          '固定した根拠　　'+link(INDEX+'/tree/'+b.commit+'/'+ROOT,b.commit))
+          '固定した根拠　　'+link(INDEX+'/tree/'+b.commit+'/'+ROOT,b.commit)+more)
