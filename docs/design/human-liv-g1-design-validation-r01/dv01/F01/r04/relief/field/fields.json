@@ -1,0 +1,68 @@
+{
+  "person": "F01",
+  "revision": "r04",
+  "study_sha256": "49a12c52e14a20d6fb891c401b4dca267aa1dc3a7ce661958b2e8882f20b58b5",
+  "cameras_sha256": "564b509a2aecfeaed857afe42ac81cfe6f274b1127b12e709193a03b2c628198",
+  "kernel_sha256": "b62c1825264207a1ae2168d5152be2bf0cb8873c4bc77d66f3bae7547e330136",
+  "scope": "Visible samples on unmodified evaluated triangles, no inference on hidden faces.",
+  "normals": "Area vector average, barycentric interpolation then normalization in camera U,V,W.",
+  "curvature": "Signed mean bending proxy per mm, exterior convex positive. Gray = excluded.",
+  "exclusions": "Different IDs, Nz below 0.36 (neighbour below 0.22), step above 3.5 px depth equivalent, normal over 60 deg or missing.",
+  "tests": {
+    "plane_abs_max_per_mm": 0.0,
+    "nearest_id": 2,
+    "occlusion_seam_excluded": true,
+    "sphere_radius_mm": 30.0,
+    "half_span_mm": 2.5,
+    "finite": 43781,
+    "expected_per_mm": 0.03333333333333333,
+    "median_per_mm": 0.03334080159679756,
+    "p95_abs_error_per_mm": 0.0002279474445867763
+  },
+  "images": {
+    "1-head_front": {
+      "1-head_front-normal.png": "aafb4234f86e99f616cfcfbb201f5a1f70e333166e6f44ae0d8acadf7b8116bd",
+      "1-head_front-bend.png": "4edad9dcce6b8ce76e17351636533936a8cfee46123d8e18a3935e054942e4bf"
+    },
+    "1-head_q35": {
+      "1-head_q35-normal.png": "caec69444fe04a0609ae2519b7f62e2415ec24722f2e5ced18f7b0e0d3430e6a",
+      "1-head_q35-bend.png": "6143639cd21de08af1b55f416e2d3c1ab6a5998097bf8a60caa1db60ccb4b855"
+    },
+    "1-head_right": {
+      "1-head_right-normal.png": "39621bcd0d9bb9e11a8c5cbf27b6cf1371a31720b68e44417483da548783895c",
+      "1-head_right-bend.png": "741d8268d9841fe03c77650763d3cd204ca5079a08f512bed2ff0f130e98faeb"
+    },
+    "1-eye_q": {
+      "1-eye_q-normal.png": "ec15839a0a53c744610decfd6f1bb56bbe76e89a82bcd1e86f004c08ca02b670",
+      "1-eye_q-bend.png": "5019b3a70933fe7d3dedfdb26501b45a658ae88565e486aa9364c86d883c42e4"
+    },
+    "1-nose_q": {
+      "1-nose_q-normal.png": "2fc49d7728e8b4f9a6e07bea9cb22580ab5e8d1e886abde945a21d020f4b0669",
+      "1-nose_q-bend.png": "98f71c2b7f748cc9c1a18dc5759713a83870290b4decc36489b50b2035ad914c"
+    },
+    "1-ear_rear_R": {
+      "1-ear_rear_R-normal.png": "c557e18c3277a9b2854809365659acf909a063d5f333d27541a8917c551c8749",
+      "1-ear_rear_R-bend.png": "4d982bdfbd7c6638452d906ea1e99889038458f952d8657a7d2766f484a849f4"
+    },
+    "1-shoulder_R": {
+      "1-shoulder_R-normal.png": "e8edc97c5c67af08650e0b81037a1dca976c4c63a203a1eaafa681097cbfedc7",
+      "1-shoulder_R-bend.png": "957aae16bd71884a68e26b1e1eae53c2567e90d2d48cfe735dd025dd247f83af"
+    },
+    "1-knee": {
+      "1-knee-normal.png": "b2ec2b22d5f66c658996af3edda49de880ac431a65287fd5d597fe44776af000",
+      "1-knee-bend.png": "deba7b817518717ca9aa8cae8db772c7d81acefd7f1d0bb002f5fc027409deb5"
+    },
+    "1-hand_R_front": {
+      "1-hand_R_front-normal.png": "a379076aeabe6c900f6cb65bd8b512fe7bb8d2564d02f8f2c361b380a1165609",
+      "1-hand_R_front-bend.png": "f81d5e9ad9846621fd6d7a9bc53cf5c25784ffb7dd74921715b79730fbc4173a"
+    },
+    "1-foot_R_q": {
+      "1-foot_R_q-normal.png": "84561debd67883c09659e074c11b3bcb9937dd494432c0e6736a039604b5d08c",
+      "1-foot_R_q-bend.png": "9d2ab89b04a0ad5650fa1ca55a25a60e8a8bda00785b174a0bce91f07ba612f5"
+    },
+    "2-shoulder_R": {
+      "2-shoulder_R-normal.png": "55b755713b58e5e0ae8ea3762b350a5081f7e4855cc9c3f503a9af452b3bc713",
+      "2-shoulder_R-bend.png": "8b228092fb48566925958cfc51973c9ffad4056eb7348c94c20c7a0fac465cf6"
+    }
+  }
+}
