@@ -35,3 +35,7 @@
 - [OpenAI Skill作成・配置](https://learn.chatgpt.com/docs/build-skills)、[スキル実行評価](https://developers.openai.com/blog/eval-skills)：LIVS専用のrepoスキルを作る。外部スキルは無条件で実行せず、再利用可能な手順だけをLIVSに合わせて記述。Codex Cloudでの検出、符合する実行、成果物、画面、試験、採否を確認する。
 
 **専用スキル**：[livs-ui-ux](../../../.agents/skills/livs-ui-ux/SKILL.md)。ユーザー専用UI/UX基準をリポジトリに配置。Cloud上で発見・起動・実作業による評価は次工程。課金・外部依存導入・製品実装は行わない。
+
+
+## 衣服編集 10:43 JST
+[SA15の3D直接編集](../human-liv-cloth-quant-r02/README.md)：衣服を対象に部位を直接操作、裏側で型紙/縫合/物理/機能を成立させる。変更・元に戻す・比較・不成立・制作確定を独立UIとして検査。具体の外観は未採用。
