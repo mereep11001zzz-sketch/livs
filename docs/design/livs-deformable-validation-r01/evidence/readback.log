@@ -1,0 +1,116 @@
+LIVS deformable R01 | mode check
+3096198f173937dd2e7dbff968431d7acec5af49
+MANIFEST 186 files 26219391 bytes
+LEDGERS 671 Blender frames, 732 guide samples, 39 native conditions, 58320 substeps
+INDEX 17 scoped evaluations, 130 contact configurations, 910 measured batches
+MEDIA 13 PNG plates, 779 render records, 366 decoded H.264 frames, no audio
+{
+  "platform": "Linux x86_64",
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "cpus_in_affinity": 5,
+  "cpu_max": "400000 100000",
+  "ram_proc": "MemTotal:       18440076 kB",
+  "ram_cgroup_bytes": "17179869184",
+  "nvidia_smi": false,
+  "gpu_devices": [],
+  "cpp": "g++ (Debian 14.2.0-19) 14.2.0",
+  "cplusplus": "201703",
+  "python": "3.12.14",
+  "packages": {
+    "numpy": "2.3.5",
+    "Pillow": "13.0.0",
+    "scipy": "1.17.0"
+  },
+  "ffmpeg": "ffmpeg version 7.1.5-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers",
+  "blender": {
+    "version": "4.3.2",
+    "python": "3.13.5",
+    "cycles": [
+      "CPU"
+    ],
+    "hair_curves": true,
+    "curve_dynamics_flag": false,
+    "particle_hair_dynamics": true,
+    "cloth_fields": [
+      "vertex_group_mass",
+      "pin_stiffness",
+      "tension_stiffness",
+      "tension_stiffness_max",
+      "compression_stiffness",
+      "compression_stiffness_max",
+      "shear_stiffness",
+      "shear_stiffness_max",
+      "sewing_force_max",
+      "vertex_group_structural_stiffness",
+      "vertex_group_shear_stiffness",
+      "bending_stiffness",
+      "bending_stiffness_max",
+      "use_sewing_springs",
+      "internal_tension_stiffness",
+      "internal_tension_stiffness_max",
+      "internal_compression_stiffness",
+      "internal_compression_stiffness_max"
+    ],
+    "self_collision": true
+  },
+  "mcp_server": {
+    "name": "livs-blender",
+    "version": "0.2.0"
+  },
+  "mcp_tools": [
+    "model_blockout",
+    "define_bones",
+    "bind_rig",
+    "shade_pbr",
+    "inspect_rig",
+    "export_glb",
+    "inspect_approved",
+    "geometry_fence_v1",
+    "check_fence_v1",
+    "export_fence_v1"
+  ]
+}
+{'mcp': {'name': 'livs-r01-private', 'version': '1'}, 'protocol': '2025-06-18', 'tools': ['livs_r01_extract'], 'recipes': {'gateway.py': 'b6b4845a8faf9a762e87f27378886ea9ff68222e75c2ffd1c668a5974db5630f', 'author.py': '5e1c90d12df03ce1a4efcee2c24d916b99ef2d45c9d5ec0b80b8f0dea1c320b5', 'groom.py': 'e6bd2f73d634c02969d7d8bec600b08b696a6f204bc9278b6709f79d99f0bb59'}}
+{'negative_probes_rejected': 3}
+{'case': 'pin', 'operation': 'extract', 'seconds': 2.338, 'exit': 0, 'frames': 61, 'sha256': 'eaada6c90d4e8d5199189871b1ec18cffb5923a5d96db2c7d7aea3b9ae9ec702', 'baked': True, 'max_abs_m': None, 'match': None}
+{'case': 'layers', 'operation': 'extract', 'seconds': 2.792, 'exit': 0, 'frames': 61, 'sha256': '5b532781a535b06fbfda99e331b2977ddba2525e36e9b2e21368cfcdc362f618', 'baked': True, 'max_abs_m': None, 'match': None}
+{'case': 'hair', 'operation': 'extract', 'seconds': 2.786, 'exit': 0, 'frames': 61, 'sha256': '77b93ab975a1c648e7346c537a0f9a9f5bfcf8d093493976fc502a0e08d1664a', 'baked': True, 'max_abs_m': None, 'match': None}
+{'case': 'disk_soft', 'operation': 'extract', 'seconds': 2.379, 'exit': 0, 'frames': 61, 'sha256': '4c3f5f4e17822d3a46bfcec270127c0f5b99aa008e6deae63d620cc27242321d', 'baked': True, 'max_abs_m': None, 'match': None}
+{'case': 'disk_firm', 'operation': 'extract', 'seconds': 2.366, 'exit': 0, 'frames': 61, 'sha256': '6956f6322ab7b28f80e6d1a5d3489bc2830493f1e6ea2f7d8ff28f00e44e5995', 'baked': True, 'max_abs_m': None, 'match': None}
+{'case': 'warp', 'operation': 'extract', 'seconds': 1.979, 'exit': 0, 'frames': 61, 'sha256': 'b3f9a9bd484df55048adc847a6297d6e9ee82ec14e7ed4341403142d0d349b8c', 'baked': True, 'max_abs_m': None, 'match': None}
+{'case': 'weft', 'operation': 'extract', 'seconds': 2.084, 'exit': 0, 'frames': 61, 'sha256': 'fadb0d73fbc92fc12df43e7279b2bfb314fa9ed0721691b4f2cf4ac1a7aee723', 'baked': True, 'max_abs_m': None, 'match': None}
+{'case': 'pin_off', 'operation': 'extract', 'seconds': 2.378, 'exit': 0, 'frames': 61, 'sha256': '47e8a95681438b270a8795c6b366e532d03205214c036d57423d452f9ae60db1', 'baked': True, 'max_abs_m': None, 'match': None}
+{'case': 'layers_off', 'operation': 'extract', 'seconds': 1.925, 'exit': 0, 'frames': 61, 'sha256': '11b62bb65b30d5affd35655c1c0735002264fc0e3844168d356ad161dd55680d', 'baked': True, 'max_abs_m': None, 'match': None}
+{'case': 'hair_calm', 'operation': 'extract', 'seconds': 2.894, 'exit': 0, 'frames': 61, 'sha256': '471d00868a629e2912be42602fdcda7d8959b0b3b3c2099c1d6251a9df48eefd', 'baked': True, 'max_abs_m': None, 'match': None}
+{'case': 'hair_free', 'operation': 'extract', 'seconds': 2.786, 'exit': 0, 'frames': 61, 'sha256': 'f9bed5b6b60ee1b3f7104f495bbfbcb27dbd9173953e3f8a9b17ceb5689eab7c', 'baked': True, 'max_abs_m': None, 'match': None}
+BAKED pin 61..1 eaada6c90d4e8d5199189871b1ec18cffb5923a5d96db2c7d7aea3b9ae9ec702
+BAKED layers 61..1 5b532781a535b06fbfda99e331b2977ddba2525e36e9b2e21368cfcdc362f618
+BAKED hair 61..1 77b93ab975a1c648e7346c537a0f9a9f5bfcf8d093493976fc502a0e08d1664a
+BAKED disk_soft 61..1 4c3f5f4e17822d3a46bfcec270127c0f5b99aa008e6deae63d620cc27242321d
+BAKED disk_firm 61..1 6956f6322ab7b28f80e6d1a5d3489bc2830493f1e6ea2f7d8ff28f00e44e5995
+BAKED warp 61..1 b3f9a9bd484df55048adc847a6297d6e9ee82ec14e7ed4341403142d0d349b8c
+BAKED weft 61..1 fadb0d73fbc92fc12df43e7279b2bfb314fa9ed0721691b4f2cf4ac1a7aee723
+BAKED pin_off 61..1 47e8a95681438b270a8795c6b366e532d03205214c036d57423d452f9ae60db1
+BAKED layers_off 61..1 11b62bb65b30d5affd35655c1c0735002264fc0e3844168d356ad161dd55680d
+BAKED hair_calm 61..1 471d00868a629e2912be42602fdcda7d8959b0b3b3c2099c1d6251a9df48eefd
+BAKED hair_free 61..1 f9bed5b6b60ee1b3f7104f495bbfbcb27dbd9173953e3f8a9b17ceb5689eab7c
+MATCH 11 contracts, 11 embedded bakes, 671 positional digests
+CPU cloth base R01 nodes=255 links=926 bends=446 step=0..1920 finite=1 sha256 f05b0eb691ac000262fa34cfede4c8a7439c1775ade68e53aaefb51b4b05220b
+CPU cloth resume R01 nodes=255 links=926 bends=446 step=1200..1920 finite=1 sha256 058116ebfd512aa4c4066618a01a2a6b62c627a8bb39e828d612292c2b67f866
+CPU cloth no_wind R01 nodes=255 links=926 bends=446 step=480..1920 finite=1 sha256 1272bbe6a0c1e62c39af01db9bb72b0664bd4356c9c26c7aa64ff8e976ee3a4a
+REJECT cloth initial overlap
+CPU hair base R01 nodes=100 links=96 bends=92 step=0..1920 finite=1 sha256 041e90521d20c4bd5fbf4602820241ab5acb90bb8f5ba36393e1ca8088af064a
+CPU hair resume R01 nodes=100 links=96 bends=92 step=1200..1920 finite=1 sha256 85e5da133d67bc2d6d0bb34f17914e5e050f22caa28bcc80afd5f04554327f8c
+CPU hair no_wind R01 nodes=100 links=96 bends=92 step=480..1920 finite=1 sha256 15d6140e19a4e346dded112429066b967eb736bfe6e8e85ed97c5daa23e01722
+REJECT hair initial overlap
+MATCH 6 runs, including separate-process resume and changed input, 2 overlap rejections
+$ g++ -std=c++17 -O3 -ffp-contract=off -Wall -Wextra -pedantic -Werror src/pulse.cpp -o pulse-check
+T_ms=16.666666666667 analytic start_ms=4.7635584116989 exit_ms=11.903108254968
+measured 130 settings, seven batches each. Audit excluded from CPU timing.
+source_sha256 6734e8813619b64d2ee239f41a0cc1ab7e00d85da8f109f39b0744e650ad5d2b
+FIRST-HIT independent schedule check: 130 settings. No false positive for A=25 mm.
+INTRUSION independent dense audit: 81 traces, 67548 saved substeps
+ANALYTIC 4.7635584116988983234739117790531124676057958 11.903108254967768343192754887613554199060871
+MATCH 130 archived results except CPU timing
+PLATE 13-contact (1600, 1630)
+COMPLETE check
