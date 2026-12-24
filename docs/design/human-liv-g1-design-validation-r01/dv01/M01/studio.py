@@ -159,6 +159,9 @@ def deliver(archive,destination):
         # 第6稿までの実形状と台帳を照合してから、下眼瞼と頬だけを変える。
         import orbit_release
         orbit_release.install(s, ob, target)
+        # 空シーンから再構成した同一個体の体表と下着へ第8稿の支持面を適用。
+        import support_release
+        support_release.install(s,target)
         bpy.ops.wm.save_as_mainfile(filepath=str(target/'source.blend'),compress=True,check_existing=False)
 
 

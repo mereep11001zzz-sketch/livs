@@ -15,7 +15,9 @@ from pose import rotate
 import brow_control as bc
 from brow_release import read, validate, ANCHORS
 import orbit_control as oc
-from orbit_release import EXPECTED_COORDS, REVISION, DESIGN
+from orbit_release import DESIGN
+import support_release as support
+from support_release import REVISION
 
 
 def vertex_fans(m):
@@ -133,7 +135,7 @@ def main():
         ids,old,new=[patch[key] for key in ('id','old_m','new_m')]
     assert (bc.digest(ids),bc.digest(old),bc.digest(new))==(log['index_sha256'],log['before_sha256'],log['after_sha256'])
     local=json.loads(path.with_name('orbit-r07.json').read_text())
-    assert local['revision']==REVISION and local['design']==DESIGN
+    assert local['revision']==support.VERSION and local['design']==DESIGN
     assert local['base_source_sha256']==oc.BASE and local['pose_keys_sha256_before']==oc.POSE
     with np.load(path.with_name('orbit-r07.npz'),allow_pickle=False) as patch:
         orbit_ids,orbit_before,orbit_after=[patch[key] for key in ('id','old_m','new_m')]
@@ -143,8 +145,16 @@ def main():
     assert np.array_equal(orbit_before[:,::2],orbit_after[:,::2]) and np.all(orbit_before[:,1]!=orbit_after[:,1])
     m=scene.objects['Body'].data
     validate(m)
+    current=json.loads(path.with_name('support-r08.json').read_text())
+    assert current['revision']==REVISION and current['base']==support.BASE and current['design']==support.DESIGN
+    with np.load(path.with_name('support-r08.npz'),allow_pickle=False) as source:
+        delta={k:source[k] for k in source.files}
+    shorts=read(scene.objects['Trunks'].data.vertices,expected=support.AFTER['Trunks'])
+    support.previous(shorts,'Trunks',delta,current)
     for key in m.shape_keys.key_blocks:
-        a=read(key.data,expected=local['pose_keys_sha256_after'][key.name])
+        changed=read(key.data,expected=support.AFTER[key.name])
+        a=support.previous(changed,key.name,delta,current)
+        assert bc.digest(a)==local['pose_keys_sha256_after'][key.name]
         assert np.array_equal(a[orbit_ids],orbit_after)
         a[orbit_ids]=orbit_before
         assert bc.digest(a)==oc.POSE[key.name]==log['pose_keys_sha256_after'][key.name]
@@ -177,8 +187,11 @@ def main():
             assert np.allclose(base[base[:,2]>1520.],V[base[:,2]>1520.])
         body=scene.objects['Body'].evaluated_get(dg)
         tag='Standing' if frame==1 else 'A'
-        coords=read(body.data.vertices,expected=EXPECTED_COORDS[tag])
-        assert np.array_equal(coords[ids],new) and np.array_equal(coords[orbit_ids],orbit_after)
+        coords=read(body.data.vertices,expected=current['keys'][tag]['evaluated'])
+        assert np.max(np.abs(coords-read(m.shape_keys.key_blocks[tag].data)))<2.e-7
+        assert np.array_equal(vertices['Trunks'],shorts.astype('f8')*1000.)
+        for name,row in current['face_vertices'].items():
+            assert np.max(abs(V[row['id']]-marks['face'][name]))<.001
         validate(body.data)
         for name,i in ANCHORS.items():
             assert np.max(abs(V[i]-marks['face'][name]))<.001
@@ -190,7 +203,10 @@ def main():
         record['eye_separation_lower_mm'][str(frame)]=gaps
         record['support_centers'][str(frame)]=centers(body,marks,frame)
         record['poses'][str(frame)]=info
-    record['local_edit_verified']=EXPECTED_COORDS
+    record['local_edit_verified']={k:r['evaluated'] for k,r in current['keys'].items()}
+    record['support_r08_raw']=support.AFTER
+    record['reversed_to_r07']=support.POSE
+    record['face_vertices_checked']=len(current['face_vertices'])
     if '--' in sys.argv:
         Path(sys.argv[sys.argv.index('--')+1]).write_text(json.dumps(record,indent=2)+'\n')
     print('M01 REOPEN OK',scene['revision'],record['eye_separation_lower_mm'])
