@@ -81,7 +81,7 @@ def to_local(pl,uv):
     return np.asarray(pl['center'])+uv[0]*np.asarray(pl['u'])+uv[1]*np.asarray(pl['v'])+.00073*np.asarray(pl['n'])
 
 
-def plot(pid,frame,name,pl,center,width,links,pair,track):
+def plot(pid,frame,name,pl,center,width,links,pair,track,*,focus=None):
     ortho=width/WIDTH
     center=np.asarray(center)
     half=np.array([WIDTH,HEIGHT])/2
@@ -94,6 +94,8 @@ def plot(pid,frame,name,pl,center,width,links,pair,track):
     canvas=Image.new('RGB',(WIDTH*SCALE,HEIGHT*SCALE),SHEET)
     d=ImageDraw.Draw(canvas)
     unit=5 if width<100 else 10 if width<170 else 25
+    if focus is not None and width<28:
+        unit=.5 if width<=6 else 1 if width<=12 else 2
     for k in range(2):
         j=1-k
         x0,x1=center[k]+np.array([-1.,1.])*half[k]*ortho
@@ -115,27 +117,34 @@ def plot(pid,frame,name,pl,center,width,links,pair,track):
         return shown
 
     def load(rev,layer):
+        if focus is not None:
+            return {name:focus[rev,layer]}
         path=field(pid,rev,frame,layer,pair)
         links.add(path)
         return arrays(path)
 
-    ref=load(pair[0],'Body')
-    target=load(pair[1],'Body')
-    tr=track/pid/'transport.npz'
-    links.add(tr)
-    transfer=arrays(tr)[str(frame)+'_Body_'+name]
+    if focus is None:
+        subject='Body'
+        tr=track/pid/'transport.npz'
+        links.add(tr)
+        transfer=arrays(tr)[str(frame)+'_Body_'+name]
+    else:
+        subject=pl['layer']
+        transfer=focus['transport']
+    ref=load(pair[0],subject)
+    target=load(pair[1],subject)
     uv=ref[name]
     valid=inside(uv)
     assert np.array_equal(np.isnan(uv[:,0]),np.isnan(transfer[:,0]))
     delta=transfer[:,:3]
     old=transfer[:,3:6];new=transfer[:,6:9]
     n_turn=np.degrees(np.arccos(np.sum(old*new,1).clip(-1,1)))
-    focus=np.flatnonzero(valid)
+    located=np.flatnonzero(valid)
     # Transported 3-D normals projected to the drawing plane. One sample per
     # screen neighbourhood, chosen deterministically, with no interpolation.
     used=set()
     normals=[]
-    for i in focus:
+    for i in located:
         cell=tuple((screen(uv[i])//(36*SCALE)).astype(int))
         if cell in used:
             continue
@@ -145,26 +154,27 @@ def plot(pid,frame,name,pl,center,width,links,pair,track):
             tip=anchor+19*ortho*n[:2]
             d.line([pt(anchor),pt(tip)],fill=color,width=3)
     seen={}
-    for layer in (['Eye.R','Eye.L'] if frame==1 else [])+(['Trunks'] if pid=='M01' else ['Briefs','Bra']):
+    extra=(['Eye.R','Eye.L'] if frame==1 else [])+(['Trunks'] if pid=='M01' else ['Briefs','Bra'])
+    for layer in (extra if focus is None else pl['neighbors']):
         f=field(pid,pair[1],frame,layer,pair)
-        if not f.exists():
+        if focus is None and not f.exists():
             continue
         v=load(pair[1],layer)
         if name in v:
-            shown=line(EYE if layer.startswith('Eye') else CLOTH,4,unpack(v,name))
+            shown=line(EYE if layer.startswith('Eye') else QUIET if layer=='Body' else CLOTH,4,unpack(v,name))
             if shown:seen[layer]=shown
     line(BEFORE,8,unpack(ref,name))
     after_pts=line(AFTER,5,unpack(target,name))
-    rec=dict(old_points=len(focus),new_points=after_pts,normals=len(normals),
+    rec=dict(old_points=len(located),new_points=after_pts,normals=len(normals),
              visible_aux=' '.join(seen),grid_mm=unit,width_mm=width,
              crop_u_mm=center[0],crop_z_mm=center[1])
-    if focus.size:
-        disp=np.linalg.norm(delta[focus],axis=1)
-        off=abs(delta[focus,2])
-        peak=focus[np.argmax(disp)]
+    if located.size:
+        disp=np.linalg.norm(delta[located],axis=1)
+        off=abs(delta[located,2])
+        peak=located[np.argmax(disp)]
         rec.update(peak_displacement_mm=disp.max(),median_displacement_mm=np.median(disp),
-            peak_off_plane_mm=off.max(),peak_normal_angle_deg=n_turn[focus].max(),
-            p95_normal_angle_deg=np.percentile(n_turn[focus],95.),peak_u_mm=uv[peak,0],peak_z_mm=uv[peak,1])
+            peak_off_plane_mm=off.max(),peak_normal_angle_deg=n_turn[located].max(),
+            p95_normal_angle_deg=np.percentile(n_turn[located],95.),peak_u_mm=uv[peak,0],peak_z_mm=uv[peak,1])
         if disp.max()>1.e-6:
             a,b=pt(uv[peak])
             d.ellipse((a-12,b-12,a+12,b+12),outline=HOT,width=4)
