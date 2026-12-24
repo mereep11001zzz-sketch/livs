@@ -163,7 +163,7 @@ def orthos(root):
         page.text(80, y-61, label, 24, TEAL, "jp")
         page.render(root/"renders"/("G01-1_"+tag+".png"), (286, y+30), 500)
     page.line([(536, 659), (536, 1110)])
-    page.render(root/"renders"/"G01-1_angle.png", (927, 887), 723)
+    page.render(root/"renders"/"G01-1_angle.png", (927, 922), 657)
     page.text(583, 680, "斜め   /   拡大", 24, TEAL, "jp")
     obj = read(root/"art/reopened.json")["G01-1"]["objects"]["G01-1"]
     page.text(1330, 693, "開き直した形状", 29, TEAL, "jp")
@@ -217,3 +217,100 @@ def wear(root):
         page.text(1680, y, f'{items["G01"]["soil"]:,}', 23, INK, "m", "mm")
     page.text(62, 1147, "G01の着用時間は加工後も1,468分。新しいG04は同じD.4で着用0分。洗濯は汚れを落とし、累積摩耗を残す。", 25, TEAL, "jp")
     page.save(root/"evidence/06-wear.png", "記録から13地点を抜粋。汚れと摩耗は人工の累積カウンター。「—」は未制作。実ゲームの画面や日常での実測時間を示すものではない。")
+
+
+def local(root):
+    page = Page(4, "中央の一点では見落とした食い込み", "局所断面   /   S01 再発防止", w=1880, h=1260)
+    ev = root/"evidence"
+    report = read(ev/"section.json")
+    worst, mid = report["minimum"], report["center"]
+    page.text(60, 213, "同じ光と投影で比べる", 26, TEAL, "jp")
+    for i, (tag, label) in enumerate([("G01-1", "G01   /   元の面"), ("dent", "負例   /   内側へ8 mm")]):
+        x = 260+i*409
+        page.text(x, 274, label, 23, INK if not i else RUST, "jp", "mm")
+        page.render(root/"renders"/(tag+"_front.png"), (x, 471), 416)
+        page.render(root/"renders"/(tag+"_detail.png"), (x, 846), 377)
+    page.text(60, 1054, "上段は正面、下段は前身頃の斜め寄り。どちらも実レンダー。", 22, MUTED)
+    page.text(60, 1101, "外周、前面投影と縫合位置が一致しても内側の面は異なる。", 23, INK, "jp")
+    page.line([(907, 205), (907, 1135)])
+    page.text(956, 213, "治具の表面から布の内面までの隙間", 27, TEAL, "jp")
+    page.text(956, 261, "Z = −320 mm   /   2 mm間隔、181点の実メッシュ測定", 22, MUTED)
+    page.text(993, 338, "隙間  mm", 21, MUTED)
+    x0, x1, y0, step = 1030, 1770, 633, 44
+    px = lambda mm: x0+(mm+180)*(x1-x0)/360
+    py = lambda value: y0-value*step
+    page.rect(x0, py(6), x1, py(0), "#EDF2EA")
+    page.rect(x0, py(0), x1, py(-4), "#F5DED0")
+    for k in range(-4, 7, 2):
+        page.line([(x0, py(k)), (x1, py(k))], RULE if k else INK, 2 if k else 3)
+        page.text(x0-18, py(k), str(k), 19, MUTED, "m", "rm")
+    for k in range(-180, 181, 60):
+        page.line([(px(k), py(6)), (px(k), py(-4))], RULE, 1)
+        page.text(px(k), 840, str(k), 19, MUTED, "m", "mm")
+    page.text(x1, 884, "断面の位置 X  mm", 20, MUTED, "reg", "rm")
+    page.line([(px(q[0]), py(q[4])) for q in report["profile"]], TEAL, 7)
+    page.line([(px(q[0]), py(q[5])) for q in report["profile"]], RUST, 3)
+    page.text(x0+23, py(4.58)+37, "正常面  +4.58", 22, TEAL, "jp")
+    page.text(x0+23, py(0)+30, "食い込み", 22, RUST, "jp")
+    for row in (mid, worst):
+        x, y = px(row[0]), py(row[5])
+        page.d.ellipse((x-8, y-8, x+8, y+8), fill=RUST)
+    page.text(px(60)+20, py(worst[5])-21, f'{worst[5]:.2f}', 24, RUST, "b")
+    page.text(962, 951, f"負例の中心   X = 0 mm      隙間 {mid[5]:+.2f} mm", 25, INK, "jp")
+    page.text(962, 1016, f"最も深い所   X = {worst[0]} mm    隙間 {worst[5]:+.2f} mm", 25, RUST, "jp")
+    page.text(962, 1101, "負の隙間は干渉。局所誤差が0.2 mmを超えたため棄却。", 22, MUTED)
+    page.save(ev/"04-local.png", "左はBlenderの実レンダー。右は同じ原本の断面測定図。厚みを適用した内面と固定治具の面を比較した静止形状の負例。")
+
+
+def layers(root):
+    page = Page(3, "二層の間と、内衣の内側を分けて測る", "重ね着   /   静止形状", w=1880, h=1260)
+    ev = root/"evidence"
+    record = read(root/"art/reopened.json")["layers"]
+    q = record["contact"]
+    page.text(62, 220, "G01 内衣  +  G03 外衣", 28, TEAL, "jp")
+    page.text(62, 264, "外衣の半分を表示上だけ隠した実レンダー", 22, MUTED)
+    page.render(root/"renders"/"layers_cut.png", (489, 590), 882)
+    page.text(66, 937, "同じ個体 A が内側に G01、外側に G03 を着用。", 24, INK, "jp")
+    page.rect(66, 998, 92, 1024, TEAL)
+    page.text(112, 1010, "G01    C1   /   0.84 mm    幅480  ×  奥行80 mm", 24)
+    page.rect(66, 1061, 92, 1087, RUST)
+    page.text(112, 1073, "G03    L2   /   0.52 mm    幅560  ×  奥行120 mm", 24)
+    page.line([(927, 203), (927, 1125)])
+    page.text(979, 220, "Z = −320 mm   /   測定断面図", 27, TEAL, "jp")
+    page.text(979, 262, "線の太さは強調。距離は布の厚みを含む実表面から測定。", 21, MUTED)
+    x, y, s = 1392, 430, 1.4
+    for name, w, h, color in [("outer", 560, 120, RUST), ("inner", 480, 80, TEAL),
+                              ("gauge", 400, 70, "#A9967E")]:
+        page.rect(x-w*s/2, y-h*s/2, x+w*s/2, y+h*s/2, "#E4D9C6" if name == "gauge" else PAPER,
+                  color, 5 if name != "gauge" else 2)
+    page.text(x, y-1, "非人体の治具    400 × 70 mm", 23, INK, "jp", "mm")
+    page.text(x, y-117, "手前   −Y", 21, MUTED, "reg", "mm")
+    page.text(998, 582, "内衣と外衣の隙間", 23)
+    page.text(1788, 582, f'{q["layer_mm"]:+.2f} mm', 32, TEAL, "b", "rm")
+    page.text(998, 642, "外衣を20 mmずらした場合", 23)
+    page.text(1788, 642, f'{q["collision_mm"]:+.2f} mm', 29, RUST, "b", "rm")
+    page.line([(978, 699), (1820, 699)])
+    page.text(980, 759, "内衣と治具の隙間", 26, TEAL, "jp")
+    for i, v in enumerate(q["gauge"]):
+        y = 837+i*85
+        label = ["隙間あり", "接触", "干渉"][i]
+        color = [TEAL, INK, RUST][i]
+        page.line([(985, y+39), (1815, y+39)])
+        page.text(998, y, f'治具を {abs(v["y_mm"]):g} mm 手前へ', 22)
+        page.text(1458, y, label, 22, color, "jp")
+        page.text(1788, y, f'{v["gap_mm"]:+.2f} mm', 27, color, "b", "rm")
+    page.text(985, 1101, "中央 X = 0 mm。局所の見落としは別図04で検査。", 22, MUTED)
+    page.save(ev/"03-layers.png", "二層の一着ずつを区別し、外衣から脱ぐ操作と再読込を検査。首からの着脱動作や肩・髪との接触、布の変形はこの試料では未確認。")
+
+
+def all_figures(root):
+    blueprint(root/"evidence")
+    edits(root)
+    layers(root)
+    local(root)
+    orthos(root)
+    wear(root)
+
+
+if __name__ == "__main__":
+    all_figures(Path(sys.argv[1]))
