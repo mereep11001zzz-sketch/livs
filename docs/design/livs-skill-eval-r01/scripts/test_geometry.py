@@ -1,5 +1,5 @@
 """Metrological controls only. These are known corruptions of truth, never independent productions."""
-from geometry import Assessor, BASE, P, load_mesh, np, table, persist, json, topology
+from geometry import Assessor, BASE, P, load_mesh, np, table, persist
 from seed_shape import generate
 import sys
 
@@ -7,9 +7,9 @@ def negatives(v,f):
     thin=v.copy()
     thin[:,1]*=.60
     yield 'narrow_depth',thin,f
-    no_relief=np.array(generate()[0])
+    base,_,_,region=generate()
+    no_relief=np.array(base)
     # Keep all vertices outside the edited footprint identical to the measured readback.
-    region=generate()[-1]
     filled=v.copy()
     filled[region]=no_relief[region].round(6)
     yield 'filled_basin',filled,f

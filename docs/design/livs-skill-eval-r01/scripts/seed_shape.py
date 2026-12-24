@@ -2,7 +2,6 @@
 from math import cos,sin,radians,pi,tau,exp
 from pathlib import Path as P
 import json
-import hashlib
 
 R=P(__file__).resolve().parents[1]/'judge/form/recipe.json'
 

@@ -1,5 +1,4 @@
 """Audit figures from the actual rendered images and the measured closed section curves."""
-from pathlib import Path as P
 import csv
 from PIL import Image,ImageDraw,ImageFont
 from geometry import BASE,load_mesh,cut,LEVELS,np,table

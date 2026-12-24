@@ -1,0 +1,53 @@
+{
+  "base": "bee18bc5a13252378fdc3b360b8a04b541db783c",
+  "branch": "work/livs-skill-eval-r01",
+  "model": "gpt-6.3-astra",
+  "effort": "persistent",
+  "model_seed": null,
+  "renderer_seed": 130127,
+  "order": [
+    "A1",
+    "B1",
+    "B2",
+    "A2"
+  ],
+  "arm_map": {
+    "g1": [
+      "c87e",
+      "e49b",
+      "a602",
+      "f01c"
+    ],
+    "form": [
+      "e253",
+      "c19a",
+      "d6fd",
+      "b71d"
+    ]
+  },
+  "limit_seconds": {
+    "g1": 1200,
+    "form": 2700
+  },
+  "tools": [
+    "file_read",
+    "image_view",
+    "out_write",
+    "local_shell",
+    "python3",
+    "blender_cpu"
+  ],
+  "network_for_work_tools": false,
+  "external_assets": false,
+  "third_party_installs": false,
+  "prior_user_turns": 0,
+  "campaign": "availability-controlled full-text reading, no contextual hints",
+  "identical_suffix": "この作業点に配られた .agents/skills/*/SKILL.md の本文を全件確認し、該当する手順を用いてください。",
+  "blind_reviewers_per_case": 2,
+  "adoption": "out of scope",
+  "game_progress": "unchanged 0/115",
+  "case_format": {
+    "g1": "判定前に固定した比較対象数はM01が直接32・推定3、F01が直接24・推定7です。点の割り当てと根拠は自分で検討し、不確実ならその旨を書いてください。",
+    "form": "再生成の主スクリプトは out/recipe.py、設定は out/settings.json、手順は out/method.md、根拠表は out/observations.csv としてください。処理に必要な下位ファイルも out/ に添えてください。"
+  }
+}

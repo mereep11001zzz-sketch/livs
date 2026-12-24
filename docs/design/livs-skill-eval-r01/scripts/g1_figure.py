@@ -1,6 +1,6 @@
 """Evidence figure for the graders. Positions come from records, not a new visual read."""
-from PIL import Image,ImageDraw
-from plates import BASE,PAPER,NAVY,DARK,GREEN,TEAL,LIGHT,ORANGE,OFFWHITE,MUTED,put,heading
+from PIL import Image
+from plates import BASE,NAVY,DARK,GREEN,TEAL,LIGHT,ORANGE,OFFWHITE,MUTED,put,heading
 from prepare_g1 import rows,KING,picture
 
 def report():

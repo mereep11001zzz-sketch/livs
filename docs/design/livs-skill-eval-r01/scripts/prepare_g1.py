@@ -1,5 +1,4 @@
 """Check historical G1 measurements against the raw files. Build neutral worker plates."""
-from pathlib import Path as P
 import csv
 import json
 import shutil
