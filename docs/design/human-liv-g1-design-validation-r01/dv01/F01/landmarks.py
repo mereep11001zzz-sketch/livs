@@ -7,8 +7,10 @@ from digits import centres, yaw
 from surface import globe
 
 
-def facial(p):
+def facial(p,rest):
     q = p[p[:,2]>1460]
+    # Follow the selected eyelid vertices as the tarsus turns.
+    guide = rest[p[:,2]>1460]
     x,world_y,z = q.T
     y = world_y-HEAD_ADVANCE
     face = {}
@@ -24,6 +26,11 @@ def facial(p):
         score += -.021*y if y0 is None else .17*(y-y0)**2
         point(name,y>ymin,score)
 
+    def seam(name,xx,zz,ymin,y0):
+        u,b,v = guide.T
+        b = b-HEAD_ADVANCE
+        point(name,b>ymin,(u-xx)**2+(v-zz)**2+.17*(b-y0)**2)
+
     def feature(name,xx,zz,ymin=90.,y0=None):
         h = actual_height(zz)
         offset = lower_plane(0.,h)[0]
@@ -36,12 +43,12 @@ def facial(p):
         pupil = globe(sign)[0][0]
         face['pupil'+suffix] = pupil.round(5).tolist()
         high,low,_ = aperture(abs(pupil[0])-ex,sign)
-        near('upper_lid'+suffix,pupil[0],ez+high,99.,103.7)
-        near('lower_lid'+suffix,pupil[0],ez+low,99.,103.6)
+        seam('upper_lid'+suffix,pupil[0],ez+high,99.,103.7)
+        seam('lower_lid'+suffix,pupil[0],ez+low,99.,103.6)
         inner,outer = canthi(sign)
-        near('outer_canthus'+suffix,sign*(ex+outer),
+        seam('outer_canthus'+suffix,sign*(ex+outer),
              ez+aperture(outer,sign)[0],81.,89.2-2.41*(sign<0))
-        near('inner_canthus'+suffix,sign*(ex+inner),ez+aperture(inner,sign)[0],100.,106.)
+        seam('inner_canthus'+suffix,sign*(ex+inner),ez+aperture(inner,sign)[0],100.,106.)
         near('brow_inner'+suffix,sign*13.96,1594.63)
         near('brow_outer'+suffix,sign*(55.41+3.71*(sign<0)),1595.34+1.53*(sign<0),68.)
         feature('nose_wing'+suffix,sign*17.12,1537.1,110.)
@@ -92,11 +99,11 @@ def planned():
     return mid, changed
 
 
-def export_points(path,p,version):
+def export_points(path,p,version,rest):
     joints,changed = planned()
     extra = centres()
     extra['fingers_A'] = {key:pose_A(np.array(points,float)).round(5).tolist()
                           for key,points in extra['fingers'].items()}
-    report = dict(id='F01',version=version,unit='mm',face=facial(p),
+    report = dict(id='F01',version=version,unit='mm',face=facial(p,rest),
                   joints=joints,joints_A=changed,extra=extra)
     path.write_text(json.dumps(report,indent=2,ensure_ascii=False)+'\n',encoding='utf-8')

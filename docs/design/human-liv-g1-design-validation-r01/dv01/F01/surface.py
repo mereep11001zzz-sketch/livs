@@ -3,6 +3,7 @@ import numpy as np
 from portrait import EX, EYE_Z, RX, RY, RZ, plane, lens, aperture, brow, lips, eye_uv
 from portrait import PUPIL_U, PUPIL_V
 from field import volume, gate
+from supports import taper
 from portrait import lower_plane, lash_curve, HEAD_ADVANCE
 
 
@@ -97,9 +98,14 @@ def face_finish(p,t):
     return m
 
 
-def package(path,p,t,frame2=None,clothes=None):
-    tone = face_tones(p)
-    data = dict(Body=p,Body_T=t,Body_M=transition(face_finish(p,t),tone,t),Body_G=tone)
+def package(path,p,t,frame2,clothes,rest):
+    # Carry the original material locations with the local supports.
+    # Keep the dark margin on the anterior edge of the medial eyelid.
+    base = face_tones(rest)
+    tone = taper(rest,base)
+    indices = transition(face_finish(rest,t),base,t)
+    indices[(tone!=base)[t].any(axis=1)] = 10
+    data = dict(Body=p,Body_T=t,Body_M=indices,Body_G=tone)
     if frame2 is not None:
         data['Body_A'] = frame2
     for side, suffix in [(1,'R'),(-1,'L')]:
@@ -112,7 +118,7 @@ def package(path,p,t,frame2=None,clothes=None):
     for key in tuple(data):
         if key.endswith('_T'):
             check_edges(data[key],key[:-2])
-    np.savez(path,**data)
+    np.savez_compressed(path,**data)
 
 
 def check_edges(t,name):

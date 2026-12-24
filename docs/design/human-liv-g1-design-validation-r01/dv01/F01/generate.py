@@ -8,9 +8,10 @@ from digits import hands, feet
 from seams import build_body
 from garments import underwear
 from surface import package
+from supports import refine
 from landmarks import export_points
 
-VERSION = 'DV01-04'
+VERSION = 'DV01-05'
 
 
 def main():
@@ -19,10 +20,11 @@ def main():
     out = cmd.parse_args().output
     out.mkdir(parents=True,exist_ok=False)
     p,t = build_body([axial(),*hands(),*feet(),sculpt()])
-    p = relaxed(p)
+    rest = relaxed(p)
+    p = refine(rest)
     frame2,clothes = underwear(p,t)
-    package(out/'surface.npz',p,t,frame2,clothes)
-    export_points(out/'landmarks.json',p,VERSION)
+    package(out/'surface.npz',p,t,frame2,clothes,rest)
+    export_points(out/'landmarks.json',p,VERSION,rest)
     print('Standing bounds (mm)',p.min(axis=0),p.max(axis=0))
 
 
