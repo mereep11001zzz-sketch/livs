@@ -19,3 +19,7 @@ OPENBLAS_NUM_THREADS=1 python3 -B qa/jaw_trials.py "$BUILD" qa/surface/jaw "$WOR
 ```
 
 最初の 4 面と追加の 4 面は同じ計算で再出力できる。新たな原本の確認は別に行う。
+
+## 次の二案
+
+[顎角寄り](next/jaw.png)・[前方の4面](next/anterior.png) は同じ 16 面を固定し、HB・HC・HD を第7稿と照合した追試。各試作の立位の全座標を照合して [数値](next/turning.csv) と [交線](next/jaw.npz) を保存した。HC で顎底の一部だけが下がる形が緩み、正面の顎先と横の喉の移行が変わった。鼻翼の埋もれなどの副作用は別角度で確認する。再現時は上のコマンドの最後を `"$WORK/jaw-next" HB HC HD` とする。
