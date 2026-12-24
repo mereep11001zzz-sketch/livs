@@ -35,3 +35,7 @@
 
 ## 13:06 JST｜折れ目の部分的な可視状態（独立局所検証）
 [H02 partial固定台帳](https://github.com/mereep11001zzz-sketch/livs/blob/2a5280842737f729de43bae705245a1ff06c2838/docs/design/livs-h02-eyelid-validation-r01/data/partial/relief.csv)の16行を再取得。可視サンプル数は基準61・一重候補0、部分可視候補 M01右23/左21、F01右17/左18、部分は全4側で001パターン/1遷移。部分候補の眼球最小間隔はM0.090609/F0.090218設計mm。閉鎖フラグ0であり、閉眼・動作全域の合格ではない。これらの可視判定は局所の定義依存で実際の顔全体の自然さ・原画一致とは別。G1の観測定義とも同一ではない。新しい部分候補2原本の保存を確認したが、独立目視/連続動作/内部層の再検査を待つ。
+
+## 13:22 JST｜実Blender画像の目視と照明分離
+- [G1 R09 瞳の反射・照明固定比較](https://github.com/mereep11001zzz-sketch/livs/blob/243aaac0834db1d265eebfc75164912b9b3d6f6f/docs/design/human-liv-g1-design-validation-r01/dv01/qa/eye-light-observation.md) の[男性](https://github.com/mereep11001zzz-sketch/livs/blob/243aaac0834db1d265eebfc75164912b9b3d6f6f/docs/design/human-liv-g1-design-validation-r01/dv01/qa/eye-light/M01-light.jpg)・[女性](https://github.com/mereep11001zzz-sketch/livs/blob/243aaac0834db1d265eebfc75164912b9b3d6f6f/docs/design/human-liv-g1-design-validation-r01/dv01/qa/eye-light/F01-light.jpg)を実取得して目視。右前35°の男性奥左瞳の表示明度中央値は保存光105→反射0で17。女性奥左瞳62→5。形状/眼球位置/虹彩区分固定。反射を切れば暗くなるが実眼の光学/材質採用ではない。男女とも眉が硬い塊状に見え、目頭の急な面、女性の外眼角・眼球の周囲の陰に違和感が残る。照明だけで十分にはならない。
+- [H02 13:19の焦点比較](https://github.com/mereep11001zzz-sketch/livs/tree/3d84973fe101e65e8771baaf366daf555c286973/docs/design/livs-h02-eyelid-validation-r01/media/focus) F01基準/一重、M01基準の寄りを取得して旧251f47bの女性基準/一重と比較。女性一重候補の目頭横に伸びていた短い折れ陰が弱まった。上瞼の局所差は読める。下睫毛が短くなったが上睫毛は先端に集中、まぶたと眼球境界の黒い線、下瞼縁の段差・男性眉が厚い塊状に見える点、全顔原画一致は未合格。局所形状/材質/照明を切り分け続ける。閉眼・支持層・眼球接触・独立造形の合格はこの画像から出さない。
