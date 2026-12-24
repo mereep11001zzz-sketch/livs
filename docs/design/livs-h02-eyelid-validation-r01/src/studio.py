@@ -101,7 +101,7 @@ def main():
     parser.add_argument('--res',type=int,nargs=2,default=[840,400])
     parser.add_argument('--samples',type=int,default=16)
     parser.add_argument('--frames',nargs='+',type=int,default=[1])
-    parser.add_argument('--mode',choices=['edit','still','animate'],default='edit')
+    parser.add_argument('--mode',choices=['edit','still','animate','layers'],default='edit')
     args=parser.parse_args(sys.argv[sys.argv.index('--')+1:])
     folder=args.out.resolve()
     folder.mkdir(exist_ok=True,parents=True)

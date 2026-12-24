@@ -21,6 +21,8 @@ def proof(sc,folder,name,args):
     sc.frame_set(1)
     def snap(label,cam,res=(840,400),spp=16):
         capture(sc,folder/(name+'-'+label+'.png'),cam,res,spp)
+    if args.mode=='layers':
+        return layers_only(sc,snap)
     if args.mode=='animate':
         if not sc['motion']:
             raise ValueError('non-animated file')
@@ -65,6 +67,9 @@ def proof(sc,folder,name,args):
     for cam in ('front','oblique','detail'):
         snap('clay-'+cam,cam,(840,400),12)
     bpy.context.view_layer.material_override=None
+    layers_only(sc,snap)
+
+def layers_only(sc,snap):
     dissection(sc)
     snap('layers','slope',(780,520),20)
     dissection(sc,False)
