@@ -1,0 +1,32 @@
+{
+  "version":"H02.01",
+  "rule":"Inputs relative to each eye. Design mm, degrees, unitless. R/L = subject. Pair order R then L. center = lateral x magnitude, front distance, z. aperture = horizontal span, inner z, outer z, top z, bottom z. All are constructed candidates.",
+  "M01":{
+    "seed":210499,"adult":true,"half":76,"height":48,"skin":[0.58,0.255,0.132],"hair":[0.032,0.016,0.011],"iris":[0.130,0.046,0.012],
+    "face":[18.3,11.4,5.6,4.2,5.2,5.2,8.0,0.68],
+    "lowerRoll":1.5,"foldDeep":0.76,"fat":1.18,"plate":0.62,"lash":[3.15,1.95,0.075,0.33,78],
+    "R":{"center":[32.6,0.0,0.08],"radius":19.1,"aperture":[33.5,-4.87,-1.88,4.82,-6.38],"offset":0.40,"widths":[2.05,2.65,3.05],"thick":[1.21,1.00],"cover":0.055,"curve":[0.87,0.67,0.05,-0.10],"brow":[[9.8,12.25,10.3],[19,12.8,11.15],[36.5,15.4,10.05],[49.2,16.85,10.6],[55.6,15.15,7.2],[61.6,8.9,0.28]],"irisD":13.38,"pupil":0.47},
+    "L":{"center":[32.6,0.18,-0.05],"radius":19.02,"aperture":[33.1,-5.02,-1.86,4.78,-6.32],"offset":1.25,"widths":[2.25,2.82,3.35],"thick":[1.18,1.02],"cover":0.085,"curve":[0.89,0.65,0.03,-0.085],"brow":[[11.5,12.3,10.1],[20,12.9,10.8],[35.5,15.6,10.2],[48,16.95,10.38],[54,15.05,7.5],[61.4,9,0.28]],"irisD":13.36,"pupil":0.46}
+  },
+  "F01":{
+    "seed":178319,"adult":true,"half":72,"height":48,"skin":[0.67,0.287,0.151],"hair":[0.033,0.013,0.0085],"iris":[0.174,0.066,0.020],
+    "face":[18.4,11.1,4.35,3.55,4.45,4.05,7.0,0.34],
+    "lowerRoll":1.18,"foldDeep":0.67,"fat":1.08,"plate":0.56,"lash":[5.10,2.40,0.082,0.57,105],
+    "R":{"center":[31,0.1,-0.07],"radius":18.45,"aperture":[32.38,-6.67,0.26,6.14,-7.56],"offset":-0.44,"widths":[2.4,3.55,3.65],"thick":[1.05,0.87],"cover":0.04,"curve":[0.91,0.60,0.10,-0.07],"brow":[[10.65,15.1,6.8],[16.6,16.5,8.2],[32.3,20.05,8.4],[42.9,21.89,7.3],[49.5,20.9,4.95],[54.4,15.5,0.18]],"irisD":14.95,"pupil":0.45},
+    "L":{"center":[31,0.0,0.06],"radius":18.37,"aperture":[31.65,-6.78,0.44,6.23,-7.49],"offset":0.92,"widths":[2.58,3.38,3.45],"thick":[1.07,0.89],"cover":0.09,"curve":[0.94,0.62,0.08,-0.09],"brow":[[12.85,14.8,6.85],[18.6,16.9,8.3],[32.4,20.6,8.25],[43.7,22.73,7.58],[50.1,22.0,5.85],[57,15.6,0.18]],"irisD":15.05,"pupil":0.45}
+  },
+  "controls":{
+    "E01":["orbit contour gain mm",-1,1],"E02":["lateral spacing per side mm",-1.4,1.4],"E03":["height mm",-1.2,1.2],"E04":["prominence mm",-1.0,1.0],"E05":["diameter mm",-0.95,1.4],
+    "E06":["opening width mm",-2.2,1.05],"E07":["opening height mm",-1.8,1.45],"E08":["canthus tilt degrees",-4,3],"E09":["medial roundness",-0.17,0.18],"E10":["lateral roundness",-0.16,0.17],
+    "E11":["upper apex skew",-0.26,0.22],"E12":["lower apex skew",-0.19,0.28],"E13":["coverage absolute",0,1],"E14":["fold inner mm",-0.95,1.25],"E15":["fold middle mm",-1.1,1.35],"E16":["fold outer mm",-1.2,1.25],
+    "E17":["interpolating bow mm",-0.68,0.68],"E18":["upper thickness mm",-0.32,0.45],"E19":["lower thickness mm",-0.27,0.43],"E20":["medial veil mm",-0.45,0.85],"E21":["tear trough relief mm",-0.6,0.6],
+    "E22":["attachment depth mm",-0.19,0.21],"E23":["upper pad mm",-0.48,0.65],"E24":["tether offset mm",-0.6,0.6],"E25":["iris diameter mm",-1.55,1.4],"E26":["pupil radius fraction",-0.14,0.14],
+    "E27":["wet coat gain",-0.27,0.37],"E28":["brow arch mm",-2.2,2.25],"E29":["brow fiber gauge",-0.25,0.28],"E30":["lash length gain",-0.35,0.36],"E31":["blink fraction",0,1],"E32":["under-eye pigment",-0.55,0.7]
+  },
+  "recipes":{
+    "base":{},"mono":{"E13":1.0},"partial":{"E13":0.48},"narrow":{"E14":-0.95,"E15":-1.1,"E16":-1.20},"wide":{"E14":1.25,"E15":1.35,"E16":1.25},
+    "fan":{"E14":-0.72,"E15":0.32,"E16":1.08,"E17":0.24},
+    "mix":{"E06":-1.15,"E07":-0.76,"E08":1.95,"E09":0.12,"E10":-0.09,"E14":-0.75,"E15":0.60,"E16":0.95,"E18":0.28,"E19":-0.16,"E20":0.5,"E21":0.25,"E23":0.23},
+    "one":{"L":{"E14":0.8,"E15":1.3,"E16":0.68,"E18":0.14,"E08":-1.65}}
+  }
+}
