@@ -6,6 +6,7 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parent.parent
 STUDY = json.loads((ROOT / 'inputs/study.json').read_text())
+SCULPT = json.loads((ROOT / 'inputs/sculpt.json').read_text())
 SUBJECTS = ('M01', 'F01')
 SIDES = {'R': -1, 'L': 1}
 FINE, QUICK = 256, 128
@@ -73,7 +74,7 @@ def face(e,x,z):
     base,drop,ridge,cheek,hollow,nose,width,furrow=e['p']['face']
     u=x/h
     lat=x*x/np.sqrt(x*x+0.90**2)
-    d=base-drop*(1.11*u)**2 - 13*u**8 - 0.0039*z**2
+    d=base-drop*(1.11*u)**2 - 13*u**8 - 24*u**16 - 0.0039*z**2
     d+=ridge*g(lat,z,26,16.5,25,10)
     d+=cheek*g(lat,z,35,-19,21,14)
     d+=2.1*g(lat,z,52,-10,12,10)
@@ -90,6 +91,10 @@ def face(e,x,z):
     d+=7.6*g(lat,z,0,-35,10,8)+4*g(lat,z,11,-39,5.8,6.0)
     d+=1.9*g(lat,z,17,-21,9,21)
     d+=1.36*g(lat,z,0,-3,6.8,10)-1.1*g(lat,z,8.2,-10,3.6,10)
+    if SCULPT['chart']!='H02.surface.v1':
+        raise ValueError('sculpt chart mismatch')
+    for _,x0,z0,sx,sz,delta in SCULPT[e['id']]:
+        d+=delta*g(lat,z,x0,z0,sx,sz)
     return d
 
 def loop(e,n,blink=0.,pitch=0.):
@@ -216,7 +221,7 @@ def skin(e,n=FINE,blink=0.,pitch=0.):
     r2=(X-cx)**2+(Z-cz)**2
     bulb=dc+np.sqrt(np.maximum(R*R-r2,0))+.46
     D+=np.where((r2<R*R)&(w>.24),np.logaddexp(0,10*(bulb-D))/10,0.)
-    return xyz(X,D,Z,s),dict(w=w,upper=top,initial=initial,width=width,cover=c,blink=blink,
+    return xyz(X,D,Z,s),dict(w=w,upper=top,initial=initial,width=width,cover_profile=c,blink=blink,
                                zopen=zopen,a=a,r=R,center=np.array([s*cx,-dc,cz]))
 
 def chart_indices(n,rows):

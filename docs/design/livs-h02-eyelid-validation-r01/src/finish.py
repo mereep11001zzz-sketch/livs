@@ -22,15 +22,15 @@ def attr_skin(verts,index,eyes):
         near=smooth(58,25,r)
         cols=np.broadcast_to(base,ix.shape+(3,)).copy()
         for mask,ratio in (
-          (occl, (.59,.61,.64)), (rouge, (1.07,.81,.82)),
+          (occl, (.57,.60,.64)), (rouge, (1.07,.81,.82)),
           (g(x,z,0,-5,6,16), (1.04,1.03,1.0)),
-          (g(x,z,20,9,10,13),(.78,.81,.88)),
-          ((1+q(32))*g(x,z,e['cx']-4,-8.5,15,5),(.88,.73,.71)),
-          (near*upper*(1-smooth(7,13,r)), (.70,.57,.56)),
+          (g(x,z,20,9,10,13),(.83,.84,.84)),
+          ((1+q(32))*g(x,z,e['cx']-4,-8.5,15,5),(.85,.79,.81)),
+          (near*upper*(1-smooth(7,13,r)), (.70,.66,.69)),
           (upper*(1-smooth(5,8,r)),(.25,.17,.16)),
           (g(x,z,33,8,23,5),(.65,.61,.58)),
           (near*np.exp(-((t+.89)/.115)**2), (.82,.79,.84)),
-          ((1-smooth(3,6,r))*np.where(upper,.90,.83), (.78,.52,.63)),
+          ((1-smooth(3,6,r))*np.where(upper,.90,.83), (.87,.55,.60)),
         ):
             cols*=1+mask[...,None]*(np.asarray(ratio)-1)
         result[ix]=cols
@@ -49,8 +49,8 @@ def optical(e,segments=192):
     seed=e['p']['seed']+73*e['s']
     rng=np.random.default_rng(seed)
     radial=np.interp(t,theta,rng.normal(size=segments))
-    fiber=.075*np.sin(45*t+.55*np.sin(8*t)+u*5)+.097*np.sin(82*t+1.8*u)+.108*radial
-    edge=1+.013*np.sin(23*t)+.025*fiber
+    fiber=.075*np.sin(45*t+.55*np.sin(8*t)+u*5)+.097*np.sin(82*t+1.8*u)+.079*radial
+    edge=1+.006*np.sin(23*t)+.013*fiber
     collarette=.31*np.exp(-((u-.60-.014*np.cos(27*t))/.09)**2)
     value=.51+.83*smooth(-.60,.75,-np.sin(t))+.16*np.cos(4*t+u)+collarette+fiber
     value*=1-.83*smooth(.85,edge-.04,u)
