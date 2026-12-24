@@ -1,0 +1,129 @@
+"""Archive integrity and selected invariants. Fail loudly on broken links between the evidence sets."""
+from atlas import *
+import gzip,collections,subprocess
+
+def digest_file(path):
+    with path.open('rb') as f:
+        return hashlib.file_digest(f,'sha256').hexdigest()
+
+def checked(path,count=None):
+    rows=table(ROOT/path)
+    if count is not None:
+        assert len(rows)==count,(path,len(rows),count)
+    assert rows and all(None not in r and None not in r.values() for r in rows),path
+    return rows
+
+def check_archive():
+    manifest=(ROOT/'SHA256SUMS').read_text().splitlines()
+    names=[line[66:] for line in manifest]
+    assert len(names)==len(set(names))
+    assert all(len(line)>66 and line[64:66]=='  ' and not Path(line[66:]).is_absolute()
+               and '..' not in Path(line[66:]).parts for line in manifest)
+    reference=json.loads((ROOT/'inputs/registration.json').read_text())
+    assert digest_file(ROOT/reference['path'])==reference['sha256']
+    count=collections.Counter()
+    for key in names:
+        path=ROOT/key
+        assert path.is_file() and not path.is_symlink() and path.stat().st_size
+        if path.suffix=='.png':
+            with Image.open(path) as im:
+                im.verify()
+        elif path.suffix=='.json':
+            json.loads(path.read_text())
+        elif key.endswith('.json.gz'):
+            obj=json.loads(gzip.decompress(path.read_bytes()))
+            assert '1/L50' in obj and '1/horizontal' in obj
+        elif path.suffix=='.csv':
+            checked(key)
+        count[path.suffix]+=1
+    print('FILES',sorted(count.items()))
+    base=checked('data/sweep.csv',144)
+    assert all(r['valid_contact']==r['preview_contact']==r['closure_valid']==r['far_identical']=='1' for r in base)
+    assert all(float(r['outer_angle_deg'])<=20 and float(r['min_globe_mm'])>=-.005
+               and float(r['max_back_mm'])<=.20 and not int(r['zero_tri']) for r in base)
+    assert json.loads((ROOT/'data/exceptions.json').read_text())==[]
+    measurements=checked('data/eyes.csv',288)
+    profiles=checked('data/width-curves.csv',72*61)
+    for r in measurements:
+        if r['case'] in ('base','mono','partial'):
+            assert r['visibility']=={'base':'111','mono':'000','partial':'001'}[r['case']]
+    for r in profiles:
+        assert bool(int(r['visible']))==bool(r['visible_mm'])
+    for r in checked('data/axes/targets.csv',288):
+        assert r['fixed_area_same']==r['fixed_rgb_same']=='1'
+    assert all(r['distinct_endpoints']==r['fixed_outer_shape']=='1' for r in checked('data/axes/sensitivity.csv',128))
+    assert all(r['ok']=='1' for r in checked('data/edits/edits.csv',159))
+    assert all(float(r['outline_mm'])<=.4 and float(r['shared_mm'])<=.001 for r in checked('data/edits/drag.csv',34))
+    for r in checked('data/lod.csv',30):
+        assert float(r['margin_chord_err_mm'])<=.4 and r['preview_contact']=='1'
+    for r in checked('data/preview/preview.csv',18):
+        assert r['contact']=='1' and float(r['shared_mm'])==0
+    samples=0
+    for path in (ROOT/'data/scene').glob('*-times.csv'):
+        rows=checked(path)
+        assert len(rows) in (1,215) and rows[0]['mesh']==rows[-1]['mesh']
+        samples+=len(rows)
+        for r in rows:
+            assert int(r['valid_contact'])==1 and float(r['rotation_error_deg'])<=.001
+            assert not int(r['zero_tri']) and float(r['outer_angle_deg'])<=20
+            if int(r['closed']):
+                assert float(r['max_rim_distance_mm'])<=.01
+    assert samples==1300
+    assert all(int(r['self_pairs'])==0 and float(r['min_globe'])>=-.005 for r in checked('data/deep-support.csv',5200))
+    assert all(not r['alerts'] for r in checked('data/focus/focus-times.csv',1720))
+    for tag in ['release','glide']:
+        for r in checked(f'data/{tag}/times.csv',430):
+            assert r['valid_contact']=='1' and float(r['other_delta_mm'])==float(r['rim_delta_mm'])==0
+        assert all(not r['issues'] for r in checked(f'data/{tag}/changed-support.csv'))
+        traces=checked(f'data/{tag}/trace.csv',488)
+        assert sum(float(r['backtrack_mm'])>0 for r in traces if r['case']=='focus')>0
+        assert not any(float(r['backtrack_mm'])>0 for r in traces if r['case']==tag)
+    reg=[r for r in checked('data/registration.csv',36) if r['kind']=='compare']
+    assert sum(int(r['inside']) for r in reg)==31
+    assert sum(int(r['inside']) for r in checked('data/focus/registration.csv',36) if r['kind']=='compare')==32
+    for phase,n in [('originals',80),('focus',40)]:
+        prefix='data' if phase=='originals' else 'data/focus'
+        pairs=checked(prefix+'/sections/pairs.csv',n)
+        assert not any(int(r['actual_globe_skin_pairs'])+int(r['support_globe_pairs']) for r in pairs)
+        assert any(int(r['Orbit_Pad'])+int(r['Orbit_Lift']) for r in pairs)==(phase=='originals')
+    for row in checked('data/reopen.csv',26):
+        phase=row['phase']
+        path=ROOT/phase/row['file']
+        assert path.relative_to(ROOT).as_posix() in names
+        dst=ROOT/'data'/('' if phase=='originals' else phase)/'mcp'/(path.stem+'.json')
+        report=json.loads(dst.read_text())
+        assert report['sha256']==digest_file(path)
+        assert len(report['result']['report']['mesh_objects'])==23
+    print('ARCHIVE',samples,'motion and static samples, 128 endpoint comparisons, 159 edit checks')
+    print('EXPECTED NEGATIVES initial 31/32 landmarks and intersecting baseline carriers retained')
+
+def replay(out):
+    stats=[]
+    for p in SUBJECTS:
+        for label,reference in [(p+'-base-'+k+'-001.png','raw/'+p+'-base-'+k+'.png') for k in ('front','detail')]+[
+                (p+'-mono-front-014.png','release/after/'+p+'-mono-pose014.png')]:
+            file=out/'images'/label
+            anchor=ROOT/'media'/reference
+            v,w=rgb(file),rgb(anchor)
+            row=dict(image=label,source=reference,reference_file=digest_file(anchor),new_file=digest_file(file),
+                     reference_rgb=sha(w),new_rgb=sha(v),**diff(v,w))
+            stats.append(row)
+            print('RGB',label,row['pixels_changed'],'max',row['max_rgb'],'mae',row['mae_rgb'])
+    write(out/'pixels.csv',stats)
+    # Separate pixel equivalence, renderer file metadata, and the actual geometric contract.
+    assert (out/'edits/edits.csv').read_bytes()==(ROOT/'data/edits/edits.csv').read_bytes()
+    assert (out/'edits/signatures.json').read_bytes()==(ROOT/'data/edits/signatures.json').read_bytes()
+    assert table(out/'lod.csv')==table(ROOT/'data/lod.csv')
+    for name in ('relief','scan'):
+        assert table(out/f'fresh/partial/{name}.csv')==table(ROOT/f'data/partial/{name}.csv')
+    assert table(out/'fresh/focus/registration.csv')==table(ROOT/'data/focus/registration.csv')
+    print('REBUILD 26 Blender contracts, matched controls, exposure comparisons',len(stats))
+    assert all(r['pixels_changed']==0 for r in stats),'Pixel mismatch. Inspect pixels.csv before interpreting.'
+
+if __name__=='__main__':
+    if sys.flags.optimize:
+        raise SystemExit('Do not disable Python assertions.')
+    if len(sys.argv)==1:
+        check_archive()
+    else:
+        replay(Path(sys.argv[1]))

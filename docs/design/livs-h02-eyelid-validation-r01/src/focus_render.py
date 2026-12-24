@@ -8,7 +8,7 @@ from shoot import layers_only
 def photograph(src,out,mode):
     out.mkdir(exist_ok=True,parents=True)
     for p in SUBJECTS:
-        for recipe in (['mono'] if mode in ('release','before','glide') else ['base','mono']):
+        for recipe in (['mono'] if mode in ('release','before','glide','opening') else ['base','mono']):
             stem=p+'-'+recipe
             sc=load_source(src/(stem+'.blend'))
             def snap(label,cam,res=(840,400),spp=16):
@@ -28,12 +28,13 @@ def photograph(src,out,mode):
             elif mode=='hero':
                 sc.frame_set(1)
                 snap('front-001','front',(1280,608),56)
-            elif mode in ('release','before','glide'):
-                for frame in ({'release':(12,13,14,17),'before':(13,17),'glide':(11,12,13,14,17,20)}[mode]):
+            elif mode in ('release','before','glide','opening'):
+                for frame in ({'release':(12,13,14,17),'before':(13,17),'opening':(11,20),'glide':(11,12,13,14,17,20)}[mode]):
                     sc.frame_set(frame)
                     snap('pose%03d'%frame,'front',(640,304),12)
-                sc.frame_set(14)
-                snap('closed','detail')
+                if mode!='opening':
+                    sc.frame_set(14)
+                    snap('closed','detail')
             else:
                 raise ValueError(mode)
     print('PEAK_RSS_KiB',resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,flush=True)
