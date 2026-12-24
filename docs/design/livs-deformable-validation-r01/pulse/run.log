@@ -1,0 +1,10 @@
+$ g++ -std=c++17 -O3 -ffp-contract=off -Wall -Wextra -pedantic -Werror src/pulse.cpp -o pulse-v1
+$ ./pulse-v1 transient-v1
+T_ms=16.666666666667 analytic start_ms=4.7635584116989 exit_ms=11.903108254968
+measured 130 settings, seven batches each. Audit excluded from CPU timing.
+$ python3 -u src/pulse.py transient-v1 review-existing
+source_sha256 6734e8813619b64d2ee239f41a0cc1ab7e00d85da8f109f39b0744e650ad5d2b
+FIRST-HIT independent schedule check: 130 settings. No false positive for A=25 mm.
+INTRUSION independent dense audit: 81 traces, 67548 saved substeps
+ANALYTIC 4.7635584116988983234739117790531124676057958 11.903108254967768343192754887613554199060871
+PLATE 13-contact (1600, 1630)

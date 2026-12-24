@@ -70,6 +70,17 @@ def inspect():
     sp.run(['ffmpeg','-nostdin','-v','error','-xerror','-i',movie,'-f','null','-'],check=True)
     count=sum(1 for p in (ROOT/'evidence/shots').glob('*.gz') for _ in gzip.open(p,'rt'))
     assert count==779,count
+    matrix=rows('results-17.csv')
+    assert len(matrix)==17 and [r['ID'] for r in matrix]==[r['ID'] for r in rows('../livs-deformable-physics-skills-r01/simulation-evals.csv')]
+    for r in matrix:
+        for loc in r['証拠'].split('|'):
+            if loc:assert (ROOT/loc).is_file(),loc
+    pulse=rows('pulse/comparison.csv')
+    assert len(pulse)==130 and len(rows('pulse/batches.csv'))==910
+    assert not any(int(q['hits']) for q in pulse if q['A_mm']=='25')
+    assert len(list((ROOT/'media').glob('*.png')))==13
+    assert len(list((ROOT/'assets').glob('*.blend')))==11
+    print('INDEX 17 scoped evaluations, 130 contact configurations, 910 measured batches')
     print('MEDIA',len(list((ROOT/'media').glob('*.png'))),'PNG plates,',count,'render records, 366 decoded H.264 frames, no audio')
 
 def compare_blends(folder,stage='extract'):

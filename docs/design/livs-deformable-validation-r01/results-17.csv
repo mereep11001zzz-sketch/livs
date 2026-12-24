@@ -8,10 +8,10 @@ CP06,未実施,衣服状態を持たない,,着脱・調整・濡れ乾燥と回
 HP01,一部実施,平板UVに根を固定し4本のガイドと32本の描画毛の原点を照合,media/05-guides.png|contract/hair.json|evidence/blender.csv,頭皮・回転支持・異体格・生え際を未検証
 HP02,一部実施,直毛とカールに長短2種。CPUで太さ相当の断面係数と曲げを変更,media/05-guides.png|evidence/derived/strand_samples.csv|native/sensitivity.csv,真のロッドねじれ・毛束間接触・実物との減衰同定が残る
 HP03,一部実施,移動支持と反転風の応答。分岐と入力停止後の運動を追跡,media/06-hair-contact.png|media/08-cpu-hair.png|media/motion.mp4,回頭や歩走の入力・長期静定・毛束の絡みを未検証
-HP04,一部実施,固定球と移動球への接触。応答無効で球内侵入,media/06-hair-contact.png|media/12-resolutions.png|evidence/hair_controls.csv,髪と服の連成・肩・襟・帽子・連続衝突が残る
+HP04,一部実施,固定球と移動球への接触。応答無効で球内侵入。時点間の見逃しを負例で確認,media/06-hair-contact.png|media/12-resolutions.png|evidence/hair_controls.csv|media/13-contact.png,髪と服の連成・肩・襟・帽子・連続衝突が残る
 HP05,未実施,IDと初期乾燥区間のみ,,カット・成長・濡れ・パーマ履歴
 HP06,未実施,外力と根の固定だけを使用,,手接触・結ぶ・ほどく・支持切替
-DP01,一部実施,39条件で刻み・反復・分割・残差・伸び・CPUを比較。細分化で自己交差を検出,media/09-sensitivity.png|media/10-overlap.png|native/trials.csv|evidence/derived/fine_overlap.csv,布毛連成・動的LOD・連続衝突・分割不変性を未達
+DP01,一部実施,39条件で刻み・反復・分割・残差・伸び・CPUを比較。細分化で自己交差を検出,media/09-sensitivity.png|media/10-overlap.png|native/trials.csv|evidence/derived/fine_overlap.csv|pulse/comparison.csv,布毛連成・動的LOD・連続衝突・分割不変性を未達
 DP02,付随計測のみ,単体CPUのみで1ステップと1/60秒分のp95を計測,evidence/derived/buckets60.csv|evidence/derived/independent.csv,GPU・複数個体・距離・ゲーム予算の試験は未実施
 DP03,一部実施,別プロセスで1.25秒から復帰し46標本の位置と速度および終端状態が一致,native/restart.csv|native/states/cloth_moving.txt|native/states/hair_moving.txt|native/run.log,時間倍率・長期ワールド保存・実ゲームの復帰は未実施
 DP04,未実施,無彩色の形状検査だけを実施,media/11-views.png,原画・作風・材質・商品外観の採否判定
