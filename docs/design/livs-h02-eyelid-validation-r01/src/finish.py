@@ -7,7 +7,7 @@ def gridfaces(r,c,wrap=False):
         i=np.c_[i,i[:,0]]
     return np.stack((i[:-1,:-1],i[:-1,1:],i[1:,1:],i[1:,:-1]),-1).reshape(-1,4)
 
-def attr_skin(verts,index,eyes):
+def attr_skin(verts,index,eyes,guard=True):
     result=np.zeros_like(verts)
     for (side,e),ix in zip(eyes.items(),index):
         x,y,z=np.moveaxis(verts[ix],-1,0)
@@ -17,7 +17,16 @@ def attr_skin(verts,index,eyes):
         t=e['a'][None,:]
         upper=e['upper'][None,:]
         r=np.arange(ix.shape[0])[:,None]
-        occl=g(x,z,e['cx'],4,20.6,14)
+        # Preserve the registered border exactly, including the shared nose.
+        def fields(cx,tone):
+            return g(x,z,cx,4,20.6,14),(1+tone)*g(x,z,cx-4,-8.5,15,5)
+        occl,pigment=fields(e['cx'],q(32))
+        if guard and (q(2) or q(32)):
+            mask=smooth(len(ix)-9,band(56),r).astype(np.float32)
+            def select(before,after):
+                return np.where(mask==1.,after,np.where(mask==0.,before,lerp(before,after,mask)))
+            ref0,ref1=fields(e['b']['center'][0],0.)
+            occl,pigment=select(ref0,occl),select(ref1,pigment)
         rouge=g(x,z,41,-18,13,9)
         near=smooth(band(58),25,r)
         cols=np.broadcast_to(base,ix.shape+(3,)).copy()
@@ -25,7 +34,7 @@ def attr_skin(verts,index,eyes):
           (occl, (.57,.60,.64)), (rouge, (1.07,.81,.82)),
           (g(x,z,0,-5,6,16), (1.04,1.03,1.0)),
           (g(x,z,20,9,10,13),(.83,.84,.84)),
-          ((1+q(32))*g(x,z,e['cx']-4,-8.5,15,5),(.85,.79,.81)),
+          (pigment,(.85,.79,.81)),
           (near*upper*(1-smooth(7,13,r)), (.70,.66,.69)),
           (upper*(1-smooth(5,8,r)),(.25,.17,.16)),
           (g(x,z,33,8,23,5),(.65,.61,.58)),
