@@ -1,0 +1,63 @@
+FETCHED cfe8625000f4226d53215689b668a33cb95d8219 tree 2e030aacec36aeb095aa04662195dea27c43cf75
+TRACKED 870
+SHA256 869 matched
+FILES [('', 1), ('.blend', 36), ('.csv', 106), ('.gz', 26), ('.json', 85), ('.log', 67), ('.md', 7), ('.png', 495), ('.py', 42), ('.sh', 4)]
+ARCHIVE 1300 motion and static samples, 128 endpoint comparisons, 159 edit checks
+EXPECTED NEGATIVES initial 31/32 landmarks and intersecting baseline carriers retained
+PRETTY_NAME="Debian GNU/Linux 13 (trixie)"
+x86_64
+model name	: AMD EPYC 9V74 80-Core Processor
+cpu.max 400000 100000
+memory.max 17179869184
+/dev/dri absent
+/dev/nvidia0 absent
+Python 3.12.14 NumPy 2.3.5 Pillow 13.0.0
+ffmpeg version 7.1.5-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers
+ffprobe version 7.1.5-0+deb13u1 Copyright (c) 2007-2026 the FFmpeg developers
+Blender 4.3.2 Cycles True headless True Python 3.13.5 NumPy 2.2.4
+BEGIN recheck <new-checkout>/checkout/docs/design/livs-h02-eyelid-validation-r01 <new-checkout>/output/read
+MATCH partial M01-partial 1 fcurves 0 load_ms 169.143005
+MATCH glide F01-mono 12 fcurves 272 load_ms 352.041024
+MATCH glide M01-mono 12 fcurves 272 load_ms 692.154902
+TOTAL 26 files 180 states 72 anchors
+BEGIN details <new-checkout>/checkout/docs/design/livs-h02-eyelid-validation-r01 <new-checkout>/output/read
+DETAILS paired 4 re-read
+DETAILS corner 2 re-read
+DETAILS edge 2 re-read
+BEGIN studio <new-checkout>/output/fresh/originals orig --cases base mono partial narrow wide fan one mix
+PEAK_RSS_KiB 352644
+BEGIN groom <new-checkout>/output/fresh/originals <new-checkout>/output/fresh/focus
+BEGIN release <new-checkout>/output/fresh/focus <new-checkout>/output/fresh/release
+BEGIN release <new-checkout>/output/fresh/focus <new-checkout>/output/fresh/glide glide
+BEGIN hood <new-checkout>/output/fresh/originals <new-checkout>/output/fresh/partial
+PEAK_RSS_KiB 411892
+BEGIN recheck <new-checkout>/output/fresh <new-checkout>/output/rebuilt
+MATCH partial M01-partial 1 fcurves 0 load_ms 324.284743
+MATCH glide F01-mono 12 fcurves 272 load_ms 427.068174
+MATCH glide M01-mono 12 fcurves 272 load_ms 495.652959
+TOTAL 26 files 180 states 72 anchors
+BEGIN details <new-checkout>/output/fresh <new-checkout>/output/fresh rebuild
+DETAILS paired 4 rebuilt
+DETAILS corner 2 rebuilt
+DETAILS edge 2 rebuilt
+BEGIN studio <new-checkout>/output/images expose --source <new-checkout>/output/fresh/originals --shots front detail
+EXPOSE M01-base-detail-001.png 1 840 400 16 35.948s
+EXPOSE F01-base-front-001.png 1 840 400 16 34.359s
+EXPOSE F01-base-detail-001.png 1 840 400 16 35.522s
+PEAK_RSS_KiB 439072
+BEGIN studio <new-checkout>/output/images expose --source <new-checkout>/output/fresh/release --cases mono --shots front --frames 14 --samples 12 --res 640 304
+EXPOSE M01-mono-front-014.png 14 640 304 12 14.432s
+EXPOSE F01-mono-front-014.png 14 640 304 12 12.357s
+PEAK_RSS_KiB 443472
+BEGIN edit <new-checkout>/output/edits
+EDIT 159 checks 159 met
+BEGIN lod <new-checkout>/output/lod.csv
+RGB M01-base-front-001.png 0 max 0 mae 0.0
+RGB M01-base-detail-001.png 0 max 0 mae 0.0
+RGB M01-mono-front-014.png 0 max 0 mae 0.0
+RGB F01-base-front-001.png 0 max 0 mae 0.0
+RGB F01-base-detail-001.png 0 max 0 mae 0.0
+RGB F01-mono-front-014.png 0 max 0 mae 0.0
+REBUILD 26 core and 8 static Blender contracts, matched controls, exposure comparisons 6
+H02 regenerate OK
+READBACK OK cfe8625000f4226d53215689b668a33cb95d8219 regenerate
