@@ -107,7 +107,8 @@ def main():
     folder.mkdir(exist_ok=True,parents=True)
     for person in args.persons:
         if args.job=='axes':
-            render_axes(person,folder,args)
+            from shoot import render_axes
+            render_axes(person,folder,args,rig)
             continue
         for tag in args.cases:
             name=person+'-'+tag
@@ -129,6 +130,7 @@ def main():
                 from examine import inspect
                 inspect(sc,folder,name,fast=args.mode=='still')
             if args.job=='proof':
+                from shoot import proof
                 proof(sc,folder,name,args)
     print('PEAK_RSS_KiB',resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,flush=True)
 
