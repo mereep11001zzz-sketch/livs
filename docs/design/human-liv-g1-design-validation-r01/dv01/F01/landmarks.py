@@ -112,7 +112,7 @@ def planned():
     return mid, changed
 
 
-def export_points(path,p,version,rest,pre_alar,pre_surface):
+def export_points(path,p,version,rest,pre_alar,pre_surface,final):
     joints,changed = planned()
     extra = centres()
     extra['fingers_A'] = {key:pose_A(np.array(points,float)).round(5).tolist()
@@ -125,6 +125,19 @@ def export_points(path,p,version,rest,pre_alar,pre_surface):
     log=dict(mesh='Body',index_origin=0,unit='mm',points=ledger,
              eyes='Both pupils remain on vertex 0 of their separate, fixed globe.')
     path.with_name('support-points.json').write_text(json.dumps(log,indent=2)+'\n')
+    # CP9 follows existing CP8 vertex IDs, not a fresh closest-point search.
+    changes={}
+    for name,info in ledger.items():
+        i=info['vertex']
+        delta=final[i]-p[i]
+        if np.any(delta) and not name.startswith(('mouth_corner','brow_inner','cupid_peak',
+                                                  'lip_contact','lower_lip')):
+            raise ValueError('Protected CP8 facial reference changed: '+name)
+        changes[name]=dict(vertex=i,pre=p[i].round(8).tolist(),post=final[i].round(8).tolist(),
+                           mm=float(np.linalg.norm(delta)))
+        face[name]=np.round(final[i],5).tolist()
+    post=dict(log,source='DV01-08',version=version,points=changes)
+    path.with_name('connection-points.json').write_text(json.dumps(post,indent=2)+'\n')
     report = dict(id='F01',version=version,unit='mm',face=face,
                   joints=joints,joints_A=changed,extra=extra)
     path.write_text(json.dumps(report,indent=2,ensure_ascii=False)+'\n',encoding='utf-8')

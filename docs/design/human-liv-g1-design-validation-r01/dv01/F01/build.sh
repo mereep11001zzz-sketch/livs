@@ -13,4 +13,4 @@ env -u PYTHONPATH blender -b --factory-startup --disable-autoexec -t 2 \
     "$out/landmarks.json" "$out/controls.json"
 env -u PYTHONPATH blender -b --factory-startup --disable-autoexec -t 2 \
     "$out/source.blend" --python-exit-code 1 --python "$here/contacts8.py" -- \
-    "$out/support-proximity.json"
+    "$out/connection-proximity.json"

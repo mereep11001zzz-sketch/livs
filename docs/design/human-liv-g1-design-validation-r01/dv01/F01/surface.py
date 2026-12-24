@@ -118,7 +118,9 @@ def package(path,p,t,frame2,clothes,rest):
     for key in tuple(data):
         if key.endswith('_T'):
             check_edges(data[key],key[:-2])
-    np.savez_compressed(path,**data)
+    if path is not None:
+        np.savez_compressed(path,**data)
+    return data
 
 
 def check_edges(t,name):
