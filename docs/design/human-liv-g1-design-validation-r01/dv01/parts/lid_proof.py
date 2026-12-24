@@ -43,6 +43,9 @@ def run(cache,folder,pid,work,base):
     assert check['recipe_sha256']==digest(Path(__file__).with_name('lid_motion.py'))
     if 'alternative_sha256' in check:
         assert check['alternative_sha256']==digest(Path(__file__).with_name('lid_rim.py'))
+    if 'fold_sha256' in check:
+        assert check['fold_sha256']==digest(Path(__file__).with_name('fold_control.py'))
+        assert all(digest(base/f)==h for f,h in check['fold_inputs'].items())
     lm=readj(DV/pid/'r07/landmarks.json')
     target={k:x for k,x in readj(DV/pid/rev/'landmarks.json')['face'].items() if x is not None}
     v,t=geometry(cache,d,1,'Body')

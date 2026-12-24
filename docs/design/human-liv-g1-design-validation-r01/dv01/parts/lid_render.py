@@ -16,10 +16,15 @@ RIM={'wider':('eyes','eye_q','art_head'),'rim55':('eyes','eye_q'),
      'rim90':('eyes','eye_q'),'rim98':('eyes','eye_q')}
 
 
-def run(study,folder,base,plan,n=704,samples=24):
+def run(study,folder,base,plan,n=704,samples=24,fold=None):
     r=readj(study/'readback.json')
     cam=readj(study/'cameras.json')
     info=readj(folder/'check.json')
+    assert bool(fold)==('fold_sha256' in info)
+    if fold:
+        assert info['fold_sha256']==objhash(Path(__file__).with_name('fold_control.py'))
+        assert all(objhash(base/f)==h for f,h in info['fold_inputs'].items())
+        assert info['sweep_sha256']==objhash(base/(info['person']+'-sweep.csv'))
     assert info['study_sha256']==r['blend_sha256']==objhash(study/'study.blend')
     assert info['cameras_sha256']==r['cameras_sha256']==objhash(study/'cameras.json')
     scene=open_file(study/'study.blend')
@@ -42,7 +47,7 @@ def run(study,folder,base,plan,n=704,samples=24):
     for name,angles in plan.items():
         trial=info['cases'][name]
         assert not trial['audit']['problem_pairs']
-        w,probe=deform(v,r['person'],r['revision'],trial['controls'],base)
+        w,probe=(fold.deform if fold else deform)(v,r['person'],r['revision'],trial['controls'],base)
         assert trial['checks']==probe
         t2=move(mesh,scene,w,t)
         assert audit.array_digest(w)==trial['vertices_sha256'] and audit.array_digest(t2)==trial['triangles_sha256']
@@ -70,7 +75,12 @@ if __name__=='__main__':
     ap.add_argument('folder',type=Path)
     ap.add_argument('--template',type=Path,default=DEFAULT)
     ap.add_argument('--views',nargs='+')
-    ap.add_argument('--rim',action='store_true')
+    method=ap.add_mutually_exclusive_group()
+    method.add_argument('--rim',action='store_true')
+    method.add_argument('--fold',action='store_true')
     a=ap.parse_args(sys.argv[sys.argv.index('--')+1:])
-    chosen=RIM if a.rim else PLAN
-    run(a.study.resolve(),a.folder.resolve(),a.template.resolve(),{k:chosen[k] for k in (a.views or chosen)})
+    fold=None
+    if a.fold:
+        import fold_control as fold
+    chosen=fold.VIEWS if fold else (RIM if a.rim else PLAN)
+    run(a.study.resolve(),a.folder.resolve(),a.template.resolve(),{k:chosen[k] for k in (a.views or chosen)},fold=fold)

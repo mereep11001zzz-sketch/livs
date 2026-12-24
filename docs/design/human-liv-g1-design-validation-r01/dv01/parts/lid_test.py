@@ -140,7 +140,7 @@ def properties(v,pid,rev,base):
                 bilateral_equals_both_orders=True,rest_exact_from_base=True)
 
 
-def test(study,folder,cache,base,names):
+def test(study,folder,cache,base,names,fold=None):
     r=readj(study/'readback.json')
     pid,rev=r['person'],r['revision']
     assert r['blend_sha256']==objhash(study/'study.blend')
@@ -155,16 +155,19 @@ def test(study,folder,cache,base,names):
               sweep_sha256=objhash(base/(pid+'-sweep.csv')),
               recipe_sha256=objhash(HERE/'lid_motion.py'),kernel_sha256=objhash(DV/'qa'/'mesh_check.cpp'),
               material_indices_and_neutral_geometry=neutral,
-              isolation=properties(v,pid,rev,base),cases={})
-    if any(k in PROBES for k in names):
+              isolation=(fold.properties if fold else properties)(v,pid,rev,base),cases={})
+    if fold:
+        info['fold_inputs']={f:objhash(base/f) for f in ('fold-candidates.csv',pid+'-sample.csv')}
+        info['fold_sha256']=objhash(HERE/'fold_control.py')
+    elif any(k in PROBES for k in names):
         info['alternative_sha256']=objhash(HERE/'lid_rim.py')
     folder.mkdir(parents=True,exist_ok=True)
     cache.mkdir(parents=True,exist_ok=True)
     with audit.kernel(None) as lib,contextlib.ExitStack() as stack:
         globes={s:stack.enter_context(contextlib.closing(audit.Mesh(lib,*geom['Eye.'+s]))) for s in ('R','L')}
         for name in names:
-            controls=design(name)
-            w,checks=deform(v,pid,rev,controls,base)
+            controls=(fold.design if fold else design)(name)
+            w,checks=(fold.deform if fold else deform)(v,pid,rev,controls,base)
             t2=move(mesh,scene,w,t)
             report=inspect(lib,globes,pid,v,t,w,t2)
             if name=='rest':
@@ -195,6 +198,11 @@ if __name__=='__main__':
     ap.add_argument('folder',type=Path)
     ap.add_argument('cache',type=Path)
     ap.add_argument('--template',type=Path,default=DEFAULT)
-    ap.add_argument('--cases',nargs='+',default=CONDITIONS)
+    ap.add_argument('--cases',nargs='+')
+    ap.add_argument('--fold',action='store_true')
     opt=ap.parse_args(sys.argv[sys.argv.index('--')+1:])
-    test(opt.study.resolve(),opt.folder.resolve(),opt.cache.resolve(),opt.template.resolve(),opt.cases)
+    fold=None
+    if opt.fold:
+        import fold_control as fold
+    names=opt.cases or (list(fold.PROBES) if fold else CONDITIONS)
+    test(opt.study.resolve(),opt.folder.resolve(),opt.cache.resolve(),opt.template.resolve(),names,fold)
