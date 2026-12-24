@@ -10,6 +10,7 @@ import subprocess as sp
 BASE=P(__file__).resolve().parents[1]
 REPO=BASE.parents[2]
 SKILLS=json.loads((BASE/'setup/skills.json').read_text())
+INPUTS=json.loads((BASE/'setup/inputs.json').read_text())
 MAIN='livs-modeling-art-direction'
 TARGET={'g1':'livs-visual-quality-review','form':'livs-reference-reconstruction'}
 COMMON={'g1':[MAIN],'form':[MAIN,'livs-organic-sculpt']}
@@ -49,13 +50,16 @@ def packet(path,case,skills):
         assert sha(source.read_bytes())==SKILLS[name]['sha256']
         copy(source,path/sub)
     if case!='catalog':
-        copy(BASE/'setup/worker-instructions.txt',path/'AGENTS.md')
+        instructions=BASE/'setup/worker-instructions.txt'
+        assert sha(instructions.read_bytes())==INPUTS['AGENTS.md']
+        copy(instructions,path/'AGENTS.md')
         src=BASE/'inputs'/case
-        assert (src/'task.txt').is_file()
-        for p in src.rglob('*'):
-            assert not p.is_symlink()
-            if p.is_file():
-                copy(p,path/'input'/p.relative_to(src))
+        assert 'task.txt' in INPUTS[case]
+        for rel,digest in INPUTS[case].items():
+            p=src/rel
+            assert p.resolve().is_relative_to(src) and p.resolve()==p
+            assert sha(p.read_bytes())==digest
+            copy(p,path/'input'/rel)
         (path/'out').mkdir()
     files=manifest(path)
     git(path,'add','-f','--','.')
