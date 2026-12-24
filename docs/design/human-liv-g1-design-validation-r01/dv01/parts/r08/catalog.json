@@ -1,0 +1,130 @@
+{
+  "revision": "r08",
+  "reference_commit": "1300e2acf10efeef8d421c9553b6ad5be3fb838e",
+  "reference_inputs": {
+    "decision": {
+      "path": "docs/design/human-liv-part-decomposition-r01/README.md",
+      "bytes": 10217,
+      "sha256": "7b9e41bc3d71e6f9b1aebda8d5210901eb163900a1babe6bd5a7e53012d6c3ec",
+      "blob": "80754764773eb15339b72cc1cde45cab23967327"
+    },
+    "parts": {
+      "path": ".agents/skills/livs-anatomical-part-design/SKILL.md",
+      "bytes": 2098,
+      "sha256": "5c1cc33fc731a4a4f81400abf32b8518a590112023238d10cd5042c3f56b4a5e",
+      "blob": "db590c2383a496b068db890c7300c39bac76e501"
+    },
+    "integration": {
+      "path": ".agents/skills/livs-surface-integration/SKILL.md",
+      "bytes": 2252,
+      "sha256": "087f064e467e9d5ccc26ed9e5905ab7aa8bfb8b98e14e66021993388818156c1",
+      "blob": "910b8324b87613e48edcc58e1637d18dc6971d28"
+    },
+    "L1": {
+      "path": "docs/design/human-liv-part-decomposition-r01/region-ledger.csv",
+      "bytes": 5081,
+      "sha256": "f0f1ae7aafa936752ea6c715d3263a199d7f6520f68ac4f268a2c1448c4ee08a",
+      "blob": "58ca932ed568e7b14405d98f591087e087f813a4",
+      "rows": 21
+    },
+    "SA": {
+      "path": "docs/design/human-liv-integration-r01/completion-matrix.csv",
+      "bytes": 4864,
+      "sha256": "96e67266ac95cb09d8d6c37456d3e85ee708ce64eca1001e67e73e549291b731",
+      "blob": "b3d21f2caaa88b8f4b5a9b4833c6b935369e5452",
+      "rows": 18
+    },
+    "IF": {
+      "path": "docs/design/human-liv-attachment-r01/interfaces.tsv",
+      "bytes": 4893,
+      "sha256": "7d0ee179c24cbf4f047847ddd5f1cffb57d6aaef5cd62c39cba24614e5789380",
+      "blob": "8d9bfb589267f0e5b744d4a9a2ba45307b20ee96",
+      "rows": 20
+    },
+    "MU": {
+      "path": "docs/design/human-liv-attachment-r01/muscle-coverage.csv",
+      "bytes": 17516,
+      "sha256": "0b575b3a2599230fc7eadfc917e7a0812df60124d0c4fa93623439038a513994",
+      "blob": "8dc17454c61effeb537cf459c3f9a692da3e98d1",
+      "rows": 71
+    },
+    "FM": {
+      "path": "docs/design/human-liv-face-layers-r01/facial-actuator-ledger.csv",
+      "bytes": 3407,
+      "sha256": "5cd2ec4d8af4d5f15cab4ee75fc9894cec28643e62b33b542abd6e0937588e98",
+      "blob": "c872251596c56f4b736c7b25331251d13ed71fc6",
+      "rows": 23
+    },
+    "ID": {
+      "path": "docs/design/human-liv-individuality-r01/parameter-ledger.csv",
+      "bytes": 4248,
+      "sha256": "10cd277b94fb7ec870341bce8ff4ecf10ca7560a718172a93cd0c32faca121da",
+      "blob": "e6c3f4be75e34732a13d8ca0603b04809012ccbb",
+      "rows": 20
+    },
+    "AD": {
+      "path": "docs/design/human-liv-fat-r01/adipose-region-ledger.csv",
+      "bytes": 4832,
+      "sha256": "48774bf53d7320e10072c51a00e9d69cae9c5917df325a098e6d7da8c409d616",
+      "blob": "940d76c69e24042d52e1aafc5f2435aa43692912",
+      "rows": 39
+    },
+    "OR": {
+      "path": "docs/design/human-liv-organ-r01/organ-ledger.csv",
+      "bytes": 5197,
+      "sha256": "50f0b168c37a666e1f88fc28036262dfa9f14ba42ead0f3f3387376ae4a55e85",
+      "blob": "1859dfe258a8ccfaa4d0ca6ed41b2464a501f6d2",
+      "rows": 41
+    },
+    "path": {
+      "path": "docs/design/human-liv-neurovascular-r02/path-contracts.csv",
+      "bytes": 3754,
+      "sha256": "e42e84f2a14beb5df94162e3df6674aafddf6ff36c0a5e164ee9e3fc50115a18",
+      "blob": "330770378c3477c2f1deb7e364d3feef5398a931",
+      "rows": 29
+    },
+    "cranial": {
+      "path": "docs/design/human-liv-cranial-r02/cranial-landmarks.csv",
+      "bytes": 4288,
+      "sha256": "8e68ef1d4d9651e66ac06faae5e651fa60f267180744f84f2a7e8af000f26608",
+      "blob": "0d0199d9e2420e797401459e854018b7c62d9327",
+      "rows": 33
+    }
+  },
+  "checks": {
+    "M01": {
+      "images": 50,
+      "body_planes": 182,
+      "oblique_or_sagittal": 53,
+      "camera_ledger_sha256": "b14b477f0530454a083dd03cf43a83386307a2620fb98e911244bd8f04b57f6a",
+      "section_ledger_sha256": "fe487b73c2820a7e12d4bf44c290833321b077479b70da588ef03fd95226c830"
+    },
+    "F01": {
+      "images": 50,
+      "body_planes": 182,
+      "oblique_or_sagittal": 53,
+      "camera_ledger_sha256": "a2c2b2481654fb6d892155e85fbc9401df11c6244a4e15acb1c072f4441330c1",
+      "section_ledger_sha256": "332f4997094488857d0d760126a622e1b3f261b4b3c3d56049bce7f336dbbc85"
+    }
+  },
+  "counts": {
+    "L1": 21,
+    "L2": 1018,
+    "L3": 204,
+    "direct_evidence_rows": 42
+  },
+  "contract": "IDs are design references. Neither node count nor section count certifies anatomy, motion, material, usability or a new individual.",
+  "distinctions": [
+    "Part, section, cranial landmark, earlier model and skill experiment use different namespaces.",
+    "SA18 is excluded. No game. SA16 and SA17 only mark unverified requirements.",
+    "Camera and named body cuts are actual. Oblique and sagittal identifiers specify positions frozen on R07.",
+    "One body without real bones, muscles, nerves, teeth or tissue layers. Separate eye surfaces and garments."
+  ],
+  "files": {
+    "structures.csv": "9accdc405e5df09aaf8555636d779c0fcb36d344a5cc26c005f8c7b4c9f147f0",
+    "patches.csv": "834615ad104b77a4c076e4f6b8d4882328f4e25291d05a65653762095a3cbb0b",
+    "links.csv": "38a443417030d49e892d956b8e8287e71df35d21ea4fbe6e08a3061819115c81",
+    "regions.csv": "0fdd9f901dece6fc3fa1e7f45a03beffb5c02752970cd7c7033dc8a1fe3a4f4e",
+    "evidence.csv": "ac80584b715a639e6075d20ffe11c323d90cfb1e4e0c24bfc71ae04dec31d4fa"
+  }
+}
