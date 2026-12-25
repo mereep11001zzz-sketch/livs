@@ -11,3 +11,5 @@ description: LIVSの原画・設計資料をもとに人物、動植物、家具
 5. 有機形状は [livs-organic-sculpt](../livs-organic-sculpt/SKILL.md)、製品トポロジー/変形は [livs-production-mesh](../livs-production-mesh/SKILL.md) を該当段階で併用。一次資料・版とライセンスを確認し、未承認依存を追加しない。完成図・比較・編集原本・再現処理・試験を固定SHAへ保存する。未検証は合格と記載しない。
 
 - Consult the [whole-project Blender and Nano technique mapping](../../../docs/design/livs-skill-architecture-r01/README.md) when relevant. Load only the matching discipline for an authorized task, not every upstream instruction; keep LIVS accepted art, original-reference evidence, distinct asset/individual identity, function, editable originals and independent review. Upstream workflows, fixed proportions, engine presets and asset budgets are candidates, never substitutes for actual evidence.
+
+顔・頭部の詳細造形に限り [顔の局所凹凸・接続の詳細工程](../../../docs/design/human-liv-individuality-r01/vr01-vr02-reference-r01/face-relief-workflow.md) を参照。採用原画に合わせる色付き参照と灰材の形状確認を分ける。単独の生成画像は実3D・実断面の証拠ではない。

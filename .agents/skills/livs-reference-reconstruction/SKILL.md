@@ -16,3 +16,5 @@ description: LIVSで画像から新規3Dを起こす、原画が一面しかな�
 技能の登録ファイルは候補、ネイティブ起動・効果のCloud評価は[評価基準](../../../docs/design/livs-skill-architecture-r01/skill-eval-standard.md)を通すまで未検証。数値と外観を分けて判定する。
 
 [ハイブリッド造形・再生成契約](../../../docs/design/livs-skill-architecture-r01/hybrid-sculpt-workflow.md) を適用。ベース生成・局所スカルプト/制御・再生成/原本対応・同一条件のレビューを別段階とする。適用範囲外の形の移送を拒否する。
+
+顔の各局所の投影/奥行/形状確認では [顔の局所凹凸・接続の詳細工程](../../../docs/design/human-liv-individuality-r01/vr01-vr02-reference-r01/face-relief-workflow.md) を読む。原画観測と補完を分け、同一原本の固定六方向/斜め・灰材/別照明・深度/法線・断面を取得して比較。

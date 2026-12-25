@@ -9,3 +9,5 @@ description: ヒトリヴや他の有機的なリヴを部位と下位構造に�
 3. 空原本から同じ入力契約で各個体と部位を新規生成。局所入力だけを変える比較、複合・境界、隣接構造の支持と接触、元入力復元と独立再生成を試験。既存の完成人体を変形して他個体を生成したことにしない。結果を [livs-surface-integration](../livs-surface-integration/SKILL.md)、[livs-anatomical-variation](../livs-anatomical-variation/SKILL.md) に渡す。
 4. 部位ID/親子/左右、原画・画像・実寸・根拠、境界契約、生成入力・範囲、検証を保存。不明を補完済みとしない。部位ごとに設計/実造形/統合/動作/個体差を別判定。
 Cloud品質評価は未実施。既存モデル・外部完成形状は持ち込まない。
+
+顔の部位分解では [顔の局所凹凸・接続の詳細工程](../../../docs/design/human-liv-individuality-r01/vr01-vr02-reference-r01/face-relief-workflow.md) の117行対応を利用。上/下瞼・折れ目・眼角・頬などを局所の支持と可変パッチとして分離。皮膚の連続と、眼球等の独立接触面を別契約とする。
