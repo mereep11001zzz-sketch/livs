@@ -1,0 +1,299 @@
+{
+  "status": "R04 visual outline proposal, not approved or terrain simulation",
+  "parent": "R03",
+  "source": "Natural Earth public domain through R03, edited here",
+  "radius_km": 1250,
+  "land_pct": 36.28457777777778,
+  "projection": "equal-area x=lon/180, y=sin(lat); rows north to south, columns west to east",
+  "mainland_component_labels": {
+    "C1": 4,
+    "C2": 4,
+    "C3": 46,
+    "C4": 11,
+    "C5": 63,
+    "C6": 96,
+    "C7": 109
+  },
+  "labels_lon_lat": {
+    "C1": [
+      87.0,
+      45.28918307651277
+    ],
+    "C2": [
+      20.52000000000001,
+      51.26057540214435
+    ],
+    "C3": [
+      7.799999999999983,
+      6.507503591744743
+    ],
+    "C4": [
+      -100.44,
+      46.05448043769116
+    ],
+    "C5": [
+      -56.64,
+      -10.991692651108165
+    ],
+    "C6": [
+      88.32,
+      -28.511382163277823
+    ],
+    "C7": [
+      -6.0,
+      -85.8147774804039
+    ]
+  },
+  "C6_move": {
+    "dx_pixels": -475,
+    "dy_pixels": 32,
+    "source_component_labels": [
+      94,
+      97,
+      100,
+      102,
+      103,
+      104,
+      105,
+      106
+    ],
+    "land_pixels_preserved": 97360
+  },
+  "coastal_edits": [
+    {
+      "name": "C3 eastern gulf",
+      "operation": "water",
+      "points_lon_lat": [
+        [
+          50,
+          1
+        ],
+        [
+          46,
+          3
+        ],
+        [
+          40,
+          3
+        ],
+        [
+          35,
+          1
+        ],
+        [
+          31,
+          -2
+        ],
+        [
+          29,
+          -5
+        ],
+        [
+          33,
+          -7
+        ],
+        [
+          38,
+          -7
+        ],
+        [
+          43,
+          -9
+        ],
+        [
+          50,
+          -11
+        ],
+        [
+          53,
+          -4
+        ]
+      ],
+      "changed_pixels": 11712
+    },
+    {
+      "name": "C5 southeast peninsula",
+      "operation": "land",
+      "points_lon_lat": [
+        [
+          -40,
+          -16
+        ],
+        [
+          -35,
+          -15
+        ],
+        [
+          -29,
+          -17
+        ],
+        [
+          -25,
+          -20
+        ],
+        [
+          -28,
+          -23
+        ],
+        [
+          -34,
+          -24
+        ],
+        [
+          -38,
+          -22
+        ],
+        [
+          -43,
+          -20
+        ]
+      ],
+      "changed_pixels": 7823
+    },
+    {
+      "name": "C5 eastern inlet",
+      "operation": "water",
+      "points_lon_lat": [
+        [
+          -29,
+          -3
+        ],
+        [
+          -32,
+          -4
+        ],
+        [
+          -37,
+          -6
+        ],
+        [
+          -42,
+          -8
+        ],
+        [
+          -43,
+          -11
+        ],
+        [
+          -40,
+          -12
+        ],
+        [
+          -34,
+          -10
+        ],
+        [
+          -27,
+          -11
+        ],
+        [
+          -25,
+          -5
+        ]
+      ],
+      "changed_pixels": 4653
+    },
+    {
+      "name": "C4 western inlet",
+      "operation": "water",
+      "points_lon_lat": [
+        [
+          -133,
+          40
+        ],
+        [
+          -128,
+          40
+        ],
+        [
+          -120,
+          39
+        ],
+        [
+          -115,
+          37
+        ],
+        [
+          -113,
+          35
+        ],
+        [
+          -119,
+          34
+        ],
+        [
+          -125,
+          32
+        ],
+        [
+          -131,
+          33
+        ]
+      ],
+      "changed_pixels": 3958
+    },
+    {
+      "name": "C3 west offshore island",
+      "operation": "land",
+      "points_lon_lat": [
+        [
+          -29,
+          -7
+        ],
+        [
+          -26,
+          -5
+        ],
+        [
+          -24,
+          -7
+        ],
+        [
+          -24,
+          -11
+        ],
+        [
+          -27,
+          -15
+        ],
+        [
+          -31,
+          -14
+        ],
+        [
+          -32,
+          -10
+        ]
+      ],
+      "changed_pixels": 6622
+    },
+    {
+      "name": "C3 west island companion",
+      "operation": "land",
+      "points_lon_lat": [
+        [
+          -35,
+          -12
+        ],
+        [
+          -33.8,
+          -11.8
+        ],
+        [
+          -33.1,
+          -13.5
+        ],
+        [
+          -34.7,
+          -14.5
+        ]
+      ],
+      "changed_pixels": 493
+    }
+  ],
+  "japan_inspired_archipelago_candidate": [
+    131.39999999999998,
+    34.51810784106126
+  ],
+  "landmask": "landmask-r04-rle.json"
+}
