@@ -165,3 +165,17 @@ DRAFT01–02は配置・接続の比較履歴として保持し、最終形状�
 **地形の視覚・技術合格:** 同じ座標で世界地形図・標高断面・海底図・流域図・季節別気候図を比較。対象は代表山地、平野、赤道流域、雨陰盆地、島弧・海峡、氷雪域。大陸の接続・陸海比・C1東方群島候補を再照合し、データ妥当性と自然な地理の見た目が両方成立してから国土・人口の具体配分へ進む。地質・気候・標高の数値やプレート境界、実際の3D地形・ゲーム性能は未検証。現在は設計のみ。
 
 **参照:** [USGS 世界のプレート運動](https://pubs.usgs.gov/gip/dynamic/understanding.html)、[USGS 沈み込み帯の構造](https://www.usgs.gov/special-topics/subduction-zone-science/science/introduction-subduction-zones-amazing-events)、[NOAA 地域気候](https://gml.noaa.gov/infodata/info_activities/pdfs/TBI_what_is_climate.pdf)、[NOAA 表層海流と卓越風](https://oceanservice.noaa.gov/education/tutorial_currents/04currents2.html)。実地球の原理を参考にするが、LIVSの地形・気候の値は別途設計と検証を要する。
+
+
+#### 地理標高と局所表示座標の照合（地形・水系接続の合格候補、未実装）
+[世界座標の基準案 W01](world-common-foundation-r01.md) と WORLD30–32 に従い、広域の地形・断面・単純な重力流下判定で使う標高 `h` は基準面（海面の設計基準0m）からの高さ[ m ]とする。地域ごとの接平面座標（ENUの上方向成分）は表示/局所物理用であり、広域の標高の代替にはしない。曲率があるため、表示原点から離れるほど接平面上の上下座標には地球状の曲面自体の差が含まれる。
+ 
+計算用の人工地形：R=1,250,000m、地点Aの標高+100m、Bは基準球面の弧長10,000m離れた地点。Aの固定接平面原点からBの上方向成分は `(R+hB)cos(10000/R)−(R+100)`。以下は解析的な期待値であって、実際に川を流した試験結果ではない。
+
+|Bの標高 m|真の標高差 B−A m|Aの接平面におけるBの上成分 m|単純流下判定 A→B|
+|---:|---:|---:|---|
+|110|+10|-30.003307|上り：不可|
+|100|0|-40.002987|水平：曲率に起因する流下なし|
+|90|−10|-50.002667|下り：可能|
+
+地点の表示原点を変えても同じ標高差・流下分類になることを確認する候補。湖沼・閉鎖盆地の越流、潮汐、圧力流、風などは別モデルで扱い、この人工例では追加の作用を仮定しない。標高断面の縦横縮尺を明記し、図上の誇張された傾斜から物理量を決めない。実ゲームや流域生成の合格は未検証。参照: [USGS 標高由来の水系データ仕様](https://www.usgs.gov/ngp-standards-and-specifications/elevation-derived-hydrography-data-acquisition-specifications-15)。
