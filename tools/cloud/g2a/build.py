@@ -20,7 +20,7 @@ def trunk(t, name, areas):
     return loft(rings,*keys[name],HALF)
 
 
-def limb(t, key, graph, areas, ratios):
+def limb(t, key, graph, areas, ratios, layer):
     kind,side=key.split('.')
     name='.'+side
     def xyz(k):
@@ -39,6 +39,14 @@ def limb(t, key, graph, areas, ratios):
     else:
         axes=basis[:2]
     ratio=np.interp(t,[0,.5,1],ratios)
+    if kind=='upper' and layer>0:
+        # Shared correction after the initial thorax overlap. Shear only
+        # soft cross-sections parallel to their own station, so no area or
+        # axial spacing changes. Zero slope and offset at GH and midpoint.
+        u=np.minimum(t,.5)
+        relief=.021*(u/.2)**2*((.5-u)/.3)**3
+        offset=relief*(1 if side=='R' else -1)*[0.,.25,.82,1.][layer]
+        points+=offset[:,None]*basis[0]
     rings=points[:,None,:]+ellipse(areas,ratio) @ axes
     ports={'thigh':('knee','hip'),'shank':('ankle','knee'),
            'upper':('elbow','shoulder'),'lower':('wrist','elbow')}
@@ -71,7 +79,7 @@ def section_shells(key, spec, graph, mode):
                 return pelvic_surface(area,spec['half_stance_m'],mode)
             if kind in ('waist','thorax'):
                 return trunk(t,kind,area(t))
-            return limb(t,key,graph,area(t),ratio)
+            return limb(t,key,graph,area(t),ratio,i)
         solids.append(solve_bulge(build,sum(v[:i+1])))
     return solids
 
@@ -190,7 +198,8 @@ def build(spec,mode):
     v,f,ports=stitch(solids)
     graph['interfaces']=ports
     graph['method']=mode
-    graph['body_revision']=digest([Q['edition'],Q['id'],spec,mode])
+    graph['surface_rule']='shared-shoulder-clearance-02'
+    graph['body_revision']=digest([Q,Q['id'],spec,mode,graph['surface_rule']])
     return graph,solids,v,f
 
 
