@@ -1,0 +1,84 @@
+{
+  "edition": "G2a.R01",
+  "scope": "synthetic static fixture, SI, not human anatomy",
+  "design": "bd20f8ccd9f9900c6c469a0641542889522753d7",
+  "g1": "cfd50235efca968d9a875535bb905f657554b108",
+  "style": "f48fd0528723ecd6815457de84b65175b2553ede",
+  "units": {"length":"m","area":"m2","volume":"m3","mass":"kg","density":"kg/m3","inertia":"kg m2","angle":"rad"},
+  "axes": ["X right","Y anterior","Z up"],
+  "mass_order": ["muscle","fat","bone","other"],
+  "density": [1040,920,1500,1000],
+  "id": "artificial-01", "seed": 121925,
+  "bounds": {
+    "kg": 0.01, "m": 0.001, "kg_m2_floor": 1e-6,
+    "box_component_ratio": 0.001, "matrix_peak_ratio": 0.005,
+    "seam_coordinate_m": 1e-11, "unapproved_displacement_m": 0,
+    "max_open_or_multiply_owned_edges": 0, "max_penetration_count": 0,
+    "partition_volume_m3": 1e-10, "export_m": 2e-7
+  },
+  "box": {
+    "size_m": [0.4,0.2,0.1], "density": 250, "mass_kg": 2,
+    "center_offset_m": [0.1,0,0], "rotations_z_deg": [0,45,90],
+    "TR01": [[-1,0,0],[0,0,1],[0,1,0]],
+    "invalid_transform": [[1,0,0],[0,0,1],[0,-1,0]],
+    "invalid_diagonal": [0.01,0.02,0.08],
+    "invalid": ["wrong_frame","lost_cross_terms","parallel_axis_twice","impossible_principal_moments","hole","one_inverted_face","all_inverted","duplicate_face","duplicate_boundary","seam_moved","wrong_side","zero_density"]
+  },
+  "taper": {
+    "length_m": 0.43, "ratio": 1.05, "area_m2": [0.022,0.02905832,0.011],
+    "density": 920, "rings_per_half": [1,4,16,32], "around": [32,64,128,256],
+    "accepted": "area-linear", "rejected": "radius-linear"
+  },
+  "joints_m": {
+    "ROOT":[0,0,1], "L5S1":[0,-0.025,1.08], "T12":[0,-0.04,1.26],
+    "C7":[0,-0.04,1.48], "AO":[0,-0.012,1.59], "TOP":[0,0,1.80],
+    "GH":[0.2,0,1.44], "EL":[0.28,0,1.15], "WR":[0.32,0,0.89],
+    "HIP":[0.1,0,0.95], "KNEE":[0.1,0,0.52], "ANK":[0.1,0,0.09],
+    "HEEL":[0.1,-0.07,0], "MTP":[0.1,0.13,0.015], "TOE":[0.1,0.19,0]
+  },
+  "mirror": ["GH","EL","WR","HIP","KNEE","ANK","HEEL","MTP","TOE"],
+  "parents": {"ROOT":null,"L5S1":"ROOT","T12":"L5S1","C7":"T12","AO":"C7","TOP":"AO","GH":"T12","EL":"GH","WR":"EL","HIP":"ROOT","KNEE":"HIP","ANK":"KNEE","HEEL":"ANK","MTP":"ANK","TOE":"MTP"},
+  "neutral_axes_deg": {
+    "L5S1":[["-X",-15,30],["+Y",-20,20],["-Z",-20,20]],
+    "T12":[["-X",-15,30],["+Y",-20,20],["-Z",-20,20]],
+    "C7":[["-X",-30,40],["+Y",-25,25],["-Z",-45,45]],
+    "HIP":[["+X",-25,110],["-sY",-20,35],["-sZ",-30,30]],
+    "KNEE":[["-X",0,125]], "ANK":[["+X",-35,25],["+sY",-15,15]],
+    "MTP":[["+X",-20,50]], "GH":[["+X",-35,120],["-sY",-15,100]], "EL":[["+X",0,125]]
+  },
+  "sections": {
+    "pelvis":{"z":[0.95,1.08],"ends":[0.044,0.050],"r":[1.05,1.25,1.25],"branch":true},
+    "waist":{"z":[1.08,1.26],"ends":[0.05,0.047],"r":[1.25,1.25,1.30]},
+    "thorax":{"z":[1.26,1.48],"ends":[0.047,0.018],"r":[1.30,1.45,1]},
+    "head":{"z":[1.48,1.8],"ends":[0.018,0],"r":[1,1,1]},
+    "thigh":{"path":["HIP","KNEE"],"ends":[0.022,0.011],"r":[1.05,1.05,1.05]},
+    "shank":{"path":["KNEE","ANK"],"ends":[0.011,0.0035],"r":[1.05,1.05,1.05]},
+    "foot":{"z":[0.015,0.09],"plate_m":[0.1,0.26,0.015],"y_m":[-0.07,0.19],"ankle_area":0.0035,"r":[0.70,0.875,1.05]},
+    "upper":{"path":["GH","EL"],"ends":[0.010,0.005],"r":[1,1,1.10]},
+    "lower":{"path":["EL","WR"],"ends":[0.005,0.0025],"r":[1.10,1.15,1.30]},
+    "hand":{"length_m":0.18,"width_m":0.09,"anchor":"WR","form":"ellipsoid"}
+  },
+  "groups": {"center":["head","thorax","waist","pelvis"],"arms":["upper","lower","hand"],"legs":["thigh","shank","foot"]},
+  "proxies": ["head","upper","lower","hand"],
+  "case_parameters": {
+    "P0":{"group_muscle_fat_kg":[[11,11],[5,3],[14,6]],"knee_z_m":0.52},
+    "P1":{"group_muscle_fat_kg":[[12,7],[5,2],[18,6]],"knee_z_m":0.52},
+    "P2":{"group_muscle_fat_kg":[[11,6],[5,3],[14,11]],"knee_z_m":0.52},
+    "P3":{"group_muscle_fat_kg":[[11,11],[5,3],[14,6]],"knee_z_m":0.56}
+  },
+  "edit_cases": {
+    "E-M":{"region":"thigh.R","allowed":["thigh.R.muscle"],"volume_delta_m3":0.000300,"mode":"muscle"},
+    "E-F":{"region":"thigh.R","allowed":["thigh.R.fat"],"volume_delta_m3":0.000300,"mode":"fat"},
+    "E-AUTO":{"region":"thigh.R","allowed":["thigh.R.muscle","thigh.R.fat"],"mode":"width","target_from":"E-M midpoint before rounding","split":"preserve baseline muscle to fat volume ratio"},
+    "E-FIX":{"region":"thigh.R","allowed":["thigh.R.muscle","thigh.L.muscle"],"volume_delta_m3":0.000300,"mode":"muscle","fixed_kg":70,"compensate":"thigh.L.muscle"},
+    "E-LOCK":{"region":"thigh.R","allowed":["thigh.R.muscle"],"volume_delta_m3":0.000300,"mode":"muscle","fixed_kg":70}
+  },
+  "negative_cases":["E-LOCK","negative_mass","zero_density","unknown_id","wrong_unit","missing","NaN","duplicated_id","stale_state","stale_rig","stale_physics","boundary_changed","ambiguous_marker","wrong_side"],
+  "camera": {
+    "projection":"orthographic","position_relative_to_target":{"front":[0,1,0],"right":[1,0,0],"back":[0,-1,0],"left":[-1,0,0],"top":[0,0,1],"sole":[0,0,-1],"oblique":[0.72,1,0.21],"reserve":[-0.82,-1,0.30]},
+    "center":[0,0,0.90],"height_m":1.94,"full_px":[376,800],"horizontal_px":[376,240],
+    "details_px":[448,384],"target_details":[[0,0,1.013,0.57],[0.10,0,0.54,0.30],[0.10,0.06,0.105,0.36]],
+    "material":"matte neutral","key_world":[3,4,5],"fill_world":[-4,-2,2],"alternate_key_world":[-4,3,2],
+    "albedo":0.54,"roughness":0.88,"samples":6,"seed":121925
+  }
+}
