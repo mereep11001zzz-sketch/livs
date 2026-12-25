@@ -120,3 +120,10 @@ R02のJSONはR01の原本を保持した**追加レイヤー方式**。`continen
 
 ### 地理再構成の基準（WORLD28）
 DRAFT01–02は配置・接続の比較履歴として保持し、最終形状として扱わない。実地球の地形・海岸の参照：[Natural Earth 1:50m物理ベクター](https://www.naturalearthdata.com/downloads/50m-physical-vectors/)（[利用条件](https://www.naturalearthdata.com/about/terms-of-use/)、地図データはpublic domain）。地球上の大陸・島々の特徴的な大形状、入り江・半島・群島の階層的分布を確認。単なる均一なノイズや周囲に同じ大きさの島を足す方式を避け、個別の形状を編集する。[USGSプレート運動](https://pubs.usgs.gov/gip/dynamic/understanding.html) と [地質地形の解説](https://pubs.usgs.gov/gip/continents/) を参照し、地峡・山脈・海溝・水系・沿岸低地の成立理由を地質・標高・風化/侵食/堆積と合わせて設計する。地球そのものの国境・地名・歴史は複製しない。地球の実寸や物理スケールはそのまま流用せず、WORLD21の惑星半径および局所実寸の規則を維持して比較する。新候補の外観・面積・接続・地理条件の照合が済むまで国土面積/人口/国境の確定を保留する。実ゲームの生成やCodex実装には進まない。
+
+
+### WORLD MAP DRAFT 03｜地球に近い大陸の再構成（WORLD28、外観未採用）
+![地球の参照輪郭とLIVS候補](world-map-draft-r03/LIVS-WORLD-DRAFT-03.svg)
+[候補情報](world-map-draft-r03/world-map-draft-03.json)・[有効地図のRLE原本](world-map-draft-r03/landmask-rle.json)・[再現スクリプト](world-map-draft-r03/earth-hybrid.py)。[Natural Earth 1:110m land](https://www.naturalearthdata.com/downloads/110m-physical-vectors/110m-land/) のpublic domainデータ（Git blob 04811d72fff2701ec67587e30ad8942675b511e3）を[参照原本](world-map-draft-r03/ne_110m_land.geojson)として保存。大陸配置と海岸の大形状を地球に寄せながら、海峡・地峡の切り方、島の追加、地域別陸地面積調整、連続した緯度経度変形により架空の候補を構成した。C1/C2の相対配置などはR02から動いているが、近接3大陸・南北2大陸・独立大陸・極地を保つ。C1東の温帯群島は位置の候補、実際の島数・国土面積・国家は引き続き未決。
+
+等積ラスタ3,000×1,500のRLE復元一致を確認、陸地36.4042%・海63.5958%。既存候補の採用条件35–40%内。6連結本土領域（C1/C2の地峡で接続、他の主要大陸は別）。追加の独立した地峡遮断試験（変形前の候補）でC1/C2の連結が切れることを確認した。C4/C5間に新たな3島を設けた（変形前に互い・本土から離れていることを検証）。地質・標高・河川・水深・航行可能性、海岸線の微細形状、最終形状のレビューは未実施。この地図は正式採用ではなく、設計方針の視覚比較用。データソースは地球の輪郭で、地球と同じ国境・地名・歴史を生成するものではない。R01/R02は比較履歴。ゲーム実装・モデル制作は開始しない。
