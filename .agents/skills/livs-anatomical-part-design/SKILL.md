@@ -9,3 +9,7 @@ description: ヒトリヴや他の有機的なリヴを部位と下位構造に�
 3. 空原本から同じ入力契約で各個体と部位を新規生成。局所入力だけを変える比較、複合・境界、隣接構造の支持と接触、元入力復元と独立再生成を試験。既存の完成人体を変形して他個体を生成したことにしない。結果を [livs-surface-integration](../livs-surface-integration/SKILL.md)、[livs-anatomical-variation](../livs-anatomical-variation/SKILL.md) に渡す。
 4. 部位ID/親子/左右、原画・画像・実寸・根拠、境界契約、生成入力・範囲、検証を保存。不明を補完済みとしない。部位ごとに設計/実造形/統合/動作/個体差を別判定。
 Cloud品質評価は未実施。既存モデル・外部完成形状は持ち込まない。
+
+## 非人体の実行例
+リポジトリ直下で `python3 tools/cloud/shape_skills` に続けて指定する。S2 の `inspect 原本.npz` から領域の中心・局所軸・支持範囲を得る。`change 原本.npz 変更.json 新規出力先` に部位IDと変更・固定項目を渡し、変更外の座標不変を確認する。フレームを無視した編集済み形状の移し替えは拒否する。
+[コマンドと試験範囲](../../../docs/design/livs-skill-architecture-r01/executable-r01/README.md)・[実装](../../../tools/cloud/shape_skills/)を参照。操作原本はこの版の非人体の星形曲面に限る。人体・ゲーム・ネイティブ技能起動の証明には使わない。

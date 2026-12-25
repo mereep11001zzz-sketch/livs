@@ -9,3 +9,7 @@ description: 独立設計したヒトリヴの部位・筋・支持・皮膚や�
 3. 静止・局所変更・複合変化と関節/表情・接地・把持で曲面の隙間、交差、法線、曲率/断面差、体積、組織位置を検証。同じカメラ/照明・別照明・斜め・局所断面・隣接領域の連続形で独立視覚レビューを行う。基準と許容差を入力の測定精度から試験前に決める。
 4. 統合前後原本、レシピ、境界対応、画像・数値・動作・失敗理由と再生成検証を保存。[livs-production-mesh](../livs-production-mesh/SKILL.md)と[livs-adaptive-motion](../livs-adaptive-motion/SKILL.md)に渡す。体格差を変えて原画スタイルを失う場合は不合格。数値だけで合格にしない。
 外部手法は版・ライセンス・独立実験後に採用。Cloud比較は未実施。
+
+## 非人体の実行例
+リポジトリ直下で `python3 tools/cloud/shape_skills` に続けて指定する。S1 の `inspect 原本.npz` で支持の局所軸と面の接続、`transfer 元.npz 先.npz 操作.json 新規出力先` で局所操作の移送を試す。異なる分割や支持対応は拒否する。輪郭の内側の折れは S3 の断面と二面角で確認する。
+[コマンドと試験範囲](../../../docs/design/livs-skill-architecture-r01/executable-r01/README.md)・[実装](../../../tools/cloud/shape_skills/)を参照。操作原本はこの版の非人体の星形曲面に限る。人体・ゲーム・ネイティブ技能起動の証明には使わない。

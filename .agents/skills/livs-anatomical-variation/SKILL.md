@@ -15,3 +15,7 @@ description: LIVSのヒトリヴ/動物などの独立した解剖構造、骨�
 候補スキルでありCloudの品質改善/実ゲームは未評価。
 
 [部位分解R01](../../../docs/design/human-liv-part-decomposition-r01/README.md)：各部位構造・可変パッチのL1/L2/L3 IDと既存入力群の対応を保持し、局所の独立造形から全身を連続面として統合する。新規候補生成の広い成立範囲と既存個体の微調整/生活変化を分け、直接編集から同一の解剖入力を使用。一要因差・複合・左右差の試験で、意図しない部位変化、基準との同一性、服・接触・運動・保存を確認する。
+
+## 非人体の実行例
+リポジトリ直下で `python3 tools/cloud/shape_skills` に続けて指定する。S2 の `generate 個体.json 新規原本.npz` と `change 原本.npz 変更.json 新規出力先` は支持幅・高さ・周縁への連動を共通計算する。ID、寸法、seed、固定領域を与え、重複・干渉・範囲外の入力を拒否する。
+[コマンドと試験範囲](../../../docs/design/livs-skill-architecture-r01/executable-r01/README.md)・[実装](../../../tools/cloud/shape_skills/)を参照。操作原本はこの版の非人体の星形曲面に限る。人体・ゲーム・ネイティブ技能起動の証明には使わない。

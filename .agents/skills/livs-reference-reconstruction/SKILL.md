@@ -16,3 +16,7 @@ description: LIVSで画像から新規3Dを起こす、原画が一面しかな�
 技能の登録ファイルは候補、ネイティブ起動・効果のCloud評価は[評価基準](../../../docs/design/livs-skill-architecture-r01/skill-eval-standard.md)を通すまで未検証。数値と外観を分けて判定する。
 
 [ハイブリッド造形・再生成契約](../../../docs/design/livs-skill-architecture-r01/hybrid-sculpt-workflow.md) を適用。ベース生成・局所スカルプト/制御・再生成/原本対応・同一条件のレビューを別段階とする。適用範囲外の形の移送を拒否する。
+
+## 非人体の実行例
+リポジトリ直下で `python3 tools/cloud/shape_skills` に続けて指定する。S3 の `capture 原本.npz 新規出力先` で観測と未使用方向を分ける。`repair 候補.npz 参照/observe.npz 候補/observe.npz 新規出力先` はカメラ・信頼範囲を照合し、部位と方向を求め、別の形状へ修正する。観測不足・複数部位の不明な差は拒否。距離のない単眼画像には適用できない。
+[コマンドと試験範囲](../../../docs/design/livs-skill-architecture-r01/executable-r01/README.md)・[実装](../../../tools/cloud/shape_skills/)を参照。操作原本はこの版の非人体の星形曲面に限る。人体・ゲーム・ネイティブ技能起動の証明には使わない。
