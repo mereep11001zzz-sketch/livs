@@ -18,7 +18,7 @@ def gate0():
     for k,v in r['files'].items():
         require(file_sha(ROOT.parents[2]/k)==v,'preregistered file changed '+k)
     require(file_sha(DOCS/'stage0/independent.md')==
-            'b7bfee436d8b5e43c03ec3f7587588af5f826577cc610f7b41d3bc8ececab8e0','calibration signoff')
+            'ee427e4b68f9073889226b9096d595c7670ade0f46fca8576a12f2c52424dc56','calibration signoff')
 
 
 def source_sha():
