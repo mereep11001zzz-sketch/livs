@@ -186,3 +186,30 @@ P0：原画からの3D再構築、視覚品質診断、人体/個体差、運動
 
 ## 11:31 JST｜NVIDIA Nano Skills技術学習
 本人提供資料から2候補スキルを独自化。[Nanolize R01](nano-code2video-r01/README.md)に根拠と自作抽象曲面の実Blender予備比較・編集原本コード・画像・検査保存。22登録（候補含む）、同一結果の予備検査3画面一致。実人体、Cloudの独立エージェントA/B・ゲーム効果は未検証。全リポジトリ機械的圧縮/外部コードや作品資産の流用はしない。
+
+## 2026-12-25 09:30–09:36 JST｜外部スキルの全体取得とLIVS専用化
+本人指示：「使えるスキルを取得して」「全体を含めて」「これも全体にね」「優秀なスキル達を習得して最適化したい」。ヒトリヴだけではなく全LIVSの制作・技術・コード・検証の共通能力として活用する。[Blender Skills固定版](vendor/blender-skills-1.3.0/README.md) は上流MIT 1.3.0、42スキルと直接参照86件、LICENSE/Guide/versionを取得し、全133保存ファイルを固定コミットで再取得照合（原本131＋索引2）。[NVIDIA Nano Skills参照原本](vendor/nanolize-1eabee6/README.md) は修正せず取得した一般コード/映像2スキルと5視覚スタック・補助参考。公式上流は Apache-2.0。別リポジトリのCode2Video実例は参照だけにする。取得＝候補原本を保存して照合したこと。実Cloud上のロード・使用効果・採用・依存導入の証明ではない。
+
+### 責務ごとに技法を統合し、外部スキルを増やすこと自体を目的にしない
+|領域|取り入れる技法（上流名は参照）|既存LIVS責務・未証明|
+|---|---|---|
+|制作共通・レビュー（3）|blender-director / blender-modeler / qa-review：制作順、原画分析、カメラ固定、変更前後とチェック項目。|livs-modeling-art-direction、livs-reference-reconstruction、livs-visual-quality-review。独立したレビュー、同一原本、失敗から実操作を修正できること。外部MCPの命令や自動実行をそのまま導入しない。|
+|人体・動物・変形（7）|character-artist / creature-artist / character-archetypes / sculpting / retopology / rigging / animation：大きな面→局所、連続ループ・ウェイト・変形、頭〜体幹〜手足。|S1〜S3、anatomical-variation/part-design/surface-integration、adaptive-motion。上流の固定頭身や一人のスカルプト、骨の固定アニメを個体生成/実人体の答えにしない。|
+|衣服・髪・物理・演出（4）|cloth-sim / hair-groom / physics-sim / vfx-fx：ガイド、付着/拘束、ドレープ、剛体・柔軟体の制作参照、低解像度の動き確認。|cloth-tailoring / hair-groom-dynamics / deformable-physics、native-runtime。上流の焼付けやhair cardsのみはリアルタイムの衣服/髪の合格でない。髪・着装・状態、相互接触は独立した実行検証が必要。|
+|建物・自然・乗物・道具・世界制作（10）|prop-artist / vehicle-artist / environment-artist / vegetation-artist / archviz / hard-surface / procedural-modeling / geometry-nodes / scene-assembly / set-dressing：寸法/機能部品、種・地域内の意味ある差、生成/配置・名前・編集原本。|R01〜R15の対象担当、共通制作仕様に統合。汎用の3D制作技法を実機武器等の作成に転用しない。形状の見た目だけで建物の支持、車の物理、世界の機能/経済を合格にしない。|
+|材質・照明・描画（10）|uv-workflow / materials / texture-workflow / lookdev / lighting / camera-cinematography / rendering / compositing / stylized-style / realistic-style：UV・光・実寸素材、原画照合と詳細確認、表面/照明の原因分離。|production-mesh、material-shading、procedural-lookdev、native-runtime。採用済みLIVS作風B顔・身体・肌+A髪、独自世界のスタイル言語を変えない。上流のスタイルや数値を強制しない。|
+|製品化・最適化（4）|asset-optimization / lod-pipeline / collision-proxy / export-pipeline：LOD、メッシュ・衝突・実ファイル転送、性能計測。|production-mesh、native-runtime、lean-engineering。Unity/Unreal/Godot専用の設定・命名や架空のポリゴン予算を独自エンジンの仕様扱いしない。実転送・同一物体ID・接触/保存/性能を検証。|
+|世界の視覚方針補助（4）|genre-open-world-sandbox / genre-strategy-sim / biome-worlds / historical-worlds：ランドマーク、気候と地域/時代の意匠、世界の読みやすさ。|設計資料集/世界創作担当。概要レベルの記述であり、実際の地理/経済/生態系/自律ロジックを兼ねるものではない。|
+
+### Nanoの共通原則を全領域に適用
+既存 [livs-lean-engineering](../../../.agents/skills/livs-lean-engineering/SKILL.md) と [livs-procedural-lookdev](../../../.agents/skills/livs-procedural-lookdev/SKILL.md) を拡張、名前/説明書の重複は増やさない。直前の[予備比較](nano-code2video-r01/README.md)は抽象形状で4,206→3,021バイト（28.17%減）・同じ3画面の画素一致。LIVS全体の速度・実人体品質・エージェントA/Bが向上した証拠ではない。今回の適用は次の形にする。
+- 人体・服・髪、建物、植物、家具、車、地形では一つの共通データ/意味IDと再利用できる生成・編集関数、局所差/固定条件/再現seed。見た目のための個体別座標の手入力と同じ原本の大量複製を減らす。情報が異なる必要な構造・資料は省略しない。
+- 比較画像・動画は同じ原本/照明/状態/カメラ/時間表から必要な全方向を生成。重点の少数画像で原因を見つけ、修正後に全必要証拠を再照合。元の設定・原本・編集可能性・不合格記録を保存。少数プレビューや映像だけではゲーム合格としない。
+- コードと独自エンジンは既存契約と境界を守り、共通処理・重複排除・計測されたホットループの最適化、テーブル/データ契約、状態の再利用を図る。API、検査、保存/再開、世界/個体の連続性、通信の安全・誤り処理、必要なドキュメントを削らない。短さだけで評価せず、不必要な全体書換を禁止する。
+- 億単位の世界人口/実プレイヤー規模では、詳細度・状態データ・履歴の持ち方について実測したメモリ/時間/整合性を比較。元の人物を消す、物理を省いて見た目だけ成立させる、といった機能削除は最適化にしない。
+
+### 専用化・合格の順序（未実施）
+1. 今までの方式/スキル・既存の成功と不合格証拠を起点に、具体的な不足ごとに選定したスキルの該当手順だけを利用する。同じ失敗や試験を重複させない。現行のBlender 4.3 CPU/headlessと互換性・外部ライセンス・依存を確認。外部原本をエージェントの自動指示にしない。
+2. 現在のG1を回収、G2身体生成の人工入力・自然な量感と接続、G3の同一身体動作/生活、G4採用作風・G5実ゲームの既存ゲートに紐づける。A/Bの両側で同じ初期状態・モデル設定・時間・参照/目標、未見入力とユーザーの採用基準。実際により良くなったかを独立判定。外部スキルを単に読んで終了しない。
+3. 実際の原本/画素/動作/機能と再現性・品質/意味の維持を最初に判定、次に対象コードや必要時間・CPU/GPU/メモリ/保存容量・エージェントの作業量を比較。改善しない場合は外部の指示文を追加し続けず、その原因・実行処理/技術の欠陥を直し、他方式を小さく比較する。
+4. 認識・読む・実行・改善・正式採用を分離。比較を通った技法を既存の共通/専門スキルへ統合して次の建物/車/自然/道具・UI/ランタイム等へ再利用。具体的に未達の能力だけ追加調査する。上流ライセンスと固定版、使った範囲と制限を保持。本人の別指示まで新規実装/試験、Codex送信、MCP設定と外部依存導入はしない。
