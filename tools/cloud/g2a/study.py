@@ -62,7 +62,7 @@ def main():
     cmd=argparse.ArgumentParser(description=__doc__)
     sub=cmd.add_subparsers(dest='task',required=True)
     m=sub.add_parser('p0')
-    m.add_argument('method',choices=['direct','field'])
+    m.add_argument('method',choices=['direct','field','field-local'])
     m.add_argument('out',type=Path)
     for k in ['read','measure','image']:
         a=sub.add_parser(k)

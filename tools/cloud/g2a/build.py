@@ -67,8 +67,9 @@ def section_shells(key, spec, graph, mode):
         ratio_soft = sum(v[1:i+1])/sum(v[1:])
         def build(gain):
             def area(x):
-                requested=area_curve(x,ap,mode)
-                bone=area_curve(x,base,mode)*(orig[0]/sum(orig))*(length0/length)
+                ramp='direct' if mode=='field-local' else mode
+                requested=area_curve(x,ap,ramp)
+                bone=area_curve(x,base,ramp)*(orig[0]/sum(orig))*(length0/length)
                 require(np.all(requested>bone),'insufficient soft volume at '+key)
                 a=bone+ratio_soft*(requested-bone)
                 if i==3:
@@ -76,7 +77,8 @@ def section_shells(key, spec, graph, mode):
                 # Both halves have zero correction on the three prescribed cuts.
                 return a*(1.+gain*np.sin(2*np.pi*x)**2)
             if kind=='pelvis':
-                return pelvic_surface(area,spec['half_stance_m'],mode)
+                branch_rule='field' if mode=='field-local' else mode
+                return pelvic_surface(area,spec['half_stance_m'],branch_rule)
             if kind in ('waist','thorax'):
                 return trunk(t,kind,area(t))
             return limb(t,key,graph,area(t),ratio,i)
@@ -192,13 +194,14 @@ def stitch(solids):
 
 
 def build(spec,mode):
-    require(mode in ('direct','field'),'unknown reconstruction')
+    require(mode in ('direct','field','field-local'),'unknown reconstruction')
     graph=structure(spec)
     solids={k:make_part(k,spec,graph,mode) for k in PARTS}
     v,f,ports=stitch(solids)
     graph['interfaces']=ports
     graph['method']=mode
-    graph['surface_rule']='shared-shoulder-clearance-02'
+    graph['surface_rule']=('shared-shoulder-clearance-02' if mode!='field-local'
+                           else 'matched-linear-area-local-fork-03')
     graph['body_revision']=digest([Q,Q['id'],spec,mode,graph['surface_rule']])
     return graph,solids,v,f
 
