@@ -1,0 +1,64 @@
+{
+  "tag": "L",
+  "native_ocean_cells": 2830193,
+  "native_land_cells": 1664541,
+  "resolved_full_ocean_cells": 109416,
+  "resolved_native_equivalent_cells": 2735400,
+  "resolved_percent_ocean": 96.65065244667059,
+  "active_vertices": 105536,
+  "four_seasons_linear_residual": [
+    1.6237362048835266e-13,
+    1.6053476971936775e-13,
+    1.6342180591857586e-13,
+    1.639917603206934e-13
+  ],
+  "max_flux_divergence": 5.551115123125783e-17,
+  "paired_advective_heat_residual_max": 4.656612873077393e-10,
+  "sst_delta_min_max_C_by_season": [
+    [
+      -0.9109102010115733,
+      1.9002735601251075
+    ],
+    [
+      -1.6061460110637582,
+      1.53287838391282
+    ],
+    [
+      -1.057992709772483,
+      2.2462594120155934
+    ],
+    [
+      -1.0199702259935868,
+      2.0411285319952537
+    ]
+  ],
+  "sst_delta_rms_C_by_season": [
+    0.12595015771610546,
+    0.11893129948825437,
+    0.1310188027609139,
+    0.13403646306037695
+  ],
+  "source_wind_hash": "56eed2f0db2014207e0796e6cb5e7fab8ba0f2900a58885c4af23898c6dc17bb",
+  "source_height_hash": "d17ad8da416c844cd3f0a0d0b5753b05ff54a49016b5e08e31819b451f449749",
+  "source_land_hash": "f20a768d0e5eef894f078fe83c87062798f8afa6e2dfda9ff6ac1ce5ca0bad7e",
+  "source_ocean_hash": "86244ce9bb496b2fb5339364981a02cfa394588e92c3ff557b855ff874eefdc4",
+  "result_hash": "faffeea4d3d3505008afe7f769b1423cde0b8511905007a6247c2214127e2366",
+  "full_resolution_adjustment_hashes": {
+    "ocean_air_adjustment": "f95ae82eecace439129ee1dfe2db691ef6591eb95834ef6850d798544a3ea56d",
+    "land_air_adjustment": "00cbabd33771481bb04b4a6bcbc1807f9a598fd3039330986fbc5608050a2e2d"
+  },
+  "checks": {
+    "ocean_fraction_exact": true,
+    "full_water_active": true,
+    "land_cross_face_zero": true,
+    "finite": true,
+    "delta_equals_sst_minus_control": true,
+    "sst_unresolved_delta_zero": true,
+    "flux_divergence_ok": true,
+    "linear_solve_ok": true,
+    "paired_advective_heat_residual_ok": true
+  },
+  "wall_s": 15.18,
+  "exact_seasonal_adjustment_readback": true,
+  "diagnostic_float32_flux_divergence_max": 2.9802322387695312e-08
+}

@@ -1,0 +1,168 @@
+{
+  "schema": "W109-preferred-L-water-binaries",
+  "records": [
+    {
+      "filename": "seasonal-water.npz",
+      "bytes": 9293490,
+      "sha256": "ae5735cf86dc6255c4faaff740deaff55283e34caea7299e65765f01c2cb33b4",
+      "arrays": {
+        "land_P": {
+          "shape": [
+            4,
+            300,
+            600
+          ],
+          "dtype": "float64",
+          "decoded_sha256": "f3c4ac8cd802f17ff59c7e5899e87c599b0db401879fc34d6f665191c3036a02"
+        },
+        "land_E": {
+          "shape": [
+            4,
+            300,
+            600
+          ],
+          "dtype": "float64",
+          "decoded_sha256": "862ff0111e30f0e4055a556f6b00403a435b5e92c3943dd957491b993fd983f4"
+        },
+        "runoff": {
+          "shape": [
+            4,
+            300,
+            600
+          ],
+          "dtype": "float64",
+          "decoded_sha256": "4d7ccd34773b254901e26d4e23a5327cf309ae2d7430285cab91daaa94461df8"
+        },
+        "snowfall": {
+          "shape": [
+            4,
+            300,
+            600
+          ],
+          "dtype": "float64",
+          "decoded_sha256": "3217106a0616ed5bf36c1b9e52806a278c59a5221e2dc384ee35734cfb128618"
+        },
+        "melt": {
+          "shape": [
+            4,
+            300,
+            600
+          ],
+          "dtype": "float64",
+          "decoded_sha256": "98d4dadc5090adb9d2aa76f45d9ed50733ac0d95be525daf440b5eaa378d71bb"
+        },
+        "net_storage": {
+          "shape": [
+            4,
+            300,
+            600
+          ],
+          "dtype": "float64",
+          "decoded_sha256": "4071de41517b78c42967f46669a4f4ae755406f939ec811c7b1bceea70d6d41e"
+        },
+        "land_fraction": {
+          "shape": [
+            300,
+            600
+          ],
+          "dtype": "float64",
+          "decoded_sha256": "aed1f98e42a1aa72ed76c814caea70e614d57d761b3327d2add3c9345f8b0646"
+        }
+      },
+      "parts": [
+        {
+          "path": "chunks/seasonal-water.npz.part000",
+          "bytes": 3600000,
+          "sha256": "f3de25a38655cc319a4e04f3efaa28699ec5db1f22f656266792cd4e1691800d"
+        },
+        {
+          "path": "chunks/seasonal-water.npz.part001",
+          "bytes": 3600000,
+          "sha256": "abb44730d97fbf7f0126808b68e552a983360b777e668d580e1ea71ecde327c5"
+        },
+        {
+          "path": "chunks/seasonal-water.npz.part002",
+          "bytes": 2093490,
+          "sha256": "be059dd8be9e419f51bd6de7de853174ac3b0a1940a7b8e513133e6f3612de3d"
+        }
+      ]
+    },
+    {
+      "filename": "outlet-water-budget.npz",
+      "bytes": 3112428,
+      "sha256": "af05a45ecd61c8807a366863061d695a4bc8a57e86e46c1648aff0d195d9e961",
+      "arrays": {
+        "outlet_id": {
+          "shape": [
+            31763
+          ],
+          "dtype": "int32",
+          "decoded_sha256": "3d91bed3029c3ac0639a6c1b77475f0e9b12d17804725afb3fd131cd573344f8"
+        },
+        "land_cells": {
+          "shape": [
+            31763
+          ],
+          "dtype": "int64",
+          "decoded_sha256": "e8a87dea20334dfa330f96163890144c0b7136398425721f77f74e106ff3dc93"
+        },
+        "land_P": {
+          "shape": [
+            4,
+            31763
+          ],
+          "dtype": "float64",
+          "decoded_sha256": "15a5d5db06d31581ea93bdaf4a1af033fc4f33d71936aec20fbcd28ca070ef88"
+        },
+        "land_E": {
+          "shape": [
+            4,
+            31763
+          ],
+          "dtype": "float64",
+          "decoded_sha256": "f4cbd61c73306b3c449a880268e9ffccfc4647e9eb8f16dc17dd8df50c8790b7"
+        },
+        "runoff": {
+          "shape": [
+            4,
+            31763
+          ],
+          "dtype": "float64",
+          "decoded_sha256": "708f89af82e9c8760a4035cb33f7faf44a5aa8a9e521c53dba9c786d7bd9b27c"
+        },
+        "snowfall": {
+          "shape": [
+            4,
+            31763
+          ],
+          "dtype": "float64",
+          "decoded_sha256": "b245d9e646e14d58ba2e631ffe2986f91647940c351b90d04beebb35db8b2c9a"
+        },
+        "melt": {
+          "shape": [
+            4,
+            31763
+          ],
+          "dtype": "float64",
+          "decoded_sha256": "fa26e79c30ca22682801fba82b8ad1f8b1ae2e36b15d2bd5c44a77d92d4e28fa"
+        },
+        "net_storage": {
+          "shape": [
+            4,
+            31763
+          ],
+          "dtype": "float64",
+          "decoded_sha256": "d2d9f33bdcb07ad989bb9c87a32dc2691764b4dc1dfc9bf5eb362bfa8947f1ec"
+        }
+      },
+      "parts": [
+        {
+          "path": "chunks/outlet-water-budget.npz.part000",
+          "bytes": 3112428,
+          "sha256": "af05a45ecd61c8807a366863061d695a4bc8a57e86e46c1648aff0d195d9e961"
+        }
+      ]
+    }
+  ],
+  "scope": "exact preferred L outputs only; C and old fixed condition are JSON summaries + reproducible code"
+}

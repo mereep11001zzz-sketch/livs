@@ -1,0 +1,1533 @@
+{
+  "status": "design only; C exact, M compatible W60 overlay, L constrained local smoothing variant. No new actual river, lake level, or urban move",
+  "revision": "8b298edab8733e044cf81ce68df84f2ab5e67f0c",
+  "inputs": {
+    "elevation-candidate.npz": "d913d8003a2491993a097bf7131c7914bba59c059687cb978cafbe974f6ca216",
+    "world-water-terrain-r01_elevation-candidate.npz": "5c5eb8c60fe57695d0b08b7633b2fd9b45461f263fc09723985d72538438363c",
+    "island-patch.npz": "aa4b2c3e8a6967e06139e740ae23f5d5af2e9193a887d7a5964f47d79f85dbd7",
+    "W60-terrain-comparison.json": "87a5858ed931571481927714dc583ced9b93abb1f374a41d22273aeebd79f6a9",
+    "W108-review.json": "9e7152c200e564da0f7e44d5b5658e6b45e9527827d8617b99a01cb72cc7a8ba"
+  },
+  "all_hub_cells_unchanged": 397,
+  "outer_land_mask_sha256": "f20a768d0e5eef894f078fe83c87062798f8afa6e2dfda9ff6ac1ce5ca0bad7e",
+  "outer_ocean_mask_sha256": "86244ce9bb496b2fb5339364981a02cfa394588e92c3ff557b855ff874eefdc4",
+  "terrain_sha256": {
+    "C": "07ee75d757f5f386d23890a1143648361294729d62feed8a954a9cd6365c8fb4",
+    "M": "f3729fc8c9e32bff34b6c88f08d9dceccbb5b871a8430d4e4493a5e57b01064e",
+    "L": "d17ad8da416c844cd3f0a0d0b5753b05ff54a49016b5e08e31819b451f449749"
+  },
+  "W60_total_cells": 943,
+  "W60_already_applied_in_W71": 5,
+  "W60_now_ocean_exclusions": 2,
+  "M_new_height_cells": 936,
+  "L_vs_M_local_edits": 180,
+  "L_vs_M_abs_max_m": 12,
+  "overlap_rows": [
+    {
+      "cell_id": 1061536,
+      "W51_height": 24,
+      "W60_height": 23,
+      "W71_C_height": 23,
+      "L_height": 23,
+      "new_land": true,
+      "profile_ids": [],
+      "decision": "identical prior corrections; no duplicate lowering"
+    },
+    {
+      "cell_id": 1061537,
+      "W51_height": 22,
+      "W60_height": 21,
+      "W71_C_height": 21,
+      "L_height": 21,
+      "new_land": true,
+      "profile_ids": [
+        "lake-inlet-4500013"
+      ],
+      "decision": "identical prior corrections; no duplicate lowering"
+    },
+    {
+      "cell_id": 1061538,
+      "W51_height": 25,
+      "W60_height": 24,
+      "W71_C_height": 24,
+      "L_height": 24,
+      "new_land": true,
+      "profile_ids": [],
+      "decision": "identical prior corrections; no duplicate lowering"
+    },
+    {
+      "cell_id": 1064536,
+      "W51_height": 24,
+      "W60_height": 23,
+      "W71_C_height": 23,
+      "L_height": 23,
+      "new_land": true,
+      "profile_ids": [],
+      "decision": "identical prior corrections; no duplicate lowering"
+    },
+    {
+      "cell_id": 1064537,
+      "W51_height": 23,
+      "W60_height": 21,
+      "W71_C_height": 21,
+      "L_height": 21,
+      "new_land": true,
+      "profile_ids": [
+        "lake-inlet-4500013"
+      ],
+      "decision": "identical prior corrections; no duplicate lowering"
+    },
+    {
+      "cell_id": 1067537,
+      "W51_height": 23,
+      "W60_height": 22,
+      "W71_C_height": -23,
+      "L_height": -23,
+      "new_land": false,
+      "profile_ids": [],
+      "decision": "now water; preserve W71 ocean; no duplicate riverbed incision"
+    },
+    {
+      "cell_id": 1067538,
+      "W51_height": 26,
+      "W60_height": 25,
+      "W71_C_height": -23,
+      "L_height": -23,
+      "new_land": false,
+      "profile_ids": [],
+      "decision": "now water; preserve W71 ocean; no duplicate riverbed incision"
+    }
+  ],
+  "four_hubs": [
+    {
+      "hub_id": "P061-U03",
+      "cell_id": 2647675,
+      "longitude": 21.06,
+      "latitude": -10.175662,
+      "source": [
+        "G04-L02"
+      ],
+      "C_height_m": 1316,
+      "M_height_m": 1302,
+      "L_height_m": 1302,
+      "metric_5x5": {
+        "C": {
+          "height_m": 1316,
+          "local_land_min_m": 1307,
+          "local_land_max_m": 1328,
+          "coarse_grade_pct": {
+            "n": 60,
+            "max": 0.5042555140649375,
+            "p95": 0.4289173706756913,
+            "mean": 0.15525286117794546
+          },
+          "absolute_second_difference_m": {
+            "n": 50,
+            "max": 9.0,
+            "p95": 8.549999999999997,
+            "mean": 1.3
+          }
+        },
+        "M": {
+          "height_m": 1302,
+          "local_land_min_m": 1253,
+          "local_land_max_m": 1328,
+          "coarse_grade_pct": {
+            "n": 60,
+            "max": 1.5127665421948124,
+            "p95": 0.8964438469284685,
+            "mean": 0.4046374772188927
+          },
+          "absolute_second_difference_m": {
+            "n": 50,
+            "max": 26.0,
+            "p95": 22.099999999999994,
+            "mean": 6.34
+          }
+        },
+        "L": {
+          "height_m": 1302,
+          "local_land_min_m": 1253,
+          "local_land_max_m": 1328,
+          "coarse_grade_pct": {
+            "n": 60,
+            "max": 1.5127665421948124,
+            "p95": 0.8923695120527149,
+            "mean": 0.4056199583349002
+          },
+          "absolute_second_difference_m": {
+            "n": 50,
+            "max": 26.0,
+            "p95": 19.19999999999999,
+            "mean": 6.44
+          }
+        }
+      },
+      "M_spill_m": 1302,
+      "M_fill_m": 0,
+      "inside_M_fill_depression": false
+    },
+    {
+      "hub_id": "P095-U01",
+      "cell_id": 832666,
+      "longitude": 19.98,
+      "latitude": 39.050123,
+      "source": [
+        "W60 channel-neighbour taper (not mainstem)"
+      ],
+      "C_height_m": 31,
+      "M_height_m": 30,
+      "L_height_m": 30,
+      "metric_5x5": {
+        "C": {
+          "height_m": 31,
+          "local_land_min_m": 26,
+          "local_land_max_m": 61,
+          "coarse_grade_pct": {
+            "n": 52,
+            "max": 0.46563213054981134,
+            "p95": 0.46563213054981134,
+            "mean": 0.2883157918439042
+          },
+          "absolute_second_difference_m": {
+            "n": 40,
+            "max": 12.0,
+            "p95": 12.0,
+            "mean": 2.225
+          }
+        },
+        "M": {
+          "height_m": 30,
+          "local_land_min_m": 26,
+          "local_land_max_m": 61,
+          "coarse_grade_pct": {
+            "n": 52,
+            "max": 0.5121953436047925,
+            "p95": 0.46563213054981134,
+            "mean": 0.29384196662691486
+          },
+          "absolute_second_difference_m": {
+            "n": 40,
+            "max": 13.0,
+            "p95": 11.049999999999997,
+            "mean": 2.45
+          }
+        },
+        "L": {
+          "height_m": 30,
+          "local_land_min_m": 26,
+          "local_land_max_m": 61,
+          "coarse_grade_pct": {
+            "n": 52,
+            "max": 0.5121953436047925,
+            "p95": 0.46563213054981134,
+            "mean": 0.29384196662691486
+          },
+          "absolute_second_difference_m": {
+            "n": 40,
+            "max": 13.0,
+            "p95": 11.049999999999997,
+            "mean": 2.45
+          }
+        }
+      },
+      "M_spill_m": 30,
+      "M_fill_m": 0,
+      "inside_M_fill_depression": false
+    },
+    {
+      "hub_id": "P102-W105-C01",
+      "cell_id": 400547,
+      "longitude": 5.7,
+      "latitude": 55.285505,
+      "source": [
+        "W60 channel-neighbour taper (not mainstem)"
+      ],
+      "C_height_m": 17,
+      "M_height_m": 16,
+      "L_height_m": 16,
+      "metric_5x5": {
+        "C": {
+          "height_m": 17,
+          "local_land_min_m": 15,
+          "local_land_max_m": 34,
+          "coarse_grade_pct": {
+            "n": 42,
+            "max": 0.4051899489623615,
+            "p95": 0.4024375439797939,
+            "mean": 0.1779544375989627
+          },
+          "absolute_second_difference_m": {
+            "n": 32,
+            "max": 7.0,
+            "p95": 6.449999999999999,
+            "mean": 1.5625
+          }
+        },
+        "M": {
+          "height_m": 16,
+          "local_land_min_m": 15,
+          "local_land_max_m": 34,
+          "coarse_grade_pct": {
+            "n": 42,
+            "max": 0.46951046797642626,
+            "p95": 0.4051207313666871,
+            "mean": 0.17957052259900047
+          },
+          "absolute_second_difference_m": {
+            "n": 32,
+            "max": 7.0,
+            "p95": 6.449999999999999,
+            "mean": 1.625
+          }
+        },
+        "L": {
+          "height_m": 16,
+          "local_land_min_m": 15,
+          "local_land_max_m": 34,
+          "coarse_grade_pct": {
+            "n": 42,
+            "max": 0.46951046797642626,
+            "p95": 0.4051207313666871,
+            "mean": 0.17957052259900047
+          },
+          "absolute_second_difference_m": {
+            "n": 32,
+            "max": 7.0,
+            "p95": 6.449999999999999,
+            "mean": 1.625
+          }
+        }
+      },
+      "M_spill_m": 16,
+      "M_fill_m": 0,
+      "inside_M_fill_depression": false
+    },
+    {
+      "hub_id": "P129-W105-C01",
+      "cell_id": 1837689,
+      "longitude": 22.74,
+      "latitude": 10.563978,
+      "source": [
+        "G04-L01"
+      ],
+      "C_height_m": 1701,
+      "M_height_m": 1511,
+      "L_height_m": 1511,
+      "metric_5x5": {
+        "C": {
+          "height_m": 1701,
+          "local_land_min_m": 1670,
+          "local_land_max_m": 1727,
+          "coarse_grade_pct": {
+            "n": 60,
+            "max": 0.6608847803340074,
+            "p95": 0.6603898341147468,
+            "mean": 0.3952883497988945
+          },
+          "absolute_second_difference_m": {
+            "n": 50,
+            "max": 11.0,
+            "p95": 10.0,
+            "mean": 1.58
+          }
+        },
+        "M": {
+          "height_m": 1511,
+          "local_land_min_m": 1494,
+          "local_land_max_m": 1705,
+          "coarse_grade_pct": {
+            "n": 60,
+            "max": 5.242895257336643,
+            "p95": 4.174113634938637,
+            "mean": 1.0878970086079558
+          },
+          "absolute_second_difference_m": {
+            "n": 50,
+            "max": 141.0,
+            "p95": 118.49999999999997,
+            "mean": 26.18
+          }
+        },
+        "L": {
+          "height_m": 1511,
+          "local_land_min_m": 1494,
+          "local_land_max_m": 1705,
+          "coarse_grade_pct": {
+            "n": 60,
+            "max": 4.431815585769226,
+            "p95": 3.375817128914328,
+            "mean": 1.0500842649991047
+          },
+          "absolute_second_difference_m": {
+            "n": 50,
+            "max": 106.0,
+            "p95": 98.1,
+            "mean": 23.5
+          }
+        }
+      },
+      "M_spill_m": 1511,
+      "M_fill_m": 0,
+      "inside_M_fill_depression": false
+    }
+  ],
+  "rift_rows": [
+    {
+      "id": "G04-L01",
+      "modified_support_cells": 385,
+      "L_local_edit_cells": 136,
+      "low_id": 1798690,
+      "low_heights_m": {
+        "C": 1611,
+        "M": 1423,
+        "L": 1423
+      },
+      "metrics": {
+        "C": {
+          "coarse_grade_pct": {
+            "n": 830,
+            "max": 0.8138001107400255,
+            "p95": 0.5887662204952104,
+            "mean": 0.3401792013859849
+          },
+          "absolute_second_difference_m": {
+            "n": 770,
+            "max": 13.0,
+            "p95": 11.0,
+            "mean": 1.674025974025974
+          }
+        },
+        "M": {
+          "coarse_grade_pct": {
+            "n": 830,
+            "max": 5.513381395587833,
+            "p95": 3.480894139884126,
+            "mean": 0.9437666535124044
+          },
+          "absolute_second_difference_m": {
+            "n": 770,
+            "max": 145.0,
+            "p95": 98.54999999999995,
+            "mean": 19.43896103896104
+          }
+        },
+        "L": {
+          "coarse_grade_pct": {
+            "n": 830,
+            "max": 5.482869829783153,
+            "p95": 3.224299815114126,
+            "mean": 0.9048427603769317
+          },
+          "absolute_second_difference_m": {
+            "n": 770,
+            "max": 145.0,
+            "p95": 80.0,
+            "mean": 16.964935064935066
+          }
+        }
+      }
+    },
+    {
+      "id": "G04-L02",
+      "modified_support_cells": 249,
+      "L_local_edit_cells": 44,
+      "low_id": 2596674,
+      "low_heights_m": {
+        "C": 1357,
+        "M": 1226,
+        "L": 1226
+      },
+      "metrics": {
+        "C": {
+          "coarse_grade_pct": {
+            "n": 548,
+            "max": 0.9268472558496302,
+            "p95": 0.6551021007206693,
+            "mean": 0.24428411644543746
+          },
+          "absolute_second_difference_m": {
+            "n": 498,
+            "max": 14.0,
+            "p95": 10.0,
+            "mean": 1.6184738955823292
+          }
+        },
+        "M": {
+          "coarse_grade_pct": {
+            "n": 548,
+            "max": 3.9448255628286946,
+            "p95": 2.359635888501314,
+            "mean": 0.677200384058116
+          },
+          "absolute_second_difference_m": {
+            "n": 498,
+            "max": 91.0,
+            "p95": 60.44999999999993,
+            "mean": 14.939759036144578
+          }
+        },
+        "L": {
+          "coarse_grade_pct": {
+            "n": 548,
+            "max": 3.9448255628286946,
+            "p95": 2.317536810463697,
+            "mean": 0.6760214087240581
+          },
+          "absolute_second_difference_m": {
+            "n": 498,
+            "max": 88.0,
+            "p95": 56.0,
+            "mean": 13.688755020080322
+          }
+        }
+      }
+    }
+  ],
+  "prior_watercourse_profiles": [
+    {
+      "id": "C1-R01",
+      "path_cells": 540,
+      "new_water_path_cells": 0,
+      "variants": {
+        "C": {
+          "raw_uphill_edges": 46,
+          "conditional_stage_uphill_edges": 2,
+          "max_raw_uphill_m": 13
+        },
+        "M": {
+          "raw_uphill_edges": 44,
+          "conditional_stage_uphill_edges": 0,
+          "max_raw_uphill_m": 13
+        },
+        "L": {
+          "raw_uphill_edges": 44,
+          "conditional_stage_uphill_edges": 0,
+          "max_raw_uphill_m": 13
+        }
+      }
+    },
+    {
+      "id": "C1-R02",
+      "path_cells": 338,
+      "new_water_path_cells": 0,
+      "variants": {
+        "C": {
+          "raw_uphill_edges": 30,
+          "conditional_stage_uphill_edges": 1,
+          "max_raw_uphill_m": 14
+        },
+        "M": {
+          "raw_uphill_edges": 29,
+          "conditional_stage_uphill_edges": 0,
+          "max_raw_uphill_m": 12
+        },
+        "L": {
+          "raw_uphill_edges": 29,
+          "conditional_stage_uphill_edges": 0,
+          "max_raw_uphill_m": 12
+        }
+      }
+    },
+    {
+      "id": "C1-R03",
+      "path_cells": 337,
+      "new_water_path_cells": 0,
+      "variants": {
+        "C": {
+          "raw_uphill_edges": 0,
+          "conditional_stage_uphill_edges": 0,
+          "max_raw_uphill_m": 0
+        },
+        "M": {
+          "raw_uphill_edges": 0,
+          "conditional_stage_uphill_edges": 0,
+          "max_raw_uphill_m": 0
+        },
+        "L": {
+          "raw_uphill_edges": 0,
+          "conditional_stage_uphill_edges": 0,
+          "max_raw_uphill_m": 0
+        }
+      }
+    },
+    {
+      "id": "C1-R04",
+      "path_cells": 148,
+      "new_water_path_cells": 0,
+      "variants": {
+        "C": {
+          "raw_uphill_edges": 3,
+          "conditional_stage_uphill_edges": 3,
+          "max_raw_uphill_m": 1
+        },
+        "M": {
+          "raw_uphill_edges": 0,
+          "conditional_stage_uphill_edges": 0,
+          "max_raw_uphill_m": 0
+        },
+        "L": {
+          "raw_uphill_edges": 0,
+          "conditional_stage_uphill_edges": 0,
+          "max_raw_uphill_m": 0
+        }
+      }
+    },
+    {
+      "id": "C1-R05",
+      "path_cells": 193,
+      "new_water_path_cells": 0,
+      "variants": {
+        "C": {
+          "raw_uphill_edges": 0,
+          "conditional_stage_uphill_edges": 0,
+          "max_raw_uphill_m": 0
+        },
+        "M": {
+          "raw_uphill_edges": 0,
+          "conditional_stage_uphill_edges": 0,
+          "max_raw_uphill_m": 0
+        },
+        "L": {
+          "raw_uphill_edges": 0,
+          "conditional_stage_uphill_edges": 0,
+          "max_raw_uphill_m": 0
+        }
+      }
+    },
+    {
+      "id": "C1-R06",
+      "path_cells": 121,
+      "new_water_path_cells": 0,
+      "variants": {
+        "C": {
+          "raw_uphill_edges": 0,
+          "conditional_stage_uphill_edges": 0,
+          "max_raw_uphill_m": 0
+        },
+        "M": {
+          "raw_uphill_edges": 0,
+          "conditional_stage_uphill_edges": 0,
+          "max_raw_uphill_m": 0
+        },
+        "L": {
+          "raw_uphill_edges": 0,
+          "conditional_stage_uphill_edges": 0,
+          "max_raw_uphill_m": 0
+        }
+      }
+    },
+    {
+      "id": "C2-R01",
+      "path_cells": 189,
+      "new_water_path_cells": 0,
+      "variants": {
+        "C": {
+          "raw_uphill_edges": 4,
+          "conditional_stage_uphill_edges": 0,
+          "max_raw_uphill_m": 1
+        },
+        "M": {
+          "raw_uphill_edges": 4,
+          "conditional_stage_uphill_edges": 0,
+          "max_raw_uphill_m": 1
+        },
+        "L": {
+          "raw_uphill_edges": 4,
+          "conditional_stage_uphill_edges": 0,
+          "max_raw_uphill_m": 1
+        }
+      }
+    },
+    {
+      "id": "C2-R02",
+      "path_cells": 240,
+      "new_water_path_cells": 0,
+      "variants": {
+        "C": {
+          "raw_uphill_edges": 0,
+          "conditional_stage_uphill_edges": 0,
+          "max_raw_uphill_m": 0
+        },
+        "M": {
+          "raw_uphill_edges": 0,
+          "conditional_stage_uphill_edges": 0,
+          "max_raw_uphill_m": 0
+        },
+        "L": {
+          "raw_uphill_edges": 0,
+          "conditional_stage_uphill_edges": 0,
+          "max_raw_uphill_m": 0
+        }
+      }
+    },
+    {
+      "id": "C2-R03",
+      "path_cells": 125,
+      "new_water_path_cells": 0,
+      "variants": {
+        "C": {
+          "raw_uphill_edges": 1,
+          "conditional_stage_uphill_edges": 1,
+          "max_raw_uphill_m": 2
+        },
+        "M": {
+          "raw_uphill_edges": 0,
+          "conditional_stage_uphill_edges": 0,
+          "max_raw_uphill_m": 0
+        },
+        "L": {
+          "raw_uphill_edges": 0,
+          "conditional_stage_uphill_edges": 0,
+          "max_raw_uphill_m": 0
+        }
+      }
+    },
+    {
+      "id": "C2-R04",
+      "path_cells": 39,
+      "new_water_path_cells": 0,
+      "variants": {
+        "C": {
+          "raw_uphill_edges": 0,
+          "conditional_stage_uphill_edges": 0,
+          "max_raw_uphill_m": 0
+        },
+        "M": {
+          "raw_uphill_edges": 0,
+          "conditional_stage_uphill_edges": 0,
+          "max_raw_uphill_m": 0
+        },
+        "L": {
+          "raw_uphill_edges": 0,
+          "conditional_stage_uphill_edges": 0,
+          "max_raw_uphill_m": 0
+        }
+      }
+    },
+    {
+      "id": "C3-R01",
+      "path_cells": 397,
+      "new_water_path_cells": 0,
+      "variants": {
+        "C": {
+          "raw_uphill_edges": 0,
+          "conditional_stage_uphill_edges": 0,
+          "max_raw_uphill_m": 0
+        },
+        "M": {
+          "raw_uphill_edges": 0,
+          "conditional_stage_uphill_edges": 0,
+          "max_raw_uphill_m": 0
+        },
+        "L": {
+          "raw_uphill_edges": 0,
+          "conditional_stage_uphill_edges": 0,
+          "max_raw_uphill_m": 0
+        }
+      }
+    },
+    {
+      "id": "C3-R02",
+      "path_cells": 241,
+      "new_water_path_cells": 0,
+      "variants": {
+        "C": {
+          "raw_uphill_edges": 0,
+          "conditional_stage_uphill_edges": 0,
+          "max_raw_uphill_m": 0
+        },
+        "M": {
+          "raw_uphill_edges": 0,
+          "conditional_stage_uphill_edges": 0,
+          "max_raw_uphill_m": 0
+        },
+        "L": {
+          "raw_uphill_edges": 0,
+          "conditional_stage_uphill_edges": 0,
+          "max_raw_uphill_m": 0
+        }
+      }
+    },
+    {
+      "id": "C3-R03",
+      "path_cells": 238,
+      "new_water_path_cells": 0,
+      "variants": {
+        "C": {
+          "raw_uphill_edges": 0,
+          "conditional_stage_uphill_edges": 0,
+          "max_raw_uphill_m": 0
+        },
+        "M": {
+          "raw_uphill_edges": 0,
+          "conditional_stage_uphill_edges": 0,
+          "max_raw_uphill_m": 0
+        },
+        "L": {
+          "raw_uphill_edges": 0,
+          "conditional_stage_uphill_edges": 0,
+          "max_raw_uphill_m": 0
+        }
+      }
+    },
+    {
+      "id": "C3-R04",
+      "path_cells": 159,
+      "new_water_path_cells": 0,
+      "variants": {
+        "C": {
+          "raw_uphill_edges": 0,
+          "conditional_stage_uphill_edges": 0,
+          "max_raw_uphill_m": 0
+        },
+        "M": {
+          "raw_uphill_edges": 0,
+          "conditional_stage_uphill_edges": 0,
+          "max_raw_uphill_m": 0
+        },
+        "L": {
+          "raw_uphill_edges": 0,
+          "conditional_stage_uphill_edges": 0,
+          "max_raw_uphill_m": 0
+        }
+      }
+    },
+    {
+      "id": "C4-R01",
+      "path_cells": 295,
+      "new_water_path_cells": 0,
+      "variants": {
+        "C": {
+          "raw_uphill_edges": 6,
+          "conditional_stage_uphill_edges": 0,
+          "max_raw_uphill_m": 1
+        },
+        "M": {
+          "raw_uphill_edges": 6,
+          "conditional_stage_uphill_edges": 0,
+          "max_raw_uphill_m": 1
+        },
+        "L": {
+          "raw_uphill_edges": 6,
+          "conditional_stage_uphill_edges": 0,
+          "max_raw_uphill_m": 1
+        }
+      }
+    },
+    {
+      "id": "C4-R02",
+      "path_cells": 247,
+      "new_water_path_cells": 0,
+      "variants": {
+        "C": {
+          "raw_uphill_edges": 24,
+          "conditional_stage_uphill_edges": 0,
+          "max_raw_uphill_m": 5
+        },
+        "M": {
+          "raw_uphill_edges": 24,
+          "conditional_stage_uphill_edges": 0,
+          "max_raw_uphill_m": 5
+        },
+        "L": {
+          "raw_uphill_edges": 24,
+          "conditional_stage_uphill_edges": 0,
+          "max_raw_uphill_m": 5
+        }
+      }
+    },
+    {
+      "id": "C4-R03",
+      "path_cells": 111,
+      "new_water_path_cells": 0,
+      "variants": {
+        "C": {
+          "raw_uphill_edges": 0,
+          "conditional_stage_uphill_edges": 0,
+          "max_raw_uphill_m": 0
+        },
+        "M": {
+          "raw_uphill_edges": 0,
+          "conditional_stage_uphill_edges": 0,
+          "max_raw_uphill_m": 0
+        },
+        "L": {
+          "raw_uphill_edges": 0,
+          "conditional_stage_uphill_edges": 0,
+          "max_raw_uphill_m": 0
+        }
+      }
+    },
+    {
+      "id": "C4-R04",
+      "path_cells": 121,
+      "new_water_path_cells": 0,
+      "variants": {
+        "C": {
+          "raw_uphill_edges": 0,
+          "conditional_stage_uphill_edges": 0,
+          "max_raw_uphill_m": 0
+        },
+        "M": {
+          "raw_uphill_edges": 0,
+          "conditional_stage_uphill_edges": 0,
+          "max_raw_uphill_m": 0
+        },
+        "L": {
+          "raw_uphill_edges": 0,
+          "conditional_stage_uphill_edges": 0,
+          "max_raw_uphill_m": 0
+        }
+      }
+    },
+    {
+      "id": "C5-R01",
+      "path_cells": 385,
+      "new_water_path_cells": 0,
+      "variants": {
+        "C": {
+          "raw_uphill_edges": 0,
+          "conditional_stage_uphill_edges": 0,
+          "max_raw_uphill_m": 0
+        },
+        "M": {
+          "raw_uphill_edges": 0,
+          "conditional_stage_uphill_edges": 0,
+          "max_raw_uphill_m": 0
+        },
+        "L": {
+          "raw_uphill_edges": 0,
+          "conditional_stage_uphill_edges": 0,
+          "max_raw_uphill_m": 0
+        }
+      }
+    },
+    {
+      "id": "C5-R02",
+      "path_cells": 342,
+      "new_water_path_cells": 0,
+      "variants": {
+        "C": {
+          "raw_uphill_edges": 72,
+          "conditional_stage_uphill_edges": 0,
+          "max_raw_uphill_m": 3
+        },
+        "M": {
+          "raw_uphill_edges": 72,
+          "conditional_stage_uphill_edges": 0,
+          "max_raw_uphill_m": 3
+        },
+        "L": {
+          "raw_uphill_edges": 72,
+          "conditional_stage_uphill_edges": 0,
+          "max_raw_uphill_m": 3
+        }
+      }
+    },
+    {
+      "id": "C5-R03",
+      "path_cells": 273,
+      "new_water_path_cells": 0,
+      "variants": {
+        "C": {
+          "raw_uphill_edges": 0,
+          "conditional_stage_uphill_edges": 0,
+          "max_raw_uphill_m": 0
+        },
+        "M": {
+          "raw_uphill_edges": 0,
+          "conditional_stage_uphill_edges": 0,
+          "max_raw_uphill_m": 0
+        },
+        "L": {
+          "raw_uphill_edges": 0,
+          "conditional_stage_uphill_edges": 0,
+          "max_raw_uphill_m": 0
+        }
+      }
+    },
+    {
+      "id": "C5-R04",
+      "path_cells": 49,
+      "new_water_path_cells": 0,
+      "variants": {
+        "C": {
+          "raw_uphill_edges": 0,
+          "conditional_stage_uphill_edges": 0,
+          "max_raw_uphill_m": 0
+        },
+        "M": {
+          "raw_uphill_edges": 0,
+          "conditional_stage_uphill_edges": 0,
+          "max_raw_uphill_m": 0
+        },
+        "L": {
+          "raw_uphill_edges": 0,
+          "conditional_stage_uphill_edges": 0,
+          "max_raw_uphill_m": 0
+        }
+      }
+    },
+    {
+      "id": "C6-R01",
+      "path_cells": 270,
+      "new_water_path_cells": 0,
+      "variants": {
+        "C": {
+          "raw_uphill_edges": 11,
+          "conditional_stage_uphill_edges": 1,
+          "max_raw_uphill_m": 1
+        },
+        "M": {
+          "raw_uphill_edges": 10,
+          "conditional_stage_uphill_edges": 0,
+          "max_raw_uphill_m": 1
+        },
+        "L": {
+          "raw_uphill_edges": 10,
+          "conditional_stage_uphill_edges": 0,
+          "max_raw_uphill_m": 1
+        }
+      }
+    },
+    {
+      "id": "C6-R02",
+      "path_cells": 125,
+      "new_water_path_cells": 0,
+      "variants": {
+        "C": {
+          "raw_uphill_edges": 0,
+          "conditional_stage_uphill_edges": 0,
+          "max_raw_uphill_m": 0
+        },
+        "M": {
+          "raw_uphill_edges": 0,
+          "conditional_stage_uphill_edges": 0,
+          "max_raw_uphill_m": 0
+        },
+        "L": {
+          "raw_uphill_edges": 0,
+          "conditional_stage_uphill_edges": 0,
+          "max_raw_uphill_m": 0
+        }
+      }
+    },
+    {
+      "id": "C6-R03",
+      "path_cells": 123,
+      "new_water_path_cells": 0,
+      "variants": {
+        "C": {
+          "raw_uphill_edges": 0,
+          "conditional_stage_uphill_edges": 0,
+          "max_raw_uphill_m": 0
+        },
+        "M": {
+          "raw_uphill_edges": 0,
+          "conditional_stage_uphill_edges": 0,
+          "max_raw_uphill_m": 0
+        },
+        "L": {
+          "raw_uphill_edges": 0,
+          "conditional_stage_uphill_edges": 0,
+          "max_raw_uphill_m": 0
+        }
+      }
+    },
+    {
+      "id": "C6-R04",
+      "path_cells": 56,
+      "new_water_path_cells": 0,
+      "variants": {
+        "C": {
+          "raw_uphill_edges": 2,
+          "conditional_stage_uphill_edges": 2,
+          "max_raw_uphill_m": 1
+        },
+        "M": {
+          "raw_uphill_edges": 0,
+          "conditional_stage_uphill_edges": 0,
+          "max_raw_uphill_m": 0
+        },
+        "L": {
+          "raw_uphill_edges": 0,
+          "conditional_stage_uphill_edges": 0,
+          "max_raw_uphill_m": 0
+        }
+      }
+    },
+    {
+      "id": "C6-R05",
+      "path_cells": 102,
+      "new_water_path_cells": 0,
+      "variants": {
+        "C": {
+          "raw_uphill_edges": 0,
+          "conditional_stage_uphill_edges": 0,
+          "max_raw_uphill_m": 0
+        },
+        "M": {
+          "raw_uphill_edges": 0,
+          "conditional_stage_uphill_edges": 0,
+          "max_raw_uphill_m": 0
+        },
+        "L": {
+          "raw_uphill_edges": 0,
+          "conditional_stage_uphill_edges": 0,
+          "max_raw_uphill_m": 0
+        }
+      }
+    },
+    {
+      "id": "lake-inlet-4500002",
+      "path_cells": 163,
+      "new_water_path_cells": 0,
+      "variants": {
+        "C": {
+          "raw_uphill_edges": 0,
+          "conditional_stage_uphill_edges": 0,
+          "max_raw_uphill_m": 0
+        },
+        "M": {
+          "raw_uphill_edges": 0,
+          "conditional_stage_uphill_edges": 0,
+          "max_raw_uphill_m": 0
+        },
+        "L": {
+          "raw_uphill_edges": 0,
+          "conditional_stage_uphill_edges": 0,
+          "max_raw_uphill_m": 0
+        }
+      }
+    },
+    {
+      "id": "lake-inlet-4500004",
+      "path_cells": 31,
+      "new_water_path_cells": 0,
+      "variants": {
+        "C": {
+          "raw_uphill_edges": 0,
+          "conditional_stage_uphill_edges": 0,
+          "max_raw_uphill_m": 0
+        },
+        "M": {
+          "raw_uphill_edges": 0,
+          "conditional_stage_uphill_edges": 0,
+          "max_raw_uphill_m": 0
+        },
+        "L": {
+          "raw_uphill_edges": 0,
+          "conditional_stage_uphill_edges": 0,
+          "max_raw_uphill_m": 0
+        }
+      }
+    },
+    {
+      "id": "lake-inlet-4500009",
+      "path_cells": 74,
+      "new_water_path_cells": 0,
+      "variants": {
+        "C": {
+          "raw_uphill_edges": 0,
+          "conditional_stage_uphill_edges": 0,
+          "max_raw_uphill_m": 0
+        },
+        "M": {
+          "raw_uphill_edges": 0,
+          "conditional_stage_uphill_edges": 0,
+          "max_raw_uphill_m": 0
+        },
+        "L": {
+          "raw_uphill_edges": 0,
+          "conditional_stage_uphill_edges": 0,
+          "max_raw_uphill_m": 0
+        }
+      }
+    },
+    {
+      "id": "lake-inlet-4500020",
+      "path_cells": 30,
+      "new_water_path_cells": 0,
+      "variants": {
+        "C": {
+          "raw_uphill_edges": 0,
+          "conditional_stage_uphill_edges": 0,
+          "max_raw_uphill_m": 0
+        },
+        "M": {
+          "raw_uphill_edges": 0,
+          "conditional_stage_uphill_edges": 0,
+          "max_raw_uphill_m": 0
+        },
+        "L": {
+          "raw_uphill_edges": 0,
+          "conditional_stage_uphill_edges": 0,
+          "max_raw_uphill_m": 0
+        }
+      }
+    },
+    {
+      "id": "lake-inlet-4500011",
+      "path_cells": 50,
+      "new_water_path_cells": 0,
+      "variants": {
+        "C": {
+          "raw_uphill_edges": 0,
+          "conditional_stage_uphill_edges": 0,
+          "max_raw_uphill_m": 0
+        },
+        "M": {
+          "raw_uphill_edges": 0,
+          "conditional_stage_uphill_edges": 0,
+          "max_raw_uphill_m": 0
+        },
+        "L": {
+          "raw_uphill_edges": 0,
+          "conditional_stage_uphill_edges": 0,
+          "max_raw_uphill_m": 0
+        }
+      }
+    },
+    {
+      "id": "lake-inlet-4500007",
+      "path_cells": 49,
+      "new_water_path_cells": 0,
+      "variants": {
+        "C": {
+          "raw_uphill_edges": 0,
+          "conditional_stage_uphill_edges": 0,
+          "max_raw_uphill_m": 0
+        },
+        "M": {
+          "raw_uphill_edges": 0,
+          "conditional_stage_uphill_edges": 0,
+          "max_raw_uphill_m": 0
+        },
+        "L": {
+          "raw_uphill_edges": 0,
+          "conditional_stage_uphill_edges": 0,
+          "max_raw_uphill_m": 0
+        }
+      }
+    },
+    {
+      "id": "lake-inlet-4500014",
+      "path_cells": 7,
+      "new_water_path_cells": 4,
+      "variants": {
+        "C": {
+          "raw_uphill_edges": 0,
+          "conditional_stage_uphill_edges": 0,
+          "max_raw_uphill_m": 0
+        },
+        "M": {
+          "raw_uphill_edges": 0,
+          "conditional_stage_uphill_edges": 0,
+          "max_raw_uphill_m": 0
+        },
+        "L": {
+          "raw_uphill_edges": 0,
+          "conditional_stage_uphill_edges": 0,
+          "max_raw_uphill_m": 0
+        }
+      }
+    },
+    {
+      "id": "lake-inlet-4500001",
+      "path_cells": 435,
+      "new_water_path_cells": 0,
+      "variants": {
+        "C": {
+          "raw_uphill_edges": 41,
+          "conditional_stage_uphill_edges": 3,
+          "max_raw_uphill_m": 1
+        },
+        "M": {
+          "raw_uphill_edges": 38,
+          "conditional_stage_uphill_edges": 0,
+          "max_raw_uphill_m": 1
+        },
+        "L": {
+          "raw_uphill_edges": 38,
+          "conditional_stage_uphill_edges": 0,
+          "max_raw_uphill_m": 1
+        }
+      }
+    },
+    {
+      "id": "lake-inlet-4500010",
+      "path_cells": 71,
+      "new_water_path_cells": 0,
+      "variants": {
+        "C": {
+          "raw_uphill_edges": 1,
+          "conditional_stage_uphill_edges": 1,
+          "max_raw_uphill_m": 2
+        },
+        "M": {
+          "raw_uphill_edges": 0,
+          "conditional_stage_uphill_edges": 0,
+          "max_raw_uphill_m": 0
+        },
+        "L": {
+          "raw_uphill_edges": 0,
+          "conditional_stage_uphill_edges": 0,
+          "max_raw_uphill_m": 0
+        }
+      }
+    },
+    {
+      "id": "lake-inlet-4500016",
+      "path_cells": 17,
+      "new_water_path_cells": 0,
+      "variants": {
+        "C": {
+          "raw_uphill_edges": 0,
+          "conditional_stage_uphill_edges": 0,
+          "max_raw_uphill_m": 0
+        },
+        "M": {
+          "raw_uphill_edges": 0,
+          "conditional_stage_uphill_edges": 0,
+          "max_raw_uphill_m": 0
+        },
+        "L": {
+          "raw_uphill_edges": 0,
+          "conditional_stage_uphill_edges": 0,
+          "max_raw_uphill_m": 0
+        }
+      }
+    },
+    {
+      "id": "lake-inlet-4500017",
+      "path_cells": 27,
+      "new_water_path_cells": 0,
+      "variants": {
+        "C": {
+          "raw_uphill_edges": 0,
+          "conditional_stage_uphill_edges": 0,
+          "max_raw_uphill_m": 0
+        },
+        "M": {
+          "raw_uphill_edges": 0,
+          "conditional_stage_uphill_edges": 0,
+          "max_raw_uphill_m": 0
+        },
+        "L": {
+          "raw_uphill_edges": 0,
+          "conditional_stage_uphill_edges": 0,
+          "max_raw_uphill_m": 0
+        }
+      }
+    },
+    {
+      "id": "lake-inlet-4500003",
+      "path_cells": 6,
+      "new_water_path_cells": 0,
+      "variants": {
+        "C": {
+          "raw_uphill_edges": 0,
+          "conditional_stage_uphill_edges": 0,
+          "max_raw_uphill_m": 0
+        },
+        "M": {
+          "raw_uphill_edges": 0,
+          "conditional_stage_uphill_edges": 0,
+          "max_raw_uphill_m": 0
+        },
+        "L": {
+          "raw_uphill_edges": 0,
+          "conditional_stage_uphill_edges": 0,
+          "max_raw_uphill_m": 0
+        }
+      }
+    },
+    {
+      "id": "lake-inlet-4500005",
+      "path_cells": 4,
+      "new_water_path_cells": 0,
+      "variants": {
+        "C": {
+          "raw_uphill_edges": 0,
+          "conditional_stage_uphill_edges": 0,
+          "max_raw_uphill_m": 0
+        },
+        "M": {
+          "raw_uphill_edges": 0,
+          "conditional_stage_uphill_edges": 0,
+          "max_raw_uphill_m": 0
+        },
+        "L": {
+          "raw_uphill_edges": 0,
+          "conditional_stage_uphill_edges": 0,
+          "max_raw_uphill_m": 0
+        }
+      }
+    },
+    {
+      "id": "lake-inlet-4500006",
+      "path_cells": 42,
+      "new_water_path_cells": 0,
+      "variants": {
+        "C": {
+          "raw_uphill_edges": 0,
+          "conditional_stage_uphill_edges": 0,
+          "max_raw_uphill_m": 0
+        },
+        "M": {
+          "raw_uphill_edges": 0,
+          "conditional_stage_uphill_edges": 0,
+          "max_raw_uphill_m": 0
+        },
+        "L": {
+          "raw_uphill_edges": 0,
+          "conditional_stage_uphill_edges": 0,
+          "max_raw_uphill_m": 0
+        }
+      }
+    },
+    {
+      "id": "lake-inlet-4500008",
+      "path_cells": 14,
+      "new_water_path_cells": 0,
+      "variants": {
+        "C": {
+          "raw_uphill_edges": 0,
+          "conditional_stage_uphill_edges": 0,
+          "max_raw_uphill_m": 0
+        },
+        "M": {
+          "raw_uphill_edges": 0,
+          "conditional_stage_uphill_edges": 0,
+          "max_raw_uphill_m": 0
+        },
+        "L": {
+          "raw_uphill_edges": 0,
+          "conditional_stage_uphill_edges": 0,
+          "max_raw_uphill_m": 0
+        }
+      }
+    },
+    {
+      "id": "lake-inlet-4500012",
+      "path_cells": 6,
+      "new_water_path_cells": 0,
+      "variants": {
+        "C": {
+          "raw_uphill_edges": 0,
+          "conditional_stage_uphill_edges": 0,
+          "max_raw_uphill_m": 0
+        },
+        "M": {
+          "raw_uphill_edges": 0,
+          "conditional_stage_uphill_edges": 0,
+          "max_raw_uphill_m": 0
+        },
+        "L": {
+          "raw_uphill_edges": 0,
+          "conditional_stage_uphill_edges": 0,
+          "max_raw_uphill_m": 0
+        }
+      }
+    },
+    {
+      "id": "lake-inlet-4500013",
+      "path_cells": 14,
+      "new_water_path_cells": 3,
+      "variants": {
+        "C": {
+          "raw_uphill_edges": 0,
+          "conditional_stage_uphill_edges": 0,
+          "max_raw_uphill_m": 0
+        },
+        "M": {
+          "raw_uphill_edges": 0,
+          "conditional_stage_uphill_edges": 0,
+          "max_raw_uphill_m": 0
+        },
+        "L": {
+          "raw_uphill_edges": 0,
+          "conditional_stage_uphill_edges": 0,
+          "max_raw_uphill_m": 0
+        }
+      }
+    },
+    {
+      "id": "lake-inlet-4500015",
+      "path_cells": 3,
+      "new_water_path_cells": 0,
+      "variants": {
+        "C": {
+          "raw_uphill_edges": 0,
+          "conditional_stage_uphill_edges": 0,
+          "max_raw_uphill_m": 0
+        },
+        "M": {
+          "raw_uphill_edges": 0,
+          "conditional_stage_uphill_edges": 0,
+          "max_raw_uphill_m": 0
+        },
+        "L": {
+          "raw_uphill_edges": 0,
+          "conditional_stage_uphill_edges": 0,
+          "max_raw_uphill_m": 0
+        }
+      }
+    },
+    {
+      "id": "lake-inlet-4500018",
+      "path_cells": 2,
+      "new_water_path_cells": 0,
+      "variants": {
+        "C": {
+          "raw_uphill_edges": 0,
+          "conditional_stage_uphill_edges": 0,
+          "max_raw_uphill_m": 0
+        },
+        "M": {
+          "raw_uphill_edges": 0,
+          "conditional_stage_uphill_edges": 0,
+          "max_raw_uphill_m": 0
+        },
+        "L": {
+          "raw_uphill_edges": 0,
+          "conditional_stage_uphill_edges": 0,
+          "max_raw_uphill_m": 0
+        }
+      }
+    },
+    {
+      "id": "lake-inlet-4500019",
+      "path_cells": 30,
+      "new_water_path_cells": 0,
+      "variants": {
+        "C": {
+          "raw_uphill_edges": 0,
+          "conditional_stage_uphill_edges": 0,
+          "max_raw_uphill_m": 0
+        },
+        "M": {
+          "raw_uphill_edges": 0,
+          "conditional_stage_uphill_edges": 0,
+          "max_raw_uphill_m": 0
+        },
+        "L": {
+          "raw_uphill_edges": 0,
+          "conditional_stage_uphill_edges": 0,
+          "max_raw_uphill_m": 0
+        }
+      }
+    }
+  ],
+  "profile_raw_uphill_totals": {
+    "C": 241,
+    "M": 227,
+    "L": 227
+  },
+  "profile_conditional_uphill_totals": {
+    "C": 14,
+    "M": 0,
+    "L": 0
+  }
+}

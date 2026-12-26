@@ -1,0 +1,1248 @@
+{
+  "status": "W61 analogous selected bed-known L diagnostic depression model only; max 160 repeated model cycles, no actual bed calibration, existing real water bodies unknown; 2 isolated water cells excluded bed sentinel. Not combined with W59 potential runoff to claim actual routed supply.",
+  "source_climate_sha256": "6457524096a189e78ea503d9dd65500eca423f006d12a47140f326f5598a2a5a",
+  "source_water_sha256": "66c12e79019f51cca224f39fd6826d7dd658d6b968c7c460db9c78b085e648ac",
+  "source_routing_prefix": "L",
+  "sites": [
+    {
+      "id": "L-1288547",
+      "min_cell": 1288547,
+      "low_cell": 1372542,
+      "land_cells": 947,
+      "catchment_cells_first_storage": 8548,
+      "capacity_km3_to_diagnostic_spill": 12.326387842209952,
+      "spill_m": 162.0,
+      "target": "terminal-1099563",
+      "screen_classes": [
+        "persistent water"
+      ],
+      "all_runs_site_stable": false,
+      "actual_lake_class": null
+    },
+    {
+      "id": "G04-L01",
+      "min_cell": 1762688,
+      "low_cell": 1798690,
+      "land_cells": 144,
+      "catchment_cells_first_storage": 491,
+      "capacity_km3_to_diagnostic_spill": 27.104963283471935,
+      "spill_m": 1505.0,
+      "target": "terminal-1648728",
+      "screen_classes": [
+        "persistent water"
+      ],
+      "all_runs_site_stable": true,
+      "actual_lake_class": null
+    },
+    {
+      "id": "G04-L02",
+      "min_cell": 2560672,
+      "low_cell": 2596674,
+      "land_cells": 139,
+      "catchment_cells_first_storage": 299,
+      "capacity_km3_to_diagnostic_spill": 22.667463660276354,
+      "spill_m": 1281.0,
+      "target": "terminal-2458743",
+      "screen_classes": [
+        "persistent water"
+      ],
+      "all_runs_site_stable": true,
+      "actual_lake_class": null
+    }
+  ],
+  "excluded_ambiguous_exit": [
+    {
+      "id": "L-180595",
+      "destinations": [
+        "8",
+        "terminal-96602"
+      ],
+      "reason": "multiple/recursive exit destinations; no arbitrary overflow allocation"
+    },
+    {
+      "id": "L-223721",
+      "destinations": [
+        "10",
+        "terminal-172644"
+      ],
+      "reason": "multiple/recursive exit destinations; no arbitrary overflow allocation"
+    },
+    {
+      "id": "L-395467",
+      "destinations": [
+        "18",
+        "terminal-803546"
+      ],
+      "reason": "multiple/recursive exit destinations; no arbitrary overflow allocation"
+    },
+    {
+      "id": "L-398144",
+      "destinations": [
+        "19",
+        "terminal-364980"
+      ],
+      "reason": "multiple/recursive exit destinations; no arbitrary overflow allocation"
+    },
+    {
+      "id": "L-744682",
+      "destinations": [
+        "39",
+        "terminal-1191714"
+      ],
+      "reason": "multiple/recursive exit destinations; no arbitrary overflow allocation"
+    },
+    {
+      "id": "L-905302",
+      "destinations": [
+        "18",
+        "57"
+      ],
+      "reason": "multiple/recursive exit destinations; no arbitrary overflow allocation"
+    },
+    {
+      "id": "L-2904952",
+      "destinations": [
+        "158",
+        "terminal-3532046"
+      ],
+      "reason": "multiple/recursive exit destinations; no arbitrary overflow allocation"
+    }
+  ],
+  "runs": [
+    {
+      "scenario": "lower_loss",
+      "initial_full": false,
+      "cycles": 160,
+      "stable": false,
+      "max_residual_km3": 7.815970093361102e-14,
+      "results": {
+        "L-1288547": {
+          "min_depth_m": 4.948067213183066,
+          "max_depth_m": 5.3798721499997555,
+          "screen_class_only": "persistent water",
+          "cycle_change_fraction": 0.00015663314037464994,
+          "seasonal": [
+            {
+              "external": 0.04340252103288472,
+              "upstream": 0.0,
+              "dry_runoff": 3.8412503904203416e-05,
+              "rain": 0.22938455170136127,
+              "evap": 1.4672966044783435,
+              "seep": 0.0,
+              "overflow": 0.0,
+              "min_v": 8.027543584090125,
+              "max_v": 9.22201470333032,
+              "start_volume": 9.22201470333032,
+              "end_volume": 8.027543584090125
+            },
+            {
+              "external": 2.4199719440117744,
+              "upstream": 0.0,
+              "dry_runoff": 0.0010933845459995056,
+              "rain": 0.7541025440513959,
+              "evap": 2.005226230908768,
+              "seep": 0.0,
+              "overflow": 0.0,
+              "min_v": 8.027543584090125,
+              "max_v": 9.197485225790548,
+              "start_volume": 8.027543584090125,
+              "end_volume": 9.197485225790548
+            },
+            {
+              "external": 1.682065959171284,
+              "upstream": 0.0,
+              "dry_runoff": 0.0,
+              "rain": 0.7256263268310694,
+              "evap": 1.8411994968903358,
+              "seep": 0.0,
+              "overflow": 0.0,
+              "min_v": 9.197485225790548,
+              "max_v": 9.763978014902559,
+              "start_volume": 9.197485225790548,
+              "end_volume": 9.763978014902559
+            },
+            {
+              "external": 0.4077138995086471,
+              "upstream": 0.0,
+              "dry_runoff": 0.0,
+              "rain": 0.0999757696769044,
+              "evap": 1.0477222599205995,
+              "seep": 0.0,
+              "overflow": 0.0,
+              "min_v": 9.223945424167521,
+              "max_v": 9.763978014902559,
+              "start_volume": 9.763978014902559,
+              "end_volume": 9.223945424167521
+            }
+          ]
+        },
+        "G04-L01": {
+          "min_depth_m": 82.0,
+          "max_depth_m": 82.0,
+          "screen_class_only": "persistent water",
+          "cycle_change_fraction": 0.0,
+          "seasonal": [
+            {
+              "external": 0.41618783974055323,
+              "upstream": 0.0,
+              "dry_runoff": 0.0,
+              "rain": 0.28838048217612583,
+              "evap": 0.20714789612373632,
+              "seep": 0.0,
+              "overflow": 0.49742042579295287,
+              "min_v": 27.104963283471935,
+              "max_v": 27.104963283471935,
+              "start_volume": 27.104963283471935,
+              "end_volume": 27.104963283471935
+            },
+            {
+              "external": 0.15227365179272853,
+              "upstream": 0.0,
+              "dry_runoff": 0.0,
+              "rain": 0.15543389616863046,
+              "evap": 0.2441092603162279,
+              "seep": 0.0,
+              "overflow": 0.06359828764517772,
+              "min_v": 27.104963283471935,
+              "max_v": 27.104963283471935,
+              "start_volume": 27.104963283471935,
+              "end_volume": 27.104963283471935
+            },
+            {
+              "external": 0.6880501862938623,
+              "upstream": 0.0,
+              "dry_runoff": 0.0,
+              "rain": 0.41804803880833136,
+              "evap": 0.23083424127287624,
+              "seep": 0.0,
+              "overflow": 0.875263983829285,
+              "min_v": 27.104963283471935,
+              "max_v": 27.104963283471935,
+              "start_volume": 27.104963283471935,
+              "end_volume": 27.104963283471935
+            },
+            {
+              "external": 0.2045454566977927,
+              "upstream": 0.0,
+              "dry_runoff": 0.0,
+              "rain": 0.14757498885008474,
+              "evap": 0.16254183238301165,
+              "seep": 0.0,
+              "overflow": 0.18957861316485491,
+              "min_v": 27.104963283471935,
+              "max_v": 27.104963283471935,
+              "start_volume": 27.104963283471935,
+              "end_volume": 27.104963283471935
+            }
+          ]
+        },
+        "G04-L02": {
+          "min_depth_m": 54.65795220979908,
+          "max_depth_m": 55.0,
+          "screen_class_only": "persistent water",
+          "cycle_change_fraction": 0.0,
+          "seasonal": [
+            {
+              "external": 0.17949252139990046,
+              "upstream": 0.0,
+              "dry_runoff": 0.0,
+              "rain": 0.29381854720588285,
+              "evap": 0.24117084263273145,
+              "seep": 0.0,
+              "overflow": 0.2321402259730263,
+              "min_v": 22.667463660276354,
+              "max_v": 22.667463660276354,
+              "start_volume": 22.667463660276354,
+              "end_volume": 22.667463660276354
+            },
+            {
+              "external": 0.028940175875430633,
+              "upstream": 0.0,
+              "dry_runoff": 0.0,
+              "rain": 0.053450624759159016,
+              "evap": 0.1815257673480347,
+              "seep": 0.0,
+              "overflow": 0.0,
+              "min_v": 22.56832869356292,
+              "max_v": 22.667463660276354,
+              "start_volume": 22.667463660276354,
+              "end_volume": 22.56832869356292
+            },
+            {
+              "external": 0.006870503566868062,
+              "upstream": 0.0,
+              "dry_runoff": 0.0,
+              "rain": 0.10660116701024973,
+              "evap": 0.22178934366539757,
+              "seep": 0.0,
+              "overflow": 0.0,
+              "min_v": 22.460011020474653,
+              "max_v": 22.56832869356292,
+              "start_volume": 22.56832869356292,
+              "end_volume": 22.460011020474653
+            },
+            {
+              "external": 0.738272850345692,
+              "upstream": 0.0,
+              "dry_runoff": 0.0,
+              "rain": 1.0614921989451545,
+              "evap": 0.2482659148778402,
+              "seep": 0.0,
+              "overflow": 1.3440464946113195,
+              "min_v": 22.460011020474653,
+              "max_v": 22.667463660276354,
+              "start_volume": 22.460011020474653,
+              "end_volume": 22.667463660276354
+            }
+          ]
+        }
+      }
+    },
+    {
+      "scenario": "lower_loss",
+      "initial_full": true,
+      "cycles": 160,
+      "stable": false,
+      "max_residual_km3": 8.526512829121202e-14,
+      "results": {
+        "L-1288547": {
+          "min_depth_m": 4.949281714605121,
+          "max_depth_m": 5.3808160497322035,
+          "screen_class_only": "persistent water",
+          "cycle_change_fraction": 0.00015663314037464994,
+          "seasonal": [
+            {
+              "external": 0.04340252103288472,
+              "upstream": 0.0,
+              "dry_runoff": 3.8412503904203416e-05,
+              "rain": 0.22938455170136127,
+              "evap": 1.4672966044783435,
+              "seep": 0.0,
+              "overflow": 0.0,
+              "min_v": 8.031443841029741,
+              "max_v": 9.225914960269936,
+              "start_volume": 9.225914960269936,
+              "end_volume": 8.031443841029741
+            },
+            {
+              "external": 2.4199719440117744,
+              "upstream": 0.0,
+              "dry_runoff": 0.0010933845459995056,
+              "rain": 0.7541025440513959,
+              "evap": 2.005226230908768,
+              "seep": 0.0,
+              "overflow": 0.0,
+              "min_v": 8.031443841029741,
+              "max_v": 9.201385482730164,
+              "start_volume": 8.031443841029741,
+              "end_volume": 9.201385482730164
+            },
+            {
+              "external": 1.682065959171284,
+              "upstream": 0.0,
+              "dry_runoff": 0.0,
+              "rain": 0.7256263268310694,
+              "evap": 1.8411994968903358,
+              "seep": 0.0,
+              "overflow": 0.0,
+              "min_v": 9.201385482730164,
+              "max_v": 9.767878271842175,
+              "start_volume": 9.201385482730164,
+              "end_volume": 9.767878271842175
+            },
+            {
+              "external": 0.4077138995086471,
+              "upstream": 0.0,
+              "dry_runoff": 0.0,
+              "rain": 0.0999757696769044,
+              "evap": 1.0477222599205995,
+              "seep": 0.0,
+              "overflow": 0.0,
+              "min_v": 9.227845681107137,
+              "max_v": 9.767878271842175,
+              "start_volume": 9.767878271842175,
+              "end_volume": 9.227845681107137
+            }
+          ]
+        },
+        "G04-L01": {
+          "min_depth_m": 82.0,
+          "max_depth_m": 82.0,
+          "screen_class_only": "persistent water",
+          "cycle_change_fraction": 0.0,
+          "seasonal": [
+            {
+              "external": 0.41618783974055323,
+              "upstream": 0.0,
+              "dry_runoff": 0.0,
+              "rain": 0.28838048217612583,
+              "evap": 0.20714789612373632,
+              "seep": 0.0,
+              "overflow": 0.49742042579295287,
+              "min_v": 27.104963283471935,
+              "max_v": 27.104963283471935,
+              "start_volume": 27.104963283471935,
+              "end_volume": 27.104963283471935
+            },
+            {
+              "external": 0.15227365179272853,
+              "upstream": 0.0,
+              "dry_runoff": 0.0,
+              "rain": 0.15543389616863046,
+              "evap": 0.2441092603162279,
+              "seep": 0.0,
+              "overflow": 0.06359828764517772,
+              "min_v": 27.104963283471935,
+              "max_v": 27.104963283471935,
+              "start_volume": 27.104963283471935,
+              "end_volume": 27.104963283471935
+            },
+            {
+              "external": 0.6880501862938623,
+              "upstream": 0.0,
+              "dry_runoff": 0.0,
+              "rain": 0.41804803880833136,
+              "evap": 0.23083424127287624,
+              "seep": 0.0,
+              "overflow": 0.875263983829285,
+              "min_v": 27.104963283471935,
+              "max_v": 27.104963283471935,
+              "start_volume": 27.104963283471935,
+              "end_volume": 27.104963283471935
+            },
+            {
+              "external": 0.2045454566977927,
+              "upstream": 0.0,
+              "dry_runoff": 0.0,
+              "rain": 0.14757498885008474,
+              "evap": 0.16254183238301165,
+              "seep": 0.0,
+              "overflow": 0.18957861316485491,
+              "min_v": 27.104963283471935,
+              "max_v": 27.104963283471935,
+              "start_volume": 27.104963283471935,
+              "end_volume": 27.104963283471935
+            }
+          ]
+        },
+        "G04-L02": {
+          "min_depth_m": 54.65795220979908,
+          "max_depth_m": 55.0,
+          "screen_class_only": "persistent water",
+          "cycle_change_fraction": 0.0,
+          "seasonal": [
+            {
+              "external": 0.17949252139990046,
+              "upstream": 0.0,
+              "dry_runoff": 0.0,
+              "rain": 0.29381854720588285,
+              "evap": 0.24117084263273145,
+              "seep": 0.0,
+              "overflow": 0.2321402259730263,
+              "min_v": 22.667463660276354,
+              "max_v": 22.667463660276354,
+              "start_volume": 22.667463660276354,
+              "end_volume": 22.667463660276354
+            },
+            {
+              "external": 0.028940175875430633,
+              "upstream": 0.0,
+              "dry_runoff": 0.0,
+              "rain": 0.053450624759159016,
+              "evap": 0.1815257673480347,
+              "seep": 0.0,
+              "overflow": 0.0,
+              "min_v": 22.56832869356292,
+              "max_v": 22.667463660276354,
+              "start_volume": 22.667463660276354,
+              "end_volume": 22.56832869356292
+            },
+            {
+              "external": 0.006870503566868062,
+              "upstream": 0.0,
+              "dry_runoff": 0.0,
+              "rain": 0.10660116701024973,
+              "evap": 0.22178934366539757,
+              "seep": 0.0,
+              "overflow": 0.0,
+              "min_v": 22.460011020474653,
+              "max_v": 22.56832869356292,
+              "start_volume": 22.56832869356292,
+              "end_volume": 22.460011020474653
+            },
+            {
+              "external": 0.738272850345692,
+              "upstream": 0.0,
+              "dry_runoff": 0.0,
+              "rain": 1.0614921989451545,
+              "evap": 0.2482659148778402,
+              "seep": 0.0,
+              "overflow": 1.3440464946113195,
+              "min_v": 22.460011020474653,
+              "max_v": 22.667463660276354,
+              "start_volume": 22.460011020474653,
+              "end_volume": 22.667463660276354
+            }
+          ]
+        }
+      }
+    },
+    {
+      "scenario": "reference",
+      "initial_full": false,
+      "cycles": 160,
+      "stable": false,
+      "max_residual_km3": 9.947598300641403e-14,
+      "results": {
+        "L-1288547": {
+          "min_depth_m": 3.463512388731317,
+          "max_depth_m": 4.082088990600369,
+          "screen_class_only": "persistent water",
+          "cycle_change_fraction": 0.0010571605495125742,
+          "seasonal": [
+            {
+              "external": 0.04340252103288472,
+              "upstream": 0.0,
+              "dry_runoff": 0.0004349204491562399,
+              "rain": 0.13127751327356177,
+              "evap": 1.1655223598127964,
+              "seep": 0.04721115626644661,
+              "overflow": 0.0,
+              "min_v": 3.716504991912903,
+              "max_v": 4.754123553236538,
+              "start_volume": 4.754123553236538,
+              "end_volume": 3.716504991912903
+            },
+            {
+              "external": 2.4199719440117744,
+              "upstream": 0.0,
+              "dry_runoff": 0.01149269897174137,
+              "rain": 0.42709067896326997,
+              "evap": 1.5862948505525913,
+              "seep": 0.04721115626644661,
+              "overflow": 0.0,
+              "min_v": 3.716504991912903,
+              "max_v": 4.941554307040646,
+              "start_volume": 3.716504991912903,
+              "end_volume": 4.941554307040646
+            },
+            {
+              "external": 1.682065959171284,
+              "upstream": 0.0,
+              "dry_runoff": 0.016762997962420628,
+              "rain": 0.5382163934532901,
+              "evap": 1.8692535442545346,
+              "seep": 0.06281003645614591,
+              "overflow": 0.0,
+              "min_v": 4.941554307040646,
+              "max_v": 5.246536076916958,
+              "start_volume": 4.941554307040646,
+              "end_volume": 5.246536076916958
+            },
+            {
+              "external": 0.4077138995086471,
+              "upstream": 0.0,
+              "dry_runoff": 0.0011766690890786797,
+              "rain": 0.06266246778566563,
+              "evap": 0.9226949746559162,
+              "seep": 0.05430155635267357,
+              "overflow": 0.0,
+              "min_v": 4.7410925822917624,
+              "max_v": 5.246536076916958,
+              "start_volume": 5.246536076916958,
+              "end_volume": 4.7410925822917624
+            }
+          ]
+        },
+        "G04-L01": {
+          "min_depth_m": 81.95171583372962,
+          "max_depth_m": 82.0,
+          "screen_class_only": "persistent water",
+          "cycle_change_fraction": 0.0,
+          "seasonal": [
+            {
+              "external": 0.41618783974055323,
+              "upstream": 0.0,
+              "dry_runoff": 0.0,
+              "rain": 0.28838048217612583,
+              "evap": 0.2761971948316485,
+              "seep": 0.012566370614359175,
+              "overflow": 0.4158047564706635,
+              "min_v": 27.104963283471935,
+              "max_v": 27.104963283471935,
+              "start_volume": 27.104963283471935,
+              "end_volume": 27.104963283471935
+            },
+            {
+              "external": 0.15227365179272853,
+              "upstream": 0.0,
+              "dry_runoff": 0.0,
+              "rain": 0.15543389616863046,
+              "evap": 0.3254790137549704,
+              "seep": 0.012566370614359175,
+              "overflow": 0.0,
+              "min_v": 27.074625447063983,
+              "max_v": 27.104963283471935,
+              "start_volume": 27.104963283471935,
+              "end_volume": 27.074625447063983
+            },
+            {
+              "external": 0.6880501862938623,
+              "upstream": 0.0,
+              "dry_runoff": 0.0,
+              "rain": 0.41804803880833136,
+              "evap": 0.30777898836383505,
+              "seep": 0.012566370614359175,
+              "overflow": 0.7554150297160191,
+              "min_v": 27.074625447063983,
+              "max_v": 27.104963283471935,
+              "start_volume": 27.074625447063983,
+              "end_volume": 27.104963283471935
+            },
+            {
+              "external": 0.2045454566977927,
+              "upstream": 0.0,
+              "dry_runoff": 0.0,
+              "rain": 0.14757498885008474,
+              "evap": 0.2167224431773488,
+              "seep": 0.012566370614359175,
+              "overflow": 0.1228316317561422,
+              "min_v": 27.104963283471935,
+              "max_v": 27.104963283471935,
+              "start_volume": 27.104963283471935,
+              "end_volume": 27.104963283471935
+            }
+          ]
+        },
+        "G04-L02": {
+          "min_depth_m": 54.396290304044214,
+          "max_depth_m": 55.0,
+          "screen_class_only": "persistent water",
+          "cycle_change_fraction": 0.0,
+          "seasonal": [
+            {
+              "external": 0.17949252139990046,
+              "upstream": 0.0,
+              "dry_runoff": 0.0,
+              "rain": 0.29381854720588285,
+              "evap": 0.32156112351030847,
+              "seep": 0.01213003830136059,
+              "overflow": 0.1396199067940671,
+              "min_v": 22.667463660276354,
+              "max_v": 22.667463660276354,
+              "start_volume": 22.667463660276354,
+              "end_volume": 22.667463660276354
+            },
+            {
+              "external": 0.028940175875430633,
+              "upstream": 0.0,
+              "dry_runoff": 0.0,
+              "rain": 0.053450624759159016,
+              "evap": 0.24203435646404634,
+              "seep": 0.01213003830136059,
+              "overflow": 0.0,
+              "min_v": 22.495690066145514,
+              "max_v": 22.667463660276354,
+              "start_volume": 22.667463660276354,
+              "end_volume": 22.495690066145514
+            },
+            {
+              "external": 0.006870503566868062,
+              "upstream": 0.0,
+              "dry_runoff": 0.0,
+              "rain": 0.10660116701024973,
+              "evap": 0.29571912488719676,
+              "seep": 0.01213003830136059,
+              "overflow": 0.0,
+              "min_v": 22.301312573534048,
+              "max_v": 22.495690066145514,
+              "start_volume": 22.495690066145514,
+              "end_volume": 22.301312573534048
+            },
+            {
+              "external": 0.738272850345692,
+              "upstream": 0.0,
+              "dry_runoff": 0.0,
+              "rain": 1.0614921989451545,
+              "evap": 0.33102121983712024,
+              "seep": 0.01213003830136059,
+              "overflow": 1.0904627044100295,
+              "min_v": 22.301312573534048,
+              "max_v": 22.667463660276354,
+              "start_volume": 22.301312573534048,
+              "end_volume": 22.667463660276354
+            }
+          ]
+        }
+      }
+    },
+    {
+      "scenario": "reference",
+      "initial_full": true,
+      "cycles": 160,
+      "stable": false,
+      "max_residual_km3": 9.237055564881302e-14,
+      "results": {
+        "L-1288547": {
+          "min_depth_m": 3.463382633975158,
+          "max_depth_m": 4.081993613802695,
+          "screen_class_only": "persistent water",
+          "cycle_change_fraction": 0.0010571605495125742,
+          "seasonal": [
+            {
+              "external": 0.04340252103288472,
+              "upstream": 0.0,
+              "dry_runoff": 0.0004349204491562399,
+              "rain": 0.13127751327356177,
+              "evap": 1.1655223598127964,
+              "seep": 0.04721115626644661,
+              "overflow": 0.0,
+              "min_v": 3.7161986983094484,
+              "max_v": 4.753817259633084,
+              "start_volume": 4.753817259633084,
+              "end_volume": 3.7161986983094484
+            },
+            {
+              "external": 2.4199719440117744,
+              "upstream": 0.0,
+              "dry_runoff": 0.01149269897174137,
+              "rain": 0.42709067896326997,
+              "evap": 1.5862948505525913,
+              "seep": 0.04721115626644661,
+              "overflow": 0.0,
+              "min_v": 3.7161986983094484,
+              "max_v": 4.941248013437192,
+              "start_volume": 3.7161986983094484,
+              "end_volume": 4.941248013437192
+            },
+            {
+              "external": 1.682065959171284,
+              "upstream": 0.0,
+              "dry_runoff": 0.016762997962420628,
+              "rain": 0.5382163934532901,
+              "evap": 1.8692535442545346,
+              "seep": 0.06281003645614591,
+              "overflow": 0.0,
+              "min_v": 4.941248013437192,
+              "max_v": 5.246229783313503,
+              "start_volume": 4.941248013437192,
+              "end_volume": 5.246229783313503
+            },
+            {
+              "external": 0.4077138995086471,
+              "upstream": 0.0,
+              "dry_runoff": 0.0011766690890786797,
+              "rain": 0.06266246778566563,
+              "evap": 0.9226949746559162,
+              "seep": 0.05430155635267357,
+              "overflow": 0.0,
+              "min_v": 4.740786288688308,
+              "max_v": 5.246229783313503,
+              "start_volume": 5.246229783313503,
+              "end_volume": 4.740786288688308
+            }
+          ]
+        },
+        "G04-L01": {
+          "min_depth_m": 81.95171583372962,
+          "max_depth_m": 82.0,
+          "screen_class_only": "persistent water",
+          "cycle_change_fraction": 0.0,
+          "seasonal": [
+            {
+              "external": 0.41618783974055323,
+              "upstream": 0.0,
+              "dry_runoff": 0.0,
+              "rain": 0.28838048217612583,
+              "evap": 0.2761971948316485,
+              "seep": 0.012566370614359175,
+              "overflow": 0.4158047564706635,
+              "min_v": 27.104963283471935,
+              "max_v": 27.104963283471935,
+              "start_volume": 27.104963283471935,
+              "end_volume": 27.104963283471935
+            },
+            {
+              "external": 0.15227365179272853,
+              "upstream": 0.0,
+              "dry_runoff": 0.0,
+              "rain": 0.15543389616863046,
+              "evap": 0.3254790137549704,
+              "seep": 0.012566370614359175,
+              "overflow": 0.0,
+              "min_v": 27.074625447063983,
+              "max_v": 27.104963283471935,
+              "start_volume": 27.104963283471935,
+              "end_volume": 27.074625447063983
+            },
+            {
+              "external": 0.6880501862938623,
+              "upstream": 0.0,
+              "dry_runoff": 0.0,
+              "rain": 0.41804803880833136,
+              "evap": 0.30777898836383505,
+              "seep": 0.012566370614359175,
+              "overflow": 0.7554150297160191,
+              "min_v": 27.074625447063983,
+              "max_v": 27.104963283471935,
+              "start_volume": 27.074625447063983,
+              "end_volume": 27.104963283471935
+            },
+            {
+              "external": 0.2045454566977927,
+              "upstream": 0.0,
+              "dry_runoff": 0.0,
+              "rain": 0.14757498885008474,
+              "evap": 0.2167224431773488,
+              "seep": 0.012566370614359175,
+              "overflow": 0.1228316317561422,
+              "min_v": 27.104963283471935,
+              "max_v": 27.104963283471935,
+              "start_volume": 27.104963283471935,
+              "end_volume": 27.104963283471935
+            }
+          ]
+        },
+        "G04-L02": {
+          "min_depth_m": 54.396290304044214,
+          "max_depth_m": 55.0,
+          "screen_class_only": "persistent water",
+          "cycle_change_fraction": 0.0,
+          "seasonal": [
+            {
+              "external": 0.17949252139990046,
+              "upstream": 0.0,
+              "dry_runoff": 0.0,
+              "rain": 0.29381854720588285,
+              "evap": 0.32156112351030847,
+              "seep": 0.01213003830136059,
+              "overflow": 0.1396199067940671,
+              "min_v": 22.667463660276354,
+              "max_v": 22.667463660276354,
+              "start_volume": 22.667463660276354,
+              "end_volume": 22.667463660276354
+            },
+            {
+              "external": 0.028940175875430633,
+              "upstream": 0.0,
+              "dry_runoff": 0.0,
+              "rain": 0.053450624759159016,
+              "evap": 0.24203435646404634,
+              "seep": 0.01213003830136059,
+              "overflow": 0.0,
+              "min_v": 22.495690066145514,
+              "max_v": 22.667463660276354,
+              "start_volume": 22.667463660276354,
+              "end_volume": 22.495690066145514
+            },
+            {
+              "external": 0.006870503566868062,
+              "upstream": 0.0,
+              "dry_runoff": 0.0,
+              "rain": 0.10660116701024973,
+              "evap": 0.29571912488719676,
+              "seep": 0.01213003830136059,
+              "overflow": 0.0,
+              "min_v": 22.301312573534048,
+              "max_v": 22.495690066145514,
+              "start_volume": 22.495690066145514,
+              "end_volume": 22.301312573534048
+            },
+            {
+              "external": 0.738272850345692,
+              "upstream": 0.0,
+              "dry_runoff": 0.0,
+              "rain": 1.0614921989451545,
+              "evap": 0.33102121983712024,
+              "seep": 0.01213003830136059,
+              "overflow": 1.0904627044100295,
+              "min_v": 22.301312573534048,
+              "max_v": 22.667463660276354,
+              "start_volume": 22.301312573534048,
+              "end_volume": 22.667463660276354
+            }
+          ]
+        }
+      }
+    },
+    {
+      "scenario": "higher_loss",
+      "initial_full": false,
+      "cycles": 160,
+      "stable": false,
+      "max_residual_km3": 7.105427357601002e-14,
+      "results": {
+        "L-1288547": {
+          "min_depth_m": 2.270563413416994,
+          "max_depth_m": 3.1273704720470903,
+          "screen_class_only": "persistent water",
+          "cycle_change_fraction": 0.0003698889859605353,
+          "seasonal": [
+            {
+              "external": 0.04340252103288472,
+              "upstream": 0.0,
+              "dry_runoff": 0.0006074547365147485,
+              "rain": 0.08815046304279868,
+              "evap": 0.9953203597218337,
+              "seep": 0.09660397409788612,
+              "overflow": 0.0,
+              "min_v": 1.447915982516208,
+              "max_v": 2.407679877523729,
+              "start_volume": 2.407679877523729,
+              "end_volume": 1.447915982516208
+            },
+            {
+              "external": 2.4199719440117744,
+              "upstream": 0.0,
+              "dry_runoff": 0.015260657563626935,
+              "rain": 0.284806940966621,
+              "evap": 1.3524556373704073,
+              "seep": 0.09660397409788612,
+              "overflow": 0.0,
+              "min_v": 1.447915982516208,
+              "max_v": 2.7188959135899355,
+              "start_volume": 1.447915982516208,
+              "end_volume": 2.7188959135899355
+            },
+            {
+              "external": 1.682065959171284,
+              "upstream": 0.0,
+              "dry_runoff": 0.027797122691317497,
+              "rain": 0.3945589454417873,
+              "evap": 1.7586619079962114,
+              "seep": 0.1416334687993398,
+              "overflow": 0.0,
+              "min_v": 2.7188959135899355,
+              "max_v": 2.9230225640987775,
+              "start_volume": 2.7188959135899355,
+              "end_volume": 2.9230225640987775
+            },
+            {
+              "external": 0.4077138995086471,
+              "upstream": 0.0,
+              "dry_runoff": 0.0015477013617351122,
+              "rain": 0.04455382397208183,
+              "evap": 0.8454799948693851,
+              "seep": 0.11911872144861296,
+              "overflow": 0.0,
+              "min_v": 2.4122392726232404,
+              "max_v": 2.9230225640987775,
+              "start_volume": 2.9230225640987775,
+              "end_volume": 2.4122392726232404
+            }
+          ]
+        },
+        "G04-L01": {
+          "min_depth_m": 81.78221184895006,
+          "max_depth_m": 82.0,
+          "screen_class_only": "persistent water",
+          "cycle_change_fraction": 0.0,
+          "seasonal": [
+            {
+              "external": 0.41618783974055323,
+              "upstream": 0.0,
+              "dry_runoff": 0.0,
+              "rain": 0.28838048217612583,
+              "evap": 0.3452464935395605,
+              "seep": 0.03769911184307751,
+              "overflow": 0.32162271653403707,
+              "min_v": 27.104963283471935,
+              "max_v": 27.104963283471935,
+              "start_volume": 27.104963283471935,
+              "end_volume": 27.104963283471935
+            },
+            {
+              "external": 0.15227365179272853,
+              "upstream": 0.0,
+              "dry_runoff": 0.0,
+              "rain": 0.15543389616863046,
+              "evap": 0.40684876719371316,
+              "seep": 0.03769911184307751,
+              "overflow": 0.0,
+              "min_v": 26.968122952396516,
+              "max_v": 27.104963283471935,
+              "start_volume": 27.104963283471935,
+              "end_volume": 26.968122952396516
+            },
+            {
+              "external": 0.6880501862938623,
+              "upstream": 0.0,
+              "dry_runoff": 0.0,
+              "rain": 0.41804803880833136,
+              "evap": 0.3847237354547937,
+              "seep": 0.03769911184307751,
+              "overflow": 0.5468350467288587,
+              "min_v": 26.968122952396516,
+              "max_v": 27.104963283471935,
+              "start_volume": 26.968122952396516,
+              "end_volume": 27.104963283471935
+            },
+            {
+              "external": 0.2045454566977927,
+              "upstream": 0.0,
+              "dry_runoff": 0.0,
+              "rain": 0.14757498885008474,
+              "evap": 0.27090305397168607,
+              "seep": 0.03769911184307751,
+              "overflow": 0.04351827973309241,
+              "min_v": 27.104963283471935,
+              "max_v": 27.104963283471935,
+              "start_volume": 27.104963283471935,
+              "end_volume": 27.104963283471935
+            }
+          ]
+        },
+        "G04-L02": {
+          "min_depth_m": 54.094628398289615,
+          "max_depth_m": 55.0,
+          "screen_class_only": "persistent water",
+          "cycle_change_fraction": 0.0,
+          "seasonal": [
+            {
+              "external": 0.17949252139990046,
+              "upstream": 0.0,
+              "dry_runoff": 0.0,
+              "rain": 0.29381854720588285,
+              "evap": 0.40195140438788557,
+              "seep": 0.03639011490408176,
+              "overflow": 0.03496954931377161,
+              "min_v": 22.667463660276354,
+              "max_v": 22.667463660276354,
+              "start_volume": 22.667463660276354,
+              "end_volume": 22.667463660276354
+            },
+            {
+              "external": 0.028940175875430633,
+              "upstream": 0.0,
+              "dry_runoff": 0.0,
+              "rain": 0.053450624759159016,
+              "evap": 0.3025429455800579,
+              "seep": 0.03639011490408176,
+              "overflow": 0.0,
+              "min_v": 22.410921400426815,
+              "max_v": 22.667463660276354,
+              "start_volume": 22.667463660276354,
+              "end_volume": 22.410921400426815
+            },
+            {
+              "external": 0.006870503566868062,
+              "upstream": 0.0,
+              "dry_runoff": 0.0,
+              "rain": 0.10660116701024973,
+              "evap": 0.369648906108996,
+              "seep": 0.03639011490408176,
+              "overflow": 0.0,
+              "min_v": 22.118354049990856,
+              "max_v": 22.410921400426815,
+              "start_volume": 22.410921400426815,
+              "end_volume": 22.118354049990856
+            },
+            {
+              "external": 0.738272850345692,
+              "upstream": 0.0,
+              "dry_runoff": 0.0,
+              "rain": 1.0614921989451545,
+              "evap": 0.4137765247964002,
+              "seep": 0.03639011490408176,
+              "overflow": 0.8004887993048584,
+              "min_v": 22.118354049990856,
+              "max_v": 22.667463660276354,
+              "start_volume": 22.118354049990856,
+              "end_volume": 22.667463660276354
+            }
+          ]
+        }
+      }
+    },
+    {
+      "scenario": "higher_loss",
+      "initial_full": true,
+      "cycles": 160,
+      "stable": false,
+      "max_residual_km3": 7.815970093361102e-14,
+      "results": {
+        "L-1288547": {
+          "min_depth_m": 2.2698117279607857,
+          "max_depth_m": 3.126857769767355,
+          "screen_class_only": "persistent water",
+          "cycle_change_fraction": 0.0003698889859605353,
+          "seasonal": [
+            {
+              "external": 0.04340252103288472,
+              "upstream": 0.0,
+              "dry_runoff": 0.0006074547365147485,
+              "rain": 0.08815046304279868,
+              "evap": 0.9953203597218337,
+              "seep": 0.09660397409788612,
+              "overflow": 0.0,
+              "min_v": 1.4467057191438677,
+              "max_v": 2.406469614151389,
+              "start_volume": 2.406469614151389,
+              "end_volume": 1.4467057191438677
+            },
+            {
+              "external": 2.4199719440117744,
+              "upstream": 0.0,
+              "dry_runoff": 0.015260657563626935,
+              "rain": 0.284806940966621,
+              "evap": 1.3524556373704073,
+              "seep": 0.09660397409788612,
+              "overflow": 0.0,
+              "min_v": 1.4467057191438677,
+              "max_v": 2.7176856502175952,
+              "start_volume": 1.4467057191438677,
+              "end_volume": 2.7176856502175952
+            },
+            {
+              "external": 1.682065959171284,
+              "upstream": 0.0,
+              "dry_runoff": 0.027797122691317497,
+              "rain": 0.3945589454417873,
+              "evap": 1.7586619079962114,
+              "seep": 0.1416334687993398,
+              "overflow": 0.0,
+              "min_v": 2.7176856502175952,
+              "max_v": 2.921812300726437,
+              "start_volume": 2.7176856502175952,
+              "end_volume": 2.921812300726437
+            },
+            {
+              "external": 0.4077138995086471,
+              "upstream": 0.0,
+              "dry_runoff": 0.0015477013617351122,
+              "rain": 0.04455382397208183,
+              "evap": 0.8454799948693851,
+              "seep": 0.11911872144861296,
+              "overflow": 0.0,
+              "min_v": 2.4110290092509,
+              "max_v": 2.921812300726437,
+              "start_volume": 2.921812300726437,
+              "end_volume": 2.4110290092509
+            }
+          ]
+        },
+        "G04-L01": {
+          "min_depth_m": 81.78221184895006,
+          "max_depth_m": 82.0,
+          "screen_class_only": "persistent water",
+          "cycle_change_fraction": 0.0,
+          "seasonal": [
+            {
+              "external": 0.41618783974055323,
+              "upstream": 0.0,
+              "dry_runoff": 0.0,
+              "rain": 0.28838048217612583,
+              "evap": 0.3452464935395605,
+              "seep": 0.03769911184307751,
+              "overflow": 0.32162271653403707,
+              "min_v": 27.104963283471935,
+              "max_v": 27.104963283471935,
+              "start_volume": 27.104963283471935,
+              "end_volume": 27.104963283471935
+            },
+            {
+              "external": 0.15227365179272853,
+              "upstream": 0.0,
+              "dry_runoff": 0.0,
+              "rain": 0.15543389616863046,
+              "evap": 0.40684876719371316,
+              "seep": 0.03769911184307751,
+              "overflow": 0.0,
+              "min_v": 26.968122952396516,
+              "max_v": 27.104963283471935,
+              "start_volume": 27.104963283471935,
+              "end_volume": 26.968122952396516
+            },
+            {
+              "external": 0.6880501862938623,
+              "upstream": 0.0,
+              "dry_runoff": 0.0,
+              "rain": 0.41804803880833136,
+              "evap": 0.3847237354547937,
+              "seep": 0.03769911184307751,
+              "overflow": 0.5468350467288587,
+              "min_v": 26.968122952396516,
+              "max_v": 27.104963283471935,
+              "start_volume": 26.968122952396516,
+              "end_volume": 27.104963283471935
+            },
+            {
+              "external": 0.2045454566977927,
+              "upstream": 0.0,
+              "dry_runoff": 0.0,
+              "rain": 0.14757498885008474,
+              "evap": 0.27090305397168607,
+              "seep": 0.03769911184307751,
+              "overflow": 0.04351827973309241,
+              "min_v": 27.104963283471935,
+              "max_v": 27.104963283471935,
+              "start_volume": 27.104963283471935,
+              "end_volume": 27.104963283471935
+            }
+          ]
+        },
+        "G04-L02": {
+          "min_depth_m": 54.094628398289615,
+          "max_depth_m": 55.0,
+          "screen_class_only": "persistent water",
+          "cycle_change_fraction": 0.0,
+          "seasonal": [
+            {
+              "external": 0.17949252139990046,
+              "upstream": 0.0,
+              "dry_runoff": 0.0,
+              "rain": 0.29381854720588285,
+              "evap": 0.40195140438788557,
+              "seep": 0.03639011490408176,
+              "overflow": 0.03496954931377161,
+              "min_v": 22.667463660276354,
+              "max_v": 22.667463660276354,
+              "start_volume": 22.667463660276354,
+              "end_volume": 22.667463660276354
+            },
+            {
+              "external": 0.028940175875430633,
+              "upstream": 0.0,
+              "dry_runoff": 0.0,
+              "rain": 0.053450624759159016,
+              "evap": 0.3025429455800579,
+              "seep": 0.03639011490408176,
+              "overflow": 0.0,
+              "min_v": 22.410921400426815,
+              "max_v": 22.667463660276354,
+              "start_volume": 22.667463660276354,
+              "end_volume": 22.410921400426815
+            },
+            {
+              "external": 0.006870503566868062,
+              "upstream": 0.0,
+              "dry_runoff": 0.0,
+              "rain": 0.10660116701024973,
+              "evap": 0.369648906108996,
+              "seep": 0.03639011490408176,
+              "overflow": 0.0,
+              "min_v": 22.118354049990856,
+              "max_v": 22.410921400426815,
+              "start_volume": 22.410921400426815,
+              "end_volume": 22.118354049990856
+            },
+            {
+              "external": 0.738272850345692,
+              "upstream": 0.0,
+              "dry_runoff": 0.0,
+              "rain": 1.0614921989451545,
+              "evap": 0.4137765247964002,
+              "seep": 0.03639011490408176,
+              "overflow": 0.8004887993048584,
+              "min_v": 22.118354049990856,
+              "max_v": 22.667463660276354,
+              "start_volume": 22.118354049990856,
+              "end_volume": 22.667463660276354
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "mass_balance_max_abs_residual_km3": 9.947598300641403e-14
+}
