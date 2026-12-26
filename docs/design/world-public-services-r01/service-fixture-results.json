@@ -1,0 +1,197 @@
+{
+  "status": "synthetic design fixtures only",
+  "passed": 21,
+  "failed": 0,
+  "results": [
+    {
+      "name": "employee deduction split preserves baseline",
+      "passed": true,
+      "gross": 128000,
+      "alloc": {
+        "general_tax": 10240,
+        "health_pool": 5120,
+        "pension_pool": 6400,
+        "unemployment_pool": 1280
+      },
+      "net": 104960,
+      "remaining": 26900
+    },
+    {
+      "name": "health eligibility",
+      "passed": true
+    },
+    {
+      "name": "health qualified_staff",
+      "passed": true
+    },
+    {
+      "name": "health wait_for_slot",
+      "passed": true
+    },
+    {
+      "name": "health supply",
+      "passed": true
+    },
+    {
+      "name": "health consent",
+      "passed": true
+    },
+    {
+      "name": "health delivered split",
+      "passed": true
+    },
+    {
+      "name": "health duplicate rejected",
+      "passed": true
+    },
+    {
+      "name": "health insufficient pool",
+      "passed": true
+    },
+    {
+      "name": "unemployment insured",
+      "passed": true,
+      "award": 36000,
+      "why": "insured fixture",
+      "household_period_balance": -13020
+    },
+    {
+      "name": "unemployment means-tested",
+      "passed": true,
+      "award": 15000,
+      "why": "means-tested fixture",
+      "household_period_balance": -34020
+    },
+    {
+      "name": "unemployment not yet registered",
+      "passed": true,
+      "award": 0,
+      "why": "registration pending",
+      "household_period_balance": -49020
+    },
+    {
+      "name": "unemployment duration ended",
+      "passed": true,
+      "award": 0,
+      "why": "duration ended",
+      "household_period_balance": -49020
+    },
+    {
+      "name": "unemployment asset test fails",
+      "passed": true,
+      "award": 0,
+      "why": "criteria not met",
+      "household_period_balance": -49020
+    },
+    {
+      "name": "restricted fund reconciles",
+      "passed": true,
+      "opening": 50000,
+      "collected_contributions": 25000,
+      "authorized_transfer": 10000,
+      "administrative_cost_paid": 5000,
+      "claims": [
+        {
+          "id": "A",
+          "owed": 36000,
+          "due_day": 7,
+          "paid": 36000,
+          "unpaid": 0
+        },
+        {
+          "id": "B",
+          "owed": 36000,
+          "due_day": 14,
+          "paid": 36000,
+          "unpaid": 0
+        },
+        {
+          "id": "C",
+          "owed": 15000,
+          "due_day": 14,
+          "paid": 0,
+          "unpaid": 15000
+        }
+      ],
+      "closing_cash": 8000,
+      "unpaid_liability": 15000
+    },
+    {
+      "name": "school place accepted",
+      "passed": true
+    },
+    {
+      "name": "school waiting list",
+      "passed": true
+    },
+    {
+      "name": "school staff shortage",
+      "passed": true
+    },
+    {
+      "name": "school access arrangement needed",
+      "passed": true
+    },
+    {
+      "name": "school eligibility review",
+      "passed": true
+    },
+    {
+      "name": "same policy different capacity",
+      "passed": true,
+      "regions": [
+        {
+          "label": "千凪・仮比較",
+          "eligible_requests": 20,
+          "facility_slots": 20,
+          "staff_slots": 16,
+          "supply_slots": 18,
+          "funded_slots": 15,
+          "reachable_slots": 20,
+          "service_possible": 15,
+          "unmet": 5
+        },
+        {
+          "label": "北凪・仮比較",
+          "eligible_requests": 20,
+          "facility_slots": 20,
+          "staff_slots": 8,
+          "supply_slots": 12,
+          "funded_slots": 15,
+          "reachable_slots": 14,
+          "service_possible": 8,
+          "unmet": 12
+        }
+      ]
+    }
+  ],
+  "matched_region_comparison": [
+    {
+      "label": "千凪・仮比較",
+      "eligible_requests": 20,
+      "facility_slots": 20,
+      "staff_slots": 16,
+      "supply_slots": 18,
+      "funded_slots": 15,
+      "reachable_slots": 20,
+      "service_possible": 15,
+      "unmet": 5
+    },
+    {
+      "label": "北凪・仮比較",
+      "eligible_requests": 20,
+      "facility_slots": 20,
+      "staff_slots": 8,
+      "supply_slots": 12,
+      "funded_slots": 15,
+      "reachable_slots": 14,
+      "service_possible": 8,
+      "unmet": 12
+    }
+  ],
+  "unemployment_baseline": -49020,
+  "policy_versions_consumed": [
+    "W81-R01"
+  ],
+  "actual_service_delivery_verified": false
+}
