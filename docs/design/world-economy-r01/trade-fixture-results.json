@@ -1,0 +1,50 @@
+{
+  "status": "synthetic test only; no calibrated rate or actual trade",
+  "test_count": 7,
+  "tests": [
+    {
+      "test": "N10_to_P032_in_ELC_no_FX",
+      "result": "committed",
+      "each_currency_conserved": true
+    },
+    {
+      "test": "MNR_to_ELC_quote",
+      "result": "committed",
+      "each_currency_conserved": true
+    },
+    {
+      "test": "MNR_to_ELC_purchase",
+      "result": "committed",
+      "each_currency_conserved": true
+    },
+    {
+      "test": "rounding_first_quote",
+      "result": "committed",
+      "each_currency_conserved": true
+    },
+    {
+      "test": "identical_retry",
+      "result": "idempotent",
+      "each_currency_conserved": true
+    },
+    {
+      "test": "different_quote_same_postings",
+      "result": "conflict",
+      "each_currency_conserved": true
+    },
+    {
+      "test": "insufficient_funds",
+      "result": "insufficient",
+      "each_currency_conserved": true
+    }
+  ],
+  "opening_totals": {
+    "ELC": 12000,
+    "MNR": 14000
+  },
+  "final_totals": {
+    "ELC": 12000,
+    "MNR": 14000
+  },
+  "quote_version_conflict_verified": true
+}
