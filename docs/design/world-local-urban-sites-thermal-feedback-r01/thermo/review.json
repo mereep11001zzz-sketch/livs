@@ -1,0 +1,141 @@
+{
+  "checks": [
+    {
+      "name": "24 pressure force hydrostatic quadrature, width-gradient and reversible work",
+      "passed": true,
+      "force_relative": 4.772440067259248e-16,
+      "width_energy_derivative_relative": 1.3708795213588593e-11,
+      "work_relative": 8.743711805971396e-14
+    },
+    {
+      "name": "uniform rest exact",
+      "passed": true
+    },
+    {
+      "name": "uniform wall translation, no pressure or friction force",
+      "passed": true
+    },
+    {
+      "name": "pressure gradient acceleration sign and reversed geometry",
+      "passed": true,
+      "initial_force_N": [
+        -5470132.586960852,
+        5470132.586960852,
+        -5470132.586960852,
+        5470132.586960852
+      ],
+      "velocity_m_s": [
+        -0.05462661892319381,
+        0.05462661892319381,
+        -0.05462661892319381,
+        0.05462661892319381
+      ],
+      "reverse_velocity_m_s": [
+        0.05462661892319381,
+        -0.05462661892319381,
+        0.05462661892319381,
+        -0.05462661892319381
+      ]
+    },
+    {
+      "name": "64 closed/forced steps independent E+K, pressure work, drag, momentum and mass ledgers",
+      "passed": true,
+      "energy": 1.0352983518942548e-14,
+      "pressure_energy": 9.41180319903925e-16,
+      "mass": 1.1368683772161603e-16,
+      "work_scale": 4.6570053953980945e-12,
+      "independent_pressure": 6.4008262922104695e-16,
+      "momentum": 3.2833397417542113e-16,
+      "drag_return": 8.501078664895136e-16,
+      "heat_local": 6.495536186945942e-15,
+      "lid_error_m": 1.709850039333105e-10,
+      "min_width_m": 989.1626198787743,
+      "midpoint_position_error_m": 2.8591018441659344e-13
+    },
+    {
+      "name": "external heat returns as pressure rise and subsequent acceleration",
+      "passed": true,
+      "pressure_before_Pa": 43779.38118920742,
+      "pressure_after_Pa": 44316.51075356809,
+      "next_force_N": [
+        -3920838.945224881,
+        3920838.945224881,
+        1339.0710147619247,
+        -1339.0710147619247
+      ]
+    },
+    {
+      "name": "drag kinetic loss equals deposited heat and positive theta response",
+      "passed": true,
+      "drag_J": 8979081.46174067,
+      "kinetic_loss_J": 8979081.461740658,
+      "thermal_increase_J": 8979081.461914062
+    },
+    {
+      "name": "four-wall acoustic-like linear eigenperiod not atmospheric speed",
+      "passed": true,
+      "linear_period_s": 16.990871216913675,
+      "measured_period_s": 17.004523653353164,
+      "relative": 0.0008035159742661711,
+      "energy": 3.119878755977663e-16,
+      "stiffness_N_m": 683751.7403686047,
+      "step_s": 0.26548236276427617,
+      "crossings": 4
+    },
+    {
+      "name": "implicit midpoint common endpoint second-order refinement",
+      "passed": true,
+      "adjacent_errors": [
+        0.05165333332020859,
+        0.013028993716196152,
+        0.0032644185225231457
+      ],
+      "orders": [
+        1.9871357900306443,
+        1.996827724401612
+      ]
+    },
+    {
+      "name": "adiabatic parcel mass/composition/theta exact and forward/backward reversible",
+      "passed": true,
+      "error_m_or_m_s": 2.1789237081293322e-12
+    },
+    {
+      "name": "width limit rejects over-compression",
+      "passed": true
+    },
+    {
+      "name": "negative drag rejects",
+      "passed": true
+    },
+    {
+      "name": "nonfinite force rejects",
+      "passed": true
+    },
+    {
+      "name": "nonpositive dt rejects",
+      "passed": true
+    },
+    {
+      "name": "negative external heat infeasible rejects",
+      "passed": true
+    },
+    {
+      "name": "nonconverged implicit step rejected without mutation",
+      "passed": true
+    },
+    {
+      "name": "periodic index shift (seam)",
+      "passed": true,
+      "error": 5.551115123125783e-17
+    }
+  ],
+  "passed": 17,
+  "total": 17,
+  "trace_sha256": "9dfbe898fbb86c8162559edf973dc9d0a003f5353e23946e94f4c08dce5d7dc4",
+  "source_sha256": "2c4e3762499b66ef78f5669b4119be8ab4becff089fe06bc3c0b561202c79de9",
+  "dependency_sha256": "9d110c11596a1dfe4130c8445d5a08095a673117e4296e7d38048b9107ca7206",
+  "contract_sha256": "c57def58a4adccbf7c66e443a6495ef0dbb12f6c8f7875885c6d3c91ec9f6e85",
+  "numpy": "2.3.5",
+  "scipy": "1.17.0"
+}

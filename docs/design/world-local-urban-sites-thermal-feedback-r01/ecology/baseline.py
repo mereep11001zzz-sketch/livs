@@ -1,0 +1,15 @@
+import numpy as np,pathlib,json,hashlib
+b=pathlib.Path('w121-recovered');o=pathlib.Path('w121-ecology')
+h=json.load(open(b/'routes-source/hubs.json'));p=np.load(b/'population/population-candidate.npz');u=p['urban_population'].ravel();r=p['rural_population'].ravel();c=np.load(b/'population/catchment-maps.npz')['new_hub_index'].ravel();t=np.load(b/'ecology-source/territorial-allocation-candidate.npz');L=t['physical_land_candidate'].ravel();T=t['territorial_index_candidate'].ravel();assert np.array_equal(L,np.fromfile(b/'terrain-base/D-land.bin','u1').astype(bool));s=np.bincount(c,weights=u,minlength=398);rr=np.bincount(c,weights=r,minlength=398)
+assert len(h)==397 and len({q['hub_id'] for q in h})==397 and len({q['cell_id'] for q in h})==397 and len({q['map_index'] for q in h})==397
+assert all(c[q['cell_id']]==q['map_index'] and u[q['cell_id']]==q['urban_at_cell'] and s[q['map_index']]==q['land_connected_catchment_urban'] and L[q['cell_id']] for q in h)
+t0=json.load(open('w121-sites/hub-candidate-ledger.json'));high=[q for q in t0 if abs(q['Hstrict']['delta_K5_m'])>=500];assert len(high)==47
+term=json.load(open(b/'routes-source/transport-terminals.json'));d={q['hub_id']:q for q in h};assert len(term)==356 and all(q['cell']==d[q['hub_id']]['cell_id'] and q['country_id']==d[q['hub_id']]['country_id'] for q in term)
+term={q['hub_id']:q for q in term}
+rows=[]
+for q in high:
+ i=q['cell_id'];d0=d[q['hub_id']];j=d0['map_index'];m=c==j
+ f=term.get(q['hub_id'],{});rows.append({'hub_id':q['hub_id'],'country_id':q['country_id'],'cell_id':i,'territorial_code':int(T[i]),'old_center_urban_population':int(u[i]),'frozen_catchment_population':{'urban':int(s[j]),'rural':int(rr[j]),'land_cells':int((m&L).sum()),'urban_pop_outside_current_land':int(u[m&~L].sum()),'rural_pop_outside_current_land':int(r[m&~L].sum()),'land_cells_same_current_owner':int((m&L&(T==T[i])).sum()),'urban_pop_same_current_owner_land':int(u[m&L&(T==T[i])].sum())},'K5_m':q['K5']['height_m'],'Hstrict_m':q['Hstrict']['height_m'],'prior_coast_hint':q['coast_hint'],'actual_coast_km':q['actual_coast_km'],'old_terminal_record':{k:f.get(k) for k in ['port_land_cell','port_ocean_cell','airport_cell','selected_sea_terminal','selected_air_terminal','actual_facilities_verified']}})
+out={'global_frozen_population':{'urban':int(u.sum()),'rural':int(r.sum()),'unassigned_urban':int(s[0]),'unassigned_rural':int(rr[0]),'urban_outside_current_land':int(u[~L].sum()),'rural_outside_current_land':int(r[~L].sum())},'397_source_hubs_catchment_population_match':True,'high_delta_hubs_47':rows,'limits':'Population/raster is W105 frozen, not recomputed on 177-country land. Existing unassigned/outside current land and changed ownership retained as unresolved, no transfer or deletion. Current catchment geometry is comparison not actual municipality boundary.'}
+(o/'baseline-population-catchment.json').write_text(json.dumps(out,indent=2)+'\n')
+print(out['global_frozen_population']);print('high47 pop urban',sum(x['frozen_catchment_population']['urban'] for x in rows),'rural',sum(x['frozen_catchment_population']['rural'] for x in rows))

@@ -1,0 +1,274 @@
+{
+  "scope": "two compressible ideal-gas sheets on flat sphere; prognostic energy+active pressure and parameterized vertical heat return; not hydrostatic primitive equations, vapor passive, no climatology",
+  "passed": 23,
+  "count": 23,
+  "tests": {
+    "uniform_rest mass vapor dry": {
+      "pass": true,
+      "metric": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "uniform_rest axial conservation": {
+      "pass": true,
+      "metric": 0.0
+    },
+    "uniform_rest energy ledger": {
+      "pass": true,
+      "metric": 0.0
+    },
+    "uniform_rest positive mass T water": {
+      "pass": true,
+      "metric": [
+        3608.2658196223992,
+        284.99999999999994,
+        0.01,
+        0.01
+      ]
+    },
+    "uniform static pressure T": {
+      "pass": true,
+      "metric": {
+        "mass_vapor_rel": 0.0,
+        "dry_rel": 0.0,
+        "energy_rel": 0.0,
+        "axial_rel_scaled": 0.0,
+        "min_T_K": 284.99999999999994,
+        "max_T_K": 285.0,
+        "max_speed_m_s": 0.0,
+        "steps": 559,
+        "rejected": 0,
+        "external_heat_J": 0.0,
+        "vertical_kinetic_to_internal_expected_J": 0.0
+      }
+    },
+    "thermal pressure downhill direction": {
+      "pass": true,
+      "metric": -0.000502986892591902
+    },
+    "thermal_pressure mass vapor dry": {
+      "pass": true,
+      "metric": [
+        4.110200012544294e-15,
+        7.904230793354486e-15,
+        4.151717184388175e-15
+      ]
+    },
+    "thermal_pressure axial conservation": {
+      "pass": true,
+      "metric": 8.00240651152138e-21
+    },
+    "thermal_pressure energy ledger": {
+      "pass": true,
+      "metric": 2.4337560670743116e-15
+    },
+    "thermal_pressure positive mass T water": {
+      "pass": true,
+      "metric": [
+        3604.227983611493,
+        283.35370539669026,
+        0.009999999999999976,
+        0.010000000000000033
+      ]
+    },
+    "temperature generates wind": {
+      "pass": true,
+      "metric": 1.2889573805423005
+    },
+    "temperature evolves": {
+      "pass": true,
+      "metric": 3.8966566570996974
+    },
+    "mix analytic kinetic loss matches returned heat": {
+      "pass": true,
+      "metric": 0.0
+    },
+    "mix internal energy gains removed kinetic": {
+      "pass": true,
+      "metric": 1.5100629569011784e-15
+    },
+    "mix total energy exactly conserved": {
+      "pass": true,
+      "metric": 0.0
+    },
+    "coupled_forced mass vapor dry": {
+      "pass": true,
+      "metric": [
+        3.3197769332088525e-15,
+        3.941604451473295e-16,
+        3.351278955389514e-15
+      ]
+    },
+    "coupled_forced axial conservation": {
+      "pass": true,
+      "metric": 4.2435515946866657e-16
+    },
+    "coupled_forced energy ledger": {
+      "pass": true,
+      "metric": 1.2306015318149793e-15
+    },
+    "coupled_forced positive mass T water": {
+      "pass": true,
+      "metric": [
+        3570.7294464002016,
+        280.5487092765511,
+        0.00886037134548609,
+        0.009935704341559017
+      ]
+    },
+    "coupled vertical heat produced": {
+      "pass": true,
+      "metric": 2.7076719256920166e+19
+    },
+    "acoustic mass refinement": {
+      "pass": true,
+      "metric": [
+        {
+          "cells": 80,
+          "normalized_mass_error": 0.06299230008388562,
+          "normalized_velocity_error": 0.09549890818151108,
+          "energy_rel": 2.0281300558763115e-16,
+          "steps": 35
+        },
+        {
+          "cells": 320,
+          "normalized_mass_error": 0.037212939459058694,
+          "normalized_velocity_error": 0.04841849221422027,
+          "energy_rel": 4.0562601117526216e-16,
+          "steps": 71
+        },
+        {
+          "cells": 1280,
+          "normalized_mass_error": 0.0202119969512572,
+          "normalized_velocity_error": 0.02431449048805726,
+          "energy_rel": 5.678764156453651e-15,
+          "steps": 143
+        },
+        {
+          "cells": 5120,
+          "normalized_mass_error": 0.010531943508075263,
+          "normalized_velocity_error": 0.012179079561923357,
+          "energy_rel": 2.028130055876306e-15,
+          "steps": 286
+        }
+      ]
+    },
+    "acoustic velocity refinement": {
+      "pass": true,
+      "metric": [
+        {
+          "cells": 80,
+          "normalized_mass_error": 0.06299230008388562,
+          "normalized_velocity_error": 0.09549890818151108,
+          "energy_rel": 2.0281300558763115e-16,
+          "steps": 35
+        },
+        {
+          "cells": 320,
+          "normalized_mass_error": 0.037212939459058694,
+          "normalized_velocity_error": 0.04841849221422027,
+          "energy_rel": 4.0562601117526216e-16,
+          "steps": 71
+        },
+        {
+          "cells": 1280,
+          "normalized_mass_error": 0.0202119969512572,
+          "normalized_velocity_error": 0.02431449048805726,
+          "energy_rel": 5.678764156453651e-15,
+          "steps": 143
+        },
+        {
+          "cells": 5120,
+          "normalized_mass_error": 0.010531943508075263,
+          "normalized_velocity_error": 0.012179079561923357,
+          "energy_rel": 2.028130055876306e-15,
+          "steps": 286
+        }
+      ]
+    },
+    "acoustic total energy": {
+      "pass": true,
+      "metric": 5.678764156453651e-15
+    }
+  },
+  "results": {
+    "uniform_rest": {
+      "mass_vapor_rel": 0.0,
+      "dry_rel": 0.0,
+      "energy_rel": 0.0,
+      "axial_rel_scaled": 0.0,
+      "min_T_K": 284.99999999999994,
+      "max_T_K": 285.0,
+      "max_speed_m_s": 0.0,
+      "steps": 559,
+      "rejected": 0,
+      "external_heat_J": 0.0,
+      "vertical_kinetic_to_internal_expected_J": 0.0
+    },
+    "thermal_pressure": {
+      "mass_vapor_rel": 7.904230793354486e-15,
+      "dry_rel": 4.151717184388175e-15,
+      "energy_rel": 2.4337560670743116e-15,
+      "axial_rel_scaled": 8.00240651152138e-21,
+      "min_T_K": 283.35370539669026,
+      "max_T_K": 286.63924659210244,
+      "max_speed_m_s": 1.2889573805423005,
+      "steps": 94,
+      "rejected": 0,
+      "external_heat_J": 0.0,
+      "vertical_kinetic_to_internal_expected_J": 4.1210367365343944e+16
+    },
+    "pure_vertical_mix": {
+      "kinetic_removed_J": 5.424939379223578e+19,
+      "internal_gain_J": 5.424939379223586e+19,
+      "analytic_return_J": 5.424939379223578e+19,
+      "min_temp_increase_K": 0.015691046198867298
+    },
+    "coupled_forced": {
+      "mass_vapor_rel": 3.3197769332088525e-15,
+      "dry_rel": 3.351278955389514e-15,
+      "energy_rel": 1.2306015318149793e-15,
+      "axial_rel_scaled": 4.2435515946866657e-16,
+      "min_T_K": 280.5487092765511,
+      "max_T_K": 282.18299185145963,
+      "max_speed_m_s": 15.233807211610303,
+      "steps": 584,
+      "rejected": 0,
+      "external_heat_J": 3.817035074111599e+18,
+      "vertical_kinetic_to_internal_expected_J": 2.7076719256920166e+19
+    },
+    "acoustic": [
+      {
+        "cells": 80,
+        "normalized_mass_error": 0.06299230008388562,
+        "normalized_velocity_error": 0.09549890818151108,
+        "energy_rel": 2.0281300558763115e-16,
+        "steps": 35
+      },
+      {
+        "cells": 320,
+        "normalized_mass_error": 0.037212939459058694,
+        "normalized_velocity_error": 0.04841849221422027,
+        "energy_rel": 4.0562601117526216e-16,
+        "steps": 71
+      },
+      {
+        "cells": 1280,
+        "normalized_mass_error": 0.0202119969512572,
+        "normalized_velocity_error": 0.02431449048805726,
+        "energy_rel": 5.678764156453651e-15,
+        "steps": 143
+      },
+      {
+        "cells": 5120,
+        "normalized_mass_error": 0.010531943508075263,
+        "normalized_velocity_error": 0.012179079561923357,
+        "energy_rel": 2.028130055876306e-15,
+        "steps": 286
+      }
+    ]
+  },
+  "array_sha256": "0913cc235c295afae99a8f051999bad3b053aa1252172ea6291d71d8cb514073"
+}
