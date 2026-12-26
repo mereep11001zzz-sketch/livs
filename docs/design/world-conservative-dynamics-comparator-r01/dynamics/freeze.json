@@ -1,0 +1,17 @@
+{
+ "base":"WORLD116 68f61c2849e0c4732f9aae4861b96867b827d84c",
+ "scope":"Independent small dynamics tests: vertically-integrated isothermal compressible column, planar periodic finite volume and separate equal-area spherical mass/tracer continuity operator. Not a multilevel atmospheric GCM; no climate simulation or gameplay integration.",
+ "constants":{"gravity_m_s2":9.80665,"Rd_J_kg_K":287.05,"T_K":288,"p0_Pa":101325,"R_LIVS_m":1250000,"CFL":0.4},
+ "state":"M=p_s/g kg/m2, M*u, M*v kg/(m s), Q=M*q kg/m2. Integrated isothermal pressure flux Pi=c^2*M, c^2=Rd*T, fixed terrain potential phi=g*z. Hydrostatic rest M=M0*exp(-phi/c^2). Rusanov face flux at common max(phiL,phiR), reconstructed M*=M exp(-(phi_face-phi)/c^2), source momentum pressure correction balanced at rest. Conservative common tracer flux. Coriolis exact local rotation; energy thermodynamics not solved.",
+ "tests_before_output":[
+ "Flat uniform periodic rest, rough/8500m terrain hydrostatic rest: max velocity <1e-7 m/s; pressure change <1e-7 Pa.",
+ "Flat periodic pressure pulse: pressure gradients accelerate from high toward low; total M/Q rel conservation <1e-12; total flat momentum absolute rel scale <1e-11; no negative M or Q; tracer within original range.",
+ "Uniform specific humidity under unsteady air transport max error <1e-12; periodic longitude grid shift exact within numerical tolerance; reject excessive CFL.",
+ "Low-amplitude traveling acoustic wave over one period, 64/128/256 cells: monotonic error decrease and observed order >=0.65; linear analytic reference only.",
+ "Exact local Coriolis rotation speed conservation, inertial period identity; geostrophic balance numerical error diagnostic (not exact source-balanced test).",
+ "Equal-area spherical finite-volume mass/tracer transport: closed polar faces, periodic longitude, interface flux antisymmetry through single shared faces; synthetic discrete divergence-free field preserves constant M and q, convergent field evolves surface pressure with locally closed mass continuity.",
+ "No precipitation, physical water phase changes or energy feedback; point-column W116 hydrostatic saturation retained separately. Full sphere momentum, variable T, moisture/latent energy and pressure-layer vertical mass exchange remain next."
+ ],
+ "source_references":["https://www.research-collection.ethz.ch/entities/publication/229629ea-7020-4f61-9425-ff4507ed99b6","https://speedyweather.github.io/SpeedyWeatherDocumentation/stable/primitiveequation","https://acomstaff.acom.ucar.edu/tilmes/CAM_docs/doc/build/html/cam6_scientific_guide/chapter3.html"],
+ "decision":"no formal climate or terrain adoption; no engine changes"
+}

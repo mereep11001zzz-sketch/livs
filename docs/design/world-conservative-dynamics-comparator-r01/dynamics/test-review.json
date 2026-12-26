@@ -1,0 +1,527 @@
+{
+  "scope": "small conservative numerical design trial, no actual weather, energy balance, vertical dynamics or spherical momentum solver",
+  "tests": [
+    {
+      "id": "hydrostatic_rest_flat",
+      "passed": true,
+      "evidence": {
+        "max_speed_m_s": 0.0,
+        "max_pressure_change_Pa": 0.0,
+        "steps": 518,
+        "mass_relative_delta": 0.0
+      }
+    },
+    {
+      "id": "hydrostatic_rest_mountain",
+      "passed": true,
+      "evidence": {
+        "max_speed_m_s": 4.674658454869514e-13,
+        "max_pressure_change_Pa": 1.4551915228366852e-11,
+        "steps": 518,
+        "mass_relative_delta": 0.0
+      }
+    },
+    {
+      "id": "pressure_gradient_accelerates_outward",
+      "passed": true,
+      "evidence": {
+        "east_mean_u": 0.01935072657733923,
+        "west_mean_u": -0.01935072657733922
+      }
+    },
+    {
+      "id": "flat_air_mass_vapour_and_momentum_conserved",
+      "passed": true,
+      "evidence": {
+        "relative_air_mass": 0.0,
+        "relative_vapour": 0.0,
+        "relative_flat_momentum": 1.0775962733400656e-21
+      }
+    },
+    {
+      "id": "flat_local_mass_and_tracer_flux_identity",
+      "passed": true,
+      "evidence": {
+        "mass_residual": 1.8189894035359303e-12,
+        "vapour_residual": 1.419697692739419e-14
+      }
+    },
+    {
+      "id": "flat_positivity_range",
+      "passed": true,
+      "evidence": {
+        "min_mass": 10295.835803896516,
+        "q_min": 0.0019999999999999996,
+        "q_max": 0.01096322725684457
+      }
+    },
+    {
+      "id": "CFL_adaptive_bound",
+      "passed": true,
+      "evidence": 0.4
+    },
+    {
+      "id": "excess_CFL_rejected",
+      "passed": true,
+      "evidence": {
+        "attempt": 1.01
+      }
+    },
+    {
+      "id": "uniform_q_under_pressure_wave",
+      "passed": true,
+      "evidence": 5.204170427930421e-18
+    },
+    {
+      "id": "periodic_seam_shift_equivariant",
+      "passed": true,
+      "evidence": 0.0
+    },
+    {
+      "id": "linear_acoustic_spatial_refinement",
+      "passed": true,
+      "evidence": {
+        "n": [
+          64,
+          128,
+          256
+        ],
+        "relative_L2_errors": [
+          0.1207385374609035,
+          0.0628436247655127,
+          0.032062774636438925
+        ],
+        "observed_orders": [
+          0.9420479290700482,
+          0.970867118124388
+        ]
+      }
+    },
+    {
+      "id": "coriolis_inertial_period_identity",
+      "passed": true,
+      "evidence": 2.546585164964199e-11
+    },
+    {
+      "id": "coriolis_rotation_preserves_momentum_magnitude",
+      "passed": true,
+      "evidence": 0.0
+    },
+    {
+      "id": "time_refinement_same_grid_same_duration",
+      "passed": true,
+      "evidence": {
+        "relative_L2_errors_vs_dt1_8": [
+          0.0001335137070577559,
+          5.521193519659902e-05,
+          1.8064534429947818e-05
+        ]
+      }
+    },
+    {
+      "id": "sphere_divfree_global_mass_vapour",
+      "passed": true,
+      "evidence": {
+        "air_relative": 0.0,
+        "vapour_relative": -1.5282054817318935e-16
+      }
+    },
+    {
+      "id": "sphere_divfree_closed_poles_local_continuity",
+      "passed": true,
+      "evidence": {
+        "pole_flux_kg_s": 0.0,
+        "mass_local_kg_m2": 8.839827546096875e-13,
+        "vapour_local_kg_m2": 7.0003753012799115e-15
+      }
+    },
+    {
+      "id": "sphere_divfree_uniform_q",
+      "passed": true,
+      "evidence": 1.734723475976807e-18
+    },
+    {
+      "id": "sphere_discrete_divergence_free_rest_mass",
+      "passed": true,
+      "evidence": 1.7604927149551415e-16
+    },
+    {
+      "id": "sphere_convergent_global_mass_vapour",
+      "passed": true,
+      "evidence": {
+        "air_relative": 0.0,
+        "vapour_relative": -1.5282054817318935e-16
+      }
+    },
+    {
+      "id": "sphere_convergent_closed_poles_local_continuity",
+      "passed": true,
+      "evidence": {
+        "pole_flux_kg_s": 0.0,
+        "mass_local_kg_m2": 1.8189894035458565e-12,
+        "vapour_local_kg_m2": 1.4210854715202004e-14
+      }
+    },
+    {
+      "id": "sphere_convergent_uniform_q",
+      "passed": true,
+      "evidence": 8.673617379884035e-18
+    },
+    {
+      "id": "sphere_convergent_pressure_evolves",
+      "passed": true,
+      "evidence": {
+        "max_surface_pressure_change_Pa": 146687.64267647165
+      }
+    },
+    {
+      "id": "sphere_longitude_seam_equivariance",
+      "passed": true,
+      "evidence": 0.0
+    },
+    {
+      "id": "sphere_variable_tracer_positivity",
+      "passed": true,
+      "evidence": {
+        "q_min": 0.003000000000026319,
+        "q_max": 0.01296995896000965
+      }
+    }
+  ],
+  "passed": 24,
+  "n": 24,
+  "details": {
+    "flat": {
+      "steps": 518,
+      "seconds": 3600.0,
+      "initial_mass": 31740747.350012496,
+      "final_mass": 31740747.350012496,
+      "initial_vapour": 253925.9788001,
+      "final_vapour": 253925.9788001,
+      "mass_rel_delta": 0.0,
+      "tracer_rel_delta": 0.0,
+      "max_local_mass_residual_kg_m2": 0.0,
+      "max_local_tracer_residual_kg_m2": 0.0,
+      "max_CFL": 0.4,
+      "minimum_mass": 10332.27452799886,
+      "q_min": 0.008,
+      "q_max": 0.008,
+      "records": [
+        [
+          347.79631844353696,
+          31740747.350012496,
+          253925.9788001,
+          0.0
+        ],
+        [
+          695.5926368870752,
+          31740747.350012496,
+          253925.9788001,
+          0.0
+        ],
+        [
+          1043.3889553306144,
+          31740747.350012496,
+          253925.9788001,
+          0.0
+        ],
+        [
+          1391.1852737741483,
+          31740747.350012496,
+          253925.9788001,
+          0.0
+        ],
+        [
+          1738.9815922176822,
+          31740747.350012496,
+          253925.9788001,
+          0.0
+        ],
+        [
+          2086.777910661216,
+          31740747.350012496,
+          253925.9788001,
+          0.0
+        ],
+        [
+          2434.57422910475,
+          31740747.350012496,
+          253925.9788001,
+          0.0
+        ],
+        [
+          2782.370547548284,
+          31740747.350012496,
+          253925.9788001,
+          0.0
+        ],
+        [
+          3130.1668659918178,
+          31740747.350012496,
+          253925.9788001,
+          0.0
+        ],
+        [
+          3477.9631844353516,
+          31740747.350012496,
+          253925.9788001,
+          0.0
+        ],
+        [
+          3600.0,
+          31740747.350012496,
+          253925.9788001,
+          0.0
+        ]
+      ],
+      "snapshot_seconds": [
+        0.0,
+        3600.0
+      ]
+    },
+    "mountain": {
+      "steps": 518,
+      "seconds": 3600.0,
+      "initial_mass": 19788423.232988477,
+      "final_mass": 19788423.232988477,
+      "initial_vapour": 158307.38586390784,
+      "final_vapour": 158307.38586390784,
+      "mass_rel_delta": 0.0,
+      "tracer_rel_delta": 0.0,
+      "max_local_mass_residual_kg_m2": 1.3120979402523014e-12,
+      "max_local_tracer_residual_kg_m2": 1.118292908903362e-14,
+      "max_CFL": 0.4,
+      "minimum_mass": 3775.973819082621,
+      "q_min": 0.007999999999999998,
+      "q_max": 0.008000000000000002,
+      "records": [
+        [
+          347.79631844353685,
+          19788423.232988477,
+          158307.38586390784,
+          1.8334141367582044e-13
+        ],
+        [
+          695.5926368870751,
+          19788423.232988477,
+          158307.38586390784,
+          2.2675267117017115e-13
+        ],
+        [
+          1043.3889553306144,
+          19788423.232988477,
+          158307.38586390784,
+          2.729139775509427e-13
+        ],
+        [
+          1391.1852737741483,
+          19788423.232988477,
+          158307.38586390784,
+          3.1594886670087883e-13
+        ],
+        [
+          1738.9815922176822,
+          19788423.232988477,
+          158307.38586390784,
+          3.4479716703537817e-13
+        ],
+        [
+          2086.777910661216,
+          19788423.232988477,
+          158307.38586390784,
+          3.7626645262633706e-13
+        ],
+        [
+          2434.57422910475,
+          19788423.232988477,
+          158307.38586390784,
+          3.976393002531097e-13
+        ],
+        [
+          2782.370547548284,
+          19788423.232988477,
+          158307.38586390784,
+          4.230833110429509e-13
+        ],
+        [
+          3130.1668659918178,
+          19788423.232988477,
+          158307.38586390784,
+          4.5096658786045707e-13
+        ],
+        [
+          3477.9631844353516,
+          19788423.232988477,
+          158307.38586390784,
+          4.729416725446746e-13
+        ],
+        [
+          3600.0,
+          19788423.232988477,
+          158307.38586390784,
+          4.674658454869514e-13
+        ]
+      ],
+      "snapshot_seconds": [
+        0.0,
+        3600.0
+      ]
+    },
+    "pressure_pulse": {
+      "steps": 520,
+      "seconds": 3600.0,
+      "initial_mass": 63560342.45629798,
+      "final_mass": 63560342.45629798,
+      "initial_vapour": 163998.7279162889,
+      "final_vapour": 163998.7279162889,
+      "mass_rel_delta": 0.0,
+      "tracer_rel_delta": 0.0,
+      "max_local_mass_residual_kg_m2": 1.8189894035359303e-12,
+      "max_local_tracer_residual_kg_m2": 1.419697692739419e-14,
+      "max_CFL": 0.4,
+      "minimum_mass": 10295.835803896516,
+      "q_min": 0.0019999999999999996,
+      "q_max": 0.01096322725684457,
+      "records": [
+        [
+          346.6012992134362,
+          63560342.456297986,
+          163998.7279162889,
+          1.4646442459605609
+        ],
+        [
+          692.9000633569443,
+          63560342.456297986,
+          163998.72791628892,
+          1.0242250586253343
+        ],
+        [
+          1038.8202138854494,
+          63560342.45629799,
+          163998.7279162889,
+          0.7719421119286805
+        ],
+        [
+          1385.717488152267,
+          63560342.456297986,
+          163998.7279162889,
+          0.8526124282500268
+        ],
+        [
+          1732.6886351390713,
+          63560342.45629799,
+          163998.72791628892,
+          0.5657278644793468
+        ],
+        [
+          2077.732703432909,
+          63560342.456297986,
+          163998.7279162889,
+          0.8229913073739281
+        ],
+        [
+          2424.614133641032,
+          63560342.456297986,
+          163998.7279162889,
+          0.9053996596158023
+        ],
+        [
+          2769.42568910817,
+          63560342.45629799,
+          163998.72791628892,
+          0.662510494570975
+        ],
+        [
+          3116.5295767295247,
+          63560342.45629799,
+          163998.7279162889,
+          0.6602477525337106
+        ],
+        [
+          3463.8089403696113,
+          63560342.456297986,
+          163998.7279162889,
+          0.455697205243906
+        ],
+        [
+          3600.0,
+          63560342.45629798,
+          163998.7279162889,
+          0.5366668437667994
+        ]
+      ],
+      "snapshot_seconds": [
+        0.0,
+        900.0,
+        1800.0,
+        2700.0,
+        3600.0
+      ]
+    },
+    "acoustic_64": {
+      "relative_L2_of_linear_amplitude": 0.1207385374609035,
+      "steps": 163,
+      "mass_relative_delta": 0.0
+    },
+    "acoustic_128": {
+      "relative_L2_of_linear_amplitude": 0.0628436247655127,
+      "steps": 323,
+      "mass_relative_delta": 0.0
+    },
+    "acoustic_256": {
+      "relative_L2_of_linear_amplitude": 0.032062774636438925,
+      "steps": 643,
+      "mass_relative_delta": 0.0
+    },
+    "sphere_divfree": {
+      "steps": 8,
+      "time_s": 21600.0,
+      "relative_M_change_max": 1.7604927149551415e-16,
+      "relative_total_air": 0.0,
+      "relative_total_vapour": -1.5282054817318935e-16,
+      "local_air_residual_kg_m2": 8.839827546096875e-13,
+      "local_vapour_residual_kg_m2": 7.0003753012799115e-15,
+      "max_CFL": 0.4,
+      "pressure_change_Pa": 1.7838192434282972e-11
+    },
+    "sphere_convergent": {
+      "steps": 31,
+      "time_s": 21600.0,
+      "relative_M_change_max": 1.4476944749713458,
+      "relative_total_air": 0.0,
+      "relative_total_vapour": -1.5282054817318935e-16,
+      "local_air_residual_kg_m2": 1.8189894035458565e-12,
+      "local_vapour_residual_kg_m2": 1.4210854715202004e-14,
+      "max_CFL": 0.4,
+      "pressure_change_Pa": 146687.64267647165
+    }
+  },
+  "array_sha256": "e72609f371e78484b47533aac6527ae8785e7be548a2c6744f03baa77c02b9f5",
+  "solver_sha256": "7a2f0c843b9cba4491db2c85b33958b9380b2cbf8210564fafe01706b3078293",
+  "array_digests": {
+    "mountain_z_m": "7eda5e80b7e837f6e8cafa92b7b40020e27acf8ca68baf09b1c48276b81e3734",
+    "rest_pressure_initial_Pa": "943d1b1c19df4723653e5c577fd8ec39c9f8670bdbe586421dda3cb6d7f849cd",
+    "rest_pressure_final_Pa": "2be00a985afaec1a34b5268832121f0d79c7e9bab92a22b29341b0ccf7c67512",
+    "rest_speed_m_s": "1ba29adadf9de7674a9e555b64ac0e72f7606ee038a8425fe0a1a4e104640a8c",
+    "pulse_X_m": "296896af7634ca69999bca2d41e40da543d665a79ea3c9351f1c2328e24af54b",
+    "pulse_Y_m": "2d04c6c02952ec352a19d8ce081f3bb594fc0ef557d7d9d7c88162f57bc00ade",
+    "pulse_seconds": "ca6ed33dfeb2eb1bcbb32ef9aa703f755ed628b00a6b9ddb078567d44b47d3b4",
+    "pulse_states": "1d1483d413bcb0649f7b6d82a11e24d06f0440e8f4618018f151e5d652976031",
+    "acoustic_x_64": "326871cfc8c04d082dd1ad982994557ad867e5a1bdbaea43ebb67aadcc3bdb3d",
+    "acoustic_solution_64": "4285f50dad42a845c89248d418751a89e8a25b826b4c53edbbe145bcaef662fc",
+    "acoustic_x_128": "1593ad5909436165f5839d63e2955b40ae77a42219531562b81e0dcb6f99bd34",
+    "acoustic_solution_128": "412b1816f1a2bc3ac2549a6b35f4299e38c3bf002473825debca3f30817008dc",
+    "acoustic_x_256": "d4a3a4866a7b8e958150daebd15943e74fafc312f647dd79205085051ac39489",
+    "acoustic_solution_256": "dd87c341e7637edf85b3c2abbf667da5946f30f521eea5d97192b9ce919b8193",
+    "sphere_divfree_initial_Pa": "109fdad726275ee1b428af306428fb7ef0c3e12c816b680dd3bec173739bc589",
+    "sphere_divfree_final_Pa": "e5e539e1c2eaf87b80c943e9666e40fcfb2e42c195432b1edf1b1f834609610c",
+    "sphere_divfree_u_e": "c63195162bfe092fe40f08438395fd1bf3543be95e8dd30c50f70515d837bf2b",
+    "sphere_divfree_v_n": "9b515a144060515a7a6e441f350384205757ec4395dddd7515ceb7b4fd06959c",
+    "sphere_divfree_vapour_final": "3a8eec5d7d98bb6fbac5140db02af65a2ec16f4a0699381e345b246eaf1de1ef",
+    "sphere_convergent_initial_Pa": "109fdad726275ee1b428af306428fb7ef0c3e12c816b680dd3bec173739bc589",
+    "sphere_convergent_final_Pa": "fc2c01efd39742cd2897dc6eaa6e5b5b571d14a2e002a428d6860f9a4c6d1329",
+    "sphere_convergent_u_e": "dc5d4ed22ebc8b0a1b63da53daf93addd99b5e0261e527f170ff34dafd819660",
+    "sphere_convergent_v_n": "95173f697116691cd975af5ede22cb82caab6391e56835787025d143c0dca202",
+    "sphere_convergent_vapour_final": "461a191d0d5b4f01a01083a302f58714dbcbe9d5f2c3fc5cf6d7b1658eed038a"
+  }
+}

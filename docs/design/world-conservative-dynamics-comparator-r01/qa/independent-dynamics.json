@@ -1,0 +1,269 @@
+{
+  "solver_sha256": "7a2f0c843b9cba4491db2c85b33958b9380b2cbf8210564fafe01706b3078293",
+  "contract_sha256": "e4447e5e113d560bc0cc3d806c2908629488eefed12c66dd1effaddaf3d0bade",
+  "scope": "Independent planar finite-volume integrated column checks and spherical prescribed flow mass/tracer only. No spherical momentum, vertical air layers, prognostic energy, cloud phase changes, pressure/temperature observations. Global physical dynamics and climate not accepted. Independent direct formula reconstructs flux for per-step mass and vapor check.",
+  "tests": {
+    "flat_rest": {
+      "pass_": true,
+      "metrics": {
+        "steps": 80,
+        "seconds": 1391.1852737741488,
+        "max_rel_air_vapor_dry": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_independent_face_balance_residual_kg_m2": 0.0,
+        "min_air_kg_m2": 10332.27452799886,
+        "min_vapor_kg_m2": 92.99047075198973,
+        "min_dry_kg_m2": 10239.28405724687,
+        "max_q": 0.009,
+        "CFL_max": 0.4,
+        "relative_mass_field_change": 0.0,
+        "velocity_max_m_s": 0.0,
+        "pressure_change_max_Pa": 0.0
+      }
+    },
+    "terrain_hydrostatic_rest": {
+      "pass_": true,
+      "metrics": {
+        "steps": 80,
+        "seconds": 1391.1852737741488,
+        "max_rel_air_vapor_dry": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_independent_face_balance_residual_kg_m2": 0.0,
+        "min_air_kg_m2": 3769.6151769052226,
+        "min_vapor_kg_m2": 33.926536592147,
+        "min_dry_kg_m2": 3735.6886403130757,
+        "max_q": 0.009000000000000001,
+        "CFL_max": 0.4,
+        "relative_mass_field_change": 2.4032301356686375e-16,
+        "velocity_max_m_s": 2.0230093829398249e-13,
+        "pressure_change_max_Pa": 1.7838192434282972e-11
+      }
+    },
+    "signed_pressure_gradient": {
+      "pass_": true,
+      "metrics": [
+        {
+          "sign": -1,
+          "analytical_momentum_acceleration_error": 5.156763904778927e-12,
+          "relative": 1.1563082185705328e-13,
+          "max_acceleration_nonzero": 44.59679367456437,
+          "sign_match": true
+        },
+        {
+          "sign": 1,
+          "analytical_momentum_acceleration_error": 5.156763904778927e-12,
+          "relative": 1.1563082185705328e-13,
+          "max_acceleration_nonzero": 44.59679367456437,
+          "sign_match": true
+        }
+      ],
+      "reversal_error": 9.537259870739945e-12
+    },
+    "variable_air_vapor_conservation": {
+      "pass_": true,
+      "metrics": {
+        "steps": 160,
+        "seconds": 2742.8392460291566,
+        "max_rel_air_vapor_dry": [
+          1.564882413293459e-16,
+          3.2601716943613725e-16,
+          1.5767077212024777e-16
+        ],
+        "max_independent_face_balance_residual_kg_m2": 1.4210854715202004e-14,
+        "min_air_kg_m2": 10166.958135550878,
+        "min_vapor_kg_m2": 30.500874406652635,
+        "min_dry_kg_m2": 10044.954637924267,
+        "max_q": 0.012000000000000005,
+        "CFL_max": 0.4000000000000001,
+        "q_min_final": 0.003302526184944413,
+        "q_max_final": 0.01169747381505559,
+        "momentum_rel_change": [
+          0.0,
+          4.507155958351039e-19
+        ]
+      }
+    },
+    "constant_q_nonuniform_mass": {
+      "pass_": true,
+      "metrics": {
+        "steps": 80,
+        "seconds": 1360.5795220778373,
+        "max_rel_air_vapor_dry": [
+          1.564882413293459e-16,
+          0.0,
+          3.18389097313013e-16
+        ],
+        "max_independent_face_balance_residual_kg_m2": 2.842170943040401e-14,
+        "min_air_kg_m2": 10166.958135550878,
+        "min_vapor_kg_m2": 172.83828830436494,
+        "min_dry_kg_m2": 9994.119847246513,
+        "max_q": 0.01700000000000001,
+        "CFL_max": 0.4000000000000001
+      },
+      "max_q_error": 1.0408340855860843e-17,
+      "mass_evolved": 178.86580243768367
+    },
+    "zero_water": {
+      "pass_": true,
+      "metrics": {
+        "steps": 40,
+        "seconds": 689.2603279197929,
+        "max_rel_air_vapor_dry": [
+          3.1297648265869185e-16,
+          0.0,
+          3.1297648265869185e-16
+        ],
+        "max_independent_face_balance_residual_kg_m2": 0.0,
+        "min_air_kg_m2": 10228.95178271887,
+        "min_vapor_kg_m2": 0.0,
+        "min_dry_kg_m2": 10228.95178271887,
+        "max_q": 0.0,
+        "CFL_max": 0.4000000000000001
+      }
+    },
+    "planar_periodic_seam": {
+      "pass_": true,
+      "cyclic_shift_error": 0.0
+    },
+    "CFL_reject": {
+      "pass_": true,
+      "excess_1p01_rejected": true
+    },
+    "temporal_convergence": {
+      "pass_": true,
+      "dt_factor": [
+        0.8,
+        0.4,
+        0.2
+      ],
+      "L1_normalized_error_between_adjacent_solutions": [
+        8.48226267333325e-06,
+        4.139146508543729e-06
+      ],
+      "observed_order": 1.0351158452250588,
+      "metrics": [
+        {
+          "steps": 72,
+          "seconds": 1000.0,
+          "max_rel_air_vapor_dry": [
+            3.1297648265869175e-16,
+            1.5282054817318935e-16,
+            3.142334163239878e-16
+          ],
+          "max_independent_face_balance_residual_kg_m2": 7.105427357601002e-15,
+          "min_air_kg_m2": 10316.903368887113,
+          "min_vapor_kg_m2": 30.99682358399658,
+          "min_dry_kg_m2": 10266.837488800138,
+          "max_q": 0.005,
+          "CFL_max": 0.32000000000000006
+        },
+        {
+          "steps": 144,
+          "seconds": 1000.0,
+          "max_rel_air_vapor_dry": [
+            3.1297648265869175e-16,
+            1.5282054817318935e-16,
+            3.142334163239878e-16
+          ],
+          "max_independent_face_balance_residual_kg_m2": 7.105427357601002e-15,
+          "min_air_kg_m2": 10317.136627032365,
+          "min_vapor_kg_m2": 30.99682358399658,
+          "min_dry_kg_m2": 10267.023435495028,
+          "max_q": 0.005,
+          "CFL_max": 0.16000000000000003
+        },
+        {
+          "steps": 288,
+          "seconds": 1000.0,
+          "max_rel_air_vapor_dry": [
+            3.1297648265869175e-16,
+            1.5282054817318935e-16,
+            3.142334163239878e-16
+          ],
+          "max_independent_face_balance_residual_kg_m2": 7.105427357601002e-15,
+          "min_air_kg_m2": 10317.250132107461,
+          "min_vapor_kg_m2": 30.99682358399658,
+          "min_dry_kg_m2": 10267.114625414395,
+          "max_q": 0.005,
+          "CFL_max": 0.08000000000000002
+        }
+      ]
+    },
+    "sphere_divergence_free": {
+      "pass_": true,
+      "metrics": {
+        "max_relative_air_vapor_dry_delta": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_local_mass_residual_kg_m2": 1.0658772786458344e-12,
+        "max_local_vapor_residual_kg_m2": 1.8374437834912293e-14,
+        "CFL_max": 0.31,
+        "pole_flux_kg_s": 0.0,
+        "global_flux_divergence_kg_s_abs": 1.6689300537109375e-06,
+        "min_air": 10332.27452799886,
+        "min_vapor": 113.65501980798743,
+        "min_dry": 10218.619508190872
+      },
+      "max_uniform_q_error": 1.734723475976807e-18,
+      "max_relative_mass_evolution": 1.7604927149551415e-16
+    },
+    "sphere_convergent": {
+      "pass_": true,
+      "metrics": {
+        "max_relative_air_vapor_dry_delta": [
+          1.33339093203703e-16,
+          3.788042420559747e-16,
+          1.3482213670748536e-16
+        ],
+        "max_local_mass_residual_kg_m2": 6.366462912410498e-12,
+        "max_local_vapor_residual_kg_m2": 5.684341886080802e-14,
+        "CFL_max": 0.31,
+        "pole_flux_kg_s": 0.0,
+        "global_flux_divergence_kg_s_abs": 5.340576171875e-05,
+        "min_air": 5164.041880180319,
+        "min_vapor": 56.80446068198352,
+        "min_dry": 5107.237419498336
+      },
+      "max_uniform_q_error": 1.0408340855860843e-17,
+      "max_relative_mass_evolution": 7.411921532175864
+    },
+    "sphere_seam": {
+      "pass_": true,
+      "max_mass_shift_error": 0.0,
+      "max_vapor_shift_error": 0.0,
+      "metrics": {
+        "max_relative_air_vapor_dry_delta": [
+          1.33339093203703e-16,
+          2.3348709747415667e-16,
+          2.672744139462092e-16
+        ],
+        "max_local_mass_residual_kg_m2": 1.8189894035458565e-12,
+        "max_local_vapor_residual_kg_m2": 1.7541523789077473e-14,
+        "CFL_max": 0.31,
+        "pole_flux_kg_s": 0.0,
+        "global_flux_divergence_kg_s_abs": 4.57763671875e-05,
+        "min_air": 7265.453192966194,
+        "min_vapor": 14.53090638593291,
+        "min_dry": 7163.736848264668
+      }
+    },
+    "sphere_CFL_reject": {
+      "pass_": true
+    },
+    "local_coriolis_period": {
+      "pass_": true,
+      "period_abs_error": 2.9103830456733704e-11
+    }
+  },
+  "tests_passed": 14,
+  "test_count": 14,
+  "all_pass": true
+}

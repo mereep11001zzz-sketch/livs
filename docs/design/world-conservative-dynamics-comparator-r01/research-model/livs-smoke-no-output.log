@@ -1,0 +1,172 @@
+CONFIG livs-smoke {'radius': 0.19620153822005965, 'year': 56.0} {'rotationperiod': 1.0, 'gravity': 9.80665, 'obliquity': 23.4, 'eccentricity': 0.0, 'fixedorbit': True, 'keplerian': True, 'meananomaly0': 0.0, 'aquaplanet': True, 'timestep': 10.0, 'writefrequency': 4, 'seaice': True, 'runsteps': 576}
+mkdir: cannot create directory ‘/workspace/scratch/b46886e90ef6/w117-model-deps/livs-smoke/’: File exists
+Checking for /workspace/scratch/b46886e90ef6/w117-model-deps/py/exoplasim/plasim/run/most_plasim_t21_l10_p1.x....
+Mean Molecular Weight set to 28.9703 g/mol
+rm: cannot remove '/workspace/scratch/b46886e90ef6/w117-model-deps/livs-smoke/plasim_restart': No such file or directory
+Writing configuration....
+1
+1367.0
+None
+None
+
+287.0000002469167
+1.011
+1
+0
+1.0
+0
+180.0
+None
+9.80665
+0.19620153822005965
+0.0
+23.4
+None
+1
+None
+1
+0
+0
+
+8.0
+8
+15.0
+None
+None
+None
+None
+None
+None
+None
+50.0
+None
+0
+None
+None
+None
+ECHAM-3
+0
+None
+1
+0
+None
+0
+0
+None
+1.0
+50.0
+4
+None
+0
+None
+10.0
+None
+None
+toggle|0&start|320&end|576&interval|4
+480
+
+None
+None
+0
+4
+VITHRESH|0.145&GPITHRESH|0.37&VMXTHRESH|33.0&LAVTHRESH|1.2e-05&VRMTHRESH|0.577&MINSURFTEMP|298.15&MAXSURFTEMP|373.15&WINDTHRESH|33.0&SWINDTHRESH|20.5&SIZETHRESH|30&ENDTHRESH|16&MINSTORMLEN|256&MAXSTORMLEN|1024&NKTRIGGER|0&toggle|0
+
+4838400.0
+0&2.0&-1.0
+0.0005
+0.0
+None
+576
+0.0
+0
+1
+1.0
+0.5
+1.0
+2.0
+0.0
+0.0
+1.0
+1
+0.0
+0
+5e-09
+1
+1000.0
+1e-12
+1
+1
+None
+Writing to /tmp/livs-w117-reference-model/livs-smoke.cfg....
+At line 1457 of file outmod.f90
+Fortran runtime warning: An array temporary was created
+At line 1458 of file outmod.f90
+Fortran runtime warning: An array temporary was created
+At line 801 of file plasim.f90
+Fortran runtime warning: An array temporary was created for argument '_formal_183' of procedure 'mpputgp'
+At line 802 of file plasim.f90
+Fortran runtime warning: An array temporary was created for argument '_formal_183' of procedure 'mpputgp'
+cannot reshape array of size 2048 into shape (0,32,64)
+Error writing output to MOST.00000.npz; log written to burnout
+Going to stop here just in case......
+ExoPlaSim has crashed or begun producing garbage. All working files have been moved to /workspace/scratch/b46886e90ef6/w117-model-deps/livs-smoke_crashed/
+mkdir: cannot create directory ‘/workspace/scratch/b46886e90ef6/w117-model-deps/livs-smoke_crashed’: File exists
+mv: cannot stat '/workspace/scratch/b46886e90ef6/w117-model-deps/livs-smoke/*': No such file or directory
+Traceback (most recent call last):
+  File "/workspace/scratch/b46886e90ef6/w117-model-deps/py/exoplasim/__init__.py", line 1374, in postprocess
+    pyburn.postprocess(inputfile,inputfile+self.extension,logfile=log,namelist=namelist,
+  File "/workspace/scratch/b46886e90ef6/w117-model-deps/py/exoplasim/pyburn.py", line 3696, in postprocess
+    data = dataset(rawfile, variables, mode=mode,radius=radius,gravity=gravity,gascon=gascon, 
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/b46886e90ef6/w117-model-deps/py/exoplasim/pyburn.py", line 1400, in dataset
+    rawdata = readfile(filename)
+              ^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/b46886e90ef6/w117-model-deps/py/exoplasim/pyburn.py", line 588, in readfile
+    data[key] = refactorvariable(variables[key],headers[key],ntimes=ntimes,nlev=nlevs)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/b46886e90ef6/w117-model-deps/py/exoplasim/pyburn.py", line 541, in refactorvariable
+    newvar = np.reshape(variable,(ntimes,dim2,dim1))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/numpy/_core/fromnumeric.py", line 324, in reshape
+    return _wrapfunc(a, 'reshape', shape, order=order)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/numpy/_core/fromnumeric.py", line 54, in _wrapfunc
+    return _wrapit(obj, method, *args, **kwds)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/numpy/_core/fromnumeric.py", line 46, in _wrapit
+    result = getattr(arr, method)(*args, **kwds)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: cannot reshape array of size 2048 into shape (0,32,64)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/workspace/scratch/b46886e90ef6/w117-model-deps/py/exoplasim/__init__.py", line 1078, in _run
+    timeavg=self.postprocess(dataname,None,
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/b46886e90ef6/w117-model-deps/py/exoplasim/__init__.py", line 1406, in postprocess
+    raise RuntimeError("Going to stop here just in case......")
+RuntimeError: Going to stop here just in case......
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/workspace/scratch/b46886e90ef6/w117-model-deps/py/exoplasim/__init__.py", line 1093, in _run
+    self._crash()
+  File "/workspace/scratch/b46886e90ef6/w117-model-deps/py/exoplasim/__init__.py", line 1989, in _crash
+    raise RuntimeError("ExoPlaSim has crashed or begun producing garbage. All working files have been moved to %s_crashed/"%(os.getcwd()+"/"+self.modelname))
+RuntimeError: ExoPlaSim has crashed or begun producing garbage. All working files have been moved to /workspace/scratch/b46886e90ef6/w117-model-deps/livs-smoke_crashed/
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/tmp/livs-w117-reference-model/run-comparator.py", line 20, in <module>
+    model.run(years=1)
+  File "/workspace/scratch/b46886e90ef6/w117-model-deps/py/exoplasim/__init__.py", line 613, in run
+    self._run(**kwargs)
+  File "/workspace/scratch/b46886e90ef6/w117-model-deps/py/exoplasim/__init__.py", line 1147, in _run
+    self._crash() #Bring in the cleaners
+    ^^^^^^^^^^^^^
+  File "/workspace/scratch/b46886e90ef6/w117-model-deps/py/exoplasim/__init__.py", line 1989, in _crash
+    raise RuntimeError("ExoPlaSim has crashed or begun producing garbage. All working files have been moved to %s_crashed/"%(os.getcwd()+"/"+self.modelname))
+RuntimeError: ExoPlaSim has crashed or begun producing garbage. All working files have been moved to /workspace/scratch/b46886e90ef6/w117-model-deps/livs-smoke_crashed/

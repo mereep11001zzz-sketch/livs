@@ -1,0 +1,2816 @@
+{
+  "scope": "4 physical model days, cold-start aquaplanets; different radius+orbital year jointly; no climate equilibrium or precipitation comparison, no LIVS geography or calibration",
+  "cases": {
+    "earth": {
+      "runtime": {
+        "case": "earth-smoke-v3",
+        "params": {
+          "radius": 1.0,
+          "year": 365.25
+        },
+        "common": {
+          "rotationperiod": 1.0,
+          "gravity": 9.80665,
+          "obliquity": 23.4,
+          "eccentricity": 0.0,
+          "fixedorbit": true,
+          "keplerian": true,
+          "meananomaly0": 0.0,
+          "aquaplanet": true,
+          "timestep": 10.0,
+          "writefrequency": 4,
+          "snapshots": 144,
+          "otherargs": {
+            "NSTPW@plasim_namelist": "144",
+            "NDIAG@plasim_namelist": "144"
+          },
+          "seaice": true,
+          "runsteps": 576
+        },
+        "seconds": 33.7607287790006,
+        "workdir": "/workspace/scratch/b46886e90ef6/w117-model-deps/earth-smoke-v3",
+        "source_version": "3.4.2"
+      },
+      "snapshot_full_sha256": "029383cff91df8f876a5f5d33b128920acf72dcbe70d0056fbc0ef844eb62523",
+      "regular_full_sha256": "ec706078e5fa0a4398722fc6c8978d216f922328f149fafb521b614748648463",
+      "metadata_sha256": "e536633297b39aee6c13dd3da320ede4cbb8e5a50c77c52a184eaa2fbbd7a6cf",
+      "regular_time_resampled_not_independent": [
+        161.0,
+        197.0,
+        233.0,
+        269.0,
+        305.0,
+        341.0,
+        377.0,
+        413.0,
+        449.0,
+        485.0,
+        521.0,
+        557.0
+      ],
+      "selected_snapshot_sha256": "45aebc28df366cf20d92d64ed569179c0039d2992666bdcb1f09b15f6e7d5d4b",
+      "selected_snapshot_bytes": 1322371,
+      "all_decoded_fields": {
+        "lat": {
+          "shape": [
+            32
+          ],
+          "dtype": "float64",
+          "sha256": "a4ee0577664a99f22c748ff2142a90f38d53426dde994fb7995c297912d33c8f",
+          "finite_count": 32,
+          "total_count": 32
+        },
+        "lon": {
+          "shape": [
+            64
+          ],
+          "dtype": "float64",
+          "sha256": "2269c9d310117b48c4a1e91269a91076c22a1ff2cc04ce56e690a3efd9298ef8",
+          "finite_count": 64,
+          "total_count": 64
+        },
+        "lev": {
+          "shape": [
+            10
+          ],
+          "dtype": "float64",
+          "sha256": "d847ced1ed97d59d81970fdeb5dd24b14ac7643d0c8db81a36f737b154b501bd",
+          "finite_count": 10,
+          "total_count": 10
+        },
+        "levp": {
+          "shape": [
+            11
+          ],
+          "dtype": "float64",
+          "sha256": "40a69f10a84f6443ba765f050d0d65161adcd6bb052a4018803d47d3644a8f26",
+          "finite_count": 11,
+          "total_count": 11
+        },
+        "time": {
+          "shape": [
+            4
+          ],
+          "dtype": "int64",
+          "sha256": "35ada18181b12f87afd239348faaf1d5c2e27e99a2d6e08ec405c939f2aeda12",
+          "finite_count": 4,
+          "total_count": 4
+        },
+        "nu": {
+          "shape": [
+            4
+          ],
+          "dtype": "float32",
+          "sha256": "c3e622077cb0277fa0cbc45ab7eac7a351b89d01fbfb2bcc6bbdc0ad1350c84b",
+          "finite_count": 4,
+          "total_count": 4
+        },
+        "lambda": {
+          "shape": [
+            4
+          ],
+          "dtype": "float32",
+          "sha256": "c964d335e5f21692f63282a6e6de3d14d80774d02d6faf3f732bad00ca90da43",
+          "finite_count": 4,
+          "total_count": 4
+        },
+        "zdec": {
+          "shape": [
+            4
+          ],
+          "dtype": "float32",
+          "sha256": "ddef2b04d50873d0054480212c1e96e93a0aaacb5a2071b68ba3f2bcfcfd7621",
+          "finite_count": 4,
+          "total_count": 4
+        },
+        "rdist": {
+          "shape": [
+            4
+          ],
+          "dtype": "float32",
+          "sha256": "f6bb1294da2f78cd935b01c7656280df5eaa0439e9d97bc03775825a41a508e4",
+          "finite_count": 4,
+          "total_count": 4
+        },
+        "rasc": {
+          "shape": [
+            4
+          ],
+          "dtype": "float32",
+          "sha256": "9cb5598df88c17869ac9121bfabb8826dd88a0faa00d105b64169c03ba218b65",
+          "finite_count": 4,
+          "total_count": 4
+        },
+        "mld": {
+          "shape": [
+            4,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "4b5ab24a508f38535e9ef4b7265c70088df99e74c38dfbdf4362ed3258364f8c",
+          "finite_count": 8192,
+          "total_count": 8192
+        },
+        "sg": {
+          "shape": [
+            4,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "c35020473aed1b4642cd726cad727b63fff2824ad68cedd7ffb73c7cbd890479",
+          "finite_count": 8192,
+          "total_count": 8192
+        },
+        "ta": {
+          "shape": [
+            4,
+            10,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "2648bb3fe60b53dd0ff9edb456dcd374b4e13154568ea39db5e745e3db1b1668",
+          "finite_count": 81920,
+          "total_count": 81920
+        },
+        "ua": {
+          "shape": [
+            4,
+            10,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "2ecbda497cf2421c4165e6e0785320f1867504d7e1714ee83b0a04ceb86e549c",
+          "finite_count": 81920,
+          "total_count": 81920
+        },
+        "va": {
+          "shape": [
+            4,
+            10,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "3ea854ce2bff0b42946ff9c5e1c5e48493bf3c55e1ad06ed529d42d6466e80ee",
+          "finite_count": 81920,
+          "total_count": 81920
+        },
+        "hus": {
+          "shape": [
+            4,
+            10,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "67dd7698618b514255c5819b68d883ce243f5b64ab7a35bf8dabb565ca6c46e5",
+          "finite_count": 81920,
+          "total_count": 81920
+        },
+        "ps": {
+          "shape": [
+            4,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "572a6af87eb5125a18e55073bf9decf14ba0e4dcc541a353e79eecb8d23f07e4",
+          "finite_count": 8192,
+          "total_count": 8192
+        },
+        "wap": {
+          "shape": [
+            4,
+            10,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "d9cc95ff3939f952471a9c209c7a53b9e40cdec0e65715212d5c912b41508083",
+          "finite_count": 81920,
+          "total_count": 81920
+        },
+        "wa": {
+          "shape": [
+            4,
+            10,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "97fd154521af621de91fa7930d5ce6e0acc0eed1784af79d0a002a3a38210c1b",
+          "finite_count": 81920,
+          "total_count": 81920
+        },
+        "zeta": {
+          "shape": [
+            4,
+            10,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "14770ed86bb33894504722d5af0e98c05d5f2b8d03b4fb11a45214975b825240",
+          "finite_count": 81920,
+          "total_count": 81920
+        },
+        "ts": {
+          "shape": [
+            4,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "8eb5f03a08baae83be843e219c34c4634347b43ac8e8827cf37012b85ff1e74a",
+          "finite_count": 8192,
+          "total_count": 8192
+        },
+        "mrso": {
+          "shape": [
+            4,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "c35020473aed1b4642cd726cad727b63fff2824ad68cedd7ffb73c7cbd890479",
+          "finite_count": 8192,
+          "total_count": 8192
+        },
+        "snd": {
+          "shape": [
+            4,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "c35020473aed1b4642cd726cad727b63fff2824ad68cedd7ffb73c7cbd890479",
+          "finite_count": 8192,
+          "total_count": 8192
+        },
+        "prl": {
+          "shape": [
+            4,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "c35020473aed1b4642cd726cad727b63fff2824ad68cedd7ffb73c7cbd890479",
+          "finite_count": 8192,
+          "total_count": 8192
+        },
+        "prc": {
+          "shape": [
+            4,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "c35020473aed1b4642cd726cad727b63fff2824ad68cedd7ffb73c7cbd890479",
+          "finite_count": 8192,
+          "total_count": 8192
+        },
+        "prsn": {
+          "shape": [
+            4,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "c35020473aed1b4642cd726cad727b63fff2824ad68cedd7ffb73c7cbd890479",
+          "finite_count": 8192,
+          "total_count": 8192
+        },
+        "hfss": {
+          "shape": [
+            4,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "2bcff940a2758506c6df01bee62cfc8428b90f485a100f7bd852ca8c2408b21a",
+          "finite_count": 8192,
+          "total_count": 8192
+        },
+        "hfls": {
+          "shape": [
+            4,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "af7c5e0e0b54db8d60a7f9d770310ebbcbb01eba07e3b1e522d04889ef0427d8",
+          "finite_count": 8192,
+          "total_count": 8192
+        },
+        "stf": {
+          "shape": [
+            4,
+            10,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "5e99db7cc024d611fc8cf06873cc0cf56dda6c02ccfb30664e6294d8b55f7e7c",
+          "finite_count": 81920,
+          "total_count": 81920
+        },
+        "psi": {
+          "shape": [
+            4,
+            10,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "a05230ee428ce72201990cb739a8fc251bbc27a471fa9069b4e95f7491f823c3",
+          "finite_count": 81920,
+          "total_count": 81920
+        },
+        "psl": {
+          "shape": [
+            4,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "11f385a7e5ec16eefa8f0ec04497c0c778cf5e6b97b0e43c52fc2f4d7fe55b2a",
+          "finite_count": 8192,
+          "total_count": 8192
+        },
+        "pl": {
+          "shape": [
+            4,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "de44f05aca8b03d834dc70e31c0d113d7fcf9777af7a6537487a85030af43cef",
+          "finite_count": 8192,
+          "total_count": 8192
+        },
+        "d": {
+          "shape": [
+            4,
+            10,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "f903254f080bad25a53ee976e85be86bb9d7f99bd16b02dbf6b5afb03a45c6f4",
+          "finite_count": 81920,
+          "total_count": 81920
+        },
+        "zg": {
+          "shape": [
+            4,
+            11,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "e4e47740f765885d0d88084d1421eea9bc39215b3731d04c1e4f33e3fa5eb48e",
+          "finite_count": 90112,
+          "total_count": 90112
+        },
+        "hur": {
+          "shape": [
+            4,
+            10,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "144a4ddde647b1ced8aaac9b999e42551e88623ceb3127a0deedb965d8d61b69",
+          "finite_count": 81920,
+          "total_count": 81920
+        },
+        "u3": {
+          "shape": [
+            4,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "5cac83b264075b5935fa7f81a9bc5b64c239da2c06a79a4ffe9169154fcac3e7",
+          "finite_count": 8192,
+          "total_count": 8192
+        },
+        "mrro": {
+          "shape": [
+            4,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "c35020473aed1b4642cd726cad727b63fff2824ad68cedd7ffb73c7cbd890479",
+          "finite_count": 8192,
+          "total_count": 8192
+        },
+        "clw": {
+          "shape": [
+            4,
+            10,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "dae4d3dce1bb0a9414f61a65ee07622fa225ec01e6efe6df6e78f9ad5c58480d",
+          "finite_count": 81920,
+          "total_count": 81920
+        },
+        "cl": {
+          "shape": [
+            4,
+            10,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "dae4d3dce1bb0a9414f61a65ee07622fa225ec01e6efe6df6e78f9ad5c58480d",
+          "finite_count": 81920,
+          "total_count": 81920
+        },
+        "clt": {
+          "shape": [
+            4,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "c35020473aed1b4642cd726cad727b63fff2824ad68cedd7ffb73c7cbd890479",
+          "finite_count": 8192,
+          "total_count": 8192
+        },
+        "tas": {
+          "shape": [
+            4,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "4358071b9b611aa5b88234ca3b3e36334442326cc1dd919e7d252a1ee55ff6b2",
+          "finite_count": 8192,
+          "total_count": 8192
+        },
+        "tsa": {
+          "shape": [
+            4,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "8eb5f03a08baae83be843e219c34c4634347b43ac8e8827cf37012b85ff1e74a",
+          "finite_count": 8192,
+          "total_count": 8192
+        },
+        "tsod": {
+          "shape": [
+            4,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "c35020473aed1b4642cd726cad727b63fff2824ad68cedd7ffb73c7cbd890479",
+          "finite_count": 8192,
+          "total_count": 8192
+        },
+        "lsm": {
+          "shape": [
+            4,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "c35020473aed1b4642cd726cad727b63fff2824ad68cedd7ffb73c7cbd890479",
+          "finite_count": 8192,
+          "total_count": 8192
+        },
+        "z0": {
+          "shape": [
+            4,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "c10761e9c07483d9556599d78b03e2953723855c4d55ab10894d1c4134876229",
+          "finite_count": 8192,
+          "total_count": 8192
+        },
+        "alb1": {
+          "shape": [
+            4,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "014cfa439b63a4b70edf2549b8f099c7932f1eafaa80c56ce3463ee90c3ef4cb",
+          "finite_count": 8192,
+          "total_count": 8192
+        },
+        "alb": {
+          "shape": [
+            4,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "014cfa439b63a4b70edf2549b8f099c7932f1eafaa80c56ce3463ee90c3ef4cb",
+          "finite_count": 8192,
+          "total_count": 8192
+        },
+        "rss": {
+          "shape": [
+            4,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "1d595420088d7ea9f8900bbab5446fce4a8d7dc94a0b917ff205afa3c7ab304c",
+          "finite_count": 8192,
+          "total_count": 8192
+        },
+        "rls": {
+          "shape": [
+            4,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "d8e176e4e4da266ef7184b9a31c1c8b18ec3ce100bf540a2febd7a89e92f2e72",
+          "finite_count": 8192,
+          "total_count": 8192
+        },
+        "rst": {
+          "shape": [
+            4,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "b6817ab1fc0384421a1cbf78b7c3f8f125d1f7168184478a9d14a11b51f1f6c5",
+          "finite_count": 8192,
+          "total_count": 8192
+        },
+        "rlut": {
+          "shape": [
+            4,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "c9e17f27c3006964438ab6055a963f500d25c2f72e1a0d5b99fa7a5d92b3fb44",
+          "finite_count": 8192,
+          "total_count": 8192
+        },
+        "tauu": {
+          "shape": [
+            4,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "841a9904eb9b7ca2790859d6ddabb9b923814430526de0684509fff13260ea28",
+          "finite_count": 8192,
+          "total_count": 8192
+        },
+        "tauv": {
+          "shape": [
+            4,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "e3be515b7e2617cc10ab2401ac1e56a3e714f101cbaf7507f9f81db11923cc8a",
+          "finite_count": 8192,
+          "total_count": 8192
+        },
+        "evap": {
+          "shape": [
+            4,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "427e0fdd5476cfc02f345f96473f0a304ad81236c4b02cc98ad8cf2e3ed165e5",
+          "finite_count": 8192,
+          "total_count": 8192
+        },
+        "tso": {
+          "shape": [
+            4,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "c35020473aed1b4642cd726cad727b63fff2824ad68cedd7ffb73c7cbd890479",
+          "finite_count": 8192,
+          "total_count": 8192
+        },
+        "alb2": {
+          "shape": [
+            4,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "014cfa439b63a4b70edf2549b8f099c7932f1eafaa80c56ce3463ee90c3ef4cb",
+          "finite_count": 8192,
+          "total_count": 8192
+        },
+        "rsut": {
+          "shape": [
+            4,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "7b3edd83a5c1ae80e425f8a84185383e88e48e75e8d5eb956c84fb168532e9b9",
+          "finite_count": 8192,
+          "total_count": 8192
+        },
+        "ssru": {
+          "shape": [
+            4,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "6f2a5302c2d7bd133c3418e4ec6fa3860d01bdc423954abaaf8e1c9e3285a102",
+          "finite_count": 8192,
+          "total_count": 8192
+        },
+        "stru": {
+          "shape": [
+            4,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "9c562607d3eeb36f584a40ad25fc17a294aef0a539117e49e65ad030c4dfd1cf",
+          "finite_count": 8192,
+          "total_count": 8192
+        },
+        "tso2": {
+          "shape": [
+            4,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "c35020473aed1b4642cd726cad727b63fff2824ad68cedd7ffb73c7cbd890479",
+          "finite_count": 8192,
+          "total_count": 8192
+        },
+        "tso3": {
+          "shape": [
+            4,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "c35020473aed1b4642cd726cad727b63fff2824ad68cedd7ffb73c7cbd890479",
+          "finite_count": 8192,
+          "total_count": 8192
+        },
+        "tso4": {
+          "shape": [
+            4,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "c35020473aed1b4642cd726cad727b63fff2824ad68cedd7ffb73c7cbd890479",
+          "finite_count": 8192,
+          "total_count": 8192
+        },
+        "sic": {
+          "shape": [
+            4,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "c35020473aed1b4642cd726cad727b63fff2824ad68cedd7ffb73c7cbd890479",
+          "finite_count": 8192,
+          "total_count": 8192
+        },
+        "sit": {
+          "shape": [
+            4,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "0deb7e539d001eb3fbd8c361197767f5f083066365f6cbfb9025d64981c293c0",
+          "finite_count": 8192,
+          "total_count": 8192
+        },
+        "snm": {
+          "shape": [
+            4,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "c35020473aed1b4642cd726cad727b63fff2824ad68cedd7ffb73c7cbd890479",
+          "finite_count": 8192,
+          "total_count": 8192
+        },
+        "sndc": {
+          "shape": [
+            4,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "c35020473aed1b4642cd726cad727b63fff2824ad68cedd7ffb73c7cbd890479",
+          "finite_count": 8192,
+          "total_count": 8192
+        },
+        "prw": {
+          "shape": [
+            4,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "f69df041b9b726e145df1e6539af4d07d94381ac6c30e1f8e7e23dc035b401d7",
+          "finite_count": 8192,
+          "total_count": 8192
+        },
+        "glac": {
+          "shape": [
+            4,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "c35020473aed1b4642cd726cad727b63fff2824ad68cedd7ffb73c7cbd890479",
+          "finite_count": 8192,
+          "total_count": 8192
+        },
+        "spd": {
+          "shape": [
+            4,
+            10,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "a9869332ffa5f8c8f04606c471ff02987073adade2995f809034354c62b4201d",
+          "finite_count": 81920,
+          "total_count": 81920
+        },
+        "pr": {
+          "shape": [
+            4,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "c35020473aed1b4642cd726cad727b63fff2824ad68cedd7ffb73c7cbd890479",
+          "finite_count": 8192,
+          "total_count": 8192
+        },
+        "ntr": {
+          "shape": [
+            4,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "3c7c7361e386e6559d0a56d6c0800d7f50e938003d666e353f53689c5d14e345",
+          "finite_count": 8192,
+          "total_count": 8192
+        },
+        "nbr": {
+          "shape": [
+            4,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "df57e89bdea8ebf11c066772114e636fe23a11f9453c5bc30c0facf825f52e5d",
+          "finite_count": 8192,
+          "total_count": 8192
+        },
+        "hfns": {
+          "shape": [
+            4,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "43da8dba197ea2f97694d0ecb9cbe05046e5bbd3a0d9d324bf24a3f8bb6d6ca1",
+          "finite_count": 8192,
+          "total_count": 8192
+        },
+        "wfn": {
+          "shape": [
+            4,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "427e0fdd5476cfc02f345f96473f0a304ad81236c4b02cc98ad8cf2e3ed165e5",
+          "finite_count": 8192,
+          "total_count": 8192
+        },
+        "dqo3": {
+          "shape": [
+            4,
+            10,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "dae4d3dce1bb0a9414f61a65ee07622fa225ec01e6efe6df6e78f9ad5c58480d",
+          "finite_count": 81920,
+          "total_count": 81920
+        },
+        "lwth": {
+          "shape": [
+            4,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "c35020473aed1b4642cd726cad727b63fff2824ad68cedd7ffb73c7cbd890479",
+          "finite_count": 8192,
+          "total_count": 8192
+        },
+        "grnz": {
+          "shape": [
+            4,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "c35020473aed1b4642cd726cad727b63fff2824ad68cedd7ffb73c7cbd890479",
+          "finite_count": 8192,
+          "total_count": 8192
+        },
+        "icez": {
+          "shape": [
+            4,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "c35020473aed1b4642cd726cad727b63fff2824ad68cedd7ffb73c7cbd890479",
+          "finite_count": 8192,
+          "total_count": 8192
+        },
+        "netz": {
+          "shape": [
+            4,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "c35020473aed1b4642cd726cad727b63fff2824ad68cedd7ffb73c7cbd890479",
+          "finite_count": 8192,
+          "total_count": 8192
+        },
+        "dpdx": {
+          "shape": [
+            4,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "e69d2444c135a9372fde32e3c860ac60abefcc7a433b39e92130ff074bcf9c6b",
+          "finite_count": 8192,
+          "total_count": 8192
+        },
+        "dpdy": {
+          "shape": [
+            4,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "4467f3553c39fd917022b390d647104d95cc8ac1386fd8cb04f6a05b88ec3851",
+          "finite_count": 8192,
+          "total_count": 8192
+        },
+        "hlpr": {
+          "shape": [
+            4,
+            11,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "56d3937f1e26862fdff7841d8a3c9275b25914de8bf14ef5791745bd6acb159b",
+          "finite_count": 90112,
+          "total_count": 90112
+        },
+        "flpr": {
+          "shape": [
+            4,
+            10,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "0d06b858e274d526f94fd521f88b11e0f923e8f25c4f8235da983a2ba1d36281",
+          "finite_count": 81920,
+          "total_count": 81920
+        },
+        "thetah": {
+          "shape": [
+            4,
+            11,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "e74aba55e24b258c15d0b71bd1d24b10aad6d52e31c203012ab36d52cfb3a61f",
+          "finite_count": 90112,
+          "total_count": 90112
+        },
+        "theta": {
+          "shape": [
+            4,
+            10,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "77678d4456b59b97a2c37417ebff36d4e6e22e9e82cd974f7280332c7a869c04",
+          "finite_count": 81920,
+          "total_count": 81920
+        },
+        "vegf": {
+          "shape": [
+            4,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "057740e8bc505dba2442d7b0287294fc933e249f617a6278d584110e2d3279e0",
+          "finite_count": 8192,
+          "total_count": 8192
+        },
+        "czen": {
+          "shape": [
+            4,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "0bb9539ac08834c588154d4563a4c5cb9a79bc1e61122075b96c9bf27e3352f8",
+          "finite_count": 8192,
+          "total_count": 8192
+        },
+        "wthpr": {
+          "shape": [
+            4,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "c35020473aed1b4642cd726cad727b63fff2824ad68cedd7ffb73c7cbd890479",
+          "finite_count": 8192,
+          "total_count": 8192
+        },
+        "mint": {
+          "shape": [
+            4,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "0b8fa6ddc7572c81356f0eeb4ed7a62b31f8228341fb8a045a93e5b8d3f8301c",
+          "finite_count": 8192,
+          "total_count": 8192
+        },
+        "maxt": {
+          "shape": [
+            4,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "a3bc81ed6c49ca928abf7736006e055b30150152f2b716684c98f4598f04db38",
+          "finite_count": 8192,
+          "total_count": 8192
+        },
+        "cape": {
+          "shape": [
+            4,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "75837f3d3850aba04fbf277f6944ec19f4822c64553baf6d48b61fd9677deef0",
+          "finite_count": 8192,
+          "total_count": 8192
+        },
+        "lnb": {
+          "shape": [
+            4,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "75837f3d3850aba04fbf277f6944ec19f4822c64553baf6d48b61fd9677deef0",
+          "finite_count": 8192,
+          "total_count": 8192
+        },
+        "sdef": {
+          "shape": [
+            4,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "75837f3d3850aba04fbf277f6944ec19f4822c64553baf6d48b61fd9677deef0",
+          "finite_count": 8192,
+          "total_count": 8192
+        },
+        "absz": {
+          "shape": [
+            4,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "c35020473aed1b4642cd726cad727b63fff2824ad68cedd7ffb73c7cbd890479",
+          "finite_count": 8192,
+          "total_count": 8192
+        },
+        "umax": {
+          "shape": [
+            4,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "c35020473aed1b4642cd726cad727b63fff2824ad68cedd7ffb73c7cbd890479",
+          "finite_count": 8192,
+          "total_count": 8192
+        },
+        "vent": {
+          "shape": [
+            4,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "46ac448298521650c9dfcc1d8dad9f941244e7bb071dc84c6841750d864015a9",
+          "finite_count": 8192,
+          "total_count": 8192
+        },
+        "vrumax": {
+          "shape": [
+            4,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "c35020473aed1b4642cd726cad727b63fff2824ad68cedd7ffb73c7cbd890479",
+          "finite_count": 8192,
+          "total_count": 8192
+        },
+        "gpi": {
+          "shape": [
+            4,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "c35020473aed1b4642cd726cad727b63fff2824ad68cedd7ffb73c7cbd890479",
+          "finite_count": 8192,
+          "total_count": 8192
+        },
+        "dfu": {
+          "shape": [
+            4,
+            11,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "683d107d5a00f4506a962bc0cc2725d316df3495a0d8db07645c8788edf9f827",
+          "finite_count": 90112,
+          "total_count": 90112
+        },
+        "dfd": {
+          "shape": [
+            4,
+            11,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "6de53b24e943e156c995fda544b6471677ab81012753eea29c2256958857944c",
+          "finite_count": 90112,
+          "total_count": 90112
+        },
+        "dftu": {
+          "shape": [
+            4,
+            11,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "49cbb9e0cdace59b025c0260efc48dfe4d5b1dfa7a52225066d5e4764403790f",
+          "finite_count": 90112,
+          "total_count": 90112
+        },
+        "dftd": {
+          "shape": [
+            4,
+            11,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "37f992f9fbbee9ea4947041ecdafa5f6ef0030a4871c671a849d567b126cd653",
+          "finite_count": 90112,
+          "total_count": 90112
+        },
+        "dtdt": {
+          "shape": [
+            4,
+            10,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "299b968350e0cdcede0dd973294d777b9adbdacdd1a2e480ae31a2c6f9101ef8",
+          "finite_count": 81920,
+          "total_count": 81920
+        },
+        "dfdz": {
+          "shape": [
+            4,
+            10,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "2752253459114988ac4d0f27e171427f1f2c0b494c0b09c35b176e5cb3b9590b",
+          "finite_count": 81920,
+          "total_count": 81920
+        }
+      },
+      "units": {
+        "lat": [
+          "lat",
+          "latitude",
+          "deg"
+        ],
+        "lon": [
+          "lon",
+          "longitude",
+          "deg"
+        ],
+        "lev": [
+          "lev",
+          "sigma_coordinate",
+          "nondimensional"
+        ],
+        "levp": [
+          "levp",
+          "half_sigma_coordinate",
+          "nondimensional"
+        ],
+        "time": [
+          "time",
+          "timestep_of_year",
+          "timesteps"
+        ],
+        "zdec": [
+          "zdec",
+          "solar_declination",
+          "deg",
+          "52",
+          "time"
+        ],
+        "ta": [
+          "ta",
+          "air_temperature",
+          "K",
+          "130",
+          "time/lev/lat/lon"
+        ],
+        "ua": [
+          "ua",
+          "eastward_wind",
+          "m s-1",
+          "131",
+          "time/lev/lat/lon"
+        ],
+        "va": [
+          "va",
+          "northward_wind",
+          "m s-1",
+          "132",
+          "time/lev/lat/lon"
+        ],
+        "hus": [
+          "hus",
+          "specific_humidity",
+          "1",
+          "133",
+          "time/lev/lat/lon"
+        ],
+        "ps": [
+          "ps",
+          "surface_air_pressure",
+          "hPa",
+          "134",
+          "time/lat/lon"
+        ],
+        "tas": [
+          "tas",
+          "air_temperature_2m",
+          "K",
+          "167",
+          "time/lat/lon"
+        ],
+        "ts": [
+          "ts",
+          "surface_temperature",
+          "K",
+          "139",
+          "time/lat/lon"
+        ],
+        "pr": [
+          "pr",
+          "total_precipitation",
+          "m s-1",
+          "260",
+          "time/lat/lon"
+        ],
+        "evap": [
+          "evap",
+          "lwe_of_water_evaporation",
+          "m s-1",
+          "182",
+          "time/lat/lon"
+        ],
+        "prw": [
+          "prw",
+          "atmosphere_water_vapor_content",
+          "kg m-2",
+          "230",
+          "time/lat/lon"
+        ],
+        "wap": [
+          "wap",
+          "vertical_air_velocity",
+          "Pa s-1",
+          "135",
+          "time/lev/lat/lon"
+        ],
+        "lsm": [
+          "lsm",
+          "land_binary_mask",
+          "1",
+          "172",
+          "time/lat/lon"
+        ],
+        "sic": [
+          "sic",
+          "sea_ice_cover",
+          "1",
+          "210",
+          "time/lat/lon"
+        ]
+      },
+      "daily": [
+        {
+          "step": 143,
+          "elapsed_days_end_of_step": 1.0,
+          "T2m_area_mean_C": 12.791389169403544,
+          "surface_skin_area_mean_C": -17.85413314643293,
+          "surface_pressure_area_mean_hPa": 1011.0000862417727,
+          "water_vapor_path_area_mean_kg_m2": 5.978400374073398e-06,
+          "precip_snapshot_area_mean_mm_per_day_if_held_constant": 0.0,
+          "evap_snapshot_area_mean_mm_per_day_if_held_constant": 5.984557333262565e-06,
+          "wind_speed_sigma_mass_weighted_global_proxy_m_s": 0.01700674042642967,
+          "max_wind_speed_m_s": 0.12739816308021545,
+          "w_omega_max_abs_Pa_s": 1.1786828508775216e-05,
+          "solar_declination_deg": -22.621374130249023,
+          "sea_ice_fraction_area_mean": 0.0
+        },
+        {
+          "step": 287,
+          "elapsed_days_end_of_step": 2.0,
+          "T2m_area_mean_C": 10.171297005403858,
+          "surface_skin_area_mean_C": -19.05812797838189,
+          "surface_pressure_area_mean_hPa": 1011.0001320322141,
+          "water_vapor_path_area_mean_kg_m2": 1.279401373259112e-05,
+          "precip_snapshot_area_mean_mm_per_day_if_held_constant": 0.0,
+          "evap_snapshot_area_mean_mm_per_day_if_held_constant": 7.958172046954937e-06,
+          "wind_speed_sigma_mass_weighted_global_proxy_m_s": 0.04115148422669708,
+          "max_wind_speed_m_s": 0.2864316701889038,
+          "w_omega_max_abs_Pa_s": 1.5015281860542018e-05,
+          "solar_declination_deg": -22.512300491333008,
+          "sea_ice_fraction_area_mean": 0.0
+        },
+        {
+          "step": 431,
+          "elapsed_days_end_of_step": 3.0,
+          "T2m_area_mean_C": 7.013584006245196,
+          "surface_skin_area_mean_C": -19.018332485127786,
+          "surface_pressure_area_mean_hPa": 1011.0001669779775,
+          "water_vapor_path_area_mean_kg_m2": 2.2389169332829173e-05,
+          "precip_snapshot_area_mean_mm_per_day_if_held_constant": 0.0,
+          "evap_snapshot_area_mean_mm_per_day_if_held_constant": 1.2444576743443976e-05,
+          "wind_speed_sigma_mass_weighted_global_proxy_m_s": 0.068206434358911,
+          "max_wind_speed_m_s": 0.39925163984298706,
+          "w_omega_max_abs_Pa_s": 1.7213018509210087e-05,
+          "solar_declination_deg": -22.396291732788086,
+          "sea_ice_fraction_area_mean": 0.0
+        },
+        {
+          "step": 575,
+          "elapsed_days_end_of_step": 4.0,
+          "T2m_area_mean_C": 4.090520930959542,
+          "surface_skin_area_mean_C": -18.977512728573032,
+          "surface_pressure_area_mean_hPa": 1011.0001520147946,
+          "water_vapor_path_area_mean_kg_m2": 3.908541301932727e-05,
+          "precip_snapshot_area_mean_mm_per_day_if_held_constant": 0.0,
+          "evap_snapshot_area_mean_mm_per_day_if_held_constant": 2.3879616253901085e-05,
+          "wind_speed_sigma_mass_weighted_global_proxy_m_s": 0.09149926414597241,
+          "max_wind_speed_m_s": 0.45170632004737854,
+          "w_omega_max_abs_Pa_s": 1.5881812942097895e-05,
+          "solar_declination_deg": -22.273399353027344,
+          "sea_ice_fraction_area_mean": 0.0
+        }
+      ],
+      "planet-namelist_sha256": "f47b2a60977e62deaf258aea51a0bec76b98add90e0e19c80f4b3eff6ea27287",
+      "plasim-namelist_sha256": "2026f39f88b97e43b59344580ab93b72fc8c21b7b2a43e5785a8beae8264a49c",
+      "diag_sha256": "b1d2d7531630115d2b8ea5303d50e38cca5423c7e60b982da8f1355c431f5abe",
+      "snapshot-metadata.npz_sha256": "e536633297b39aee6c13dd3da320ede4cbb8e5a50c77c52a184eaa2fbbd7a6cf",
+      "restart_sha256": "07e2c0498168f96b3f294d1bc344475e8897eee4f515fb5e00841bbe86ef1b6d",
+      "binary_sha256": "3eba66cb364fec1b14148d287082f9c7ed7061d735b7534596457160a7bf65ce"
+    },
+    "livs": {
+      "runtime": {
+        "case": "livs-smoke-v3",
+        "params": {
+          "radius": 0.19620153822005965,
+          "year": 56.0
+        },
+        "common": {
+          "rotationperiod": 1.0,
+          "gravity": 9.80665,
+          "obliquity": 23.4,
+          "eccentricity": 0.0,
+          "fixedorbit": true,
+          "keplerian": true,
+          "meananomaly0": 0.0,
+          "aquaplanet": true,
+          "timestep": 10.0,
+          "writefrequency": 4,
+          "snapshots": 144,
+          "otherargs": {
+            "NSTPW@plasim_namelist": "144",
+            "NDIAG@plasim_namelist": "144"
+          },
+          "seaice": true,
+          "runsteps": 576
+        },
+        "seconds": 33.58833937700001,
+        "workdir": "/workspace/scratch/b46886e90ef6/w117-model-deps/livs-smoke-v3",
+        "source_version": "3.4.2"
+      },
+      "snapshot_full_sha256": "e198cc2f8f7ba43f97d8d3a40513aaa2ddd77f72e89993a26b68b8cf279db2bc",
+      "regular_full_sha256": "fd198bcdaef64fc2a9779cf18e57716977f6d26feea11449bc6a1f97cea89329",
+      "metadata_sha256": "e536633297b39aee6c13dd3da320ede4cbb8e5a50c77c52a184eaa2fbbd7a6cf",
+      "regular_time_resampled_not_independent": [
+        161.0,
+        197.0,
+        233.0,
+        269.0,
+        305.0,
+        341.0,
+        377.0,
+        413.0,
+        449.0,
+        485.0,
+        521.0,
+        557.0
+      ],
+      "selected_snapshot_sha256": "b79102ba0eefd569090c9ffc7e1c139ec44a22ffdf2209dde0fbba19fb54823f",
+      "selected_snapshot_bytes": 1348480,
+      "all_decoded_fields": {
+        "lat": {
+          "shape": [
+            32
+          ],
+          "dtype": "float64",
+          "sha256": "a4ee0577664a99f22c748ff2142a90f38d53426dde994fb7995c297912d33c8f",
+          "finite_count": 32,
+          "total_count": 32
+        },
+        "lon": {
+          "shape": [
+            64
+          ],
+          "dtype": "float64",
+          "sha256": "2269c9d310117b48c4a1e91269a91076c22a1ff2cc04ce56e690a3efd9298ef8",
+          "finite_count": 64,
+          "total_count": 64
+        },
+        "lev": {
+          "shape": [
+            10
+          ],
+          "dtype": "float64",
+          "sha256": "d847ced1ed97d59d81970fdeb5dd24b14ac7643d0c8db81a36f737b154b501bd",
+          "finite_count": 10,
+          "total_count": 10
+        },
+        "levp": {
+          "shape": [
+            11
+          ],
+          "dtype": "float64",
+          "sha256": "40a69f10a84f6443ba765f050d0d65161adcd6bb052a4018803d47d3644a8f26",
+          "finite_count": 11,
+          "total_count": 11
+        },
+        "time": {
+          "shape": [
+            4
+          ],
+          "dtype": "int64",
+          "sha256": "35ada18181b12f87afd239348faaf1d5c2e27e99a2d6e08ec405c939f2aeda12",
+          "finite_count": 4,
+          "total_count": 4
+        },
+        "nu": {
+          "shape": [
+            4
+          ],
+          "dtype": "float32",
+          "sha256": "db731c5a8a4257c9775f51c5f144369069b214c3aa0509a049a2af02ec1f35cc",
+          "finite_count": 4,
+          "total_count": 4
+        },
+        "lambda": {
+          "shape": [
+            4
+          ],
+          "dtype": "float32",
+          "sha256": "7a6d169ef420a60fc8696d040390885e7823899296583585267a9fa092eaee3c",
+          "finite_count": 4,
+          "total_count": 4
+        },
+        "zdec": {
+          "shape": [
+            4
+          ],
+          "dtype": "float32",
+          "sha256": "11a65cf26621191f81d54e2a55b10ecf42beb171cfcc1e169f8f1c7e69600cc5",
+          "finite_count": 4,
+          "total_count": 4
+        },
+        "rdist": {
+          "shape": [
+            4
+          ],
+          "dtype": "float32",
+          "sha256": "f6bb1294da2f78cd935b01c7656280df5eaa0439e9d97bc03775825a41a508e4",
+          "finite_count": 4,
+          "total_count": 4
+        },
+        "rasc": {
+          "shape": [
+            4
+          ],
+          "dtype": "float32",
+          "sha256": "b6b8e8a990c2a84271a6bd8d75f4df12dd6a2f11bf7091777923c0e9e785af14",
+          "finite_count": 4,
+          "total_count": 4
+        },
+        "mld": {
+          "shape": [
+            4,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "4b5ab24a508f38535e9ef4b7265c70088df99e74c38dfbdf4362ed3258364f8c",
+          "finite_count": 8192,
+          "total_count": 8192
+        },
+        "sg": {
+          "shape": [
+            4,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "c35020473aed1b4642cd726cad727b63fff2824ad68cedd7ffb73c7cbd890479",
+          "finite_count": 8192,
+          "total_count": 8192
+        },
+        "ta": {
+          "shape": [
+            4,
+            10,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "81dd741df55660cd33562a7ba48617775499d713872b0be3fdf5c14009ad1d55",
+          "finite_count": 81920,
+          "total_count": 81920
+        },
+        "ua": {
+          "shape": [
+            4,
+            10,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "312ee7f7efc91ddd954412f433f9fc55202922b8e79e972ef821c3bb07b64d5e",
+          "finite_count": 81920,
+          "total_count": 81920
+        },
+        "va": {
+          "shape": [
+            4,
+            10,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "06de09048b0841d139d734afc54f3accbafe4c8273276bbeb6918d4f781ed571",
+          "finite_count": 81920,
+          "total_count": 81920
+        },
+        "hus": {
+          "shape": [
+            4,
+            10,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "63399eb0b181f7b154a04665bbdb033afb59d7934fa59964a37b47ed101a2357",
+          "finite_count": 81920,
+          "total_count": 81920
+        },
+        "ps": {
+          "shape": [
+            4,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "d4bb899d10333611f4a79857ecf09638b16ebd03e2d606c41007774a8a6612ca",
+          "finite_count": 8192,
+          "total_count": 8192
+        },
+        "wap": {
+          "shape": [
+            4,
+            10,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "19a3b6de8d4d0e72b8e28597df092fb9e096924183d562e4ad565a7fd4583854",
+          "finite_count": 81920,
+          "total_count": 81920
+        },
+        "wa": {
+          "shape": [
+            4,
+            10,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "1ae6ac92b1580d515ca2502b7ec6bd63ae5759936df4948d96fbdc97804c950a",
+          "finite_count": 81920,
+          "total_count": 81920
+        },
+        "zeta": {
+          "shape": [
+            4,
+            10,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "628b9c32940fc0db76cac24d5d23e7932f29f51b6a02edc680d67c53305ea1a0",
+          "finite_count": 81920,
+          "total_count": 81920
+        },
+        "ts": {
+          "shape": [
+            4,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "7bc4b9db00f1fbd8be10c02d57e84392b2fd938c898603826e19340a56338781",
+          "finite_count": 8192,
+          "total_count": 8192
+        },
+        "mrso": {
+          "shape": [
+            4,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "c35020473aed1b4642cd726cad727b63fff2824ad68cedd7ffb73c7cbd890479",
+          "finite_count": 8192,
+          "total_count": 8192
+        },
+        "snd": {
+          "shape": [
+            4,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "c35020473aed1b4642cd726cad727b63fff2824ad68cedd7ffb73c7cbd890479",
+          "finite_count": 8192,
+          "total_count": 8192
+        },
+        "prl": {
+          "shape": [
+            4,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "c35020473aed1b4642cd726cad727b63fff2824ad68cedd7ffb73c7cbd890479",
+          "finite_count": 8192,
+          "total_count": 8192
+        },
+        "prc": {
+          "shape": [
+            4,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "c35020473aed1b4642cd726cad727b63fff2824ad68cedd7ffb73c7cbd890479",
+          "finite_count": 8192,
+          "total_count": 8192
+        },
+        "prsn": {
+          "shape": [
+            4,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "c35020473aed1b4642cd726cad727b63fff2824ad68cedd7ffb73c7cbd890479",
+          "finite_count": 8192,
+          "total_count": 8192
+        },
+        "hfss": {
+          "shape": [
+            4,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "33c23c499862211d6357aabfd5fcfd53e41fbfa6d232103e41b3e038a7569e17",
+          "finite_count": 8192,
+          "total_count": 8192
+        },
+        "hfls": {
+          "shape": [
+            4,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "1c26fbab492a42785cc8f734f23a99cbdbb2998003754538cbe84a376b513073",
+          "finite_count": 8192,
+          "total_count": 8192
+        },
+        "stf": {
+          "shape": [
+            4,
+            10,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "091e9474e59c40aaf6014fba0559278e0c8794b9240d97ec97020f1bcc09f386",
+          "finite_count": 81920,
+          "total_count": 81920
+        },
+        "psi": {
+          "shape": [
+            4,
+            10,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "f1dcca390f484e2eb8751d51086a53b8faba7b1479a930266ec5f99d36e638da",
+          "finite_count": 81920,
+          "total_count": 81920
+        },
+        "psl": {
+          "shape": [
+            4,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "c7151545b089fdf9283fcc48f07a4dbeaf2f42171b7b7571407c82b1f34cac15",
+          "finite_count": 8192,
+          "total_count": 8192
+        },
+        "pl": {
+          "shape": [
+            4,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "b1fa93cb4edd49b351ba0b79d3940e335059f0705c24c15119c7507e9a7ca3d5",
+          "finite_count": 8192,
+          "total_count": 8192
+        },
+        "d": {
+          "shape": [
+            4,
+            10,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "98481ff10ee99462c11eef32f754f01c115988450bf54a9b014028de0a849553",
+          "finite_count": 81920,
+          "total_count": 81920
+        },
+        "zg": {
+          "shape": [
+            4,
+            11,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "992ff1b76334aaffbe1b4bf1b84b67343bda509a67cf21718aa53d3d2a953107",
+          "finite_count": 90112,
+          "total_count": 90112
+        },
+        "hur": {
+          "shape": [
+            4,
+            10,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "05ba286c34c8faed006cc94edde9cc79389ed43ad64510c6fa61a52586f4af47",
+          "finite_count": 81920,
+          "total_count": 81920
+        },
+        "u3": {
+          "shape": [
+            4,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "3b3633113f22c894a3c9c906b4d8668a355cb577355146e36f6278236e59ac07",
+          "finite_count": 8192,
+          "total_count": 8192
+        },
+        "mrro": {
+          "shape": [
+            4,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "c35020473aed1b4642cd726cad727b63fff2824ad68cedd7ffb73c7cbd890479",
+          "finite_count": 8192,
+          "total_count": 8192
+        },
+        "clw": {
+          "shape": [
+            4,
+            10,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "dae4d3dce1bb0a9414f61a65ee07622fa225ec01e6efe6df6e78f9ad5c58480d",
+          "finite_count": 81920,
+          "total_count": 81920
+        },
+        "cl": {
+          "shape": [
+            4,
+            10,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "dae4d3dce1bb0a9414f61a65ee07622fa225ec01e6efe6df6e78f9ad5c58480d",
+          "finite_count": 81920,
+          "total_count": 81920
+        },
+        "clt": {
+          "shape": [
+            4,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "c35020473aed1b4642cd726cad727b63fff2824ad68cedd7ffb73c7cbd890479",
+          "finite_count": 8192,
+          "total_count": 8192
+        },
+        "tas": {
+          "shape": [
+            4,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "13e1c80e9e41e9d18ab7e8fc2ccca8daa8110391478767190713ba8d913c4e39",
+          "finite_count": 8192,
+          "total_count": 8192
+        },
+        "tsa": {
+          "shape": [
+            4,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "7bc4b9db00f1fbd8be10c02d57e84392b2fd938c898603826e19340a56338781",
+          "finite_count": 8192,
+          "total_count": 8192
+        },
+        "tsod": {
+          "shape": [
+            4,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "c35020473aed1b4642cd726cad727b63fff2824ad68cedd7ffb73c7cbd890479",
+          "finite_count": 8192,
+          "total_count": 8192
+        },
+        "lsm": {
+          "shape": [
+            4,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "c35020473aed1b4642cd726cad727b63fff2824ad68cedd7ffb73c7cbd890479",
+          "finite_count": 8192,
+          "total_count": 8192
+        },
+        "z0": {
+          "shape": [
+            4,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "c10761e9c07483d9556599d78b03e2953723855c4d55ab10894d1c4134876229",
+          "finite_count": 8192,
+          "total_count": 8192
+        },
+        "alb1": {
+          "shape": [
+            4,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "014cfa439b63a4b70edf2549b8f099c7932f1eafaa80c56ce3463ee90c3ef4cb",
+          "finite_count": 8192,
+          "total_count": 8192
+        },
+        "alb": {
+          "shape": [
+            4,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "014cfa439b63a4b70edf2549b8f099c7932f1eafaa80c56ce3463ee90c3ef4cb",
+          "finite_count": 8192,
+          "total_count": 8192
+        },
+        "rss": {
+          "shape": [
+            4,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "05e1084976ca7ee506cb9012396e1216f9a082e1d8a7aea4305826e5577414c8",
+          "finite_count": 8192,
+          "total_count": 8192
+        },
+        "rls": {
+          "shape": [
+            4,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "de25d5911543e1bc8e29cbed324f99dbf81ff8436ee3bad78237c5175078f543",
+          "finite_count": 8192,
+          "total_count": 8192
+        },
+        "rst": {
+          "shape": [
+            4,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "9178f24a10ba7c859f7bc8f2189d116ad91f2c462b23854372d82ce9edb55e12",
+          "finite_count": 8192,
+          "total_count": 8192
+        },
+        "rlut": {
+          "shape": [
+            4,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "5a7546a5b5ea62b364e74fc914521ecd322ec12bd8f8f1b89df78c089625a097",
+          "finite_count": 8192,
+          "total_count": 8192
+        },
+        "tauu": {
+          "shape": [
+            4,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "16f242267b088aac23c1247fcb23888dcda02b1df23279e0998316c66377a7a0",
+          "finite_count": 8192,
+          "total_count": 8192
+        },
+        "tauv": {
+          "shape": [
+            4,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "286dcacefb3494223017ce704d25563db5be0469f4f18549b2889a0a28fb75e8",
+          "finite_count": 8192,
+          "total_count": 8192
+        },
+        "evap": {
+          "shape": [
+            4,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "1f9b1c292829c79af749e75ac4f5ea5f4532dc83345b4a3d7e050b7bde9485f1",
+          "finite_count": 8192,
+          "total_count": 8192
+        },
+        "tso": {
+          "shape": [
+            4,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "c35020473aed1b4642cd726cad727b63fff2824ad68cedd7ffb73c7cbd890479",
+          "finite_count": 8192,
+          "total_count": 8192
+        },
+        "alb2": {
+          "shape": [
+            4,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "014cfa439b63a4b70edf2549b8f099c7932f1eafaa80c56ce3463ee90c3ef4cb",
+          "finite_count": 8192,
+          "total_count": 8192
+        },
+        "rsut": {
+          "shape": [
+            4,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "1de77db4cdd05871a7afbb9287e53f0f8e7310476449fc0f5debc7d8a0d76f65",
+          "finite_count": 8192,
+          "total_count": 8192
+        },
+        "ssru": {
+          "shape": [
+            4,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "f8854c7b2e098a6885f43a9fc311c2609a1f2573e25f5d83d13b0ce72002e6e0",
+          "finite_count": 8192,
+          "total_count": 8192
+        },
+        "stru": {
+          "shape": [
+            4,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "356463cd34c1ea4526841cdcd79f5bbb2c3ac79a64ba4e7a51e79beb3750213e",
+          "finite_count": 8192,
+          "total_count": 8192
+        },
+        "tso2": {
+          "shape": [
+            4,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "c35020473aed1b4642cd726cad727b63fff2824ad68cedd7ffb73c7cbd890479",
+          "finite_count": 8192,
+          "total_count": 8192
+        },
+        "tso3": {
+          "shape": [
+            4,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "c35020473aed1b4642cd726cad727b63fff2824ad68cedd7ffb73c7cbd890479",
+          "finite_count": 8192,
+          "total_count": 8192
+        },
+        "tso4": {
+          "shape": [
+            4,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "c35020473aed1b4642cd726cad727b63fff2824ad68cedd7ffb73c7cbd890479",
+          "finite_count": 8192,
+          "total_count": 8192
+        },
+        "sic": {
+          "shape": [
+            4,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "c35020473aed1b4642cd726cad727b63fff2824ad68cedd7ffb73c7cbd890479",
+          "finite_count": 8192,
+          "total_count": 8192
+        },
+        "sit": {
+          "shape": [
+            4,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "502139875ac1957bb59c303c0494eedfa9eb07e963fc0bd40e4c6c436830b72f",
+          "finite_count": 8192,
+          "total_count": 8192
+        },
+        "snm": {
+          "shape": [
+            4,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "c35020473aed1b4642cd726cad727b63fff2824ad68cedd7ffb73c7cbd890479",
+          "finite_count": 8192,
+          "total_count": 8192
+        },
+        "sndc": {
+          "shape": [
+            4,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "c35020473aed1b4642cd726cad727b63fff2824ad68cedd7ffb73c7cbd890479",
+          "finite_count": 8192,
+          "total_count": 8192
+        },
+        "prw": {
+          "shape": [
+            4,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "b6f21ce33ddf0d5099094fff8392e344ab9be57822977c2061bb4d1c3dedd566",
+          "finite_count": 8192,
+          "total_count": 8192
+        },
+        "glac": {
+          "shape": [
+            4,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "c35020473aed1b4642cd726cad727b63fff2824ad68cedd7ffb73c7cbd890479",
+          "finite_count": 8192,
+          "total_count": 8192
+        },
+        "spd": {
+          "shape": [
+            4,
+            10,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "62d97d4e533f729b9a810834e03cf6833c4ae261a660368cff07107b655fcf07",
+          "finite_count": 81920,
+          "total_count": 81920
+        },
+        "pr": {
+          "shape": [
+            4,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "c35020473aed1b4642cd726cad727b63fff2824ad68cedd7ffb73c7cbd890479",
+          "finite_count": 8192,
+          "total_count": 8192
+        },
+        "ntr": {
+          "shape": [
+            4,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "ee42957c32b87581ce1cfd0e64b64cff6c3fcb016b9304fec52778ee92f7a4a1",
+          "finite_count": 8192,
+          "total_count": 8192
+        },
+        "nbr": {
+          "shape": [
+            4,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "3ac5d7f33198d173da4d7ae1cf843f4b32c389a798b38be25294702e11126258",
+          "finite_count": 8192,
+          "total_count": 8192
+        },
+        "hfns": {
+          "shape": [
+            4,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "737f5246e811208bc0672bd178a78911067f9bcedfcbfb2e44f107ffcf0fd988",
+          "finite_count": 8192,
+          "total_count": 8192
+        },
+        "wfn": {
+          "shape": [
+            4,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "1f9b1c292829c79af749e75ac4f5ea5f4532dc83345b4a3d7e050b7bde9485f1",
+          "finite_count": 8192,
+          "total_count": 8192
+        },
+        "dqo3": {
+          "shape": [
+            4,
+            10,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "dae4d3dce1bb0a9414f61a65ee07622fa225ec01e6efe6df6e78f9ad5c58480d",
+          "finite_count": 81920,
+          "total_count": 81920
+        },
+        "lwth": {
+          "shape": [
+            4,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "c35020473aed1b4642cd726cad727b63fff2824ad68cedd7ffb73c7cbd890479",
+          "finite_count": 8192,
+          "total_count": 8192
+        },
+        "grnz": {
+          "shape": [
+            4,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "c35020473aed1b4642cd726cad727b63fff2824ad68cedd7ffb73c7cbd890479",
+          "finite_count": 8192,
+          "total_count": 8192
+        },
+        "icez": {
+          "shape": [
+            4,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "c35020473aed1b4642cd726cad727b63fff2824ad68cedd7ffb73c7cbd890479",
+          "finite_count": 8192,
+          "total_count": 8192
+        },
+        "netz": {
+          "shape": [
+            4,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "c35020473aed1b4642cd726cad727b63fff2824ad68cedd7ffb73c7cbd890479",
+          "finite_count": 8192,
+          "total_count": 8192
+        },
+        "dpdx": {
+          "shape": [
+            4,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "ae029dbe2b0beb09b2ae94c9958f10c38f45210c20c479fa0cf96801f583ff15",
+          "finite_count": 8192,
+          "total_count": 8192
+        },
+        "dpdy": {
+          "shape": [
+            4,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "075560c81292f51d2a8614059078eb8bf27df9f27589845921d945a526d8bafc",
+          "finite_count": 8192,
+          "total_count": 8192
+        },
+        "hlpr": {
+          "shape": [
+            4,
+            11,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "6a607b3fcbc82c175ac6b806f9e587a5223f2372db162580fd527dbfc439ffd7",
+          "finite_count": 90112,
+          "total_count": 90112
+        },
+        "flpr": {
+          "shape": [
+            4,
+            10,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "b5434f97009123e01279370fe229418ee38a29303a8784597239cad2aa0b0a3a",
+          "finite_count": 81920,
+          "total_count": 81920
+        },
+        "thetah": {
+          "shape": [
+            4,
+            11,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "79279cd9a0a70b6e103fd455650f31f1b6a09e1a6bc9282f4d492fb0210be034",
+          "finite_count": 90112,
+          "total_count": 90112
+        },
+        "theta": {
+          "shape": [
+            4,
+            10,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "85e02488c9d06c26aec0c7c7ff8147d7539194d377d4c91718cfbb0210a97c5a",
+          "finite_count": 81920,
+          "total_count": 81920
+        },
+        "vegf": {
+          "shape": [
+            4,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "057740e8bc505dba2442d7b0287294fc933e249f617a6278d584110e2d3279e0",
+          "finite_count": 8192,
+          "total_count": 8192
+        },
+        "czen": {
+          "shape": [
+            4,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "356742d87b171644b0922cfc9956c978c091d150ebd22dfb4448b16387ad1752",
+          "finite_count": 8192,
+          "total_count": 8192
+        },
+        "wthpr": {
+          "shape": [
+            4,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "c35020473aed1b4642cd726cad727b63fff2824ad68cedd7ffb73c7cbd890479",
+          "finite_count": 8192,
+          "total_count": 8192
+        },
+        "mint": {
+          "shape": [
+            4,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "e4565111b7531591b1a855740aa42434104b2d0073c0e39476011e3d26d7a3c2",
+          "finite_count": 8192,
+          "total_count": 8192
+        },
+        "maxt": {
+          "shape": [
+            4,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "c5db296d840b94cc18c9fd5015b44c66076b73822ed03cba349c38fdb20879d4",
+          "finite_count": 8192,
+          "total_count": 8192
+        },
+        "cape": {
+          "shape": [
+            4,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "75837f3d3850aba04fbf277f6944ec19f4822c64553baf6d48b61fd9677deef0",
+          "finite_count": 8192,
+          "total_count": 8192
+        },
+        "lnb": {
+          "shape": [
+            4,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "75837f3d3850aba04fbf277f6944ec19f4822c64553baf6d48b61fd9677deef0",
+          "finite_count": 8192,
+          "total_count": 8192
+        },
+        "sdef": {
+          "shape": [
+            4,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "75837f3d3850aba04fbf277f6944ec19f4822c64553baf6d48b61fd9677deef0",
+          "finite_count": 8192,
+          "total_count": 8192
+        },
+        "absz": {
+          "shape": [
+            4,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "c35020473aed1b4642cd726cad727b63fff2824ad68cedd7ffb73c7cbd890479",
+          "finite_count": 8192,
+          "total_count": 8192
+        },
+        "umax": {
+          "shape": [
+            4,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "c35020473aed1b4642cd726cad727b63fff2824ad68cedd7ffb73c7cbd890479",
+          "finite_count": 8192,
+          "total_count": 8192
+        },
+        "vent": {
+          "shape": [
+            4,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "46ac448298521650c9dfcc1d8dad9f941244e7bb071dc84c6841750d864015a9",
+          "finite_count": 8192,
+          "total_count": 8192
+        },
+        "vrumax": {
+          "shape": [
+            4,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "c35020473aed1b4642cd726cad727b63fff2824ad68cedd7ffb73c7cbd890479",
+          "finite_count": 8192,
+          "total_count": 8192
+        },
+        "gpi": {
+          "shape": [
+            4,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "c35020473aed1b4642cd726cad727b63fff2824ad68cedd7ffb73c7cbd890479",
+          "finite_count": 8192,
+          "total_count": 8192
+        },
+        "dfu": {
+          "shape": [
+            4,
+            11,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "2fe7e569e2efe0b7d02db99f4192c08dc22a0552837dae39c2c46093c99e0f6e",
+          "finite_count": 90112,
+          "total_count": 90112
+        },
+        "dfd": {
+          "shape": [
+            4,
+            11,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "bf20e63c802ba64076714ef1dddc16a2d11c248d764df5ca2d49ca4db652e236",
+          "finite_count": 90112,
+          "total_count": 90112
+        },
+        "dftu": {
+          "shape": [
+            4,
+            11,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "02aa5a387f1e46558f96bc7d8cd8b97ba60b955f5509e72059af4dad2e3c1b5f",
+          "finite_count": 90112,
+          "total_count": 90112
+        },
+        "dftd": {
+          "shape": [
+            4,
+            11,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "dc03386353b6836a88e3b61935cbc124a2f07f043c9c3f7cf5321dcd17fdd664",
+          "finite_count": 90112,
+          "total_count": 90112
+        },
+        "dtdt": {
+          "shape": [
+            4,
+            10,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "39a6b2d1b5e6ef288b8074fcaac5780f224a86f44e22e51aa278f03ef7282332",
+          "finite_count": 81920,
+          "total_count": 81920
+        },
+        "dfdz": {
+          "shape": [
+            4,
+            10,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "e9e7aa9c64b9239ca5367a8492f6ac55536c45f179cbb4c750e92b73bcb97cbf",
+          "finite_count": 81920,
+          "total_count": 81920
+        }
+      },
+      "units": {
+        "lat": [
+          "lat",
+          "latitude",
+          "deg"
+        ],
+        "lon": [
+          "lon",
+          "longitude",
+          "deg"
+        ],
+        "lev": [
+          "lev",
+          "sigma_coordinate",
+          "nondimensional"
+        ],
+        "levp": [
+          "levp",
+          "half_sigma_coordinate",
+          "nondimensional"
+        ],
+        "time": [
+          "time",
+          "timestep_of_year",
+          "timesteps"
+        ],
+        "zdec": [
+          "zdec",
+          "solar_declination",
+          "deg",
+          "52",
+          "time"
+        ],
+        "ta": [
+          "ta",
+          "air_temperature",
+          "K",
+          "130",
+          "time/lev/lat/lon"
+        ],
+        "ua": [
+          "ua",
+          "eastward_wind",
+          "m s-1",
+          "131",
+          "time/lev/lat/lon"
+        ],
+        "va": [
+          "va",
+          "northward_wind",
+          "m s-1",
+          "132",
+          "time/lev/lat/lon"
+        ],
+        "hus": [
+          "hus",
+          "specific_humidity",
+          "1",
+          "133",
+          "time/lev/lat/lon"
+        ],
+        "ps": [
+          "ps",
+          "surface_air_pressure",
+          "hPa",
+          "134",
+          "time/lat/lon"
+        ],
+        "tas": [
+          "tas",
+          "air_temperature_2m",
+          "K",
+          "167",
+          "time/lat/lon"
+        ],
+        "ts": [
+          "ts",
+          "surface_temperature",
+          "K",
+          "139",
+          "time/lat/lon"
+        ],
+        "pr": [
+          "pr",
+          "total_precipitation",
+          "m s-1",
+          "260",
+          "time/lat/lon"
+        ],
+        "evap": [
+          "evap",
+          "lwe_of_water_evaporation",
+          "m s-1",
+          "182",
+          "time/lat/lon"
+        ],
+        "prw": [
+          "prw",
+          "atmosphere_water_vapor_content",
+          "kg m-2",
+          "230",
+          "time/lat/lon"
+        ],
+        "wap": [
+          "wap",
+          "vertical_air_velocity",
+          "Pa s-1",
+          "135",
+          "time/lev/lat/lon"
+        ],
+        "lsm": [
+          "lsm",
+          "land_binary_mask",
+          "1",
+          "172",
+          "time/lat/lon"
+        ],
+        "sic": [
+          "sic",
+          "sea_ice_cover",
+          "1",
+          "210",
+          "time/lat/lon"
+        ]
+      },
+      "daily": [
+        {
+          "step": 143,
+          "elapsed_days_end_of_step": 1.0,
+          "T2m_area_mean_C": 12.82326659934023,
+          "surface_skin_area_mean_C": -18.052536794091395,
+          "surface_pressure_area_mean_hPa": 1011.0001008099305,
+          "water_vapor_path_area_mean_kg_m2": 5.871651768065048e-06,
+          "precip_snapshot_area_mean_mm_per_day_if_held_constant": 0.0,
+          "evap_snapshot_area_mean_mm_per_day_if_held_constant": 5.947608942594319e-06,
+          "wind_speed_sigma_mass_weighted_global_proxy_m_s": 0.024792647841269326,
+          "max_wind_speed_m_s": 0.354445219039917,
+          "w_omega_max_abs_Pa_s": 3.377257235115394e-05,
+          "solar_declination_deg": -22.044147491455078,
+          "sea_ice_fraction_area_mean": 0.0
+        },
+        {
+          "step": 287,
+          "elapsed_days_end_of_step": 2.0,
+          "T2m_area_mean_C": 10.234000139210593,
+          "surface_skin_area_mean_C": -19.179799640977933,
+          "surface_pressure_area_mean_hPa": 1011.0001445020528,
+          "water_vapor_path_area_mean_kg_m2": 1.2524964424912537e-05,
+          "precip_snapshot_area_mean_mm_per_day_if_held_constant": 0.0,
+          "evap_snapshot_area_mean_mm_per_day_if_held_constant": 7.881743037948186e-06,
+          "wind_speed_sigma_mass_weighted_global_proxy_m_s": 0.05395826697951249,
+          "max_wind_speed_m_s": 0.6713957190513611,
+          "w_omega_max_abs_Pa_s": 3.894216933986172e-05,
+          "solar_declination_deg": -21.00334930419922,
+          "sea_ice_fraction_area_mean": 0.0
+        },
+        {
+          "step": 431,
+          "elapsed_days_end_of_step": 3.0,
+          "T2m_area_mean_C": 7.13410898224538,
+          "surface_skin_area_mean_C": -18.920495582765824,
+          "surface_pressure_area_mean_hPa": 1011.0001924564995,
+          "water_vapor_path_area_mean_kg_m2": 2.1834085310287742e-05,
+          "precip_snapshot_area_mean_mm_per_day_if_held_constant": 0.0,
+          "evap_snapshot_area_mean_mm_per_day_if_held_constant": 1.2270173068396368e-05,
+          "wind_speed_sigma_mass_weighted_global_proxy_m_s": 0.080447241009222,
+          "max_wind_speed_m_s": 1.053299069404602,
+          "w_omega_max_abs_Pa_s": 5.241782855591737e-05,
+          "solar_declination_deg": -19.69522476196289,
+          "sea_ice_fraction_area_mean": 0.0
+        },
+        {
+          "step": 575,
+          "elapsed_days_end_of_step": 4.0,
+          "T2m_area_mean_C": 4.244177865922438,
+          "surface_skin_area_mean_C": -18.556806087247992,
+          "surface_pressure_area_mean_hPa": 1011.0002335312838,
+          "water_vapor_path_area_mean_kg_m2": 3.8038496671433254e-05,
+          "precip_snapshot_area_mean_mm_per_day_if_held_constant": 0.0,
+          "evap_snapshot_area_mean_mm_per_day_if_held_constant": 2.3893673054785265e-05,
+          "wind_speed_sigma_mass_weighted_global_proxy_m_s": 0.10848001824402051,
+          "max_wind_speed_m_s": 1.3738288879394531,
+          "w_omega_max_abs_Pa_s": 5.2587714890250936e-05,
+          "solar_declination_deg": -18.141984939575195,
+          "sea_ice_fraction_area_mean": 0.0
+        }
+      ],
+      "planet-namelist_sha256": "91d320cfd591494e05862ebf3190f613f57611fcd248cbe7b8cf9882289772ee",
+      "plasim-namelist_sha256": "c6a727fffd3d1a9dbe0999e2385a3998e383cd5de38eea706670bf2b04f7c3cc",
+      "diag_sha256": "ef702d35e16507284df0096746b259d381a30515d1487cb6fa2b093c50482550",
+      "snapshot-metadata.npz_sha256": "e536633297b39aee6c13dd3da320ede4cbb8e5a50c77c52a184eaa2fbbd7a6cf",
+      "restart_sha256": "aa1bebe6586551e11228060d6ebcc9854f6894bf0b680c3bedb03528fcd7b9b5",
+      "binary_sha256": "3eba66cb364fec1b14148d287082f9c7ed7061d735b7534596457160a7bf65ce"
+    }
+  },
+  "selected_fields": [
+    "lat",
+    "lon",
+    "lev",
+    "levp",
+    "time",
+    "zdec",
+    "ta",
+    "ua",
+    "va",
+    "hus",
+    "ps",
+    "tas",
+    "ts",
+    "pr",
+    "evap",
+    "prw",
+    "wap",
+    "lsm",
+    "sic"
+  ]
+}
