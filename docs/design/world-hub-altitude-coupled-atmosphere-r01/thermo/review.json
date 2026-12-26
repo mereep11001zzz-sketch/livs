@@ -1,0 +1,155 @@
+{
+  "checks": [
+    {
+      "name": "rest exact extensive and hydrostatic state",
+      "passed": true
+    },
+    {
+      "name": "uniform periodic horizontal counterflow + balanced vertical exchange",
+      "passed": true,
+      "error": 0.0
+    },
+    {
+      "name": "horizontal actual coupled independent local/global/shared-work ledgers",
+      "passed": true,
+      "local": 1.5451619783844737e-16,
+      "global_": 2.0143536393661224e-16,
+      "mass": 0.0,
+      "flux": 0.0,
+      "flow_work": 2.0442160799167468e-16,
+      "displacement_work": 3.7263740195265703e-17,
+      "height_error_m": 1.8189894035458565e-12,
+      "hydrostatic": 2.9658580661857886e-16,
+      "max_abs_displacement_work_J_m2": 3485022.7248770418
+    },
+    {
+      "name": "vertical actual coupled independent local/global/shared-work ledgers",
+      "passed": true,
+      "local": 2.0042206370210486e-16,
+      "global_": 0.0,
+      "mass": 0.0,
+      "flux": 0.0,
+      "flow_work": 2.0524440675706774e-16,
+      "displacement_work": 1.882499037868712e-17,
+      "height_error_m": 1.8189894035458565e-12,
+      "hydrostatic": 3.066444597484848e-16,
+      "max_abs_displacement_work_J_m2": 1099308.4153006962
+    },
+    {
+      "name": "forced actual coupled independent local/global/shared-work ledgers",
+      "passed": true,
+      "local": 1.9986400617272706e-16,
+      "global_": 2.014352299129092e-16,
+      "mass": 0.0,
+      "flux": 0.0,
+      "flow_work": 0.0,
+      "displacement_work": 1.8810510490455444e-17,
+      "height_error_m": 1.8189894035458565e-12,
+      "hydrostatic": 1.533223186129132e-16,
+      "max_abs_displacement_work_J_m2": 854.9942230411081
+    },
+    {
+      "name": "192 random multi-column steps closed/forced with independent ledgers",
+      "passed": true,
+      "local": 6.141921572092277e-16,
+      "global_": 5.382230256323362e-16,
+      "mass": 3.38150842839561e-16,
+      "donor_flux": 4.918846849111685e-16,
+      "flow_pressure_work": 3.2971191728358985e-16,
+      "interface_work": 7.108777237737594e-17,
+      "height_error_m": 4.3655745685100555e-11,
+      "hydrostatic": 6.676135806269173e-16,
+      "min_positive": 0.45017928052111333,
+      "max_CFL": 0.0119602300825052
+    },
+    {
+      "name": "32 remaps independent pressure interval quadrature and conservation",
+      "passed": true,
+      "local": 6.3626465985025684e-15,
+      "global_": 4.69708231373293e-16,
+      "target_mass": 6.045727923090403e-16,
+      "height_error_m": 2.3646862246096134e-11
+    },
+    {
+      "name": "same mass partition remap exact",
+      "passed": true
+    },
+    {
+      "name": "12 sequential horizontal heat/remap/vertical exchange integrations",
+      "passed": true,
+      "independent_local_ledger": 5.905285167892528e-16,
+      "total": 4.028702391199888e-16,
+      "mass": 2.9901851057763284e-16,
+      "height_error_m": 3.637978807091713e-12
+    },
+    {
+      "name": "90 percent donor CFL uniform through-flow",
+      "passed": true,
+      "relative": 1.9737298215558335e-16,
+      "CFL": 0.9
+    },
+    {
+      "name": "combined horizontal/vertical donor CFL rejection",
+      "passed": true
+    },
+    {
+      "name": "infeasible negative total energy rejected",
+      "passed": true
+    },
+    {
+      "name": "negative vertical flux rejected",
+      "passed": true
+    },
+    {
+      "name": "nonfinite flux rejected",
+      "passed": true
+    },
+    {
+      "name": "invalid remap partition rejected",
+      "passed": true
+    },
+    {
+      "name": "prescribed exchange + midpoint work time refinement diagnostic",
+      "passed": true,
+      "L1_adjacent": [
+        1.3386471868662286e-05,
+        6.675207715983591e-06,
+        3.333111665406616e-06
+      ],
+      "orders": [
+        1.0038911391113976,
+        1.0019430793959967
+      ],
+      "work_endpoints_J_m2": [
+        [
+          2565763.526714985,
+          -7673837.188082292,
+          6522759.276836859
+        ],
+        [
+          2565812.189158906,
+          -7673921.193674816,
+          6522561.240260013
+        ],
+        [
+          2565836.373931482,
+          -7673963.687068367,
+          6522462.85781425
+        ],
+        [
+          2565848.430058443,
+          -7673985.0565930335,
+          6522413.825251988
+        ]
+      ]
+    }
+  ],
+  "passed": 16,
+  "total": 16,
+  "trace_sha256": "10d9d8804f3a1dfed3030862b437cf014fac71778c265c53f070539050998bf2",
+  "source_sha256": "97c1ea0d0fd363445bc02b0688c890ae8daab2faeb7b08e94ba3a5de8e50bc4b",
+  "dependency_sha256": "9d110c11596a1dfe4130c8445d5a08095a673117e4296e7d38048b9107ca7206",
+  "contract_sha256": "05b34c622133e30784f50c417c470f3c92b9d6a04538cb2b96027abed6c4e95c",
+  "numpy": "2.3.5",
+  "scipy": "1.17.0"
+}

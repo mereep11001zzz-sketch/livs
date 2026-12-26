@@ -1,0 +1,285 @@
+{
+  "scope": "two interacting isothermal mass layers with shared barotropic pressure, parameterized vertical exchange; not full thermodynamics, hydrostatic primitive equations or climate",
+  "passed": 35,
+  "count": 36,
+  "tests": {
+    "mountain_rest individual layer budget": {
+      "pass": true,
+      "metric": 2.96861472001732e-16
+    },
+    "mountain_rest local kinetic ledger": {
+      "pass": false,
+      "metric": 2.1605735597476235e-12
+    },
+    "mountain_rest global mass/vapor/dry": {
+      "pass": true,
+      "metric": [
+        0.0,
+        0.0
+      ]
+    },
+    "mountain_rest total axial torque ledger": {
+      "pass": true,
+      "metric": 3.5148907906551023e-16
+    },
+    "mountain_rest positivity": {
+      "pass": true,
+      "metric": [
+        1322.2758160196536,
+        0.009999999999999998,
+        0.010000000000000002
+      ]
+    },
+    "mountain_rest vertical column conservation": {
+      "pass": true,
+      "metric": 1.7561033756475458e-16
+    },
+    "mountain rest static": {
+      "pass": true,
+      "metric": [
+        1.3432219859089005e-12,
+        2.9103830456733704e-11
+      ]
+    },
+    "vertical analytic shear": {
+      "pass": true,
+      "metric": 2.2648549702353193e-14
+    },
+    "vertical local budgets": {
+      "pass": true,
+      "metric": 2.0968101443563814e-16
+    },
+    "vertical nonnegative kinetic removal": {
+      "pass": true,
+      "metric": 6.02771042135953e+18
+    },
+    "vertical mass fraction analytic": {
+      "pass": true,
+      "metric": 0.0
+    },
+    "vertical mass adjustment budgets": {
+      "pass": true,
+      "metric": 2.0826416763599537e-16
+    },
+    "barotropic_equivalence individual layer budget": {
+      "pass": true,
+      "metric": 1.0567784031243628e-15
+    },
+    "barotropic_equivalence local kinetic ledger": {
+      "pass": true,
+      "metric": 1.5199943731959607e-16
+    },
+    "barotropic_equivalence global mass/vapor/dry": {
+      "pass": true,
+      "metric": [
+        6.375421423313669e-16,
+        6.439819619508757e-16
+      ]
+    },
+    "barotropic_equivalence total axial torque ledger": {
+      "pass": true,
+      "metric": 2.7957169967284266e-19
+    },
+    "barotropic_equivalence positivity": {
+      "pass": true,
+      "metric": [
+        3525.510379548188,
+        0.009999999999999964,
+        0.010000000000000038
+      ]
+    },
+    "barotropic_equivalence vertical column conservation": {
+      "pass": true,
+      "metric": 2.220402091127354e-16
+    },
+    "barotropic one-layer reduction": {
+      "pass": true,
+      "metric": 6.558296339520618e-10
+    },
+    "coupled_shear individual layer budget": {
+      "pass": true,
+      "metric": 1.1271754362033378e-15
+    },
+    "coupled_shear local kinetic ledger": {
+      "pass": true,
+      "metric": 4.801514876177253e-16
+    },
+    "coupled_shear global mass/vapor/dry": {
+      "pass": true,
+      "metric": [
+        4.74253847601266e-16,
+        4.787783025604624e-16
+      ]
+    },
+    "coupled_shear total axial torque ledger": {
+      "pass": true,
+      "metric": 3.8339687741694946e-16
+    },
+    "coupled_shear positivity": {
+      "pass": true,
+      "metric": [
+        3547.379584854476,
+        0.008142061828759048,
+        0.010855333500912499
+      ]
+    },
+    "coupled_shear vertical column conservation": {
+      "pass": true,
+      "metric": 3.691135751783859e-16
+    },
+    "coupled shear decreases": {
+      "pass": true,
+      "metric": [
+        22.045407685048605,
+        0.0026775607614872416
+      ]
+    },
+    "coupled pressure evolves": {
+      "pass": true,
+      "metric": 16311.122182286555
+    },
+    "coupled mixing kinetic ledger nonnegative": {
+      "pass": true,
+      "metric": 1.0720910955054662e+19
+    },
+    "terrain_torque individual layer budget": {
+      "pass": true,
+      "metric": 8.296568285986123e-16
+    },
+    "terrain_torque local kinetic ledger": {
+      "pass": true,
+      "metric": 3.4965337662756437e-16
+    },
+    "terrain_torque global mass/vapor/dry": {
+      "pass": true,
+      "metric": [
+        5.771525764164259e-16,
+        0.0
+      ]
+    },
+    "terrain_torque total axial torque ledger": {
+      "pass": true,
+      "metric": 4.520450477678958e-16
+    },
+    "terrain_torque positivity": {
+      "pass": true,
+      "metric": [
+        2128.411514051622,
+        0.011287493092839036,
+        0.011916216952934896
+      ]
+    },
+    "terrain_torque vertical column conservation": {
+      "pass": true,
+      "metric": 3.641597631665391e-16
+    },
+    "nonaxisymmetric torque measurable": {
+      "pass": true,
+      "metric": -1.8498439152477557e+23
+    },
+    "pressure diagnostic positive monotonic": {
+      "pass": true,
+      "metric": 2.7284841053187847e-12
+    }
+  },
+  "results": {
+    "mountain_rest": {
+      "mass_vapor_rel": 0.0,
+      "dry_rel": 0.0,
+      "axial_ledger_rel": 3.5148907906551023e-16,
+      "max_speed_m_s": 1.3432219859089005e-12,
+      "min_q": 0.009999999999999998,
+      "max_q": 0.010000000000000002,
+      "steps": 680,
+      "rejected_steps": 0,
+      "torque_integral_by_layer": [
+        1758643727.328291,
+        946962007.0229276
+      ],
+      "vertical_kinetic_removed_J": 1.4142257113805097e-09,
+      "max_vertical_column_residual": 1.7561033756475458e-16,
+      "vertical_transfer_into_layer0": [
+        -0.20678145880694807,
+        35.046356034779315,
+        0.005339777072433619,
+        -487629763.42660433
+      ],
+      "max_kinetic_ledger_rel_residual": 2.1605735597476235e-12,
+      "layer_mass_vapor_axial_ledger_rel": 2.96861472001732e-16,
+      "pressure_change_Pa": 2.9103830456733704e-11
+    },
+    "barotropic_equivalence": {
+      "mass_vapor_rel": 6.375421423313669e-16,
+      "dry_rel": 6.439819619508757e-16,
+      "axial_ledger_rel": 2.7957169967284266e-19,
+      "max_speed_m_s": 19.997685014150587,
+      "min_q": 0.009999999999999964,
+      "max_q": 0.010000000000000038,
+      "steps": 122,
+      "rejected_steps": 0,
+      "torque_integral_by_layer": [
+        -4428770.964847143,
+        -775708.9266310334
+      ],
+      "vertical_kinetic_removed_J": 1.3153583411953516e-09,
+      "max_vertical_column_residual": 2.220402091127354e-16,
+      "vertical_transfer_into_layer0": [
+        6.089174500016207,
+        -13.922409057787076,
+        -0.09162152972068473,
+        -94357923.50325637
+      ],
+      "max_kinetic_ledger_rel_residual": 1.5199943731959607e-16,
+      "layer_mass_vapor_axial_ledger_rel": 1.0567784031243628e-15
+    },
+    "coupled_shear": {
+      "mass_vapor_rel": 4.74253847601266e-16,
+      "dry_rel": 4.787783025604624e-16,
+      "axial_ledger_rel": 3.8339687741694946e-16,
+      "max_speed_m_s": 11.955039049352314,
+      "min_q": 0.008142061828759048,
+      "max_q": 0.010855333500912499,
+      "steps": 709,
+      "rejected_steps": 0,
+      "torque_integral_by_layer": [
+        -1.5309643804637777e+22,
+        1.5309643804637787e+22
+      ],
+      "vertical_kinetic_removed_J": 1.0720910955054662e+19,
+      "max_vertical_column_residual": 3.691135751783859e-16,
+      "vertical_transfer_into_layer0": [
+        -6.750265255570412,
+        421577923221751.9,
+        322336264991963.56,
+        -1.0207380208688106e+24
+      ],
+      "max_kinetic_ledger_rel_residual": 4.801514876177253e-16,
+      "layer_mass_vapor_axial_ledger_rel": 1.1271754362033378e-15
+    },
+    "terrain_torque": {
+      "mass_vapor_rel": 5.771525764164259e-16,
+      "dry_rel": 0.0,
+      "axial_ledger_rel": 4.520450477678958e-16,
+      "max_speed_m_s": 21.590955227968195,
+      "min_q": 0.011287493092839036,
+      "max_q": 0.011916216952934896,
+      "steps": 121,
+      "rejected_steps": 0,
+      "torque_integral_by_layer": [
+        -1.2620728339943157e+23,
+        -5.8777108125344e+22
+      ],
+      "vertical_kinetic_removed_J": 1.1513274790127593e+19,
+      "max_vertical_column_residual": 3.641597631665391e-16,
+      "vertical_transfer_into_layer0": [
+        -5952391031590387.0,
+        -0.13096519367228512,
+        103740737201912.05,
+        -1.3184600704106345e+24
+      ],
+      "max_kinetic_ledger_rel_residual": 3.4965337662756437e-16,
+      "layer_mass_vapor_axial_ledger_rel": 8.296568285986123e-16
+    }
+  },
+  "array_sha256": "74a930072d9fad3a38f5baf417d472a712e2652cadce1eb04a67c7aca5a62330"
+}

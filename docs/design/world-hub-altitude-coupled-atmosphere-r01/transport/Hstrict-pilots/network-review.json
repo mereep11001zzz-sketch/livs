@@ -1,0 +1,725 @@
+{
+  "fixed_source_commit": "8477b4bd623e8efe61834fb947301ec873b589c6",
+  "source_hashes": {
+    "w118-recovered/routes-source/road-corridors.json": "72176a5bba76dda00519db16affa631e75fa278edd3647e566c6b9c7ad961730",
+    "w118-recovered/routes-source/sea-corridors.json": "5facb641a59c88ff31d6b82131546139375acf233a3d88c2f036ac09890dbac9",
+    "w118-recovered/routes-source/transport-terminals.json": "f024b5119443e1744b563fb49d38bc3ab0b87cbdfc66733b9a0ad3cc75e2e48f",
+    "w118-recovered/routes-source/hubs.json": "0d1590bd2e3d829a8c9ea5d434146e3b32796e5a6af762d28028b3affbf12e3f",
+    "w118-recovered/routes-source/routes.json": "f179a04be63b8a0b61d79ec6c78805fa972cb6495e55626e3494d562c5e0cf68",
+    "w119-transport/inputs/routes-all22.json": "a2378f2c5876b6dfce4efda2fbfac9a8fb7f0c48c9276dfb2b609e8f400ad82e",
+    "w119-transport/inputs/territorial-allocation-candidate.npz": "78fe31a31de0c0e07c2c6e94f3bf26031cff090e6c1f3c80336e490c6b194a65",
+    "w119-transport/inputs/air-link-candidates.json": "aa14b8a25542a0430f754f3bfb8139462db8e33f4c251670e2a63a7c0c56db1f",
+    "w119-transport/inputs/rail-corridor-candidates.json": "62490e853ce26662dc4d7db0e74f82127e7a33cc168bc05fbcfcd2f32c176f7a"
+  },
+  "elevation_hashes": {
+    "D": "c190ef4dce6cdb4a780e3579ec3ee37e60656226a87c62f5df72ffd5205463ff",
+    "F": "f52c5c7be8364dc55d39e0546978bd95a2866f2b2a3ed937e616eb9e54ad01e7",
+    "K2": "02a00db1c28aa8f58ce86fe07560fb51f0918f7edd3a21cd5528821abd7fe911",
+    "K3": "7a9fa121e88bfcfae09b0656f57b72c4fcfe2929567d8a08f726229d537d1584",
+    "K5": "238cb9e2882a2feaa06c53fcf885c29c79fdea224fc66924c4414d3dc3fd6cc0",
+    "H": "64e08bc5b05b51e262c385ea3af12655a89b7a9f75535d4640cfc85a810bbf0b"
+  },
+  "hub_count": 397,
+  "hubs_height_diff_from_D": {
+    "D": 0,
+    "F": 0,
+    "K2": 0,
+    "K3": 0,
+    "K5": 0,
+    "H": 85
+  },
+  "unchanged_land_ocean_and_territorial_grid": true,
+  "existing_bad_old_sea_ids": [
+    "SEA-0003",
+    "SEA-0004",
+    "SEA-0005",
+    "SEA-0006",
+    "SEA-0007",
+    "SEA-0069",
+    "SEA-0070",
+    "SEA-0075",
+    "SEA-0092",
+    "SEA-0093",
+    "SEA-0096",
+    "SEA-0131",
+    "SEA-0132",
+    "SEA-0133",
+    "SEA-0134",
+    "SEA-0141",
+    "SEA-0142",
+    "SEA-0144",
+    "SEA-0145",
+    "SEA-0161",
+    "SEA-0162",
+    "SEA-0163"
+  ],
+  "graph": {
+    "old356_W106": [
+      351,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "old356_W108": [
+      356
+    ],
+    "all397_with_W107": [
+      357,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ]
+  },
+  "summary": {
+    "W107": {
+      "segments": 15,
+      "land_segments": 12,
+      "sea_segments": 3,
+      "cell_visits": 761,
+      "medium_violations": 0,
+      "variants": {
+        "D": {
+          "land_grade_over_counts": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "land_segments_with_max_over6": 0,
+          "maximum_land_grade_pct": 1.2232072718170302,
+          "land_spill_positive_cell_visits": 42
+        },
+        "F": {
+          "land_grade_over_counts": [
+            199,
+            165,
+            61,
+            4
+          ],
+          "land_segments_with_max_over6": 9,
+          "maximum_land_grade_pct": 24.991138180368125,
+          "land_spill_positive_cell_visits": 56
+        },
+        "K2": {
+          "land_grade_over_counts": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "land_segments_with_max_over6": 0,
+          "maximum_land_grade_pct": 2.4994006470328323,
+          "land_spill_positive_cell_visits": 50
+        },
+        "K3": {
+          "land_grade_over_counts": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "land_segments_with_max_over6": 0,
+          "maximum_land_grade_pct": 2.4994006470328323,
+          "land_spill_positive_cell_visits": 98
+        },
+        "K5": {
+          "land_grade_over_counts": [
+            193,
+            165,
+            66,
+            6
+          ],
+          "land_segments_with_max_over6": 8,
+          "maximum_land_grade_pct": 24.971962153577532,
+          "land_spill_positive_cell_visits": 55
+        },
+        "H": {
+          "land_grade_over_counts": [
+            189,
+            161,
+            60,
+            2
+          ],
+          "land_segments_with_max_over6": 6,
+          "maximum_land_grade_pct": 13.695199655919884,
+          "land_spill_positive_cell_visits": 48
+        }
+      }
+    },
+    "W108": {
+      "segments": 111,
+      "land_segments": 79,
+      "sea_segments": 32,
+      "cell_visits": 7220,
+      "medium_violations": 0,
+      "variants": {
+        "D": {
+          "land_grade_over_counts": [
+            3,
+            3,
+            0,
+            0
+          ],
+          "land_segments_with_max_over6": 0,
+          "maximum_land_grade_pct": 3.6724692199370406,
+          "land_spill_positive_cell_visits": 88
+        },
+        "F": {
+          "land_grade_over_counts": [
+            638,
+            532,
+            219,
+            73
+          ],
+          "land_segments_with_max_over6": 44,
+          "maximum_land_grade_pct": 24.99717984931444,
+          "land_spill_positive_cell_visits": 472
+        },
+        "K2": {
+          "land_grade_over_counts": [
+            346,
+            283,
+            137,
+            48
+          ],
+          "land_segments_with_max_over6": 31,
+          "maximum_land_grade_pct": 24.99717984931444,
+          "land_spill_positive_cell_visits": 377
+        },
+        "K3": {
+          "land_grade_over_counts": [
+            448,
+            376,
+            193,
+            67
+          ],
+          "land_segments_with_max_over6": 36,
+          "maximum_land_grade_pct": 24.976755352476278,
+          "land_spill_positive_cell_visits": 824
+        },
+        "K5": {
+          "land_grade_over_counts": [
+            579,
+            500,
+            235,
+            75
+          ],
+          "land_segments_with_max_over6": 40,
+          "maximum_land_grade_pct": 24.99717984931444,
+          "land_spill_positive_cell_visits": 490
+        },
+        "H": {
+          "land_grade_over_counts": [
+            559,
+            479,
+            191,
+            28
+          ],
+          "land_segments_with_max_over6": 34,
+          "maximum_land_grade_pct": 20.04211688596487,
+          "land_spill_positive_cell_visits": 448
+        }
+      }
+    },
+    "W85-port-access": {
+      "segments": 326,
+      "land_segments": 326,
+      "sea_segments": 0,
+      "cell_visits": 1199,
+      "medium_violations": 0,
+      "variants": {
+        "D": {
+          "land_grade_over_counts": [
+            12,
+            12,
+            6,
+            0
+          ],
+          "land_segments_with_max_over6": 6,
+          "maximum_land_grade_pct": 8.259617661979654,
+          "land_spill_positive_cell_visits": 11
+        },
+        "F": {
+          "land_grade_over_counts": [
+            122,
+            119,
+            85,
+            54
+          ],
+          "land_segments_with_max_over6": 60,
+          "maximum_land_grade_pct": 24.997670036319604,
+          "land_spill_positive_cell_visits": 133
+        },
+        "K2": {
+          "land_grade_over_counts": [
+            12,
+            12,
+            6,
+            0
+          ],
+          "land_segments_with_max_over6": 6,
+          "maximum_land_grade_pct": 8.259617661979654,
+          "land_spill_positive_cell_visits": 103
+        },
+        "K3": {
+          "land_grade_over_counts": [
+            12,
+            10,
+            6,
+            0
+          ],
+          "land_segments_with_max_over6": 6,
+          "maximum_land_grade_pct": 8.026952375726706,
+          "land_spill_positive_cell_visits": 442
+        },
+        "K5": {
+          "land_grade_over_counts": [
+            101,
+            99,
+            70,
+            50
+          ],
+          "land_segments_with_max_over6": 45,
+          "maximum_land_grade_pct": 24.997670036319604,
+          "land_spill_positive_cell_visits": 136
+        },
+        "H": {
+          "land_grade_over_counts": [
+            81,
+            79,
+            39,
+            15
+          ],
+          "land_segments_with_max_over6": 33,
+          "maximum_land_grade_pct": 24.95013893610054,
+          "land_spill_positive_cell_visits": 103
+        }
+      }
+    },
+    "W85-road": {
+      "segments": 510,
+      "land_segments": 510,
+      "sea_segments": 0,
+      "cell_visits": 36812,
+      "medium_violations": 0,
+      "variants": {
+        "D": {
+          "land_grade_over_counts": [
+            584,
+            507,
+            141,
+            13
+          ],
+          "land_segments_with_max_over6": 6,
+          "maximum_land_grade_pct": 20.57977192307469,
+          "land_spill_positive_cell_visits": 99
+        },
+        "F": {
+          "land_grade_over_counts": [
+            4320,
+            3557,
+            1603,
+            675
+          ],
+          "land_segments_with_max_over6": 300,
+          "maximum_land_grade_pct": 24.997020568813934,
+          "land_spill_positive_cell_visits": 4468
+        },
+        "K2": {
+          "land_grade_over_counts": [
+            359,
+            292,
+            46,
+            5
+          ],
+          "land_segments_with_max_over6": 5,
+          "maximum_land_grade_pct": 20.5221255031221,
+          "land_spill_positive_cell_visits": 5098
+        },
+        "K3": {
+          "land_grade_over_counts": [
+            357,
+            266,
+            49,
+            5
+          ],
+          "land_segments_with_max_over6": 6,
+          "maximum_land_grade_pct": 20.57977192307469,
+          "land_spill_positive_cell_visits": 8327
+        },
+        "K5": {
+          "land_grade_over_counts": [
+            4073,
+            3334,
+            1534,
+            625
+          ],
+          "land_segments_with_max_over6": 281,
+          "maximum_land_grade_pct": 24.996505164742132,
+          "land_spill_positive_cell_visits": 4231
+        },
+        "H": {
+          "land_grade_over_counts": [
+            3744,
+            2978,
+            1127,
+            243
+          ],
+          "land_segments_with_max_over6": 207,
+          "maximum_land_grade_pct": 24.996505164742132,
+          "land_spill_positive_cell_visits": 3951
+        }
+      }
+    },
+    "W85-sea": {
+      "segments": 163,
+      "land_segments": 0,
+      "sea_segments": 163,
+      "cell_visits": 24421,
+      "medium_violations": 1308,
+      "variants": {
+        "D": {
+          "land_grade_over_counts": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "land_segments_with_max_over6": 0,
+          "maximum_land_grade_pct": 0,
+          "land_spill_positive_cell_visits": 0
+        },
+        "F": {
+          "land_grade_over_counts": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "land_segments_with_max_over6": 0,
+          "maximum_land_grade_pct": 0,
+          "land_spill_positive_cell_visits": 0
+        },
+        "K2": {
+          "land_grade_over_counts": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "land_segments_with_max_over6": 0,
+          "maximum_land_grade_pct": 0,
+          "land_spill_positive_cell_visits": 0
+        },
+        "K3": {
+          "land_grade_over_counts": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "land_segments_with_max_over6": 0,
+          "maximum_land_grade_pct": 0,
+          "land_spill_positive_cell_visits": 0
+        },
+        "K5": {
+          "land_grade_over_counts": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "land_segments_with_max_over6": 0,
+          "maximum_land_grade_pct": 0,
+          "land_spill_positive_cell_visits": 0
+        },
+        "H": {
+          "land_grade_over_counts": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "land_segments_with_max_over6": 0,
+          "maximum_land_grade_pct": 0,
+          "land_spill_positive_cell_visits": 0
+        }
+      }
+    },
+    "W85-terminal": {
+      "segments": 703,
+      "land_segments": 703,
+      "sea_segments": 0,
+      "cell_visits": 1827,
+      "medium_violations": 0,
+      "variants": {
+        "D": {
+          "land_grade_over_counts": [
+            3,
+            3,
+            0,
+            0
+          ],
+          "land_segments_with_max_over6": 0,
+          "maximum_land_grade_pct": 3.141493388207432,
+          "land_spill_positive_cell_visits": 8
+        },
+        "F": {
+          "land_grade_over_counts": [
+            290,
+            265,
+            187,
+            122
+          ],
+          "land_segments_with_max_over6": 135,
+          "maximum_land_grade_pct": 24.99616972077326,
+          "land_spill_positive_cell_visits": 451
+        },
+        "K2": {
+          "land_grade_over_counts": [
+            3,
+            3,
+            0,
+            0
+          ],
+          "land_segments_with_max_over6": 0,
+          "maximum_land_grade_pct": 3.3318869268866704,
+          "land_spill_positive_cell_visits": 501
+        },
+        "K3": {
+          "land_grade_over_counts": [
+            2,
+            2,
+            0,
+            0
+          ],
+          "land_segments_with_max_over6": 0,
+          "maximum_land_grade_pct": 3.141493388207432,
+          "land_spill_positive_cell_visits": 954
+        },
+        "K5": {
+          "land_grade_over_counts": [
+            263,
+            248,
+            163,
+            107
+          ],
+          "land_segments_with_max_over6": 116,
+          "maximum_land_grade_pct": 24.99616972077326,
+          "land_spill_positive_cell_visits": 451
+        },
+        "H": {
+          "land_grade_over_counts": [
+            184,
+            163,
+            74,
+            21
+          ],
+          "land_segments_with_max_over6": 55,
+          "maximum_land_grade_pct": 24.981403755751945,
+          "land_spill_positive_cell_visits": 313
+        }
+      }
+    },
+    "ALL": {
+      "segments": 1828,
+      "land_segments": 1630,
+      "sea_segments": 198,
+      "cell_visits": 72240,
+      "medium_violations": 1308,
+      "variants": {
+        "D": {
+          "land_grade_over_counts": [
+            602,
+            525,
+            147,
+            13
+          ],
+          "land_segments_with_max_over6": 12,
+          "maximum_land_grade_pct": 20.57977192307469,
+          "land_spill_positive_cell_visits": 248
+        },
+        "F": {
+          "land_grade_over_counts": [
+            5569,
+            4638,
+            2155,
+            928
+          ],
+          "land_segments_with_max_over6": 548,
+          "maximum_land_grade_pct": 24.997670036319604,
+          "land_spill_positive_cell_visits": 5580
+        },
+        "K2": {
+          "land_grade_over_counts": [
+            720,
+            590,
+            189,
+            53
+          ],
+          "land_segments_with_max_over6": 42,
+          "maximum_land_grade_pct": 24.99717984931444,
+          "land_spill_positive_cell_visits": 6129
+        },
+        "K3": {
+          "land_grade_over_counts": [
+            819,
+            654,
+            248,
+            72
+          ],
+          "land_segments_with_max_over6": 48,
+          "maximum_land_grade_pct": 24.976755352476278,
+          "land_spill_positive_cell_visits": 10645
+        },
+        "K5": {
+          "land_grade_over_counts": [
+            5209,
+            4346,
+            2068,
+            863
+          ],
+          "land_segments_with_max_over6": 490,
+          "maximum_land_grade_pct": 24.997670036319604,
+          "land_spill_positive_cell_visits": 5363
+        },
+        "H": {
+          "land_grade_over_counts": [
+            4757,
+            3860,
+            1491,
+            309
+          ],
+          "land_segments_with_max_over6": 335,
+          "maximum_land_grade_pct": 24.996505164742132,
+          "land_spill_positive_cell_visits": 4863
+        }
+      }
+    },
+    "OLD1717": {
+      "segments": 1717,
+      "land_segments": 1551,
+      "sea_segments": 166,
+      "cell_visits": 65020,
+      "medium_violations": 1308,
+      "variants": {
+        "D": {
+          "land_grade_over_counts": [
+            599,
+            522,
+            147,
+            13
+          ],
+          "land_segments_with_max_over6": 12,
+          "maximum_land_grade_pct": 20.57977192307469,
+          "land_spill_positive_cell_visits": 160
+        },
+        "F": {
+          "land_grade_over_counts": [
+            4931,
+            4106,
+            1936,
+            855
+          ],
+          "land_segments_with_max_over6": 504,
+          "maximum_land_grade_pct": 24.997670036319604,
+          "land_spill_positive_cell_visits": 5108
+        },
+        "K2": {
+          "land_grade_over_counts": [
+            374,
+            307,
+            52,
+            5
+          ],
+          "land_segments_with_max_over6": 11,
+          "maximum_land_grade_pct": 20.5221255031221,
+          "land_spill_positive_cell_visits": 5752
+        },
+        "K3": {
+          "land_grade_over_counts": [
+            371,
+            278,
+            55,
+            5
+          ],
+          "land_segments_with_max_over6": 12,
+          "maximum_land_grade_pct": 20.57977192307469,
+          "land_spill_positive_cell_visits": 9821
+        },
+        "K5": {
+          "land_grade_over_counts": [
+            4630,
+            3846,
+            1833,
+            788
+          ],
+          "land_segments_with_max_over6": 450,
+          "maximum_land_grade_pct": 24.997670036319604,
+          "land_spill_positive_cell_visits": 4873
+        },
+        "H": {
+          "land_grade_over_counts": [
+            4198,
+            3381,
+            1300,
+            281
+          ],
+          "land_segments_with_max_over6": 301,
+          "maximum_land_grade_pct": 24.996505164742132,
+          "land_spill_positive_cell_visits": 4415
+        }
+      }
+    }
+  },
+  "network_checks_media_adjacency_including_pilots": 158297,
+  "pilot_ids": [
+    "ROAD-0059",
+    "ROAD-0160",
+    "ROAD-0203",
+    "ROAD-0201",
+    "ROAD-0283",
+    "ROAD-0202",
+    "ROAD-0200"
+  ],
+  "limits": "Native terrain slope and hypothetical profile not real road engineering. Diagnostic spill is not actual flood stage. Path graph not service capacity or rights."
+}

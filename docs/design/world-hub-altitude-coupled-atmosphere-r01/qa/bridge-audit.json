@@ -1,0 +1,127 @@
+{
+  "source_sha256": {
+    "w120-coupling-bridge/bridge.py": "229010a2129956682c65115ddc0be15b41eeba39b9142c9c84cd288963a91d7c",
+    "w120-sphere/layered.py": "1e9efecda4e73bb42ff5cc75bfb75b8b6905737c73037e0c3a522a8aab34b1e1",
+    "w120-thermo-coupling/coupling.py": "97c1ea0d0fd363445bc02b0688c890ae8daab2faeb7b08e94ba3a5de8e50bc4b",
+    "w120-thermo-coupling/thermo119.py": "9d110c11596a1dfe4130c8445d5a08095a673117e4296e7d38048b9107ca7206"
+  },
+  "npz_sha_verified": true,
+  "stage_budgets": {
+    "initial": {
+      "layer_mass_rel_max": 0.0,
+      "layer_water_rel_max": 0.0,
+      "thermal_global_mass_water_tracer_energy": [
+        2.0242323912723008e+17,
+        1902778447795962.2,
+        3.339983445599296e+16,
+        5.366647409475836e+22
+      ],
+      "sphere_global_encoded_mass_meridional_water_A_over_R": [
+        2.0242323912723008e+17,
+        0.0,
+        1902778447795962.2,
+        1.2886609574652858e+19
+      ],
+      "all_positive_mass": true,
+      "thermal_vapor_fraction_range": [
+        0.007065827641037283,
+        0.012934172358962716
+      ],
+      "thermal_global_relative_change": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "horizontal": {
+      "layer_mass_rel_max": 1.3940861039961791e-16,
+      "layer_water_rel_max": 2.5394226796458427e-16,
+      "thermal_global_mass_water_tracer_energy": [
+        2.0242323912723005e+17,
+        1902778447795962.2,
+        3.339983445599297e+16,
+        5.3666474094758365e+22
+      ],
+      "sphere_global_encoded_mass_meridional_water_A_over_R": [
+        2.0242323912723008e+17,
+        -3305533863923628.5,
+        1902778447795962.8,
+        1.2886609574652858e+19
+      ],
+      "all_positive_mass": true,
+      "thermal_vapor_fraction_range": [
+        0.007065880860087246,
+        0.01293405468727798
+      ],
+      "thermal_global_relative_change": [
+        -1.5808461586708867e-16,
+        0.0,
+        2.3952214525316465e-16,
+        1.563100267252199e-16
+      ]
+    },
+    "final": {
+      "layer_mass_rel_max": 1.393651280027865e-16,
+      "layer_water_rel_max": 2.375566243354015e-16,
+      "thermal_global_mass_water_tracer_energy": [
+        2.024232391272301e+17,
+        1902778447795963.0,
+        3.339983445599296e+16,
+        5.366647409475835e+22
+      ],
+      "sphere_global_encoded_mass_meridional_water_A_over_R": [
+        2.0242323912723018e+17,
+        -3305533863923628.5,
+        1902778447795963.0,
+        1.2886609574652862e+19
+      ],
+      "all_positive_mass": true,
+      "thermal_vapor_fraction_range": [
+        0.00711659107809883,
+        0.012839879085548622
+      ],
+      "thermal_global_relative_change": [
+        1.5808461586708867e-16,
+        3.941604451473289e-16,
+        0.0,
+        -1.563100267252199e-16
+      ]
+    }
+  },
+  "direct_face_flux_reconstruction_mass_water_tracer_energy_rel": [
+    0.0,
+    1.269711339822921e-16,
+    0.0,
+    0.00016699646499638508
+  ],
+  "horizontal_thermal_interface_work_exchange_J_m2_peak": 168491.14258360863,
+  "horizontal_thermal_interface_work_column_residual_rel": 1.756152645705664e-16,
+  "vertical_column_thermal_extensive_conservation_rel": 3.512305291411328e-16,
+  "vertical_column_sphere_encoded_conservation_rel": 1.7865791944759582e-16,
+  "face_flux_count": 60,
+  "scope": "one Euler horizontal stage 45s; top\u2192bottom thermal reversed to bottom\u2192top sphere. gravity overridden in bridge to sphere G; finite rigid lid top pressure vs zero diagnostic sphere top, pressure/temperature never feeds back; KE loss not returned to heat. Numerical contract only, no full coupled primitive equations, no climate adoption.",
+  "original_review": {
+    "scope": "actual momentum-generated shared mass flux and vertical exchange fed into independent rigid-lid thermodynamic conservation/reconstruction, no thermodynamic feedback into momentum; single Euler stage 45s plus two vertical substeps",
+    "cells": 20,
+    "dt_s": 45.0,
+    "gravity": 9.80665,
+    "thermal_lid_height_m": 16000.0,
+    "sphere_top_pressure_diagnostic_Pa": 0,
+    "thermal_finite_top_pressure_initial_range_Pa": [
+      10617.142355676053,
+      11054.34191139977
+    ],
+    "horizontal_m_Q_match_rel": 2.5394226796458427e-16,
+    "after_vertical_m_Q_match_rel": 2.375566243354015e-16,
+    "horizontal_global_mass_water_tracer_energy_rel": 2.3952214525316465e-16,
+    "after_vertical_global_mass_water_tracer_energy_rel": 3.941604451473289e-16,
+    "horizontal_fluxes_nonzero": 60,
+    "max_combined_horizontal_outflow_fraction": 0.0009028259608202592,
+    "vertical_kinetic_removed_J_unreturned": 1.2091161187472683e+17,
+    "pass": true,
+    "thermal_temperature_feedback": false,
+    "kinetic_to_heat_return": false,
+    "array_sha256": "d2ad9c21c62d4a1db5faffe3057d76977bccbdd13309d878ecdeb313b2509ca6"
+  }
+}

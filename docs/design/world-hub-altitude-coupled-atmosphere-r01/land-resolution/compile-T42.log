@@ -1,0 +1,76 @@
+PRODUCING:  -r8 -o most_plasim_t42_l10_p1.x
+Writing resmod.f90.....
+rm: cannot remove 'plasim.x': No such file or directory
+rm: cannot remove '../bin/most_plasim_t42_l10_p1.x': No such file or directory
+rm: cannot remove '../run/most_plasim_t42_l10_p1.x': No such file or directory
+cp: -r not specified; omitting directory '../src/specs'
+Writing makefile...
+
+gfortran -c -O3 -cpp -fcheck=all -ffixed-line-length-132 -ffpe-trap=invalid,zero,overflow -ffpe-summary=none -finit-real=zero -fdefault-real-8 resmod.f90
+gfortran -c -O3 -cpp -fcheck=all -ffixed-line-length-132 -ffpe-trap=invalid,zero,overflow -ffpe-summary=none -finit-real=zero -fdefault-real-8 plasimmod.f90
+gfortran -c -O3 -cpp -fcheck=all -ffixed-line-length-132 -ffpe-trap=invalid,zero,overflow -ffpe-summary=none -finit-real=zero -fdefault-real-8 mpimod_stub.f90
+gfortran -c -O3 -cpp -fcheck=all -ffixed-line-length-132 -ffpe-trap=invalid,zero,overflow -ffpe-summary=none -finit-real=zero -fdefault-real-8 fftmod.f90
+gfortran -c -O3 -cpp -fcheck=all -ffixed-line-length-132 -ffpe-trap=invalid,zero,overflow -ffpe-summary=none -finit-real=zero -fdefault-real-8 specblock.f90
+gfortran -c -O3 -cpp -fcheck=all -ffixed-line-length-132 -ffpe-trap=invalid,zero,overflow -ffpe-summary=none -finit-real=zero -fdefault-real-8 radmod.f90
+gfortran -c -O3 -cpp -fcheck=all -ffixed-line-length-132 -ffpe-trap=invalid,zero,overflow -ffpe-summary=none -finit-real=zero -fdefault-real-8 oceanmod.f90
+oceanmod.f90:237:31:
+
+  235 |        do jlev=1,nlem_oce
+      |                         2      
+  236 |           vdiffk(jlev)=(dlayer(jlev)*vdiffkl(jlev)                      &
+  237 |      &                 +dlayer(jlev+1)*vdiffkl(jlev+1))                 &
+      |                               1
+Warning: Array reference at (1) out of bounds (2 > 1) in loop beginning at (2)
+oceanmod.f90:237:47:
+
+  235 |        do jlev=1,nlem_oce
+      |                         2                      
+  236 |           vdiffk(jlev)=(dlayer(jlev)*vdiffkl(jlev)                      &
+  237 |      &                 +dlayer(jlev+1)*vdiffkl(jlev+1))                 &
+      |                                               1
+Warning: Array reference at (1) out of bounds (2 > 1) in loop beginning at (2)
+oceanmod.f90:238:44:
+
+  235 |        do jlev=1,nlem_oce
+      |                         2                   
+......
+  238 |      &                /(dlayer(jlev)+dlayer(jlev+1))
+      |                                            1
+Warning: Array reference at (1) out of bounds (2 > 1) in loop beginning at (2)
+gfortran -c -O3 -cpp -fcheck=all -ffixed-line-length-132 -ffpe-trap=invalid,zero,overflow -ffpe-summary=none -finit-real=zero -fdefault-real-8 icemod.f90
+gfortran -c -O3 -cpp -fcheck=all -ffixed-line-length-132 -ffpe-trap=invalid,zero,overflow -ffpe-summary=none -finit-real=zero -fdefault-real-8 seamod.f90
+gfortran -c -O3 -cpp -fcheck=all -ffixed-line-length-132 -ffpe-trap=invalid,zero,overflow -ffpe-summary=none -finit-real=zero -fdefault-real-8 cpl_stub.f90
+gfortran -c -O3 -cpp -fcheck=all -ffixed-line-length-132 -ffpe-trap=invalid,zero,overflow -ffpe-summary=none -finit-real=zero -fdefault-real-8 guimod_stub.f90
+gfortran -c -O3 -cpp -fcheck=all -ffixed-line-length-132 -ffpe-trap=invalid,zero,overflow -ffpe-summary=none -finit-real=zero -fdefault-real-8 rainmod.f90
+gfortran -c -O3 -cpp -fcheck=all -ffixed-line-length-132 -ffpe-trap=invalid,zero,overflow -ffpe-summary=none -finit-real=zero -fdefault-real-8 landmod.f90
+gfortran -c -O3 -cpp -fcheck=all -ffixed-line-length-132 -ffpe-trap=invalid,zero,overflow -ffpe-summary=none -finit-real=zero -fdefault-real-8 simba.f90
+gfortran -c -O3 -cpp -fcheck=all -ffixed-line-length-132 -ffpe-trap=invalid,zero,overflow -ffpe-summary=none -finit-real=zero -fdefault-real-8 p_earth.f90
+gfortran -c -O3 -cpp -fcheck=all -ffixed-line-length-132 -ffpe-trap=invalid,zero,overflow -ffpe-summary=none -finit-real=zero -fdefault-real-8 carbonmod.f90
+gfortran -c -O3 -cpp -fcheck=all -ffixed-line-length-132 -ffpe-trap=invalid,zero,overflow -ffpe-summary=none -finit-real=zero -fdefault-real-8 hurricanemod.f90
+gfortran -c -O3 -cpp -fcheck=all -ffixed-line-length-132 -ffpe-trap=invalid,zero,overflow -ffpe-summary=none -finit-real=zero -fdefault-real-8 utilities_stub.f90
+gfortran -c -O3 -cpp -fcheck=all -ffixed-line-length-132 -ffpe-trap=invalid,zero,overflow -ffpe-summary=none -finit-real=zero -fdefault-real-8 plasim.f90
+plasim.f90:1534:16:
+
+ 1532 |        do jlev=NLEV-10,NLEV
+      |                           2
+ 1533 |          zsk=REAL(jlev-(NLEV-9+1))/10.0  !As if it was a 10-layer atmosphere
+ 1534 |          sigmah(jlev)=0.75*zsk+1.75*zsk**3-1.5*zsk**4
+      |                1
+Warning: Array reference at (1) out of bounds (0 < 1) in loop beginning at (2)
+gfortran -c -O3 -cpp -fcheck=all -ffixed-line-length-132 -ffpe-trap=invalid,zero,overflow -ffpe-summary=none -finit-real=zero -fdefault-real-8 calmod.f90
+gfortran -c -O3 -cpp -fcheck=all -ffixed-line-length-132 -ffpe-trap=invalid,zero,overflow -ffpe-summary=none -finit-real=zero -fdefault-real-8 gaussmod.f90
+gfortran -c -O3 -cpp -fcheck=all -ffixed-line-length-132 -ffpe-trap=invalid,zero,overflow -ffpe-summary=none -finit-real=zero -fdefault-real-8 legmod.f90
+gfortran -c -O3 -cpp -fcheck=all -ffixed-line-length-132 -ffpe-trap=invalid,zero,overflow -ffpe-summary=none -finit-real=zero -fdefault-real-8 glaciermod.f90
+gfortran -c -O3 -cpp -fcheck=all -ffixed-line-length-132 -ffpe-trap=invalid,zero,overflow -ffpe-summary=none -finit-real=zero -fdefault-real-8 outmod.f90
+gfortran -c -O3 -cpp -fcheck=all -ffixed-line-length-132 -ffpe-trap=invalid,zero,overflow -ffpe-summary=none -finit-real=zero -fdefault-real-8 miscmod.f90
+gfortran -c -O3 -cpp -fcheck=all -ffixed-line-length-132 -ffpe-trap=invalid,zero,overflow -ffpe-summary=none -finit-real=zero -fdefault-real-8 fluxmod.f90
+gfortran -c -O3 -cpp -fcheck=all -ffixed-line-length-132 -ffpe-trap=invalid,zero,overflow -ffpe-summary=none -finit-real=zero -fdefault-real-8 surfmod.f90
+gfortran -c -O3 -cpp -fcheck=all -ffixed-line-length-132 -ffpe-trap=invalid,zero,overflow -ffpe-summary=none -finit-real=zero -fdefault-real-8 restartmod.f90
+gfortran -c -O3 -cpp -fcheck=all -ffixed-line-length-132 -ffpe-trap=invalid,zero,overflow -ffpe-summary=none -finit-real=zero -fdefault-real-8 tracermod.f90
+gfortran -c -O3 -cpp -fcheck=all -ffixed-line-length-132 -ffpe-trap=invalid,zero,overflow -ffpe-summary=none -finit-real=zero -fdefault-real-8 tpcore.f90
+gfortran -c -O3 -cpp -fcheck=all -ffixed-line-length-132 -ffpe-trap=invalid,zero,overflow -ffpe-summary=none -finit-real=zero -fdefault-real-8 trc_routines.f90
+gfortran -c -O3 -cpp -fcheck=all -ffixed-line-length-132 -ffpe-trap=invalid,zero,overflow -ffpe-summary=none -finit-real=zero -fdefault-real-8 aeromod.f90
+gfortran -c -O3 -cpp -fcheck=all -ffixed-line-length-132 -ffpe-trap=invalid,zero,overflow -ffpe-summary=none -finit-real=zero -fdefault-real-8 aerocore.f90
+gcc   -c -O3 pumax_stub.c
+gfortran -c -O3 -cpp -fcheck=all -ffixed-line-length-132 -ffpe-trap=invalid,zero,overflow -ffpe-summary=none -finit-real=zero -fdefault-real-8 lsgmod.f90
+gfortran -o plasim.x -O3 -cpp -fcheck=all -ffixed-line-length-132 -ffpe-trap=invalid,zero,overflow -ffpe-summary=none -finit-real=zero mpimod_stub.o fftmod.o guimod_stub.o rainmod.o simba.o p_earth.o carbonmod.o hurricanemod.o utilities_stub.o resmod.o plasim.o plasimmod.o specblock.o calmod.o gaussmod.o legmod.o outmod.o miscmod.o fluxmod.o radmod.o surfmod.o landmod.o glaciermod.o seamod.o icemod.o oceanmod.o restartmod.o tracermod.o tpcore.o trc_routines.o aeromod.o aerocore.o pumax_stub.o lsgmod.o cpl_stub.o
