@@ -1,0 +1,648 @@
+{
+  "status": "synthetic aggregate one-day accounting fixtures, not engineering or real infrastructure vulnerability analysis",
+  "passed": 27,
+  "failed": 0,
+  "tests": [
+    {
+      "name": "normal urban and island energy",
+      "passed": true
+    },
+    {
+      "name": "normal full water service",
+      "passed": true
+    },
+    {
+      "name": "outage feeder zero",
+      "passed": true
+    },
+    {
+      "name": "B local fallback constrained",
+      "passed": true
+    },
+    {
+      "name": "essential allocation not all use restored",
+      "passed": true
+    },
+    {
+      "name": "power outage affects water",
+      "passed": true
+    },
+    {
+      "name": "waste held and hazard unresolved",
+      "passed": true
+    },
+    {
+      "name": "telecom needs power",
+      "passed": true
+    },
+    {
+      "name": "island independent source unchanged",
+      "passed": true
+    },
+    {
+      "name": "partial restoration not automatic full",
+      "passed": true
+    },
+    {
+      "name": "unverified water no safe delivery",
+      "passed": true
+    },
+    {
+      "name": "ecological reserve respected",
+      "passed": true
+    },
+    {
+      "name": "electricity not equal internet",
+      "passed": true
+    },
+    {
+      "name": "bill actual usage only",
+      "passed": true
+    },
+    {
+      "name": "meter replay",
+      "passed": true
+    },
+    {
+      "name": "meter changed intent refused",
+      "passed": true
+    },
+    {
+      "name": "payment shortage explicit",
+      "passed": true
+    },
+    {
+      "name": "repair pending missing condition 0",
+      "passed": true
+    },
+    {
+      "name": "repair pending missing condition 1",
+      "passed": true
+    },
+    {
+      "name": "repair pending missing condition 2",
+      "passed": true
+    },
+    {
+      "name": "repair pending missing condition 3",
+      "passed": true
+    },
+    {
+      "name": "repair pending missing condition 4",
+      "passed": true
+    },
+    {
+      "name": "repair completion permits service check",
+      "passed": true
+    },
+    {
+      "name": "Minashiro candidate only one listed domestic ferry link",
+      "passed": true
+    },
+    {
+      "name": "power restored not cargo receipt",
+      "passed": true
+    },
+    {
+      "name": "delay causes water shortage despite power",
+      "passed": true
+    },
+    {
+      "name": "confirmed cargo restores provision without duplicate",
+      "passed": true
+    }
+  ],
+  "scenarios": [
+    {
+      "label": "正常（仮）",
+      "available_generation": 10600,
+      "electricity_consumed": 9000,
+      "link_sent": 3223,
+      "link_received": 2900,
+      "link_loss": 323,
+      "unused_generation_capacity": 1277,
+      "zones": {
+        "A": {
+          "power_delivered": 3500,
+          "power_unmet": 0,
+          "power_allocated": {
+            "clinic": 300,
+            "water": 800,
+            "telecom": 200,
+            "waste": 300,
+            "other": 1900
+          },
+          "water_raw_withdrawal": 150000,
+          "treatment_loss": 15000,
+          "pipe_loss": 6750,
+          "water_used": 120000,
+          "water_unmet": 0,
+          "water_reserve": 8250,
+          "waste_generated": 96000,
+          "waste_treated": 96000,
+          "waste_held": 0,
+          "waste_unmanaged_alert": 0,
+          "simultaneous_connections_possible": 300,
+          "connection_unmet": 0
+        },
+        "B": {
+          "power_delivered": 3500,
+          "power_unmet": 0,
+          "power_allocated": {
+            "clinic": 300,
+            "water": 800,
+            "telecom": 200,
+            "waste": 300,
+            "other": 1900
+          },
+          "water_raw_withdrawal": 150000,
+          "treatment_loss": 15000,
+          "pipe_loss": 6750,
+          "water_used": 120000,
+          "water_unmet": 0,
+          "water_reserve": 8250,
+          "waste_generated": 96000,
+          "waste_treated": 96000,
+          "waste_held": 0,
+          "waste_unmanaged_alert": 0,
+          "simultaneous_connections_possible": 300,
+          "connection_unmet": 0
+        },
+        "C": {
+          "power_delivered": 2000,
+          "power_unmet": 0,
+          "power_allocated": {
+            "clinic": 200,
+            "water": 600,
+            "telecom": 100,
+            "waste": 200,
+            "other": 900
+          },
+          "water_raw_withdrawal": 100000,
+          "treatment_loss": 10000,
+          "pipe_loss": 4500,
+          "water_used": 80000,
+          "water_unmet": 0,
+          "water_reserve": 5500,
+          "waste_generated": 64000,
+          "waste_treated": 64000,
+          "waste_held": 0,
+          "waste_unmanaged_alert": 0,
+          "simultaneous_connections_possible": 200,
+          "connection_unmet": 0
+        }
+      },
+      "actual_service": false
+    },
+    {
+      "label": "広域供給停止（仮）",
+      "available_generation": 4900,
+      "electricity_consumed": 4900,
+      "link_sent": 0,
+      "link_received": 0,
+      "link_loss": 0,
+      "unused_generation_capacity": 0,
+      "zones": {
+        "A": {
+          "power_delivered": 2300,
+          "power_unmet": 1200,
+          "power_allocated": {
+            "clinic": 300,
+            "water": 800,
+            "telecom": 200,
+            "waste": 300,
+            "other": 700
+          },
+          "water_raw_withdrawal": 150000,
+          "treatment_loss": 15000,
+          "pipe_loss": 6750,
+          "water_used": 120000,
+          "water_unmet": 0,
+          "water_reserve": 8250,
+          "waste_generated": 96000,
+          "waste_treated": 96000,
+          "waste_held": 0,
+          "waste_unmanaged_alert": 0,
+          "simultaneous_connections_possible": 300,
+          "connection_unmet": 0
+        },
+        "B": {
+          "power_delivered": 600,
+          "power_unmet": 2900,
+          "power_allocated": {
+            "clinic": 300,
+            "water": 300,
+            "telecom": 0,
+            "waste": 0,
+            "other": 0
+          },
+          "water_raw_withdrawal": 60000,
+          "treatment_loss": 6000,
+          "pipe_loss": 2700,
+          "water_used": 51300,
+          "water_unmet": 68700,
+          "water_reserve": 0,
+          "waste_generated": 41040,
+          "waste_treated": 0,
+          "waste_held": 30000,
+          "waste_unmanaged_alert": 11040,
+          "simultaneous_connections_possible": 0,
+          "connection_unmet": 300
+        },
+        "C": {
+          "power_delivered": 2000,
+          "power_unmet": 0,
+          "power_allocated": {
+            "clinic": 200,
+            "water": 600,
+            "telecom": 100,
+            "waste": 200,
+            "other": 900
+          },
+          "water_raw_withdrawal": 100000,
+          "treatment_loss": 10000,
+          "pipe_loss": 4500,
+          "water_used": 80000,
+          "water_unmet": 0,
+          "water_reserve": 5500,
+          "waste_generated": 64000,
+          "waste_treated": 64000,
+          "waste_held": 0,
+          "waste_unmanaged_alert": 0,
+          "simultaneous_connections_possible": 200,
+          "connection_unmet": 0
+        }
+      },
+      "actual_service": false
+    },
+    {
+      "label": "一部復旧（仮）",
+      "available_generation": 9100,
+      "electricity_consumed": 7180,
+      "link_sent": 1200,
+      "link_received": 1080,
+      "link_loss": 120,
+      "unused_generation_capacity": 1800,
+      "zones": {
+        "A": {
+          "power_delivered": 3500,
+          "power_unmet": 0,
+          "power_allocated": {
+            "clinic": 300,
+            "water": 800,
+            "telecom": 200,
+            "waste": 300,
+            "other": 1900
+          },
+          "water_raw_withdrawal": 150000,
+          "treatment_loss": 15000,
+          "pipe_loss": 6750,
+          "water_used": 120000,
+          "water_unmet": 0,
+          "water_reserve": 8250,
+          "waste_generated": 96000,
+          "waste_treated": 96000,
+          "waste_held": 0,
+          "waste_unmanaged_alert": 0,
+          "simultaneous_connections_possible": 300,
+          "connection_unmet": 0
+        },
+        "B": {
+          "power_delivered": 1680,
+          "power_unmet": 1820,
+          "power_allocated": {
+            "clinic": 300,
+            "water": 800,
+            "telecom": 200,
+            "waste": 300,
+            "other": 80
+          },
+          "water_raw_withdrawal": 150000,
+          "treatment_loss": 15000,
+          "pipe_loss": 6750,
+          "water_used": 120000,
+          "water_unmet": 0,
+          "water_reserve": 8250,
+          "waste_generated": 96000,
+          "waste_treated": 96000,
+          "waste_held": 0,
+          "waste_unmanaged_alert": 0,
+          "simultaneous_connections_possible": 300,
+          "connection_unmet": 0
+        },
+        "C": {
+          "power_delivered": 2000,
+          "power_unmet": 0,
+          "power_allocated": {
+            "clinic": 200,
+            "water": 600,
+            "telecom": 100,
+            "waste": 200,
+            "other": 900
+          },
+          "water_raw_withdrawal": 100000,
+          "treatment_loss": 10000,
+          "pipe_loss": 4500,
+          "water_used": 80000,
+          "water_unmet": 0,
+          "water_reserve": 5500,
+          "waste_generated": 64000,
+          "waste_treated": 64000,
+          "waste_held": 0,
+          "waste_unmanaged_alert": 0,
+          "simultaneous_connections_possible": 200,
+          "connection_unmet": 0
+        }
+      },
+      "actual_service": false
+    }
+  ],
+  "additional": [
+    {
+      "label": "水質未確認",
+      "available_generation": 10600,
+      "electricity_consumed": 9000,
+      "link_sent": 3223,
+      "link_received": 2900,
+      "link_loss": 323,
+      "unused_generation_capacity": 1277,
+      "zones": {
+        "A": {
+          "power_delivered": 3500,
+          "power_unmet": 0,
+          "power_allocated": {
+            "clinic": 300,
+            "water": 800,
+            "telecom": 200,
+            "waste": 300,
+            "other": 1900
+          },
+          "water_raw_withdrawal": 150000,
+          "treatment_loss": 15000,
+          "pipe_loss": 6750,
+          "water_used": 120000,
+          "water_unmet": 0,
+          "water_reserve": 8250,
+          "waste_generated": 96000,
+          "waste_treated": 96000,
+          "waste_held": 0,
+          "waste_unmanaged_alert": 0,
+          "simultaneous_connections_possible": 300,
+          "connection_unmet": 0
+        },
+        "B": {
+          "power_delivered": 3500,
+          "power_unmet": 0,
+          "power_allocated": {
+            "clinic": 300,
+            "water": 800,
+            "telecom": 200,
+            "waste": 300,
+            "other": 1900
+          },
+          "water_raw_withdrawal": 0,
+          "treatment_loss": 0,
+          "pipe_loss": 0,
+          "water_used": 0,
+          "water_unmet": 120000,
+          "water_reserve": 0,
+          "waste_generated": 0,
+          "waste_treated": 0,
+          "waste_held": 0,
+          "waste_unmanaged_alert": 0,
+          "simultaneous_connections_possible": 300,
+          "connection_unmet": 0
+        },
+        "C": {
+          "power_delivered": 2000,
+          "power_unmet": 0,
+          "power_allocated": {
+            "clinic": 200,
+            "water": 600,
+            "telecom": 100,
+            "waste": 200,
+            "other": 900
+          },
+          "water_raw_withdrawal": 100000,
+          "treatment_loss": 10000,
+          "pipe_loss": 4500,
+          "water_used": 80000,
+          "water_unmet": 0,
+          "water_reserve": 5500,
+          "waste_generated": 64000,
+          "waste_treated": 64000,
+          "waste_held": 0,
+          "waste_unmanaged_alert": 0,
+          "simultaneous_connections_possible": 200,
+          "connection_unmet": 0
+        }
+      },
+      "actual_service": false
+    },
+    {
+      "label": "水源渇水",
+      "available_generation": 10600,
+      "electricity_consumed": 9000,
+      "link_sent": 3223,
+      "link_received": 2900,
+      "link_loss": 323,
+      "unused_generation_capacity": 1277,
+      "zones": {
+        "A": {
+          "power_delivered": 3500,
+          "power_unmet": 0,
+          "power_allocated": {
+            "clinic": 300,
+            "water": 800,
+            "telecom": 200,
+            "waste": 300,
+            "other": 1900
+          },
+          "water_raw_withdrawal": 150000,
+          "treatment_loss": 15000,
+          "pipe_loss": 6750,
+          "water_used": 120000,
+          "water_unmet": 0,
+          "water_reserve": 8250,
+          "waste_generated": 96000,
+          "waste_treated": 96000,
+          "waste_held": 0,
+          "waste_unmanaged_alert": 0,
+          "simultaneous_connections_possible": 300,
+          "connection_unmet": 0
+        },
+        "B": {
+          "power_delivered": 3500,
+          "power_unmet": 0,
+          "power_allocated": {
+            "clinic": 300,
+            "water": 800,
+            "telecom": 200,
+            "waste": 300,
+            "other": 1900
+          },
+          "water_raw_withdrawal": 50000,
+          "treatment_loss": 5000,
+          "pipe_loss": 2250,
+          "water_used": 42750,
+          "water_unmet": 77250,
+          "water_reserve": 0,
+          "waste_generated": 34200,
+          "waste_treated": 34200,
+          "waste_held": 0,
+          "waste_unmanaged_alert": 0,
+          "simultaneous_connections_possible": 300,
+          "connection_unmet": 0
+        },
+        "C": {
+          "power_delivered": 2000,
+          "power_unmet": 0,
+          "power_allocated": {
+            "clinic": 200,
+            "water": 600,
+            "telecom": 100,
+            "waste": 200,
+            "other": 900
+          },
+          "water_raw_withdrawal": 100000,
+          "treatment_loss": 10000,
+          "pipe_loss": 4500,
+          "water_used": 80000,
+          "water_unmet": 0,
+          "water_reserve": 5500,
+          "waste_generated": 64000,
+          "waste_treated": 64000,
+          "waste_held": 0,
+          "waste_unmanaged_alert": 0,
+          "simultaneous_connections_possible": 200,
+          "connection_unmet": 0
+        }
+      },
+      "actual_service": false
+    },
+    {
+      "label": "通信幹線停止",
+      "available_generation": 10600,
+      "electricity_consumed": 9000,
+      "link_sent": 3223,
+      "link_received": 2900,
+      "link_loss": 323,
+      "unused_generation_capacity": 1277,
+      "zones": {
+        "A": {
+          "power_delivered": 3500,
+          "power_unmet": 0,
+          "power_allocated": {
+            "clinic": 300,
+            "water": 800,
+            "telecom": 200,
+            "waste": 300,
+            "other": 1900
+          },
+          "water_raw_withdrawal": 150000,
+          "treatment_loss": 15000,
+          "pipe_loss": 6750,
+          "water_used": 120000,
+          "water_unmet": 0,
+          "water_reserve": 8250,
+          "waste_generated": 96000,
+          "waste_treated": 96000,
+          "waste_held": 0,
+          "waste_unmanaged_alert": 0,
+          "simultaneous_connections_possible": 300,
+          "connection_unmet": 0
+        },
+        "B": {
+          "power_delivered": 3500,
+          "power_unmet": 0,
+          "power_allocated": {
+            "clinic": 300,
+            "water": 800,
+            "telecom": 200,
+            "waste": 300,
+            "other": 1900
+          },
+          "water_raw_withdrawal": 150000,
+          "treatment_loss": 15000,
+          "pipe_loss": 6750,
+          "water_used": 120000,
+          "water_unmet": 0,
+          "water_reserve": 8250,
+          "waste_generated": 96000,
+          "waste_treated": 96000,
+          "waste_held": 0,
+          "waste_unmanaged_alert": 0,
+          "simultaneous_connections_possible": 0,
+          "connection_unmet": 300
+        },
+        "C": {
+          "power_delivered": 2000,
+          "power_unmet": 0,
+          "power_allocated": {
+            "clinic": 200,
+            "water": 600,
+            "telecom": 100,
+            "waste": 200,
+            "other": 900
+          },
+          "water_raw_withdrawal": 100000,
+          "treatment_loss": 10000,
+          "pipe_loss": 4500,
+          "water_used": 80000,
+          "water_unmet": 0,
+          "water_reserve": 5500,
+          "waste_generated": 64000,
+          "waste_treated": 64000,
+          "waste_held": 0,
+          "waste_unmanaged_alert": 0,
+          "simultaneous_connections_possible": 200,
+          "connection_unmet": 0
+        }
+      },
+      "actual_service": false
+    }
+  ],
+  "minashiro_U02_ferry_delay_fixture": [
+    {
+      "day": 1,
+      "power_restored": false,
+      "opening_l": 80000,
+      "local_safe_production_l": 0,
+      "actual_received_l": 0,
+      "delivered_l": 50000,
+      "unmet_l": 0,
+      "closing_l": 30000
+    },
+    {
+      "day": 2,
+      "power_restored": true,
+      "opening_l": 30000,
+      "local_safe_production_l": 20000,
+      "actual_received_l": 0,
+      "delivered_l": 50000,
+      "unmet_l": 0,
+      "closing_l": 0
+    },
+    {
+      "day": 3,
+      "power_restored": true,
+      "opening_l": 0,
+      "local_safe_production_l": 20000,
+      "actual_received_l": 0,
+      "delivered_l": 20000,
+      "unmet_l": 30000,
+      "closing_l": 0
+    },
+    {
+      "day": 4,
+      "power_restored": true,
+      "opening_l": 0,
+      "local_safe_production_l": 20000,
+      "actual_received_l": 60000,
+      "delivered_l": 50000,
+      "unmet_l": 0,
+      "closing_l": 30000
+    }
+  ],
+  "actual_infrastructure_verified": false
+}
