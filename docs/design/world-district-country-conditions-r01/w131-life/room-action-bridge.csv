@@ -1,0 +1,247 @@
+scenario,actor_id,action,requested_min,start_min,end_min,status,place_id,room_id,door_design_ref,fixture_id,item_type,item_footprint_m,footprint_max_diff_m,notes
+normal,liv:w131-aya,meal,390,390,405,ok,D-HOME,D-HOME:F1:living_kitchen,D-HOME:F1:living_kitchen:door,FX03,table,"[34.6, 110.8, 35.4, 112.2]",0.2,seating unresolved; meal counted as consumption only
+normal,liv:w131-mio,meal,390,390,405,ok,D-HOME,D-HOME:F1:living_kitchen,D-HOME:F1:living_kitchen:door,FX03,table,"[34.6, 110.8, 35.4, 112.2]",0.2,seating unresolved; meal counted as consumption only
+normal,liv:w131-ren,meal,390,390,405,ok,D-HOME,D-HOME:F1:living_kitchen,D-HOME:F1:living_kitchen:door,FX03,table,"[34.6, 110.8, 35.4, 112.2]",0.2,seating unresolved; meal counted as consumption only
+normal,liv:w131-aya,wash,415,415,420,ok,D-HOME,D-HOME:F1:bath,D-HOME:F1:bath:door,FX14,sink,"[34.85, 117.4583, 35.4, 118.2583]",0.0,one sink
+normal,liv:w131-ren,wash,420,420,425,ok,D-HOME,D-HOME:F1:bath,D-HOME:F1:bath:door,FX14,sink,"[34.85, 117.4583, 35.4, 118.2583]",0.0,one sink
+normal,liv:w131-mio,wash,425,425,430,ok,D-HOME,D-HOME:F1:bath,D-HOME:F1:bath:door,FX14,sink,"[34.85, 117.4583, 35.4, 118.2583]",0.0,one sink
+normal,liv:w131-emi,shift,465,465,945,ok,D-CLINIC,D-CLINIC:F1:exam,D-CLINIC:F1:exam:door,,desk,"[12.6, 29.2, 13.2, 30.4]",,staff desk; no registered FX03 for clinic
+normal,liv:w131-kai,shift,465,465,945,ok,D-SERVICE,D-SERVICE:F1:desk,D-SERVICE:F1:desk:door,FX10,counter,"[56.6, 26.85, 57.3, 28.45]",0.0,staff provision
+normal,liv:w131-nagi,shift,465,465,945,ok,D-SCHOOL,D-SCHOOL:F1:classroom_A,D-SCHOOL:F1:classroom_A:door,FX03,desk,"[146.6, 108.85, 147.2, 110.05]",0.0,teacher desk separate
+normal,liv:w131-sora,shift,465,465,1005,ok,D-STORE,D-STORE:F1:checkout,D-STORE:F1:checkout:door,FX07,counter,"[78.7, 110.85, 79.4, 112.45]",0.0,"staff provision, not second transaction"
+normal,liv:w131-aya,work,480,480,720,ok,D-WORK,D-WORK:F1:workshop,D-WORK:F1:workshop:door,FX08,workbench,"[94.6, 108.85, 95.3, 110.45]",0.0,one bench
+normal,liv:w131-mio,school,495,495,675,ok,D-SCHOOL,D-SCHOOL:F1:classroom_A,D-SCHOOL:F1:classroom_A:door,FX03,desk,"[146.6, 108.85, 147.2, 110.05]",0.0,one of three desks; chair not specified
+normal,liv:w131-ren,consult,510,510,525,ok,D-CLINIC,D-CLINIC:F1:exam,D-CLINIC:F1:exam:door,FX09,exam_couch,"[12.6, 26.85, 13.35, 28.85]",0.0,one client
+normal,liv:w131-ren,ride,600,600,610,ok,D-SERVICE,D-SERVICE:F1:waiting,D-SERVICE:F1:waiting:door,FX02,chair,"[84.85, 26.85, 85.4, 27.37]",0.0,wait seats only; one ride seat synthetic
+normal,liv:w131-tomo,ride,600,610,620,ok,D-SERVICE,D-SERVICE:F1:waiting,D-SERVICE:F1:waiting:door,FX02,chair,"[84.85, 26.85, 85.4, 27.37]",0.0,wait seats only; one ride seat synthetic
+normal,liv:w131-tomo,leisure,611,611,611,blocked,D-SERVICE,D-SERVICE:F1:waiting,D-SERVICE:F1:waiting:door,FX02,chair,"[84.85, 26.85, 85.4, 27.37]",0.0,not asserting all leisure actors seated
+normal,liv:w131-ren,ride,620,620,630,ok,D-SERVICE,D-SERVICE:F1:waiting,D-SERVICE:F1:waiting:door,FX02,chair,"[84.85, 26.85, 85.4, 27.37]",0.0,wait seats only; one ride seat synthetic
+normal,liv:w131-mio,lunch_packed,675,675,695,ok,D-SCHOOL,D-SCHOOL:F1:classroom_A,D-SCHOOL:F1:classroom_A:door,FX03,desk,"[146.6, 108.85, 147.2, 110.05]",0.0,seat not established
+normal,liv:w131-aya,lunch_packed,720,720,740,ok,D-WORK,D-WORK:F1:staff,D-WORK:F1:staff:door,FX03,desk,"[126.8, 122.725, 127.4, 123.925]",0.0,seat not established
+normal,liv:w131-mio,school,720,720,900,ok,D-SCHOOL,D-SCHOOL:F1:classroom_A,D-SCHOOL:F1:classroom_A:door,FX03,desk,"[146.6, 108.85, 147.2, 110.05]",0.0,one of three desks; chair not specified
+normal,liv:w131-aya,work,750,750,930,ok,D-WORK,D-WORK:F1:workshop,D-WORK:F1:workshop:door,FX08,workbench,"[94.6, 108.85, 95.3, 110.45]",0.0,one bench
+normal,liv:w131-aya,purchase,960,960,965,ok,D-STORE,D-STORE:F1:checkout,D-STORE:F1:checkout:door,FX07,counter,"[78.7, 110.85, 79.4, 112.45]",0.0,one transaction simultaneously
+normal,liv:w131-emi,leisure,960,960,970,ok,D-SERVICE,D-SERVICE:F1:waiting,D-SERVICE:F1:waiting:door,FX02,chair,"[84.85, 26.85, 85.4, 27.37]",0.0,not asserting all leisure actors seated
+normal,liv:w131-kai,leisure,960,960,970,ok,D-SERVICE,D-SERVICE:F1:waiting,D-SERVICE:F1:waiting:door,FX02,chair,"[84.85, 26.85, 85.4, 27.37]",0.0,not asserting all leisure actors seated
+normal,liv:w131-nagi,leisure,960,960,970,ok,D-SERVICE,D-SERVICE:F1:waiting,D-SERVICE:F1:waiting:door,FX02,chair,"[84.85, 26.85, 85.4, 27.37]",0.0,not asserting all leisure actors seated
+normal,liv:w131-tomo,purchase,965,965,965,blocked,D-STORE,D-STORE:F1:checkout,D-STORE:F1:checkout:door,FX07,counter,"[78.7, 110.85, 79.4, 112.45]",0.0,one transaction simultaneously
+normal,liv:w131-mio,exercise,975,975,1000,ok,D-SPORT,D-SPORT:F1:movement,D-SPORT:F1:movement:door,,,,,movement zones; no bench assumed
+normal,liv:w131-ren,leisure,990,990,1010,ok,D-NATURE,D-NATURE:garden,,FX12,garden_bench,"[155, 34, 156.5, 34.55]",0.0,outdoor bench candidate
+normal,liv:w131-sora,leisure,1020,1020,1030,ok,D-SERVICE,D-SERVICE:F1:waiting,D-SERVICE:F1:waiting:door,FX02,chair,"[84.85, 26.85, 85.4, 27.37]",0.0,not asserting all leisure actors seated
+normal,liv:w131-aya,cook,1095,1095,1115,ok,D-HOME,D-HOME:F1:living_kitchen,D-HOME:F1:living_kitchen:door,FX06,kitchen,"[34.7, 108.85, 35.4, 110.45]",0.0,one worktop
+normal,liv:w131-aya,meal,1125,1125,1140,ok,D-HOME,D-HOME:F1:living_kitchen,D-HOME:F1:living_kitchen:door,FX03,table,"[34.6, 110.8, 35.4, 112.2]",0.2,seating unresolved; meal counted as consumption only
+normal,liv:w131-mio,meal,1125,1125,1140,ok,D-HOME,D-HOME:F1:living_kitchen,D-HOME:F1:living_kitchen:door,FX03,table,"[34.6, 110.8, 35.4, 112.2]",0.2,seating unresolved; meal counted as consumption only
+normal,liv:w131-ren,meal,1125,1125,1140,ok,D-HOME,D-HOME:F1:living_kitchen,D-HOME:F1:living_kitchen:door,FX03,table,"[34.6, 110.8, 35.4, 112.2]",0.2,seating unresolved; meal counted as consumption only
+normal,liv:w131-aya,rest_minigame,1200,1200,1210,ok,D-HOME,D-HOME:F1:living_kitchen,D-HOME:F1:living_kitchen:door,FX02,chair,"[34.85, 112.55, 35.4, 113.07]",0.0,one chair
+normal,liv:w131-aya,rest_minigame,1212,1212,1212,blocked,D-HOME,D-HOME:F1:living_kitchen,D-HOME:F1:living_kitchen:door,FX02,chair,"[34.85, 112.55, 35.4, 113.07]",0.0,one chair
+normal,liv:w131-aya,rest_plain,1260,1260,1290,ok,D-HOME,D-HOME:F1:bedroom,D-HOME:F1:bedroom:door,FX05,bed,"[12.6, 120.725, 13.55, 122.725]",0.0,bedroom assignment below
+normal,liv:w131-ren,leisure,1320,1320,1340,ok,D-NATURE,D-NATURE:garden,,FX12,garden_bench,"[155, 34, 156.5, 34.55]",0.0,outdoor bench candidate
+normal,liv:w131-tomo,leisure,1320,1320,1340,ok,D-SERVICE,D-SERVICE:F1:waiting,D-SERVICE:F1:waiting:door,FX02,chair,"[84.85, 26.85, 85.4, 27.37]",0.0,not asserting all leisure actors seated
+normal,liv:w131-aya,rest_plain,1380,1380,1440,ok,D-HOME,D-HOME:F1:bedroom,D-HOME:F1:bedroom:door,FX05,bed,"[12.6, 120.725, 13.55, 122.725]",0.0,bedroom assignment below
+normal,liv:w131-mio,rest_plain,1380,1380,1440,ok,D-HOME,D-HOME:F2:bedroom_B,D-HOME:F2:bedroom_B:door,FX05,bed,"[12.6, 120.725, 13.55, 122.725]",0.0,bedroom assignment below
+normal,liv:w131-ren,rest_plain,1380,1380,1440,ok,D-HOME,D-HOME:F2:bedroom_A,D-HOME:F2:bedroom_A:door,FX05,bed,"[12.6, 108.85, 13.55, 110.85]",0.0,bedroom assignment below
+power,liv:w131-aya,meal,390,390,405,ok,D-HOME,D-HOME:F1:living_kitchen,D-HOME:F1:living_kitchen:door,FX03,table,"[34.6, 110.8, 35.4, 112.2]",0.2,seating unresolved; meal counted as consumption only
+power,liv:w131-mio,meal,390,390,405,ok,D-HOME,D-HOME:F1:living_kitchen,D-HOME:F1:living_kitchen:door,FX03,table,"[34.6, 110.8, 35.4, 112.2]",0.2,seating unresolved; meal counted as consumption only
+power,liv:w131-ren,meal,390,390,405,ok,D-HOME,D-HOME:F1:living_kitchen,D-HOME:F1:living_kitchen:door,FX03,table,"[34.6, 110.8, 35.4, 112.2]",0.2,seating unresolved; meal counted as consumption only
+power,liv:w131-aya,wash,415,415,420,ok,D-HOME,D-HOME:F1:bath,D-HOME:F1:bath:door,FX14,sink,"[34.85, 117.4583, 35.4, 118.2583]",0.0,one sink
+power,liv:w131-ren,wash,420,420,425,ok,D-HOME,D-HOME:F1:bath,D-HOME:F1:bath:door,FX14,sink,"[34.85, 117.4583, 35.4, 118.2583]",0.0,one sink
+power,liv:w131-mio,wash,425,425,430,ok,D-HOME,D-HOME:F1:bath,D-HOME:F1:bath:door,FX14,sink,"[34.85, 117.4583, 35.4, 118.2583]",0.0,one sink
+power,liv:w131-emi,shift,465,465,945,ok,D-CLINIC,D-CLINIC:F1:exam,D-CLINIC:F1:exam:door,,desk,"[12.6, 29.2, 13.2, 30.4]",,staff desk; no registered FX03 for clinic
+power,liv:w131-kai,shift,465,465,945,ok,D-SERVICE,D-SERVICE:F1:desk,D-SERVICE:F1:desk:door,FX10,counter,"[56.6, 26.85, 57.3, 28.45]",0.0,staff provision
+power,liv:w131-nagi,shift,465,465,945,ok,D-SCHOOL,D-SCHOOL:F1:classroom_A,D-SCHOOL:F1:classroom_A:door,FX03,desk,"[146.6, 108.85, 147.2, 110.05]",0.0,teacher desk separate
+power,liv:w131-sora,shift,465,465,1005,ok,D-STORE,D-STORE:F1:checkout,D-STORE:F1:checkout:door,FX07,counter,"[78.7, 110.85, 79.4, 112.45]",0.0,"staff provision, not second transaction"
+power,liv:w131-aya,work,480,480,720,ok,D-WORK,D-WORK:F1:workshop,D-WORK:F1:workshop:door,FX08,workbench,"[94.6, 108.85, 95.3, 110.45]",0.0,one bench
+power,liv:w131-mio,school,495,495,675,ok,D-SCHOOL,D-SCHOOL:F1:classroom_A,D-SCHOOL:F1:classroom_A:door,FX03,desk,"[146.6, 108.85, 147.2, 110.05]",0.0,one of three desks; chair not specified
+power,liv:w131-ren,consult,510,510,525,ok,D-CLINIC,D-CLINIC:F1:exam,D-CLINIC:F1:exam:door,FX09,exam_couch,"[12.6, 26.85, 13.35, 28.85]",0.0,one client
+power,liv:w131-ren,ride,600,600,610,ok,D-SERVICE,D-SERVICE:F1:waiting,D-SERVICE:F1:waiting:door,FX02,chair,"[84.85, 26.85, 85.4, 27.37]",0.0,wait seats only; one ride seat synthetic
+power,liv:w131-tomo,ride,600,610,620,ok,D-SERVICE,D-SERVICE:F1:waiting,D-SERVICE:F1:waiting:door,FX02,chair,"[84.85, 26.85, 85.4, 27.37]",0.0,wait seats only; one ride seat synthetic
+power,liv:w131-tomo,leisure,611,611,611,blocked,D-SERVICE,D-SERVICE:F1:waiting,D-SERVICE:F1:waiting:door,FX02,chair,"[84.85, 26.85, 85.4, 27.37]",0.0,not asserting all leisure actors seated
+power,liv:w131-ren,ride,620,620,630,ok,D-SERVICE,D-SERVICE:F1:waiting,D-SERVICE:F1:waiting:door,FX02,chair,"[84.85, 26.85, 85.4, 27.37]",0.0,wait seats only; one ride seat synthetic
+power,liv:w131-mio,lunch_packed,675,675,695,ok,D-SCHOOL,D-SCHOOL:F1:classroom_A,D-SCHOOL:F1:classroom_A:door,FX03,desk,"[146.6, 108.85, 147.2, 110.05]",0.0,seat not established
+power,liv:w131-aya,lunch_packed,720,720,740,ok,D-WORK,D-WORK:F1:staff,D-WORK:F1:staff:door,FX03,desk,"[126.8, 122.725, 127.4, 123.925]",0.0,seat not established
+power,liv:w131-mio,school,720,720,900,ok,D-SCHOOL,D-SCHOOL:F1:classroom_A,D-SCHOOL:F1:classroom_A:door,FX03,desk,"[146.6, 108.85, 147.2, 110.05]",0.0,one of three desks; chair not specified
+power,liv:w131-aya,work,750,750,930,ok,D-WORK,D-WORK:F1:workshop,D-WORK:F1:workshop:door,FX08,workbench,"[94.6, 108.85, 95.3, 110.45]",0.0,one bench
+power,liv:w131-aya,purchase,960,960,965,ok,D-STORE,D-STORE:F1:checkout,D-STORE:F1:checkout:door,FX07,counter,"[78.7, 110.85, 79.4, 112.45]",0.0,one transaction simultaneously
+power,liv:w131-emi,leisure,960,960,970,ok,D-SERVICE,D-SERVICE:F1:waiting,D-SERVICE:F1:waiting:door,FX02,chair,"[84.85, 26.85, 85.4, 27.37]",0.0,not asserting all leisure actors seated
+power,liv:w131-kai,leisure,960,960,970,ok,D-SERVICE,D-SERVICE:F1:waiting,D-SERVICE:F1:waiting:door,FX02,chair,"[84.85, 26.85, 85.4, 27.37]",0.0,not asserting all leisure actors seated
+power,liv:w131-nagi,leisure,960,960,970,ok,D-SERVICE,D-SERVICE:F1:waiting,D-SERVICE:F1:waiting:door,FX02,chair,"[84.85, 26.85, 85.4, 27.37]",0.0,not asserting all leisure actors seated
+power,liv:w131-tomo,purchase,965,965,965,blocked,D-STORE,D-STORE:F1:checkout,D-STORE:F1:checkout:door,FX07,counter,"[78.7, 110.85, 79.4, 112.45]",0.0,one transaction simultaneously
+power,liv:w131-mio,exercise,975,975,1000,ok,D-SPORT,D-SPORT:F1:movement,D-SPORT:F1:movement:door,,,,,movement zones; no bench assumed
+power,liv:w131-ren,leisure,990,990,1010,ok,D-NATURE,D-NATURE:garden,,FX12,garden_bench,"[155, 34, 156.5, 34.55]",0.0,outdoor bench candidate
+power,liv:w131-sora,leisure,1020,1020,1030,ok,D-SERVICE,D-SERVICE:F1:waiting,D-SERVICE:F1:waiting:door,FX02,chair,"[84.85, 26.85, 85.4, 27.37]",0.0,not asserting all leisure actors seated
+power,liv:w131-aya,cook,1095,1095,1095,blocked,D-HOME,D-HOME:F1:living_kitchen,D-HOME:F1:living_kitchen:door,FX06,kitchen,"[34.7, 108.85, 35.4, 110.45]",0.0,one worktop
+power,liv:w131-aya,meal,1125,1125,1125,blocked,D-HOME,D-HOME:F1:living_kitchen,D-HOME:F1:living_kitchen:door,FX03,table,"[34.6, 110.8, 35.4, 112.2]",0.2,seating unresolved; meal counted as consumption only
+power,liv:w131-mio,meal,1125,1125,1125,blocked,D-HOME,D-HOME:F1:living_kitchen,D-HOME:F1:living_kitchen:door,FX03,table,"[34.6, 110.8, 35.4, 112.2]",0.2,seating unresolved; meal counted as consumption only
+power,liv:w131-ren,meal,1125,1125,1125,blocked,D-HOME,D-HOME:F1:living_kitchen,D-HOME:F1:living_kitchen:door,FX03,table,"[34.6, 110.8, 35.4, 112.2]",0.2,seating unresolved; meal counted as consumption only
+power,liv:w131-aya,rest_minigame,1200,1200,1210,ok,D-HOME,D-HOME:F1:living_kitchen,D-HOME:F1:living_kitchen:door,FX02,chair,"[34.85, 112.55, 35.4, 113.07]",0.0,one chair
+power,liv:w131-aya,rest_minigame,1212,1212,1212,blocked,D-HOME,D-HOME:F1:living_kitchen,D-HOME:F1:living_kitchen:door,FX02,chair,"[34.85, 112.55, 35.4, 113.07]",0.0,one chair
+power,liv:w131-aya,rest_plain,1260,1260,1290,ok,D-HOME,D-HOME:F1:bedroom,D-HOME:F1:bedroom:door,FX05,bed,"[12.6, 120.725, 13.55, 122.725]",0.0,bedroom assignment below
+power,liv:w131-ren,leisure,1320,1320,1340,ok,D-NATURE,D-NATURE:garden,,FX12,garden_bench,"[155, 34, 156.5, 34.55]",0.0,outdoor bench candidate
+power,liv:w131-tomo,leisure,1320,1320,1340,ok,D-SERVICE,D-SERVICE:F1:waiting,D-SERVICE:F1:waiting:door,FX02,chair,"[84.85, 26.85, 85.4, 27.37]",0.0,not asserting all leisure actors seated
+power,liv:w131-aya,rest_plain,1380,1380,1440,ok,D-HOME,D-HOME:F1:bedroom,D-HOME:F1:bedroom:door,FX05,bed,"[12.6, 120.725, 13.55, 122.725]",0.0,bedroom assignment below
+power,liv:w131-mio,rest_plain,1380,1380,1440,ok,D-HOME,D-HOME:F2:bedroom_B,D-HOME:F2:bedroom_B:door,FX05,bed,"[12.6, 120.725, 13.55, 122.725]",0.0,bedroom assignment below
+power,liv:w131-ren,rest_plain,1380,1380,1440,ok,D-HOME,D-HOME:F2:bedroom_A,D-HOME:F2:bedroom_A:door,FX05,bed,"[12.6, 108.85, 13.55, 110.85]",0.0,bedroom assignment below
+water,liv:w131-aya,meal,390,390,405,ok,D-HOME,D-HOME:F1:living_kitchen,D-HOME:F1:living_kitchen:door,FX03,table,"[34.6, 110.8, 35.4, 112.2]",0.2,seating unresolved; meal counted as consumption only
+water,liv:w131-mio,meal,390,390,405,ok,D-HOME,D-HOME:F1:living_kitchen,D-HOME:F1:living_kitchen:door,FX03,table,"[34.6, 110.8, 35.4, 112.2]",0.2,seating unresolved; meal counted as consumption only
+water,liv:w131-ren,meal,390,390,405,ok,D-HOME,D-HOME:F1:living_kitchen,D-HOME:F1:living_kitchen:door,FX03,table,"[34.6, 110.8, 35.4, 112.2]",0.2,seating unresolved; meal counted as consumption only
+water,liv:w131-aya,wash,415,415,420,ok,D-HOME,D-HOME:F1:bath,D-HOME:F1:bath:door,FX14,sink,"[34.85, 117.4583, 35.4, 118.2583]",0.0,one sink
+water,liv:w131-ren,wash,420,420,420,blocked,D-HOME,D-HOME:F1:bath,D-HOME:F1:bath:door,FX14,sink,"[34.85, 117.4583, 35.4, 118.2583]",0.0,one sink
+water,liv:w131-mio,wash,425,425,425,blocked,D-HOME,D-HOME:F1:bath,D-HOME:F1:bath:door,FX14,sink,"[34.85, 117.4583, 35.4, 118.2583]",0.0,one sink
+water,liv:w131-emi,shift,465,465,945,ok,D-CLINIC,D-CLINIC:F1:exam,D-CLINIC:F1:exam:door,,desk,"[12.6, 29.2, 13.2, 30.4]",,staff desk; no registered FX03 for clinic
+water,liv:w131-kai,shift,465,465,945,ok,D-SERVICE,D-SERVICE:F1:desk,D-SERVICE:F1:desk:door,FX10,counter,"[56.6, 26.85, 57.3, 28.45]",0.0,staff provision
+water,liv:w131-nagi,shift,465,465,945,ok,D-SCHOOL,D-SCHOOL:F1:classroom_A,D-SCHOOL:F1:classroom_A:door,FX03,desk,"[146.6, 108.85, 147.2, 110.05]",0.0,teacher desk separate
+water,liv:w131-sora,shift,465,465,1005,ok,D-STORE,D-STORE:F1:checkout,D-STORE:F1:checkout:door,FX07,counter,"[78.7, 110.85, 79.4, 112.45]",0.0,"staff provision, not second transaction"
+water,liv:w131-aya,work,480,480,720,ok,D-WORK,D-WORK:F1:workshop,D-WORK:F1:workshop:door,FX08,workbench,"[94.6, 108.85, 95.3, 110.45]",0.0,one bench
+water,liv:w131-mio,school,495,495,675,ok,D-SCHOOL,D-SCHOOL:F1:classroom_A,D-SCHOOL:F1:classroom_A:door,FX03,desk,"[146.6, 108.85, 147.2, 110.05]",0.0,one of three desks; chair not specified
+water,liv:w131-ren,consult,510,510,525,ok,D-CLINIC,D-CLINIC:F1:exam,D-CLINIC:F1:exam:door,FX09,exam_couch,"[12.6, 26.85, 13.35, 28.85]",0.0,one client
+water,liv:w131-ren,ride,600,600,610,ok,D-SERVICE,D-SERVICE:F1:waiting,D-SERVICE:F1:waiting:door,FX02,chair,"[84.85, 26.85, 85.4, 27.37]",0.0,wait seats only; one ride seat synthetic
+water,liv:w131-tomo,ride,600,610,620,ok,D-SERVICE,D-SERVICE:F1:waiting,D-SERVICE:F1:waiting:door,FX02,chair,"[84.85, 26.85, 85.4, 27.37]",0.0,wait seats only; one ride seat synthetic
+water,liv:w131-tomo,leisure,611,611,611,blocked,D-SERVICE,D-SERVICE:F1:waiting,D-SERVICE:F1:waiting:door,FX02,chair,"[84.85, 26.85, 85.4, 27.37]",0.0,not asserting all leisure actors seated
+water,liv:w131-ren,ride,620,620,630,ok,D-SERVICE,D-SERVICE:F1:waiting,D-SERVICE:F1:waiting:door,FX02,chair,"[84.85, 26.85, 85.4, 27.37]",0.0,wait seats only; one ride seat synthetic
+water,liv:w131-mio,lunch_packed,675,675,695,ok,D-SCHOOL,D-SCHOOL:F1:classroom_A,D-SCHOOL:F1:classroom_A:door,FX03,desk,"[146.6, 108.85, 147.2, 110.05]",0.0,seat not established
+water,liv:w131-aya,lunch_packed,720,720,740,ok,D-WORK,D-WORK:F1:staff,D-WORK:F1:staff:door,FX03,desk,"[126.8, 122.725, 127.4, 123.925]",0.0,seat not established
+water,liv:w131-mio,school,720,720,900,ok,D-SCHOOL,D-SCHOOL:F1:classroom_A,D-SCHOOL:F1:classroom_A:door,FX03,desk,"[146.6, 108.85, 147.2, 110.05]",0.0,one of three desks; chair not specified
+water,liv:w131-aya,work,750,750,930,ok,D-WORK,D-WORK:F1:workshop,D-WORK:F1:workshop:door,FX08,workbench,"[94.6, 108.85, 95.3, 110.45]",0.0,one bench
+water,liv:w131-aya,purchase,960,960,965,ok,D-STORE,D-STORE:F1:checkout,D-STORE:F1:checkout:door,FX07,counter,"[78.7, 110.85, 79.4, 112.45]",0.0,one transaction simultaneously
+water,liv:w131-emi,leisure,960,960,970,ok,D-SERVICE,D-SERVICE:F1:waiting,D-SERVICE:F1:waiting:door,FX02,chair,"[84.85, 26.85, 85.4, 27.37]",0.0,not asserting all leisure actors seated
+water,liv:w131-kai,leisure,960,960,970,ok,D-SERVICE,D-SERVICE:F1:waiting,D-SERVICE:F1:waiting:door,FX02,chair,"[84.85, 26.85, 85.4, 27.37]",0.0,not asserting all leisure actors seated
+water,liv:w131-nagi,leisure,960,960,970,ok,D-SERVICE,D-SERVICE:F1:waiting,D-SERVICE:F1:waiting:door,FX02,chair,"[84.85, 26.85, 85.4, 27.37]",0.0,not asserting all leisure actors seated
+water,liv:w131-tomo,purchase,965,965,965,blocked,D-STORE,D-STORE:F1:checkout,D-STORE:F1:checkout:door,FX07,counter,"[78.7, 110.85, 79.4, 112.45]",0.0,one transaction simultaneously
+water,liv:w131-mio,exercise,975,975,1000,ok,D-SPORT,D-SPORT:F1:movement,D-SPORT:F1:movement:door,,,,,movement zones; no bench assumed
+water,liv:w131-ren,leisure,990,990,1010,ok,D-NATURE,D-NATURE:garden,,FX12,garden_bench,"[155, 34, 156.5, 34.55]",0.0,outdoor bench candidate
+water,liv:w131-sora,leisure,1020,1020,1030,ok,D-SERVICE,D-SERVICE:F1:waiting,D-SERVICE:F1:waiting:door,FX02,chair,"[84.85, 26.85, 85.4, 27.37]",0.0,not asserting all leisure actors seated
+water,liv:w131-aya,cook,1095,1095,1095,blocked,D-HOME,D-HOME:F1:living_kitchen,D-HOME:F1:living_kitchen:door,FX06,kitchen,"[34.7, 108.85, 35.4, 110.45]",0.0,one worktop
+water,liv:w131-aya,meal,1125,1125,1125,blocked,D-HOME,D-HOME:F1:living_kitchen,D-HOME:F1:living_kitchen:door,FX03,table,"[34.6, 110.8, 35.4, 112.2]",0.2,seating unresolved; meal counted as consumption only
+water,liv:w131-mio,meal,1125,1125,1125,blocked,D-HOME,D-HOME:F1:living_kitchen,D-HOME:F1:living_kitchen:door,FX03,table,"[34.6, 110.8, 35.4, 112.2]",0.2,seating unresolved; meal counted as consumption only
+water,liv:w131-ren,meal,1125,1125,1125,blocked,D-HOME,D-HOME:F1:living_kitchen,D-HOME:F1:living_kitchen:door,FX03,table,"[34.6, 110.8, 35.4, 112.2]",0.2,seating unresolved; meal counted as consumption only
+water,liv:w131-aya,rest_minigame,1200,1200,1210,ok,D-HOME,D-HOME:F1:living_kitchen,D-HOME:F1:living_kitchen:door,FX02,chair,"[34.85, 112.55, 35.4, 113.07]",0.0,one chair
+water,liv:w131-aya,rest_minigame,1212,1212,1212,blocked,D-HOME,D-HOME:F1:living_kitchen,D-HOME:F1:living_kitchen:door,FX02,chair,"[34.85, 112.55, 35.4, 113.07]",0.0,one chair
+water,liv:w131-aya,rest_plain,1260,1260,1290,ok,D-HOME,D-HOME:F1:bedroom,D-HOME:F1:bedroom:door,FX05,bed,"[12.6, 120.725, 13.55, 122.725]",0.0,bedroom assignment below
+water,liv:w131-ren,leisure,1320,1320,1340,ok,D-NATURE,D-NATURE:garden,,FX12,garden_bench,"[155, 34, 156.5, 34.55]",0.0,outdoor bench candidate
+water,liv:w131-tomo,leisure,1320,1320,1340,ok,D-SERVICE,D-SERVICE:F1:waiting,D-SERVICE:F1:waiting:door,FX02,chair,"[84.85, 26.85, 85.4, 27.37]",0.0,not asserting all leisure actors seated
+water,liv:w131-aya,rest_plain,1380,1380,1440,ok,D-HOME,D-HOME:F1:bedroom,D-HOME:F1:bedroom:door,FX05,bed,"[12.6, 120.725, 13.55, 122.725]",0.0,bedroom assignment below
+water,liv:w131-mio,rest_plain,1380,1380,1440,ok,D-HOME,D-HOME:F2:bedroom_B,D-HOME:F2:bedroom_B:door,FX05,bed,"[12.6, 120.725, 13.55, 122.725]",0.0,bedroom assignment below
+water,liv:w131-ren,rest_plain,1380,1380,1440,ok,D-HOME,D-HOME:F2:bedroom_A,D-HOME:F2:bedroom_A:door,FX05,bed,"[12.6, 108.85, 13.55, 110.85]",0.0,bedroom assignment below
+crossing,liv:w131-aya,meal,390,390,405,ok,D-HOME,D-HOME:F1:living_kitchen,D-HOME:F1:living_kitchen:door,FX03,table,"[34.6, 110.8, 35.4, 112.2]",0.2,seating unresolved; meal counted as consumption only
+crossing,liv:w131-mio,meal,390,390,405,ok,D-HOME,D-HOME:F1:living_kitchen,D-HOME:F1:living_kitchen:door,FX03,table,"[34.6, 110.8, 35.4, 112.2]",0.2,seating unresolved; meal counted as consumption only
+crossing,liv:w131-ren,meal,390,390,405,ok,D-HOME,D-HOME:F1:living_kitchen,D-HOME:F1:living_kitchen:door,FX03,table,"[34.6, 110.8, 35.4, 112.2]",0.2,seating unresolved; meal counted as consumption only
+crossing,liv:w131-aya,wash,415,415,420,ok,D-HOME,D-HOME:F1:bath,D-HOME:F1:bath:door,FX14,sink,"[34.85, 117.4583, 35.4, 118.2583]",0.0,one sink
+crossing,liv:w131-ren,wash,420,420,425,ok,D-HOME,D-HOME:F1:bath,D-HOME:F1:bath:door,FX14,sink,"[34.85, 117.4583, 35.4, 118.2583]",0.0,one sink
+crossing,liv:w131-mio,wash,425,425,430,ok,D-HOME,D-HOME:F1:bath,D-HOME:F1:bath:door,FX14,sink,"[34.85, 117.4583, 35.4, 118.2583]",0.0,one sink
+crossing,liv:w131-emi,shift,465,465,945,ok,D-CLINIC,D-CLINIC:F1:exam,D-CLINIC:F1:exam:door,,desk,"[12.6, 29.2, 13.2, 30.4]",,staff desk; no registered FX03 for clinic
+crossing,liv:w131-kai,shift,465,465,945,ok,D-SERVICE,D-SERVICE:F1:desk,D-SERVICE:F1:desk:door,FX10,counter,"[56.6, 26.85, 57.3, 28.45]",0.0,staff provision
+crossing,liv:w131-nagi,shift,465,465,465,blocked,D-SCHOOL,D-SCHOOL:F1:classroom_A,D-SCHOOL:F1:classroom_A:door,FX03,desk,"[146.6, 108.85, 147.2, 110.05]",0.0,teacher desk separate
+crossing,liv:w131-sora,shift,465,465,465,blocked,D-STORE,D-STORE:F1:checkout,D-STORE:F1:checkout:door,FX07,counter,"[78.7, 110.85, 79.4, 112.45]",0.0,"staff provision, not second transaction"
+crossing,liv:w131-aya,work,480,480,720,ok,D-WORK,D-WORK:F1:workshop,D-WORK:F1:workshop:door,FX08,workbench,"[94.6, 108.85, 95.3, 110.45]",0.0,one bench
+crossing,liv:w131-mio,school,495,495,495,blocked,D-SCHOOL,D-SCHOOL:F1:classroom_A,D-SCHOOL:F1:classroom_A:door,FX03,desk,"[146.6, 108.85, 147.2, 110.05]",0.0,one of three desks; chair not specified
+crossing,liv:w131-ren,consult,510,510,510,blocked,D-CLINIC,D-CLINIC:F1:exam,D-CLINIC:F1:exam:door,FX09,exam_couch,"[12.6, 26.85, 13.35, 28.85]",0.0,one client
+crossing,liv:w131-ren,ride,600,600,600,blocked,D-SERVICE,D-SERVICE:F1:waiting,D-SERVICE:F1:waiting:door,FX02,chair,"[84.85, 26.85, 85.4, 27.37]",0.0,wait seats only; one ride seat synthetic
+crossing,liv:w131-tomo,ride,600,600,610,ok,D-SERVICE,D-SERVICE:F1:waiting,D-SERVICE:F1:waiting:door,FX02,chair,"[84.85, 26.85, 85.4, 27.37]",0.0,wait seats only; one ride seat synthetic
+crossing,liv:w131-tomo,leisure,611,611,616,ok,D-SERVICE,D-SERVICE:F1:waiting,D-SERVICE:F1:waiting:door,FX02,chair,"[84.85, 26.85, 85.4, 27.37]",0.0,not asserting all leisure actors seated
+crossing,liv:w131-ren,ride,620,620,620,blocked,D-SERVICE,D-SERVICE:F1:waiting,D-SERVICE:F1:waiting:door,FX02,chair,"[84.85, 26.85, 85.4, 27.37]",0.0,wait seats only; one ride seat synthetic
+crossing,liv:w131-mio,lunch_packed,675,675,695,ok,D-SCHOOL,D-SCHOOL:F1:classroom_A,D-SCHOOL:F1:classroom_A:door,FX03,desk,"[146.6, 108.85, 147.2, 110.05]",0.0,seat not established
+crossing,liv:w131-aya,lunch_packed,720,720,740,ok,D-WORK,D-WORK:F1:staff,D-WORK:F1:staff:door,FX03,desk,"[126.8, 122.725, 127.4, 123.925]",0.0,seat not established
+crossing,liv:w131-mio,school,720,720,720,blocked,D-SCHOOL,D-SCHOOL:F1:classroom_A,D-SCHOOL:F1:classroom_A:door,FX03,desk,"[146.6, 108.85, 147.2, 110.05]",0.0,one of three desks; chair not specified
+crossing,liv:w131-aya,work,750,750,930,ok,D-WORK,D-WORK:F1:workshop,D-WORK:F1:workshop:door,FX08,workbench,"[94.6, 108.85, 95.3, 110.45]",0.0,one bench
+crossing,liv:w131-aya,purchase,960,960,960,blocked,D-STORE,D-STORE:F1:checkout,D-STORE:F1:checkout:door,FX07,counter,"[78.7, 110.85, 79.4, 112.45]",0.0,one transaction simultaneously
+crossing,liv:w131-emi,leisure,960,960,970,ok,D-SERVICE,D-SERVICE:F1:waiting,D-SERVICE:F1:waiting:door,FX02,chair,"[84.85, 26.85, 85.4, 27.37]",0.0,not asserting all leisure actors seated
+crossing,liv:w131-kai,leisure,960,960,970,ok,D-SERVICE,D-SERVICE:F1:waiting,D-SERVICE:F1:waiting:door,FX02,chair,"[84.85, 26.85, 85.4, 27.37]",0.0,not asserting all leisure actors seated
+crossing,liv:w131-nagi,leisure,960,960,970,ok,D-SERVICE,D-SERVICE:F1:waiting,D-SERVICE:F1:waiting:door,FX02,chair,"[84.85, 26.85, 85.4, 27.37]",0.0,not asserting all leisure actors seated
+crossing,liv:w131-tomo,purchase,965,965,965,blocked,D-STORE,D-STORE:F1:checkout,D-STORE:F1:checkout:door,FX07,counter,"[78.7, 110.85, 79.4, 112.45]",0.0,one transaction simultaneously
+crossing,liv:w131-mio,exercise,975,975,975,blocked,D-SPORT,D-SPORT:F1:movement,D-SPORT:F1:movement:door,,,,,movement zones; no bench assumed
+crossing,liv:w131-ren,leisure,990,990,990,blocked,D-NATURE,D-NATURE:garden,,FX12,garden_bench,"[155, 34, 156.5, 34.55]",0.0,outdoor bench candidate
+crossing,liv:w131-sora,leisure,1020,1020,1030,ok,D-SERVICE,D-SERVICE:F1:waiting,D-SERVICE:F1:waiting:door,FX02,chair,"[84.85, 26.85, 85.4, 27.37]",0.0,not asserting all leisure actors seated
+crossing,liv:w131-aya,cook,1095,1095,1115,ok,D-HOME,D-HOME:F1:living_kitchen,D-HOME:F1:living_kitchen:door,FX06,kitchen,"[34.7, 108.85, 35.4, 110.45]",0.0,one worktop
+crossing,liv:w131-aya,meal,1125,1125,1140,ok,D-HOME,D-HOME:F1:living_kitchen,D-HOME:F1:living_kitchen:door,FX03,table,"[34.6, 110.8, 35.4, 112.2]",0.2,seating unresolved; meal counted as consumption only
+crossing,liv:w131-mio,meal,1125,1125,1140,ok,D-HOME,D-HOME:F1:living_kitchen,D-HOME:F1:living_kitchen:door,FX03,table,"[34.6, 110.8, 35.4, 112.2]",0.2,seating unresolved; meal counted as consumption only
+crossing,liv:w131-ren,meal,1125,1125,1140,ok,D-HOME,D-HOME:F1:living_kitchen,D-HOME:F1:living_kitchen:door,FX03,table,"[34.6, 110.8, 35.4, 112.2]",0.2,seating unresolved; meal counted as consumption only
+crossing,liv:w131-aya,rest_minigame,1200,1200,1210,ok,D-HOME,D-HOME:F1:living_kitchen,D-HOME:F1:living_kitchen:door,FX02,chair,"[34.85, 112.55, 35.4, 113.07]",0.0,one chair
+crossing,liv:w131-aya,rest_minigame,1212,1212,1212,blocked,D-HOME,D-HOME:F1:living_kitchen,D-HOME:F1:living_kitchen:door,FX02,chair,"[34.85, 112.55, 35.4, 113.07]",0.0,one chair
+crossing,liv:w131-aya,rest_plain,1260,1260,1290,ok,D-HOME,D-HOME:F1:bedroom,D-HOME:F1:bedroom:door,FX05,bed,"[12.6, 120.725, 13.55, 122.725]",0.0,bedroom assignment below
+crossing,liv:w131-ren,leisure,1320,1320,1320,blocked,D-NATURE,D-NATURE:garden,,FX12,garden_bench,"[155, 34, 156.5, 34.55]",0.0,outdoor bench candidate
+crossing,liv:w131-tomo,leisure,1320,1320,1340,ok,D-SERVICE,D-SERVICE:F1:waiting,D-SERVICE:F1:waiting:door,FX02,chair,"[84.85, 26.85, 85.4, 27.37]",0.0,not asserting all leisure actors seated
+crossing,liv:w131-aya,rest_plain,1380,1380,1440,ok,D-HOME,D-HOME:F1:bedroom,D-HOME:F1:bedroom:door,FX05,bed,"[12.6, 120.725, 13.55, 122.725]",0.0,bedroom assignment below
+crossing,liv:w131-mio,rest_plain,1380,1380,1440,ok,D-HOME,D-HOME:F2:bedroom_B,D-HOME:F2:bedroom_B:door,FX05,bed,"[12.6, 120.725, 13.55, 122.725]",0.0,bedroom assignment below
+crossing,liv:w131-ren,rest_plain,1380,1380,1440,ok,D-HOME,D-HOME:F2:bedroom_A,D-HOME:F2:bedroom_A:door,FX05,bed,"[12.6, 108.85, 13.55, 110.85]",0.0,bedroom assignment below
+stock,liv:w131-aya,meal,390,390,405,ok,D-HOME,D-HOME:F1:living_kitchen,D-HOME:F1:living_kitchen:door,FX03,table,"[34.6, 110.8, 35.4, 112.2]",0.2,seating unresolved; meal counted as consumption only
+stock,liv:w131-mio,meal,390,390,405,ok,D-HOME,D-HOME:F1:living_kitchen,D-HOME:F1:living_kitchen:door,FX03,table,"[34.6, 110.8, 35.4, 112.2]",0.2,seating unresolved; meal counted as consumption only
+stock,liv:w131-ren,meal,390,390,405,ok,D-HOME,D-HOME:F1:living_kitchen,D-HOME:F1:living_kitchen:door,FX03,table,"[34.6, 110.8, 35.4, 112.2]",0.2,seating unresolved; meal counted as consumption only
+stock,liv:w131-aya,wash,415,415,420,ok,D-HOME,D-HOME:F1:bath,D-HOME:F1:bath:door,FX14,sink,"[34.85, 117.4583, 35.4, 118.2583]",0.0,one sink
+stock,liv:w131-ren,wash,420,420,425,ok,D-HOME,D-HOME:F1:bath,D-HOME:F1:bath:door,FX14,sink,"[34.85, 117.4583, 35.4, 118.2583]",0.0,one sink
+stock,liv:w131-mio,wash,425,425,430,ok,D-HOME,D-HOME:F1:bath,D-HOME:F1:bath:door,FX14,sink,"[34.85, 117.4583, 35.4, 118.2583]",0.0,one sink
+stock,liv:w131-emi,shift,465,465,945,ok,D-CLINIC,D-CLINIC:F1:exam,D-CLINIC:F1:exam:door,,desk,"[12.6, 29.2, 13.2, 30.4]",,staff desk; no registered FX03 for clinic
+stock,liv:w131-kai,shift,465,465,945,ok,D-SERVICE,D-SERVICE:F1:desk,D-SERVICE:F1:desk:door,FX10,counter,"[56.6, 26.85, 57.3, 28.45]",0.0,staff provision
+stock,liv:w131-nagi,shift,465,465,945,ok,D-SCHOOL,D-SCHOOL:F1:classroom_A,D-SCHOOL:F1:classroom_A:door,FX03,desk,"[146.6, 108.85, 147.2, 110.05]",0.0,teacher desk separate
+stock,liv:w131-sora,shift,465,465,1005,ok,D-STORE,D-STORE:F1:checkout,D-STORE:F1:checkout:door,FX07,counter,"[78.7, 110.85, 79.4, 112.45]",0.0,"staff provision, not second transaction"
+stock,liv:w131-aya,work,480,480,720,ok,D-WORK,D-WORK:F1:workshop,D-WORK:F1:workshop:door,FX08,workbench,"[94.6, 108.85, 95.3, 110.45]",0.0,one bench
+stock,liv:w131-mio,school,495,495,675,ok,D-SCHOOL,D-SCHOOL:F1:classroom_A,D-SCHOOL:F1:classroom_A:door,FX03,desk,"[146.6, 108.85, 147.2, 110.05]",0.0,one of three desks; chair not specified
+stock,liv:w131-ren,consult,510,510,525,ok,D-CLINIC,D-CLINIC:F1:exam,D-CLINIC:F1:exam:door,FX09,exam_couch,"[12.6, 26.85, 13.35, 28.85]",0.0,one client
+stock,liv:w131-ren,ride,600,600,610,ok,D-SERVICE,D-SERVICE:F1:waiting,D-SERVICE:F1:waiting:door,FX02,chair,"[84.85, 26.85, 85.4, 27.37]",0.0,wait seats only; one ride seat synthetic
+stock,liv:w131-tomo,ride,600,610,620,ok,D-SERVICE,D-SERVICE:F1:waiting,D-SERVICE:F1:waiting:door,FX02,chair,"[84.85, 26.85, 85.4, 27.37]",0.0,wait seats only; one ride seat synthetic
+stock,liv:w131-tomo,leisure,611,611,611,blocked,D-SERVICE,D-SERVICE:F1:waiting,D-SERVICE:F1:waiting:door,FX02,chair,"[84.85, 26.85, 85.4, 27.37]",0.0,not asserting all leisure actors seated
+stock,liv:w131-ren,ride,620,620,630,ok,D-SERVICE,D-SERVICE:F1:waiting,D-SERVICE:F1:waiting:door,FX02,chair,"[84.85, 26.85, 85.4, 27.37]",0.0,wait seats only; one ride seat synthetic
+stock,liv:w131-mio,lunch_packed,675,675,695,ok,D-SCHOOL,D-SCHOOL:F1:classroom_A,D-SCHOOL:F1:classroom_A:door,FX03,desk,"[146.6, 108.85, 147.2, 110.05]",0.0,seat not established
+stock,liv:w131-aya,lunch_packed,720,720,740,ok,D-WORK,D-WORK:F1:staff,D-WORK:F1:staff:door,FX03,desk,"[126.8, 122.725, 127.4, 123.925]",0.0,seat not established
+stock,liv:w131-mio,school,720,720,900,ok,D-SCHOOL,D-SCHOOL:F1:classroom_A,D-SCHOOL:F1:classroom_A:door,FX03,desk,"[146.6, 108.85, 147.2, 110.05]",0.0,one of three desks; chair not specified
+stock,liv:w131-aya,work,750,750,930,ok,D-WORK,D-WORK:F1:workshop,D-WORK:F1:workshop:door,FX08,workbench,"[94.6, 108.85, 95.3, 110.45]",0.0,one bench
+stock,liv:w131-aya,purchase,960,960,960,blocked,D-STORE,D-STORE:F1:checkout,D-STORE:F1:checkout:door,FX07,counter,"[78.7, 110.85, 79.4, 112.45]",0.0,one transaction simultaneously
+stock,liv:w131-emi,leisure,960,960,970,ok,D-SERVICE,D-SERVICE:F1:waiting,D-SERVICE:F1:waiting:door,FX02,chair,"[84.85, 26.85, 85.4, 27.37]",0.0,not asserting all leisure actors seated
+stock,liv:w131-kai,leisure,960,960,970,ok,D-SERVICE,D-SERVICE:F1:waiting,D-SERVICE:F1:waiting:door,FX02,chair,"[84.85, 26.85, 85.4, 27.37]",0.0,not asserting all leisure actors seated
+stock,liv:w131-nagi,leisure,960,960,970,ok,D-SERVICE,D-SERVICE:F1:waiting,D-SERVICE:F1:waiting:door,FX02,chair,"[84.85, 26.85, 85.4, 27.37]",0.0,not asserting all leisure actors seated
+stock,liv:w131-tomo,purchase,965,965,965,blocked,D-STORE,D-STORE:F1:checkout,D-STORE:F1:checkout:door,FX07,counter,"[78.7, 110.85, 79.4, 112.45]",0.0,one transaction simultaneously
+stock,liv:w131-mio,exercise,975,975,1000,ok,D-SPORT,D-SPORT:F1:movement,D-SPORT:F1:movement:door,,,,,movement zones; no bench assumed
+stock,liv:w131-ren,leisure,990,990,1010,ok,D-NATURE,D-NATURE:garden,,FX12,garden_bench,"[155, 34, 156.5, 34.55]",0.0,outdoor bench candidate
+stock,liv:w131-sora,leisure,1020,1020,1030,ok,D-SERVICE,D-SERVICE:F1:waiting,D-SERVICE:F1:waiting:door,FX02,chair,"[84.85, 26.85, 85.4, 27.37]",0.0,not asserting all leisure actors seated
+stock,liv:w131-aya,cook,1095,1095,1115,ok,D-HOME,D-HOME:F1:living_kitchen,D-HOME:F1:living_kitchen:door,FX06,kitchen,"[34.7, 108.85, 35.4, 110.45]",0.0,one worktop
+stock,liv:w131-aya,meal,1125,1125,1140,ok,D-HOME,D-HOME:F1:living_kitchen,D-HOME:F1:living_kitchen:door,FX03,table,"[34.6, 110.8, 35.4, 112.2]",0.2,seating unresolved; meal counted as consumption only
+stock,liv:w131-mio,meal,1125,1125,1140,ok,D-HOME,D-HOME:F1:living_kitchen,D-HOME:F1:living_kitchen:door,FX03,table,"[34.6, 110.8, 35.4, 112.2]",0.2,seating unresolved; meal counted as consumption only
+stock,liv:w131-ren,meal,1125,1125,1140,ok,D-HOME,D-HOME:F1:living_kitchen,D-HOME:F1:living_kitchen:door,FX03,table,"[34.6, 110.8, 35.4, 112.2]",0.2,seating unresolved; meal counted as consumption only
+stock,liv:w131-aya,rest_minigame,1200,1200,1210,ok,D-HOME,D-HOME:F1:living_kitchen,D-HOME:F1:living_kitchen:door,FX02,chair,"[34.85, 112.55, 35.4, 113.07]",0.0,one chair
+stock,liv:w131-aya,rest_minigame,1212,1212,1212,blocked,D-HOME,D-HOME:F1:living_kitchen,D-HOME:F1:living_kitchen:door,FX02,chair,"[34.85, 112.55, 35.4, 113.07]",0.0,one chair
+stock,liv:w131-aya,rest_plain,1260,1260,1290,ok,D-HOME,D-HOME:F1:bedroom,D-HOME:F1:bedroom:door,FX05,bed,"[12.6, 120.725, 13.55, 122.725]",0.0,bedroom assignment below
+stock,liv:w131-ren,leisure,1320,1320,1340,ok,D-NATURE,D-NATURE:garden,,FX12,garden_bench,"[155, 34, 156.5, 34.55]",0.0,outdoor bench candidate
+stock,liv:w131-tomo,leisure,1320,1320,1340,ok,D-SERVICE,D-SERVICE:F1:waiting,D-SERVICE:F1:waiting:door,FX02,chair,"[84.85, 26.85, 85.4, 27.37]",0.0,not asserting all leisure actors seated
+stock,liv:w131-aya,rest_plain,1380,1380,1440,ok,D-HOME,D-HOME:F1:bedroom,D-HOME:F1:bedroom:door,FX05,bed,"[12.6, 120.725, 13.55, 122.725]",0.0,bedroom assignment below
+stock,liv:w131-mio,rest_plain,1380,1380,1440,ok,D-HOME,D-HOME:F2:bedroom_B,D-HOME:F2:bedroom_B:door,FX05,bed,"[12.6, 120.725, 13.55, 122.725]",0.0,bedroom assignment below
+stock,liv:w131-ren,rest_plain,1380,1380,1440,ok,D-HOME,D-HOME:F2:bedroom_A,D-HOME:F2:bedroom_A:door,FX05,bed,"[12.6, 108.85, 13.55, 110.85]",0.0,bedroom assignment below
+funds,liv:w131-aya,meal,390,390,405,ok,D-HOME,D-HOME:F1:living_kitchen,D-HOME:F1:living_kitchen:door,FX03,table,"[34.6, 110.8, 35.4, 112.2]",0.2,seating unresolved; meal counted as consumption only
+funds,liv:w131-mio,meal,390,390,405,ok,D-HOME,D-HOME:F1:living_kitchen,D-HOME:F1:living_kitchen:door,FX03,table,"[34.6, 110.8, 35.4, 112.2]",0.2,seating unresolved; meal counted as consumption only
+funds,liv:w131-ren,meal,390,390,405,ok,D-HOME,D-HOME:F1:living_kitchen,D-HOME:F1:living_kitchen:door,FX03,table,"[34.6, 110.8, 35.4, 112.2]",0.2,seating unresolved; meal counted as consumption only
+funds,liv:w131-aya,wash,415,415,420,ok,D-HOME,D-HOME:F1:bath,D-HOME:F1:bath:door,FX14,sink,"[34.85, 117.4583, 35.4, 118.2583]",0.0,one sink
+funds,liv:w131-ren,wash,420,420,425,ok,D-HOME,D-HOME:F1:bath,D-HOME:F1:bath:door,FX14,sink,"[34.85, 117.4583, 35.4, 118.2583]",0.0,one sink
+funds,liv:w131-mio,wash,425,425,430,ok,D-HOME,D-HOME:F1:bath,D-HOME:F1:bath:door,FX14,sink,"[34.85, 117.4583, 35.4, 118.2583]",0.0,one sink
+funds,liv:w131-emi,shift,465,465,945,ok,D-CLINIC,D-CLINIC:F1:exam,D-CLINIC:F1:exam:door,,desk,"[12.6, 29.2, 13.2, 30.4]",,staff desk; no registered FX03 for clinic
+funds,liv:w131-kai,shift,465,465,945,ok,D-SERVICE,D-SERVICE:F1:desk,D-SERVICE:F1:desk:door,FX10,counter,"[56.6, 26.85, 57.3, 28.45]",0.0,staff provision
+funds,liv:w131-nagi,shift,465,465,945,ok,D-SCHOOL,D-SCHOOL:F1:classroom_A,D-SCHOOL:F1:classroom_A:door,FX03,desk,"[146.6, 108.85, 147.2, 110.05]",0.0,teacher desk separate
+funds,liv:w131-sora,shift,465,465,1005,ok,D-STORE,D-STORE:F1:checkout,D-STORE:F1:checkout:door,FX07,counter,"[78.7, 110.85, 79.4, 112.45]",0.0,"staff provision, not second transaction"
+funds,liv:w131-aya,work,480,480,720,ok,D-WORK,D-WORK:F1:workshop,D-WORK:F1:workshop:door,FX08,workbench,"[94.6, 108.85, 95.3, 110.45]",0.0,one bench
+funds,liv:w131-mio,school,495,495,675,ok,D-SCHOOL,D-SCHOOL:F1:classroom_A,D-SCHOOL:F1:classroom_A:door,FX03,desk,"[146.6, 108.85, 147.2, 110.05]",0.0,one of three desks; chair not specified
+funds,liv:w131-ren,consult,510,510,525,ok,D-CLINIC,D-CLINIC:F1:exam,D-CLINIC:F1:exam:door,FX09,exam_couch,"[12.6, 26.85, 13.35, 28.85]",0.0,one client
+funds,liv:w131-ren,ride,600,600,610,ok,D-SERVICE,D-SERVICE:F1:waiting,D-SERVICE:F1:waiting:door,FX02,chair,"[84.85, 26.85, 85.4, 27.37]",0.0,wait seats only; one ride seat synthetic
+funds,liv:w131-tomo,ride,600,610,620,ok,D-SERVICE,D-SERVICE:F1:waiting,D-SERVICE:F1:waiting:door,FX02,chair,"[84.85, 26.85, 85.4, 27.37]",0.0,wait seats only; one ride seat synthetic
+funds,liv:w131-tomo,leisure,611,611,611,blocked,D-SERVICE,D-SERVICE:F1:waiting,D-SERVICE:F1:waiting:door,FX02,chair,"[84.85, 26.85, 85.4, 27.37]",0.0,not asserting all leisure actors seated
+funds,liv:w131-ren,ride,620,620,630,ok,D-SERVICE,D-SERVICE:F1:waiting,D-SERVICE:F1:waiting:door,FX02,chair,"[84.85, 26.85, 85.4, 27.37]",0.0,wait seats only; one ride seat synthetic
+funds,liv:w131-mio,lunch_packed,675,675,695,ok,D-SCHOOL,D-SCHOOL:F1:classroom_A,D-SCHOOL:F1:classroom_A:door,FX03,desk,"[146.6, 108.85, 147.2, 110.05]",0.0,seat not established
+funds,liv:w131-aya,lunch_packed,720,720,740,ok,D-WORK,D-WORK:F1:staff,D-WORK:F1:staff:door,FX03,desk,"[126.8, 122.725, 127.4, 123.925]",0.0,seat not established
+funds,liv:w131-mio,school,720,720,900,ok,D-SCHOOL,D-SCHOOL:F1:classroom_A,D-SCHOOL:F1:classroom_A:door,FX03,desk,"[146.6, 108.85, 147.2, 110.05]",0.0,one of three desks; chair not specified
+funds,liv:w131-aya,work,750,750,930,ok,D-WORK,D-WORK:F1:workshop,D-WORK:F1:workshop:door,FX08,workbench,"[94.6, 108.85, 95.3, 110.45]",0.0,one bench
+funds,liv:w131-aya,purchase,960,960,965,ok,D-STORE,D-STORE:F1:checkout,D-STORE:F1:checkout:door,FX07,counter,"[78.7, 110.85, 79.4, 112.45]",0.0,one transaction simultaneously
+funds,liv:w131-emi,leisure,960,960,970,ok,D-SERVICE,D-SERVICE:F1:waiting,D-SERVICE:F1:waiting:door,FX02,chair,"[84.85, 26.85, 85.4, 27.37]",0.0,not asserting all leisure actors seated
+funds,liv:w131-kai,leisure,960,960,970,ok,D-SERVICE,D-SERVICE:F1:waiting,D-SERVICE:F1:waiting:door,FX02,chair,"[84.85, 26.85, 85.4, 27.37]",0.0,not asserting all leisure actors seated
+funds,liv:w131-nagi,leisure,960,960,970,ok,D-SERVICE,D-SERVICE:F1:waiting,D-SERVICE:F1:waiting:door,FX02,chair,"[84.85, 26.85, 85.4, 27.37]",0.0,not asserting all leisure actors seated
+funds,liv:w131-tomo,purchase,965,965,965,blocked,D-STORE,D-STORE:F1:checkout,D-STORE:F1:checkout:door,FX07,counter,"[78.7, 110.85, 79.4, 112.45]",0.0,one transaction simultaneously
+funds,liv:w131-mio,exercise,975,975,1000,ok,D-SPORT,D-SPORT:F1:movement,D-SPORT:F1:movement:door,,,,,movement zones; no bench assumed
+funds,liv:w131-ren,leisure,990,990,1010,ok,D-NATURE,D-NATURE:garden,,FX12,garden_bench,"[155, 34, 156.5, 34.55]",0.0,outdoor bench candidate
+funds,liv:w131-sora,leisure,1020,1020,1030,ok,D-SERVICE,D-SERVICE:F1:waiting,D-SERVICE:F1:waiting:door,FX02,chair,"[84.85, 26.85, 85.4, 27.37]",0.0,not asserting all leisure actors seated
+funds,liv:w131-aya,cook,1095,1095,1115,ok,D-HOME,D-HOME:F1:living_kitchen,D-HOME:F1:living_kitchen:door,FX06,kitchen,"[34.7, 108.85, 35.4, 110.45]",0.0,one worktop
+funds,liv:w131-aya,meal,1125,1125,1140,ok,D-HOME,D-HOME:F1:living_kitchen,D-HOME:F1:living_kitchen:door,FX03,table,"[34.6, 110.8, 35.4, 112.2]",0.2,seating unresolved; meal counted as consumption only
+funds,liv:w131-mio,meal,1125,1125,1140,ok,D-HOME,D-HOME:F1:living_kitchen,D-HOME:F1:living_kitchen:door,FX03,table,"[34.6, 110.8, 35.4, 112.2]",0.2,seating unresolved; meal counted as consumption only
+funds,liv:w131-ren,meal,1125,1125,1140,ok,D-HOME,D-HOME:F1:living_kitchen,D-HOME:F1:living_kitchen:door,FX03,table,"[34.6, 110.8, 35.4, 112.2]",0.2,seating unresolved; meal counted as consumption only
+funds,liv:w131-aya,rest_minigame,1200,1200,1210,ok,D-HOME,D-HOME:F1:living_kitchen,D-HOME:F1:living_kitchen:door,FX02,chair,"[34.85, 112.55, 35.4, 113.07]",0.0,one chair
+funds,liv:w131-aya,rest_minigame,1212,1212,1212,blocked,D-HOME,D-HOME:F1:living_kitchen,D-HOME:F1:living_kitchen:door,FX02,chair,"[34.85, 112.55, 35.4, 113.07]",0.0,one chair
+funds,liv:w131-aya,rest_plain,1260,1260,1290,ok,D-HOME,D-HOME:F1:bedroom,D-HOME:F1:bedroom:door,FX05,bed,"[12.6, 120.725, 13.55, 122.725]",0.0,bedroom assignment below
+funds,liv:w131-ren,leisure,1320,1320,1340,ok,D-NATURE,D-NATURE:garden,,FX12,garden_bench,"[155, 34, 156.5, 34.55]",0.0,outdoor bench candidate
+funds,liv:w131-tomo,leisure,1320,1320,1340,ok,D-SERVICE,D-SERVICE:F1:waiting,D-SERVICE:F1:waiting:door,FX02,chair,"[84.85, 26.85, 85.4, 27.37]",0.0,not asserting all leisure actors seated
+funds,liv:w131-aya,rest_plain,1380,1380,1440,ok,D-HOME,D-HOME:F1:bedroom,D-HOME:F1:bedroom:door,FX05,bed,"[12.6, 120.725, 13.55, 122.725]",0.0,bedroom assignment below
+funds,liv:w131-mio,rest_plain,1380,1380,1440,ok,D-HOME,D-HOME:F2:bedroom_B,D-HOME:F2:bedroom_B:door,FX05,bed,"[12.6, 120.725, 13.55, 122.725]",0.0,bedroom assignment below
+funds,liv:w131-ren,rest_plain,1380,1380,1440,ok,D-HOME,D-HOME:F2:bedroom_A,D-HOME:F2:bedroom_A:door,FX05,bed,"[12.6, 108.85, 13.55, 110.85]",0.0,bedroom assignment below

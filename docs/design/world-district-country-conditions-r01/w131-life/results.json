@@ -1,0 +1,251 @@
+{
+  "checks": [
+    {
+      "passed": true,
+      "test": "fixed-base-source"
+    },
+    {
+      "passed": true,
+      "test": "same-final-reload"
+    },
+    {
+      "passed": true,
+      "test": "same-event-log-reload"
+    },
+    {
+      "passed": true,
+      "test": "same-world-clock-all-scenarios"
+    },
+    {
+      "passed": true,
+      "test": "all-IDs-preserved"
+    },
+    {
+      "passed": true,
+      "test": "school-and-consult"
+    },
+    {
+      "passed": true,
+      "test": "cooldown-blocks-repeat"
+    },
+    {
+      "passed": true,
+      "test": "queue-serialized"
+    },
+    {
+      "passed": true,
+      "test": "outage-power-blocks-cooking"
+    },
+    {
+      "passed": true,
+      "test": "outage-water-blocks-wash"
+    },
+    {
+      "passed": true,
+      "test": "schedule-overlap-rejected"
+    },
+    {
+      "passed": true,
+      "test": "insufficient-funds-rejected"
+    },
+    {
+      "passed": true,
+      "test": "stock-shortage-visible"
+    },
+    {
+      "passed": true,
+      "test": "crossing-disconnect-visible"
+    },
+    {
+      "passed": true,
+      "test": "world-day-time-no-skip"
+    },
+    {
+      "passed": true,
+      "test": "night-activity"
+    },
+    {
+      "passed": true,
+      "test": "world-time-us-string"
+    },
+    {
+      "passed": true,
+      "test": "money-conserved"
+    },
+    {
+      "passed": true,
+      "test": "real-time-conversion"
+    }
+  ],
+  "reload_digest": "7b311c955d912f2298f8b62904ff656293b78f238a0998d32c29404bf8174f5a",
+  "scenarios": [
+    {
+      "actions": 41,
+      "balance_final_lyn": 81500,
+      "balance_initial_lyn": 81500,
+      "blocked": 3,
+      "consumption": {
+        "cooked": 3,
+        "home_drink_arrived": 3,
+        "meal_eaten": 6,
+        "packed_meal_eaten": 2,
+        "reserve_water_l": 0,
+        "sold_drink": 3,
+        "sold_meal": 3,
+        "utility_power_budget_wh": 1020,
+        "utility_water_budget_l": 22
+      },
+      "final_sha256": "8c828e5dcb844706a6e14a178e0af558c513d8670bfa659ebb8f24e558cfd795",
+      "max_ride_queue_min": 10,
+      "ok": 38,
+      "reasons": {
+        "cooldown": 1,
+        "schedule-conflict": 1,
+        "stock-shortage": 1
+      },
+      "scenario": "normal",
+      "snapshot_digest": null
+    },
+    {
+      "actions": 41,
+      "balance_final_lyn": 81500,
+      "balance_initial_lyn": 81500,
+      "blocked": 7,
+      "consumption": {
+        "cooked": 0,
+        "home_drink_arrived": 3,
+        "meal_eaten": 3,
+        "packed_meal_eaten": 2,
+        "reserve_water_l": 0,
+        "sold_drink": 3,
+        "sold_meal": 3,
+        "utility_power_budget_wh": 840,
+        "utility_water_budget_l": 18
+      },
+      "final_sha256": "668788d1c6cfb737a6083871860eae3b0ac52e5a46ae9ef79d75499570451bf4",
+      "max_ride_queue_min": 10,
+      "ok": 34,
+      "reasons": {
+        "cooldown": 1,
+        "meal-shortage": 3,
+        "schedule-conflict": 1,
+        "stock-shortage": 1,
+        "utility": 1
+      },
+      "scenario": "power",
+      "snapshot_digest": null
+    },
+    {
+      "actions": 41,
+      "balance_final_lyn": 81500,
+      "balance_initial_lyn": 81500,
+      "blocked": 9,
+      "consumption": {
+        "cooked": 0,
+        "home_drink_arrived": 3,
+        "meal_eaten": 3,
+        "packed_meal_eaten": 2,
+        "reserve_water_l": 6,
+        "sold_drink": 3,
+        "sold_meal": 3,
+        "utility_power_budget_wh": 840,
+        "utility_water_budget_l": 0
+      },
+      "final_sha256": "873b496303c4c228963e698b244a217c09aad4723df079d92756f26986689fb6",
+      "max_ride_queue_min": 10,
+      "ok": 32,
+      "reasons": {
+        "cooldown": 1,
+        "meal-shortage": 3,
+        "schedule-conflict": 1,
+        "stock-shortage": 1,
+        "utility": 1,
+        "water": 2
+      },
+      "scenario": "water",
+      "snapshot_digest": null
+    },
+    {
+      "actions": 41,
+      "balance_final_lyn": 81500,
+      "balance_initial_lyn": 81500,
+      "blocked": 13,
+      "consumption": {
+        "cooked": 3,
+        "home_drink_arrived": 0,
+        "meal_eaten": 6,
+        "packed_meal_eaten": 2,
+        "reserve_water_l": 0,
+        "sold_drink": 0,
+        "sold_meal": 0,
+        "utility_power_budget_wh": 1020,
+        "utility_water_budget_l": 22
+      },
+      "final_sha256": "5d1cccb709bcb741f64a8dbaf37fa7d366276f52f1b6ceeadba5fe7647901f60",
+      "max_ride_queue_min": 0,
+      "ok": 28,
+      "reasons": {
+        "cooldown": 1,
+        "no-path": 9,
+        "staff-unavailable": 3
+      },
+      "scenario": "crossing",
+      "snapshot_digest": null
+    },
+    {
+      "actions": 41,
+      "balance_final_lyn": 81500,
+      "balance_initial_lyn": 81500,
+      "blocked": 4,
+      "consumption": {
+        "cooked": 3,
+        "home_drink_arrived": 0,
+        "meal_eaten": 6,
+        "packed_meal_eaten": 2,
+        "reserve_water_l": 0,
+        "sold_drink": 0,
+        "sold_meal": 0,
+        "utility_power_budget_wh": 1020,
+        "utility_water_budget_l": 22
+      },
+      "final_sha256": "a1d790cd0ca71faee81bd9d61a70ca9963e1b0e0e4ac4da37bc00a81afa1d544",
+      "max_ride_queue_min": 10,
+      "ok": 37,
+      "reasons": {
+        "cooldown": 1,
+        "schedule-conflict": 1,
+        "stock-shortage": 2
+      },
+      "scenario": "stock",
+      "snapshot_digest": null
+    },
+    {
+      "actions": 41,
+      "balance_final_lyn": 81500,
+      "balance_initial_lyn": 81500,
+      "blocked": 3,
+      "consumption": {
+        "cooked": 3,
+        "home_drink_arrived": 3,
+        "meal_eaten": 6,
+        "packed_meal_eaten": 2,
+        "reserve_water_l": 0,
+        "sold_drink": 3,
+        "sold_meal": 3,
+        "utility_power_budget_wh": 1020,
+        "utility_water_budget_l": 22
+      },
+      "final_sha256": "c392be99a51afbf79f7626aa909e780f33402df85855c4a1e4d7dc15394a10b0",
+      "max_ride_queue_min": 10,
+      "ok": 38,
+      "reasons": {
+        "cooldown": 1,
+        "funds": 1,
+        "schedule-conflict": 1
+      },
+      "scenario": "funds",
+      "snapshot_digest": null
+    }
+  ],
+  "source_commit": "ee9915224f9f28dfdd195f54ce4dc89c84675bfe"
+}

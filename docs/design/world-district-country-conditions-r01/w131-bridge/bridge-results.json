@@ -1,0 +1,210 @@
+{
+  "status": "design_only",
+  "tests": [
+    {
+      "name": "actual source native -Z north",
+      "pass_": true
+    },
+    {
+      "name": "ledger all 177 exact",
+      "pass_": true
+    },
+    {
+      "name": "actual raster every cell recognized",
+      "pass_": true
+    },
+    {
+      "name": "actual detached 697 all code+mask match",
+      "pass_": true
+    },
+    {
+      "name": "actual 4043 new allocation cells match",
+      "pass_": true
+    },
+    {
+      "name": "P143 Oman sample W108",
+      "pass_": true
+    },
+    {
+      "name": "no country for code 0",
+      "pass_": true,
+      "observed": "not allocatable country"
+    },
+    {
+      "name": "no country for code 173",
+      "pass_": true,
+      "observed": "not allocatable country"
+    },
+    {
+      "name": "no country for code 174",
+      "pass_": true,
+      "observed": "not allocatable country"
+    },
+    {
+      "name": "no country for code 209",
+      "pass_": true,
+      "observed": "not allocatable country"
+    },
+    {
+      "name": "W106 namespace cannot decode 175",
+      "pass_": true,
+      "observed": "namespace mismatch"
+    },
+    {
+      "name": "unknown code",
+      "pass_": true,
+      "observed": "unknown raster code"
+    },
+    {
+      "name": "asymmetric marker orientation absolute",
+      "pass_": true
+    },
+    {
+      "name": "actual south door inside north",
+      "pass_": true
+    },
+    {
+      "name": "door inside footprint actual",
+      "pass_": true
+    },
+    {
+      "name": "actual native horizontal mm and meter length",
+      "pass_": true
+    },
+    {
+      "name": "handedness EX01->ENU reflection, ENU->native proper rotation",
+      "pass_": true
+    },
+    {
+      "name": "marker inverse",
+      "pass_": true
+    },
+    {
+      "name": "wrong north sign",
+      "pass_": true,
+      "observed": "coordinate mismatch"
+    },
+    {
+      "name": "wrong unit",
+      "pass_": true,
+      "observed": "coordinate mismatch"
+    },
+    {
+      "name": "wrong axis order",
+      "pass_": true,
+      "observed": "coordinate mismatch"
+    },
+    {
+      "name": "W101 actual schema Counter and TimeRef",
+      "pass_": true
+    },
+    {
+      "name": "decimal strings beyond JS safe integer",
+      "pass_": true
+    },
+    {
+      "name": "disk save identity and digest",
+      "pass_": true
+    },
+    {
+      "name": "save preserves actual door native+world ids",
+      "pass_": true
+    },
+    {
+      "name": "rest 60 real seconds no skip; 12x elapsed and tick distinct",
+      "pass_": true
+    },
+    {
+      "name": "120 real min equals 24 world h",
+      "pass_": true
+    },
+    {
+      "name": "seconds as world us",
+      "pass_": true,
+      "observed": "clock unit mismatch"
+    },
+    {
+      "name": "numeric tick",
+      "pass_": true,
+      "observed": "noncanonical decimal"
+    },
+    {
+      "name": "leading zero",
+      "pass_": true,
+      "observed": "noncanonical decimal"
+    },
+    {
+      "name": "old frame",
+      "pass_": true,
+      "observed": "frame or namespace mismatch"
+    },
+    {
+      "name": "old branch",
+      "pass_": true,
+      "observed": "wrong save scope"
+    },
+    {
+      "name": "entity wrong branch",
+      "pass_": true,
+      "observed": "wrong entity scope"
+    },
+    {
+      "name": "duplicate identity",
+      "pass_": true,
+      "observed": "duplicate entity"
+    },
+    {
+      "name": "owner lost",
+      "pass_": true,
+      "observed": "missing owner"
+    }
+  ],
+  "passed": 35,
+  "source_provenance": {
+    "native": {
+      "path": "engine/src/world.cpp",
+      "blob": "c0a95bbeed299c2a294d353887de3103b0a25b88",
+      "sha256": "cf34db62f4cd716d64172352e9b71f1f631290371c20920f1bdcdbec6ad67f48"
+    },
+    "native_header": {
+      "path": "engine/src/world.hpp",
+      "blob": "2cb99d1795b2deb52e055862d873274517dbb104",
+      "sha256": "8b67cbddfc320254e5e61a93da04cff4f5d592b8e7f73c01024329d3d709ea0e"
+    },
+    "district": {
+      "path": "docs/design/world-production-inputs-r01/w130-root/district-fixture.json",
+      "blob": "dfd13e4d585b90a8583f897aba9b7426722dfbca",
+      "sha256": "e7233ae8f7081109ee2fc5217d8834fc42a7d280de68256b5522c9652acba79e"
+    },
+    "ledger": {
+      "path": "docs/design/world-177-natural-review-r01/ledger/country-ledger-177.csv",
+      "blob": "0e91a1fc14c141340d842ae72e5e0a3b9b1e7b1d",
+      "sha256": "3df8a3802afa73b36694f037865f7fba237bc42c6f2e90d8dc417a0004574741"
+    },
+    "namespace": {
+      "path": "docs/design/world-177-natural-review-r01/ledger/numeric-namespace-contract.json",
+      "blob": "6587d21bda3153c55e9de9a631e90ffbffe6c78e",
+      "sha256": "c3dd6cfb9c9fa03fcce322ce12e6eb8c4ef62fdc66205cea8280a155a080bff8"
+    },
+    "raster": {
+      "path": "docs/design/world-177-natural-review-r01/ledger/territorial-allocation-candidate.npz",
+      "blob": "63bdacfc922c8874a2b66611db42a8afd76ea74c",
+      "sha256": "78fe31a31de0c0e07c2c6e94f3bf26031cff090e6c1f3c80336e490c6b194a65"
+    },
+    "country": {
+      "path": "docs/design/world-production-inputs-r01/w130-country/country-177.csv",
+      "blob": "1567149f3801fcccb9a6ea853dc7c11f857a07f3",
+      "sha256": "50f8c3a165af5394cbfa88fd37eb0e5f6954ec94a5d38bf0affc10cb5cda8e3c"
+    },
+    "clock": {
+      "path": "docs/design/world-production-inputs-r01/w130-contract/README.md",
+      "blob": "c597393483f8a5a756e25c19573ccfe31916a37f",
+      "sha256": "49e43af9e80f7238136125fbaec181d8eb98c5ddf53a41e130a2e38005985492"
+    },
+    "clock_schema": {
+      "path": "docs/design/world-data-contract-r01/world-contract.schema.json",
+      "blob": "a87c3b55caf084c3c4673dfc04279b43cf854605",
+      "sha256": "399b4155a210c92354477193553b404afdadfd3769f7586bcd74a6e298b5d54d"
+    }
+  }
+}

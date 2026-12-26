@@ -1,0 +1,3118 @@
+{
+  "scope": "2D AABB design geometry only, no game, no production, no structure/accessibility certification",
+  "checks_total": 763,
+  "checks_pass": 763,
+  "failed": [],
+  "negative": [
+    {
+      "id": "narrow door",
+      "rejected": true,
+      "failed_checks": [
+        "D-STORE:F1:retail door opening"
+      ]
+    },
+    {
+      "id": "furniture blocks door",
+      "rejected": true,
+      "failed_checks": [
+        "D-STORE:F1:retail:item0 free opening",
+        "D-STORE:F1:retail:item0 0.9m route to service",
+        "D-STORE:F1:retail:item1 0.9m route to service",
+        "D-STORE:F1:retail:item2 0.9m route to service"
+      ]
+    },
+    {
+      "id": "room exceeds building",
+      "rejected": true,
+      "failed_checks": [
+        "D-STORE:F1:retail room bounds",
+        "D-STORE:F1:retail:item0 0.9m route to service",
+        "D-STORE:F1:retail:item1 0.9m route to service",
+        "D-STORE:F1:retail:item2 0.9m route to service"
+      ]
+    },
+    {
+      "id": "EX01 size changed",
+      "rejected": true,
+      "failed_checks": [
+        "D-HOME:F1:EX01 EX01 unchanged"
+      ]
+    },
+    {
+      "id": "utility inlet mismatch",
+      "rejected": true,
+      "failed_checks": [
+        "D-SPORT_power bur. route bounds and alignment",
+        "D-SPORT_power terminal correct"
+      ]
+    },
+    {
+      "id": "sport portal gap",
+      "rejected": true,
+      "failed_checks": [
+        "D-SPORT:F1:movement portal connector"
+      ]
+    },
+    {
+      "id": "stairs disconnected",
+      "rejected": true,
+      "failed_checks": [
+        "D-HOME aligned vertical shafts"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "footprint ids unique",
+      "pass": true
+    },
+    {
+      "id": "footprint separation D-HOME D-STORE",
+      "pass": true
+    },
+    {
+      "id": "footprint separation D-HOME D-WORK",
+      "pass": true
+    },
+    {
+      "id": "footprint separation D-HOME D-SCHOOL",
+      "pass": true
+    },
+    {
+      "id": "footprint separation D-HOME D-CLINIC",
+      "pass": true
+    },
+    {
+      "id": "footprint separation D-HOME D-SERVICE",
+      "pass": true
+    },
+    {
+      "id": "footprint separation D-HOME D-SPORT",
+      "pass": true
+    },
+    {
+      "id": "footprint separation D-HOME D-NATURE",
+      "pass": true
+    },
+    {
+      "id": "footprint separation D-STORE D-WORK",
+      "pass": true
+    },
+    {
+      "id": "footprint separation D-STORE D-SCHOOL",
+      "pass": true
+    },
+    {
+      "id": "footprint separation D-STORE D-CLINIC",
+      "pass": true
+    },
+    {
+      "id": "footprint separation D-STORE D-SERVICE",
+      "pass": true
+    },
+    {
+      "id": "footprint separation D-STORE D-SPORT",
+      "pass": true
+    },
+    {
+      "id": "footprint separation D-STORE D-NATURE",
+      "pass": true
+    },
+    {
+      "id": "footprint separation D-WORK D-SCHOOL",
+      "pass": true
+    },
+    {
+      "id": "footprint separation D-WORK D-CLINIC",
+      "pass": true
+    },
+    {
+      "id": "footprint separation D-WORK D-SERVICE",
+      "pass": true
+    },
+    {
+      "id": "footprint separation D-WORK D-SPORT",
+      "pass": true
+    },
+    {
+      "id": "footprint separation D-WORK D-NATURE",
+      "pass": true
+    },
+    {
+      "id": "footprint separation D-SCHOOL D-CLINIC",
+      "pass": true
+    },
+    {
+      "id": "footprint separation D-SCHOOL D-SERVICE",
+      "pass": true
+    },
+    {
+      "id": "footprint separation D-SCHOOL D-SPORT",
+      "pass": true
+    },
+    {
+      "id": "footprint separation D-SCHOOL D-NATURE",
+      "pass": true
+    },
+    {
+      "id": "footprint separation D-CLINIC D-SERVICE",
+      "pass": true
+    },
+    {
+      "id": "footprint separation D-CLINIC D-SPORT",
+      "pass": true
+    },
+    {
+      "id": "footprint separation D-CLINIC D-NATURE",
+      "pass": true
+    },
+    {
+      "id": "footprint separation D-SERVICE D-SPORT",
+      "pass": true
+    },
+    {
+      "id": "footprint separation D-SERVICE D-NATURE",
+      "pass": true
+    },
+    {
+      "id": "footprint separation D-SPORT D-NATURE",
+      "pass": true
+    },
+    {
+      "id": "D-HOME bounds",
+      "pass": true
+    },
+    {
+      "id": "D-HOME:F1 floor datum",
+      "pass": true
+    },
+    {
+      "id": "D-HOME:F1 hall bounds",
+      "pass": true
+    },
+    {
+      "id": "D-HOME:F1 width 2.4",
+      "pass": true
+    },
+    {
+      "id": "D-HOME:F1:EX01: nonoverlap bedroom",
+      "pass": true
+    },
+    {
+      "id": "D-HOME:F1:EX01: nonoverlap living_kitchen",
+      "pass": true
+    },
+    {
+      "id": "D-HOME:F1:EX01: nonoverlap bath",
+      "pass": true
+    },
+    {
+      "id": "D-HOME:F1:EX01: nonoverlap core",
+      "pass": true
+    },
+    {
+      "id": "D-HOME:F1:bedroom: nonoverlap living_kitchen",
+      "pass": true
+    },
+    {
+      "id": "D-HOME:F1:bedroom: nonoverlap bath",
+      "pass": true
+    },
+    {
+      "id": "D-HOME:F1:bedroom: nonoverlap core",
+      "pass": true
+    },
+    {
+      "id": "D-HOME:F1:living_kitchen: nonoverlap bath",
+      "pass": true
+    },
+    {
+      "id": "D-HOME:F1:living_kitchen: nonoverlap core",
+      "pass": true
+    },
+    {
+      "id": "D-HOME:F1:bath: nonoverlap core",
+      "pass": true
+    },
+    {
+      "id": "D-HOME:F1 primary matches W130",
+      "pass": true
+    },
+    {
+      "id": "D-HOME:F1 exit width",
+      "pass": true
+    },
+    {
+      "id": "D-HOME:F1:EX01 room bounds",
+      "pass": true
+    },
+    {
+      "id": "D-HOME:F1:EX01 turn 1.5x1.5",
+      "pass": true
+    },
+    {
+      "id": "D-HOME:F1:EX01 door opening",
+      "pass": true
+    },
+    {
+      "id": "D-HOME:F1:EX01 wall/door contact",
+      "pass": true
+    },
+    {
+      "id": "D-HOME:F1:EX01 swing envelope",
+      "pass": true
+    },
+    {
+      "id": "D-HOME:F1:EX01 EX01 unchanged",
+      "pass": true
+    },
+    {
+      "id": "D-HOME:F1:EX01 isolated room",
+      "pass": true
+    },
+    {
+      "id": "D-HOME:F1:EX01 blocked gap criteria",
+      "pass": true
+    },
+    {
+      "id": "D-HOME:F1:bedroom room bounds",
+      "pass": true
+    },
+    {
+      "id": "D-HOME:F1:bedroom turn 1.5x1.5",
+      "pass": true
+    },
+    {
+      "id": "D-HOME:F1:bedroom door opening",
+      "pass": true
+    },
+    {
+      "id": "D-HOME:F1:bedroom wall/door contact",
+      "pass": true
+    },
+    {
+      "id": "D-HOME:F1:bedroom swing envelope",
+      "pass": true
+    },
+    {
+      "id": "D-HOME:F1:bedroom items no overlap 0/1",
+      "pass": true
+    },
+    {
+      "id": "D-HOME:F1:bedroom:item0 bounds/height",
+      "pass": true
+    },
+    {
+      "id": "D-HOME:F1:bedroom:item0 free opening",
+      "pass": true
+    },
+    {
+      "id": "D-HOME:F1:bedroom:item0 service 1.2",
+      "pass": true
+    },
+    {
+      "id": "D-HOME:F1:bedroom:item0 0.9m route to service",
+      "pass": true
+    },
+    {
+      "id": "D-HOME:F1:bedroom:item1 bounds/height",
+      "pass": true
+    },
+    {
+      "id": "D-HOME:F1:bedroom:item1 free opening",
+      "pass": true
+    },
+    {
+      "id": "D-HOME:F1:bedroom:item1 service 1.2",
+      "pass": true
+    },
+    {
+      "id": "D-HOME:F1:bedroom:item1 0.9m route to service",
+      "pass": true
+    },
+    {
+      "id": "D-HOME:F1:living_kitchen room bounds",
+      "pass": true
+    },
+    {
+      "id": "D-HOME:F1:living_kitchen turn 1.5x1.5",
+      "pass": true
+    },
+    {
+      "id": "D-HOME:F1:living_kitchen door opening",
+      "pass": true
+    },
+    {
+      "id": "D-HOME:F1:living_kitchen wall/door contact",
+      "pass": true
+    },
+    {
+      "id": "D-HOME:F1:living_kitchen swing envelope",
+      "pass": true
+    },
+    {
+      "id": "D-HOME:F1:living_kitchen items no overlap 0/1",
+      "pass": true
+    },
+    {
+      "id": "D-HOME:F1:living_kitchen items no overlap 0/2",
+      "pass": true
+    },
+    {
+      "id": "D-HOME:F1:living_kitchen items no overlap 1/2",
+      "pass": true
+    },
+    {
+      "id": "D-HOME:F1:living_kitchen:item0 bounds/height",
+      "pass": true
+    },
+    {
+      "id": "D-HOME:F1:living_kitchen:item0 free opening",
+      "pass": true
+    },
+    {
+      "id": "D-HOME:F1:living_kitchen:item0 service 1.2",
+      "pass": true
+    },
+    {
+      "id": "D-HOME:F1:living_kitchen:item0 0.9m route to service",
+      "pass": true
+    },
+    {
+      "id": "D-HOME:F1:living_kitchen:item1 bounds/height",
+      "pass": true
+    },
+    {
+      "id": "D-HOME:F1:living_kitchen:item1 free opening",
+      "pass": true
+    },
+    {
+      "id": "D-HOME:F1:living_kitchen:item1 service 1.2",
+      "pass": true
+    },
+    {
+      "id": "D-HOME:F1:living_kitchen:item1 0.9m route to service",
+      "pass": true
+    },
+    {
+      "id": "D-HOME:F1:living_kitchen:item2 bounds/height",
+      "pass": true
+    },
+    {
+      "id": "D-HOME:F1:living_kitchen:item2 free opening",
+      "pass": true
+    },
+    {
+      "id": "D-HOME:F1:living_kitchen:item2 service 1.2",
+      "pass": true
+    },
+    {
+      "id": "D-HOME:F1:living_kitchen:item2 0.9m route to service",
+      "pass": true
+    },
+    {
+      "id": "D-HOME:F1:bath room bounds",
+      "pass": true
+    },
+    {
+      "id": "D-HOME:F1:bath turn 1.5x1.5",
+      "pass": true
+    },
+    {
+      "id": "D-HOME:F1:bath door opening",
+      "pass": true
+    },
+    {
+      "id": "D-HOME:F1:bath wall/door contact",
+      "pass": true
+    },
+    {
+      "id": "D-HOME:F1:bath swing envelope",
+      "pass": true
+    },
+    {
+      "id": "D-HOME:F1:bath items no overlap 0/1",
+      "pass": true
+    },
+    {
+      "id": "D-HOME:F1:bath:item0 bounds/height",
+      "pass": true
+    },
+    {
+      "id": "D-HOME:F1:bath:item0 free opening",
+      "pass": true
+    },
+    {
+      "id": "D-HOME:F1:bath:item0 service 1.2",
+      "pass": true
+    },
+    {
+      "id": "D-HOME:F1:bath:item0 0.9m route to service",
+      "pass": true
+    },
+    {
+      "id": "D-HOME:F1:bath:item1 bounds/height",
+      "pass": true
+    },
+    {
+      "id": "D-HOME:F1:bath:item1 free opening",
+      "pass": true
+    },
+    {
+      "id": "D-HOME:F1:bath:item1 service 1.2",
+      "pass": true
+    },
+    {
+      "id": "D-HOME:F1:bath:item1 0.9m route to service",
+      "pass": true
+    },
+    {
+      "id": "D-HOME:F1:core room bounds",
+      "pass": true
+    },
+    {
+      "id": "D-HOME:F1:core turn 1.5x1.5",
+      "pass": true
+    },
+    {
+      "id": "D-HOME:F1:core door opening",
+      "pass": true
+    },
+    {
+      "id": "D-HOME:F1:core wall/door contact",
+      "pass": true
+    },
+    {
+      "id": "D-HOME:F1:core swing envelope",
+      "pass": true
+    },
+    {
+      "id": "D-HOME:F1:core core reserves fit",
+      "pass": true
+    },
+    {
+      "id": "D-HOME:F1:core stair dimensional arithmetic",
+      "pass": true
+    },
+    {
+      "id": "D-HOME:F2 floor datum",
+      "pass": true
+    },
+    {
+      "id": "D-HOME:F2 hall bounds",
+      "pass": true
+    },
+    {
+      "id": "D-HOME:F2 width 2.4",
+      "pass": true
+    },
+    {
+      "id": "D-HOME:F2:bedroom_A: nonoverlap bedroom_B",
+      "pass": true
+    },
+    {
+      "id": "D-HOME:F2:bedroom_A: nonoverlap bedroom_C",
+      "pass": true
+    },
+    {
+      "id": "D-HOME:F2:bedroom_A: nonoverlap study",
+      "pass": true
+    },
+    {
+      "id": "D-HOME:F2:bedroom_A: nonoverlap core",
+      "pass": true
+    },
+    {
+      "id": "D-HOME:F2:bedroom_B: nonoverlap bedroom_C",
+      "pass": true
+    },
+    {
+      "id": "D-HOME:F2:bedroom_B: nonoverlap study",
+      "pass": true
+    },
+    {
+      "id": "D-HOME:F2:bedroom_B: nonoverlap core",
+      "pass": true
+    },
+    {
+      "id": "D-HOME:F2:bedroom_C: nonoverlap study",
+      "pass": true
+    },
+    {
+      "id": "D-HOME:F2:bedroom_C: nonoverlap core",
+      "pass": true
+    },
+    {
+      "id": "D-HOME:F2:study: nonoverlap core",
+      "pass": true
+    },
+    {
+      "id": "D-HOME:F2:bedroom_A room bounds",
+      "pass": true
+    },
+    {
+      "id": "D-HOME:F2:bedroom_A turn 1.5x1.5",
+      "pass": true
+    },
+    {
+      "id": "D-HOME:F2:bedroom_A door opening",
+      "pass": true
+    },
+    {
+      "id": "D-HOME:F2:bedroom_A wall/door contact",
+      "pass": true
+    },
+    {
+      "id": "D-HOME:F2:bedroom_A swing envelope",
+      "pass": true
+    },
+    {
+      "id": "D-HOME:F2:bedroom_A items no overlap 0/1",
+      "pass": true
+    },
+    {
+      "id": "D-HOME:F2:bedroom_A:item0 bounds/height",
+      "pass": true
+    },
+    {
+      "id": "D-HOME:F2:bedroom_A:item0 free opening",
+      "pass": true
+    },
+    {
+      "id": "D-HOME:F2:bedroom_A:item0 service 1.2",
+      "pass": true
+    },
+    {
+      "id": "D-HOME:F2:bedroom_A:item0 0.9m route to service",
+      "pass": true
+    },
+    {
+      "id": "D-HOME:F2:bedroom_A:item1 bounds/height",
+      "pass": true
+    },
+    {
+      "id": "D-HOME:F2:bedroom_A:item1 free opening",
+      "pass": true
+    },
+    {
+      "id": "D-HOME:F2:bedroom_A:item1 service 1.2",
+      "pass": true
+    },
+    {
+      "id": "D-HOME:F2:bedroom_A:item1 0.9m route to service",
+      "pass": true
+    },
+    {
+      "id": "D-HOME:F2:bedroom_B room bounds",
+      "pass": true
+    },
+    {
+      "id": "D-HOME:F2:bedroom_B turn 1.5x1.5",
+      "pass": true
+    },
+    {
+      "id": "D-HOME:F2:bedroom_B door opening",
+      "pass": true
+    },
+    {
+      "id": "D-HOME:F2:bedroom_B wall/door contact",
+      "pass": true
+    },
+    {
+      "id": "D-HOME:F2:bedroom_B swing envelope",
+      "pass": true
+    },
+    {
+      "id": "D-HOME:F2:bedroom_B items no overlap 0/1",
+      "pass": true
+    },
+    {
+      "id": "D-HOME:F2:bedroom_B:item0 bounds/height",
+      "pass": true
+    },
+    {
+      "id": "D-HOME:F2:bedroom_B:item0 free opening",
+      "pass": true
+    },
+    {
+      "id": "D-HOME:F2:bedroom_B:item0 service 1.2",
+      "pass": true
+    },
+    {
+      "id": "D-HOME:F2:bedroom_B:item0 0.9m route to service",
+      "pass": true
+    },
+    {
+      "id": "D-HOME:F2:bedroom_B:item1 bounds/height",
+      "pass": true
+    },
+    {
+      "id": "D-HOME:F2:bedroom_B:item1 free opening",
+      "pass": true
+    },
+    {
+      "id": "D-HOME:F2:bedroom_B:item1 service 1.2",
+      "pass": true
+    },
+    {
+      "id": "D-HOME:F2:bedroom_B:item1 0.9m route to service",
+      "pass": true
+    },
+    {
+      "id": "D-HOME:F2:bedroom_C room bounds",
+      "pass": true
+    },
+    {
+      "id": "D-HOME:F2:bedroom_C turn 1.5x1.5",
+      "pass": true
+    },
+    {
+      "id": "D-HOME:F2:bedroom_C door opening",
+      "pass": true
+    },
+    {
+      "id": "D-HOME:F2:bedroom_C wall/door contact",
+      "pass": true
+    },
+    {
+      "id": "D-HOME:F2:bedroom_C swing envelope",
+      "pass": true
+    },
+    {
+      "id": "D-HOME:F2:bedroom_C items no overlap 0/1",
+      "pass": true
+    },
+    {
+      "id": "D-HOME:F2:bedroom_C:item0 bounds/height",
+      "pass": true
+    },
+    {
+      "id": "D-HOME:F2:bedroom_C:item0 free opening",
+      "pass": true
+    },
+    {
+      "id": "D-HOME:F2:bedroom_C:item0 service 1.2",
+      "pass": true
+    },
+    {
+      "id": "D-HOME:F2:bedroom_C:item0 0.9m route to service",
+      "pass": true
+    },
+    {
+      "id": "D-HOME:F2:bedroom_C:item1 bounds/height",
+      "pass": true
+    },
+    {
+      "id": "D-HOME:F2:bedroom_C:item1 free opening",
+      "pass": true
+    },
+    {
+      "id": "D-HOME:F2:bedroom_C:item1 service 1.2",
+      "pass": true
+    },
+    {
+      "id": "D-HOME:F2:bedroom_C:item1 0.9m route to service",
+      "pass": true
+    },
+    {
+      "id": "D-HOME:F2:study room bounds",
+      "pass": true
+    },
+    {
+      "id": "D-HOME:F2:study turn 1.5x1.5",
+      "pass": true
+    },
+    {
+      "id": "D-HOME:F2:study door opening",
+      "pass": true
+    },
+    {
+      "id": "D-HOME:F2:study wall/door contact",
+      "pass": true
+    },
+    {
+      "id": "D-HOME:F2:study swing envelope",
+      "pass": true
+    },
+    {
+      "id": "D-HOME:F2:study items no overlap 0/1",
+      "pass": true
+    },
+    {
+      "id": "D-HOME:F2:study:item0 bounds/height",
+      "pass": true
+    },
+    {
+      "id": "D-HOME:F2:study:item0 free opening",
+      "pass": true
+    },
+    {
+      "id": "D-HOME:F2:study:item0 service 1.2",
+      "pass": true
+    },
+    {
+      "id": "D-HOME:F2:study:item0 0.9m route to service",
+      "pass": true
+    },
+    {
+      "id": "D-HOME:F2:study:item1 bounds/height",
+      "pass": true
+    },
+    {
+      "id": "D-HOME:F2:study:item1 free opening",
+      "pass": true
+    },
+    {
+      "id": "D-HOME:F2:study:item1 service 1.2",
+      "pass": true
+    },
+    {
+      "id": "D-HOME:F2:study:item1 0.9m route to service",
+      "pass": true
+    },
+    {
+      "id": "D-HOME:F2:core room bounds",
+      "pass": true
+    },
+    {
+      "id": "D-HOME:F2:core turn 1.5x1.5",
+      "pass": true
+    },
+    {
+      "id": "D-HOME:F2:core door opening",
+      "pass": true
+    },
+    {
+      "id": "D-HOME:F2:core wall/door contact",
+      "pass": true
+    },
+    {
+      "id": "D-HOME:F2:core swing envelope",
+      "pass": true
+    },
+    {
+      "id": "D-HOME:F2:core core reserves fit",
+      "pass": true
+    },
+    {
+      "id": "D-HOME:F2:core stair dimensional arithmetic",
+      "pass": true
+    },
+    {
+      "id": "D-HOME aligned vertical shafts",
+      "pass": true
+    },
+    {
+      "id": "D-STORE bounds",
+      "pass": true
+    },
+    {
+      "id": "D-STORE:F1 floor datum",
+      "pass": true
+    },
+    {
+      "id": "D-STORE:F1 hall bounds",
+      "pass": true
+    },
+    {
+      "id": "D-STORE:F1 width 2.4",
+      "pass": true
+    },
+    {
+      "id": "D-STORE:F1:retail: nonoverlap stock",
+      "pass": true
+    },
+    {
+      "id": "D-STORE:F1:retail: nonoverlap checkout",
+      "pass": true
+    },
+    {
+      "id": "D-STORE:F1:retail: nonoverlap staff",
+      "pass": true
+    },
+    {
+      "id": "D-STORE:F1:stock: nonoverlap checkout",
+      "pass": true
+    },
+    {
+      "id": "D-STORE:F1:stock: nonoverlap staff",
+      "pass": true
+    },
+    {
+      "id": "D-STORE:F1:checkout: nonoverlap staff",
+      "pass": true
+    },
+    {
+      "id": "D-STORE:F1 primary matches W130",
+      "pass": true
+    },
+    {
+      "id": "D-STORE:F1 exit width",
+      "pass": true
+    },
+    {
+      "id": "D-STORE:F1:retail room bounds",
+      "pass": true
+    },
+    {
+      "id": "D-STORE:F1:retail turn 1.5x1.5",
+      "pass": true
+    },
+    {
+      "id": "D-STORE:F1:retail door opening",
+      "pass": true
+    },
+    {
+      "id": "D-STORE:F1:retail wall/door contact",
+      "pass": true
+    },
+    {
+      "id": "D-STORE:F1:retail swing envelope",
+      "pass": true
+    },
+    {
+      "id": "D-STORE:F1:retail items no overlap 0/1",
+      "pass": true
+    },
+    {
+      "id": "D-STORE:F1:retail items no overlap 0/2",
+      "pass": true
+    },
+    {
+      "id": "D-STORE:F1:retail items no overlap 1/2",
+      "pass": true
+    },
+    {
+      "id": "D-STORE:F1:retail:item0 bounds/height",
+      "pass": true
+    },
+    {
+      "id": "D-STORE:F1:retail:item0 free opening",
+      "pass": true
+    },
+    {
+      "id": "D-STORE:F1:retail:item0 service 1.2",
+      "pass": true
+    },
+    {
+      "id": "D-STORE:F1:retail:item0 0.9m route to service",
+      "pass": true
+    },
+    {
+      "id": "D-STORE:F1:retail:item1 bounds/height",
+      "pass": true
+    },
+    {
+      "id": "D-STORE:F1:retail:item1 free opening",
+      "pass": true
+    },
+    {
+      "id": "D-STORE:F1:retail:item1 service 1.2",
+      "pass": true
+    },
+    {
+      "id": "D-STORE:F1:retail:item1 0.9m route to service",
+      "pass": true
+    },
+    {
+      "id": "D-STORE:F1:retail:item2 bounds/height",
+      "pass": true
+    },
+    {
+      "id": "D-STORE:F1:retail:item2 free opening",
+      "pass": true
+    },
+    {
+      "id": "D-STORE:F1:retail:item2 service 1.2",
+      "pass": true
+    },
+    {
+      "id": "D-STORE:F1:retail:item2 0.9m route to service",
+      "pass": true
+    },
+    {
+      "id": "D-STORE:F1:stock room bounds",
+      "pass": true
+    },
+    {
+      "id": "D-STORE:F1:stock turn 1.5x1.5",
+      "pass": true
+    },
+    {
+      "id": "D-STORE:F1:stock door opening",
+      "pass": true
+    },
+    {
+      "id": "D-STORE:F1:stock wall/door contact",
+      "pass": true
+    },
+    {
+      "id": "D-STORE:F1:stock swing envelope",
+      "pass": true
+    },
+    {
+      "id": "D-STORE:F1:stock items no overlap 0/1",
+      "pass": true
+    },
+    {
+      "id": "D-STORE:F1:stock:item0 bounds/height",
+      "pass": true
+    },
+    {
+      "id": "D-STORE:F1:stock:item0 free opening",
+      "pass": true
+    },
+    {
+      "id": "D-STORE:F1:stock:item0 service 1.2",
+      "pass": true
+    },
+    {
+      "id": "D-STORE:F1:stock:item0 0.9m route to service",
+      "pass": true
+    },
+    {
+      "id": "D-STORE:F1:stock:item1 bounds/height",
+      "pass": true
+    },
+    {
+      "id": "D-STORE:F1:stock:item1 free opening",
+      "pass": true
+    },
+    {
+      "id": "D-STORE:F1:stock:item1 service 1.2",
+      "pass": true
+    },
+    {
+      "id": "D-STORE:F1:stock:item1 0.9m route to service",
+      "pass": true
+    },
+    {
+      "id": "D-STORE:F1:checkout room bounds",
+      "pass": true
+    },
+    {
+      "id": "D-STORE:F1:checkout turn 1.5x1.5",
+      "pass": true
+    },
+    {
+      "id": "D-STORE:F1:checkout door opening",
+      "pass": true
+    },
+    {
+      "id": "D-STORE:F1:checkout wall/door contact",
+      "pass": true
+    },
+    {
+      "id": "D-STORE:F1:checkout swing envelope",
+      "pass": true
+    },
+    {
+      "id": "D-STORE:F1:checkout items no overlap 0/1",
+      "pass": true
+    },
+    {
+      "id": "D-STORE:F1:checkout:item0 bounds/height",
+      "pass": true
+    },
+    {
+      "id": "D-STORE:F1:checkout:item0 free opening",
+      "pass": true
+    },
+    {
+      "id": "D-STORE:F1:checkout:item0 service 1.2",
+      "pass": true
+    },
+    {
+      "id": "D-STORE:F1:checkout:item0 0.9m route to service",
+      "pass": true
+    },
+    {
+      "id": "D-STORE:F1:checkout:item1 bounds/height",
+      "pass": true
+    },
+    {
+      "id": "D-STORE:F1:checkout:item1 free opening",
+      "pass": true
+    },
+    {
+      "id": "D-STORE:F1:checkout:item1 service 1.2",
+      "pass": true
+    },
+    {
+      "id": "D-STORE:F1:checkout:item1 0.9m route to service",
+      "pass": true
+    },
+    {
+      "id": "D-STORE:F1:staff room bounds",
+      "pass": true
+    },
+    {
+      "id": "D-STORE:F1:staff turn 1.5x1.5",
+      "pass": true
+    },
+    {
+      "id": "D-STORE:F1:staff door opening",
+      "pass": true
+    },
+    {
+      "id": "D-STORE:F1:staff wall/door contact",
+      "pass": true
+    },
+    {
+      "id": "D-STORE:F1:staff swing envelope",
+      "pass": true
+    },
+    {
+      "id": "D-STORE:F1:staff items no overlap 0/1",
+      "pass": true
+    },
+    {
+      "id": "D-STORE:F1:staff:item0 bounds/height",
+      "pass": true
+    },
+    {
+      "id": "D-STORE:F1:staff:item0 free opening",
+      "pass": true
+    },
+    {
+      "id": "D-STORE:F1:staff:item0 service 1.2",
+      "pass": true
+    },
+    {
+      "id": "D-STORE:F1:staff:item0 0.9m route to service",
+      "pass": true
+    },
+    {
+      "id": "D-STORE:F1:staff:item1 bounds/height",
+      "pass": true
+    },
+    {
+      "id": "D-STORE:F1:staff:item1 free opening",
+      "pass": true
+    },
+    {
+      "id": "D-STORE:F1:staff:item1 service 1.2",
+      "pass": true
+    },
+    {
+      "id": "D-STORE:F1:staff:item1 0.9m route to service",
+      "pass": true
+    },
+    {
+      "id": "D-WORK bounds",
+      "pass": true
+    },
+    {
+      "id": "D-WORK:F1 floor datum",
+      "pass": true
+    },
+    {
+      "id": "D-WORK:F1 hall bounds",
+      "pass": true
+    },
+    {
+      "id": "D-WORK:F1 width 2.4",
+      "pass": true
+    },
+    {
+      "id": "D-WORK:F1:workshop: nonoverlap materials",
+      "pass": true
+    },
+    {
+      "id": "D-WORK:F1:workshop: nonoverlap office",
+      "pass": true
+    },
+    {
+      "id": "D-WORK:F1:workshop: nonoverlap staff",
+      "pass": true
+    },
+    {
+      "id": "D-WORK:F1:materials: nonoverlap office",
+      "pass": true
+    },
+    {
+      "id": "D-WORK:F1:materials: nonoverlap staff",
+      "pass": true
+    },
+    {
+      "id": "D-WORK:F1:office: nonoverlap staff",
+      "pass": true
+    },
+    {
+      "id": "D-WORK:F1 primary matches W130",
+      "pass": true
+    },
+    {
+      "id": "D-WORK:F1 exit width",
+      "pass": true
+    },
+    {
+      "id": "D-WORK:F1:workshop room bounds",
+      "pass": true
+    },
+    {
+      "id": "D-WORK:F1:workshop turn 1.5x1.5",
+      "pass": true
+    },
+    {
+      "id": "D-WORK:F1:workshop door opening",
+      "pass": true
+    },
+    {
+      "id": "D-WORK:F1:workshop wall/door contact",
+      "pass": true
+    },
+    {
+      "id": "D-WORK:F1:workshop swing envelope",
+      "pass": true
+    },
+    {
+      "id": "D-WORK:F1:workshop items no overlap 0/1",
+      "pass": true
+    },
+    {
+      "id": "D-WORK:F1:workshop:item0 bounds/height",
+      "pass": true
+    },
+    {
+      "id": "D-WORK:F1:workshop:item0 free opening",
+      "pass": true
+    },
+    {
+      "id": "D-WORK:F1:workshop:item0 service 1.2",
+      "pass": true
+    },
+    {
+      "id": "D-WORK:F1:workshop:item0 0.9m route to service",
+      "pass": true
+    },
+    {
+      "id": "D-WORK:F1:workshop:item1 bounds/height",
+      "pass": true
+    },
+    {
+      "id": "D-WORK:F1:workshop:item1 free opening",
+      "pass": true
+    },
+    {
+      "id": "D-WORK:F1:workshop:item1 service 1.2",
+      "pass": true
+    },
+    {
+      "id": "D-WORK:F1:workshop:item1 0.9m route to service",
+      "pass": true
+    },
+    {
+      "id": "D-WORK:F1:materials room bounds",
+      "pass": true
+    },
+    {
+      "id": "D-WORK:F1:materials turn 1.5x1.5",
+      "pass": true
+    },
+    {
+      "id": "D-WORK:F1:materials door opening",
+      "pass": true
+    },
+    {
+      "id": "D-WORK:F1:materials wall/door contact",
+      "pass": true
+    },
+    {
+      "id": "D-WORK:F1:materials swing envelope",
+      "pass": true
+    },
+    {
+      "id": "D-WORK:F1:materials items no overlap 0/1",
+      "pass": true
+    },
+    {
+      "id": "D-WORK:F1:materials:item0 bounds/height",
+      "pass": true
+    },
+    {
+      "id": "D-WORK:F1:materials:item0 free opening",
+      "pass": true
+    },
+    {
+      "id": "D-WORK:F1:materials:item0 service 1.2",
+      "pass": true
+    },
+    {
+      "id": "D-WORK:F1:materials:item0 0.9m route to service",
+      "pass": true
+    },
+    {
+      "id": "D-WORK:F1:materials:item1 bounds/height",
+      "pass": true
+    },
+    {
+      "id": "D-WORK:F1:materials:item1 free opening",
+      "pass": true
+    },
+    {
+      "id": "D-WORK:F1:materials:item1 service 1.2",
+      "pass": true
+    },
+    {
+      "id": "D-WORK:F1:materials:item1 0.9m route to service",
+      "pass": true
+    },
+    {
+      "id": "D-WORK:F1:office room bounds",
+      "pass": true
+    },
+    {
+      "id": "D-WORK:F1:office turn 1.5x1.5",
+      "pass": true
+    },
+    {
+      "id": "D-WORK:F1:office door opening",
+      "pass": true
+    },
+    {
+      "id": "D-WORK:F1:office wall/door contact",
+      "pass": true
+    },
+    {
+      "id": "D-WORK:F1:office swing envelope",
+      "pass": true
+    },
+    {
+      "id": "D-WORK:F1:office items no overlap 0/1",
+      "pass": true
+    },
+    {
+      "id": "D-WORK:F1:office:item0 bounds/height",
+      "pass": true
+    },
+    {
+      "id": "D-WORK:F1:office:item0 free opening",
+      "pass": true
+    },
+    {
+      "id": "D-WORK:F1:office:item0 service 1.2",
+      "pass": true
+    },
+    {
+      "id": "D-WORK:F1:office:item0 0.9m route to service",
+      "pass": true
+    },
+    {
+      "id": "D-WORK:F1:office:item1 bounds/height",
+      "pass": true
+    },
+    {
+      "id": "D-WORK:F1:office:item1 free opening",
+      "pass": true
+    },
+    {
+      "id": "D-WORK:F1:office:item1 service 1.2",
+      "pass": true
+    },
+    {
+      "id": "D-WORK:F1:office:item1 0.9m route to service",
+      "pass": true
+    },
+    {
+      "id": "D-WORK:F1:staff room bounds",
+      "pass": true
+    },
+    {
+      "id": "D-WORK:F1:staff turn 1.5x1.5",
+      "pass": true
+    },
+    {
+      "id": "D-WORK:F1:staff door opening",
+      "pass": true
+    },
+    {
+      "id": "D-WORK:F1:staff wall/door contact",
+      "pass": true
+    },
+    {
+      "id": "D-WORK:F1:staff swing envelope",
+      "pass": true
+    },
+    {
+      "id": "D-WORK:F1:staff items no overlap 0/1",
+      "pass": true
+    },
+    {
+      "id": "D-WORK:F1:staff:item0 bounds/height",
+      "pass": true
+    },
+    {
+      "id": "D-WORK:F1:staff:item0 free opening",
+      "pass": true
+    },
+    {
+      "id": "D-WORK:F1:staff:item0 service 1.2",
+      "pass": true
+    },
+    {
+      "id": "D-WORK:F1:staff:item0 0.9m route to service",
+      "pass": true
+    },
+    {
+      "id": "D-WORK:F1:staff:item1 bounds/height",
+      "pass": true
+    },
+    {
+      "id": "D-WORK:F1:staff:item1 free opening",
+      "pass": true
+    },
+    {
+      "id": "D-WORK:F1:staff:item1 service 1.2",
+      "pass": true
+    },
+    {
+      "id": "D-WORK:F1:staff:item1 0.9m route to service",
+      "pass": true
+    },
+    {
+      "id": "D-SCHOOL bounds",
+      "pass": true
+    },
+    {
+      "id": "D-SCHOOL:F1 floor datum",
+      "pass": true
+    },
+    {
+      "id": "D-SCHOOL:F1 hall bounds",
+      "pass": true
+    },
+    {
+      "id": "D-SCHOOL:F1 width 2.4",
+      "pass": true
+    },
+    {
+      "id": "D-SCHOOL:F1:classroom_A: nonoverlap classroom_B",
+      "pass": true
+    },
+    {
+      "id": "D-SCHOOL:F1:classroom_A: nonoverlap hall",
+      "pass": true
+    },
+    {
+      "id": "D-SCHOOL:F1:classroom_A: nonoverlap toilets",
+      "pass": true
+    },
+    {
+      "id": "D-SCHOOL:F1:classroom_A: nonoverlap core",
+      "pass": true
+    },
+    {
+      "id": "D-SCHOOL:F1:classroom_B: nonoverlap hall",
+      "pass": true
+    },
+    {
+      "id": "D-SCHOOL:F1:classroom_B: nonoverlap toilets",
+      "pass": true
+    },
+    {
+      "id": "D-SCHOOL:F1:classroom_B: nonoverlap core",
+      "pass": true
+    },
+    {
+      "id": "D-SCHOOL:F1:hall: nonoverlap toilets",
+      "pass": true
+    },
+    {
+      "id": "D-SCHOOL:F1:hall: nonoverlap core",
+      "pass": true
+    },
+    {
+      "id": "D-SCHOOL:F1:toilets: nonoverlap core",
+      "pass": true
+    },
+    {
+      "id": "D-SCHOOL:F1 primary matches W130",
+      "pass": true
+    },
+    {
+      "id": "D-SCHOOL:F1 exit width",
+      "pass": true
+    },
+    {
+      "id": "D-SCHOOL:F1:classroom_A room bounds",
+      "pass": true
+    },
+    {
+      "id": "D-SCHOOL:F1:classroom_A turn 1.5x1.5",
+      "pass": true
+    },
+    {
+      "id": "D-SCHOOL:F1:classroom_A door opening",
+      "pass": true
+    },
+    {
+      "id": "D-SCHOOL:F1:classroom_A wall/door contact",
+      "pass": true
+    },
+    {
+      "id": "D-SCHOOL:F1:classroom_A swing envelope",
+      "pass": true
+    },
+    {
+      "id": "D-SCHOOL:F1:classroom_A items no overlap 0/1",
+      "pass": true
+    },
+    {
+      "id": "D-SCHOOL:F1:classroom_A items no overlap 0/2",
+      "pass": true
+    },
+    {
+      "id": "D-SCHOOL:F1:classroom_A items no overlap 1/2",
+      "pass": true
+    },
+    {
+      "id": "D-SCHOOL:F1:classroom_A:item0 bounds/height",
+      "pass": true
+    },
+    {
+      "id": "D-SCHOOL:F1:classroom_A:item0 free opening",
+      "pass": true
+    },
+    {
+      "id": "D-SCHOOL:F1:classroom_A:item0 service 1.2",
+      "pass": true
+    },
+    {
+      "id": "D-SCHOOL:F1:classroom_A:item0 0.9m route to service",
+      "pass": true
+    },
+    {
+      "id": "D-SCHOOL:F1:classroom_A:item1 bounds/height",
+      "pass": true
+    },
+    {
+      "id": "D-SCHOOL:F1:classroom_A:item1 free opening",
+      "pass": true
+    },
+    {
+      "id": "D-SCHOOL:F1:classroom_A:item1 service 1.2",
+      "pass": true
+    },
+    {
+      "id": "D-SCHOOL:F1:classroom_A:item1 0.9m route to service",
+      "pass": true
+    },
+    {
+      "id": "D-SCHOOL:F1:classroom_A:item2 bounds/height",
+      "pass": true
+    },
+    {
+      "id": "D-SCHOOL:F1:classroom_A:item2 free opening",
+      "pass": true
+    },
+    {
+      "id": "D-SCHOOL:F1:classroom_A:item2 service 1.2",
+      "pass": true
+    },
+    {
+      "id": "D-SCHOOL:F1:classroom_A:item2 0.9m route to service",
+      "pass": true
+    },
+    {
+      "id": "D-SCHOOL:F1:classroom_B room bounds",
+      "pass": true
+    },
+    {
+      "id": "D-SCHOOL:F1:classroom_B turn 1.5x1.5",
+      "pass": true
+    },
+    {
+      "id": "D-SCHOOL:F1:classroom_B door opening",
+      "pass": true
+    },
+    {
+      "id": "D-SCHOOL:F1:classroom_B wall/door contact",
+      "pass": true
+    },
+    {
+      "id": "D-SCHOOL:F1:classroom_B swing envelope",
+      "pass": true
+    },
+    {
+      "id": "D-SCHOOL:F1:classroom_B items no overlap 0/1",
+      "pass": true
+    },
+    {
+      "id": "D-SCHOOL:F1:classroom_B items no overlap 0/2",
+      "pass": true
+    },
+    {
+      "id": "D-SCHOOL:F1:classroom_B items no overlap 1/2",
+      "pass": true
+    },
+    {
+      "id": "D-SCHOOL:F1:classroom_B:item0 bounds/height",
+      "pass": true
+    },
+    {
+      "id": "D-SCHOOL:F1:classroom_B:item0 free opening",
+      "pass": true
+    },
+    {
+      "id": "D-SCHOOL:F1:classroom_B:item0 service 1.2",
+      "pass": true
+    },
+    {
+      "id": "D-SCHOOL:F1:classroom_B:item0 0.9m route to service",
+      "pass": true
+    },
+    {
+      "id": "D-SCHOOL:F1:classroom_B:item1 bounds/height",
+      "pass": true
+    },
+    {
+      "id": "D-SCHOOL:F1:classroom_B:item1 free opening",
+      "pass": true
+    },
+    {
+      "id": "D-SCHOOL:F1:classroom_B:item1 service 1.2",
+      "pass": true
+    },
+    {
+      "id": "D-SCHOOL:F1:classroom_B:item1 0.9m route to service",
+      "pass": true
+    },
+    {
+      "id": "D-SCHOOL:F1:classroom_B:item2 bounds/height",
+      "pass": true
+    },
+    {
+      "id": "D-SCHOOL:F1:classroom_B:item2 free opening",
+      "pass": true
+    },
+    {
+      "id": "D-SCHOOL:F1:classroom_B:item2 service 1.2",
+      "pass": true
+    },
+    {
+      "id": "D-SCHOOL:F1:classroom_B:item2 0.9m route to service",
+      "pass": true
+    },
+    {
+      "id": "D-SCHOOL:F1:hall room bounds",
+      "pass": true
+    },
+    {
+      "id": "D-SCHOOL:F1:hall turn 1.5x1.5",
+      "pass": true
+    },
+    {
+      "id": "D-SCHOOL:F1:hall door opening",
+      "pass": true
+    },
+    {
+      "id": "D-SCHOOL:F1:hall wall/door contact",
+      "pass": true
+    },
+    {
+      "id": "D-SCHOOL:F1:hall swing envelope",
+      "pass": true
+    },
+    {
+      "id": "D-SCHOOL:F1:hall items no overlap 0/1",
+      "pass": true
+    },
+    {
+      "id": "D-SCHOOL:F1:hall:item0 bounds/height",
+      "pass": true
+    },
+    {
+      "id": "D-SCHOOL:F1:hall:item0 free opening",
+      "pass": true
+    },
+    {
+      "id": "D-SCHOOL:F1:hall:item0 service 1.2",
+      "pass": true
+    },
+    {
+      "id": "D-SCHOOL:F1:hall:item0 0.9m route to service",
+      "pass": true
+    },
+    {
+      "id": "D-SCHOOL:F1:hall:item1 bounds/height",
+      "pass": true
+    },
+    {
+      "id": "D-SCHOOL:F1:hall:item1 free opening",
+      "pass": true
+    },
+    {
+      "id": "D-SCHOOL:F1:hall:item1 service 1.2",
+      "pass": true
+    },
+    {
+      "id": "D-SCHOOL:F1:hall:item1 0.9m route to service",
+      "pass": true
+    },
+    {
+      "id": "D-SCHOOL:F1:toilets room bounds",
+      "pass": true
+    },
+    {
+      "id": "D-SCHOOL:F1:toilets turn 1.5x1.5",
+      "pass": true
+    },
+    {
+      "id": "D-SCHOOL:F1:toilets door opening",
+      "pass": true
+    },
+    {
+      "id": "D-SCHOOL:F1:toilets wall/door contact",
+      "pass": true
+    },
+    {
+      "id": "D-SCHOOL:F1:toilets swing envelope",
+      "pass": true
+    },
+    {
+      "id": "D-SCHOOL:F1:toilets items no overlap 0/1",
+      "pass": true
+    },
+    {
+      "id": "D-SCHOOL:F1:toilets:item0 bounds/height",
+      "pass": true
+    },
+    {
+      "id": "D-SCHOOL:F1:toilets:item0 free opening",
+      "pass": true
+    },
+    {
+      "id": "D-SCHOOL:F1:toilets:item0 service 1.2",
+      "pass": true
+    },
+    {
+      "id": "D-SCHOOL:F1:toilets:item0 0.9m route to service",
+      "pass": true
+    },
+    {
+      "id": "D-SCHOOL:F1:toilets:item1 bounds/height",
+      "pass": true
+    },
+    {
+      "id": "D-SCHOOL:F1:toilets:item1 free opening",
+      "pass": true
+    },
+    {
+      "id": "D-SCHOOL:F1:toilets:item1 service 1.2",
+      "pass": true
+    },
+    {
+      "id": "D-SCHOOL:F1:toilets:item1 0.9m route to service",
+      "pass": true
+    },
+    {
+      "id": "D-SCHOOL:F1:core room bounds",
+      "pass": true
+    },
+    {
+      "id": "D-SCHOOL:F1:core turn 1.5x1.5",
+      "pass": true
+    },
+    {
+      "id": "D-SCHOOL:F1:core door opening",
+      "pass": true
+    },
+    {
+      "id": "D-SCHOOL:F1:core wall/door contact",
+      "pass": true
+    },
+    {
+      "id": "D-SCHOOL:F1:core swing envelope",
+      "pass": true
+    },
+    {
+      "id": "D-SCHOOL:F1:core core reserves fit",
+      "pass": true
+    },
+    {
+      "id": "D-SCHOOL:F1:core stair dimensional arithmetic",
+      "pass": true
+    },
+    {
+      "id": "D-SCHOOL:F2 floor datum",
+      "pass": true
+    },
+    {
+      "id": "D-SCHOOL:F2 hall bounds",
+      "pass": true
+    },
+    {
+      "id": "D-SCHOOL:F2 width 2.4",
+      "pass": true
+    },
+    {
+      "id": "D-SCHOOL:F2:study_A: nonoverlap study_B",
+      "pass": true
+    },
+    {
+      "id": "D-SCHOOL:F2:study_A: nonoverlap library",
+      "pass": true
+    },
+    {
+      "id": "D-SCHOOL:F2:study_A: nonoverlap staff",
+      "pass": true
+    },
+    {
+      "id": "D-SCHOOL:F2:study_A: nonoverlap core",
+      "pass": true
+    },
+    {
+      "id": "D-SCHOOL:F2:study_B: nonoverlap library",
+      "pass": true
+    },
+    {
+      "id": "D-SCHOOL:F2:study_B: nonoverlap staff",
+      "pass": true
+    },
+    {
+      "id": "D-SCHOOL:F2:study_B: nonoverlap core",
+      "pass": true
+    },
+    {
+      "id": "D-SCHOOL:F2:library: nonoverlap staff",
+      "pass": true
+    },
+    {
+      "id": "D-SCHOOL:F2:library: nonoverlap core",
+      "pass": true
+    },
+    {
+      "id": "D-SCHOOL:F2:staff: nonoverlap core",
+      "pass": true
+    },
+    {
+      "id": "D-SCHOOL:F2:study_A room bounds",
+      "pass": true
+    },
+    {
+      "id": "D-SCHOOL:F2:study_A turn 1.5x1.5",
+      "pass": true
+    },
+    {
+      "id": "D-SCHOOL:F2:study_A door opening",
+      "pass": true
+    },
+    {
+      "id": "D-SCHOOL:F2:study_A wall/door contact",
+      "pass": true
+    },
+    {
+      "id": "D-SCHOOL:F2:study_A swing envelope",
+      "pass": true
+    },
+    {
+      "id": "D-SCHOOL:F2:study_A items no overlap 0/1",
+      "pass": true
+    },
+    {
+      "id": "D-SCHOOL:F2:study_A:item0 bounds/height",
+      "pass": true
+    },
+    {
+      "id": "D-SCHOOL:F2:study_A:item0 free opening",
+      "pass": true
+    },
+    {
+      "id": "D-SCHOOL:F2:study_A:item0 service 1.2",
+      "pass": true
+    },
+    {
+      "id": "D-SCHOOL:F2:study_A:item0 0.9m route to service",
+      "pass": true
+    },
+    {
+      "id": "D-SCHOOL:F2:study_A:item1 bounds/height",
+      "pass": true
+    },
+    {
+      "id": "D-SCHOOL:F2:study_A:item1 free opening",
+      "pass": true
+    },
+    {
+      "id": "D-SCHOOL:F2:study_A:item1 service 1.2",
+      "pass": true
+    },
+    {
+      "id": "D-SCHOOL:F2:study_A:item1 0.9m route to service",
+      "pass": true
+    },
+    {
+      "id": "D-SCHOOL:F2:study_B room bounds",
+      "pass": true
+    },
+    {
+      "id": "D-SCHOOL:F2:study_B turn 1.5x1.5",
+      "pass": true
+    },
+    {
+      "id": "D-SCHOOL:F2:study_B door opening",
+      "pass": true
+    },
+    {
+      "id": "D-SCHOOL:F2:study_B wall/door contact",
+      "pass": true
+    },
+    {
+      "id": "D-SCHOOL:F2:study_B swing envelope",
+      "pass": true
+    },
+    {
+      "id": "D-SCHOOL:F2:study_B items no overlap 0/1",
+      "pass": true
+    },
+    {
+      "id": "D-SCHOOL:F2:study_B:item0 bounds/height",
+      "pass": true
+    },
+    {
+      "id": "D-SCHOOL:F2:study_B:item0 free opening",
+      "pass": true
+    },
+    {
+      "id": "D-SCHOOL:F2:study_B:item0 service 1.2",
+      "pass": true
+    },
+    {
+      "id": "D-SCHOOL:F2:study_B:item0 0.9m route to service",
+      "pass": true
+    },
+    {
+      "id": "D-SCHOOL:F2:study_B:item1 bounds/height",
+      "pass": true
+    },
+    {
+      "id": "D-SCHOOL:F2:study_B:item1 free opening",
+      "pass": true
+    },
+    {
+      "id": "D-SCHOOL:F2:study_B:item1 service 1.2",
+      "pass": true
+    },
+    {
+      "id": "D-SCHOOL:F2:study_B:item1 0.9m route to service",
+      "pass": true
+    },
+    {
+      "id": "D-SCHOOL:F2:library room bounds",
+      "pass": true
+    },
+    {
+      "id": "D-SCHOOL:F2:library turn 1.5x1.5",
+      "pass": true
+    },
+    {
+      "id": "D-SCHOOL:F2:library door opening",
+      "pass": true
+    },
+    {
+      "id": "D-SCHOOL:F2:library wall/door contact",
+      "pass": true
+    },
+    {
+      "id": "D-SCHOOL:F2:library swing envelope",
+      "pass": true
+    },
+    {
+      "id": "D-SCHOOL:F2:library items no overlap 0/1",
+      "pass": true
+    },
+    {
+      "id": "D-SCHOOL:F2:library items no overlap 0/2",
+      "pass": true
+    },
+    {
+      "id": "D-SCHOOL:F2:library items no overlap 1/2",
+      "pass": true
+    },
+    {
+      "id": "D-SCHOOL:F2:library:item0 bounds/height",
+      "pass": true
+    },
+    {
+      "id": "D-SCHOOL:F2:library:item0 free opening",
+      "pass": true
+    },
+    {
+      "id": "D-SCHOOL:F2:library:item0 service 1.2",
+      "pass": true
+    },
+    {
+      "id": "D-SCHOOL:F2:library:item0 0.9m route to service",
+      "pass": true
+    },
+    {
+      "id": "D-SCHOOL:F2:library:item1 bounds/height",
+      "pass": true
+    },
+    {
+      "id": "D-SCHOOL:F2:library:item1 free opening",
+      "pass": true
+    },
+    {
+      "id": "D-SCHOOL:F2:library:item1 service 1.2",
+      "pass": true
+    },
+    {
+      "id": "D-SCHOOL:F2:library:item1 0.9m route to service",
+      "pass": true
+    },
+    {
+      "id": "D-SCHOOL:F2:library:item2 bounds/height",
+      "pass": true
+    },
+    {
+      "id": "D-SCHOOL:F2:library:item2 free opening",
+      "pass": true
+    },
+    {
+      "id": "D-SCHOOL:F2:library:item2 service 1.2",
+      "pass": true
+    },
+    {
+      "id": "D-SCHOOL:F2:library:item2 0.9m route to service",
+      "pass": true
+    },
+    {
+      "id": "D-SCHOOL:F2:staff room bounds",
+      "pass": true
+    },
+    {
+      "id": "D-SCHOOL:F2:staff turn 1.5x1.5",
+      "pass": true
+    },
+    {
+      "id": "D-SCHOOL:F2:staff door opening",
+      "pass": true
+    },
+    {
+      "id": "D-SCHOOL:F2:staff wall/door contact",
+      "pass": true
+    },
+    {
+      "id": "D-SCHOOL:F2:staff swing envelope",
+      "pass": true
+    },
+    {
+      "id": "D-SCHOOL:F2:staff items no overlap 0/1",
+      "pass": true
+    },
+    {
+      "id": "D-SCHOOL:F2:staff:item0 bounds/height",
+      "pass": true
+    },
+    {
+      "id": "D-SCHOOL:F2:staff:item0 free opening",
+      "pass": true
+    },
+    {
+      "id": "D-SCHOOL:F2:staff:item0 service 1.2",
+      "pass": true
+    },
+    {
+      "id": "D-SCHOOL:F2:staff:item0 0.9m route to service",
+      "pass": true
+    },
+    {
+      "id": "D-SCHOOL:F2:staff:item1 bounds/height",
+      "pass": true
+    },
+    {
+      "id": "D-SCHOOL:F2:staff:item1 free opening",
+      "pass": true
+    },
+    {
+      "id": "D-SCHOOL:F2:staff:item1 service 1.2",
+      "pass": true
+    },
+    {
+      "id": "D-SCHOOL:F2:staff:item1 0.9m route to service",
+      "pass": true
+    },
+    {
+      "id": "D-SCHOOL:F2:core room bounds",
+      "pass": true
+    },
+    {
+      "id": "D-SCHOOL:F2:core turn 1.5x1.5",
+      "pass": true
+    },
+    {
+      "id": "D-SCHOOL:F2:core door opening",
+      "pass": true
+    },
+    {
+      "id": "D-SCHOOL:F2:core wall/door contact",
+      "pass": true
+    },
+    {
+      "id": "D-SCHOOL:F2:core swing envelope",
+      "pass": true
+    },
+    {
+      "id": "D-SCHOOL:F2:core core reserves fit",
+      "pass": true
+    },
+    {
+      "id": "D-SCHOOL:F2:core stair dimensional arithmetic",
+      "pass": true
+    },
+    {
+      "id": "D-SCHOOL aligned vertical shafts",
+      "pass": true
+    },
+    {
+      "id": "D-CLINIC bounds",
+      "pass": true
+    },
+    {
+      "id": "D-CLINIC:F1 floor datum",
+      "pass": true
+    },
+    {
+      "id": "D-CLINIC:F1 hall bounds",
+      "pass": true
+    },
+    {
+      "id": "D-CLINIC:F1 width 2.4",
+      "pass": true
+    },
+    {
+      "id": "D-CLINIC:F1:exam: nonoverlap treatment",
+      "pass": true
+    },
+    {
+      "id": "D-CLINIC:F1:exam: nonoverlap waiting",
+      "pass": true
+    },
+    {
+      "id": "D-CLINIC:F1:exam: nonoverlap staff",
+      "pass": true
+    },
+    {
+      "id": "D-CLINIC:F1:treatment: nonoverlap waiting",
+      "pass": true
+    },
+    {
+      "id": "D-CLINIC:F1:treatment: nonoverlap staff",
+      "pass": true
+    },
+    {
+      "id": "D-CLINIC:F1:waiting: nonoverlap staff",
+      "pass": true
+    },
+    {
+      "id": "D-CLINIC:F1 primary matches W130",
+      "pass": true
+    },
+    {
+      "id": "D-CLINIC:F1 exit width",
+      "pass": true
+    },
+    {
+      "id": "D-CLINIC:F1:exam room bounds",
+      "pass": true
+    },
+    {
+      "id": "D-CLINIC:F1:exam turn 1.5x1.5",
+      "pass": true
+    },
+    {
+      "id": "D-CLINIC:F1:exam door opening",
+      "pass": true
+    },
+    {
+      "id": "D-CLINIC:F1:exam wall/door contact",
+      "pass": true
+    },
+    {
+      "id": "D-CLINIC:F1:exam swing envelope",
+      "pass": true
+    },
+    {
+      "id": "D-CLINIC:F1:exam items no overlap 0/1",
+      "pass": true
+    },
+    {
+      "id": "D-CLINIC:F1:exam:item0 bounds/height",
+      "pass": true
+    },
+    {
+      "id": "D-CLINIC:F1:exam:item0 free opening",
+      "pass": true
+    },
+    {
+      "id": "D-CLINIC:F1:exam:item0 service 1.2",
+      "pass": true
+    },
+    {
+      "id": "D-CLINIC:F1:exam:item0 0.9m route to service",
+      "pass": true
+    },
+    {
+      "id": "D-CLINIC:F1:exam:item1 bounds/height",
+      "pass": true
+    },
+    {
+      "id": "D-CLINIC:F1:exam:item1 free opening",
+      "pass": true
+    },
+    {
+      "id": "D-CLINIC:F1:exam:item1 service 1.2",
+      "pass": true
+    },
+    {
+      "id": "D-CLINIC:F1:exam:item1 0.9m route to service",
+      "pass": true
+    },
+    {
+      "id": "D-CLINIC:F1:treatment room bounds",
+      "pass": true
+    },
+    {
+      "id": "D-CLINIC:F1:treatment turn 1.5x1.5",
+      "pass": true
+    },
+    {
+      "id": "D-CLINIC:F1:treatment door opening",
+      "pass": true
+    },
+    {
+      "id": "D-CLINIC:F1:treatment wall/door contact",
+      "pass": true
+    },
+    {
+      "id": "D-CLINIC:F1:treatment swing envelope",
+      "pass": true
+    },
+    {
+      "id": "D-CLINIC:F1:treatment items no overlap 0/1",
+      "pass": true
+    },
+    {
+      "id": "D-CLINIC:F1:treatment:item0 bounds/height",
+      "pass": true
+    },
+    {
+      "id": "D-CLINIC:F1:treatment:item0 free opening",
+      "pass": true
+    },
+    {
+      "id": "D-CLINIC:F1:treatment:item0 service 1.2",
+      "pass": true
+    },
+    {
+      "id": "D-CLINIC:F1:treatment:item0 0.9m route to service",
+      "pass": true
+    },
+    {
+      "id": "D-CLINIC:F1:treatment:item1 bounds/height",
+      "pass": true
+    },
+    {
+      "id": "D-CLINIC:F1:treatment:item1 free opening",
+      "pass": true
+    },
+    {
+      "id": "D-CLINIC:F1:treatment:item1 service 1.2",
+      "pass": true
+    },
+    {
+      "id": "D-CLINIC:F1:treatment:item1 0.9m route to service",
+      "pass": true
+    },
+    {
+      "id": "D-CLINIC:F1:waiting room bounds",
+      "pass": true
+    },
+    {
+      "id": "D-CLINIC:F1:waiting turn 1.5x1.5",
+      "pass": true
+    },
+    {
+      "id": "D-CLINIC:F1:waiting door opening",
+      "pass": true
+    },
+    {
+      "id": "D-CLINIC:F1:waiting wall/door contact",
+      "pass": true
+    },
+    {
+      "id": "D-CLINIC:F1:waiting swing envelope",
+      "pass": true
+    },
+    {
+      "id": "D-CLINIC:F1:waiting items no overlap 0/1",
+      "pass": true
+    },
+    {
+      "id": "D-CLINIC:F1:waiting:item0 bounds/height",
+      "pass": true
+    },
+    {
+      "id": "D-CLINIC:F1:waiting:item0 free opening",
+      "pass": true
+    },
+    {
+      "id": "D-CLINIC:F1:waiting:item0 service 1.2",
+      "pass": true
+    },
+    {
+      "id": "D-CLINIC:F1:waiting:item0 0.9m route to service",
+      "pass": true
+    },
+    {
+      "id": "D-CLINIC:F1:waiting:item1 bounds/height",
+      "pass": true
+    },
+    {
+      "id": "D-CLINIC:F1:waiting:item1 free opening",
+      "pass": true
+    },
+    {
+      "id": "D-CLINIC:F1:waiting:item1 service 1.2",
+      "pass": true
+    },
+    {
+      "id": "D-CLINIC:F1:waiting:item1 0.9m route to service",
+      "pass": true
+    },
+    {
+      "id": "D-CLINIC:F1:staff room bounds",
+      "pass": true
+    },
+    {
+      "id": "D-CLINIC:F1:staff turn 1.5x1.5",
+      "pass": true
+    },
+    {
+      "id": "D-CLINIC:F1:staff door opening",
+      "pass": true
+    },
+    {
+      "id": "D-CLINIC:F1:staff wall/door contact",
+      "pass": true
+    },
+    {
+      "id": "D-CLINIC:F1:staff swing envelope",
+      "pass": true
+    },
+    {
+      "id": "D-CLINIC:F1:staff items no overlap 0/1",
+      "pass": true
+    },
+    {
+      "id": "D-CLINIC:F1:staff:item0 bounds/height",
+      "pass": true
+    },
+    {
+      "id": "D-CLINIC:F1:staff:item0 free opening",
+      "pass": true
+    },
+    {
+      "id": "D-CLINIC:F1:staff:item0 service 1.2",
+      "pass": true
+    },
+    {
+      "id": "D-CLINIC:F1:staff:item0 0.9m route to service",
+      "pass": true
+    },
+    {
+      "id": "D-CLINIC:F1:staff:item1 bounds/height",
+      "pass": true
+    },
+    {
+      "id": "D-CLINIC:F1:staff:item1 free opening",
+      "pass": true
+    },
+    {
+      "id": "D-CLINIC:F1:staff:item1 service 1.2",
+      "pass": true
+    },
+    {
+      "id": "D-CLINIC:F1:staff:item1 0.9m route to service",
+      "pass": true
+    },
+    {
+      "id": "D-SERVICE bounds",
+      "pass": true
+    },
+    {
+      "id": "D-SERVICE:F1 floor datum",
+      "pass": true
+    },
+    {
+      "id": "D-SERVICE:F1 hall bounds",
+      "pass": true
+    },
+    {
+      "id": "D-SERVICE:F1 width 2.4",
+      "pass": true
+    },
+    {
+      "id": "D-SERVICE:F1:desk: nonoverlap office",
+      "pass": true
+    },
+    {
+      "id": "D-SERVICE:F1:desk: nonoverlap waiting",
+      "pass": true
+    },
+    {
+      "id": "D-SERVICE:F1:desk: nonoverlap staff",
+      "pass": true
+    },
+    {
+      "id": "D-SERVICE:F1:office: nonoverlap waiting",
+      "pass": true
+    },
+    {
+      "id": "D-SERVICE:F1:office: nonoverlap staff",
+      "pass": true
+    },
+    {
+      "id": "D-SERVICE:F1:waiting: nonoverlap staff",
+      "pass": true
+    },
+    {
+      "id": "D-SERVICE:F1 primary matches W130",
+      "pass": true
+    },
+    {
+      "id": "D-SERVICE:F1 exit width",
+      "pass": true
+    },
+    {
+      "id": "D-SERVICE:F1:desk room bounds",
+      "pass": true
+    },
+    {
+      "id": "D-SERVICE:F1:desk turn 1.5x1.5",
+      "pass": true
+    },
+    {
+      "id": "D-SERVICE:F1:desk door opening",
+      "pass": true
+    },
+    {
+      "id": "D-SERVICE:F1:desk wall/door contact",
+      "pass": true
+    },
+    {
+      "id": "D-SERVICE:F1:desk swing envelope",
+      "pass": true
+    },
+    {
+      "id": "D-SERVICE:F1:desk items no overlap 0/1",
+      "pass": true
+    },
+    {
+      "id": "D-SERVICE:F1:desk:item0 bounds/height",
+      "pass": true
+    },
+    {
+      "id": "D-SERVICE:F1:desk:item0 free opening",
+      "pass": true
+    },
+    {
+      "id": "D-SERVICE:F1:desk:item0 service 1.2",
+      "pass": true
+    },
+    {
+      "id": "D-SERVICE:F1:desk:item0 0.9m route to service",
+      "pass": true
+    },
+    {
+      "id": "D-SERVICE:F1:desk:item1 bounds/height",
+      "pass": true
+    },
+    {
+      "id": "D-SERVICE:F1:desk:item1 free opening",
+      "pass": true
+    },
+    {
+      "id": "D-SERVICE:F1:desk:item1 service 1.2",
+      "pass": true
+    },
+    {
+      "id": "D-SERVICE:F1:desk:item1 0.9m route to service",
+      "pass": true
+    },
+    {
+      "id": "D-SERVICE:F1:office room bounds",
+      "pass": true
+    },
+    {
+      "id": "D-SERVICE:F1:office turn 1.5x1.5",
+      "pass": true
+    },
+    {
+      "id": "D-SERVICE:F1:office door opening",
+      "pass": true
+    },
+    {
+      "id": "D-SERVICE:F1:office wall/door contact",
+      "pass": true
+    },
+    {
+      "id": "D-SERVICE:F1:office swing envelope",
+      "pass": true
+    },
+    {
+      "id": "D-SERVICE:F1:office items no overlap 0/1",
+      "pass": true
+    },
+    {
+      "id": "D-SERVICE:F1:office:item0 bounds/height",
+      "pass": true
+    },
+    {
+      "id": "D-SERVICE:F1:office:item0 free opening",
+      "pass": true
+    },
+    {
+      "id": "D-SERVICE:F1:office:item0 service 1.2",
+      "pass": true
+    },
+    {
+      "id": "D-SERVICE:F1:office:item0 0.9m route to service",
+      "pass": true
+    },
+    {
+      "id": "D-SERVICE:F1:office:item1 bounds/height",
+      "pass": true
+    },
+    {
+      "id": "D-SERVICE:F1:office:item1 free opening",
+      "pass": true
+    },
+    {
+      "id": "D-SERVICE:F1:office:item1 service 1.2",
+      "pass": true
+    },
+    {
+      "id": "D-SERVICE:F1:office:item1 0.9m route to service",
+      "pass": true
+    },
+    {
+      "id": "D-SERVICE:F1:waiting room bounds",
+      "pass": true
+    },
+    {
+      "id": "D-SERVICE:F1:waiting turn 1.5x1.5",
+      "pass": true
+    },
+    {
+      "id": "D-SERVICE:F1:waiting door opening",
+      "pass": true
+    },
+    {
+      "id": "D-SERVICE:F1:waiting wall/door contact",
+      "pass": true
+    },
+    {
+      "id": "D-SERVICE:F1:waiting swing envelope",
+      "pass": true
+    },
+    {
+      "id": "D-SERVICE:F1:waiting items no overlap 0/1",
+      "pass": true
+    },
+    {
+      "id": "D-SERVICE:F1:waiting:item0 bounds/height",
+      "pass": true
+    },
+    {
+      "id": "D-SERVICE:F1:waiting:item0 free opening",
+      "pass": true
+    },
+    {
+      "id": "D-SERVICE:F1:waiting:item0 service 1.2",
+      "pass": true
+    },
+    {
+      "id": "D-SERVICE:F1:waiting:item0 0.9m route to service",
+      "pass": true
+    },
+    {
+      "id": "D-SERVICE:F1:waiting:item1 bounds/height",
+      "pass": true
+    },
+    {
+      "id": "D-SERVICE:F1:waiting:item1 free opening",
+      "pass": true
+    },
+    {
+      "id": "D-SERVICE:F1:waiting:item1 service 1.2",
+      "pass": true
+    },
+    {
+      "id": "D-SERVICE:F1:waiting:item1 0.9m route to service",
+      "pass": true
+    },
+    {
+      "id": "D-SERVICE:F1:staff room bounds",
+      "pass": true
+    },
+    {
+      "id": "D-SERVICE:F1:staff turn 1.5x1.5",
+      "pass": true
+    },
+    {
+      "id": "D-SERVICE:F1:staff door opening",
+      "pass": true
+    },
+    {
+      "id": "D-SERVICE:F1:staff wall/door contact",
+      "pass": true
+    },
+    {
+      "id": "D-SERVICE:F1:staff swing envelope",
+      "pass": true
+    },
+    {
+      "id": "D-SERVICE:F1:staff items no overlap 0/1",
+      "pass": true
+    },
+    {
+      "id": "D-SERVICE:F1:staff:item0 bounds/height",
+      "pass": true
+    },
+    {
+      "id": "D-SERVICE:F1:staff:item0 free opening",
+      "pass": true
+    },
+    {
+      "id": "D-SERVICE:F1:staff:item0 service 1.2",
+      "pass": true
+    },
+    {
+      "id": "D-SERVICE:F1:staff:item0 0.9m route to service",
+      "pass": true
+    },
+    {
+      "id": "D-SERVICE:F1:staff:item1 bounds/height",
+      "pass": true
+    },
+    {
+      "id": "D-SERVICE:F1:staff:item1 free opening",
+      "pass": true
+    },
+    {
+      "id": "D-SERVICE:F1:staff:item1 service 1.2",
+      "pass": true
+    },
+    {
+      "id": "D-SERVICE:F1:staff:item1 0.9m route to service",
+      "pass": true
+    },
+    {
+      "id": "D-SPORT bounds",
+      "pass": true
+    },
+    {
+      "id": "D-SPORT:F1 floor datum",
+      "pass": true
+    },
+    {
+      "id": "D-SPORT:F1 hall bounds",
+      "pass": true
+    },
+    {
+      "id": "D-SPORT:F1 width 2.4",
+      "pass": true
+    },
+    {
+      "id": "D-SPORT:F1 primary matches W130",
+      "pass": true
+    },
+    {
+      "id": "D-SPORT:F1 exit width",
+      "pass": true
+    },
+    {
+      "id": "D-SPORT:F1:movement room bounds",
+      "pass": true
+    },
+    {
+      "id": "D-SPORT:F1:movement turn 1.5x1.5",
+      "pass": true
+    },
+    {
+      "id": "D-SPORT:F1:movement door opening",
+      "pass": true
+    },
+    {
+      "id": "D-SPORT:F1:movement portal connector",
+      "pass": true
+    },
+    {
+      "id": "D-SPORT:F1:movement north access",
+      "pass": true
+    },
+    {
+      "id": "D-SPORT:F1:movement EX motion 24x14",
+      "pass": true
+    },
+    {
+      "id": "D-SPORT:F1:movement zone flat",
+      "pass": true
+    },
+    {
+      "id": "D-SPORT:F1:movement zone slope",
+      "pass": true
+    },
+    {
+      "id": "D-SPORT:F1:movement zone steps",
+      "pass": true
+    },
+    {
+      "id": "D-SPORT:F1:movement zone contact",
+      "pass": true
+    },
+    {
+      "id": "D-NATURE bounds",
+      "pass": true
+    },
+    {
+      "id": "D-NATURE pond bounds",
+      "pass": true
+    },
+    {
+      "id": "D-NATURE planting bounds",
+      "pass": true
+    },
+    {
+      "id": "D-NATURE garden continuous",
+      "pass": true
+    },
+    {
+      "id": "D-NATURE bench bounds",
+      "pass": true
+    },
+    {
+      "id": "compact home within parent",
+      "pass": true
+    },
+    {
+      "id": "compact corridor 1.5m",
+      "pass": true
+    },
+    {
+      "id": "compact entry connector",
+      "pass": true
+    },
+    {
+      "id": "compact room separation bedroom_1/bedroom_2",
+      "pass": true
+    },
+    {
+      "id": "compact room separation bedroom_1/living_kitchen",
+      "pass": true
+    },
+    {
+      "id": "compact room separation bedroom_1/bath",
+      "pass": true
+    },
+    {
+      "id": "compact room separation bedroom_2/living_kitchen",
+      "pass": true
+    },
+    {
+      "id": "compact room separation bedroom_2/bath",
+      "pass": true
+    },
+    {
+      "id": "compact room separation living_kitchen/bath",
+      "pass": true
+    },
+    {
+      "id": "compact bedroom_1 room bounds",
+      "pass": true
+    },
+    {
+      "id": "compact bedroom_1 door turn",
+      "pass": true
+    },
+    {
+      "id": "compact bedroom_1 item0 bounds",
+      "pass": true
+    },
+    {
+      "id": "compact bedroom_1 item0 service",
+      "pass": true
+    },
+    {
+      "id": "compact bedroom_1 item1 bounds",
+      "pass": true
+    },
+    {
+      "id": "compact bedroom_1 item1 service",
+      "pass": true
+    },
+    {
+      "id": "compact bedroom_1 furniture separation",
+      "pass": true
+    },
+    {
+      "id": "compact bedroom_2 room bounds",
+      "pass": true
+    },
+    {
+      "id": "compact bedroom_2 door turn",
+      "pass": true
+    },
+    {
+      "id": "compact bedroom_2 item0 bounds",
+      "pass": true
+    },
+    {
+      "id": "compact bedroom_2 item0 service",
+      "pass": true
+    },
+    {
+      "id": "compact bedroom_2 item1 bounds",
+      "pass": true
+    },
+    {
+      "id": "compact bedroom_2 item1 service",
+      "pass": true
+    },
+    {
+      "id": "compact bedroom_2 furniture separation",
+      "pass": true
+    },
+    {
+      "id": "compact living_kitchen room bounds",
+      "pass": true
+    },
+    {
+      "id": "compact living_kitchen door turn",
+      "pass": true
+    },
+    {
+      "id": "compact living_kitchen item0 bounds",
+      "pass": true
+    },
+    {
+      "id": "compact living_kitchen item0 service",
+      "pass": true
+    },
+    {
+      "id": "compact living_kitchen item1 bounds",
+      "pass": true
+    },
+    {
+      "id": "compact living_kitchen item1 service",
+      "pass": true
+    },
+    {
+      "id": "compact living_kitchen furniture separation",
+      "pass": true
+    },
+    {
+      "id": "compact bath room bounds",
+      "pass": true
+    },
+    {
+      "id": "compact bath door turn",
+      "pass": true
+    },
+    {
+      "id": "compact bath item0 bounds",
+      "pass": true
+    },
+    {
+      "id": "compact bath item0 service",
+      "pass": true
+    },
+    {
+      "id": "compact bath item1 bounds",
+      "pass": true
+    },
+    {
+      "id": "compact bath item1 service",
+      "pass": true
+    },
+    {
+      "id": "compact bath furniture separation",
+      "pass": true
+    },
+    {
+      "id": "path H0 X1n physical width",
+      "pass": true
+    },
+    {
+      "id": "path X1n S0 physical width",
+      "pass": true
+    },
+    {
+      "id": "path S0 W0 physical width",
+      "pass": true
+    },
+    {
+      "id": "path W0 X2n physical width",
+      "pass": true
+    },
+    {
+      "id": "path X2n E0 physical width",
+      "pass": true
+    },
+    {
+      "id": "path C0 X1s physical width",
+      "pass": true
+    },
+    {
+      "id": "path X1s A0 physical width",
+      "pass": true
+    },
+    {
+      "id": "path A0 P0 physical width",
+      "pass": true
+    },
+    {
+      "id": "path P0 X2s physical width",
+      "pass": true
+    },
+    {
+      "id": "path X2s N0 physical width",
+      "pass": true
+    },
+    {
+      "id": "path H H0 physical width",
+      "pass": true
+    },
+    {
+      "id": "path S S0 physical width",
+      "pass": true
+    },
+    {
+      "id": "path W W0 physical width",
+      "pass": true
+    },
+    {
+      "id": "path E E0 physical width",
+      "pass": true
+    },
+    {
+      "id": "path C C0 physical width",
+      "pass": true
+    },
+    {
+      "id": "path A A0 physical width",
+      "pass": true
+    },
+    {
+      "id": "path P P0 physical width",
+      "pass": true
+    },
+    {
+      "id": "path N N0 physical width",
+      "pass": true
+    },
+    {
+      "id": "path X1n X1s physical width",
+      "pass": true
+    },
+    {
+      "id": "path X2n X2s physical width",
+      "pass": true
+    },
+    {
+      "id": "water_trunk_93 bur. route bounds and alignment",
+      "pass": true
+    },
+    {
+      "id": "water_trunk_67 bur. route bounds and alignment",
+      "pass": true
+    },
+    {
+      "id": "water_cross bur. route bounds and alignment",
+      "pass": true
+    },
+    {
+      "id": "D-HOME_water bur. route bounds and alignment",
+      "pass": true
+    },
+    {
+      "id": "D-HOME_water terminal correct",
+      "pass": true
+    },
+    {
+      "id": "D-HOME_water connects trunk",
+      "pass": true
+    },
+    {
+      "id": "D-STORE_water bur. route bounds and alignment",
+      "pass": true
+    },
+    {
+      "id": "D-STORE_water terminal correct",
+      "pass": true
+    },
+    {
+      "id": "D-STORE_water connects trunk",
+      "pass": true
+    },
+    {
+      "id": "D-WORK_water bur. route bounds and alignment",
+      "pass": true
+    },
+    {
+      "id": "D-WORK_water terminal correct",
+      "pass": true
+    },
+    {
+      "id": "D-WORK_water connects trunk",
+      "pass": true
+    },
+    {
+      "id": "D-SCHOOL_water bur. route bounds and alignment",
+      "pass": true
+    },
+    {
+      "id": "D-SCHOOL_water terminal correct",
+      "pass": true
+    },
+    {
+      "id": "D-SCHOOL_water connects trunk",
+      "pass": true
+    },
+    {
+      "id": "D-CLINIC_water bur. route bounds and alignment",
+      "pass": true
+    },
+    {
+      "id": "D-CLINIC_water terminal correct",
+      "pass": true
+    },
+    {
+      "id": "D-CLINIC_water connects trunk",
+      "pass": true
+    },
+    {
+      "id": "D-SERVICE_water bur. route bounds and alignment",
+      "pass": true
+    },
+    {
+      "id": "D-SERVICE_water terminal correct",
+      "pass": true
+    },
+    {
+      "id": "D-SERVICE_water connects trunk",
+      "pass": true
+    },
+    {
+      "id": "D-SPORT_water bur. route bounds and alignment",
+      "pass": true
+    },
+    {
+      "id": "D-SPORT_water terminal correct",
+      "pass": true
+    },
+    {
+      "id": "D-SPORT_water connects trunk",
+      "pass": true
+    },
+    {
+      "id": "power_trunk_94 bur. route bounds and alignment",
+      "pass": true
+    },
+    {
+      "id": "power_trunk_66 bur. route bounds and alignment",
+      "pass": true
+    },
+    {
+      "id": "power_cross bur. route bounds and alignment",
+      "pass": true
+    },
+    {
+      "id": "D-HOME_power bur. route bounds and alignment",
+      "pass": true
+    },
+    {
+      "id": "D-HOME_power terminal correct",
+      "pass": true
+    },
+    {
+      "id": "D-HOME_power connects trunk",
+      "pass": true
+    },
+    {
+      "id": "D-STORE_power bur. route bounds and alignment",
+      "pass": true
+    },
+    {
+      "id": "D-STORE_power terminal correct",
+      "pass": true
+    },
+    {
+      "id": "D-STORE_power connects trunk",
+      "pass": true
+    },
+    {
+      "id": "D-WORK_power bur. route bounds and alignment",
+      "pass": true
+    },
+    {
+      "id": "D-WORK_power terminal correct",
+      "pass": true
+    },
+    {
+      "id": "D-WORK_power connects trunk",
+      "pass": true
+    },
+    {
+      "id": "D-SCHOOL_power bur. route bounds and alignment",
+      "pass": true
+    },
+    {
+      "id": "D-SCHOOL_power terminal correct",
+      "pass": true
+    },
+    {
+      "id": "D-SCHOOL_power connects trunk",
+      "pass": true
+    },
+    {
+      "id": "D-CLINIC_power bur. route bounds and alignment",
+      "pass": true
+    },
+    {
+      "id": "D-CLINIC_power terminal correct",
+      "pass": true
+    },
+    {
+      "id": "D-CLINIC_power connects trunk",
+      "pass": true
+    },
+    {
+      "id": "D-SERVICE_power bur. route bounds and alignment",
+      "pass": true
+    },
+    {
+      "id": "D-SERVICE_power terminal correct",
+      "pass": true
+    },
+    {
+      "id": "D-SERVICE_power connects trunk",
+      "pass": true
+    },
+    {
+      "id": "D-SPORT_power bur. route bounds and alignment",
+      "pass": true
+    },
+    {
+      "id": "D-SPORT_power terminal correct",
+      "pass": true
+    },
+    {
+      "id": "D-SPORT_power connects trunk",
+      "pass": true
+    }
+  ]
+}

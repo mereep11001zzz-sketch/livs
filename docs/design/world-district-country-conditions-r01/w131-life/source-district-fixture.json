@@ -1,0 +1,355 @@
+{
+  "status": "design_candidate_NOT_game",
+  "coordinate_frame": "EX01 X east, Z north, Y up; units m",
+  "extent_m": [
+    200,
+    160
+  ],
+  "buildings": [
+    {
+      "id": "D-HOME",
+      "label": "住宅＋EX01",
+      "xmin": 12,
+      "zmin": 108,
+      "xmax": 36,
+      "zmax": 134,
+      "floors": 2,
+      "use": "housing",
+      "entry": "H"
+    },
+    {
+      "id": "D-STORE",
+      "label": "店舗・在庫",
+      "xmin": 50,
+      "zmin": 110,
+      "xmax": 80,
+      "zmax": 136,
+      "floors": 1,
+      "use": "shop",
+      "entry": "S"
+    },
+    {
+      "id": "D-WORK",
+      "label": "工房・職場",
+      "xmin": 94,
+      "zmin": 108,
+      "xmax": 128,
+      "zmax": 136,
+      "floors": 1,
+      "use": "work",
+      "entry": "W"
+    },
+    {
+      "id": "D-SCHOOL",
+      "label": "学習・集会",
+      "xmin": 146,
+      "zmin": 108,
+      "xmax": 188,
+      "zmax": 136,
+      "floors": 2,
+      "use": "school",
+      "entry": "E"
+    },
+    {
+      "id": "D-CLINIC",
+      "label": "診療・相談",
+      "xmin": 12,
+      "zmin": 26,
+      "xmax": 42,
+      "zmax": 53,
+      "floors": 1,
+      "use": "clinic",
+      "entry": "C"
+    },
+    {
+      "id": "D-SERVICE",
+      "label": "行政・交通",
+      "xmin": 56,
+      "zmin": 26,
+      "xmax": 86,
+      "zmax": 53,
+      "floors": 1,
+      "use": "service",
+      "entry": "A"
+    },
+    {
+      "id": "D-SPORT",
+      "label": "運動・余暇",
+      "xmin": 102,
+      "zmin": 22,
+      "xmax": 136,
+      "zmax": 54,
+      "floors": 1,
+      "use": "sport",
+      "entry": "P"
+    },
+    {
+      "id": "D-NATURE",
+      "label": "庭・水辺",
+      "xmin": 151,
+      "zmin": 20,
+      "xmax": 190,
+      "zmax": 55,
+      "floors": 0,
+      "use": "nature",
+      "entry": "N"
+    }
+  ],
+  "nodes": {
+    "H": [
+      24,
+      108
+    ],
+    "S": [
+      65,
+      110
+    ],
+    "W": [
+      111,
+      108
+    ],
+    "E": [
+      167,
+      108
+    ],
+    "C": [
+      27,
+      53
+    ],
+    "A": [
+      71,
+      53
+    ],
+    "P": [
+      119,
+      54
+    ],
+    "N": [
+      170,
+      55
+    ],
+    "H0": [
+      24,
+      88
+    ],
+    "S0": [
+      65,
+      88
+    ],
+    "W0": [
+      111,
+      88
+    ],
+    "E0": [
+      167,
+      88
+    ],
+    "C0": [
+      27,
+      72
+    ],
+    "A0": [
+      71,
+      72
+    ],
+    "P0": [
+      119,
+      72
+    ],
+    "N0": [
+      170,
+      72
+    ],
+    "X1n": [
+      45,
+      88
+    ],
+    "X1s": [
+      45,
+      72
+    ],
+    "X2n": [
+      143,
+      88
+    ],
+    "X2s": [
+      143,
+      72
+    ]
+  },
+  "paths": [
+    {
+      "from": "H0",
+      "to": "X1n",
+      "width_m": 2.4,
+      "kind": "footpath",
+      "length_m": 21.0
+    },
+    {
+      "from": "X1n",
+      "to": "S0",
+      "width_m": 2.4,
+      "kind": "footpath",
+      "length_m": 20.0
+    },
+    {
+      "from": "S0",
+      "to": "W0",
+      "width_m": 2.4,
+      "kind": "footpath",
+      "length_m": 46.0
+    },
+    {
+      "from": "W0",
+      "to": "X2n",
+      "width_m": 2.4,
+      "kind": "footpath",
+      "length_m": 32.0
+    },
+    {
+      "from": "X2n",
+      "to": "E0",
+      "width_m": 2.4,
+      "kind": "footpath",
+      "length_m": 24.0
+    },
+    {
+      "from": "C0",
+      "to": "X1s",
+      "width_m": 2.4,
+      "kind": "footpath",
+      "length_m": 18.0
+    },
+    {
+      "from": "X1s",
+      "to": "A0",
+      "width_m": 2.4,
+      "kind": "footpath",
+      "length_m": 26.0
+    },
+    {
+      "from": "A0",
+      "to": "P0",
+      "width_m": 2.4,
+      "kind": "footpath",
+      "length_m": 48.0
+    },
+    {
+      "from": "P0",
+      "to": "X2s",
+      "width_m": 2.4,
+      "kind": "footpath",
+      "length_m": 24.0
+    },
+    {
+      "from": "X2s",
+      "to": "N0",
+      "width_m": 2.4,
+      "kind": "footpath",
+      "length_m": 27.0
+    },
+    {
+      "from": "H",
+      "to": "H0",
+      "width_m": 2.4,
+      "kind": "entry_path",
+      "length_m": 20.0
+    },
+    {
+      "from": "S",
+      "to": "S0",
+      "width_m": 2.4,
+      "kind": "entry_path",
+      "length_m": 22.0
+    },
+    {
+      "from": "W",
+      "to": "W0",
+      "width_m": 2.4,
+      "kind": "entry_path",
+      "length_m": 20.0
+    },
+    {
+      "from": "E",
+      "to": "E0",
+      "width_m": 2.4,
+      "kind": "entry_path",
+      "length_m": 20.0
+    },
+    {
+      "from": "C",
+      "to": "C0",
+      "width_m": 2.4,
+      "kind": "entry_path",
+      "length_m": 19.0
+    },
+    {
+      "from": "A",
+      "to": "A0",
+      "width_m": 2.4,
+      "kind": "entry_path",
+      "length_m": 19.0
+    },
+    {
+      "from": "P",
+      "to": "P0",
+      "width_m": 2.4,
+      "kind": "entry_path",
+      "length_m": 18.0
+    },
+    {
+      "from": "N",
+      "to": "N0",
+      "width_m": 2.4,
+      "kind": "entry_path",
+      "length_m": 17.0
+    },
+    {
+      "from": "X1n",
+      "to": "X1s",
+      "width_m": 3,
+      "kind": "crossing",
+      "length_m": 16.0
+    },
+    {
+      "from": "X2n",
+      "to": "X2s",
+      "width_m": 3,
+      "kind": "crossing",
+      "length_m": 16.0
+    }
+  ],
+  "road_bound_m": [
+    0,
+    76,
+    200,
+    84
+  ],
+  "EX01_room_bound_height_m": [
+    15,
+    112,
+    21,
+    117,
+    2.7
+  ],
+  "ramp_bound_rise_m": [
+    180,
+    57,
+    190,
+    59,
+    0.4
+  ],
+  "geometry_checks": {
+    "positive": 1,
+    "negative": 3,
+    "single_crossing_closure_reachable": true,
+    "path_total_m": 473.0,
+    "all_access_nodes": 20
+  },
+  "not_verified": [
+    "actual building structure, indoor egress and utilities",
+    "continuous collision shape, physical widths, slope/soil",
+    "capacity, supply, rendering, body models, runtime gameplay",
+    "city or national population allocation; no connection to world grid"
+  ]
+}
