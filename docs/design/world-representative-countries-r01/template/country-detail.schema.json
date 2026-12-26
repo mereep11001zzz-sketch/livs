@@ -1,0 +1,390 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:livs:world102:country-detail:0.1.0",
+  "title": "WORLD102 draft country detail (not formal adoption)",
+  "$defs": {
+    "Source": {
+      "type": "object",
+      "properties": {
+        "catalog_key": {
+          "type": "string",
+          "minLength": 1
+        },
+        "raw_key": {
+          "type": "string",
+          "minLength": 1
+        },
+        "ledger_field": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "catalog_key",
+        "raw_key",
+        "ledger_field"
+      ],
+      "additionalProperties": false
+    },
+    "Claim": {
+      "type": "object",
+      "properties": {
+        "field": {
+          "type": "string",
+          "minLength": 1
+        },
+        "value": {},
+        "status": {
+          "enum": [
+            "source_candidate",
+            "proposal",
+            "unknown"
+          ]
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Source"
+          }
+        },
+        "rationale": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "field",
+        "value",
+        "status",
+        "sources",
+        "rationale"
+      ],
+      "additionalProperties": false
+    },
+    "Section": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "enum": [
+            "draft",
+            "verified_design",
+            "unknown",
+            "not_applicable"
+          ]
+        },
+        "claims": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Claim"
+          },
+          "minItems": 1
+        },
+        "required_checks": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "status",
+        "claims",
+        "required_checks"
+      ],
+      "additionalProperties": false
+    },
+    "Unknown": {
+      "type": "object",
+      "properties": {
+        "field": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        },
+        "dependency": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "field",
+        "reason",
+        "dependency"
+      ],
+      "additionalProperties": false
+    },
+    "Referent": {
+      "type": "object",
+      "properties": {
+        "target_content_key": {
+          "type": "string",
+          "minLength": 1
+        },
+        "origin": {
+          "enum": [
+            "existing_W69_motif",
+            "new_real_reference_proposal",
+            "original_no_analogue",
+            "unknown"
+          ]
+        },
+        "referent_name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "reference_url": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Source"
+          }
+        },
+        "borrowed_attributes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "fictional_transformation": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "status": {
+          "enum": [
+            "source_candidate",
+            "proposal",
+            "unknown"
+          ]
+        }
+      },
+      "required": [
+        "target_content_key",
+        "origin",
+        "referent_name",
+        "reference_url",
+        "sources",
+        "borrowed_attributes",
+        "fictional_transformation",
+        "status"
+      ],
+      "additionalProperties": false
+    },
+    "ReferenceCoverage": {
+      "type": "object",
+      "properties": {
+        "category": {
+          "enum": [
+            "country",
+            "city",
+            "geography",
+            "building_facility_use",
+            "culture_language",
+            "institution_education_health",
+            "mobility_network",
+            "workplace_industry",
+            "brands_organization_product_store",
+            "lifestyle"
+          ]
+        },
+        "entries": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Referent"
+          }
+        },
+        "status": {
+          "enum": [
+            "draft",
+            "verified_design",
+            "unknown"
+          ]
+        },
+        "required_check": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "category",
+        "entries",
+        "status",
+        "required_check"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "0.1.0"
+    },
+    "country_id": {
+      "type": "string",
+      "pattern": "^(N(0[1-9]|[12][0-9]|30)|P(00[1-9]|0[1-9][0-9]|1[0-3][0-9]|14[0-2]))$"
+    },
+    "source_commit": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{40}$"
+    },
+    "source_revision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "continent_id": {
+      "enum": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5",
+        "C6"
+      ]
+    },
+    "continent_source": {
+      "type": "string",
+      "minLength": 1
+    },
+    "formal_adoption": {
+      "const": false
+    },
+    "record_kind": {
+      "const": "country_detail_design_candidate"
+    },
+    "sections": {
+      "type": "object",
+      "properties": {
+        "identity": {
+          "$ref": "#/$defs/Section"
+        },
+        "geography": {
+          "$ref": "#/$defs/Section"
+        },
+        "history": {
+          "$ref": "#/$defs/Section"
+        },
+        "culture": {
+          "$ref": "#/$defs/Section"
+        },
+        "institutions": {
+          "$ref": "#/$defs/Section"
+        },
+        "economy_brands": {
+          "$ref": "#/$defs/Section"
+        },
+        "settlements": {
+          "$ref": "#/$defs/Section"
+        },
+        "networks_services": {
+          "$ref": "#/$defs/Section"
+        },
+        "daily_life": {
+          "$ref": "#/$defs/Section"
+        },
+        "cross_border": {
+          "$ref": "#/$defs/Section"
+        }
+      },
+      "required": [
+        "identity",
+        "geography",
+        "history",
+        "culture",
+        "institutions",
+        "economy_brands",
+        "settlements",
+        "networks_services",
+        "daily_life",
+        "cross_border"
+      ],
+      "additionalProperties": false
+    },
+    "reference_coverage": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/ReferenceCoverage"
+      },
+      "minItems": 10,
+      "maxItems": 10
+    },
+    "unknowns": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Unknown"
+      },
+      "minItems": 1
+    },
+    "gate": {
+      "type": "object",
+      "properties": {
+        "C0": {
+          "enum": [
+            "pending_validation",
+            "source_linked",
+            "passed_design"
+          ]
+        },
+        "C1": {
+          "enum": [
+            "pending",
+            "passed_design"
+          ]
+        },
+        "C2": {
+          "enum": [
+            "pending",
+            "passed_design"
+          ]
+        },
+        "C3": {
+          "const": "not_adopted"
+        },
+        "C4": {
+          "const": "not_generated"
+        },
+        "C5": {
+          "const": "not_tested"
+        }
+      },
+      "required": [
+        "C0",
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "schema_version",
+    "country_id",
+    "source_commit",
+    "source_revision",
+    "continent_id",
+    "continent_source",
+    "formal_adoption",
+    "record_kind",
+    "sections",
+    "reference_coverage",
+    "unknowns",
+    "gate"
+  ],
+  "additionalProperties": false
+}

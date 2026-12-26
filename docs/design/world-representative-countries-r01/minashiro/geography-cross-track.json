@@ -1,0 +1,343 @@
+{
+  "schema_version": "WORLD102-N08-geography-cross-track-v1",
+  "status": "coarse existing-grid verification only; not accepted geography, no detailed mountain heights, no formal administrative boundaries or actual city/port/rail links",
+  "source_geo_sha256": "967d1aa69717334b69a97f33f8aa4ca0c525024ffbcd5072c59522ff0c8cf0b9",
+  "base_revision": "a66101ec4055a737f440addcd0ae17aaad8fd29a",
+  "source_provenance": {
+    "world-borders-r01/atlas-candidate.npz": {
+      "sha256": "66aa3c954aca5b57b4d31ea66a08e5b169290e7833fc7b0e6219ac132ec6c711",
+      "git_blob": "aeb7b289ce333f13e18902b59a7be1de5c1b66f9",
+      "revision": "a66101ec4055a737f440addcd0ae17aaad8fd29a"
+    },
+    "world-borders-r01/atlas-review.json": {
+      "sha256": "669ac20c9530f7022f41ec8ace46204d62f849737e8c7a65a46b205060da5d2e",
+      "git_blob": "df24dd2259ce5fafea38cd0cf113e2a28cf21372",
+      "revision": "a66101ec4055a737f440addcd0ae17aaad8fd29a"
+    },
+    "world-minashiro-r01/island-patch.npz": {
+      "sha256": "aa4b2c3e8a6967e06139e740ae23f5d5af2e9193a887d7a5964f47d79f85dbd7",
+      "git_blob": "972dcaaff0bdeea1173df986bec7468469f5349b",
+      "revision": "a66101ec4055a737f440addcd0ae17aaad8fd29a"
+    },
+    "world-minashiro-r01/nature-patch.npz": {
+      "sha256": "4c0cd4baa8dd990092d59804295b3ac330a2b52c3eee5ea48fc59fc00a87696b",
+      "git_blob": "da3aedcd709b23981f2b7726cc6744a01fbb49bd",
+      "revision": "a66101ec4055a737f440addcd0ae17aaad8fd29a"
+    },
+    "world-minashiro-r01/effective-atlas-candidate.npz": {
+      "sha256": "134571ea5d79cf7259fb2b5c1a1996041de2f9ac5fcc1aef2b576e67c60a6c74",
+      "git_blob": "370ce2b3b56bf6fe18b6d52e4130c618618dafb8",
+      "revision": "a66101ec4055a737f440addcd0ae17aaad8fd29a"
+    },
+    "world-minashiro-r01/island-review.json": {
+      "sha256": "f5272e22b99601714a1477519ed18b173d882cfa1844b63395da8a7dd6778844",
+      "git_blob": "a15fc5511987150dbd5fec79b2832034911d8674",
+      "revision": "a66101ec4055a737f440addcd0ae17aaad8fd29a"
+    },
+    "world-minashiro-r01/nature-review.json": {
+      "sha256": "fdba1741e7466a70d2ccd97f7ba0a1619b6117f03b83fd17c8bf56ebbd445d98",
+      "git_blob": "2531f1f9ee5d139345d6bec0c104d4c46e9c8fa9",
+      "revision": "a66101ec4055a737f440addcd0ae17aaad8fd29a"
+    },
+    "world-cities-r01/urban-centers.tsv": {
+      "sha256": "3aefd242ceeff598e9b1fdf1b09d8b0ef19e02368bbb19ccece15d2071bd8eb2",
+      "git_blob": "a0a08faba08d68f23f350e474c7bded4ab30f9a2",
+      "revision": "a66101ec4055a737f440addcd0ae17aaad8fd29a"
+    },
+    "world-cities-r01/countries.tsv": {
+      "sha256": "cc7afe077ed313123122329ee702397fd0e59b01ecc8f9cb90e73893be9a2c47",
+      "git_blob": "b09ea672dcc83f7cf078210c465e89ef348eb23f",
+      "revision": "a66101ec4055a737f440addcd0ae17aaad8fd29a"
+    },
+    "world-elevation-r01/elevation-candidate.npz": {
+      "sha256": "d913d8003a2491993a097bf7131c7914bba59c059687cb978cafbe974f6ca216",
+      "recovery_baseline": "2b774cf5120a12e9cce89d213bc2d88188a187cb",
+      "baseline_evidence": "W51; recorded integer height hash"
+    },
+    "world-water-terrain-r01/elevation-candidate.npz": {
+      "sha256": "5c5eb8c60fe57695d0b08b7633b2fd9b45461f263fc09723985d72538438363c",
+      "recovery_baseline": "2b774cf5120a12e9cce89d213bc2d88188a187cb",
+      "baseline_evidence": "W60; corrected elevation recorded hash (distinct from W51)"
+    },
+    "world-climate-fronts-r01/balanced/climate-candidate.npz": {
+      "sha256": "6457524096a189e78ea503d9dd65500eca423f006d12a47140f326f5598a2a5a",
+      "recovery_baseline": "2b774cf5120a12e9cce89d213bc2d88188a187cb",
+      "baseline_evidence": "W58; 3 prior canonical float32 hashes exact"
+    },
+    "world-soil-r01/soil-candidate.npz": {
+      "sha256": "3edd4144a801f854654014900319915926923529a5d354435c582c3e8b8f8451",
+      "recovery_baseline": "2b774cf5120a12e9cce89d213bc2d88188a187cb",
+      "baseline_evidence": "W64; 3 candidate and all source recorded hashes exact; independent validation entire saved JSON exact and original figure SHA exact"
+    },
+    "world-resources-r01/resources-candidate.npz": {
+      "sha256": "4ed73f13ed4364cbbd3a615a97e0acab31326e0878ce9f06bcb1b431bd79ac79",
+      "recovery_baseline": "2b774cf5120a12e9cce89d213bc2d88188a187cb",
+      "baseline_evidence": "W65; source water_overlay exact decoded hash, entire saved generated report and independent validation JSON exact; old remaining array hashes unavailable"
+    }
+  },
+  "native_grid": [
+    1500,
+    3000
+  ],
+  "climate_grid": [
+    300,
+    600
+  ],
+  "country_sample": {
+    "id": "N08",
+    "name_ja": "ミナシロ",
+    "name_en": "Minashiro",
+    "raw_atlas_cells": 5365,
+    "effective_land_cells": 5345,
+    "area_km2": 23321.96213,
+    "area_matches_city_country_ledger": true,
+    "longitude_bounds_centers": [
+      120.77999999999997,
+      142.98000000000002
+    ],
+    "longitude_wraps": false,
+    "longitude_span_deg": 22.32,
+    "latitude_bounds_centers": [
+      28.120880944376513,
+      44.91038925471015
+    ],
+    "height_m": {
+      "min": 15.0,
+      "p10": 21.0,
+      "median": 47.0,
+      "mean": 53.29841,
+      "p90": 88.0,
+      "max": 267.0
+    },
+    "seasonal_mean_temp_C": [
+      11.686,
+      23.089,
+      17.284,
+      5.654
+    ],
+    "seasonal_mean_precip_mm_model_interval": [
+      70.791,
+      401.212,
+      248.042,
+      75.18
+    ],
+    "annual_precip_mm_model_year": {
+      "min": 235.98657,
+      "p10": 454.28888,
+      "median": 784.35663,
+      "mean": 795.21899,
+      "p90": 1088.80518,
+      "max": 1538.13037
+    },
+    "soil_capacity_mm": {
+      "min": 76.09209,
+      "p10": 83.35111,
+      "median": 85.49095,
+      "mean": 85.33926,
+      "p90": 87.18903,
+      "max": 89.25
+    },
+    "vegetation_code_counts": {
+      "3": 487,
+      "4": 574,
+      "5": 3143,
+      "6": 784,
+      "7": 351,
+      "8": 6
+    },
+    "resource_context": {
+      "rainfed": {
+        "cells": 4560,
+        "km2": 19896.753473,
+        "pct_land": 85.31338
+      },
+      "water_limited": {
+        "cells": 740,
+        "km2": 3228.859116,
+        "pct_land": 13.84471
+      },
+      "irrigation_context": {
+        "cells": 0,
+        "km2": 0.0,
+        "pct_land": 0.0
+      },
+      "forest_potential": {
+        "cells": 4438,
+        "km2": 19364.428051,
+        "pct_land": 83.03087
+      },
+      "grazing_potential": {
+        "cells": 1622,
+        "km2": 7077.310117,
+        "pct_land": 30.34612
+      },
+      "agricultural_settlement_context": {
+        "cells": 58,
+        "km2": 253.072742,
+        "pct_land": 1.08513
+      },
+      "prospect_bits": {
+        "cells": 159,
+        "km2": 693.768378,
+        "pct_land": 2.97474,
+        "code_counts": {
+          "0": 5186,
+          "1": 159
+        }
+      },
+      "coast_near": {
+        "cells": 2587,
+        "km2": 11287.916937,
+        "pct_land": 48.40037
+      },
+      "waterbody_near": {
+        "cells": 66,
+        "km2": 287.979327,
+        "pct_land": 1.2348
+      },
+      "drainage_near": {
+        "cells": 0,
+        "km2": 0.0,
+        "pct_land": 0.0
+      },
+      "water_overlay": {
+        "cells": 0,
+        "km2": 0.0,
+        "pct_land": 0.0,
+        "code_counts": {
+          "0": 5345
+        }
+      }
+    },
+    "population_candidate": 3276025,
+    "hubs": [
+      {
+        "id": "N08-U01",
+        "name_ja": "千凪",
+        "name_en": "Chinagi",
+        "cell_id": 941589,
+        "lon": 130.74,
+        "lat": 35.591335,
+        "height_m": 22,
+        "island_component": 2,
+        "population": 840100,
+        "catchment_urban_total": 1292462,
+        "primary": true,
+        "capital_adopted": false,
+        "water_supply_verified": false,
+        "road_or_port_verified": false,
+        "upstream_context_flags": {
+          "river_or_lake_context": true,
+          "coastal_context": true,
+          "rainfed_context": true
+        }
+      },
+      {
+        "id": "N08-U02",
+        "name_ja": null,
+        "name_en": null,
+        "cell_id": 707678,
+        "lon": 141.42,
+        "lat": 43.314302,
+        "height_m": 39,
+        "island_component": 1,
+        "population": 260112,
+        "catchment_urban_total": 500216,
+        "primary": false,
+        "capital_adopted": false,
+        "water_supply_verified": false,
+        "road_or_port_verified": false,
+        "upstream_context_flags": {
+          "river_or_lake_context": true,
+          "coastal_context": true,
+          "rainfed_context": true
+        }
+      },
+      {
+        "id": "N08-U03",
+        "name_ja": null,
+        "name_en": null,
+        "cell_id": 1019543,
+        "lon": 125.22,
+        "lat": 33.18426,
+        "height_m": 31,
+        "island_component": 2,
+        "population": 357951,
+        "catchment_urban_total": 688367,
+        "primary": false,
+        "capital_adopted": false,
+        "water_supply_verified": false,
+        "road_or_port_verified": false,
+        "upstream_context_flags": {
+          "river_or_lake_context": false,
+          "coastal_context": true,
+          "rainfed_context": true
+        }
+      }
+    ],
+    "scope": "W71 local nature patch under fixed W58 forcing; no global rerun"
+  },
+  "coarse_components": [
+    {
+      "component": 2,
+      "cells": 3892,
+      "area_km2": 16982.053621904826,
+      "centroid_lon": 130.02366906474822,
+      "centroid_lat": 34.282881379692036,
+      "hubs": [
+        "N08-U01",
+        "N08-U03"
+      ]
+    },
+    {
+      "component": 1,
+      "cells": 1123,
+      "area_km2": 4900.0118749740805,
+      "centroid_lon": 139.1816740872663,
+      "centroid_lat": 42.541501828703446,
+      "hubs": [
+        "N08-U02"
+      ]
+    },
+    {
+      "component": 3,
+      "cells": 293,
+      "area_km2": 1278.4536770858465,
+      "centroid_lon": 125.86996587030717,
+      "centroid_lat": 31.617021024361414,
+      "hubs": []
+    },
+    {
+      "component": 4,
+      "cells": 13,
+      "area_km2": 56.72320068981571,
+      "centroid_lon": 125.10923076923075,
+      "centroid_lat": 30.13920228734764,
+      "hubs": []
+    },
+    {
+      "component": 6,
+      "cells": 13,
+      "area_km2": 56.72320068981571,
+      "centroid_lon": 122.45999999999998,
+      "centroid_lat": 28.19419932168428,
+      "hubs": []
+    },
+    {
+      "component": 5,
+      "cells": 11,
+      "area_km2": 47.99655442984407,
+      "centroid_lon": 121.01999999999998,
+      "centroid_lat": 29.52398605080205,
+      "hubs": []
+    }
+  ],
+  "gaps": [
+    "国境・主都市候補の正式採用なし",
+    "標高はW60粗格子候補、山・谷・河川の詳細造形や実流量未検証",
+    "気候はW58比較候補（四季モデル区間・実暦換算不可）",
+    "N08全球気候・海流再計算未実施",
+    "水・地質・生態・農地は潜在条件であって実供給/埋蔵/耕作/輸送の確認ではない",
+    "都市候補の首都採用・給水・道路港の実在確認は未済"
+  ]
+}

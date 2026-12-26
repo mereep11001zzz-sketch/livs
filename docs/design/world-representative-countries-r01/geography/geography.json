@@ -1,0 +1,1996 @@
+{
+  "status": "regional geography design candidates, not accepted real infrastructure; no new mountain/river geometry generated",
+  "base_revision": "a66101ec4055a737f440addcd0ae17aaad8fd29a",
+  "native_grid": [
+    1500,
+    3000
+  ],
+  "climate_grid": [
+    300,
+    600
+  ],
+  "equal_area_cell_km2": 4.363323129985824,
+  "radius_km": 1250,
+  "source_provenance": {
+    "world-borders-r01/atlas-candidate.npz": {
+      "sha256": "66aa3c954aca5b57b4d31ea66a08e5b169290e7833fc7b0e6219ac132ec6c711",
+      "git_blob": "aeb7b289ce333f13e18902b59a7be1de5c1b66f9",
+      "revision": "a66101ec4055a737f440addcd0ae17aaad8fd29a"
+    },
+    "world-borders-r01/atlas-review.json": {
+      "sha256": "669ac20c9530f7022f41ec8ace46204d62f849737e8c7a65a46b205060da5d2e",
+      "git_blob": "df24dd2259ce5fafea38cd0cf113e2a28cf21372",
+      "revision": "a66101ec4055a737f440addcd0ae17aaad8fd29a"
+    },
+    "world-minashiro-r01/island-patch.npz": {
+      "sha256": "aa4b2c3e8a6967e06139e740ae23f5d5af2e9193a887d7a5964f47d79f85dbd7",
+      "git_blob": "972dcaaff0bdeea1173df986bec7468469f5349b",
+      "revision": "a66101ec4055a737f440addcd0ae17aaad8fd29a"
+    },
+    "world-minashiro-r01/nature-patch.npz": {
+      "sha256": "4c0cd4baa8dd990092d59804295b3ac330a2b52c3eee5ea48fc59fc00a87696b",
+      "git_blob": "da3aedcd709b23981f2b7726cc6744a01fbb49bd",
+      "revision": "a66101ec4055a737f440addcd0ae17aaad8fd29a"
+    },
+    "world-minashiro-r01/effective-atlas-candidate.npz": {
+      "sha256": "134571ea5d79cf7259fb2b5c1a1996041de2f9ac5fcc1aef2b576e67c60a6c74",
+      "git_blob": "370ce2b3b56bf6fe18b6d52e4130c618618dafb8",
+      "revision": "a66101ec4055a737f440addcd0ae17aaad8fd29a"
+    },
+    "world-minashiro-r01/island-review.json": {
+      "sha256": "f5272e22b99601714a1477519ed18b173d882cfa1844b63395da8a7dd6778844",
+      "git_blob": "a15fc5511987150dbd5fec79b2832034911d8674",
+      "revision": "a66101ec4055a737f440addcd0ae17aaad8fd29a"
+    },
+    "world-minashiro-r01/nature-review.json": {
+      "sha256": "fdba1741e7466a70d2ccd97f7ba0a1619b6117f03b83fd17c8bf56ebbd445d98",
+      "git_blob": "2531f1f9ee5d139345d6bec0c104d4c46e9c8fa9",
+      "revision": "a66101ec4055a737f440addcd0ae17aaad8fd29a"
+    },
+    "world-cities-r01/urban-centers.tsv": {
+      "sha256": "3aefd242ceeff598e9b1fdf1b09d8b0ef19e02368bbb19ccece15d2071bd8eb2",
+      "git_blob": "a0a08faba08d68f23f350e474c7bded4ab30f9a2",
+      "revision": "a66101ec4055a737f440addcd0ae17aaad8fd29a"
+    },
+    "world-cities-r01/countries.tsv": {
+      "sha256": "cc7afe077ed313123122329ee702397fd0e59b01ecc8f9cb90e73893be9a2c47",
+      "git_blob": "b09ea672dcc83f7cf078210c465e89ef348eb23f",
+      "revision": "a66101ec4055a737f440addcd0ae17aaad8fd29a"
+    },
+    "world-elevation-r01/elevation-candidate.npz": {
+      "sha256": "d913d8003a2491993a097bf7131c7914bba59c059687cb978cafbe974f6ca216",
+      "recovery_baseline": "2b774cf5120a12e9cce89d213bc2d88188a187cb",
+      "baseline_evidence": "W51; recorded integer height hash"
+    },
+    "world-water-terrain-r01/elevation-candidate.npz": {
+      "sha256": "5c5eb8c60fe57695d0b08b7633b2fd9b45461f263fc09723985d72538438363c",
+      "recovery_baseline": "2b774cf5120a12e9cce89d213bc2d88188a187cb",
+      "baseline_evidence": "W60; corrected elevation recorded hash (distinct from W51)"
+    },
+    "world-climate-fronts-r01/balanced/climate-candidate.npz": {
+      "sha256": "6457524096a189e78ea503d9dd65500eca423f006d12a47140f326f5598a2a5a",
+      "recovery_baseline": "2b774cf5120a12e9cce89d213bc2d88188a187cb",
+      "baseline_evidence": "W58; 3 prior canonical float32 hashes exact"
+    },
+    "world-soil-r01/soil-candidate.npz": {
+      "sha256": "3edd4144a801f854654014900319915926923529a5d354435c582c3e8b8f8451",
+      "recovery_baseline": "2b774cf5120a12e9cce89d213bc2d88188a187cb",
+      "baseline_evidence": "W64; 3 candidate and all source recorded hashes exact; independent validation entire saved JSON exact and original figure SHA exact"
+    },
+    "world-resources-r01/resources-candidate.npz": {
+      "sha256": "4ed73f13ed4364cbbd3a615a97e0acab31326e0878ce9f06bcb1b431bd79ac79",
+      "recovery_baseline": "2b774cf5120a12e9cce89d213bc2d88188a187cb",
+      "baseline_evidence": "W65; source water_overlay exact decoded hash, entire saved generated report and independent validation JSON exact; old remaining array hashes unavailable"
+    }
+  },
+  "countries": [
+    {
+      "id": "N08",
+      "name_ja": "ミナシロ",
+      "name_en": "Minashiro",
+      "raw_atlas_cells": 5365,
+      "effective_land_cells": 5345,
+      "area_km2": 23321.96213,
+      "area_matches_city_country_ledger": true,
+      "longitude_bounds_centers": [
+        120.77999999999997,
+        142.98000000000002
+      ],
+      "longitude_wraps": false,
+      "longitude_span_deg": 22.32,
+      "latitude_bounds_centers": [
+        28.120880944376513,
+        44.91038925471015
+      ],
+      "height_m": {
+        "min": 15.0,
+        "p10": 21.0,
+        "median": 47.0,
+        "mean": 53.29841,
+        "p90": 88.0,
+        "max": 267.0
+      },
+      "seasonal_mean_temp_C": [
+        11.686,
+        23.089,
+        17.284,
+        5.654
+      ],
+      "seasonal_mean_precip_mm_model_interval": [
+        70.791,
+        401.212,
+        248.042,
+        75.18
+      ],
+      "annual_precip_mm_model_year": {
+        "min": 235.98657,
+        "p10": 454.28888,
+        "median": 784.35663,
+        "mean": 795.21899,
+        "p90": 1088.80518,
+        "max": 1538.13037
+      },
+      "soil_capacity_mm": {
+        "min": 76.09209,
+        "p10": 83.35111,
+        "median": 85.49095,
+        "mean": 85.33926,
+        "p90": 87.18903,
+        "max": 89.25
+      },
+      "vegetation_code_counts": {
+        "3": 487,
+        "4": 574,
+        "5": 3143,
+        "6": 784,
+        "7": 351,
+        "8": 6
+      },
+      "resource_context": {
+        "rainfed": {
+          "cells": 4560,
+          "km2": 19896.753473,
+          "pct_land": 85.31338
+        },
+        "water_limited": {
+          "cells": 740,
+          "km2": 3228.859116,
+          "pct_land": 13.84471
+        },
+        "irrigation_context": {
+          "cells": 0,
+          "km2": 0.0,
+          "pct_land": 0.0
+        },
+        "forest_potential": {
+          "cells": 4438,
+          "km2": 19364.428051,
+          "pct_land": 83.03087
+        },
+        "grazing_potential": {
+          "cells": 1622,
+          "km2": 7077.310117,
+          "pct_land": 30.34612
+        },
+        "agricultural_settlement_context": {
+          "cells": 58,
+          "km2": 253.072742,
+          "pct_land": 1.08513
+        },
+        "prospect_bits": {
+          "cells": 159,
+          "km2": 693.768378,
+          "pct_land": 2.97474,
+          "code_counts": {
+            "0": 5186,
+            "1": 159
+          }
+        },
+        "coast_near": {
+          "cells": 2587,
+          "km2": 11287.916937,
+          "pct_land": 48.40037
+        },
+        "waterbody_near": {
+          "cells": 66,
+          "km2": 287.979327,
+          "pct_land": 1.2348
+        },
+        "drainage_near": {
+          "cells": 0,
+          "km2": 0.0,
+          "pct_land": 0.0
+        },
+        "water_overlay": {
+          "cells": 0,
+          "km2": 0.0,
+          "pct_land": 0.0,
+          "code_counts": {
+            "0": 5345
+          }
+        }
+      },
+      "population_candidate": 3276025,
+      "hubs": [
+        {
+          "id": "N08-U01",
+          "name_ja": "千凪",
+          "name_en": "Chinagi",
+          "cell_id": 941589,
+          "lon": 130.74,
+          "lat": 35.591335,
+          "height_m": 22,
+          "island_component": 2,
+          "population": 840100,
+          "catchment_urban_total": 1292462,
+          "primary": true,
+          "capital_adopted": false,
+          "water_supply_verified": false,
+          "road_or_port_verified": false,
+          "upstream_context_flags": {
+            "river_or_lake_context": true,
+            "coastal_context": true,
+            "rainfed_context": true
+          }
+        },
+        {
+          "id": "N08-U02",
+          "name_ja": null,
+          "name_en": null,
+          "cell_id": 707678,
+          "lon": 141.42,
+          "lat": 43.314302,
+          "height_m": 39,
+          "island_component": 1,
+          "population": 260112,
+          "catchment_urban_total": 500216,
+          "primary": false,
+          "capital_adopted": false,
+          "water_supply_verified": false,
+          "road_or_port_verified": false,
+          "upstream_context_flags": {
+            "river_or_lake_context": true,
+            "coastal_context": true,
+            "rainfed_context": true
+          }
+        },
+        {
+          "id": "N08-U03",
+          "name_ja": null,
+          "name_en": null,
+          "cell_id": 1019543,
+          "lon": 125.22,
+          "lat": 33.18426,
+          "height_m": 31,
+          "island_component": 2,
+          "population": 357951,
+          "catchment_urban_total": 688367,
+          "primary": false,
+          "capital_adopted": false,
+          "water_supply_verified": false,
+          "road_or_port_verified": false,
+          "upstream_context_flags": {
+            "river_or_lake_context": false,
+            "coastal_context": true,
+            "rainfed_context": true
+          }
+        }
+      ],
+      "scope": "W71 local nature patch under fixed W58 forcing; no global rerun"
+    },
+    {
+      "id": "N06",
+      "name_ja": "シュンレイ",
+      "name_en": "Shunrei",
+      "raw_atlas_cells": 93847,
+      "effective_land_cells": 93847,
+      "area_km2": 409484.78578,
+      "area_matches_city_country_ledger": true,
+      "longitude_bounds_centers": [
+        68.34,
+        133.26
+      ],
+      "longitude_wraps": false,
+      "longitude_span_deg": 65.04,
+      "latitude_bounds_centers": [
+        15.10962345350045,
+        52.68675116049459
+      ],
+      "height_m": {
+        "min": 1.0,
+        "p10": 183.0,
+        "median": 1753.0,
+        "mean": 2021.99441,
+        "p90": 4210.4,
+        "max": 8500.0
+      },
+      "seasonal_mean_temp_C": [
+        0.362,
+        16.293,
+        7.902,
+        -9.282
+      ],
+      "seasonal_mean_precip_mm_model_interval": [
+        13.709,
+        565.677,
+        110.011,
+        13.35
+      ],
+      "annual_precip_mm_model_year": {
+        "min": 27.02919,
+        "p10": 86.66786,
+        "median": 507.25439,
+        "mean": 702.75262,
+        "p90": 1731.02966,
+        "max": 7406.4541
+      },
+      "soil_capacity_mm": {
+        "min": 1.49951,
+        "p10": 10.71629,
+        "median": 68.87996,
+        "mean": 61.40384,
+        "p90": 87.55492,
+        "max": 198.72
+      },
+      "vegetation_code_counts": {
+        "2": 1729,
+        "3": 8548,
+        "5": 10883,
+        "6": 22811,
+        "7": 1936,
+        "8": 14193,
+        "9": 7040,
+        "10": 23064,
+        "11": 3643
+      },
+      "resource_context": {
+        "rainfed": {
+          "cells": 24278,
+          "km2": 105932.75895,
+          "pct_land": 25.86977
+        },
+        "water_limited": {
+          "cells": 18104,
+          "km2": 78993.601945,
+          "pct_land": 19.29097
+        },
+        "irrigation_context": {
+          "cells": 2358,
+          "km2": 10288.715941,
+          "pct_land": 2.5126
+        },
+        "forest_potential": {
+          "cells": 28351,
+          "km2": 123704.574058,
+          "pct_land": 30.20981
+        },
+        "grazing_potential": {
+          "cells": 31327,
+          "km2": 136689.823693,
+          "pct_land": 33.38093
+        },
+        "agricultural_settlement_context": {
+          "cells": 8309,
+          "km2": 36254.851887,
+          "pct_land": 8.85377
+        },
+        "prospect_bits": {
+          "cells": 25360,
+          "km2": 110653.874576,
+          "pct_land": 27.02271,
+          "code_counts": {
+            "0": 68487,
+            "2": 25360
+          }
+        },
+        "coast_near": {
+          "cells": 1669,
+          "km2": 7282.386304,
+          "pct_land": 1.77843
+        },
+        "waterbody_near": {
+          "cells": 350,
+          "km2": 1527.163095,
+          "pct_land": 0.37295
+        },
+        "drainage_near": {
+          "cells": 15256,
+          "km2": 66566.857671,
+          "pct_land": 16.25625
+        },
+        "water_overlay": {
+          "cells": 3532,
+          "km2": 15411.257295,
+          "pct_land": 3.76357,
+          "code_counts": {
+            "0": 90315,
+            "2": 463,
+            "3": 119,
+            "4": 2950
+          }
+        }
+      },
+      "population_candidate": 23685169,
+      "hubs": [
+        {
+          "id": "N06-U01",
+          "name_ja": "リンファン",
+          "name_en": "Linfang",
+          "cell_id": 902459,
+          "lon": 115.14,
+          "lat": 36.822166,
+          "height_m": 75,
+          "island_component": null,
+          "population": 2603703,
+          "catchment_urban_total": 4005697,
+          "primary": true,
+          "capital_adopted": false,
+          "water_supply_verified": false,
+          "road_or_port_verified": false,
+          "upstream_context_flags": {
+            "river_or_lake_context": true,
+            "coastal_context": true,
+            "rainfed_context": true
+          }
+        },
+        {
+          "id": "N06-U02",
+          "name_ja": null,
+          "name_en": null,
+          "cell_id": 1550357,
+          "lon": 102.9,
+          "lat": 18.139602,
+          "height_m": 6,
+          "island_component": null,
+          "population": 1287375,
+          "catchment_urban_total": 2475722,
+          "primary": false,
+          "capital_adopted": false,
+          "water_supply_verified": false,
+          "road_or_port_verified": false,
+          "upstream_context_flags": {
+            "river_or_lake_context": true,
+            "coastal_context": true,
+            "rainfed_context": true
+          }
+        },
+        {
+          "id": "N06-U03",
+          "name_ja": null,
+          "name_en": null,
+          "cell_id": 782532,
+          "lon": 123.9,
+          "lat": 40.74296,
+          "height_m": 91,
+          "island_component": null,
+          "population": 2224045,
+          "catchment_urban_total": 4277010,
+          "primary": false,
+          "capital_adopted": false,
+          "water_supply_verified": false,
+          "road_or_port_verified": false,
+          "upstream_context_flags": {
+            "river_or_lake_context": true,
+            "coastal_context": false,
+            "rainfed_context": true
+          }
+        },
+        {
+          "id": "N06-U04",
+          "name_ja": null,
+          "name_en": null,
+          "cell_id": 1532278,
+          "lon": 93.42,
+          "lat": 18.622613,
+          "height_m": 223,
+          "island_component": null,
+          "population": 310424,
+          "catchment_urban_total": 596970,
+          "primary": false,
+          "capital_adopted": false,
+          "water_supply_verified": false,
+          "road_or_port_verified": false,
+          "upstream_context_flags": {
+            "river_or_lake_context": true,
+            "coastal_context": false,
+            "rainfed_context": true
+          }
+        },
+        {
+          "id": "N06-U05",
+          "name_ja": null,
+          "name_en": null,
+          "cell_id": 1238446,
+          "lon": 113.58,
+          "lat": 26.743684,
+          "height_m": 238,
+          "island_component": null,
+          "population": 307528,
+          "catchment_urban_total": 591400,
+          "primary": false,
+          "capital_adopted": false,
+          "water_supply_verified": false,
+          "road_or_port_verified": false,
+          "upstream_context_flags": {
+            "river_or_lake_context": true,
+            "coastal_context": true,
+            "rainfed_context": true
+          }
+        },
+        {
+          "id": "N06-U06",
+          "name_ja": null,
+          "name_en": null,
+          "cell_id": 602448,
+          "lon": 113.82,
+          "lat": 47.110418,
+          "height_m": 226,
+          "island_component": null,
+          "population": 1655904,
+          "catchment_urban_total": 3184430,
+          "primary": false,
+          "capital_adopted": false,
+          "water_supply_verified": false,
+          "road_or_port_verified": false,
+          "upstream_context_flags": {
+            "river_or_lake_context": true,
+            "coastal_context": false,
+            "rainfed_context": true
+          }
+        },
+        {
+          "id": "N06-U07",
+          "name_ja": null,
+          "name_en": null,
+          "cell_id": 1442319,
+          "lon": 98.34,
+          "lat": 21.059259,
+          "height_m": 202,
+          "island_component": null,
+          "population": 935969,
+          "catchment_urban_total": 1799941,
+          "primary": false,
+          "capital_adopted": false,
+          "water_supply_verified": false,
+          "road_or_port_verified": false,
+          "upstream_context_flags": {
+            "river_or_lake_context": true,
+            "coastal_context": false,
+            "rainfed_context": true
+          }
+        }
+      ],
+      "scope": "W60 nature elevation; W58 coarse climate + W62 lapse correction; W64 soil/W65 resources; effective W71 atlas"
+    },
+    {
+      "id": "N12",
+      "name_ja": "スキェルナ",
+      "name_en": "Skjerna",
+      "raw_atlas_cells": 8379,
+      "effective_land_cells": 8379,
+      "area_km2": 36560.284506,
+      "area_matches_city_country_ledger": true,
+      "longitude_bounds_centers": [
+        5.099999999999994,
+        37.139999999999986
+      ],
+      "longitude_wraps": false,
+      "longitude_span_deg": 32.16,
+      "latitude_bounds_centers": [
+        54.88508433058884,
+        81.36569305918566
+      ],
+      "height_m": {
+        "min": 15.0,
+        "p10": 20.0,
+        "median": 80.0,
+        "mean": 93.14489,
+        "p90": 198.0,
+        "max": 223.0
+      },
+      "seasonal_mean_temp_C": [
+        -16.082,
+        6.233,
+        -6.74,
+        -22.912
+      ],
+      "seasonal_mean_precip_mm_model_interval": [
+        121.53,
+        165.456,
+        122.138,
+        75.987
+      ],
+      "annual_precip_mm_model_year": {
+        "min": 147.03831,
+        "p10": 203.89342,
+        "median": 516.29462,
+        "mean": 485.11273,
+        "p90": 826.42902,
+        "max": 1024.67554
+      },
+      "soil_capacity_mm": {
+        "min": 6.57662,
+        "p10": 12.58158,
+        "median": 20.60342,
+        "mean": 36.56341,
+        "p90": 84.49261,
+        "max": 198.72
+      },
+      "vegetation_code_counts": {
+        "9": 2374,
+        "10": 4798,
+        "11": 1207
+      },
+      "resource_context": {
+        "rainfed": {
+          "cells": 0,
+          "km2": 0.0,
+          "pct_land": 0.0
+        },
+        "water_limited": {
+          "cells": 0,
+          "km2": 0.0,
+          "pct_land": 0.0
+        },
+        "irrigation_context": {
+          "cells": 0,
+          "km2": 0.0,
+          "pct_land": 0.0
+        },
+        "forest_potential": {
+          "cells": 2374,
+          "km2": 10358.529111,
+          "pct_land": 28.33274
+        },
+        "grazing_potential": {
+          "cells": 0,
+          "km2": 0.0,
+          "pct_land": 0.0
+        },
+        "agricultural_settlement_context": {
+          "cells": 0,
+          "km2": 0.0,
+          "pct_land": 0.0
+        },
+        "prospect_bits": {
+          "cells": 0,
+          "km2": 0.0,
+          "pct_land": 0.0,
+          "code_counts": {
+            "0": 8379
+          }
+        },
+        "coast_near": {
+          "cells": 1972,
+          "km2": 8604.473212,
+          "pct_land": 23.53503
+        },
+        "waterbody_near": {
+          "cells": 0,
+          "km2": 0.0,
+          "pct_land": 0.0
+        },
+        "drainage_near": {
+          "cells": 1709,
+          "km2": 7456.919229,
+          "pct_land": 20.39623
+        },
+        "water_overlay": {
+          "cells": 0,
+          "km2": 0.0,
+          "pct_land": 0.0,
+          "code_counts": {
+            "0": 8379
+          }
+        }
+      },
+      "population_candidate": 261415,
+      "hubs": [
+        {
+          "id": "N12-U01",
+          "name_ja": "ヴェストヴィーク",
+          "name_en": "Vestvik",
+          "cell_id": 397549,
+          "lon": 5.94,
+          "lat": 55.419879,
+          "height_m": 26,
+          "island_component": null,
+          "population": 114730,
+          "catchment_urban_total": 176508,
+          "primary": true,
+          "capital_adopted": false,
+          "water_supply_verified": false,
+          "road_or_port_verified": false,
+          "upstream_context_flags": {
+            "river_or_lake_context": true,
+            "coastal_context": true,
+            "rainfed_context": false
+          }
+        }
+      ],
+      "scope": "W60 nature elevation; W58 coarse climate + W62 lapse correction; W64 soil/W65 resources; effective W71 atlas"
+    },
+    {
+      "id": "N15",
+      "name_ja": "アデルム",
+      "name_en": "Aderm",
+      "raw_atlas_cells": 13880,
+      "effective_land_cells": 13880,
+      "area_km2": 60562.925044,
+      "area_matches_city_country_ledger": true,
+      "longitude_bounds_centers": [
+        -0.9000000000000057,
+        16.379999999999995
+      ],
+      "longitude_wraps": false,
+      "longitude_span_deg": 17.4,
+      "latitude_bounds_centers": [
+        19.18786755777083,
+        32.45701139074777
+      ],
+      "height_m": {
+        "min": 15.0,
+        "p10": 89.0,
+        "median": 168.0,
+        "mean": 261.63379,
+        "p90": 579.0,
+        "max": 1231.0
+      },
+      "seasonal_mean_temp_C": [
+        17.149,
+        28.03,
+        22.583,
+        9.526
+      ],
+      "seasonal_mean_precip_mm_model_interval": [
+        53.82,
+        231.055,
+        123.109,
+        43.157
+      ],
+      "annual_precip_mm_model_year": {
+        "min": 204.04936,
+        "p10": 253.92717,
+        "median": 456.02094,
+        "mean": 451.14001,
+        "p90": 652.75037,
+        "max": 872.92523
+      },
+      "soil_capacity_mm": {
+        "min": 73.94626,
+        "p10": 77.55702,
+        "median": 86.4238,
+        "mean": 92.85144,
+        "p90": 88.56,
+        "max": 198.72
+      },
+      "vegetation_code_counts": {
+        "3": 2934,
+        "5": 1584,
+        "6": 2512,
+        "7": 5658,
+        "8": 1192
+      },
+      "resource_context": {
+        "rainfed": {
+          "cells": 2628,
+          "km2": 11466.813186,
+          "pct_land": 18.93372
+        },
+        "water_limited": {
+          "cells": 10702,
+          "km2": 46696.284137,
+          "pct_land": 77.10375
+        },
+        "irrigation_context": {
+          "cells": 1821,
+          "km2": 7945.61142,
+          "pct_land": 13.1196
+        },
+        "forest_potential": {
+          "cells": 2514,
+          "km2": 10969.394349,
+          "pct_land": 18.11239
+        },
+        "grazing_potential": {
+          "cells": 7894,
+          "km2": 34444.072788,
+          "pct_land": 56.8732
+        },
+        "agricultural_settlement_context": {
+          "cells": 78,
+          "km2": 340.339204,
+          "pct_land": 0.56196
+        },
+        "prospect_bits": {
+          "cells": 676,
+          "km2": 2949.606436,
+          "pct_land": 4.87032,
+          "code_counts": {
+            "0": 13204,
+            "8": 676
+          }
+        },
+        "coast_near": {
+          "cells": 510,
+          "km2": 2225.294796,
+          "pct_land": 3.67435
+        },
+        "waterbody_near": {
+          "cells": 0,
+          "km2": 0.0,
+          "pct_land": 0.0
+        },
+        "drainage_near": {
+          "cells": 2204,
+          "km2": 9616.764178,
+          "pct_land": 15.87896
+        },
+        "water_overlay": {
+          "cells": 550,
+          "km2": 2399.827721,
+          "pct_land": 3.96254,
+          "code_counts": {
+            "0": 13330,
+            "4": 550
+          }
+        }
+      },
+      "population_candidate": 3190638,
+      "hubs": [
+        {
+          "id": "N15-U01",
+          "name_ja": "マルザーン",
+          "name_en": "Marzaan",
+          "cell_id": 1126581,
+          "lon": 9.78,
+          "lat": 29.955903,
+          "height_m": 38,
+          "island_component": null,
+          "population": 895151,
+          "catchment_urban_total": 1377156,
+          "primary": true,
+          "capital_adopted": false,
+          "water_supply_verified": false,
+          "road_or_port_verified": false,
+          "upstream_context_flags": {
+            "river_or_lake_context": true,
+            "coastal_context": true,
+            "rainfed_context": true
+          }
+        },
+        {
+          "id": "N15-U02",
+          "name_ja": null,
+          "name_en": null,
+          "cell_id": 1477579,
+          "lon": 9.54,
+          "lat": 20.080089,
+          "height_m": 247,
+          "island_component": null,
+          "population": 320405,
+          "catchment_urban_total": 616164,
+          "primary": false,
+          "capital_adopted": false,
+          "water_supply_verified": false,
+          "road_or_port_verified": false,
+          "upstream_context_flags": {
+            "river_or_lake_context": true,
+            "coastal_context": false,
+            "rainfed_context": true
+          }
+        },
+        {
+          "id": "N15-U03",
+          "name_ja": null,
+          "name_en": null,
+          "cell_id": 1048530,
+          "lon": 3.66,
+          "lat": 32.276119,
+          "height_m": 30,
+          "island_component": null,
+          "population": 105893,
+          "catchment_urban_total": 203641,
+          "primary": false,
+          "capital_adopted": false,
+          "water_supply_verified": false,
+          "road_or_port_verified": false,
+          "upstream_context_flags": {
+            "river_or_lake_context": true,
+            "coastal_context": true,
+            "rainfed_context": false
+          }
+        }
+      ],
+      "scope": "W60 nature elevation; W58 coarse climate + W62 lapse correction; W64 soil/W65 resources; effective W71 atlas"
+    },
+    {
+      "id": "N18",
+      "name_ja": "ムヴァリ",
+      "name_en": "Mvari",
+      "raw_atlas_cells": 20410,
+      "effective_land_cells": 20410,
+      "area_km2": 89055.425083,
+      "area_matches_city_country_ledger": true,
+      "longitude_bounds_centers": [
+        5.340000000000003,
+        30.539999999999992
+      ],
+      "longitude_wraps": false,
+      "longitude_span_deg": 25.32,
+      "latitude_bounds_centers": [
+        -13.847196508034578,
+        5.393766471261853
+      ],
+      "height_m": {
+        "min": 20.0,
+        "p10": 318.0,
+        "median": 720.0,
+        "mean": 817.82773,
+        "p90": 1488.0,
+        "max": 1685.0
+      },
+      "seasonal_mean_temp_C": [
+        25.149,
+        21.8,
+        24.507,
+        24.011
+      ],
+      "seasonal_mean_precip_mm_model_interval": [
+        766.826,
+        227.755,
+        486.965,
+        672.803
+      ],
+      "annual_precip_mm_model_year": {
+        "min": 766.02295,
+        "p10": 979.1449,
+        "median": 1914.70581,
+        "mean": 2154.34717,
+        "p90": 3412.11792,
+        "max": 7774.70068
+      },
+      "soil_capacity_mm": {
+        "min": 57.7458,
+        "p10": 75.89282,
+        "median": 81.30801,
+        "mean": 88.43763,
+        "p90": 87.66546,
+        "max": 197.14476
+      },
+      "vegetation_code_counts": {
+        "1": 12595,
+        "2": 4052,
+        "3": 276,
+        "4": 3191,
+        "5": 296
+      },
+      "resource_context": {
+        "rainfed": {
+          "cells": 20254,
+          "km2": 88374.746675,
+          "pct_land": 99.23567
+        },
+        "water_limited": {
+          "cells": 0,
+          "km2": 0.0,
+          "pct_land": 0.0
+        },
+        "irrigation_context": {
+          "cells": 0,
+          "km2": 0.0,
+          "pct_land": 0.0
+        },
+        "forest_potential": {
+          "cells": 20180,
+          "km2": 88051.860763,
+          "pct_land": 98.8731
+        },
+        "grazing_potential": {
+          "cells": 4325,
+          "km2": 18871.372537,
+          "pct_land": 21.19059
+        },
+        "agricultural_settlement_context": {
+          "cells": 2875,
+          "km2": 12544.553999,
+          "pct_land": 14.08623
+        },
+        "prospect_bits": {
+          "cells": 8410,
+          "km2": 36695.547523,
+          "pct_land": 41.20529,
+          "code_counts": {
+            "0": 12000,
+            "8": 8410
+          }
+        },
+        "coast_near": {
+          "cells": 9,
+          "km2": 39.269908,
+          "pct_land": 0.0441
+        },
+        "waterbody_near": {
+          "cells": 224,
+          "km2": 977.384381,
+          "pct_land": 1.0975
+        },
+        "drainage_near": {
+          "cells": 2720,
+          "km2": 11868.238914,
+          "pct_land": 13.3268
+        },
+        "water_overlay": {
+          "cells": 139,
+          "km2": 606.501915,
+          "pct_land": 0.68104,
+          "code_counts": {
+            "0": 20271,
+            "2": 136,
+            "3": 3
+          }
+        }
+      },
+      "population_candidate": 11282727,
+      "hubs": [
+        {
+          "id": "N18-U01",
+          "name_ja": "モンデラ",
+          "name_en": "Mondera",
+          "cell_id": 2596692,
+          "lon": 23.1,
+          "lat": -8.858804,
+          "height_m": 922,
+          "island_component": null,
+          "population": 1407004,
+          "catchment_urban_total": 2164621,
+          "primary": true,
+          "capital_adopted": false,
+          "water_supply_verified": false,
+          "road_or_port_verified": false,
+          "upstream_context_flags": {
+            "river_or_lake_context": true,
+            "coastal_context": false,
+            "rainfed_context": true
+          }
+        },
+        {
+          "id": "N18-U02",
+          "name_ja": null,
+          "name_en": null,
+          "cell_id": 2461548,
+          "lon": 5.82,
+          "lat": -5.393766,
+          "height_m": 30,
+          "island_component": null,
+          "population": 162068,
+          "catchment_urban_total": 311670,
+          "primary": false,
+          "capital_adopted": false,
+          "water_supply_verified": false,
+          "road_or_port_verified": false,
+          "upstream_context_flags": {
+            "river_or_lake_context": true,
+            "coastal_context": true,
+            "rainfed_context": true
+          }
+        },
+        {
+          "id": "N18-U03",
+          "name_ja": null,
+          "name_en": null,
+          "cell_id": 2293599,
+          "lon": 11.94,
+          "lat": -1.107787,
+          "height_m": 346,
+          "island_component": null,
+          "population": 1485737,
+          "catchment_urban_total": 2857186,
+          "primary": false,
+          "capital_adopted": false,
+          "water_supply_verified": false,
+          "road_or_port_verified": false,
+          "upstream_context_flags": {
+            "river_or_lake_context": true,
+            "coastal_context": false,
+            "rainfed_context": true
+          }
+        },
+        {
+          "id": "N18-U04",
+          "name_ja": null,
+          "name_en": null,
+          "cell_id": 2191687,
+          "lon": 22.5,
+          "lat": 1.489858,
+          "height_m": 988,
+          "island_component": null,
+          "population": 495099,
+          "catchment_urban_total": 952114,
+          "primary": false,
+          "capital_adopted": false,
+          "water_supply_verified": false,
+          "road_or_port_verified": false,
+          "upstream_context_flags": {
+            "river_or_lake_context": true,
+            "coastal_context": false,
+            "rainfed_context": true
+          }
+        },
+        {
+          "id": "N18-U05",
+          "name_ja": null,
+          "name_en": null,
+          "cell_id": 2491611,
+          "lon": 13.38,
+          "lat": -6.161617,
+          "height_m": 297,
+          "island_component": null,
+          "population": 526447,
+          "catchment_urban_total": 1012398,
+          "primary": false,
+          "capital_adopted": false,
+          "water_supply_verified": false,
+          "road_or_port_verified": false,
+          "upstream_context_flags": {
+            "river_or_lake_context": true,
+            "coastal_context": false,
+            "rainfed_context": true
+          }
+        }
+      ],
+      "scope": "W60 nature elevation; W58 coarse climate + W62 lapse correction; W64 soil/W65 resources; effective W71 atlas"
+    },
+    {
+      "id": "N21",
+      "name_ja": "アーヴェリア",
+      "name_en": "Arveria",
+      "raw_atlas_cells": 102318,
+      "effective_land_cells": 102318,
+      "area_km2": 446446.496014,
+      "area_matches_city_country_ledger": true,
+      "longitude_bounds_centers": [
+        -166.98,
+        -63.66
+      ],
+      "longitude_wraps": false,
+      "longitude_span_deg": 103.44,
+      "latitude_bounds_centers": [
+        22.20985295746736,
+        74.43642481289545
+      ],
+      "height_m": {
+        "min": 15.0,
+        "p10": 79.0,
+        "median": 363.0,
+        "mean": 769.9537,
+        "p90": 2258.0,
+        "max": 4474.0
+      },
+      "seasonal_mean_temp_C": [
+        -1.165,
+        17.492,
+        7.23,
+        -10.287
+      ],
+      "seasonal_mean_precip_mm_model_interval": [
+        130.483,
+        208.91,
+        210.707,
+        142.327
+      ],
+      "annual_precip_mm_model_year": {
+        "min": 64.59225,
+        "p10": 162.77231,
+        "median": 550.40985,
+        "mean": 692.41901,
+        "p90": 1339.95862,
+        "max": 11520.01465
+      },
+      "soil_capacity_mm": {
+        "min": 1.02821,
+        "p10": 9.41434,
+        "median": 85.92305,
+        "mean": 72.52571,
+        "p90": 115.68902,
+        "max": 198.72
+      },
+      "vegetation_code_counts": {
+        "1": 5,
+        "2": 18,
+        "3": 1364,
+        "4": 4947,
+        "5": 13476,
+        "6": 26033,
+        "7": 5049,
+        "8": 16814,
+        "9": 8692,
+        "10": 20738,
+        "11": 5182
+      },
+      "resource_context": {
+        "rainfed": {
+          "cells": 43697,
+          "km2": 190664.130811,
+          "pct_land": 42.70705
+        },
+        "water_limited": {
+          "cells": 20525,
+          "km2": 89557.207243,
+          "pct_land": 20.06001
+        },
+        "irrigation_context": {
+          "cells": 2417,
+          "km2": 10546.152005,
+          "pct_land": 2.36224
+        },
+        "forest_potential": {
+          "cells": 50124,
+          "km2": 218707.208567,
+          "pct_land": 48.98845
+        },
+        "grazing_potential": {
+          "cells": 30668,
+          "km2": 133814.39375,
+          "pct_land": 29.97322
+        },
+        "agricultural_settlement_context": {
+          "cells": 11276,
+          "km2": 49200.831614,
+          "pct_land": 11.02054
+        },
+        "prospect_bits": {
+          "cells": 30864,
+          "km2": 134669.605084,
+          "pct_land": 30.16478,
+          "code_counts": {
+            "0": 71454,
+            "2": 19770,
+            "4": 11094
+          }
+        },
+        "coast_near": {
+          "cells": 5566,
+          "km2": 24286.256542,
+          "pct_land": 5.4399
+        },
+        "waterbody_near": {
+          "cells": 396,
+          "km2": 1727.875959,
+          "pct_land": 0.38703
+        },
+        "drainage_near": {
+          "cells": 15927,
+          "km2": 69494.647491,
+          "pct_land": 15.56618
+        },
+        "water_overlay": {
+          "cells": 990,
+          "km2": 4319.689899,
+          "pct_land": 0.96757,
+          "code_counts": {
+            "0": 101328,
+            "2": 680,
+            "3": 310
+          }
+        }
+      },
+      "population_candidate": 36814464,
+      "hubs": [
+        {
+          "id": "N21-U01",
+          "name_ja": "リバーヘイヴン",
+          "name_en": "Riverhaven",
+          "cell_id": 1185697,
+          "lon": -96.3,
+          "lat": 28.207535,
+          "height_m": 29,
+          "island_component": null,
+          "population": 3150262,
+          "catchment_urban_total": 4846557,
+          "primary": true,
+          "capital_adopted": false,
+          "water_supply_verified": false,
+          "road_or_port_verified": false,
+          "upstream_context_flags": {
+            "river_or_lake_context": true,
+            "coastal_context": true,
+            "rainfed_context": true
+          }
+        },
+        {
+          "id": "N21-U02",
+          "name_ja": null,
+          "name_en": null,
+          "cell_id": 810481,
+          "lon": -122.22,
+          "lat": 39.742126,
+          "height_m": 26,
+          "island_component": null,
+          "population": 696517,
+          "catchment_urban_total": 1339455,
+          "primary": false,
+          "capital_adopted": false,
+          "water_supply_verified": false,
+          "road_or_port_verified": false,
+          "upstream_context_flags": {
+            "river_or_lake_context": true,
+            "coastal_context": true,
+            "rainfed_context": true
+          }
+        },
+        {
+          "id": "N21-U03",
+          "name_ja": null,
+          "name_en": null,
+          "cell_id": 867654,
+          "lon": -101.46,
+          "lat": 37.879294,
+          "height_m": 314,
+          "island_component": null,
+          "population": 2811961,
+          "catchment_urban_total": 5407618,
+          "primary": false,
+          "capital_adopted": false,
+          "water_supply_verified": false,
+          "road_or_port_verified": false,
+          "upstream_context_flags": {
+            "river_or_lake_context": true,
+            "coastal_context": false,
+            "rainfed_context": true
+          }
+        },
+        {
+          "id": "N21-U04",
+          "name_ja": null,
+          "name_en": null,
+          "cell_id": 969734,
+          "lon": -91.86,
+          "lat": 34.657301,
+          "height_m": 235,
+          "island_component": null,
+          "population": 2363784,
+          "catchment_urban_total": 4545739,
+          "primary": false,
+          "capital_adopted": false,
+          "water_supply_verified": false,
+          "road_or_port_verified": false,
+          "upstream_context_flags": {
+            "river_or_lake_context": true,
+            "coastal_context": false,
+            "rainfed_context": true
+          }
+        },
+        {
+          "id": "N21-U05",
+          "name_ja": null,
+          "name_en": null,
+          "cell_id": 621605,
+          "lon": -107.34,
+          "lat": 46.330377,
+          "height_m": 442,
+          "island_component": null,
+          "population": 1504870,
+          "catchment_urban_total": 2893981,
+          "primary": false,
+          "capital_adopted": false,
+          "water_supply_verified": false,
+          "road_or_port_verified": false,
+          "upstream_context_flags": {
+            "river_or_lake_context": true,
+            "coastal_context": false,
+            "rainfed_context": true
+          }
+        },
+        {
+          "id": "N21-U06",
+          "name_ja": null,
+          "name_en": null,
+          "cell_id": 576460,
+          "lon": -124.74,
+          "lat": 48.016144,
+          "height_m": 44,
+          "island_component": null,
+          "population": 343035,
+          "catchment_urban_total": 659683,
+          "primary": false,
+          "capital_adopted": false,
+          "water_supply_verified": false,
+          "road_or_port_verified": false,
+          "upstream_context_flags": {
+            "river_or_lake_context": true,
+            "coastal_context": true,
+            "rainfed_context": true
+          }
+        },
+        {
+          "id": "N21-U07",
+          "name_ja": null,
+          "name_en": null,
+          "cell_id": 705709,
+          "lon": -94.86,
+          "lat": 43.314302,
+          "height_m": 327,
+          "island_component": null,
+          "population": 3435336,
+          "catchment_urban_total": 6606416,
+          "primary": false,
+          "capital_adopted": false,
+          "water_supply_verified": false,
+          "road_or_port_verified": false,
+          "upstream_context_flags": {
+            "river_or_lake_context": true,
+            "coastal_context": false,
+            "rainfed_context": true
+          }
+        },
+        {
+          "id": "N21-U08",
+          "name_ja": null,
+          "name_en": null,
+          "cell_id": 609963,
+          "lon": -64.38,
+          "lat": 46.774732,
+          "height_m": 131,
+          "island_component": null,
+          "population": 262680,
+          "catchment_urban_total": 505154,
+          "primary": false,
+          "capital_adopted": false,
+          "water_supply_verified": false,
+          "road_or_port_verified": false,
+          "upstream_context_flags": {
+            "river_or_lake_context": true,
+            "coastal_context": false,
+            "rainfed_context": true
+          }
+        }
+      ],
+      "scope": "W60 nature elevation; W58 coarse climate + W62 lapse correction; W64 soil/W65 resources; effective W71 atlas"
+    },
+    {
+      "id": "N25",
+      "name_ja": "ケルナヤ",
+      "name_en": "Kernaya",
+      "raw_atlas_cells": 16297,
+      "effective_land_cells": 16297,
+      "area_km2": 71109.077049,
+      "area_matches_city_country_ledger": true,
+      "longitude_bounds_centers": [
+        -85.74,
+        -68.94
+      ],
+      "longitude_wraps": false,
+      "longitude_span_deg": 16.92,
+      "latitude_bounds_centers": [
+        -17.898598040951022,
+        0.3437767397599723
+      ],
+      "height_m": {
+        "min": 18.0,
+        "p10": 313.0,
+        "median": 1435.0,
+        "mean": 1863.46137,
+        "p90": 4129.0,
+        "max": 5055.0
+      },
+      "seasonal_mean_temp_C": [
+        18.474,
+        12.806,
+        16.63,
+        19.11
+      ],
+      "seasonal_mean_precip_mm_model_interval": [
+        844.699,
+        165.408,
+        624.924,
+        981.692
+      ],
+      "annual_precip_mm_model_year": {
+        "min": 4.79236,
+        "p10": 14.72536,
+        "median": 879.80182,
+        "mean": 2616.71826,
+        "p90": 5580.11133,
+        "max": 167918.875
+      },
+      "soil_capacity_mm": {
+        "min": 4.45765,
+        "p10": 9.60057,
+        "median": 14.98514,
+        "mean": 35.41922,
+        "p90": 87.00005,
+        "max": 198.72
+      },
+      "vegetation_code_counts": {
+        "1": 5059,
+        "2": 338,
+        "3": 656,
+        "4": 1551,
+        "5": 447,
+        "6": 440,
+        "7": 1724,
+        "8": 2574,
+        "10": 3506,
+        "11": 2
+      },
+      "resource_context": {
+        "rainfed": {
+          "cells": 4038,
+          "km2": 17619.098799,
+          "pct_land": 24.77757
+        },
+        "water_limited": {
+          "cells": 400,
+          "km2": 1745.329252,
+          "pct_land": 2.45444
+        },
+        "irrigation_context": {
+          "cells": 0,
+          "km2": 0.0,
+          "pct_land": 0.0
+        },
+        "forest_potential": {
+          "cells": 6759,
+          "km2": 29491.701036,
+          "pct_land": 41.47389
+        },
+        "grazing_potential": {
+          "cells": 1655,
+          "km2": 7221.29978,
+          "pct_land": 10.15524
+        },
+        "agricultural_settlement_context": {
+          "cells": 1028,
+          "km2": 4485.496178,
+          "pct_land": 6.30791
+        },
+        "prospect_bits": {
+          "cells": 9942,
+          "km2": 43380.158558,
+          "pct_land": 61.00509,
+          "code_counts": {
+            "0": 6355,
+            "1": 9942
+          }
+        },
+        "coast_near": {
+          "cells": 918,
+          "km2": 4005.530633,
+          "pct_land": 5.63294
+        },
+        "waterbody_near": {
+          "cells": 180,
+          "km2": 785.398163,
+          "pct_land": 1.1045
+        },
+        "drainage_near": {
+          "cells": 1129,
+          "km2": 4926.191814,
+          "pct_land": 6.92766
+        },
+        "water_overlay": {
+          "cells": 260,
+          "km2": 1134.464014,
+          "pct_land": 1.59539,
+          "code_counts": {
+            "0": 16037,
+            "2": 225,
+            "3": 35
+          }
+        }
+      },
+      "population_candidate": 2886951,
+      "hubs": [
+        {
+          "id": "N25-U01",
+          "name_ja": "アヤルコ",
+          "name_en": "Ayarco",
+          "cell_id": 2595904,
+          "lon": -71.46,
+          "lat": -8.858804,
+          "height_m": 301,
+          "island_component": null,
+          "population": 445851,
+          "catchment_urban_total": 685924,
+          "primary": true,
+          "capital_adopted": false,
+          "water_supply_verified": false,
+          "road_or_port_verified": false,
+          "upstream_context_flags": {
+            "river_or_lake_context": true,
+            "coastal_context": false,
+            "rainfed_context": true
+          }
+        },
+        {
+          "id": "N25-U02",
+          "name_ja": null,
+          "name_en": null,
+          "cell_id": 2307869,
+          "lon": -75.66,
+          "lat": -1.489858,
+          "height_m": 299,
+          "island_component": null,
+          "population": 340274,
+          "catchment_urban_total": 654374,
+          "primary": false,
+          "capital_adopted": false,
+          "water_supply_verified": false,
+          "road_or_port_verified": false,
+          "upstream_context_flags": {
+            "river_or_lake_context": true,
+            "coastal_context": false,
+            "rainfed_context": true
+          }
+        },
+        {
+          "id": "N25-U03",
+          "name_ja": null,
+          "name_en": null,
+          "cell_id": 2520863,
+          "lon": -76.38,
+          "lat": -6.930579,
+          "height_m": 525,
+          "island_component": null,
+          "population": 294942,
+          "catchment_urban_total": 567196,
+          "primary": false,
+          "capital_adopted": false,
+          "water_supply_verified": false,
+          "road_or_port_verified": false,
+          "upstream_context_flags": {
+            "river_or_lake_context": true,
+            "coastal_context": false,
+            "rainfed_context": true
+          }
+        }
+      ],
+      "scope": "W60 nature elevation; W58 coarse climate + W62 lapse correction; W64 soil/W65 resources; effective W71 atlas"
+    },
+    {
+      "id": "N28",
+      "name_ja": "オルメイラ",
+      "name_en": "Ormeira",
+      "raw_atlas_cells": 58748,
+      "effective_land_cells": 58748,
+      "area_km2": 256336.50724,
+      "area_matches_city_country_ledger": true,
+      "longitude_bounds_centers": [
+        63.41999999999999,
+        107.57999999999998
+      ],
+      "longitude_wraps": false,
+      "longitude_span_deg": 44.28,
+      "latitude_bounds_centers": [
+        -48.13047610631823,
+        -20.08008939593831
+      ],
+      "height_m": {
+        "min": 15.0,
+        "p10": 56.0,
+        "median": 317.0,
+        "mean": 427.90012,
+        "p90": 1128.0,
+        "max": 1821.0
+      },
+      "seasonal_mean_temp_C": [
+        17.663,
+        3.034,
+        11.15,
+        24.763
+      ],
+      "seasonal_mean_precip_mm_model_interval": [
+        132.086,
+        103.12,
+        85.274,
+        228.306
+      ],
+      "annual_precip_mm_model_year": {
+        "min": 108.18605,
+        "p10": 206.73547,
+        "median": 447.93857,
+        "mean": 548.78998,
+        "p90": 1005.36035,
+        "max": 1876.64624
+      },
+      "soil_capacity_mm": {
+        "min": 78.18201,
+        "p10": 84.76535,
+        "median": 86.99255,
+        "mean": 102.24107,
+        "p90": 120.6396,
+        "max": 198.72
+      },
+      "vegetation_code_counts": {
+        "2": 45,
+        "3": 3693,
+        "4": 3712,
+        "5": 13728,
+        "6": 8547,
+        "7": 17973,
+        "8": 11048,
+        "10": 2
+      },
+      "resource_context": {
+        "rainfed": {
+          "cells": 25585,
+          "km2": 111635.622281,
+          "pct_land": 43.55042
+        },
+        "water_limited": {
+          "cells": 32694,
+          "km2": 142654.486412,
+          "pct_land": 55.65126
+        },
+        "irrigation_context": {
+          "cells": 5461,
+          "km2": 23828.107613,
+          "pct_land": 9.29564
+        },
+        "forest_potential": {
+          "cells": 23613,
+          "km2": 103031.149068,
+          "pct_land": 40.19371
+        },
+        "grazing_potential": {
+          "cells": 24062,
+          "km2": 104990.281154,
+          "pct_land": 40.95799
+        },
+        "agricultural_settlement_context": {
+          "cells": 4911,
+          "km2": 21428.279891,
+          "pct_land": 8.35943
+        },
+        "prospect_bits": {
+          "cells": 10746,
+          "km2": 46888.270355,
+          "pct_land": 18.29169,
+          "code_counts": {
+            "0": 48002,
+            "4": 10746
+          }
+        },
+        "coast_near": {
+          "cells": 3271,
+          "km2": 14272.429958,
+          "pct_land": 5.56785
+        },
+        "waterbody_near": {
+          "cells": 0,
+          "km2": 0.0,
+          "pct_land": 0.0
+        },
+        "drainage_near": {
+          "cells": 10494,
+          "km2": 45788.712926,
+          "pct_land": 17.86274
+        },
+        "water_overlay": {
+          "cells": 256,
+          "km2": 1117.010721,
+          "pct_land": 0.43576,
+          "code_counts": {
+            "0": 58492,
+            "4": 256
+          }
+        }
+      },
+      "population_candidate": 25421569,
+      "hubs": [
+        {
+          "id": "N28-U01",
+          "name_ja": "メロウベイ",
+          "name_en": "Mellow Bay",
+          "cell_id": 3632193,
+          "lon": 83.22,
+          "lat": -37.879294,
+          "height_m": 38,
+          "island_component": null,
+          "population": 2911416,
+          "catchment_urban_total": 4479102,
+          "primary": true,
+          "capital_adopted": false,
+          "water_supply_verified": false,
+          "road_or_port_verified": false,
+          "upstream_context_flags": {
+            "river_or_lake_context": true,
+            "coastal_context": true,
+            "rainfed_context": true
+          }
+        },
+        {
+          "id": "N28-U02",
+          "name_ja": null,
+          "name_en": null,
+          "cell_id": 3563043,
+          "lon": 65.22,
+          "lat": -35.685335,
+          "height_m": 28,
+          "island_component": null,
+          "population": 1399767,
+          "catchment_urban_total": 2691859,
+          "primary": false,
+          "capital_adopted": false,
+          "water_supply_verified": false,
+          "road_or_port_verified": false,
+          "upstream_context_flags": {
+            "river_or_lake_context": true,
+            "coastal_context": true,
+            "rainfed_context": true
+          }
+        },
+        {
+          "id": "N28-U03",
+          "name_ja": null,
+          "name_en": null,
+          "cell_id": 3173371,
+          "lon": 104.58,
+          "lat": -24.204835,
+          "height_m": 31,
+          "island_component": null,
+          "population": 1206746,
+          "catchment_urban_total": 2320666,
+          "primary": false,
+          "capital_adopted": false,
+          "water_supply_verified": false,
+          "road_or_port_verified": false,
+          "upstream_context_flags": {
+            "river_or_lake_context": true,
+            "coastal_context": true,
+            "rainfed_context": true
+          }
+        },
+        {
+          "id": "N28-U04",
+          "name_ja": null,
+          "name_en": null,
+          "cell_id": 3785261,
+          "lon": 91.38,
+          "lat": -43.000128,
+          "height_m": 26,
+          "island_component": null,
+          "population": 1323678,
+          "catchment_urban_total": 2545534,
+          "primary": false,
+          "capital_adopted": false,
+          "water_supply_verified": false,
+          "road_or_port_verified": false,
+          "upstream_context_flags": {
+            "river_or_lake_context": true,
+            "coastal_context": true,
+            "rainfed_context": true
+          }
+        },
+        {
+          "id": "N28-U05",
+          "name_ja": null,
+          "name_en": null,
+          "cell_id": 3680109,
+          "lon": 73.14,
+          "lat": -39.444712,
+          "height_m": 34,
+          "island_component": null,
+          "population": 1103829,
+          "catchment_urban_total": 2122748,
+          "primary": false,
+          "capital_adopted": false,
+          "water_supply_verified": false,
+          "road_or_port_verified": false,
+          "upstream_context_flags": {
+            "river_or_lake_context": true,
+            "coastal_context": true,
+            "rainfed_context": true
+          }
+        },
+        {
+          "id": "N28-U06",
+          "name_ja": null,
+          "name_en": null,
+          "cell_id": 3569244,
+          "lon": 89.34,
+          "lat": -35.873667,
+          "height_m": 247,
+          "island_component": null,
+          "population": 1844663,
+          "catchment_urban_total": 3547428,
+          "primary": false,
+          "capital_adopted": false,
+          "water_supply_verified": false,
+          "road_or_port_verified": false,
+          "upstream_context_flags": {
+            "river_or_lake_context": true,
+            "coastal_context": false,
+            "rainfed_context": true
+          }
+        },
+        {
+          "id": "N28-U07",
+          "name_ja": null,
+          "name_en": null,
+          "cell_id": 3491383,
+          "lon": 106.02,
+          "lat": -33.458533,
+          "height_m": 25,
+          "island_component": null,
+          "population": 459094,
+          "catchment_urban_total": 882874,
+          "primary": false,
+          "capital_adopted": false,
+          "water_supply_verified": false,
+          "road_or_port_verified": false,
+          "upstream_context_flags": {
+            "river_or_lake_context": true,
+            "coastal_context": true,
+            "rainfed_context": false
+          }
+        }
+      ],
+      "scope": "W60 nature elevation; W58 coarse climate + W62 lapse correction; W64 soil/W65 resources; effective W71 atlas"
+    }
+  ],
+  "N08_islands": [
+    {
+      "component": 2,
+      "cells": 3892,
+      "area_km2": 16982.053621904826,
+      "centroid_lon": 130.02366906474822,
+      "centroid_lat": 34.282881379692036,
+      "hubs": [
+        "N08-U01",
+        "N08-U03"
+      ]
+    },
+    {
+      "component": 1,
+      "cells": 1123,
+      "area_km2": 4900.0118749740805,
+      "centroid_lon": 139.1816740872663,
+      "centroid_lat": 42.541501828703446,
+      "hubs": [
+        "N08-U02"
+      ]
+    },
+    {
+      "component": 3,
+      "cells": 293,
+      "area_km2": 1278.4536770858465,
+      "centroid_lon": 125.86996587030717,
+      "centroid_lat": 31.617021024361414,
+      "hubs": []
+    },
+    {
+      "component": 4,
+      "cells": 13,
+      "area_km2": 56.72320068981571,
+      "centroid_lon": 125.10923076923075,
+      "centroid_lat": 30.13920228734764,
+      "hubs": []
+    },
+    {
+      "component": 6,
+      "cells": 13,
+      "area_km2": 56.72320068981571,
+      "centroid_lon": 122.45999999999998,
+      "centroid_lat": 28.19419932168428,
+      "hubs": []
+    },
+    {
+      "component": 5,
+      "cells": 11,
+      "area_km2": 47.99655442984407,
+      "centroid_lon": 121.01999999999998,
+      "centroid_lat": 29.52398605080205,
+      "hubs": []
+    }
+  ],
+  "gaps": [
+    "国境・主都市候補の正式採用なし",
+    "標高はW60粗格子候補、山・谷・河川の詳細造形や実流量未検証",
+    "気候はW58比較候補（四季モデル区間・実暦換算不可）",
+    "N08全球気候・海流再計算未実施",
+    "水・地質・生態・農地は潜在条件であって実供給/埋蔵/耕作/輸送の確認ではない",
+    "都市候補の首都採用・給水・道路港の実在確認は未済"
+  ]
+}
