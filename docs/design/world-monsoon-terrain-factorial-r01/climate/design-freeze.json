@@ -1,0 +1,10 @@
+{
+  "status": "predeclared single W wind rule prior to outcome",
+  "W110_commit": "b8e14822756b457138763010ce74fa1a8dc249ab",
+  "W109_L_reference": "aa8ecba2129afb25c3882a1d97a33017a1e7f6af",
+  "baseline_exact_w110_sha": "65c3a8161786f4124c096fc69e79d13f12c000797ebac9f07fc1fcc69f80bb0c",
+  "wind_rule": "On equal-area 300x600 projected 110 km Gaussian (sigma =110/sqrt(area per cell)); smooth A=L*(tland-tsea). Centered spherical grad_e=(roll(A,-1)-roll(A,1))/(2*ew), grad_n = -gradient(A,row)/(R*abs(gradient(lat,row))). Unit direction sign(season coefficient)*(3.3,8.5)/hypot(3.3,8.5). gate=clip(dot(grad,dir)/max(norm,1e-15),0,1)*tanh(110*norm/(3/1.3 °C)). G01 wind original amplitude × gate. Retain old G01 envelope, seasonal coefficients, eastmon, generic thermal winds, W57 paths, evaporation/condensation/polar and horizontal mixing. No new region masks, rain multiplier or output-tuned parameters. No subgrid barriers in first factorial.",
+  "rationale": "Same pressure-gradient proxy as prior common thermal wind, but additional G01 flow occurs only where broad thermal contrast supports its original seasonal direction. 110 km inherited continental attenuation; 3/1.3 from prior general thermal wind cap/response, not calibrated to country. Not actual pressure physics. D separate native elevation candidate only; ocean decoded L held fixed across L,W,D,DW to isolate factors. If D alters W57 path then note routing as inherited response, no separate tuning. User-selected C comparison; no automatic adoption.",
+  "runner_sha256": "57dc93d86fc46a31b732b30a4742bd62e76316f70f2d0f17e5a7c503452af75a",
+  "frozen_utc": "2026-12-26T13:44:00.354926+00:00"
+}
