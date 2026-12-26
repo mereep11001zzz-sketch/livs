@@ -1,0 +1,74 @@
+{
+  "status": "artificial_nonhuman_only",
+  "epsilon": 0.0001,
+  "seam_samples_per_side": 17,
+  "thresholds": {
+    "trace_gap": 0.001,
+    "slope_jump": 0.002,
+    "curvature_jump": 0.02,
+    "crest_min": 0.1
+  },
+  "cases": {
+    "pasted": {
+      "trace_gap": 0.21999999999999997,
+      "slope_jump": 4.800000036331298e-05,
+      "curvature_jump": 9.71445146547012e-09,
+      "center_relief": 0.22,
+      "gates": {
+        "C0_trace": false,
+        "C1_slope": true,
+        "C2_curvature": true,
+        "positive_feature": true
+      },
+      "pass_all": false
+    },
+    "crease": {
+      "trace_gap": 5.551115123125783e-17,
+      "slope_jump": 0.22004799999988944,
+      "curvature_jump": 6.938893903907228e-09,
+      "center_relief": 0.22,
+      "gates": {
+        "C0_trace": true,
+        "C1_slope": false,
+        "C2_curvature": true,
+        "positive_feature": true
+      },
+      "pass_all": false
+    },
+    "connected": {
+      "trace_gap": 1.0556291951679952e-11,
+      "slope_jump": 4.8123160456547964e-05,
+      "curvature_jump": 0.002110682462141966,
+      "center_relief": 0.22,
+      "gates": {
+        "C0_trace": true,
+        "C1_slope": true,
+        "C2_curvature": true,
+        "positive_feature": true
+      },
+      "pass_all": true
+    },
+    "inverted": {
+      "trace_gap": 1.0556347462831184e-11,
+      "slope_jump": 4.790048635516797e-05,
+      "curvature_jump": 0.0021106741354692815,
+      "center_relief": -0.22,
+      "gates": {
+        "C0_trace": true,
+        "C1_slope": true,
+        "C2_curvature": true,
+        "positive_feature": false
+      },
+      "pass_all": false
+    }
+  },
+  "expected_pass": [
+    "connected"
+  ],
+  "negative": [
+    "pasted",
+    "crease",
+    "inverted"
+  ],
+  "human_visual_pass": false
+}

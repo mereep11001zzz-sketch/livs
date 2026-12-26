@@ -1,0 +1,110 @@
+{
+  "status": "synthetic_same_save_design_candidate_only",
+  "fixed_parent": "cdf73059c0fbf1bc4726bc79205ace9c0397a695",
+  "source_sha256": {
+    "snapshot": "8a346ad0e4296087e4f044efe31f7aae7ee45bd7c9b45bae0df0c9ddcc9b1b6e",
+    "life": "9725c81261bdf22907883a3080f9b1218674a298b86a13ee2d2b62415b58530c",
+    "bridge": "c91995655258ab9f3914b5459d4f10faa001d766f49dfaa6191be69d2933f640",
+    "old_separate_probe": "046d422c8894dfe35de750bcfedb3eb9fec6f833d61d96c7a1b494d59755d7e9",
+    "district": "bebff39740d13da2b4d855b1715373a5bbae9e4ab63a35ab00dd412b484dc8d7"
+  },
+  "world_id": "world:w131-fixture",
+  "branch_id": "branch:main",
+  "person_count": 8,
+  "world_time_us": "43200000000",
+  "passed": 19,
+  "tests": [
+    {
+      "name": "same immutable life snapshot reloaded",
+      "pass": true
+    },
+    {
+      "name": "8 person IDs exact",
+      "pass": true
+    },
+    {
+      "name": "clock 720 min",
+      "pass": true
+    },
+    {
+      "name": "origin unknown rather than false country",
+      "pass": true
+    },
+    {
+      "name": "no invented body position",
+      "pass": true
+    },
+    {
+      "name": "original money and inventory retained",
+      "pass": true
+    },
+    {
+      "name": "original transaction/owner/claims retained",
+      "pass": true
+    },
+    {
+      "name": "corrupt bytes without new hash",
+      "pass": true,
+      "rejected": "payload digest"
+    },
+    {
+      "name": "different synthetic world",
+      "pass": true,
+      "rejected": "world branch"
+    },
+    {
+      "name": "wrong branch",
+      "pass": true,
+      "rejected": "world branch"
+    },
+    {
+      "name": "clock numeric instead of canonical string",
+      "pass": true,
+      "rejected": "decimal clock"
+    },
+    {
+      "name": "minute skipped independently",
+      "pass": true,
+      "rejected": "decimal clock"
+    },
+    {
+      "name": "invent missing tick",
+      "pass": true,
+      "rejected": "do not invent absent ticks"
+    },
+    {
+      "name": "inject country despite no site",
+      "pass": true,
+      "rejected": "do not invent location"
+    },
+    {
+      "name": "duplicate saved person",
+      "pass": true,
+      "rejected": "person ID"
+    },
+    {
+      "name": "mismatched room/entry",
+      "pass": true,
+      "rejected": "place"
+    },
+    {
+      "name": "north sign flipped",
+      "pass": true,
+      "rejected": "absolute anchor vs unknown position"
+    },
+    {
+      "name": "fake body position",
+      "pass": true,
+      "rejected": "absolute anchor vs unknown position"
+    },
+    {
+      "name": "changed balances with recomputed hash",
+      "pass": true,
+      "rejected": "original snapshot unchanged"
+    }
+  ],
+  "old_artificial_save_distinct": true,
+  "actual_runtime_test": false,
+  "actual_body_position": null,
+  "actual_country": null
+}

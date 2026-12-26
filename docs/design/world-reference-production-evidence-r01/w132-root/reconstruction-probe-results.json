@@ -1,0 +1,117 @@
+{
+  "status": "synthetic_design_diagnostic_only_no_human",
+  "unit": "mm",
+  "stations": 13,
+  "sampled_pts_per_section": 720,
+  "observed_views_deg": [
+    0,
+    90,
+    45
+  ],
+  "heldout_views_deg": [
+    25,
+    65,
+    115,
+    150
+  ],
+  "checks": [
+    {
+      "name": "C support ellipse <=0.01mm",
+      "pass": true
+    },
+    {
+      "name": "C sampled contour ellipse <=0.20mm",
+      "pass": true
+    },
+    {
+      "name": "B improves A on average",
+      "pass": true
+    },
+    {
+      "name": "C improves B on average",
+      "pass": true
+    },
+    {
+      "name": "C not proof for irregular contour",
+      "pass": true
+    },
+    {
+      "name": "front silhouette match alone rejected",
+      "pass": true
+    },
+    {
+      "name": "reflection detected by unseen support",
+      "pass": true
+    },
+    {
+      "name": "wrong mm/m scale rejected",
+      "pass": true
+    },
+    {
+      "name": "all known unknown irregular not declared passed",
+      "pass": true
+    }
+  ],
+  "summary": [
+    {
+      "shape": "ellipse",
+      "method": "A-front-only",
+      "n": 13,
+      "max_support_mm": 10.578641144372792,
+      "mean_support_mm": 8.581786979017611,
+      "max_Hausdorff_mm": 10.8289723250033,
+      "mean_Hausdorff_mm": 9.01521786932825
+    },
+    {
+      "shape": "ellipse",
+      "method": "B-front-side",
+      "n": 13,
+      "max_support_mm": 9.027049350162336,
+      "mean_support_mm": 5.739580162427027,
+      "max_Hausdorff_mm": 10.677419276797858,
+      "mean_Hausdorff_mm": 6.772853996168951
+    },
+    {
+      "shape": "ellipse",
+      "method": "C-front-side-oblique",
+      "n": 13,
+      "max_support_mm": 0.0003786511042314089,
+      "mean_support_mm": 0.0002395055420894192,
+      "max_Hausdorff_mm": 0.09538335462853821,
+      "mean_Hausdorff_mm": 0.05474761905887607
+    },
+    {
+      "shape": "irregular",
+      "method": "A-front-only",
+      "n": 13,
+      "max_support_mm": 12.447264614887313,
+      "mean_support_mm": 9.88120447408206,
+      "max_Hausdorff_mm": 12.603546092016547,
+      "mean_Hausdorff_mm": 10.782402336890629
+    },
+    {
+      "shape": "irregular",
+      "method": "B-front-side",
+      "n": 13,
+      "max_support_mm": 9.683209892427001,
+      "mean_support_mm": 8.001556840366309,
+      "max_Hausdorff_mm": 15.11942808447902,
+      "mean_Hausdorff_mm": 12.206658719546528
+    },
+    {
+      "shape": "irregular",
+      "method": "C-front-side-oblique",
+      "n": 13,
+      "max_support_mm": 4.957837886610111,
+      "mean_support_mm": 3.1755311531219976,
+      "max_Hausdorff_mm": 7.300990389070251,
+      "mean_Hausdorff_mm": 6.504975871754856
+    }
+  ],
+  "limits": [
+    "exact analytic support samples; no lens, pose, occlusion, scanner noise, skin or bones",
+    "ellipse calibration not generic shape reconstruction",
+    "heldout view cannot resolve all concavity; cross-section reference required",
+    "proposed numeric thresholds apply to this known synthetic fixture only; no anatomical quality or human model acceptance"
+  ]
+}

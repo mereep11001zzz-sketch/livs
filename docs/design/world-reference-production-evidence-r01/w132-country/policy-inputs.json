@@ -1,0 +1,92 @@
+{
+  "status": "hypothetical design screen",
+  "scenarios": [
+    {
+      "id": "BASE",
+      "label": "標準面積・全量自給比較",
+      "fractions": [
+        0.1,
+        0.5,
+        0.1,
+        0.3
+      ],
+      "urban_m2": 120,
+      "rural_m2": 250,
+      "import_max": 0,
+      "root_threshold": 0.5
+    },
+    {
+      "id": "COMPACT",
+      "label": "住宅高密度比較・全量自給",
+      "fractions": [
+        0.1,
+        0.5,
+        0.1,
+        0.3
+      ],
+      "urban_m2": 60,
+      "rural_m2": 180,
+      "import_max": 0,
+      "root_threshold": 0.5
+    },
+    {
+      "id": "TRADE",
+      "label": "住宅高密度・最大70%外部食料",
+      "fractions": [
+        0.1,
+        0.5,
+        0.1,
+        0.3
+      ],
+      "urban_m2": 60,
+      "rural_m2": 180,
+      "import_max": 0.7,
+      "root_threshold": 0.5
+    },
+    {
+      "id": "DRY",
+      "label": "乾燥感度・最大70%外部食料",
+      "fractions": [
+        0.1,
+        0.5,
+        0.1,
+        0.3
+      ],
+      "urban_m2": 60,
+      "rural_m2": 180,
+      "import_max": 0.7,
+      "root_threshold": 0.75
+    },
+    {
+      "id": "LAND",
+      "label": "居住域15%・最大70%外部食料",
+      "fractions": [
+        0.15,
+        0.45,
+        0.1,
+        0.3
+      ],
+      "urban_m2": 120,
+      "rural_m2": 250,
+      "import_max": 0.7,
+      "root_threshold": 0.5
+    }
+  ],
+  "land_fraction_order": [
+    "housing",
+    "food",
+    "industrial_resource",
+    "protected"
+  ],
+  "food_area_coefficient_m2_per_person": 1000,
+  "water_comparison_coef_L_per_day": {
+    "urban": 120,
+    "rural": 80
+  },
+  "water_loss_assumptions": [
+    0.1,
+    0.25
+  ],
+  "physical_food_yield": null,
+  "actual_capacity": null
+}

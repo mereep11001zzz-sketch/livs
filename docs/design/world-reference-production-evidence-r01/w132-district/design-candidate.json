@@ -1,0 +1,1346 @@
+{
+  "status": "DESIGN_COMPARISONS_ONLY",
+  "source": [
+    {
+      "path": "docs/design/world-district-country-conditions-r01/w131-district/district-input.json",
+      "sha256": "bebff39740d13da2b4d855b1715373a5bbae9e4ab63a35ab00dd412b484dc8d7",
+      "git_blob": "5e4f58f10f197099f75ce66d2ff15c56dbcbca92",
+      "fixed_commit": "cdf73059c0fbf1bc4726bc79205ace9c0397a695"
+    },
+    {
+      "path": "docs/design/world-district-country-conditions-r01/w131-assets/fixtures.json",
+      "sha256": "8a5b9453a7dcad2727e6c69c564dc474d9391bd9e69e29411237aab03b9b8d1e",
+      "git_blob": "6b4a479eb2d7d4b1557a88ff4929d35c4e884e05",
+      "fixed_commit": "cdf73059c0fbf1bc4726bc79205ace9c0397a695"
+    },
+    {
+      "path": "docs/design/world-district-country-conditions-r01/w131-qa/crosscheck.json",
+      "sha256": "9b7755cb84d7a941d81257f09ea0e8839684e1f63f016c7d3705d80c88fc7e21",
+      "git_blob": "edfce7b747f6bef644646754df98c417c19178a7",
+      "fixed_commit": "cdf73059c0fbf1bc4726bc79205ace9c0397a695"
+    },
+    {
+      "path": "docs/design/world-district-country-conditions-r01/w131-life/room-bridge-results.json",
+      "sha256": "8ac78e6728a34df429914a1e8de625addbd44e1f3be322d896c9af40f487f93e",
+      "git_blob": "02b7e08b6bb2eb34ab7d64cdbbfe2cb854e87832",
+      "fixed_commit": "cdf73059c0fbf1bc4726bc79205ace9c0397a695"
+    }
+  ],
+  "fixture_types": {
+    "FX16": {
+      "label": "食卓",
+      "size_WHD_m": [
+        1.4,
+        0.75,
+        0.8
+      ],
+      "front_axis": "long or short sides",
+      "state": [
+        "surface_occupancy",
+        "wear",
+        "damage",
+        "wetness"
+      ],
+      "parts": [
+        {
+          "id": "top",
+          "origin_XYZ_m": [
+            0,
+            0.71,
+            0
+          ],
+          "dimensions_WHD_m": [
+            1.4,
+            0.04,
+            0.8
+          ],
+          "material": "wood"
+        },
+        {
+          "id": "leg0",
+          "origin_XYZ_m": [
+            0.1,
+            0,
+            0.1
+          ],
+          "dimensions_WHD_m": [
+            0.06,
+            0.71,
+            0.06
+          ],
+          "material": "wood"
+        },
+        {
+          "id": "leg1",
+          "origin_XYZ_m": [
+            1.24,
+            0,
+            0.1
+          ],
+          "dimensions_WHD_m": [
+            0.06,
+            0.71,
+            0.06
+          ],
+          "material": "wood"
+        },
+        {
+          "id": "leg2",
+          "origin_XYZ_m": [
+            0.1,
+            0,
+            0.64
+          ],
+          "dimensions_WHD_m": [
+            0.06,
+            0.71,
+            0.06
+          ],
+          "material": "wood"
+        },
+        {
+          "id": "leg3",
+          "origin_XYZ_m": [
+            1.24,
+            0,
+            0.64
+          ],
+          "dimensions_WHD_m": [
+            0.06,
+            0.71,
+            0.06
+          ],
+          "material": "wood"
+        }
+      ],
+      "condition": "top 0.04m, underside .71m; 4 legs inset, knee collision not solved"
+    },
+    "FX17": {
+      "label": "便器",
+      "size_WHD_m": [
+        0.7,
+        0.8,
+        0.75
+      ],
+      "front_axis": "depth",
+      "state": [
+        "water_available",
+        "flush_state",
+        "cleanliness",
+        "occupied_by"
+      ],
+      "parts": [
+        {
+          "id": "bowl-envelope",
+          "origin_XYZ_m": [
+            0.06,
+            0,
+            0.2
+          ],
+          "dimensions_WHD_m": [
+            0.58,
+            0.45,
+            0.55
+          ],
+          "material": "ceramic"
+        },
+        {
+          "id": "cistern-envelope",
+          "origin_XYZ_m": [
+            0.06,
+            0.45,
+            0
+          ],
+          "dimensions_WHD_m": [
+            0.58,
+            0.35,
+            0.19
+          ],
+          "material": "ceramic"
+        }
+      ],
+      "condition": "bowl/tank void and water trap not modeled, 1.2m front reserve before use"
+    },
+    "FX18": {
+      "label": "商品陳列台",
+      "size_WHD_m": [
+        1.2,
+        1.2,
+        0.55
+      ],
+      "front_axis": "depth",
+      "state": [
+        "stock_IDs",
+        "shelf_load",
+        "condition"
+      ],
+      "parts": [
+        {
+          "id": "left",
+          "origin_XYZ_m": [
+            0,
+            0,
+            0
+          ],
+          "dimensions_WHD_m": [
+            0.04,
+            1.2,
+            0.55
+          ],
+          "material": "wood"
+        },
+        {
+          "id": "right",
+          "origin_XYZ_m": [
+            1.16,
+            0,
+            0
+          ],
+          "dimensions_WHD_m": [
+            0.04,
+            1.2,
+            0.55
+          ],
+          "material": "wood"
+        },
+        {
+          "id": "shelf0",
+          "origin_XYZ_m": [
+            0.04,
+            0.05,
+            0
+          ],
+          "dimensions_WHD_m": [
+            1.12,
+            0.04,
+            0.55
+          ],
+          "material": "wood"
+        },
+        {
+          "id": "shelf1",
+          "origin_XYZ_m": [
+            0.04,
+            0.43,
+            0
+          ],
+          "dimensions_WHD_m": [
+            1.12,
+            0.04,
+            0.55
+          ],
+          "material": "wood"
+        },
+        {
+          "id": "shelf2",
+          "origin_XYZ_m": [
+            0.04,
+            0.81,
+            0
+          ],
+          "dimensions_WHD_m": [
+            1.12,
+            0.04,
+            0.55
+          ],
+          "material": "wood"
+        },
+        {
+          "id": "shelf3",
+          "origin_XYZ_m": [
+            0.04,
+            1.16,
+            0
+          ],
+          "dimensions_WHD_m": [
+            1.12,
+            0.04,
+            0.55
+          ],
+          "material": "wood"
+        }
+      ],
+      "condition": "four deck shapes; useful 1.12×.55m, actual load and reach unverified"
+    },
+    "FX19": {
+      "label": "職員ロッカー",
+      "size_WHD_m": [
+        1.2,
+        1.8,
+        0.5
+      ],
+      "front_axis": "depth",
+      "state": [
+        "owner_ID",
+        "lock_state",
+        "contents",
+        "damage"
+      ],
+      "parts": [
+        {
+          "id": "sideL",
+          "origin_XYZ_m": [
+            0,
+            0,
+            0
+          ],
+          "dimensions_WHD_m": [
+            0.025,
+            1.8,
+            0.5
+          ],
+          "material": "steel"
+        },
+        {
+          "id": "sideR",
+          "origin_XYZ_m": [
+            1.175,
+            0,
+            0
+          ],
+          "dimensions_WHD_m": [
+            0.025,
+            1.8,
+            0.5
+          ],
+          "material": "steel"
+        },
+        {
+          "id": "partition",
+          "origin_XYZ_m": [
+            0.5875,
+            0,
+            0
+          ],
+          "dimensions_WHD_m": [
+            0.025,
+            1.8,
+            0.5
+          ],
+          "material": "steel"
+        },
+        {
+          "id": "base",
+          "origin_XYZ_m": [
+            0.025,
+            0,
+            0
+          ],
+          "dimensions_WHD_m": [
+            1.15,
+            0.025,
+            0.5
+          ],
+          "material": "steel"
+        },
+        {
+          "id": "top",
+          "origin_XYZ_m": [
+            0.025,
+            1.775,
+            0
+          ],
+          "dimensions_WHD_m": [
+            1.15,
+            0.025,
+            0.5
+          ],
+          "material": "steel"
+        },
+        {
+          "id": "doorL",
+          "origin_XYZ_m": [
+            0.025,
+            0.025,
+            0
+          ],
+          "dimensions_WHD_m": [
+            0.5625,
+            1.75,
+            0.018
+          ],
+          "material": "steel"
+        },
+        {
+          "id": "doorR",
+          "origin_XYZ_m": [
+            0.6125,
+            0.025,
+            0
+          ],
+          "dimensions_WHD_m": [
+            0.5625,
+            1.75,
+            0.018
+          ],
+          "material": "steel"
+        }
+      ],
+      "condition": "two lockable compartments; open-door sweep .5625m approximate, structural load unverified"
+    },
+    "FX20": {
+      "label": "シャワー",
+      "size_WHD_m": [
+        1,
+        2.05,
+        1
+      ],
+      "front_axis": "east in home candidate",
+      "state": [
+        "water_available",
+        "drain_state",
+        "occupied_by",
+        "wetness"
+      ],
+      "parts": [
+        {
+          "id": "tray",
+          "origin_XYZ_m": [
+            0,
+            0,
+            0
+          ],
+          "dimensions_WHD_m": [
+            1,
+            0.06,
+            1
+          ],
+          "material": "ceramic"
+        },
+        {
+          "id": "wallN",
+          "origin_XYZ_m": [
+            0,
+            0.06,
+            0.98
+          ],
+          "dimensions_WHD_m": [
+            1,
+            1.99,
+            0.02
+          ],
+          "material": "glass"
+        },
+        {
+          "id": "wallW",
+          "origin_XYZ_m": [
+            0,
+            0.06,
+            0
+          ],
+          "dimensions_WHD_m": [
+            0.02,
+            1.99,
+            1
+          ],
+          "material": "glass"
+        },
+        {
+          "id": "wallS",
+          "origin_XYZ_m": [
+            0,
+            0.06,
+            0
+          ],
+          "dimensions_WHD_m": [
+            1,
+            1.99,
+            0.02
+          ],
+          "material": "glass"
+        }
+      ],
+      "condition": "east opening 0.8m reserved within 1m edge; slope, drain, seals, door absent; no wheelchair bathing claim"
+    }
+  },
+  "nine_reservation_mappings": [
+    {
+      "room_id": "D-HOME:F1:living_kitchen",
+      "item_index": 1,
+      "previous_type": "table",
+      "candidate_fixture_type": "FX16",
+      "original_bbox": [
+        34.6,
+        110.8,
+        35.4,
+        112.2
+      ],
+      "service_clear": [
+        33.4,
+        110.8,
+        34.6,
+        112.2
+      ],
+      "original_retained": true,
+      "yaw_WD_swap": true
+    },
+    {
+      "room_id": "D-HOME:F1:bath",
+      "item_index": 1,
+      "previous_type": "toilet",
+      "candidate_fixture_type": "FX17",
+      "original_bbox": [
+        34.65,
+        118.6083,
+        35.4,
+        119.3083
+      ],
+      "service_clear": [
+        33.45,
+        118.6083,
+        34.65,
+        119.3083
+      ],
+      "original_retained": true,
+      "yaw_WD_swap": true
+    },
+    {
+      "room_id": "D-STORE:F1:retail",
+      "item_index": 2,
+      "previous_type": "display",
+      "candidate_fixture_type": "FX18",
+      "original_bbox": [
+        50.6,
+        113.55,
+        51.15,
+        114.75
+      ],
+      "service_clear": [
+        51.15,
+        113.55,
+        52.35,
+        114.75
+      ],
+      "original_retained": true,
+      "yaw_WD_swap": true
+    },
+    {
+      "room_id": "D-STORE:F1:staff",
+      "item_index": 1,
+      "previous_type": "locker",
+      "candidate_fixture_type": "FX19",
+      "original_bbox": [
+        78.9,
+        125.275,
+        79.4,
+        126.475
+      ],
+      "service_clear": [
+        77.7,
+        125.275,
+        78.9,
+        126.475
+      ],
+      "original_retained": true,
+      "yaw_WD_swap": true
+    },
+    {
+      "room_id": "D-WORK:F1:staff",
+      "item_index": 1,
+      "previous_type": "locker",
+      "candidate_fixture_type": "FX19",
+      "original_bbox": [
+        126.9,
+        124.275,
+        127.4,
+        125.475
+      ],
+      "service_clear": [
+        125.7,
+        124.275,
+        126.9,
+        125.475
+      ],
+      "original_retained": true,
+      "yaw_WD_swap": true
+    },
+    {
+      "room_id": "D-SCHOOL:F1:toilets",
+      "item_index": 1,
+      "previous_type": "toilet",
+      "candidate_fixture_type": "FX17",
+      "original_bbox": [
+        186.65,
+        119.275,
+        187.4,
+        119.975
+      ],
+      "service_clear": [
+        185.45,
+        119.275,
+        186.65,
+        119.975
+      ],
+      "original_retained": true,
+      "yaw_WD_swap": true
+    },
+    {
+      "room_id": "D-SCHOOL:F2:staff",
+      "item_index": 1,
+      "previous_type": "locker",
+      "candidate_fixture_type": "FX19",
+      "original_bbox": [
+        186.9,
+        119.675,
+        187.4,
+        120.875
+      ],
+      "service_clear": [
+        185.7,
+        119.675,
+        186.9,
+        120.875
+      ],
+      "original_retained": true,
+      "yaw_WD_swap": true
+    },
+    {
+      "room_id": "D-CLINIC:F1:staff",
+      "item_index": 1,
+      "previous_type": "locker",
+      "candidate_fixture_type": "FX19",
+      "original_bbox": [
+        40.9,
+        41.775,
+        41.4,
+        42.975
+      ],
+      "service_clear": [
+        39.7,
+        41.775,
+        40.9,
+        42.975
+      ],
+      "original_retained": true,
+      "yaw_WD_swap": true
+    },
+    {
+      "room_id": "D-SERVICE:F1:staff",
+      "item_index": 1,
+      "previous_type": "locker",
+      "candidate_fixture_type": "FX19",
+      "original_bbox": [
+        84.9,
+        41.775,
+        85.4,
+        42.975
+      ],
+      "service_clear": [
+        83.7,
+        41.775,
+        84.9,
+        42.975
+      ],
+      "original_retained": true,
+      "yaw_WD_swap": true
+    }
+  ],
+  "dining_candidates": [
+    {
+      "tag": "A-alt78",
+      "room_bbox": [
+        25.8,
+        113.45,
+        32.0,
+        116.3
+      ],
+      "table_bbox": [
+        28.9,
+        114.35,
+        30.3,
+        115.15
+      ],
+      "kitchen_bbox": [
+        26.1,
+        115.4,
+        27.7,
+        116.1
+      ],
+      "door_center": [
+        28.8,
+        113.3
+      ],
+      "chairs": [
+        {
+          "seat_id": "A-alt78:seat-W",
+          "orientation": "east",
+          "seated": [
+            28.35,
+            114.49,
+            28.9,
+            115.01
+          ],
+          "pull_delta_XZ": [
+            -0.35,
+            0
+          ],
+          "approach_side": "south",
+          "approach_base_seated": [
+            28.625,
+            114.49
+          ],
+          "pulled": [
+            28.0,
+            114.49,
+            28.55,
+            115.01
+          ],
+          "swept_AABB": [
+            28.0,
+            114.49,
+            28.9,
+            115.01
+          ],
+          "fixture_type_id": "FX02",
+          "seat_height_m": 0.45
+        },
+        {
+          "seat_id": "A-alt78:seat-E",
+          "orientation": "west",
+          "seated": [
+            30.3,
+            114.49,
+            30.85,
+            115.01
+          ],
+          "pull_delta_XZ": [
+            0.35,
+            0
+          ],
+          "approach_side": "south",
+          "approach_base_seated": [
+            30.575,
+            114.49
+          ],
+          "pulled": [
+            30.65,
+            114.49,
+            31.2,
+            115.01
+          ],
+          "swept_AABB": [
+            30.3,
+            114.49,
+            31.2,
+            115.01
+          ],
+          "fixture_type_id": "FX02",
+          "seat_height_m": 0.45
+        },
+        {
+          "seat_id": "A-alt78:seat-N",
+          "orientation": "south",
+          "seated": [
+            29.34,
+            115.15,
+            29.86,
+            115.7
+          ],
+          "pull_delta_XZ": [
+            0,
+            0.35
+          ],
+          "approach_side": "east",
+          "approach_base_seated": [
+            29.86,
+            115.44999999999999
+          ],
+          "pulled": [
+            29.34,
+            115.5,
+            29.86,
+            116.05
+          ],
+          "swept_AABB": [
+            29.34,
+            115.15,
+            29.86,
+            116.05
+          ],
+          "fixture_type_id": "FX02",
+          "seat_height_m": 0.45
+        }
+      ],
+      "fixtures_replaced": [
+        "old table",
+        "old chair (if present)"
+      ],
+      "no_runtime": true,
+      "path_cases": [
+        {
+          "width_m": 0.45,
+          "all_chairs_pulled": true,
+          "start": [
+            28.8,
+            113.685
+          ],
+          "approach_goals": [
+            [
+              28.275,
+              114.22999999999999
+            ],
+            [
+              30.924999999999997,
+              114.22999999999999
+            ],
+            [
+              30.12,
+              115.775
+            ]
+          ],
+          "chair_side_reachable": [
+            true,
+            true,
+            true
+          ],
+          "simultaneous_seat_pose_verified": false
+        },
+        {
+          "width_m": 0.6,
+          "all_chairs_pulled": true,
+          "start": [
+            28.8,
+            113.76
+          ],
+          "approach_goals": [
+            [
+              28.275,
+              114.155
+            ],
+            [
+              30.924999999999997,
+              114.155
+            ],
+            [
+              30.195,
+              115.775
+            ]
+          ],
+          "chair_side_reachable": [
+            true,
+            true,
+            true
+          ],
+          "simultaneous_seat_pose_verified": false
+        },
+        {
+          "width_m": 0.75,
+          "all_chairs_pulled": true,
+          "start": [
+            28.8,
+            113.83500000000001
+          ],
+          "approach_goals": [
+            [
+              28.275,
+              114.08
+            ],
+            [
+              30.924999999999997,
+              114.08
+            ],
+            [
+              30.27,
+              115.775
+            ]
+          ],
+          "chair_side_reachable": [
+            true,
+            true,
+            true
+          ],
+          "simultaneous_seat_pose_verified": false
+        },
+        {
+          "width_m": 0.95,
+          "all_chairs_pulled": true,
+          "start": [
+            28.8,
+            113.935
+          ],
+          "approach_goals": [
+            [
+              28.275,
+              113.97999999999999
+            ],
+            [
+              30.924999999999997,
+              113.97999999999999
+            ],
+            [
+              30.37,
+              115.775
+            ]
+          ],
+          "chair_side_reachable": [
+            false,
+            false,
+            false
+          ],
+          "simultaneous_seat_pose_verified": false
+        }
+      ]
+    },
+    {
+      "tag": "B-full-test-room",
+      "room_bbox": [
+        25.35,
+        108.2,
+        35.8,
+        116.6583
+      ],
+      "table_bbox": [
+        29,
+        111.6,
+        30.4,
+        112.4
+      ],
+      "kitchen_bbox": [
+        34.7,
+        108.85,
+        35.4,
+        110.45
+      ],
+      "door_center": [
+        25.2,
+        112.42916666666667
+      ],
+      "chairs": [
+        {
+          "seat_id": "B-full-test-room:seat-W",
+          "orientation": "east",
+          "seated": [
+            28.45,
+            111.74,
+            29.0,
+            112.26
+          ],
+          "pull_delta_XZ": [
+            -0.35,
+            0
+          ],
+          "approach_side": "south",
+          "approach_base_seated": [
+            28.725,
+            111.74
+          ],
+          "pulled": [
+            28.1,
+            111.74,
+            28.65,
+            112.26
+          ],
+          "swept_AABB": [
+            28.1,
+            111.74,
+            29.0,
+            112.26
+          ],
+          "fixture_type_id": "FX02",
+          "seat_height_m": 0.45
+        },
+        {
+          "seat_id": "B-full-test-room:seat-E",
+          "orientation": "west",
+          "seated": [
+            30.4,
+            111.74,
+            30.95,
+            112.26
+          ],
+          "pull_delta_XZ": [
+            0.35,
+            0
+          ],
+          "approach_side": "south",
+          "approach_base_seated": [
+            30.675,
+            111.74
+          ],
+          "pulled": [
+            30.75,
+            111.74,
+            31.3,
+            112.26
+          ],
+          "swept_AABB": [
+            30.4,
+            111.74,
+            31.3,
+            112.26
+          ],
+          "fixture_type_id": "FX02",
+          "seat_height_m": 0.45
+        },
+        {
+          "seat_id": "B-full-test-room:seat-N",
+          "orientation": "south",
+          "seated": [
+            29.44,
+            112.4,
+            29.96,
+            112.95
+          ],
+          "pull_delta_XZ": [
+            0,
+            0.35
+          ],
+          "approach_side": "east",
+          "approach_base_seated": [
+            29.96,
+            112.69999999999999
+          ],
+          "pulled": [
+            29.44,
+            112.75,
+            29.96,
+            113.3
+          ],
+          "swept_AABB": [
+            29.44,
+            112.4,
+            29.96,
+            113.3
+          ],
+          "fixture_type_id": "FX02",
+          "seat_height_m": 0.45
+        }
+      ],
+      "fixtures_replaced": [
+        "old table",
+        "old chair (if present)"
+      ],
+      "no_runtime": true,
+      "path_cases": [
+        {
+          "width_m": 0.45,
+          "all_chairs_pulled": true,
+          "start": [
+            25.585,
+            112.42916666666667
+          ],
+          "approach_goals": [
+            [
+              28.375,
+              111.47999999999999
+            ],
+            [
+              31.025,
+              111.47999999999999
+            ],
+            [
+              30.220000000000002,
+              113.025
+            ]
+          ],
+          "chair_side_reachable": [
+            true,
+            true,
+            true
+          ],
+          "simultaneous_seat_pose_verified": false
+        },
+        {
+          "width_m": 0.6,
+          "all_chairs_pulled": true,
+          "start": [
+            25.66,
+            112.42916666666667
+          ],
+          "approach_goals": [
+            [
+              28.375,
+              111.405
+            ],
+            [
+              31.025,
+              111.405
+            ],
+            [
+              30.295,
+              113.025
+            ]
+          ],
+          "chair_side_reachable": [
+            true,
+            true,
+            true
+          ],
+          "simultaneous_seat_pose_verified": false
+        },
+        {
+          "width_m": 0.75,
+          "all_chairs_pulled": true,
+          "start": [
+            25.735000000000003,
+            112.42916666666667
+          ],
+          "approach_goals": [
+            [
+              28.375,
+              111.33
+            ],
+            [
+              31.025,
+              111.33
+            ],
+            [
+              30.37,
+              113.025
+            ]
+          ],
+          "chair_side_reachable": [
+            true,
+            true,
+            true
+          ],
+          "simultaneous_seat_pose_verified": false
+        },
+        {
+          "width_m": 0.95,
+          "all_chairs_pulled": true,
+          "start": [
+            25.835,
+            112.42916666666667
+          ],
+          "approach_goals": [
+            [
+              28.375,
+              111.22999999999999
+            ],
+            [
+              31.025,
+              111.22999999999999
+            ],
+            [
+              30.470000000000002,
+              113.025
+            ]
+          ],
+          "chair_side_reachable": [
+            false,
+            false,
+            false
+          ],
+          "simultaneous_seat_pose_verified": false
+        }
+      ]
+    }
+  ],
+  "wet_area_alt_candidate": {
+    "room_bbox": [
+      32.15,
+      113.45,
+      35.3,
+      116.3
+    ],
+    "door_center": [
+      33.6,
+      113.3
+    ],
+    "fixtures": [
+      {
+        "id": "wet:shower",
+        "type": "FX20",
+        "bbox": [
+          32.35,
+          115.2,
+          33.35,
+          116.2
+        ],
+        "entry_width_m": 0.8,
+        "service_clear": [
+          33.35,
+          115.2,
+          34.35,
+          116.2
+        ]
+      },
+      {
+        "id": "wet:sink",
+        "type": "FX14",
+        "bbox": [
+          32.35,
+          113.65,
+          32.9,
+          114.45
+        ],
+        "service_clear": [
+          32.9,
+          113.65,
+          34.1,
+          114.45
+        ]
+      },
+      {
+        "id": "wet:toilet",
+        "type": "FX17",
+        "bbox": [
+          34.35,
+          115.35,
+          35.05,
+          116.1
+        ],
+        "service_clear": [
+          34.35,
+          114.15,
+          35.05,
+          115.35
+        ]
+      }
+    ],
+    "path_cases": [
+      {
+        "width_m": 0.45,
+        "approach_reachable": [
+          true,
+          true,
+          true
+        ],
+        "shower_opening_width_fit": true,
+        "interior_wash_motion_verified": false
+      },
+      {
+        "width_m": 0.6,
+        "approach_reachable": [
+          true,
+          true,
+          true
+        ],
+        "shower_opening_width_fit": true,
+        "interior_wash_motion_verified": false
+      },
+      {
+        "width_m": 0.75,
+        "approach_reachable": [
+          true,
+          true,
+          true
+        ],
+        "shower_opening_width_fit": true,
+        "interior_wash_motion_verified": false
+      },
+      {
+        "width_m": 0.95,
+        "approach_reachable": [
+          false,
+          false,
+          false
+        ],
+        "shower_opening_width_fit": false,
+        "interior_wash_motion_verified": false
+      }
+    ]
+  },
+  "garden_ramp": {
+    "start_candidate_XYZ": [
+      180,
+      0,
+      58
+    ],
+    "end_candidate_XYZ": [
+      190,
+      0.4,
+      58
+    ],
+    "nominal_run_m": 10,
+    "rise_m": 0.4,
+    "surface_bbox": [
+      180,
+      57,
+      190,
+      59
+    ],
+    "link_bbox": [
+      170,
+      57,
+      178,
+      59
+    ],
+    "low_landing": [
+      178,
+      57,
+      180,
+      59
+    ],
+    "high_landing": [
+      190,
+      57,
+      191.8,
+      59
+    ],
+    "link_node": "N-path@170,58",
+    "entry_node": "N",
+    "edge_protection_reserved_m": 0.1,
+    "clear_width_m": 1.8,
+    "cross_slope_candidate": 0,
+    "surface": "dry firm candidate",
+    "not_egress_certified": true,
+    "cases": [
+      {
+        "width_m": 0.45,
+        "turn_square_m": 0.6,
+        "width_fit": true,
+        "landing_fit": true,
+        "slope_limit": 0.05,
+        "slope_fit": true,
+        "actual_contact": false
+      },
+      {
+        "width_m": 0.6,
+        "turn_square_m": 0.9,
+        "width_fit": true,
+        "landing_fit": true,
+        "slope_limit": 0.05,
+        "slope_fit": true,
+        "actual_contact": false
+      },
+      {
+        "width_m": 0.75,
+        "turn_square_m": 1.5,
+        "width_fit": true,
+        "landing_fit": true,
+        "slope_limit": 0.05,
+        "slope_fit": true,
+        "actual_contact": false
+      },
+      {
+        "width_m": 1.0,
+        "turn_square_m": 1.8,
+        "width_fit": true,
+        "landing_fit": false,
+        "slope_limit": 0.03,
+        "slope_fit": false,
+        "actual_contact": false
+      }
+    ],
+    "union_geometry": [
+      {
+        "width_m": 0.45,
+        "ramp_path_connected": true,
+        "garden_bench_approach_connected": true
+      },
+      {
+        "width_m": 0.6,
+        "ramp_path_connected": true,
+        "garden_bench_approach_connected": true
+      },
+      {
+        "width_m": 0.75,
+        "ramp_path_connected": true,
+        "garden_bench_approach_connected": true
+      },
+      {
+        "width_m": 1.9,
+        "ramp_path_connected": false,
+        "garden_bench_approach_connected": false
+      }
+    ]
+  },
+  "separation": "A alternate unit not simultaneous with B whole test room; original files and life events unchanged",
+  "limits": [
+    "square AABB footprints and 25mm lattice, 20mm total width margin; no articulated body, collision shape, chair use/contact or door dynamics",
+    "actual fixtures material/strength, basin/pipe flow, ventilation, waterproofing, lighting, windows, legal accessibility/egress not certified",
+    "same life scenario not re-run with alternative; no actual world site adoption"
+  ]
+}
