@@ -1,0 +1,1402 @@
+{
+  "config": {
+    "domain_m": 1600.0,
+    "speed_m_s": 20.0,
+    "duration_s": 14.4,
+    "scheme_time": "SSPRK2",
+    "case_endpoints": {
+      "dry_smooth": [
+        [
+          1.0,
+          0.0003836567582519117,
+          5818.665487353971,
+          0.0003836567582519117,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0015384914430417536,
+          19358.35453773915,
+          0.0015384914430417536,
+          0.0,
+          0.0
+        ],
+        "smooth"
+      ],
+      "wet_contact": [
+        [
+          1.0,
+          0.0021324187887761573,
+          -5768.9583713254,
+          0.0016324187887761573,
+          0.0,
+          0.0005
+        ],
+        [
+          1.0,
+          0.015334023696504866,
+          46518.62481303854,
+          0.014334023696504867,
+          0.001,
+          0.0
+        ],
+        "contact"
+      ],
+      "wet_smooth": [
+        [
+          1.0,
+          0.0021324187887761573,
+          -5768.9583713254,
+          0.0016324187887761573,
+          0.0,
+          0.0005
+        ],
+        [
+          1.0,
+          0.015334023696504866,
+          46518.62481303854,
+          0.014334023696504867,
+          0.001,
+          0.0
+        ],
+        "smooth"
+      ]
+    },
+    "units": "integrated per unit cross-sectional area, kg/m\u00b2 or J/m\u00b2; suffix kg_m2 represents one-dimensional per-area integral"
+  },
+  "rows": [
+    {
+      "case": "dry_smooth",
+      "dx_m": 200,
+      "dt_s": 0.6,
+      "scheme": "upwind",
+      "steps": 24,
+      "theta_L1": 0.08828422856818455,
+      "theta_maxabs": 0.13704539360180168,
+      "min_theta": 0.13987347353715723,
+      "max_theta": 0.8601265264628424,
+      "theta_integral_residual": 1.7763568394002505e-13,
+      "dry_water_energy_abs_residual": [
+        0.0,
+        1.734723475976807e-16,
+        2.9103830456733704e-09
+      ],
+      "true_vapor_kg_m2": 1.5377185610349313,
+      "exact_cell_vapor_kg_m2": 1.5377185610349322,
+      "initial_cell_vapor_kg_m2": 1.5377185610349322,
+      "simulated_vapor_kg_m2": 1.5377185610349322,
+      "averaging_condensation_kg_m2": -8.881784197001252e-16,
+      "numerical_condensation_kg_m2": 0.0,
+      "simulated_net_condensation_kg_m2": 0.0,
+      "true_net_condensation_kg_m2": 0.0,
+      "phase_inventory_kg_m2": [
+        1.5377185610349322,
+        0.0,
+        0.0
+      ],
+      "truth_phase_inventory_kg_m2": [
+        1.5377185610349313,
+        0.0,
+        0.0
+      ],
+      "no_phase_max": 0.0,
+      "mixed_cells": 8.0
+    },
+    {
+      "case": "dry_smooth",
+      "dx_m": 200,
+      "dt_s": 0.6,
+      "scheme": "muscl",
+      "steps": 24,
+      "theta_L1": 0.038214225874915124,
+      "theta_maxabs": 0.08730473501640723,
+      "min_theta": 0.13987347353715723,
+      "max_theta": 0.8601265264628424,
+      "theta_integral_residual": 1.7763568394002505e-13,
+      "dry_water_energy_abs_residual": [
+        0.0,
+        3.469446951953614e-16,
+        2.9103830456733704e-09
+      ],
+      "true_vapor_kg_m2": 1.5377185610349313,
+      "exact_cell_vapor_kg_m2": 1.5377185610349322,
+      "initial_cell_vapor_kg_m2": 1.5377185610349322,
+      "simulated_vapor_kg_m2": 1.5377185610349324,
+      "averaging_condensation_kg_m2": -8.881784197001252e-16,
+      "numerical_condensation_kg_m2": -2.220446049250313e-16,
+      "simulated_net_condensation_kg_m2": -2.220446049250313e-16,
+      "true_net_condensation_kg_m2": 0.0,
+      "phase_inventory_kg_m2": [
+        1.5377185610349324,
+        0.0,
+        0.0
+      ],
+      "truth_phase_inventory_kg_m2": [
+        1.5377185610349313,
+        0.0,
+        0.0
+      ],
+      "no_phase_max": 0.0,
+      "mixed_cells": 8.0
+    },
+    {
+      "case": "dry_smooth",
+      "dx_m": 200,
+      "dt_s": 0.3,
+      "scheme": "upwind",
+      "steps": 48,
+      "theta_L1": 0.088256879775112,
+      "theta_maxabs": 0.13698271261780212,
+      "min_theta": 0.13987347353715723,
+      "max_theta": 0.8601265264628424,
+      "theta_integral_residual": 1.7763568394002505e-13,
+      "dry_water_energy_abs_residual": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "true_vapor_kg_m2": 1.5377185610349313,
+      "exact_cell_vapor_kg_m2": 1.5377185610349322,
+      "initial_cell_vapor_kg_m2": 1.5377185610349322,
+      "simulated_vapor_kg_m2": 1.5377185610349322,
+      "averaging_condensation_kg_m2": -8.881784197001252e-16,
+      "numerical_condensation_kg_m2": 0.0,
+      "simulated_net_condensation_kg_m2": 0.0,
+      "true_net_condensation_kg_m2": 0.0,
+      "phase_inventory_kg_m2": [
+        1.5377185610349322,
+        0.0,
+        0.0
+      ],
+      "truth_phase_inventory_kg_m2": [
+        1.5377185610349313,
+        0.0,
+        0.0
+      ],
+      "no_phase_max": 0.0,
+      "mixed_cells": 8.0
+    },
+    {
+      "case": "dry_smooth",
+      "dx_m": 200,
+      "dt_s": 0.3,
+      "scheme": "muscl",
+      "steps": 48,
+      "theta_L1": 0.03813631339136682,
+      "theta_maxabs": 0.08726683932747825,
+      "min_theta": 0.13987347353715723,
+      "max_theta": 0.8601265264628424,
+      "theta_integral_residual": 1.7763568394002505e-13,
+      "dry_water_energy_abs_residual": [
+        0.0,
+        1.734723475976807e-16,
+        0.0
+      ],
+      "true_vapor_kg_m2": 1.5377185610349313,
+      "exact_cell_vapor_kg_m2": 1.5377185610349322,
+      "initial_cell_vapor_kg_m2": 1.5377185610349322,
+      "simulated_vapor_kg_m2": 1.5377185610349322,
+      "averaging_condensation_kg_m2": -8.881784197001252e-16,
+      "numerical_condensation_kg_m2": 0.0,
+      "simulated_net_condensation_kg_m2": 0.0,
+      "true_net_condensation_kg_m2": 0.0,
+      "phase_inventory_kg_m2": [
+        1.5377185610349322,
+        0.0,
+        0.0
+      ],
+      "truth_phase_inventory_kg_m2": [
+        1.5377185610349313,
+        0.0,
+        0.0
+      ],
+      "no_phase_max": 0.0,
+      "mixed_cells": 8.0
+    },
+    {
+      "case": "dry_smooth",
+      "dx_m": 100,
+      "dt_s": 0.6,
+      "scheme": "upwind",
+      "steps": 24,
+      "theta_L1": 0.05047626980892135,
+      "theta_maxabs": 0.07831663947638068,
+      "min_theta": 0.11020185663822657,
+      "max_theta": 0.8897981433617732,
+      "theta_integral_residual": 8.881784197001252e-14,
+      "dry_water_energy_abs_residual": [
+        0.0,
+        0.0,
+        2.9103830456733704e-09
+      ],
+      "true_vapor_kg_m2": 1.5377185610349313,
+      "exact_cell_vapor_kg_m2": 1.5377185610349322,
+      "initial_cell_vapor_kg_m2": 1.5377185610349324,
+      "simulated_vapor_kg_m2": 1.5377185610349324,
+      "averaging_condensation_kg_m2": -8.881784197001252e-16,
+      "numerical_condensation_kg_m2": -2.220446049250313e-16,
+      "simulated_net_condensation_kg_m2": 0.0,
+      "true_net_condensation_kg_m2": 0.0,
+      "phase_inventory_kg_m2": [
+        1.5377185610349324,
+        0.0,
+        0.0
+      ],
+      "truth_phase_inventory_kg_m2": [
+        1.5377185610349313,
+        0.0,
+        0.0
+      ],
+      "no_phase_max": 0.0,
+      "mixed_cells": 16.0
+    },
+    {
+      "case": "dry_smooth",
+      "dx_m": 100,
+      "dt_s": 0.6,
+      "scheme": "muscl",
+      "steps": 24,
+      "theta_L1": 0.016468270544813174,
+      "theta_maxabs": 0.03520437814212174,
+      "min_theta": 0.11020185663822657,
+      "max_theta": 0.8897981433617732,
+      "theta_integral_residual": 1.7763568394002505e-13,
+      "dry_water_energy_abs_residual": [
+        0.0,
+        1.734723475976807e-16,
+        8.731149137020111e-09
+      ],
+      "true_vapor_kg_m2": 1.5377185610349313,
+      "exact_cell_vapor_kg_m2": 1.5377185610349322,
+      "initial_cell_vapor_kg_m2": 1.5377185610349324,
+      "simulated_vapor_kg_m2": 1.5377185610349322,
+      "averaging_condensation_kg_m2": -8.881784197001252e-16,
+      "numerical_condensation_kg_m2": 0.0,
+      "simulated_net_condensation_kg_m2": 2.220446049250313e-16,
+      "true_net_condensation_kg_m2": 0.0,
+      "phase_inventory_kg_m2": [
+        1.5377185610349322,
+        0.0,
+        0.0
+      ],
+      "truth_phase_inventory_kg_m2": [
+        1.5377185610349313,
+        0.0,
+        0.0
+      ],
+      "no_phase_max": 0.0,
+      "mixed_cells": 16.0
+    },
+    {
+      "case": "dry_smooth",
+      "dx_m": 100,
+      "dt_s": 0.3,
+      "scheme": "upwind",
+      "steps": 48,
+      "theta_L1": 0.050447345970157126,
+      "theta_maxabs": 0.07828956922840513,
+      "min_theta": 0.11020185663822657,
+      "max_theta": 0.8897981433617732,
+      "theta_integral_residual": 3.552713678800501e-13,
+      "dry_water_energy_abs_residual": [
+        0.0,
+        1.734723475976807e-16,
+        2.9103830456733704e-09
+      ],
+      "true_vapor_kg_m2": 1.5377185610349313,
+      "exact_cell_vapor_kg_m2": 1.5377185610349322,
+      "initial_cell_vapor_kg_m2": 1.5377185610349324,
+      "simulated_vapor_kg_m2": 1.5377185610349327,
+      "averaging_condensation_kg_m2": -8.881784197001252e-16,
+      "numerical_condensation_kg_m2": -4.440892098500626e-16,
+      "simulated_net_condensation_kg_m2": -2.220446049250313e-16,
+      "true_net_condensation_kg_m2": 0.0,
+      "phase_inventory_kg_m2": [
+        1.5377185610349327,
+        0.0,
+        0.0
+      ],
+      "truth_phase_inventory_kg_m2": [
+        1.5377185610349313,
+        0.0,
+        0.0
+      ],
+      "no_phase_max": 0.0,
+      "mixed_cells": 16.0
+    },
+    {
+      "case": "dry_smooth",
+      "dx_m": 100,
+      "dt_s": 0.3,
+      "scheme": "muscl",
+      "steps": 48,
+      "theta_L1": 0.01639621320594193,
+      "theta_maxabs": 0.03512243926466896,
+      "min_theta": 0.11020185663822657,
+      "max_theta": 0.8897981433617732,
+      "theta_integral_residual": 8.881784197001252e-14,
+      "dry_water_energy_abs_residual": [
+        0.0,
+        3.469446951953614e-16,
+        0.0
+      ],
+      "true_vapor_kg_m2": 1.5377185610349313,
+      "exact_cell_vapor_kg_m2": 1.5377185610349322,
+      "initial_cell_vapor_kg_m2": 1.5377185610349324,
+      "simulated_vapor_kg_m2": 1.5377185610349322,
+      "averaging_condensation_kg_m2": -8.881784197001252e-16,
+      "numerical_condensation_kg_m2": 0.0,
+      "simulated_net_condensation_kg_m2": 2.220446049250313e-16,
+      "true_net_condensation_kg_m2": 0.0,
+      "phase_inventory_kg_m2": [
+        1.5377185610349322,
+        0.0,
+        0.0
+      ],
+      "truth_phase_inventory_kg_m2": [
+        1.5377185610349313,
+        0.0,
+        0.0
+      ],
+      "no_phase_max": 0.0,
+      "mixed_cells": 16.0
+    },
+    {
+      "case": "dry_smooth",
+      "dx_m": 50,
+      "dt_s": 0.6,
+      "scheme": "upwind",
+      "steps": 24,
+      "theta_L1": 0.02675363452034819,
+      "theta_maxabs": 0.04180131009230015,
+      "min_theta": 0.10256525954231727,
+      "max_theta": 0.8974347404576823,
+      "theta_integral_residual": 8.881784197001252e-14,
+      "dry_water_energy_abs_residual": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "true_vapor_kg_m2": 1.5377185610349313,
+      "exact_cell_vapor_kg_m2": 1.5377185610349327,
+      "initial_cell_vapor_kg_m2": 1.5377185610349324,
+      "simulated_vapor_kg_m2": 1.5377185610349324,
+      "averaging_condensation_kg_m2": -1.3322676295501878e-15,
+      "numerical_condensation_kg_m2": 2.220446049250313e-16,
+      "simulated_net_condensation_kg_m2": 0.0,
+      "true_net_condensation_kg_m2": 0.0,
+      "phase_inventory_kg_m2": [
+        1.5377185610349324,
+        0.0,
+        0.0
+      ],
+      "truth_phase_inventory_kg_m2": [
+        1.5377185610349313,
+        0.0,
+        0.0
+      ],
+      "no_phase_max": 0.0,
+      "mixed_cells": 32.0
+    },
+    {
+      "case": "dry_smooth",
+      "dx_m": 50,
+      "dt_s": 0.6,
+      "scheme": "muscl",
+      "steps": 24,
+      "theta_L1": 0.005509032579892246,
+      "theta_maxabs": 0.015764862512562122,
+      "min_theta": 0.10256525954231727,
+      "max_theta": 0.8974347404576823,
+      "theta_integral_residual": 1.7763568394002505e-13,
+      "dry_water_energy_abs_residual": [
+        0.0,
+        3.469446951953614e-16,
+        5.820766091346741e-09
+      ],
+      "true_vapor_kg_m2": 1.5377185610349313,
+      "exact_cell_vapor_kg_m2": 1.5377185610349327,
+      "initial_cell_vapor_kg_m2": 1.5377185610349324,
+      "simulated_vapor_kg_m2": 1.5377185610349322,
+      "averaging_condensation_kg_m2": -1.3322676295501878e-15,
+      "numerical_condensation_kg_m2": 4.440892098500626e-16,
+      "simulated_net_condensation_kg_m2": 2.220446049250313e-16,
+      "true_net_condensation_kg_m2": 0.0,
+      "phase_inventory_kg_m2": [
+        1.5377185610349322,
+        0.0,
+        0.0
+      ],
+      "truth_phase_inventory_kg_m2": [
+        1.5377185610349313,
+        0.0,
+        0.0
+      ],
+      "no_phase_max": 0.0,
+      "mixed_cells": 32.0
+    },
+    {
+      "case": "dry_smooth",
+      "dx_m": 50,
+      "dt_s": 0.3,
+      "scheme": "upwind",
+      "steps": 48,
+      "theta_L1": 0.026739468433101182,
+      "theta_maxabs": 0.04178997500148224,
+      "min_theta": 0.10256525954231727,
+      "max_theta": 0.8974347404576823,
+      "theta_integral_residual": 8.881784197001252e-14,
+      "dry_water_energy_abs_residual": [
+        0.0,
+        3.469446951953614e-16,
+        2.9103830456733704e-09
+      ],
+      "true_vapor_kg_m2": 1.5377185610349313,
+      "exact_cell_vapor_kg_m2": 1.5377185610349327,
+      "initial_cell_vapor_kg_m2": 1.5377185610349324,
+      "simulated_vapor_kg_m2": 1.5377185610349322,
+      "averaging_condensation_kg_m2": -1.3322676295501878e-15,
+      "numerical_condensation_kg_m2": 4.440892098500626e-16,
+      "simulated_net_condensation_kg_m2": 2.220446049250313e-16,
+      "true_net_condensation_kg_m2": 0.0,
+      "phase_inventory_kg_m2": [
+        1.5377185610349322,
+        0.0,
+        0.0
+      ],
+      "truth_phase_inventory_kg_m2": [
+        1.5377185610349313,
+        0.0,
+        0.0
+      ],
+      "no_phase_max": 0.0,
+      "mixed_cells": 32.0
+    },
+    {
+      "case": "dry_smooth",
+      "dx_m": 50,
+      "dt_s": 0.3,
+      "scheme": "muscl",
+      "steps": 48,
+      "theta_L1": 0.00545481506258656,
+      "theta_maxabs": 0.015762706177667882,
+      "min_theta": 0.10256525954231727,
+      "max_theta": 0.8974347404576823,
+      "theta_integral_residual": 1.7763568394002505e-13,
+      "dry_water_energy_abs_residual": [
+        0.0,
+        6.938893903907228e-16,
+        5.820766091346741e-09
+      ],
+      "true_vapor_kg_m2": 1.5377185610349313,
+      "exact_cell_vapor_kg_m2": 1.5377185610349327,
+      "initial_cell_vapor_kg_m2": 1.5377185610349324,
+      "simulated_vapor_kg_m2": 1.5377185610349318,
+      "averaging_condensation_kg_m2": -1.3322676295501878e-15,
+      "numerical_condensation_kg_m2": 8.881784197001252e-16,
+      "simulated_net_condensation_kg_m2": 6.661338147750939e-16,
+      "true_net_condensation_kg_m2": 0.0,
+      "phase_inventory_kg_m2": [
+        1.5377185610349318,
+        0.0,
+        0.0
+      ],
+      "truth_phase_inventory_kg_m2": [
+        1.5377185610349313,
+        0.0,
+        0.0
+      ],
+      "no_phase_max": 0.0,
+      "mixed_cells": 32.0
+    },
+    {
+      "case": "wet_contact",
+      "dx_m": 200,
+      "dt_s": 0.6,
+      "scheme": "upwind",
+      "steps": 24,
+      "theta_L1": 0.20793018133081587,
+      "theta_maxabs": 0.3564855750391019,
+      "min_theta": 0.0,
+      "max_theta": 1.0,
+      "theta_integral_residual": 1.7763568394002505e-13,
+      "dry_water_energy_abs_residual": [
+        0.0,
+        2.7755575615628914e-15,
+        5.820766091346741e-09
+      ],
+      "true_vapor_kg_m2": 12.77315398822482,
+      "exact_cell_vapor_kg_m2": 12.589461704466087,
+      "initial_cell_vapor_kg_m2": 12.435214170455763,
+      "simulated_vapor_kg_m2": 11.63915286720604,
+      "averaging_condensation_kg_m2": 0.1836922837587327,
+      "numerical_condensation_kg_m2": 0.9503088372600477,
+      "simulated_net_condensation_kg_m2": 0.7960613032497239,
+      "true_net_condensation_kg_m2": 0.0,
+      "phase_inventory_kg_m2": [
+        11.63915286720604,
+        1.8923623157354623,
+        0.44163880528331956
+      ],
+      "truth_phase_inventory_kg_m2": [
+        12.77315398822482,
+        0.8,
+        0.4
+      ],
+      "no_phase_max": 0.0017246479086442702,
+      "mixed_cells": 8.0
+    },
+    {
+      "case": "wet_contact",
+      "dx_m": 200,
+      "dt_s": 0.6,
+      "scheme": "muscl",
+      "steps": 24,
+      "theta_L1": 0.14396719689923654,
+      "theta_maxabs": 0.2508758702362776,
+      "min_theta": 0.0,
+      "max_theta": 1.0,
+      "theta_integral_residual": 1.7763568394002505e-13,
+      "dry_water_energy_abs_residual": [
+        0.0,
+        0.0,
+        5.820766091346741e-09
+      ],
+      "true_vapor_kg_m2": 12.77315398822482,
+      "exact_cell_vapor_kg_m2": 12.589461704466087,
+      "initial_cell_vapor_kg_m2": 12.435214170455763,
+      "simulated_vapor_kg_m2": 11.91642377571784,
+      "averaging_condensation_kg_m2": 0.1836922837587327,
+      "numerical_condensation_kg_m2": 0.6730379287482471,
+      "simulated_net_condensation_kg_m2": 0.5187903947379233,
+      "true_net_condensation_kg_m2": 0.0,
+      "phase_inventory_kg_m2": [
+        11.91642377571784,
+        1.3059811981398763,
+        0.7507490143671048
+      ],
+      "truth_phase_inventory_kg_m2": [
+        12.77315398822482,
+        0.8,
+        0.4
+      ],
+      "no_phase_max": 0.0016912970676745773,
+      "mixed_cells": 8.0
+    },
+    {
+      "case": "wet_contact",
+      "dx_m": 200,
+      "dt_s": 0.3,
+      "scheme": "upwind",
+      "steps": 48,
+      "theta_L1": 0.2078460157727136,
+      "theta_maxabs": 0.3564394083408574,
+      "min_theta": 0.0,
+      "max_theta": 1.0,
+      "theta_integral_residual": 1.7763568394002505e-13,
+      "dry_water_energy_abs_residual": [
+        0.0,
+        2.7755575615628914e-15,
+        0.0
+      ],
+      "true_vapor_kg_m2": 12.77315398822482,
+      "exact_cell_vapor_kg_m2": 12.589461704466087,
+      "initial_cell_vapor_kg_m2": 12.435214170455763,
+      "simulated_vapor_kg_m2": 11.6394308084345,
+      "averaging_condensation_kg_m2": 0.1836922837587327,
+      "numerical_condensation_kg_m2": 0.9500308960315866,
+      "simulated_net_condensation_kg_m2": 0.7957833620212629,
+      "true_net_condensation_kg_m2": 0.0,
+      "phase_inventory_kg_m2": [
+        11.6394308084345,
+        1.892194820744967,
+        0.44152835904535237
+      ],
+      "truth_phase_inventory_kg_m2": [
+        12.77315398822482,
+        0.8,
+        0.4
+      ],
+      "no_phase_max": 0.0017246014032378607,
+      "mixed_cells": 8.0
+    },
+    {
+      "case": "wet_contact",
+      "dx_m": 200,
+      "dt_s": 0.3,
+      "scheme": "muscl",
+      "steps": 48,
+      "theta_L1": 0.14384900116775062,
+      "theta_maxabs": 0.25074298984647947,
+      "min_theta": 0.0,
+      "max_theta": 1.0,
+      "theta_integral_residual": 1.7763568394002505e-13,
+      "dry_water_energy_abs_residual": [
+        0.0,
+        0.0,
+        5.820766091346741e-09
+      ],
+      "true_vapor_kg_m2": 12.77315398822482,
+      "exact_cell_vapor_kg_m2": 12.589461704466087,
+      "initial_cell_vapor_kg_m2": 12.435214170455763,
+      "simulated_vapor_kg_m2": 11.917447962127,
+      "averaging_condensation_kg_m2": 0.1836922837587327,
+      "numerical_condensation_kg_m2": 0.6720137423390877,
+      "simulated_net_condensation_kg_m2": 0.517766208328764,
+      "true_net_condensation_kg_m2": 0.0,
+      "phase_inventory_kg_m2": [
+        11.917447962127,
+        1.295409520378021,
+        0.7602965057197986
+      ],
+      "truth_phase_inventory_kg_m2": [
+        12.77315398822482,
+        0.8,
+        0.4
+      ],
+      "no_phase_max": 0.0016909261065130281,
+      "mixed_cells": 8.0
+    },
+    {
+      "case": "wet_contact",
+      "dx_m": 100,
+      "dt_s": 0.6,
+      "scheme": "upwind",
+      "steps": 24,
+      "theta_L1": 0.139567282659772,
+      "theta_maxabs": 0.3648111486986744,
+      "min_theta": 0.0,
+      "max_theta": 1.0,
+      "theta_integral_residual": 1.7763568394002505e-13,
+      "dry_water_energy_abs_residual": [
+        0.0,
+        5.551115123125783e-15,
+        5.820766091346741e-09
+      ],
+      "true_vapor_kg_m2": 12.77315398822482,
+      "exact_cell_vapor_kg_m2": 12.62273093756636,
+      "initial_cell_vapor_kg_m2": 12.578813640797254,
+      "simulated_vapor_kg_m2": 11.960913595973265,
+      "averaging_condensation_kg_m2": 0.1504230506584605,
+      "numerical_condensation_kg_m2": 0.6618173415930944,
+      "simulated_net_condensation_kg_m2": 0.6179000448239886,
+      "true_net_condensation_kg_m2": 0.0,
+      "phase_inventory_kg_m2": [
+        11.960913595973265,
+        1.4462927996277637,
+        0.5659475926237902
+      ],
+      "truth_phase_inventory_kg_m2": [
+        12.77315398822482,
+        0.8,
+        0.4
+      ],
+      "no_phase_max": 0.0017678873410885074,
+      "mixed_cells": 16.0
+    },
+    {
+      "case": "wet_contact",
+      "dx_m": 100,
+      "dt_s": 0.6,
+      "scheme": "muscl",
+      "steps": 24,
+      "theta_L1": 0.082524935084176,
+      "theta_maxabs": 0.2530228462294548,
+      "min_theta": 0.0,
+      "max_theta": 1.0,
+      "theta_integral_residual": 0,
+      "dry_water_energy_abs_residual": [
+        0.0,
+        2.7755575615628914e-15,
+        0.0
+      ],
+      "true_vapor_kg_m2": 12.77315398822482,
+      "exact_cell_vapor_kg_m2": 12.62273093756636,
+      "initial_cell_vapor_kg_m2": 12.578813640797254,
+      "simulated_vapor_kg_m2": 12.225785462868785,
+      "averaging_condensation_kg_m2": 0.1504230506584605,
+      "numerical_condensation_kg_m2": 0.39694547469757424,
+      "simulated_net_condensation_kg_m2": 0.3530281779284685,
+      "true_net_condensation_kg_m2": 0.0,
+      "phase_inventory_kg_m2": [
+        12.225785462868785,
+        1.177779369658792,
+        0.5695891556972419
+      ],
+      "truth_phase_inventory_kg_m2": [
+        12.77315398822482,
+        0.8,
+        0.4
+      ],
+      "no_phase_max": 0.00176508542789661,
+      "mixed_cells": 16.0
+    },
+    {
+      "case": "wet_contact",
+      "dx_m": 100,
+      "dt_s": 0.3,
+      "scheme": "upwind",
+      "steps": 48,
+      "theta_L1": 0.13945712260889737,
+      "theta_maxabs": 0.3648828092688907,
+      "min_theta": 0.0,
+      "max_theta": 1.0,
+      "theta_integral_residual": 1.7763568394002505e-13,
+      "dry_water_energy_abs_residual": [
+        0.0,
+        5.551115123125783e-15,
+        5.820766091346741e-09
+      ],
+      "true_vapor_kg_m2": 12.77315398822482,
+      "exact_cell_vapor_kg_m2": 12.62273093756636,
+      "initial_cell_vapor_kg_m2": 12.578813640797254,
+      "simulated_vapor_kg_m2": 11.961205538838717,
+      "averaging_condensation_kg_m2": 0.1504230506584605,
+      "numerical_condensation_kg_m2": 0.6615253987276422,
+      "simulated_net_condensation_kg_m2": 0.6176081019585364,
+      "true_net_condensation_kg_m2": 0.0,
+      "phase_inventory_kg_m2": [
+        11.961205538838717,
+        1.4461390999250443,
+        0.565809349461059
+      ],
+      "truth_phase_inventory_kg_m2": [
+        12.77315398822482,
+        0.8,
+        0.4
+      ],
+      "no_phase_max": 0.0017676535109606168,
+      "mixed_cells": 16.0
+    },
+    {
+      "case": "wet_contact",
+      "dx_m": 100,
+      "dt_s": 0.3,
+      "scheme": "muscl",
+      "steps": 48,
+      "theta_L1": 0.08226349512012332,
+      "theta_maxabs": 0.252741845723634,
+      "min_theta": 0.0,
+      "max_theta": 1.0,
+      "theta_integral_residual": 8.881784197001252e-14,
+      "dry_water_energy_abs_residual": [
+        0.0,
+        2.7755575615628914e-15,
+        5.820766091346741e-09
+      ],
+      "true_vapor_kg_m2": 12.77315398822482,
+      "exact_cell_vapor_kg_m2": 12.62273093756636,
+      "initial_cell_vapor_kg_m2": 12.578813640797254,
+      "simulated_vapor_kg_m2": 12.226408528198606,
+      "averaging_condensation_kg_m2": 0.1504230506584605,
+      "numerical_condensation_kg_m2": 0.39632240936775354,
+      "simulated_net_condensation_kg_m2": 0.3524051125986478,
+      "true_net_condensation_kg_m2": 0.0,
+      "phase_inventory_kg_m2": [
+        12.226408528198606,
+        1.177397456846852,
+        0.5693480031793612
+      ],
+      "truth_phase_inventory_kg_m2": [
+        12.77315398822482,
+        0.8,
+        0.4
+      ],
+      "no_phase_max": 0.0017641983102722886,
+      "mixed_cells": 16.0
+    },
+    {
+      "case": "wet_contact",
+      "dx_m": 50,
+      "dt_s": 0.6,
+      "scheme": "upwind",
+      "steps": 24,
+      "theta_L1": 0.09294934733606094,
+      "theta_maxabs": 0.36109577843387,
+      "min_theta": 0.0,
+      "max_theta": 1.0,
+      "theta_integral_residual": 0,
+      "dry_water_energy_abs_residual": [
+        0.0,
+        1.3877787807814457e-14,
+        5.820766091346741e-09
+      ],
+      "true_vapor_kg_m2": 12.77315398822482,
+      "exact_cell_vapor_kg_m2": 12.668783207094346,
+      "initial_cell_vapor_kg_m2": 12.696261574006465,
+      "simulated_vapor_kg_m2": 12.209108472514753,
+      "averaging_condensation_kg_m2": 0.10437078113047349,
+      "numerical_condensation_kg_m2": 0.4596747345795933,
+      "simulated_net_condensation_kg_m2": 0.4871531014917121,
+      "true_net_condensation_kg_m2": 0.0,
+      "phase_inventory_kg_m2": [
+        12.209108472514753,
+        1.1974914460715833,
+        0.5665540696384841
+      ],
+      "truth_phase_inventory_kg_m2": [
+        12.77315398822482,
+        0.8,
+        0.4
+      ],
+      "no_phase_max": 0.0017932086724641296,
+      "mixed_cells": 32.0
+    },
+    {
+      "case": "wet_contact",
+      "dx_m": 50,
+      "dt_s": 0.6,
+      "scheme": "muscl",
+      "steps": 24,
+      "theta_L1": 0.046218453856305505,
+      "theta_maxabs": 0.23905622687225703,
+      "min_theta": 0.0,
+      "max_theta": 1.0,
+      "theta_integral_residual": 0,
+      "dry_water_energy_abs_residual": [
+        0.0,
+        1.1102230246251565e-14,
+        5.820766091346741e-09
+      ],
+      "true_vapor_kg_m2": 12.77315398822482,
+      "exact_cell_vapor_kg_m2": 12.668783207094346,
+      "initial_cell_vapor_kg_m2": 12.696261574006465,
+      "simulated_vapor_kg_m2": 12.422771941644115,
+      "averaging_condensation_kg_m2": 0.10437078113047349,
+      "numerical_condensation_kg_m2": 0.24601126545023178,
+      "simulated_net_condensation_kg_m2": 0.2734896323623506,
+      "true_net_condensation_kg_m2": 0.0,
+      "phase_inventory_kg_m2": [
+        12.422771941644115,
+        1.019728498384021,
+        0.5306535481966846
+      ],
+      "truth_phase_inventory_kg_m2": [
+        12.77315398822482,
+        0.8,
+        0.4
+      ],
+      "no_phase_max": 0.0017940524480968044,
+      "mixed_cells": 32.0
+    },
+    {
+      "case": "wet_contact",
+      "dx_m": 50,
+      "dt_s": 0.3,
+      "scheme": "upwind",
+      "steps": 48,
+      "theta_L1": 0.0929003630547364,
+      "theta_maxabs": 0.3616101305388889,
+      "min_theta": 0.0,
+      "max_theta": 1.0,
+      "theta_integral_residual": 0,
+      "dry_water_energy_abs_residual": [
+        0.0,
+        1.1102230246251565e-14,
+        5.820766091346741e-09
+      ],
+      "true_vapor_kg_m2": 12.77315398822482,
+      "exact_cell_vapor_kg_m2": 12.668783207094346,
+      "initial_cell_vapor_kg_m2": 12.696261574006465,
+      "simulated_vapor_kg_m2": 12.210131029949968,
+      "averaging_condensation_kg_m2": 0.10437078113047349,
+      "numerical_condensation_kg_m2": 0.4586521771443781,
+      "simulated_net_condensation_kg_m2": 0.4861305440564969,
+      "true_net_condensation_kg_m2": 0.0,
+      "phase_inventory_kg_m2": [
+        12.210131029949968,
+        1.1878535355528865,
+        0.5751694227219638
+      ],
+      "truth_phase_inventory_kg_m2": [
+        12.77315398822482,
+        0.8,
+        0.4
+      ],
+      "no_phase_max": 0.0017930680420780677,
+      "mixed_cells": 32.0
+    },
+    {
+      "case": "wet_contact",
+      "dx_m": 50,
+      "dt_s": 0.3,
+      "scheme": "muscl",
+      "steps": 48,
+      "theta_L1": 0.04568524105203377,
+      "theta_maxabs": 0.2386069129753947,
+      "min_theta": 0.0,
+      "max_theta": 1.0,
+      "theta_integral_residual": 1.7763568394002505e-13,
+      "dry_water_energy_abs_residual": [
+        0.0,
+        1.1102230246251565e-14,
+        0.0
+      ],
+      "true_vapor_kg_m2": 12.77315398822482,
+      "exact_cell_vapor_kg_m2": 12.668783207094346,
+      "initial_cell_vapor_kg_m2": 12.696261574006465,
+      "simulated_vapor_kg_m2": 12.423801496871569,
+      "averaging_condensation_kg_m2": 0.10437078113047349,
+      "numerical_condensation_kg_m2": 0.2449817102227776,
+      "simulated_net_condensation_kg_m2": 0.2724600771348964,
+      "true_net_condensation_kg_m2": 0.0,
+      "phase_inventory_kg_m2": [
+        12.423801496871569,
+        1.0193081813810645,
+        0.5300443099721865
+      ],
+      "truth_phase_inventory_kg_m2": [
+        12.77315398822482,
+        0.8,
+        0.4
+      ],
+      "no_phase_max": 0.0017941351404389466,
+      "mixed_cells": 32.0
+    },
+    {
+      "case": "wet_smooth",
+      "dx_m": 200,
+      "dt_s": 0.6,
+      "scheme": "upwind",
+      "steps": 24,
+      "theta_L1": 0.08828422856818455,
+      "theta_maxabs": 0.13704539360180168,
+      "min_theta": 0.13987347353715723,
+      "max_theta": 0.8601265264628424,
+      "theta_integral_residual": 1.7763568394002505e-13,
+      "dry_water_energy_abs_residual": [
+        0.0,
+        2.7755575615628914e-15,
+        5.820766091346741e-09
+      ],
+      "true_vapor_kg_m2": 11.651965583224866,
+      "exact_cell_vapor_kg_m2": 11.626548067290518,
+      "initial_cell_vapor_kg_m2": 11.612172104004575,
+      "simulated_vapor_kg_m2": 11.352953153001355,
+      "averaging_condensation_kg_m2": 0.0254175159343486,
+      "numerical_condensation_kg_m2": 0.2735949142891627,
+      "simulated_net_condensation_kg_m2": 0.2592189510032199,
+      "true_net_condensation_kg_m2": 0.0,
+      "phase_inventory_kg_m2": [
+        11.352953153001355,
+        2.0387562238620505,
+        0.5814446113614112
+      ],
+      "truth_phase_inventory_kg_m2": [
+        11.651965583224866,
+        1.621094742164391,
+        0.7000936628355081
+      ],
+      "no_phase_max": 0.001790301480253248,
+      "mixed_cells": 8.0
+    },
+    {
+      "case": "wet_smooth",
+      "dx_m": 200,
+      "dt_s": 0.6,
+      "scheme": "muscl",
+      "steps": 24,
+      "theta_L1": 0.038214225874915124,
+      "theta_maxabs": 0.08730473501640723,
+      "min_theta": 0.13987347353715723,
+      "max_theta": 0.8601265264628424,
+      "theta_integral_residual": 1.7763568394002505e-13,
+      "dry_water_energy_abs_residual": [
+        0.0,
+        0.0,
+        5.820766091346741e-09
+      ],
+      "true_vapor_kg_m2": 11.651965583224866,
+      "exact_cell_vapor_kg_m2": 11.626548067290518,
+      "initial_cell_vapor_kg_m2": 11.612172104004575,
+      "simulated_vapor_kg_m2": 11.49319782701789,
+      "averaging_condensation_kg_m2": 0.0254175159343486,
+      "numerical_condensation_kg_m2": 0.13335024027262854,
+      "simulated_net_condensation_kg_m2": 0.11897427698668572,
+      "true_net_condensation_kg_m2": 0.0,
+      "phase_inventory_kg_m2": [
+        11.49319782701789,
+        1.6478593898201916,
+        0.8320967713867367
+      ],
+      "truth_phase_inventory_kg_m2": [
+        11.651965583224866,
+        1.621094742164391,
+        0.7000936628355081
+      ],
+      "no_phase_max": 0.0017941264802485988,
+      "mixed_cells": 8.0
+    },
+    {
+      "case": "wet_smooth",
+      "dx_m": 200,
+      "dt_s": 0.3,
+      "scheme": "upwind",
+      "steps": 48,
+      "theta_L1": 0.088256879775112,
+      "theta_maxabs": 0.13698271261780212,
+      "min_theta": 0.13987347353715723,
+      "max_theta": 0.8601265264628424,
+      "theta_integral_residual": 1.7763568394002505e-13,
+      "dry_water_energy_abs_residual": [
+        0.0,
+        2.7755575615628914e-15,
+        5.820766091346741e-09
+      ],
+      "true_vapor_kg_m2": 11.651965583224866,
+      "exact_cell_vapor_kg_m2": 11.626548067290518,
+      "initial_cell_vapor_kg_m2": 11.612172104004575,
+      "simulated_vapor_kg_m2": 11.353049745371607,
+      "averaging_condensation_kg_m2": 0.0254175159343486,
+      "numerical_condensation_kg_m2": 0.2734983219189111,
+      "simulated_net_condensation_kg_m2": 0.2591223586329683,
+      "true_net_condensation_kg_m2": 0.0,
+      "phase_inventory_kg_m2": [
+        11.353049745371607,
+        2.0387006987357257,
+        0.5814035441174866
+      ],
+      "truth_phase_inventory_kg_m2": [
+        11.651965583224866,
+        1.621094742164391,
+        0.7000936628355081
+      ],
+      "no_phase_max": 0.0017902910230389877,
+      "mixed_cells": 8.0
+    },
+    {
+      "case": "wet_smooth",
+      "dx_m": 200,
+      "dt_s": 0.3,
+      "scheme": "muscl",
+      "steps": 48,
+      "theta_L1": 0.03813631339136682,
+      "theta_maxabs": 0.08726683932747825,
+      "min_theta": 0.13987347353715723,
+      "max_theta": 0.8601265264628424,
+      "theta_integral_residual": 1.7763568394002505e-13,
+      "dry_water_energy_abs_residual": [
+        0.0,
+        0.0,
+        5.820766091346741e-09
+      ],
+      "true_vapor_kg_m2": 11.651965583224866,
+      "exact_cell_vapor_kg_m2": 11.626548067290518,
+      "initial_cell_vapor_kg_m2": 11.612172104004575,
+      "simulated_vapor_kg_m2": 11.493376257937268,
+      "averaging_condensation_kg_m2": 0.0254175159343486,
+      "numerical_condensation_kg_m2": 0.13317180935325013,
+      "simulated_net_condensation_kg_m2": 0.11879584606730731,
+      "true_net_condensation_kg_m2": 0.0,
+      "phase_inventory_kg_m2": [
+        11.493376257937268,
+        1.6477743139026175,
+        0.8320034163849355
+      ],
+      "truth_phase_inventory_kg_m2": [
+        11.651965583224866,
+        1.621094742164391,
+        0.7000936628355081
+      ],
+      "no_phase_max": 0.001794127454369696,
+      "mixed_cells": 8.0
+    },
+    {
+      "case": "wet_smooth",
+      "dx_m": 100,
+      "dt_s": 0.6,
+      "scheme": "upwind",
+      "steps": 24,
+      "theta_L1": 0.05047626980892135,
+      "theta_maxabs": 0.07831663947638068,
+      "min_theta": 0.11020185663822657,
+      "max_theta": 0.8897981433617732,
+      "theta_integral_residual": 8.881784197001252e-14,
+      "dry_water_energy_abs_residual": [
+        0.0,
+        0.0,
+        1.1641532182693481e-08
+      ],
+      "true_vapor_kg_m2": 11.651965583224866,
+      "exact_cell_vapor_kg_m2": 11.648414626155926,
+      "initial_cell_vapor_kg_m2": 11.64821982492824,
+      "simulated_vapor_kg_m2": 11.468776116401575,
+      "averaging_condensation_kg_m2": 0.0035509570689402636,
+      "numerical_condensation_kg_m2": 0.17963850975435136,
+      "simulated_net_condensation_kg_m2": 0.1794437085266658,
+      "true_net_condensation_kg_m2": 0.0,
+      "phase_inventory_kg_m2": [
+        11.468776116401575,
+        1.8181044792006302,
+        0.6862733926226153
+      ],
+      "truth_phase_inventory_kg_m2": [
+        11.651965583224866,
+        1.621094742164391,
+        0.7000936628355081
+      ],
+      "no_phase_max": 0.0017908320702096575,
+      "mixed_cells": 16.0
+    },
+    {
+      "case": "wet_smooth",
+      "dx_m": 100,
+      "dt_s": 0.6,
+      "scheme": "muscl",
+      "steps": 24,
+      "theta_L1": 0.016468270544813174,
+      "theta_maxabs": 0.03520437814212174,
+      "min_theta": 0.11020185663822657,
+      "max_theta": 0.8897981433617732,
+      "theta_integral_residual": 1.7763568394002505e-13,
+      "dry_water_energy_abs_residual": [
+        0.0,
+        2.7755575615628914e-15,
+        1.1641532182693481e-08
+      ],
+      "true_vapor_kg_m2": 11.651965583224866,
+      "exact_cell_vapor_kg_m2": 11.648414626155926,
+      "initial_cell_vapor_kg_m2": 11.64821982492824,
+      "simulated_vapor_kg_m2": 11.61018206252179,
+      "averaging_condensation_kg_m2": 0.0035509570689402636,
+      "numerical_condensation_kg_m2": 0.03823256363413563,
+      "simulated_net_condensation_kg_m2": 0.03803776240645007,
+      "true_net_condensation_kg_m2": 0.0,
+      "phase_inventory_kg_m2": [
+        11.61018206252179,
+        1.5905094049886412,
+        0.7724625207143905
+      ],
+      "truth_phase_inventory_kg_m2": [
+        11.651965583224866,
+        1.621094742164391,
+        0.7000936628355081
+      ],
+      "no_phase_max": 0.0017756286914555799,
+      "mixed_cells": 16.0
+    },
+    {
+      "case": "wet_smooth",
+      "dx_m": 100,
+      "dt_s": 0.3,
+      "scheme": "upwind",
+      "steps": 48,
+      "theta_L1": 0.050447345970157126,
+      "theta_maxabs": 0.07828956922840513,
+      "min_theta": 0.11020185663822657,
+      "max_theta": 0.8897981433617732,
+      "theta_integral_residual": 3.552713678800501e-13,
+      "dry_water_energy_abs_residual": [
+        0.0,
+        2.7755575615628914e-15,
+        1.1641532182693481e-08
+      ],
+      "true_vapor_kg_m2": 11.651965583224866,
+      "exact_cell_vapor_kg_m2": 11.648414626155926,
+      "initial_cell_vapor_kg_m2": 11.64821982492824,
+      "simulated_vapor_kg_m2": 11.468868563532181,
+      "averaging_condensation_kg_m2": 0.0035509570689402636,
+      "numerical_condensation_kg_m2": 0.17954606262374462,
+      "simulated_net_condensation_kg_m2": 0.17935126139605906,
+      "true_net_condensation_kg_m2": 0.0,
+      "phase_inventory_kg_m2": [
+        11.468868563532181,
+        1.818063309360728,
+        0.6862221153319121
+      ],
+      "truth_phase_inventory_kg_m2": [
+        11.651965583224866,
+        1.621094742164391,
+        0.7000936628355081
+      ],
+      "no_phase_max": 0.0017908500390468977,
+      "mixed_cells": 16.0
+    },
+    {
+      "case": "wet_smooth",
+      "dx_m": 100,
+      "dt_s": 0.3,
+      "scheme": "muscl",
+      "steps": 48,
+      "theta_L1": 0.01639621320594193,
+      "theta_maxabs": 0.03512243926466896,
+      "min_theta": 0.11020185663822657,
+      "max_theta": 0.8897981433617732,
+      "theta_integral_residual": 8.881784197001252e-14,
+      "dry_water_energy_abs_residual": [
+        0.0,
+        0.0,
+        5.820766091346741e-09
+      ],
+      "true_vapor_kg_m2": 11.651965583224866,
+      "exact_cell_vapor_kg_m2": 11.648414626155926,
+      "initial_cell_vapor_kg_m2": 11.64821982492824,
+      "simulated_vapor_kg_m2": 11.610234852178293,
+      "averaging_condensation_kg_m2": 0.0035509570689402636,
+      "numerical_condensation_kg_m2": 0.0381797739776335,
+      "simulated_net_condensation_kg_m2": 0.03798497274994794,
+      "true_net_condensation_kg_m2": 0.0,
+      "phase_inventory_kg_m2": [
+        11.610234852178293,
+        1.5904787622030785,
+        0.7724403738434467
+      ],
+      "truth_phase_inventory_kg_m2": [
+        11.651965583224866,
+        1.621094742164391,
+        0.7000936628355081
+      ],
+      "no_phase_max": 0.0017757274184108818,
+      "mixed_cells": 16.0
+    },
+    {
+      "case": "wet_smooth",
+      "dx_m": 50,
+      "dt_s": 0.6,
+      "scheme": "upwind",
+      "steps": 24,
+      "theta_L1": 0.02675363452034819,
+      "theta_maxabs": 0.04180131009230015,
+      "min_theta": 0.10256525954231727,
+      "max_theta": 0.8974347404576823,
+      "theta_integral_residual": 8.881784197001252e-14,
+      "dry_water_energy_abs_residual": [
+        0.0,
+        2.7755575615628914e-15,
+        5.820766091346741e-09
+      ],
+      "true_vapor_kg_m2": 11.651965583224866,
+      "exact_cell_vapor_kg_m2": 11.649333639359307,
+      "initial_cell_vapor_kg_m2": 11.653786357426485,
+      "simulated_vapor_kg_m2": 11.55119614999118,
+      "averaging_condensation_kg_m2": 0.0026319438655590943,
+      "numerical_condensation_kg_m2": 0.09813748936812772,
+      "simulated_net_condensation_kg_m2": 0.10259020743530556,
+      "true_net_condensation_kg_m2": 0.0,
+      "phase_inventory_kg_m2": [
+        11.55119614999118,
+        1.6992242414819725,
+        0.7227335967516656
+      ],
+      "truth_phase_inventory_kg_m2": [
+        11.651965583224866,
+        1.621094742164391,
+        0.7000936628355081
+      ],
+      "no_phase_max": 0.0017940020074090164,
+      "mixed_cells": 32.0
+    },
+    {
+      "case": "wet_smooth",
+      "dx_m": 50,
+      "dt_s": 0.6,
+      "scheme": "muscl",
+      "steps": 24,
+      "theta_L1": 0.005509032579892246,
+      "theta_maxabs": 0.015764862512562122,
+      "min_theta": 0.10256525954231727,
+      "max_theta": 0.8974347404576823,
+      "theta_integral_residual": 1.7763568394002505e-13,
+      "dry_water_energy_abs_residual": [
+        0.0,
+        2.7755575615628914e-15,
+        1.1641532182693481e-08
+      ],
+      "true_vapor_kg_m2": 11.651965583224866,
+      "exact_cell_vapor_kg_m2": 11.649333639359307,
+      "initial_cell_vapor_kg_m2": 11.653786357426485,
+      "simulated_vapor_kg_m2": 11.644185573046824,
+      "averaging_condensation_kg_m2": 0.0026319438655590943,
+      "numerical_condensation_kg_m2": 0.005148066312482769,
+      "simulated_net_condensation_kg_m2": 0.00960078437966061,
+      "true_net_condensation_kg_m2": 0.0,
+      "phase_inventory_kg_m2": [
+        11.644185573046824,
+        1.5863410067337516,
+        0.7426274084442438
+      ],
+      "truth_phase_inventory_kg_m2": [
+        11.651965583224866,
+        1.621094742164391,
+        0.7000936628355081
+      ],
+      "no_phase_max": 0.001793291769899395,
+      "mixed_cells": 32.0
+    },
+    {
+      "case": "wet_smooth",
+      "dx_m": 50,
+      "dt_s": 0.3,
+      "scheme": "upwind",
+      "steps": 48,
+      "theta_L1": 0.026739468433101182,
+      "theta_maxabs": 0.04178997500148224,
+      "min_theta": 0.10256525954231727,
+      "max_theta": 0.8974347404576823,
+      "theta_integral_residual": 8.881784197001252e-14,
+      "dry_water_energy_abs_residual": [
+        0.0,
+        5.551115123125783e-15,
+        0.0
+      ],
+      "true_vapor_kg_m2": 11.651965583224866,
+      "exact_cell_vapor_kg_m2": 11.649333639359307,
+      "initial_cell_vapor_kg_m2": 11.653786357426485,
+      "simulated_vapor_kg_m2": 11.551254453685514,
+      "averaging_condensation_kg_m2": 0.0026319438655590943,
+      "numerical_condensation_kg_m2": 0.09807918567379303,
+      "simulated_net_condensation_kg_m2": 0.10253190374097088,
+      "true_net_condensation_kg_m2": 0.0,
+      "phase_inventory_kg_m2": [
+        11.551254453685514,
+        1.6991998963768018,
+        0.7226996381625052
+      ],
+      "truth_phase_inventory_kg_m2": [
+        11.651965583224866,
+        1.621094742164391,
+        0.7000936628355081
+      ],
+      "no_phase_max": 0.001794007035753678,
+      "mixed_cells": 32.0
+    },
+    {
+      "case": "wet_smooth",
+      "dx_m": 50,
+      "dt_s": 0.3,
+      "scheme": "muscl",
+      "steps": 48,
+      "theta_L1": 0.00545481506258656,
+      "theta_maxabs": 0.015762706177667882,
+      "min_theta": 0.10256525954231727,
+      "max_theta": 0.8974347404576823,
+      "theta_integral_residual": 1.7763568394002505e-13,
+      "dry_water_energy_abs_residual": [
+        0.0,
+        1.1102230246251565e-14,
+        5.820766091346741e-09
+      ],
+      "true_vapor_kg_m2": 11.651965583224866,
+      "exact_cell_vapor_kg_m2": 11.649333639359307,
+      "initial_cell_vapor_kg_m2": 11.653786357426485,
+      "simulated_vapor_kg_m2": 11.644065321768569,
+      "averaging_condensation_kg_m2": 0.0026319438655590943,
+      "numerical_condensation_kg_m2": 0.005268317590738647,
+      "simulated_net_condensation_kg_m2": 0.009721035657916488,
+      "true_net_condensation_kg_m2": 0.0,
+      "phase_inventory_kg_m2": [
+        11.644065321768569,
+        1.5880480669805126,
+        0.7410405994757356
+      ],
+      "truth_phase_inventory_kg_m2": [
+        11.651965583224866,
+        1.621094742164391,
+        0.7000936628355081
+      ],
+      "no_phase_max": 0.0017933053314958033,
+      "mixed_cells": 32.0
+    }
+  ]
+}
