@@ -11,7 +11,7 @@ plt.rcParams.update({'font.family':'Noto Sans CJK JP','font.size':12})
 d=json.loads((O/'education-review.json').read_text())['comparisons']
 fig=plt.figure(figsize=(11,7.8),facecolor='#f6f8fa')
 fig.text(.055,.945,'LIVS  |  学校・学ぶ人・技能をつなぐ',fontsize=23,weight='bold',color='#142d3c')
-fig.text(.055,.9,'172国・528区・7教育段階 / 仮のコース座席数、実就学人数ではない',fontsize=12,color='#516977')
+fig.text(.055,.9,'R01.1 区分訂正 / 172国・528区・7教育段階・仮のコース座席数',fontsize=12,color='#516977')
 fig.text(.055,.843,'教室だけでは授業が成立しない：供給条件の比較',fontsize=15,weight='bold',color='#142d3c')
 ax=fig.add_axes([.24,.46,.67,.32]);ax.set_facecolor('#f6f8fa')
 order=[('base','基準'),('staff_training','教員枠改善'),('room_and_access','教室・アクセス改善'),('combined','両方改善')]
@@ -20,7 +20,7 @@ for i,(k,n) in enumerate(order):
  ax.barh(i,a,color='#4b9273',height=.57);ax.barh(i,b,left=a,color='#d2b17d',height=.57)
  ax.text(a/2,i,f'{a:.2f}',ha='center',va='center',weight='bold',color='white')
  ax.text(a+b/2,i,f'{b:.2f}',ha='center',va='center',weight='bold')
-ax.set_yticks(range(4),[x[1] for x in order]);ax.invert_yaxis();ax.set_xlim(0,103);ax.set_xticks([0,20,40,60,80,100]);ax.set_xlabel('コース座席相当枠（百万）');ax.spines[['top','right','left']].set_visible(False);ax.tick_params(axis='y',length=0)
+ax.set_yticks(range(4),[x[1] for x in order]);ax.invert_yaxis();ax.set_xlim(0,114);ax.set_xticks([0,20,40,60,80,100]);ax.set_xlabel('コース座席相当枠（百万）');ax.spines[['top','right','left']].set_visible(False);ax.tick_params(axis='y',length=0)
 fig.text(.055,.385,'緑：受入上限　　金：未接続枠（実際の未就学ではない）',fontsize=12,color='#516977')
 fig.text(.055,.30,'入学・出席・技能・資格を分ける',fontsize=15,weight='bold',color='#142d3c')
 ax=fig.add_axes([.055,.105,.89,.15]);ax.axis('off')

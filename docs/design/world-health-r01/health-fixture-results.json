@@ -1,0 +1,280 @@
+{
+  "status": "fictional ledger/booking checks only, no clinical guidance",
+  "count": 32,
+  "passed": 32,
+  "tests": [
+    {
+      "name": "保障資格だけでは利用できない",
+      "passed": true
+    },
+    {
+      "name": "同意条件を独立",
+      "passed": true
+    },
+    {
+      "name": "提供権限なしを拒否",
+      "passed": true
+    },
+    {
+      "name": "資格未確認で予約拒否",
+      "passed": true
+    },
+    {
+      "name": "予約成立",
+      "passed": true
+    },
+    {
+      "name": "予約の再送で二重枠なし",
+      "passed": true
+    },
+    {
+      "name": "同じID別内容拒否",
+      "passed": true
+    },
+    {
+      "name": "二人目予約",
+      "passed": true
+    },
+    {
+      "name": "設備3でも担当者2なら予約できない",
+      "passed": true
+    },
+    {
+      "name": "予約だけで健康記録を変えない",
+      "passed": true
+    },
+    {
+      "name": "記録なし請求不可",
+      "passed": true
+    },
+    {
+      "name": "停電時に確認済予約でも提供扱い不可",
+      "passed": true
+    },
+    {
+      "name": "実施確認で履歴が生まれる",
+      "passed": true
+    },
+    {
+      "name": "実施再送で履歴二重化なし",
+      "passed": true
+    },
+    {
+      "name": "専門家による評価とは区別",
+      "passed": true
+    },
+    {
+      "name": "担当者確認なし実施扱い不可",
+      "passed": true
+    },
+    {
+      "name": "紹介許可なし拒否",
+      "passed": true
+    },
+    {
+      "name": "紹介成立と実到着分離",
+      "passed": true
+    },
+    {
+      "name": "交通候補があっても運休なら到着不可",
+      "passed": true
+    },
+    {
+      "name": "交通復旧後の実到着記録",
+      "passed": true
+    },
+    {
+      "name": "到着と専門対応は別",
+      "passed": true
+    },
+    {
+      "name": "支払は本人・基金を区別",
+      "passed": true
+    },
+    {
+      "name": "再送で二重請求なし",
+      "passed": true
+    },
+    {
+      "name": "変更された同ID請求拒否",
+      "passed": true
+    },
+    {
+      "name": "会計総額保存",
+      "passed": true
+    },
+    {
+      "name": "供給品の承認なし交付不可",
+      "passed": true
+    },
+    {
+      "name": "未入荷数量を交付不可",
+      "passed": true
+    },
+    {
+      "name": "発送と到着別管理",
+      "passed": true
+    },
+    {
+      "name": "輸送中の重複発送拒否",
+      "passed": true
+    },
+    {
+      "name": "実受領後の在庫更新",
+      "passed": true
+    },
+    {
+      "name": "権限付き交付と在庫保存",
+      "passed": true
+    },
+    {
+      "name": "交付の再送で二重消費なし",
+      "passed": true
+    }
+  ],
+  "final_state": {
+    "people": {
+      "A": {
+        "eligible": true,
+        "consent": true,
+        "access": true,
+        "clinical_assessment": "pending",
+        "health_record": [
+          "V1"
+        ]
+      },
+      "B": {
+        "eligible": true,
+        "consent": true,
+        "access": true,
+        "clinical_assessment": "pending",
+        "health_record": []
+      },
+      "C": {
+        "eligible": true,
+        "consent": true,
+        "access": true,
+        "clinical_assessment": "pending",
+        "health_record": []
+      },
+      "D": {
+        "eligible": true,
+        "consent": false,
+        "access": true,
+        "clinical_assessment": "pending",
+        "health_record": []
+      }
+    },
+    "facilities": {
+      "C1": {
+        "staff": 2,
+        "equipment": 3,
+        "power": true,
+        "staff_authorized": true,
+        "open": true,
+        "reserved": [
+          "B2"
+        ]
+      },
+      "H1": {
+        "staff": 1,
+        "equipment": 1,
+        "power": true,
+        "staff_authorized": true,
+        "open": true,
+        "reserved": []
+      }
+    },
+    "events": {
+      "B1": [
+        "book",
+        "A",
+        "C1",
+        true
+      ],
+      "B2": [
+        "book",
+        "B",
+        "C1",
+        true
+      ],
+      "V1": [
+        "deliver",
+        "B1",
+        true
+      ],
+      "R1": [
+        "refer",
+        "A",
+        true
+      ],
+      "T1": [
+        "arrival",
+        "R1"
+      ],
+      "S1": [
+        "dispatch",
+        3
+      ],
+      "R2": [
+        "receive",
+        3
+      ],
+      "I1": [
+        "issue",
+        "A",
+        1,
+        true
+      ]
+    },
+    "bookings": {
+      "B1": {
+        "person": "A",
+        "facility": "C1",
+        "status": "delivered"
+      },
+      "B2": {
+        "person": "B",
+        "facility": "C1",
+        "status": "reserved"
+      }
+    },
+    "care_records": {
+      "V1": {
+        "person": "A",
+        "booking": "B1",
+        "outcome": "documented_not_automatic_diagnosis"
+      }
+    },
+    "referrals": {
+      "R1": {
+        "person": "A",
+        "origin": "C1",
+        "destination": "H1",
+        "arrived": true
+      }
+    },
+    "transport": {
+      "route_candidate": "SEA-0020",
+      "available": true
+    },
+    "supply": {
+      "stock": 4,
+      "transit": 0,
+      "received_events": {},
+      "issued": 1
+    },
+    "wallet": {
+      "A": 0,
+      "fund": 0,
+      "provider": 10000
+    },
+    "payment_events": {
+      "P1": [
+        "V1",
+        3000,
+        7000
+      ]
+    }
+  }
+}

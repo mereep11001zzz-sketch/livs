@@ -20,6 +20,9 @@ else:source=j(O/'education-demographic-input.json')
 pa=j(O/'policy-access-input.json');pol={r['country_id']:r for r in pa['policy']};util={r['zone_id']:r for r in pa['utilities']}
 Z=source['zones'];A={x['country_id']:x['age_counts_0_to_99_plus_100'] for x in source['country_age_counts']}
 assert len(Z)==len(util)==528 and len(A)==len(pol)==172
+assert Counter(z['kind'] for z in Z)=={'urban':356,'rural':172}
+assert sum(z['population'] for z in Z if z['kind']=='urban')==350000000
+assert sum(z['population'] for z in Z if z['kind']=='rural')==150000000
 g=defaultdict(list)
 for z in Z:g[z['country_id']].append(z)
 # Distribute finer W92 age groups to W91 zones using remaining exact country subtotals.
@@ -39,7 +42,7 @@ voc_share={'P':25,'M':35,'V':50}
 scenarios={'base':{'urban':90,'rural':75,'qualified_in_E_pct':12,'access_urban':92,'access_rural':80},'staff_training':{'urban':90,'rural':75,'qualified_in_E_pct':20,'access_urban':92,'access_rural':80},'room_and_access':{'urban':105,'rural':95,'qualified_in_E_pct':12,'access_urban':97,'access_rural':92},'combined':{'urban':105,'rural':95,'qualified_in_E_pct':20,'access_urban':97,'access_rural':92}}
 def round_pct(n,p):return (n*p+50)//100
 def make(z,sc):
- cfg=scenarios[sc];cid=z['country_id'];p=pol[cid]['education_policy'];a=z['finer_youth_cohorts'];k='urban' if z['kind']=='urban_catchment' else 'rural'
+ cfg=scenarios[sc];cid=z['country_id'];p=pol[cid]['education_policy'];a=z['finer_youth_cohorts'];k=z['kind']
  # Optional early, tertiary, adult support. Educational ages as design bands not legal requirements.
  upper_v=round_pct(a['15_17'],voc_share[p])
  # skill gap category envelope W91; modules, not unique adults or actual unemployed.
