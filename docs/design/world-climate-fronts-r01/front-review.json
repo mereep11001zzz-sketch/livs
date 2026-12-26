@@ -1,0 +1,891 @@
+{
+  "status": "provisional sensitivity only; not weather prediction, measured saturation, regional climate adoption or gameplay test",
+  "source_commit": "21129446194f98d27a00f13ab622a565f2ac9cd5",
+  "same_inputs": {
+    "temperature": true,
+    "wind_e": true,
+    "wind_n": true,
+    "land_fraction": true,
+    "ocean_fraction": true,
+    "inland_fraction": true
+  },
+  "before_count": 15,
+  "after_count": 16,
+  "gained": [
+    "C2-M",
+    "C5-S"
+  ],
+  "regressed": [
+    "C3-S"
+  ],
+  "contrast_regressions": [],
+  "contrast_count": 5,
+  "candidate_usable": false,
+  "mass_residuals_mm_cell": {
+    "atmosphere_mass_residual_max": 5.587935447692871e-09,
+    "land_mass_residual_max": 5.587935447692871e-09
+  },
+  "regions": [
+    {
+      "id": "C1-S",
+      "name": "C1 南部季節雨平野",
+      "criteria": {
+        "p": [
+          700,
+          2400
+        ],
+        "warm": [
+          20,
+          40
+        ],
+        "summer_winter_ratio": [
+          2,
+          1000
+        ]
+      },
+      "before": {
+        "p": 713.32914127226,
+        "p_min": 0.5550003074888059,
+        "warm": 30.216788865599565,
+        "cold": 14.7624563860697,
+        "summer_winter_ratio": 33.173094899915235
+      },
+      "after": {
+        "p": 712.926717183819,
+        "p_min": 0.5417573511159975,
+        "warm": 30.216788865599565,
+        "cold": 14.7624563860697,
+        "summer_winter_ratio": 33.88775740164944
+      },
+      "before_pass": true,
+      "after_pass": true,
+      "after_checks": {
+        "p": true,
+        "warm": true,
+        "summer_winter_ratio": true
+      },
+      "temperature_gradient_C_per_100km": [
+        3.809287925457622,
+        0.46651039883859774,
+        2.1218422826695136,
+        5.973064506604972
+      ],
+      "wind_convergence_proxy_per_100km": [
+        0.0709728549422886,
+        1.489009241935541,
+        0.07240673586293365,
+        0.0
+      ]
+    },
+    {
+      "id": "C1-P",
+      "name": "C1 北側高原・雨陰",
+      "criteria": {
+        "p": [
+          0,
+          600
+        ],
+        "cold": [
+          -65,
+          0
+        ]
+      },
+      "before": {
+        "p": 98.82346767408235,
+        "p_min": 14.514577882498232,
+        "warm": 3.6431458822019684,
+        "cold": -27.74334014308226,
+        "summer_winter_ratio": 2.5751282483078293
+      },
+      "after": {
+        "p": 85.74694094417166,
+        "p_min": 9.449438128926747,
+        "warm": 3.6431458822019684,
+        "cold": -27.74334014308226,
+        "summer_winter_ratio": 2.8374930462172614
+      },
+      "before_pass": true,
+      "after_pass": true,
+      "after_checks": {
+        "p": true,
+        "cold": true
+      },
+      "temperature_gradient_C_per_100km": [
+        3.6642627561985552,
+        2.6806934792215267,
+        3.0347295111491537,
+        4.304120555827004
+      ],
+      "wind_convergence_proxy_per_100km": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "C1-I",
+      "name": "C1 東方温帯群島",
+      "criteria": {
+        "p": [
+          600,
+          2400
+        ],
+        "warm": [
+          15,
+          32
+        ],
+        "cold": [
+          -10,
+          15
+        ]
+      },
+      "before": {
+        "p": 808.0983451862439,
+        "p_min": 81.71344843112409,
+        "warm": 24.680040949605928,
+        "cold": 6.443883300509053,
+        "summer_winter_ratio": 4.050955756698415
+      },
+      "after": {
+        "p": 1081.2238816922743,
+        "p_min": 84.90877722914017,
+        "warm": 24.680040949605928,
+        "cold": 6.443883300509053,
+        "summer_winter_ratio": 6.941183495125888
+      },
+      "before_pass": true,
+      "after_pass": true,
+      "after_checks": {
+        "p": true,
+        "warm": true,
+        "cold": true
+      },
+      "temperature_gradient_C_per_100km": [
+        4.603182856131759,
+        7.731048563692262,
+        3.8081887938780343,
+        5.541695893971797
+      ],
+      "wind_convergence_proxy_per_100km": [
+        0.15857154288742645,
+        2.5404180494983692,
+        0.18649978915978885,
+        0.0
+      ]
+    },
+    {
+      "id": "C1-N",
+      "name": "C1 北方森林",
+      "criteria": {
+        "p": [
+          200,
+          1200
+        ],
+        "warm": [
+          10,
+          25
+        ],
+        "cold": [
+          -55,
+          0
+        ]
+      },
+      "before": {
+        "p": 325.0498538517732,
+        "p_min": 20.703030584346788,
+        "warm": 14.208458236712618,
+        "cold": -29.495582678640215,
+        "summer_winter_ratio": 7.870865354439624
+      },
+      "after": {
+        "p": 343.22718403836814,
+        "p_min": 17.205840788334203,
+        "warm": 14.208458236712618,
+        "cold": -29.495582678640215,
+        "summer_winter_ratio": 10.3205436008032
+      },
+      "before_pass": true,
+      "after_pass": true,
+      "after_checks": {
+        "p": true,
+        "warm": true,
+        "cold": true
+      },
+      "temperature_gradient_C_per_100km": [
+        4.449048303082047,
+        2.936479579449394,
+        4.24247734793031,
+        3.5237290348973964
+      ],
+      "wind_convergence_proxy_per_100km": [
+        0.8535137144433942,
+        1.2500806050032407,
+        1.0072678377035007,
+        0.0
+      ]
+    },
+    {
+      "id": "C2-M",
+      "name": "C2 中部河川平野",
+      "criteria": {
+        "p": [
+          450,
+          1400
+        ],
+        "warm": [
+          12,
+          30
+        ],
+        "cold": [
+          -20,
+          10
+        ]
+      },
+      "before": {
+        "p": 404.0425219250136,
+        "p_min": 59.50271806931395,
+        "warm": 18.494169630849274,
+        "cold": -18.4822559007923,
+        "summer_winter_ratio": 1.7116320281743875
+      },
+      "after": {
+        "p": 588.4383059543776,
+        "p_min": 89.22880525695196,
+        "warm": 18.494169630849274,
+        "cold": -18.4822559007923,
+        "summer_winter_ratio": 1.7697498548908277
+      },
+      "before_pass": false,
+      "after_pass": true,
+      "after_checks": {
+        "p": true,
+        "warm": true,
+        "cold": true
+      },
+      "temperature_gradient_C_per_100km": [
+        1.7359074359975561,
+        2.255719334004475,
+        1.7081609127634694,
+        1.939247799168149
+      ],
+      "wind_convergence_proxy_per_100km": [
+        2.1464923457260334,
+        2.6926709905930326,
+        2.9904904187469126,
+        1.4706851761457462
+      ]
+    },
+    {
+      "id": "C2-S",
+      "name": "C2 南部温暖半島候補",
+      "criteria": {
+        "p": [
+          300,
+          1400
+        ],
+        "warm": [
+          20,
+          38
+        ],
+        "cold": [
+          -5,
+          18
+        ]
+      },
+      "before": {
+        "p": 628.3887223861261,
+        "p_min": 125.98932850430631,
+        "warm": 23.59728502031082,
+        "cold": 1.4613706486808864,
+        "summer_winter_ratio": 0.9647694739348982
+      },
+      "after": {
+        "p": 680.7446476038788,
+        "p_min": 136.27357433486765,
+        "warm": 23.59728502031082,
+        "cold": 1.4613706486808864,
+        "summer_winter_ratio": 1.1549570425716635
+      },
+      "before_pass": true,
+      "after_pass": true,
+      "after_checks": {
+        "p": true,
+        "warm": true,
+        "cold": true
+      },
+      "temperature_gradient_C_per_100km": [
+        4.942416923511311,
+        2.803972912568521,
+        3.3432429492209463,
+        7.634318145621984
+      ],
+      "wind_convergence_proxy_per_100km": [
+        0.2037765583772163,
+        1.001574109575377,
+        0.1307099593279462,
+        0.11444881204571435
+      ]
+    },
+    {
+      "id": "C3-T",
+      "name": "C3 中央熱帯森林",
+      "criteria": {
+        "p": [
+          1200,
+          4000
+        ],
+        "p_min": [
+          120,
+          1500
+        ],
+        "cold": [
+          18,
+          40
+        ]
+      },
+      "before": {
+        "p": 1484.1040497680162,
+        "p_min": 246.10043474686702,
+        "warm": 28.541992525286823,
+        "cold": 23.04011204440191,
+        "summer_winter_ratio": 1.3270633952058914
+      },
+      "after": {
+        "p": 1482.7902999447188,
+        "p_min": 245.9137458780968,
+        "warm": 28.541992525286823,
+        "cold": 23.04011204440191,
+        "summer_winter_ratio": 1.3273007695336407
+      },
+      "before_pass": true,
+      "after_pass": true,
+      "after_checks": {
+        "p": true,
+        "p_min": true,
+        "cold": true
+      },
+      "temperature_gradient_C_per_100km": [
+        1.1600806416370144,
+        1.451975690200134,
+        0.2048420028277727,
+        2.594453615325335
+      ],
+      "wind_convergence_proxy_per_100km": [
+        0.9164219208852507,
+        0.9974531498398922,
+        0.9109243435393782,
+        0.38380838064272227
+      ]
+    },
+    {
+      "id": "C3-D",
+      "name": "C3 北部乾燥域",
+      "criteria": {
+        "p": [
+          0,
+          350
+        ],
+        "warm": [
+          20,
+          45
+        ]
+      },
+      "before": {
+        "p": 343.44050096672356,
+        "p_min": 24.668104876073578,
+        "warm": 29.73063730344772,
+        "cold": 11.103718892462833,
+        "summer_winter_ratio": 6.599134852449448
+      },
+      "after": {
+        "p": 331.3210800809856,
+        "p_min": 23.867745990339603,
+        "warm": 29.73063730344772,
+        "cold": 11.103718892462833,
+        "summer_winter_ratio": 6.618602036249153
+      },
+      "before_pass": true,
+      "after_pass": true,
+      "after_checks": {
+        "p": true,
+        "warm": true
+      },
+      "temperature_gradient_C_per_100km": [
+        3.5249873508990572,
+        2.669684111020132,
+        3.2551872261254564,
+        3.5542349973244853
+      ],
+      "wind_convergence_proxy_per_100km": [
+        0.11952300286988796,
+        0.9582579966383646,
+        0.18483830353160205,
+        0.0
+      ]
+    },
+    {
+      "id": "C3-S",
+      "name": "C3 南方草原",
+      "criteria": {
+        "p": [
+          300,
+          1200
+        ],
+        "warm": [
+          18,
+          38
+        ]
+      },
+      "before": {
+        "p": 301.9413537068545,
+        "p_min": 33.19315691900875,
+        "warm": 25.341608740824384,
+        "cold": 8.210974597318385,
+        "summer_winter_ratio": 0.670727794332031
+      },
+      "after": {
+        "p": 288.7980564414206,
+        "p_min": 33.19423829460987,
+        "warm": 25.341608740824384,
+        "cold": 8.210974597318385,
+        "summer_winter_ratio": 0.7148504847662673
+      },
+      "before_pass": true,
+      "after_pass": false,
+      "after_checks": {
+        "p": false,
+        "warm": true
+      },
+      "temperature_gradient_C_per_100km": [
+        3.815157967614429,
+        6.4838958825079525,
+        4.870807011612522,
+        2.7123888120343613
+      ],
+      "wind_convergence_proxy_per_100km": [
+        0.0,
+        0.0,
+        0.0,
+        0.598948388274528
+      ]
+    },
+    {
+      "id": "C4-P",
+      "name": "C4 中央大平原",
+      "criteria": {
+        "p": [
+          300,
+          1200
+        ],
+        "warm": [
+          15,
+          35
+        ],
+        "cold": [
+          -30,
+          8
+        ]
+      },
+      "before": {
+        "p": 540.9296790241042,
+        "p_min": 58.896764610385205,
+        "warm": 23.941911670038856,
+        "cold": -9.557655275659657,
+        "summer_winter_ratio": 3.386411191459247
+      },
+      "after": {
+        "p": 734.5520596921317,
+        "p_min": 56.14757368466552,
+        "warm": 23.941911670038856,
+        "cold": -9.557655275659657,
+        "summer_winter_ratio": 5.748502708115014
+      },
+      "before_pass": true,
+      "after_pass": true,
+      "after_checks": {
+        "p": true,
+        "warm": true,
+        "cold": true
+      },
+      "temperature_gradient_C_per_100km": [
+        5.210699900732171,
+        2.620843951172615,
+        4.232994589812703,
+        6.140166891877838
+      ],
+      "wind_convergence_proxy_per_100km": [
+        1.8490683145913895,
+        2.461794093039428,
+        1.724555059131502,
+        0.7872251891581555
+      ]
+    },
+    {
+      "id": "C4-W",
+      "name": "C4 西側高山",
+      "criteria": {
+        "cold": [
+          -50,
+          0
+        ],
+        "warm": [
+          -10,
+          24
+        ]
+      },
+      "before": {
+        "p": 1408.3927948635642,
+        "p_min": 241.5638496535763,
+        "warm": 3.3200421416023578,
+        "cold": -27.28521941321892,
+        "summer_winter_ratio": 0.5849937244434698
+      },
+      "after": {
+        "p": 1111.766164905488,
+        "p_min": 183.57105357391995,
+        "warm": 3.3200421416023578,
+        "cold": -27.28521941321892,
+        "summer_winter_ratio": 0.5406132139273598
+      },
+      "before_pass": true,
+      "after_pass": true,
+      "after_checks": {
+        "cold": true,
+        "warm": true
+      },
+      "temperature_gradient_C_per_100km": [
+        15.745602569560223,
+        14.28164108610474,
+        14.891162891782587,
+        16.92230678015088
+      ],
+      "wind_convergence_proxy_per_100km": [
+        0.03429114107529042,
+        0.015522915310826231,
+        0.032374502326009774,
+        0.0515940261713262
+      ]
+    },
+    {
+      "id": "C5-T",
+      "name": "C5 熱帯大流域森林",
+      "criteria": {
+        "p": [
+          1200,
+          4000
+        ],
+        "p_min": [
+          120,
+          1500
+        ],
+        "cold": [
+          18,
+          40
+        ]
+      },
+      "before": {
+        "p": 1509.1378676869047,
+        "p_min": 150.2004701871216,
+        "warm": 29.62970897317598,
+        "cold": 20.070027365417033,
+        "summer_winter_ratio": 0.1789803908748844
+      },
+      "after": {
+        "p": 1508.8786720603357,
+        "p_min": 150.21078998343285,
+        "warm": 29.62970897317598,
+        "cold": 20.070027365417033,
+        "summer_winter_ratio": 0.1790205436149199
+      },
+      "before_pass": true,
+      "after_pass": true,
+      "after_checks": {
+        "p": true,
+        "p_min": true,
+        "cold": true
+      },
+      "temperature_gradient_C_per_100km": [
+        2.650538293115555,
+        3.850753968637676,
+        3.0869092082266167,
+        2.8707529431297383
+      ],
+      "wind_convergence_proxy_per_100km": [
+        1.6898581768428913,
+        0.8136179199453896,
+        1.665789299103133,
+        1.6964566788135826
+      ]
+    },
+    {
+      "id": "C5-S",
+      "name": "C5 南部草原",
+      "criteria": {
+        "p": [
+          250,
+          1000
+        ],
+        "warm": [
+          12,
+          30
+        ]
+      },
+      "before": {
+        "p": 225.01638285642719,
+        "p_min": 36.1337965326795,
+        "warm": 23.2453132920288,
+        "cold": 0.2651414333009088,
+        "summer_winter_ratio": 0.5043721282989381
+      },
+      "after": {
+        "p": 513.7762315593827,
+        "p_min": 68.10003573971866,
+        "warm": 23.2453132920288,
+        "cold": 0.2651414333009088,
+        "summer_winter_ratio": 0.3257510639644367
+      },
+      "before_pass": false,
+      "after_pass": true,
+      "after_checks": {
+        "p": true,
+        "warm": true
+      },
+      "temperature_gradient_C_per_100km": [
+        3.8689159116028,
+        5.621403317663845,
+        4.145701116142043,
+        5.487665431051728
+      ],
+      "wind_convergence_proxy_per_100km": [
+        2.12129570248163,
+        1.9997669737934818,
+        2.4465777882308934,
+        4.466014661884441
+      ]
+    },
+    {
+      "id": "C6-D",
+      "name": "C6 内陸乾燥盆地",
+      "criteria": {
+        "p": [
+          0,
+          350
+        ],
+        "warm": [
+          18,
+          40
+        ]
+      },
+      "before": {
+        "p": 205.52288047217672,
+        "p_min": 19.4075233365536,
+        "warm": 27.67297069129315,
+        "cold": 5.777626781934244,
+        "summer_winter_ratio": 0.26251612499744514
+      },
+      "after": {
+        "p": 186.3274124298826,
+        "p_min": 19.34757351746863,
+        "warm": 27.67297069129315,
+        "cold": 5.777626781934244,
+        "summer_winter_ratio": 0.2967886257261239
+      },
+      "before_pass": true,
+      "after_pass": true,
+      "after_checks": {
+        "p": true,
+        "warm": true
+      },
+      "temperature_gradient_C_per_100km": [
+        2.3383582904420965,
+        3.937965230630765,
+        3.1406887533172045,
+        1.559533653836649
+      ],
+      "wind_convergence_proxy_per_100km": [
+        0.0,
+        0.0,
+        0.0,
+        0.3256522517128998
+      ]
+    },
+    {
+      "id": "C6-E",
+      "name": "C6 東岸生活圏候補",
+      "criteria": {
+        "p": [
+          500,
+          1800
+        ],
+        "warm": [
+          18,
+          38
+        ]
+      },
+      "before": {
+        "p": 699.8811360957194,
+        "p_min": 14.212434506047973,
+        "warm": 28.657654447037984,
+        "cold": 10.828284281411445,
+        "summer_winter_ratio": 0.02977287325045942
+      },
+      "after": {
+        "p": 698.8106384385817,
+        "p_min": 14.453483343698341,
+        "warm": 28.657654447037984,
+        "cold": 10.828284281411445,
+        "summer_winter_ratio": 0.030650605603421095
+      },
+      "before_pass": true,
+      "after_pass": true,
+      "after_checks": {
+        "p": true,
+        "warm": true
+      },
+      "temperature_gradient_C_per_100km": [
+        2.895818055540055,
+        7.127995552754657,
+        4.661958100360926,
+        1.2450057561239334
+      ],
+      "wind_convergence_proxy_per_100km": [
+        0.4909990672492052,
+        0.0,
+        0.3923540636454114,
+        1.984676533627591
+      ]
+    },
+    {
+      "id": "C7-I",
+      "name": "C7 氷床内陸候補",
+      "criteria": {
+        "warm": [
+          -60,
+          0
+        ],
+        "p": [
+          10,
+          400
+        ]
+      },
+      "before": {
+        "p": 31.879431782958203,
+        "p_min": 1.208443517289271,
+        "warm": -2.694913534150531,
+        "cold": -44.9608921724094,
+        "summer_winter_ratio": 0.08125926869179959
+      },
+      "after": {
+        "p": 29.550589288736777,
+        "p_min": 1.0874766600364956,
+        "warm": -2.694913534150531,
+        "cold": -44.9608921724094,
+        "summer_winter_ratio": 0.07550909475143715
+      },
+      "before_pass": true,
+      "after_pass": true,
+      "after_checks": {
+        "warm": true,
+        "p": true
+      },
+      "temperature_gradient_C_per_100km": [
+        3.0794515229567563,
+        4.700552713024686,
+        4.164946834705364,
+        4.357246063351357
+      ],
+      "wind_convergence_proxy_per_100km": [
+        0.01207552210801977,
+        0.00041942703016410575,
+        0.007720240406328746,
+        0.5133545453595296
+      ]
+    },
+    {
+      "id": "C7-C",
+      "name": "C7 沿岸露岩候補",
+      "criteria": {
+        "warm": [
+          -10,
+          12
+        ],
+        "p": [
+          20,
+          800
+        ]
+      },
+      "before": {
+        "p": 363.95375951254124,
+        "p_min": 21.096259732040213,
+        "warm": 5.716479267270902,
+        "cold": -20.47893441282364,
+        "summer_winter_ratio": 0.13646202303985022
+      },
+      "after": {
+        "p": 447.2313168292994,
+        "p_min": 34.109275788653704,
+        "warm": 5.716479267270902,
+        "cold": -20.47893441282364,
+        "summer_winter_ratio": 0.20782884409866678
+      },
+      "before_pass": true,
+      "after_pass": true,
+      "after_checks": {
+        "warm": true,
+        "p": true
+      },
+      "temperature_gradient_C_per_100km": [
+        6.466913757033216,
+        14.553924849976758,
+        7.894510100999629,
+        6.287839541226574
+      ],
+      "wind_convergence_proxy_per_100km": [
+        0.8667546566034531,
+        0.923232698750799,
+        1.2127686504875876,
+        0.6826529143692242
+      ]
+    }
+  ],
+  "contrasts": [
+    {
+      "name": "G01 southern plain wetter than plateau",
+      "threshold": 2.0,
+      "actual": 8.314310800288412,
+      "pass": true
+    },
+    {
+      "name": "C3 tropical wetter than dry north",
+      "threshold": 3.0,
+      "actual": 4.475387740442826,
+      "pass": true
+    },
+    {
+      "name": "C6 east wetter than inland",
+      "threshold": 1.5,
+      "actual": 3.750444603536547,
+      "pass": true
+    },
+    {
+      "name": "C7 coast warmer than interior",
+      "threshold": 5.0,
+      "actual": 8.411392801421433,
+      "pass": true
+    },
+    {
+      "name": "C4 range colder than plains",
+      "threshold": 3.0,
+      "actual": 20.6218695284365,
+      "pass": true
+    }
+  ],
+  "output_sha256": {
+    "annual_precip": "c5ee0e3e77d554ed8e79db2daaa3c9415e5262666b277d16ea8a09d99c537476",
+    "annual_runoff_per_land": "0d03cb2c6030a6e0f1a34b2492386b806f292a563c70e7871afc87833422d3d7",
+    "seasonal_temperature": "0042563e9aaf8105c62290c608907bfbed664199f2670b0bf232846f53cfc28d"
+  },
+  "global_precip": 1043.9870081052607,
+  "global_runoff": 634.340578854744
+}
