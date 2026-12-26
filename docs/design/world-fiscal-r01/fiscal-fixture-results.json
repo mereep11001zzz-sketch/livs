@@ -1,0 +1,255 @@
+{
+  "status": "synthetic design fixtures, not actual tax law or engine",
+  "passed": 30,
+  "failed": 0,
+  "tests": [
+    {
+      "name": "H02 same prior net",
+      "passed": true,
+      "gross": 128000,
+      "income_tax": 10240,
+      "health": 5120,
+      "pension": 6400,
+      "unemployment": 1280,
+      "net": 104960
+    },
+    {
+      "name": "H02 dedicated contributions preserved",
+      "passed": true
+    },
+    {
+      "name": "marginal threshold continuity",
+      "passed": true
+    },
+    {
+      "name": "monotonic net",
+      "passed": true
+    },
+    {
+      "name": "lower taxable amounts not subject to highest rate",
+      "passed": true
+    },
+    {
+      "name": "WORLD76 meal inclusive",
+      "passed": true,
+      "displayed": 800,
+      "net": 728,
+      "tax": 72
+    },
+    {
+      "name": "exempt item",
+      "passed": true
+    },
+    {
+      "name": "input credit respected",
+      "passed": true
+    },
+    {
+      "name": "unverified invoice cannot credit",
+      "passed": true
+    },
+    {
+      "name": "refund is separate payable",
+      "passed": true
+    },
+    {
+      "name": "no ghost resource royalties",
+      "passed": true
+    },
+    {
+      "name": "authorized resource royalties case",
+      "passed": true
+    },
+    {
+      "name": "gap-based grants",
+      "passed": true,
+      "areas": [
+        {
+          "name": "千凪・仮比較",
+          "population": 1000,
+          "own": 80000,
+          "need": 100000,
+          "grant": 15000,
+          "available": 95000,
+          "paid": 95000,
+          "unfunded": 5000
+        },
+        {
+          "name": "北凪・仮比較",
+          "population": 1000,
+          "own": 40000,
+          "need": 100000,
+          "grant": 45000,
+          "available": 85000,
+          "paid": 85000,
+          "unfunded": 15000
+        }
+      ]
+    },
+    {
+      "name": "grants capped by gaps",
+      "passed": true
+    },
+    {
+      "name": "zero pool",
+      "passed": true
+    },
+    {
+      "name": "reproducible exact remainder",
+      "passed": true
+    },
+    {
+      "name": "national cash conservation",
+      "passed": true,
+      "opening_cash": 25000,
+      "collected_own_tax": 120000,
+      "authorized_own_spending": 40000,
+      "transfer": 60000,
+      "closing_cash": 45000
+    },
+    {
+      "name": "internal transfers eliminated",
+      "passed": true,
+      "opening_cash": 25000,
+      "external_revenues": 240000,
+      "external_paid": 220000,
+      "closing_cash": 45000,
+      "unfunded_planning_need": 20000
+    },
+    {
+      "name": "unfunded plan separately classified",
+      "passed": true
+    },
+    {
+      "name": "borrowing not revenue",
+      "passed": true
+    },
+    {
+      "name": "principal not operating expense",
+      "passed": true
+    },
+    {
+      "name": "interest counts as expense",
+      "passed": true
+    },
+    {
+      "name": "no expenditure over voted appropriation",
+      "passed": true
+    },
+    {
+      "name": "unapproved expenditure denied",
+      "passed": true
+    },
+    {
+      "name": "old rule invalid",
+      "passed": true
+    },
+    {
+      "name": "no phantom delivery",
+      "passed": true
+    },
+    {
+      "name": "authorized delivery paid",
+      "passed": true
+    },
+    {
+      "name": "same tx replay denied",
+      "passed": true
+    },
+    {
+      "name": "changed tx intent conflict",
+      "passed": true
+    },
+    {
+      "name": "appropriation without liquidity is not payment",
+      "passed": true
+    }
+  ],
+  "wage_examples": [
+    {
+      "gross": 32000,
+      "income_tax": 0,
+      "health": 1280,
+      "pension": 1600,
+      "unemployment": 320,
+      "net": 28800
+    },
+    {
+      "gross": 64000,
+      "income_tax": 2560,
+      "health": 2560,
+      "pension": 3200,
+      "unemployment": 640,
+      "net": 55040
+    },
+    {
+      "gross": 96000,
+      "income_tax": 5120,
+      "health": 3840,
+      "pension": 4800,
+      "unemployment": 960,
+      "net": 81280
+    },
+    {
+      "gross": 128000,
+      "income_tax": 10240,
+      "health": 5120,
+      "pension": 6400,
+      "unemployment": 1280,
+      "net": 104960
+    },
+    {
+      "gross": 192000,
+      "income_tax": 20480,
+      "health": 7680,
+      "pension": 9600,
+      "unemployment": 1920,
+      "net": 152320
+    },
+    {
+      "gross": 256000,
+      "income_tax": 30720,
+      "health": 10240,
+      "pension": 12800,
+      "unemployment": 2560,
+      "net": 199680
+    }
+  ],
+  "national": {
+    "opening_cash": 25000,
+    "collected_own_tax": 120000,
+    "authorized_own_spending": 40000,
+    "transfer": 60000,
+    "closing_cash": 45000
+  },
+  "local": [
+    {
+      "name": "千凪・仮比較",
+      "population": 1000,
+      "own": 80000,
+      "need": 100000,
+      "grant": 15000,
+      "available": 95000,
+      "paid": 95000,
+      "unfunded": 5000
+    },
+    {
+      "name": "北凪・仮比較",
+      "population": 1000,
+      "own": 40000,
+      "need": 100000,
+      "grant": 45000,
+      "available": 85000,
+      "paid": 85000,
+      "unfunded": 15000
+    }
+  ],
+  "consolidated": {
+    "opening_cash": 25000,
+    "external_revenues": 240000,
+    "external_paid": 220000,
+    "closing_cash": 45000,
+    "unfunded_planning_need": 20000
+  },
+  "actual_revenue_verified": false
+}

@@ -1,0 +1,197 @@
+{
+  "status": "fictional planning comparison only",
+  "tax_axes": [
+    "personal_income",
+    "corporate_profit",
+    "goods_services",
+    "property",
+    "resource_rents",
+    "other_duties"
+  ],
+  "tax_profiles": {
+    "D": {
+      "label_ja": "所得・資産中心",
+      "planning_receipt_mix_percent": {
+        "personal_income": 35,
+        "corporate_profit": 15,
+        "goods_services": 20,
+        "property": 20,
+        "resource_rents": 0,
+        "other_duties": 10
+      },
+      "test_personal_income_marginal_basis_points": [
+        0,
+        800,
+        1600
+      ],
+      "test_corporate_profit_consumption_property_rate_bp": [
+        1800,
+        900,
+        50
+      ],
+      "thresholds_and_property_assessment": null,
+      "resource_production_verified": false
+    },
+    "C": {
+      "label_ja": "消費・事業中心",
+      "planning_receipt_mix_percent": {
+        "personal_income": 20,
+        "corporate_profit": 20,
+        "goods_services": 45,
+        "property": 10,
+        "resource_rents": 0,
+        "other_duties": 5
+      },
+      "test_personal_income_marginal_basis_points": [
+        0,
+        500,
+        1200
+      ],
+      "test_corporate_profit_consumption_property_rate_bp": [
+        2200,
+        1400,
+        30
+      ],
+      "thresholds_and_property_assessment": null,
+      "resource_production_verified": false
+    },
+    "M": {
+      "label_ja": "複合税源",
+      "planning_receipt_mix_percent": {
+        "personal_income": 30,
+        "corporate_profit": 20,
+        "goods_services": 30,
+        "property": 15,
+        "resource_rents": 0,
+        "other_duties": 5
+      },
+      "test_personal_income_marginal_basis_points": [
+        0,
+        800,
+        1600
+      ],
+      "test_corporate_profit_consumption_property_rate_bp": [
+        2000,
+        1000,
+        40
+      ],
+      "thresholds_and_property_assessment": null,
+      "resource_production_verified": false
+    },
+    "L": {
+      "label_ja": "土地・地方税源を重視",
+      "planning_receipt_mix_percent": {
+        "personal_income": 20,
+        "corporate_profit": 15,
+        "goods_services": 25,
+        "property": 35,
+        "resource_rents": 0,
+        "other_duties": 5
+      },
+      "test_personal_income_marginal_basis_points": [
+        0,
+        600,
+        1400
+      ],
+      "test_corporate_profit_consumption_property_rate_bp": [
+        1800,
+        800,
+        80
+      ],
+      "thresholds_and_property_assessment": null,
+      "resource_production_verified": false
+    },
+    "T": {
+      "label_ja": "貿易・小規模事業中心",
+      "planning_receipt_mix_percent": {
+        "personal_income": 20,
+        "corporate_profit": 20,
+        "goods_services": 30,
+        "property": 10,
+        "resource_rents": 0,
+        "other_duties": 20
+      },
+      "test_personal_income_marginal_basis_points": [
+        0,
+        400,
+        1000
+      ],
+      "test_corporate_profit_consumption_property_rate_bp": [
+        1500,
+        800,
+        30
+      ],
+      "thresholds_and_property_assessment": null,
+      "resource_production_verified": false
+    },
+    "R": {
+      "label_ja": "資源収益＋複合税源",
+      "planning_receipt_mix_percent": {
+        "personal_income": 15,
+        "corporate_profit": 15,
+        "goods_services": 25,
+        "property": 10,
+        "resource_rents": 30,
+        "other_duties": 5
+      },
+      "test_personal_income_marginal_basis_points": [
+        0,
+        500,
+        1300
+      ],
+      "test_corporate_profit_consumption_property_rate_bp": [
+        2200,
+        800,
+        40
+      ],
+      "thresholds_and_property_assessment": null,
+      "resource_production_verified": false
+    }
+  },
+  "local_profiles": {
+    "A": {
+      "label_ja": "地方独自税源＋調整交付",
+      "test_local_receipt_mix_percent": {
+        "own_source": 45,
+        "shared_tax": 35,
+        "transfer": 20
+      }
+    },
+    "B": {
+      "label_ja": "共通税の歳入分配＋調整交付",
+      "test_local_receipt_mix_percent": {
+        "own_source": 20,
+        "shared_tax": 55,
+        "transfer": 25
+      }
+    },
+    "C": {
+      "label_ja": "中央税源＋目的別交付",
+      "test_local_receipt_mix_percent": {
+        "own_source": 10,
+        "shared_tax": 30,
+        "transfer": 60
+      }
+    },
+    "D": {
+      "label_ja": "小規模自治・共同サービス",
+      "test_local_receipt_mix_percent": {
+        "own_source": 30,
+        "shared_tax": 30,
+        "transfer": 40
+      }
+    }
+  },
+  "other_domains": [
+    "social_insurance_funds",
+    "non_tax_fee",
+    "grant",
+    "dividend",
+    "asset_sale",
+    "borrowing_principal",
+    "interest",
+    "capital_investment",
+    "debt_principal_repayment"
+  ],
+  "local_mix_note": "Scenario input, not computed revenue. Grants and shared tax are internal transfers in consolidated accounts."
+}
