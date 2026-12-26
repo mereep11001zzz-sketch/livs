@@ -1,0 +1,244 @@
+{
+  "status": "synthetic contract examples; no actual worker IDs, wages, vacancies or employment generated",
+  "count": 32,
+  "passed": 32,
+  "tests": [
+    {
+      "name": "本人拒否で成立しない",
+      "passed": true
+    },
+    {
+      "name": "職場拒否で成立しない",
+      "passed": true
+    },
+    {
+      "name": "資格未確認の枠には配置しない",
+      "passed": true
+    },
+    {
+      "name": "技能があっても通勤不可なら不成立",
+      "passed": true
+    },
+    {
+      "name": "在宅設備が実際に使える場合だけ代替可",
+      "passed": true
+    },
+    {
+      "name": "遠隔勤務設備停止時はアクセス不可",
+      "passed": true
+    },
+    {
+      "name": "希望と職場を独立",
+      "passed": true
+    },
+    {
+      "name": "介護・授業などの予定と勤務枠を独立",
+      "passed": true
+    },
+    {
+      "name": "労働権限なしは不可",
+      "passed": true
+    },
+    {
+      "name": "職域別の年齢・制度適合条件を独立",
+      "passed": true
+    },
+    {
+      "name": "給与財源未確定を拒否",
+      "passed": true
+    },
+    {
+      "name": "双方合意の契約成立",
+      "passed": true
+    },
+    {
+      "name": "同一契約の再送で二重雇用なし",
+      "passed": true
+    },
+    {
+      "name": "同ID別意図の拒否",
+      "passed": true
+    },
+    {
+      "name": "既存勤務と重複する仕事を拒否",
+      "passed": true
+    },
+    {
+      "name": "場所が違う勤務には移動時間が必要",
+      "passed": true
+    },
+    {
+      "name": "非重複かつ移動時間が成立する勤務は両立可能",
+      "passed": true
+    },
+    {
+      "name": "有資格者の仕事成立",
+      "passed": true
+    },
+    {
+      "name": "在宅勤務の仕事成立",
+      "passed": true
+    },
+    {
+      "name": "固定人不足は残る",
+      "passed": true
+    },
+    {
+      "name": "雇用契約のみでは給与未発生",
+      "passed": true
+    },
+    {
+      "name": "4時間勤務で6400リンの賃金債務",
+      "passed": true
+    },
+    {
+      "name": "契約枠を超える勤務は拒否",
+      "passed": true
+    },
+    {
+      "name": "未払債務以上支払い拒否",
+      "passed": true
+    },
+    {
+      "name": "給与支払で債務精算",
+      "passed": true
+    },
+    {
+      "name": "給与支払再送は1回",
+      "passed": true
+    },
+    {
+      "name": "異なる支払意図は拒否",
+      "passed": true
+    },
+    {
+      "name": "資金保存",
+      "passed": true
+    },
+    {
+      "name": "離職後も契約履歴・資格を保持",
+      "passed": true
+    },
+    {
+      "name": "閉鎖後の勤務記録拒否",
+      "passed": true
+    },
+    {
+      "name": "再応募は別契約ID",
+      "passed": true
+    },
+    {
+      "name": "既存H02 14日家計の賃金例維持",
+      "passed": true
+    }
+  ],
+  "initial_comparison": {
+    "people": 8,
+    "job_slots": 6,
+    "contracts_accepted": 4,
+    "distinct_workers_employed": 3,
+    "unfilled_slots": 2,
+    "people_without_contract": 5
+  },
+  "final_state": {
+    "contracts": {
+      "C1": {
+        "worker": "A",
+        "job": "J1",
+        "start": 0,
+        "end": 4,
+        "wage": 1600,
+        "active": true,
+        "worked_hours": 4
+      },
+      "C5": {
+        "worker": "A",
+        "job": "J5",
+        "start": 5,
+        "end": 9,
+        "wage": 1500,
+        "active": true,
+        "worked_hours": 0
+      },
+      "C2": {
+        "worker": "B",
+        "job": "J2",
+        "start": 0,
+        "end": 8,
+        "wage": 2000,
+        "active": false,
+        "worked_hours": 0
+      },
+      "C4": {
+        "worker": "E",
+        "job": "J4",
+        "start": 0,
+        "end": 4,
+        "wage": 1800,
+        "active": true,
+        "worked_hours": 0
+      },
+      "C2B": {
+        "worker": "B",
+        "job": "J2",
+        "start": 0,
+        "end": 8,
+        "wage": 2000,
+        "active": true,
+        "worked_hours": 0
+      }
+    },
+    "events": {
+      "C1": [
+        "A",
+        "J1",
+        true,
+        true
+      ],
+      "C5": [
+        "A",
+        "J5",
+        true,
+        true
+      ],
+      "C2": [
+        "B",
+        "J2",
+        true,
+        true
+      ],
+      "C4": [
+        "E",
+        "J4",
+        true,
+        true
+      ],
+      "C2B": [
+        "B",
+        "J2",
+        true,
+        true
+      ]
+    },
+    "wage_due": {
+      "C1": 0
+    },
+    "wallet": {
+      "employer": 93600,
+      "A": 6400
+    },
+    "pay_events": {
+      "P1": [
+        "C1",
+        6400
+      ]
+    }
+  },
+  "minashiro_H02_reference": {
+    "hours": 80,
+    "gross": 128000,
+    "net": 104960,
+    "expense": 78060,
+    "remaining": 26900
+  }
+}
