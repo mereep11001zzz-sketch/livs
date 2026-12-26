@@ -1,0 +1,68 @@
+{
+  "version": "WORLD105-GRID-R01",
+  "sources": {
+    "atlas": {
+      "relative_path": "world-minashiro-r01/effective-atlas-candidate.npz",
+      "field": "territorial_index",
+      "sha256_ndarray": "e79ad5c390e138ec36dae0162fe22f441d0f10b8c2632616ff9c2a5d970c9069",
+      "sha256_file": "134571ea5d79cf7259fb2b5c1a1996041de2f9ac5fcc1aef2b576e67c60a6c74",
+      "shape": [
+        1500,
+        3000
+      ],
+      "dtype": "uint16"
+    },
+    "population": {
+      "relative_path": "world-population-r01/population-grid.npz",
+      "field": "population",
+      "sha256_ndarray": "fc8bdbdee2a08ad7223308c680f3105756712fad64fe890b240531f491c8280b",
+      "sha256_file": "40ebc9a4e4f3407992f1ef413faf27f0390ed503d66641a481af2c2e86047753",
+      "shape": [
+        1500,
+        3000
+      ],
+      "dtype": "int32"
+    },
+    "urban": {
+      "relative_path": "world-cities-r01/urban-grid.npz",
+      "field": "urban_population",
+      "sha256_ndarray": "6a3324951585109a9775eb5a8615c4f4eee9fb230e5fe09b47a7456596719247",
+      "sha256_file": "e5cf266ea7914ee90583a3d94c16e95ebc8a5bf6e1fcbcb40d352441a78ed247",
+      "shape": [
+        1500,
+        3000
+      ],
+      "dtype": "int32"
+    },
+    "W104_target": {
+      "file_name": "country-comparison.json",
+      "sha256_file": "6ff859bde15aa0eabeb7f2f34cbb7a5fca332abb7545a05d617d6e1bee33e80d",
+      "version": "WORLD104-population-audit-v1",
+      "scenario": "recommended75 screened P063 excluded"
+    }
+  },
+  "fields": {
+    "urban_population": {
+      "sha256_ndarray": "db4320bf71e95b448abd544ec5ca6fdbd24997f972e5401ca95b84498222a721",
+      "dtype": "int32",
+      "shape": [
+        1500,
+        3000
+      ],
+      "sum": 350000000
+    },
+    "rural_population": {
+      "sha256_ndarray": "4843949c85315628bc6d85da429549ca0740887a85b77f71adb187c7cb7fcade",
+      "dtype": "int32",
+      "shape": [
+        1500,
+        3000
+      ],
+      "sum": 150000000
+    }
+  },
+  "derived_population_sum": 500000000,
+  "candidate_npz_sha256": "03077c0aa46a85593eac6bcd6e66a81c34e904bebfca46d7d0134be40b9122e6",
+  "semantics": "country masked integer counts per equal-area W71 cell; urban/rural may coexist in a cell, no physical land use, boundary or city catchment inferred",
+  "allocation": "exact largest remainder old W73 urban counts; old W72 population minus W73 for rural; country-by-country; no cross-border or old-zero support expansion"
+}

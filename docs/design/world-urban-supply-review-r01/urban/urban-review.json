@@ -1,0 +1,4263 @@
+{
+  "version": "WORLD105-urban-r01",
+  "status": "new hub/catchment design candidate; no city construction or network deployment",
+  "population_source": "W104 screened country exact targets + proportional legacy W73 urban and old rural same cell support; independent exact comparison with W105 population candidate if present",
+  "population_candidate_file_compared": true,
+  "source_manifest": {
+    "/tmp/livs-w105-urban/source/effective-atlas.npz": {
+      "sha256": "134571ea5d79cf7259fb2b5c1a1996041de2f9ac5fcc1aef2b576e67c60a6c74",
+      "git_blob_local": "370ce2b3b56bf6fe18b6d52e4130c618618dafb8"
+    },
+    "/tmp/livs-w105-urban/source/atlas.npz": {
+      "sha256": "66aa3c954aca5b57b4d31ea66a08e5b169290e7833fc7b0e6219ac132ec6c711",
+      "git_blob_local": "aeb7b289ce333f13e18902b59a7be1de5c1b66f9"
+    },
+    "/tmp/livs-w105-urban/source/nature-patch.npz": {
+      "sha256": "4c0cd4baa8dd990092d59804295b3ac330a2b52c3eee5ea48fc59fc00a87696b",
+      "git_blob_local": "da3aedcd709b23981f2b7726cc6744a01fbb49bd"
+    },
+    "/tmp/livs-w105-urban/source/island-patch.npz": {
+      "sha256": "aa4b2c3e8a6967e06139e740ae23f5d5af2e9193a887d7a5964f47d79f85dbd7",
+      "git_blob_local": "972dcaaff0bdeea1173df986bec7468469f5349b"
+    },
+    "/tmp/livs-w105-urban/source/population-legacy.npz": {
+      "sha256": "40ebc9a4e4f3407992f1ef413faf27f0390ed503d66641a481af2c2e86047753",
+      "git_blob_local": "5f905570c717f15b427789eb6ca42bcb92831eea"
+    },
+    "/tmp/livs-w105-urban/source/urban-legacy.npz": {
+      "sha256": "e5cf266ea7914ee90583a3d94c16e95ebc8a5bf6e1fcbcb40d352441a78ed247",
+      "git_blob_local": "17f9956a44b626fd66c457e35b15146faa98b7eb"
+    },
+    "/tmp/livs-w104-terrain/N08-R4-detail.npz": {
+      "sha256": "e078ede7a8d19306ae52973c490882e77fe241f980af32462538fda2eff8cb96",
+      "git_blob_local": "dd38ac965e43f6fb4985d3fd0edd38901169c5e0"
+    },
+    "/tmp/livs-w101-nature/docs/design/world-elevation-r01/elevation-candidate.npz": {
+      "sha256": "d913d8003a2491993a097bf7131c7914bba59c059687cb978cafbe974f6ca216",
+      "git_blob_local": "0590823b09cf84d532e2ab70f2f82b2f6b8e9ee1"
+    },
+    "/tmp/livs-w101-nature/docs/design/world-water-terrain-r01/elevation-candidate.npz": {
+      "sha256": "5c5eb8c60fe57695d0b08b7633b2fd9b45461f263fc09723985d72538438363c",
+      "git_blob_local": "06015b3e3f86c7f0f2fb3b94f2b8f7841d0a7a96"
+    },
+    "/tmp/livs-w101-nature/docs/design/world-resources-r01/resources-candidate.npz": {
+      "sha256": "4ed73f13ed4364cbbd3a615a97e0acab31326e0878ce9f06bcb1b431bd79ac79",
+      "git_blob_local": "8b247d60ac85926695a0a80181dbb6d666f2d4f1"
+    },
+    "/tmp/livs-w101-integration/country-source/docs/design/world-cities-r01/urban-centers.tsv": {
+      "sha256": "3aefd242ceeff598e9b1fdf1b09d8b0ef19e02368bbb19ccece15d2071bd8eb2",
+      "git_blob_local": "a0a08faba08d68f23f350e474c7bded4ab30f9a2"
+    }
+  },
+  "countries": [
+    {
+      "country_id": "N08",
+      "native_crop": [
+        220,
+        397,
+        2506,
+        2692
+      ],
+      "native_cell_area_km2": 4.363323129985824,
+      "fine_sample_subdivision": 2,
+      "height_source": "W104 N08 R4 local candidate 2x, not integrated; fine equal-area ~1.09 km² samples",
+      "urban_population_target": 4872300,
+      "rural_population_target": 1549404,
+      "existing_hubs": 3,
+      "proposal_hubs": 1,
+      "existing_hub_reference_ids": [
+        "N08-U01",
+        "N08-U02",
+        "N08-U03"
+      ],
+      "land_components": [
+        {
+          "rank": 1,
+          "land_cells": 3892,
+          "area_km2": 16982.053621904826,
+          "urban_population": 3821758,
+          "rural_population": 1196092,
+          "hubs": [
+            "N08-U01",
+            "N08-U03"
+          ],
+          "grade6_unassigned_urban": 1327625
+        },
+        {
+          "rank": 2,
+          "land_cells": 1122,
+          "area_km2": 4895.648551844095,
+          "urban_population": 797520,
+          "rural_population": 273756,
+          "hubs": [
+            "N08-U02"
+          ],
+          "grade6_unassigned_urban": 560054
+        },
+        {
+          "rank": 3,
+          "land_cells": 293,
+          "area_km2": 1278.4536770858465,
+          "urban_population": 238866,
+          "rural_population": 74285,
+          "hubs": [
+            "N08-W105-P01"
+          ],
+          "grade6_unassigned_urban": 24824
+        },
+        {
+          "rank": 4,
+          "land_cells": 13,
+          "area_km2": 56.72320068981571,
+          "urban_population": 2404,
+          "rural_population": 1206,
+          "hubs": [],
+          "grade6_unassigned_urban": 2404
+        },
+        {
+          "rank": 5,
+          "land_cells": 13,
+          "area_km2": 56.72320068981571,
+          "urban_population": 2093,
+          "rural_population": 1092,
+          "hubs": [],
+          "grade6_unassigned_urban": 2093
+        },
+        {
+          "rank": 6,
+          "land_cells": 11,
+          "area_km2": 47.99655442984407,
+          "urban_population": 9074,
+          "rural_population": 2815,
+          "hubs": [],
+          "grade6_unassigned_urban": 9074
+        },
+        {
+          "rank": 7,
+          "land_cells": 1,
+          "area_km2": 4.363323129985824,
+          "urban_population": 585,
+          "rural_population": 158,
+          "hubs": [],
+          "grade6_unassigned_urban": 585
+        }
+      ],
+      "hubs": [
+        {
+          "id": "N08-U01",
+          "cell_id": 941589,
+          "y": 93,
+          "x": 83,
+          "node": 8856,
+          "name_ja": "千凪",
+          "existing": true,
+          "source": {
+            "country_id": "N08",
+            "hub_id": "N08-U01",
+            "name_ja": "千凪",
+            "name_en": "Chinagi",
+            "cell_id": "941589",
+            "longitude": "130.74",
+            "latitude": "35.591335",
+            "center_population": "840100",
+            "other_urban_in_catchment": "452362",
+            "catchment_urban_total": "1292462",
+            "river_or_lake_context": "True",
+            "coastal_context": "True",
+            "rainfed_context": "True",
+            "primary": "True",
+            "capital_adopted": "False",
+            "water_supply_verified": "False",
+            "road_or_port_verified": "False"
+          },
+          "placement_reason": "fixed W73 ID and location preserved; graph sample inside same cell",
+          "longitude": 130.74,
+          "latitude": 35.591335,
+          "land_component_rank": 1,
+          "land_component_cells": 3892,
+          "sample_yx_global": [
+            626,
+            5178
+          ],
+          "sample_subdivision": 2,
+          "sample_height_m": 22,
+          "W51_or_W71_native_height_m": 22,
+          "W60_native_height_m": 22,
+          "water_overlay": false,
+          "waterbody_near": true,
+          "drainage_near": false,
+          "rainfed": true,
+          "water_limited": false,
+          "coast_near": true,
+          "candidate_urban_population_cell": 5065,
+          "candidate_rural_population_cell": 665,
+          "network_node_degree": 4,
+          "network_component_6_pct": 915,
+          "formal_adoption": false,
+          "actual_service_capacity": null,
+          "actual_water_supply": null
+        },
+        {
+          "id": "N08-U02",
+          "cell_id": 707678,
+          "y": 15,
+          "x": 172,
+          "node": 1036,
+          "name_ja": null,
+          "existing": true,
+          "source": {
+            "country_id": "N08",
+            "hub_id": "N08-U02",
+            "name_ja": "",
+            "name_en": "",
+            "cell_id": "707678",
+            "longitude": "141.42",
+            "latitude": "43.314302",
+            "center_population": "260112",
+            "other_urban_in_catchment": "240104",
+            "catchment_urban_total": "500216",
+            "river_or_lake_context": "True",
+            "coastal_context": "True",
+            "rainfed_context": "True",
+            "primary": "False",
+            "capital_adopted": "False",
+            "water_supply_verified": "False",
+            "road_or_port_verified": "False"
+          },
+          "placement_reason": "fixed W73 ID and location preserved; graph sample inside same cell",
+          "longitude": 141.42,
+          "latitude": 43.314302,
+          "land_component_rank": 2,
+          "land_component_cells": 1122,
+          "sample_yx_global": [
+            470,
+            5356
+          ],
+          "sample_subdivision": 2,
+          "sample_height_m": 39,
+          "W51_or_W71_native_height_m": 39,
+          "W60_native_height_m": 39,
+          "water_overlay": false,
+          "waterbody_near": true,
+          "drainage_near": false,
+          "rainfed": true,
+          "water_limited": false,
+          "coast_near": true,
+          "candidate_urban_population_cell": 1775,
+          "candidate_rural_population_cell": 331,
+          "network_node_degree": 4,
+          "network_component_6_pct": 0,
+          "formal_adoption": false,
+          "actual_service_capacity": null,
+          "actual_water_supply": null
+        },
+        {
+          "id": "N08-U03",
+          "cell_id": 1019543,
+          "y": 119,
+          "x": 37,
+          "node": 14530,
+          "name_ja": null,
+          "existing": true,
+          "source": {
+            "country_id": "N08",
+            "hub_id": "N08-U03",
+            "name_ja": "",
+            "name_en": "",
+            "cell_id": "1019543",
+            "longitude": "125.22",
+            "latitude": "33.18426",
+            "center_population": "357951",
+            "other_urban_in_catchment": "330416",
+            "catchment_urban_total": "688367",
+            "river_or_lake_context": "False",
+            "coastal_context": "True",
+            "rainfed_context": "True",
+            "primary": "False",
+            "capital_adopted": "False",
+            "water_supply_verified": "False",
+            "road_or_port_verified": "False"
+          },
+          "placement_reason": "fixed W73 ID and location preserved; graph sample inside same cell",
+          "longitude": 125.22,
+          "latitude": 33.18426,
+          "land_component_rank": 1,
+          "land_component_cells": 3892,
+          "sample_yx_global": [
+            678,
+            5086
+          ],
+          "sample_subdivision": 2,
+          "sample_height_m": 31,
+          "W51_or_W71_native_height_m": 31,
+          "W60_native_height_m": 31,
+          "water_overlay": false,
+          "waterbody_near": false,
+          "drainage_near": false,
+          "rainfed": true,
+          "water_limited": false,
+          "coast_near": true,
+          "candidate_urban_population_cell": 1198,
+          "candidate_rural_population_cell": 329,
+          "network_node_degree": 4,
+          "network_component_6_pct": 915,
+          "formal_adoption": false,
+          "actual_service_capacity": null,
+          "actual_water_supply": null
+        },
+        {
+          "id": "N08-W105-P01",
+          "cell_id": 1043560,
+          "y": 127,
+          "x": 54,
+          "node": 16584,
+          "existing": false,
+          "name_ja": null,
+          "source": null,
+          "placement_reason": "third major island coverage candidate",
+          "longitude": 127.26,
+          "latitude": 32.457011,
+          "land_component_rank": 3,
+          "land_component_cells": 293,
+          "sample_yx_global": [
+            695,
+            5120
+          ],
+          "sample_subdivision": 2,
+          "sample_height_m": 50,
+          "W51_or_W71_native_height_m": 50,
+          "W60_native_height_m": 50,
+          "water_overlay": false,
+          "waterbody_near": false,
+          "drainage_near": false,
+          "rainfed": true,
+          "water_limited": false,
+          "coast_near": true,
+          "candidate_urban_population_cell": 1174,
+          "candidate_rural_population_cell": 325,
+          "network_node_degree": 4,
+          "network_component_6_pct": 2886,
+          "formal_adoption": false,
+          "actual_service_capacity": null,
+          "actual_water_supply": null
+        }
+      ],
+      "selection_alternatives": [
+        {
+          "selection_step": 4,
+          "eligible_cells": 280,
+          "candidate_alternatives": [
+            {
+              "cell_id": 1043560,
+              "rank_score": 20.440543736634545,
+              "urban_cell": 1174,
+              "component": 3,
+              "context_water": false,
+              "height_m": 50,
+              "nearest_geodesic_km": 40.62657643180676
+            },
+            {
+              "cell_id": 1043559,
+              "rank_score": 20.415379563999245,
+              "urban_cell": 1168,
+              "component": 3,
+              "context_water": false,
+              "height_m": 52,
+              "nearest_geodesic_km": 38.61088197206414
+            },
+            {
+              "cell_id": 1046560,
+              "rank_score": 20.40887946001522,
+              "urban_cell": 1178,
+              "component": 3,
+              "context_water": false,
+              "height_m": 44,
+              "nearest_geodesic_km": 41.45450280914087
+            },
+            {
+              "cell_id": 1046556,
+              "rank_score": 20.40392536514225,
+              "urban_cell": 1147,
+              "component": 3,
+              "context_water": false,
+              "height_m": 57,
+              "nearest_geodesic_km": 33.72074910177434
+            },
+            {
+              "cell_id": 1049560,
+              "rank_score": 20.38749895660999,
+              "urban_cell": 1170,
+              "component": 3,
+              "context_water": false,
+              "height_m": 39,
+              "nearest_geodesic_km": 42.35736047576603
+            },
+            {
+              "cell_id": 1046555,
+              "rank_score": 20.3810178639094,
+              "urban_cell": 1149,
+              "component": 3,
+              "context_water": false,
+              "height_m": 61,
+              "nearest_geodesic_km": 31.874202276424207
+            },
+            {
+              "cell_id": 1052560,
+              "rank_score": 20.372381722180272,
+              "urban_cell": 1208,
+              "component": 3,
+              "context_water": false,
+              "height_m": 33,
+              "nearest_geodesic_km": 43.33020177653619
+            },
+            {
+              "cell_id": 1046554,
+              "rank_score": 20.369974385204472,
+              "urban_cell": 1141,
+              "component": 3,
+              "context_water": false,
+              "height_m": 65,
+              "nearest_geodesic_km": 30.075404907664257
+            },
+            {
+              "cell_id": 1046553,
+              "rank_score": 20.359947995513707,
+              "urban_cell": 1133,
+              "component": 3,
+              "context_water": false,
+              "height_m": 69,
+              "nearest_geodesic_km": 28.33345535009678
+            },
+            {
+              "cell_id": 1046552,
+              "rank_score": 20.35645131577953,
+              "urban_cell": 1127,
+              "component": 3,
+              "context_water": false,
+              "height_m": 73,
+              "nearest_geodesic_km": 26.659501809469678
+            }
+          ]
+        }
+      ],
+      "catchment_comparison": [
+        {
+          "max_sample_edge_grade_pct": 3.0,
+          "hubs": [
+            {
+              "id": "N08-U01",
+              "urban_population": 122091,
+              "rural_population": 21130,
+              "cell_count": 46,
+              "weighted_path_p50_km": 13.597993761263588,
+              "weighted_path_p95_km": 48.80361745849634
+            },
+            {
+              "id": "N08-U02",
+              "urban_population": 142451,
+              "rural_population": 44169,
+              "cell_count": 182,
+              "weighted_path_p50_km": 30.521706838019725,
+              "weighted_path_p95_km": 53.10573035860703
+            },
+            {
+              "id": "N08-U03",
+              "urban_population": 4790,
+              "rural_population": 1318,
+              "cell_count": 4,
+              "weighted_path_p50_km": 1.4374034374915374,
+              "weighted_path_p95_km": 2.5782182198902044
+            },
+            {
+              "id": "N08-W105-P01",
+              "urban_population": 5898,
+              "rural_population": 1631,
+              "cell_count": 5,
+              "weighted_path_p50_km": 1.1381349208332863,
+              "weighted_path_p95_km": 4.799785687712522
+            }
+          ],
+          "unassigned": {
+            "urban_population": 4597070,
+            "rural_population": 1481156,
+            "cell_count": 5108
+          },
+          "connected_graph_components": 8673,
+          "ambiguous_nearest_hub_coarse_cells": 0,
+          "ambiguous_nearest_urban": 0,
+          "partial_reachable_coarse_cells": 24,
+          "partial_reachable_urban": 33047,
+          "actual_travel_verified": false
+        },
+        {
+          "max_sample_edge_grade_pct": 6.0,
+          "hubs": [
+            {
+              "id": "N08-U01",
+              "urban_population": 269306,
+              "rural_population": 53106,
+              "cell_count": 129,
+              "weighted_path_p50_km": 29.625130287726698,
+              "weighted_path_p95_km": 79.51160866511651
+            },
+            {
+              "id": "N08-U02",
+              "urban_population": 237466,
+              "rural_population": 76049,
+              "cell_count": 317,
+              "weighted_path_p50_km": 31.988041944212306,
+              "weighted_path_p95_km": 102.7786844898621
+            },
+            {
+              "id": "N08-U03",
+              "urban_population": 2224827,
+              "rural_population": 731290,
+              "cell_count": 2207,
+              "weighted_path_p50_km": 186.44794156426664,
+              "weighted_path_p95_km": 430.7411105439556
+            },
+            {
+              "id": "N08-W105-P01",
+              "urban_population": 214042,
+              "rural_population": 66903,
+              "cell_count": 265,
+              "weighted_path_p50_km": 67.44113249613933,
+              "weighted_path_p95_km": 115.62303190699099
+            }
+          ],
+          "unassigned": {
+            "urban_population": 1926659,
+            "rural_population": 622056,
+            "cell_count": 2427
+          },
+          "connected_graph_components": 3876,
+          "ambiguous_nearest_hub_coarse_cells": 1,
+          "ambiguous_nearest_urban": 324,
+          "partial_reachable_coarse_cells": 313,
+          "partial_reachable_urban": 346483,
+          "actual_travel_verified": false
+        },
+        {
+          "max_sample_edge_grade_pct": 12.0,
+          "hubs": [
+            {
+              "id": "N08-U01",
+              "urban_population": 2470942,
+              "rural_population": 756443,
+              "cell_count": 2217,
+              "weighted_path_p50_km": 119.654281638916,
+              "weighted_path_p95_km": 269.24944300912716
+            },
+            {
+              "id": "N08-U02",
+              "urban_population": 789303,
+              "rural_population": 271283,
+              "cell_count": 1113,
+              "weighted_path_p50_km": 81.86735088434163,
+              "weighted_path_p95_km": 196.6855055105035
+            },
+            {
+              "id": "N08-U03",
+              "urban_population": 1206946,
+              "rural_population": 398754,
+              "cell_count": 1550,
+              "weighted_path_p50_km": 100.86873320200166,
+              "weighted_path_p95_km": 178.3677746820934
+            },
+            {
+              "id": "N08-W105-P01",
+              "urban_population": 238866,
+              "rural_population": 74285,
+              "cell_count": 293,
+              "weighted_path_p50_km": 53.26408117152207,
+              "weighted_path_p95_km": 99.88862554226337
+            }
+          ],
+          "unassigned": {
+            "urban_population": 166243,
+            "rural_population": 48639,
+            "cell_count": 172
+          },
+          "connected_graph_components": 455,
+          "ambiguous_nearest_hub_coarse_cells": 14,
+          "ambiguous_nearest_urban": 15748,
+          "partial_reachable_coarse_cells": 107,
+          "partial_reachable_urban": 117070,
+          "actual_travel_verified": false
+        }
+      ],
+      "actual_settlements_generated": 0,
+      "actual_transport_verified": 0
+    },
+    {
+      "country_id": "N10",
+      "native_crop": [
+        137,
+        211,
+        1549,
+        1630
+      ],
+      "native_cell_area_km2": 4.363323129985824,
+      "fine_sample_subdivision": 1,
+      "height_source": "W51 native terrain, unrefined for N10; W60 separate",
+      "urban_population_target": 2327920,
+      "rural_population_target": 1666183,
+      "existing_hubs": 1,
+      "proposal_hubs": 2,
+      "existing_hub_reference_ids": [
+        "N10-U01"
+      ],
+      "land_components": [
+        {
+          "rank": 1,
+          "land_cells": 3612,
+          "area_km2": 15760.323145508797,
+          "urban_population": 2327920,
+          "rural_population": 1666183,
+          "hubs": [
+            "N10-U01",
+            "N10-W105-P01",
+            "N10-W105-P02"
+          ],
+          "grade6_unassigned_urban": 0
+        }
+      ],
+      "hubs": [
+        {
+          "id": "N10-U01",
+          "cell_id": 412560,
+          "y": 0,
+          "x": 11,
+          "node": 0,
+          "name_ja": "ベルクレア",
+          "existing": true,
+          "source": {
+            "country_id": "N10",
+            "hub_id": "N10-U01",
+            "name_ja": "ベルクレア",
+            "name_en": "Belclair",
+            "cell_id": "412560",
+            "longitude": "7.26",
+            "latitude": "54.752493",
+            "center_population": "61285",
+            "other_urban_in_catchment": "32999",
+            "catchment_urban_total": "94284",
+            "river_or_lake_context": "True",
+            "coastal_context": "False",
+            "rainfed_context": "False",
+            "primary": "True",
+            "capital_adopted": "False",
+            "water_supply_verified": "False",
+            "road_or_port_verified": "False"
+          },
+          "placement_reason": "fixed W73 ID and location preserved; graph sample inside same cell",
+          "longitude": 7.26,
+          "latitude": 54.752493,
+          "land_component_rank": 1,
+          "land_component_cells": 3612,
+          "sample_yx_global": [
+            137,
+            1560
+          ],
+          "sample_subdivision": 1,
+          "sample_height_m": 109,
+          "W51_or_W71_native_height_m": 109,
+          "W60_native_height_m": 109,
+          "water_overlay": false,
+          "waterbody_near": false,
+          "drainage_near": true,
+          "rainfed": false,
+          "water_limited": false,
+          "coast_near": false,
+          "candidate_urban_population_cell": 2494,
+          "candidate_rural_population_cell": 980,
+          "network_node_degree": 2,
+          "network_component_6_pct": 0,
+          "formal_adoption": false,
+          "actual_service_capacity": null,
+          "actual_water_supply": null
+        },
+        {
+          "id": "N10-W105-P01",
+          "cell_id": 616557,
+          "y": 68,
+          "x": 8,
+          "node": 3480,
+          "existing": false,
+          "name_ja": null,
+          "source": null,
+          "placement_reason": "separated regional candidate based on local population, water context, relief and network-distance score",
+          "longitude": 6.9,
+          "latitude": 46.5521,
+          "land_component_rank": 1,
+          "land_component_cells": 3612,
+          "sample_yx_global": [
+            205,
+            1557
+          ],
+          "sample_subdivision": 1,
+          "sample_height_m": 947,
+          "W51_or_W71_native_height_m": 947,
+          "W60_native_height_m": 947,
+          "water_overlay": false,
+          "waterbody_near": false,
+          "drainage_near": false,
+          "rainfed": true,
+          "water_limited": false,
+          "coast_near": false,
+          "candidate_urban_population_cell": 8913,
+          "candidate_rural_population_cell": 2965,
+          "network_node_degree": 4,
+          "network_component_6_pct": 0,
+          "formal_adoption": false,
+          "actual_service_capacity": null,
+          "actual_water_supply": null
+        },
+        {
+          "id": "N10-W105-P02",
+          "cell_id": 496609,
+          "y": 28,
+          "x": 60,
+          "node": 1309,
+          "existing": false,
+          "name_ja": null,
+          "source": null,
+          "placement_reason": "separated regional candidate based on local population, water context, relief and network-distance score",
+          "longitude": 13.14,
+          "latitude": 51.199576,
+          "land_component_rank": 1,
+          "land_component_cells": 3612,
+          "sample_yx_global": [
+            165,
+            1609
+          ],
+          "sample_subdivision": 1,
+          "sample_height_m": 509,
+          "W51_or_W71_native_height_m": 509,
+          "W60_native_height_m": 509,
+          "water_overlay": false,
+          "waterbody_near": false,
+          "drainage_near": false,
+          "rainfed": false,
+          "water_limited": false,
+          "coast_near": false,
+          "candidate_urban_population_cell": 543,
+          "candidate_rural_population_cell": 416,
+          "network_node_degree": 4,
+          "network_component_6_pct": 0,
+          "formal_adoption": false,
+          "actual_service_capacity": null,
+          "actual_water_supply": null
+        }
+      ],
+      "selection_alternatives": [
+        {
+          "selection_step": 2,
+          "eligible_cells": 3564,
+          "candidate_alternatives": [
+            {
+              "cell_id": 616557,
+              "rank_score": 21.955084958379032,
+              "urban_cell": 8913,
+              "component": 1,
+              "context_water": false,
+              "height_m": 947,
+              "nearest_geodesic_km": 178.97346895064953
+            },
+            {
+              "cell_id": 619557,
+              "rank_score": 21.947301291730675,
+              "urban_cell": 8938,
+              "component": 1,
+              "context_water": false,
+              "height_m": 920,
+              "nearest_geodesic_km": 181.3937797794331
+            },
+            {
+              "cell_id": 622557,
+              "rank_score": 21.937035613704857,
+              "urban_cell": 8987,
+              "component": 1,
+              "context_water": false,
+              "height_m": 893,
+              "nearest_geodesic_km": 183.80919095570422
+            },
+            {
+              "cell_id": 616556,
+              "rank_score": 21.90638540944861,
+              "urban_cell": 8913,
+              "component": 1,
+              "context_water": false,
+              "height_m": 940,
+              "nearest_geodesic_km": 179.02683772802837
+            },
+            {
+              "cell_id": 619556,
+              "rank_score": 21.900779727014125,
+              "urban_cell": 8938,
+              "component": 1,
+              "context_water": false,
+              "height_m": 913,
+              "nearest_geodesic_km": 181.44654914417006
+            },
+            {
+              "cell_id": 622556,
+              "rank_score": 21.890908804307266,
+              "urban_cell": 8963,
+              "component": 1,
+              "context_water": false,
+              "height_m": 887,
+              "nearest_geodesic_km": 183.86137774229806
+            },
+            {
+              "cell_id": 616558,
+              "rank_score": 21.888933529361566,
+              "urban_cell": 8913,
+              "component": 1,
+              "context_water": false,
+              "height_m": 955,
+              "nearest_geodesic_km": 178.93533854932105
+            },
+            {
+              "cell_id": 619558,
+              "rank_score": 21.87674001330297,
+              "urban_cell": 8938,
+              "component": 1,
+              "context_water": false,
+              "height_m": 928,
+              "nearest_geodesic_km": 181.3560778761264
+            },
+            {
+              "cell_id": 622558,
+              "rank_score": 21.861486954502702,
+              "urban_cell": 8987,
+              "component": 1,
+              "context_water": false,
+              "height_m": 901,
+              "nearest_geodesic_km": 183.7719055081679
+            },
+            {
+              "cell_id": 616559,
+              "rank_score": 21.814063265759977,
+              "urban_cell": 8913,
+              "component": 1,
+              "context_water": false,
+              "height_m": 964,
+              "nearest_geodesic_km": 178.91245636758288
+            }
+          ]
+        },
+        {
+          "selection_step": 3,
+          "eligible_cells": 3451,
+          "candidate_alternatives": [
+            {
+              "cell_id": 496609,
+              "rank_score": 18.576256173493153,
+              "urban_cell": 543,
+              "component": 1,
+              "context_water": false,
+              "height_m": 509,
+              "nearest_geodesic_km": 109.36002391497533
+            },
+            {
+              "cell_id": 499607,
+              "rank_score": 18.57435893095869,
+              "urban_cell": 543,
+              "component": 1,
+              "context_water": false,
+              "height_m": 537,
+              "nearest_geodesic_km": 109.16733122690384
+            },
+            {
+              "cell_id": 493611,
+              "rank_score": 18.57432906324143,
+              "urban_cell": 543,
+              "component": 1,
+              "context_water": false,
+              "height_m": 483,
+              "nearest_geodesic_km": 109.68993711343279
+            },
+            {
+              "cell_id": 499608,
+              "rank_score": 18.5742538033791,
+              "urban_cell": 543,
+              "component": 1,
+              "context_water": false,
+              "height_m": 535,
+              "nearest_geodesic_km": 110.242918494016
+            },
+            {
+              "cell_id": 496610,
+              "rank_score": 18.57408657595863,
+              "urban_cell": 543,
+              "component": 1,
+              "context_water": false,
+              "height_m": 508,
+              "nearest_geodesic_km": 110.47563085964691
+            },
+            {
+              "cell_id": 499609,
+              "rank_score": 18.57263652971437,
+              "urban_cell": 543,
+              "component": 1,
+              "context_water": false,
+              "height_m": 533,
+              "nearest_geodesic_km": 111.33037982392585
+            },
+            {
+              "cell_id": 493612,
+              "rank_score": 18.572090203881846,
+              "urban_cell": 543,
+              "component": 1,
+              "context_water": false,
+              "height_m": 481,
+              "nearest_geodesic_km": 110.84371573444348
+            },
+            {
+              "cell_id": 496611,
+              "rank_score": 18.571871163690403,
+              "urban_cell": 543,
+              "component": 1,
+              "context_water": false,
+              "height_m": 506,
+              "nearest_geodesic_km": 111.60223141040495
+            },
+            {
+              "cell_id": 499610,
+              "rank_score": 18.57101402772274,
+              "urban_cell": 543,
+              "component": 1,
+              "context_water": false,
+              "height_m": 531,
+              "nearest_geodesic_km": 112.42936766512808
+            },
+            {
+              "cell_id": 496612,
+              "rank_score": 18.569647421028556,
+              "urban_cell": 543,
+              "component": 1,
+              "context_water": false,
+              "height_m": 504,
+              "nearest_geodesic_km": 112.73949288007088
+            }
+          ]
+        }
+      ],
+      "catchment_comparison": [
+        {
+          "max_sample_edge_grade_pct": 3.0,
+          "hubs": [
+            {
+              "id": "N10-U01",
+              "urban_population": 208206,
+              "rural_population": 144917,
+              "cell_count": 321,
+              "weighted_path_p50_km": 59.35254392800348,
+              "weighted_path_p95_km": 79.01653879960665
+            },
+            {
+              "id": "N10-W105-P01",
+              "urban_population": 1027052,
+              "rural_population": 655516,
+              "cell_count": 1251,
+              "weighted_path_p50_km": 71.01761589029171,
+              "weighted_path_p95_km": 101.79522808540935
+            },
+            {
+              "id": "N10-W105-P02",
+              "urban_population": 1092662,
+              "rural_population": 865750,
+              "cell_count": 2040,
+              "weighted_path_p50_km": 54.23550201501315,
+              "weighted_path_p95_km": 96.93378985260043
+            }
+          ],
+          "unassigned": {
+            "urban_population": 0,
+            "rural_population": 0,
+            "cell_count": 0
+          },
+          "connected_graph_components": 1,
+          "ambiguous_nearest_hub_coarse_cells": 0,
+          "ambiguous_nearest_urban": 0,
+          "partial_reachable_coarse_cells": 0,
+          "partial_reachable_urban": 0,
+          "actual_travel_verified": false
+        },
+        {
+          "max_sample_edge_grade_pct": 6.0,
+          "hubs": [
+            {
+              "id": "N10-U01",
+              "urban_population": 208206,
+              "rural_population": 144917,
+              "cell_count": 321,
+              "weighted_path_p50_km": 59.35254392800348,
+              "weighted_path_p95_km": 79.01653879960665
+            },
+            {
+              "id": "N10-W105-P01",
+              "urban_population": 1027052,
+              "rural_population": 655516,
+              "cell_count": 1251,
+              "weighted_path_p50_km": 71.01761589029171,
+              "weighted_path_p95_km": 101.79522808540935
+            },
+            {
+              "id": "N10-W105-P02",
+              "urban_population": 1092662,
+              "rural_population": 865750,
+              "cell_count": 2040,
+              "weighted_path_p50_km": 54.23550201501315,
+              "weighted_path_p95_km": 96.93378985260043
+            }
+          ],
+          "unassigned": {
+            "urban_population": 0,
+            "rural_population": 0,
+            "cell_count": 0
+          },
+          "connected_graph_components": 1,
+          "ambiguous_nearest_hub_coarse_cells": 0,
+          "ambiguous_nearest_urban": 0,
+          "partial_reachable_coarse_cells": 0,
+          "partial_reachable_urban": 0,
+          "actual_travel_verified": false
+        },
+        {
+          "max_sample_edge_grade_pct": 12.0,
+          "hubs": [
+            {
+              "id": "N10-U01",
+              "urban_population": 208206,
+              "rural_population": 144917,
+              "cell_count": 321,
+              "weighted_path_p50_km": 59.35254392800348,
+              "weighted_path_p95_km": 79.01653879960665
+            },
+            {
+              "id": "N10-W105-P01",
+              "urban_population": 1027052,
+              "rural_population": 655516,
+              "cell_count": 1251,
+              "weighted_path_p50_km": 71.01761589029171,
+              "weighted_path_p95_km": 101.79522808540935
+            },
+            {
+              "id": "N10-W105-P02",
+              "urban_population": 1092662,
+              "rural_population": 865750,
+              "cell_count": 2040,
+              "weighted_path_p50_km": 54.23550201501315,
+              "weighted_path_p95_km": 96.93378985260043
+            }
+          ],
+          "unassigned": {
+            "urban_population": 0,
+            "rural_population": 0,
+            "cell_count": 0
+          },
+          "connected_graph_components": 1,
+          "ambiguous_nearest_hub_coarse_cells": 0,
+          "ambiguous_nearest_urban": 0,
+          "partial_reachable_coarse_cells": 0,
+          "partial_reachable_urban": 0,
+          "actual_travel_verified": false
+        }
+      ],
+      "actual_settlements_generated": 0,
+      "actual_transport_verified": 0
+    }
+  ],
+  "routes": [
+    {
+      "country_id": "N08",
+      "from_hub": "N08-U01",
+      "to_hub": "N08-U02",
+      "network": "land-only same territory grade6 diagnostic",
+      "actual_route_verified": false,
+      "actual_capacity": null,
+      "actual_service": null,
+      "status": "unconnected_in_land_graph"
+    },
+    {
+      "country_id": "N08",
+      "from_hub": "N08-U01",
+      "to_hub": "N08-U03",
+      "network": "land-only same territory grade6 diagnostic",
+      "actual_route_verified": false,
+      "actual_capacity": null,
+      "actual_service": null,
+      "status": "conditional_grid_path",
+      "physical_grid_path_km": 153.95054703658928,
+      "weighted_cost_proxy": 182.66721370325598,
+      "max_sample_edge_grade_pct": 4.983434568618996,
+      "native_cell_ids": [
+        941589,
+        938589,
+        938588,
+        938588,
+        938587,
+        938587,
+        938586,
+        938586,
+        938585,
+        938585,
+        941585,
+        941584,
+        941584,
+        941583,
+        941583,
+        941583,
+        944583,
+        944582,
+        944582,
+        944582,
+        947582,
+        947581,
+        947581,
+        947581,
+        950581,
+        950581,
+        953581,
+        953580,
+        953580,
+        953580,
+        956580,
+        956579,
+        956579,
+        956579,
+        959579,
+        959579,
+        962579,
+        962578,
+        962578,
+        962578,
+        965578,
+        965578,
+        968578,
+        968577,
+        968577,
+        968576,
+        968576,
+        968576,
+        971576,
+        971576,
+        974576,
+        974575,
+        974575,
+        974575,
+        977575,
+        977574,
+        977574,
+        977574,
+        980574,
+        980573,
+        980573,
+        980573,
+        983573,
+        983573,
+        986573,
+        986573,
+        989573,
+        989572,
+        989572,
+        989571,
+        989571,
+        989571,
+        992571,
+        992570,
+        992570,
+        992569,
+        992569,
+        992568,
+        992568,
+        992567,
+        992567,
+        992566,
+        992566,
+        992565,
+        992565,
+        992564,
+        992564,
+        992563,
+        992563,
+        992562,
+        992562,
+        992561,
+        992561,
+        992560,
+        992560,
+        992559,
+        992559,
+        992558,
+        992558,
+        992558,
+        995558,
+        995557,
+        995557,
+        995556,
+        995556,
+        995555,
+        995555,
+        995554,
+        995554,
+        995553,
+        995553,
+        995552,
+        995552,
+        995551,
+        995551,
+        995551,
+        998551,
+        998550,
+        998550,
+        998549,
+        998549,
+        998548,
+        998548,
+        998547,
+        998547,
+        998546,
+        998546,
+        998545,
+        998545,
+        998545,
+        1001545,
+        1001544,
+        1001544,
+        1001544,
+        1004544,
+        1004543,
+        1004543,
+        1004543,
+        1007543,
+        1007543,
+        1010543,
+        1010543,
+        1013543,
+        1013543,
+        1016543,
+        1016543,
+        1019543
+      ],
+      "sample_yx_global": [
+        [
+          626,
+          5178
+        ],
+        [
+          625,
+          5178
+        ],
+        [
+          625,
+          5177
+        ],
+        [
+          625,
+          5176
+        ],
+        [
+          625,
+          5175
+        ],
+        [
+          625,
+          5174
+        ],
+        [
+          625,
+          5173
+        ],
+        [
+          625,
+          5172
+        ],
+        [
+          625,
+          5171
+        ],
+        [
+          625,
+          5170
+        ],
+        [
+          626,
+          5170
+        ],
+        [
+          626,
+          5169
+        ],
+        [
+          626,
+          5168
+        ],
+        [
+          626,
+          5167
+        ],
+        [
+          626,
+          5166
+        ],
+        [
+          627,
+          5166
+        ],
+        [
+          628,
+          5166
+        ],
+        [
+          628,
+          5165
+        ],
+        [
+          628,
+          5164
+        ],
+        [
+          629,
+          5164
+        ],
+        [
+          630,
+          5164
+        ],
+        [
+          630,
+          5163
+        ],
+        [
+          630,
+          5162
+        ],
+        [
+          631,
+          5162
+        ],
+        [
+          632,
+          5162
+        ],
+        [
+          633,
+          5162
+        ],
+        [
+          634,
+          5162
+        ],
+        [
+          634,
+          5161
+        ],
+        [
+          634,
+          5160
+        ],
+        [
+          635,
+          5160
+        ],
+        [
+          636,
+          5160
+        ],
+        [
+          636,
+          5159
+        ],
+        [
+          636,
+          5158
+        ],
+        [
+          637,
+          5158
+        ],
+        [
+          638,
+          5158
+        ],
+        [
+          639,
+          5158
+        ],
+        [
+          640,
+          5158
+        ],
+        [
+          640,
+          5157
+        ],
+        [
+          640,
+          5156
+        ],
+        [
+          641,
+          5156
+        ],
+        [
+          642,
+          5156
+        ],
+        [
+          643,
+          5156
+        ],
+        [
+          644,
+          5156
+        ],
+        [
+          644,
+          5155
+        ],
+        [
+          644,
+          5154
+        ],
+        [
+          644,
+          5153
+        ],
+        [
+          644,
+          5152
+        ],
+        [
+          645,
+          5152
+        ],
+        [
+          646,
+          5152
+        ],
+        [
+          647,
+          5152
+        ],
+        [
+          648,
+          5152
+        ],
+        [
+          648,
+          5151
+        ],
+        [
+          648,
+          5150
+        ],
+        [
+          649,
+          5150
+        ],
+        [
+          650,
+          5150
+        ],
+        [
+          650,
+          5149
+        ],
+        [
+          650,
+          5148
+        ],
+        [
+          651,
+          5148
+        ],
+        [
+          652,
+          5148
+        ],
+        [
+          652,
+          5147
+        ],
+        [
+          652,
+          5146
+        ],
+        [
+          653,
+          5146
+        ],
+        [
+          654,
+          5146
+        ],
+        [
+          655,
+          5146
+        ],
+        [
+          656,
+          5146
+        ],
+        [
+          657,
+          5146
+        ],
+        [
+          658,
+          5146
+        ],
+        [
+          658,
+          5145
+        ],
+        [
+          658,
+          5144
+        ],
+        [
+          658,
+          5143
+        ],
+        [
+          658,
+          5142
+        ],
+        [
+          659,
+          5142
+        ],
+        [
+          660,
+          5142
+        ],
+        [
+          660,
+          5141
+        ],
+        [
+          660,
+          5140
+        ],
+        [
+          660,
+          5139
+        ],
+        [
+          660,
+          5138
+        ],
+        [
+          660,
+          5137
+        ],
+        [
+          660,
+          5136
+        ],
+        [
+          660,
+          5135
+        ],
+        [
+          660,
+          5134
+        ],
+        [
+          660,
+          5133
+        ],
+        [
+          660,
+          5132
+        ],
+        [
+          660,
+          5131
+        ],
+        [
+          660,
+          5130
+        ],
+        [
+          660,
+          5129
+        ],
+        [
+          660,
+          5128
+        ],
+        [
+          660,
+          5127
+        ],
+        [
+          660,
+          5126
+        ],
+        [
+          660,
+          5125
+        ],
+        [
+          660,
+          5124
+        ],
+        [
+          660,
+          5123
+        ],
+        [
+          660,
+          5122
+        ],
+        [
+          660,
+          5121
+        ],
+        [
+          660,
+          5120
+        ],
+        [
+          660,
+          5119
+        ],
+        [
+          660,
+          5118
+        ],
+        [
+          660,
+          5117
+        ],
+        [
+          660,
+          5116
+        ],
+        [
+          661,
+          5116
+        ],
+        [
+          662,
+          5116
+        ],
+        [
+          662,
+          5115
+        ],
+        [
+          662,
+          5114
+        ],
+        [
+          662,
+          5113
+        ],
+        [
+          662,
+          5112
+        ],
+        [
+          662,
+          5111
+        ],
+        [
+          662,
+          5110
+        ],
+        [
+          662,
+          5109
+        ],
+        [
+          662,
+          5108
+        ],
+        [
+          662,
+          5107
+        ],
+        [
+          662,
+          5106
+        ],
+        [
+          662,
+          5105
+        ],
+        [
+          662,
+          5104
+        ],
+        [
+          662,
+          5103
+        ],
+        [
+          662,
+          5102
+        ],
+        [
+          663,
+          5102
+        ],
+        [
+          664,
+          5102
+        ],
+        [
+          664,
+          5101
+        ],
+        [
+          664,
+          5100
+        ],
+        [
+          664,
+          5099
+        ],
+        [
+          664,
+          5098
+        ],
+        [
+          664,
+          5097
+        ],
+        [
+          664,
+          5096
+        ],
+        [
+          664,
+          5095
+        ],
+        [
+          664,
+          5094
+        ],
+        [
+          664,
+          5093
+        ],
+        [
+          664,
+          5092
+        ],
+        [
+          664,
+          5091
+        ],
+        [
+          664,
+          5090
+        ],
+        [
+          665,
+          5090
+        ],
+        [
+          666,
+          5090
+        ],
+        [
+          666,
+          5089
+        ],
+        [
+          666,
+          5088
+        ],
+        [
+          667,
+          5088
+        ],
+        [
+          668,
+          5088
+        ],
+        [
+          668,
+          5087
+        ],
+        [
+          668,
+          5086
+        ],
+        [
+          669,
+          5086
+        ],
+        [
+          670,
+          5086
+        ],
+        [
+          671,
+          5086
+        ],
+        [
+          672,
+          5086
+        ],
+        [
+          673,
+          5086
+        ],
+        [
+          674,
+          5086
+        ],
+        [
+          675,
+          5086
+        ],
+        [
+          676,
+          5086
+        ],
+        [
+          677,
+          5086
+        ],
+        [
+          678,
+          5086
+        ]
+      ],
+      "sample_subdivision": 2
+    },
+    {
+      "country_id": "N08",
+      "from_hub": "N08-U01",
+      "to_hub": "N08-W105-P01",
+      "network": "land-only same territory grade6 diagnostic",
+      "actual_route_verified": false,
+      "actual_capacity": null,
+      "actual_service": null,
+      "status": "unconnected_in_land_graph"
+    },
+    {
+      "country_id": "N08",
+      "from_hub": "N08-U02",
+      "to_hub": "N08-U03",
+      "network": "land-only same territory grade6 diagnostic",
+      "actual_route_verified": false,
+      "actual_capacity": null,
+      "actual_service": null,
+      "status": "unconnected_in_land_graph"
+    },
+    {
+      "country_id": "N08",
+      "from_hub": "N08-U02",
+      "to_hub": "N08-W105-P01",
+      "network": "land-only same territory grade6 diagnostic",
+      "actual_route_verified": false,
+      "actual_capacity": null,
+      "actual_service": null,
+      "status": "unconnected_in_land_graph"
+    },
+    {
+      "country_id": "N08",
+      "from_hub": "N08-U03",
+      "to_hub": "N08-W105-P01",
+      "network": "land-only same territory grade6 diagnostic",
+      "actual_route_verified": false,
+      "actual_capacity": null,
+      "actual_service": null,
+      "status": "unconnected_in_land_graph"
+    },
+    {
+      "country_id": "N08",
+      "id": "ROAD-0075",
+      "from_hub": "N08-U01",
+      "to_hub": "N08-U03",
+      "network": "W85 preserved reference road",
+      "status": "prior candidate not validated by new path",
+      "old_reference": {
+        "mode": "road",
+        "path_turn_cells": [
+          941589,
+          938589,
+          938587,
+          953587,
+          953582,
+          968582,
+          968577,
+          998577,
+          998547,
+          1013547,
+          1013542,
+          1013543,
+          1019543
+        ],
+        "length_km": 160.683,
+        "cell_count": 77,
+        "full_cell_medium_check": true,
+        "actual_route_verified": false,
+        "max_coarse_edge_grade_pct": 0.251,
+        "water_overlay_cells": 0,
+        "crossed_territories": [
+          "N08"
+        ],
+        "border_transitions": 0,
+        "id": "ROAD-0075",
+        "from_hub": "N08-U01",
+        "to_hub": "N08-U03",
+        "from_country": "N08",
+        "to_country": "N08",
+        "demand_proxy": 21712391,
+        "freight_proxy": 109852221,
+        "country_entry_permission_required": false
+      },
+      "actual_route_verified": false,
+      "actual_capacity": null
+    },
+    {
+      "country_id": "N08",
+      "id": "SEA-0001",
+      "from_hub": "N01-U03",
+      "to_hub": "N08-U01",
+      "network": "W85 preserved reference sea",
+      "status": "prior candidate not validated by new path",
+      "old_reference": {
+        "mode": "sea",
+        "path_turn_cells": [
+          596660,
+          608660,
+          608657,
+          623657,
+          623652,
+          638652,
+          638642,
+          668642,
+          668632,
+          683632,
+          683627,
+          698627,
+          698622,
+          713622,
+          713612,
+          728612,
+          728607,
+          743607,
+          743602,
+          758602,
+          758592,
+          773592,
+          773587,
+          923587,
+          923589,
+          929589
+        ],
+        "length_km": 390.299,
+        "cell_count": 187,
+        "full_cell_medium_check": true,
+        "actual_route_verified": false,
+        "id": "SEA-0001",
+        "from_hub": "N01-U03",
+        "to_hub": "N08-U01",
+        "from_country": "N01",
+        "to_country": "N08",
+        "demand_proxy": 51870338,
+        "freight_proxy": 272534787,
+        "port_access_paths": [
+          [
+            584660,
+            593660
+          ],
+          [
+            941589,
+            932589
+          ]
+        ],
+        "country_entry_permission_required": true,
+        "navigation_depth_port_verified": false
+      },
+      "actual_route_verified": false,
+      "actual_capacity": null
+    },
+    {
+      "country_id": "N08",
+      "id": "SEA-0002",
+      "from_hub": "N01-U03",
+      "to_hub": "N08-U02",
+      "network": "W85 preserved reference sea",
+      "status": "prior candidate not validated by new path",
+      "old_reference": {
+        "mode": "sea",
+        "path_turn_cells": [
+          596660,
+          608660,
+          608657,
+          623657,
+          623652,
+          653652,
+          653677,
+          698677,
+          698678
+        ],
+        "length_km": 143.228,
+        "cell_count": 69,
+        "full_cell_medium_check": true,
+        "actual_route_verified": false,
+        "id": "SEA-0002",
+        "from_hub": "N01-U03",
+        "to_hub": "N08-U02",
+        "from_country": "N01",
+        "to_country": "N08",
+        "demand_proxy": 43186320,
+        "freight_proxy": 228598646,
+        "port_access_paths": [
+          [
+            584660,
+            593660
+          ],
+          [
+            707678,
+            701678
+          ]
+        ],
+        "country_entry_permission_required": true,
+        "navigation_depth_port_verified": false
+      },
+      "actual_route_verified": false,
+      "actual_capacity": null
+    },
+    {
+      "country_id": "N08",
+      "id": "SEA-0016",
+      "from_hub": "N06-U01",
+      "to_hub": "N08-U03",
+      "network": "W85 preserved reference sea",
+      "status": "prior candidate not validated by new path",
+      "old_reference": {
+        "mode": "sea",
+        "path_turn_cells": [
+          914459,
+          914462,
+          911462,
+          911465,
+          908465,
+          908472,
+          953472,
+          953477,
+          1073477,
+          1073502,
+          1058502,
+          1058512,
+          1043512,
+          1043517,
+          1028517,
+          1028522,
+          1013522,
+          1013527,
+          998527,
+          998543,
+          1001543
+        ],
+        "length_km": 350.161,
+        "cell_count": 168,
+        "full_cell_medium_check": true,
+        "actual_route_verified": false,
+        "id": "SEA-0016",
+        "from_hub": "N06-U01",
+        "to_hub": "N08-U03",
+        "from_country": "N06",
+        "to_country": "N08",
+        "demand_proxy": 52396071,
+        "freight_proxy": 273526714,
+        "port_access_paths": [
+          [
+            902459,
+            911459
+          ],
+          [
+            1019543,
+            1004543
+          ]
+        ],
+        "country_entry_permission_required": true,
+        "navigation_depth_port_verified": false
+      },
+      "actual_route_verified": false,
+      "actual_capacity": null
+    },
+    {
+      "country_id": "N08",
+      "id": "SEA-0018",
+      "from_hub": "N07-U03",
+      "to_hub": "N08-U01",
+      "network": "W85 preserved reference sea",
+      "status": "prior candidate not validated by new path",
+      "old_reference": {
+        "mode": "sea",
+        "path_turn_cells": [
+          875522,
+          875523,
+          878523,
+          878587,
+          923587,
+          923589,
+          929589
+        ],
+        "length_km": 176.548,
+        "cell_count": 86,
+        "full_cell_medium_check": true,
+        "actual_route_verified": false,
+        "id": "SEA-0018",
+        "from_hub": "N07-U03",
+        "to_hub": "N08-U01",
+        "from_country": "N07",
+        "to_country": "N08",
+        "demand_proxy": 22803459,
+        "freight_proxy": 117541788,
+        "port_access_paths": [
+          [
+            875520,
+            875521
+          ],
+          [
+            941589,
+            932589
+          ]
+        ],
+        "country_entry_permission_required": true,
+        "navigation_depth_port_verified": false
+      },
+      "actual_route_verified": false,
+      "actual_capacity": null
+    },
+    {
+      "country_id": "N08",
+      "id": "SEA-0019",
+      "from_hub": "N07-U03",
+      "to_hub": "N08-U03",
+      "network": "W85 preserved reference sea",
+      "status": "prior candidate not validated by new path",
+      "old_reference": {
+        "mode": "sea",
+        "path_turn_cells": [
+          875522,
+          875523,
+          878523,
+          878542,
+          998542,
+          998543,
+          1001543
+        ],
+        "length_km": 129.888,
+        "cell_count": 64,
+        "full_cell_medium_check": true,
+        "actual_route_verified": false,
+        "id": "SEA-0019",
+        "from_hub": "N07-U03",
+        "to_hub": "N08-U03",
+        "from_country": "N07",
+        "to_country": "N08",
+        "demand_proxy": 16181814,
+        "freight_proxy": 84040069,
+        "port_access_paths": [
+          [
+            875520,
+            875521
+          ],
+          [
+            1019543,
+            1004543
+          ]
+        ],
+        "country_entry_permission_required": true,
+        "navigation_depth_port_verified": false
+      },
+      "actual_route_verified": false,
+      "actual_capacity": null
+    },
+    {
+      "country_id": "N08",
+      "id": "SEA-0020",
+      "from_hub": "N08-U01",
+      "to_hub": "N08-U02",
+      "network": "W85 preserved reference sea",
+      "status": "prior candidate not validated by new path",
+      "old_reference": {
+        "mode": "sea",
+        "path_turn_cells": [
+          929589,
+          923589,
+          923587,
+          773587,
+          773592,
+          758592,
+          758602,
+          743602,
+          743607,
+          728607,
+          728612,
+          713612,
+          713622,
+          698622,
+          698627,
+          683627,
+          683632,
+          668632,
+          668642,
+          653642,
+          653677,
+          698677,
+          698678
+        ],
+        "length_km": 413.241,
+        "cell_count": 201,
+        "full_cell_medium_check": true,
+        "actual_route_verified": false,
+        "id": "SEA-0020",
+        "from_hub": "N08-U01",
+        "to_hub": "N08-U02",
+        "from_country": "N08",
+        "to_country": "N08",
+        "demand_proxy": 19650018,
+        "freight_proxy": 99417799,
+        "port_access_paths": [
+          [
+            941589,
+            932589
+          ],
+          [
+            707678,
+            701678
+          ]
+        ],
+        "country_entry_permission_required": false,
+        "navigation_depth_port_verified": false
+      },
+      "actual_route_verified": false,
+      "actual_capacity": null
+    },
+    {
+      "country_id": "N08",
+      "id": "SEA-0021",
+      "from_hub": "N08-U01",
+      "to_hub": "N08-U03",
+      "network": "W85 preserved reference sea",
+      "status": "prior candidate not validated by new path",
+      "old_reference": {
+        "mode": "sea",
+        "path_turn_cells": [
+          929589,
+          923589,
+          923542,
+          998542,
+          998543,
+          1001543
+        ],
+        "length_km": 158.515,
+        "cell_count": 77,
+        "full_cell_medium_check": true,
+        "actual_route_verified": false,
+        "id": "SEA-0021",
+        "from_hub": "N08-U01",
+        "to_hub": "N08-U03",
+        "from_country": "N08",
+        "to_country": "N08",
+        "demand_proxy": 21712391,
+        "freight_proxy": 109852221,
+        "port_access_paths": [
+          [
+            941589,
+            932589
+          ],
+          [
+            1019543,
+            1004543
+          ]
+        ],
+        "country_entry_permission_required": false,
+        "navigation_depth_port_verified": false
+      },
+      "actual_route_verified": false,
+      "actual_capacity": null
+    },
+    {
+      "country_id": "N08",
+      "id": "SEA-0022",
+      "from_hub": "N08-U02",
+      "to_hub": "N20-U01",
+      "network": "W85 preserved reference sea",
+      "status": "prior candidate not validated by new path",
+      "old_reference": {
+        "mode": "sea",
+        "path_turn_cells": [
+          698678,
+          698677,
+          668677,
+          668687,
+          653687,
+          653692,
+          593692,
+          593707,
+          578707,
+          576454,
+          573454
+        ],
+        "length_km": 1462.632,
+        "cell_count": 820,
+        "full_cell_medium_check": true,
+        "actual_route_verified": false,
+        "id": "SEA-0022",
+        "from_hub": "N08-U02",
+        "to_hub": "N20-U01",
+        "from_country": "N08",
+        "to_country": "N20",
+        "demand_proxy": 8855541,
+        "freight_proxy": 46649399,
+        "port_access_paths": [
+          [
+            707678,
+            701678
+          ],
+          [
+            573460,
+            573455
+          ]
+        ],
+        "country_entry_permission_required": true,
+        "navigation_depth_port_verified": false
+      },
+      "actual_route_verified": false,
+      "actual_capacity": null
+    },
+    {
+      "country_id": "N08",
+      "id": "RAIL-0071",
+      "from_hub": "N08-U01",
+      "to_hub": "N08-U03",
+      "network": "W85 preserved reference rail",
+      "status": "prior candidate not validated by new path",
+      "old_reference": {
+        "id": "RAIL-0071",
+        "road_corridor_reference": "ROAD-0075",
+        "from_hub": "N08-U01",
+        "to_hub": "N08-U03",
+        "length_km": 160.683,
+        "max_coarse_edge_grade_pct": 0.251,
+        "demand_proxy": 21712391,
+        "freight_proxy": 109852221,
+        "actual_rail_grade_curve_stations_verified": false
+      },
+      "actual_route_verified": false,
+      "actual_capacity": null
+    },
+    {
+      "country_id": "N08",
+      "id": "AIR-0002",
+      "from_hub": "N01-U03",
+      "to_hub": "N08-U01",
+      "network": "W85 preserved reference air",
+      "status": "prior candidate not validated by new path",
+      "old_reference": {
+        "id": "AIR-0002",
+        "from_hub": "N01-U03",
+        "to_hub": "N08-U01",
+        "from_airport_cell": 584660,
+        "to_airport_cell": 941589,
+        "great_circle_km": 299.685,
+        "actual_air_service_or_runway_verified": false,
+        "airspace_permission_verified": false
+      },
+      "actual_route_verified": false,
+      "actual_capacity": null
+    },
+    {
+      "country_id": "N08",
+      "id": "AIR-0017",
+      "from_hub": "N06-U03",
+      "to_hub": "N08-U01",
+      "network": "W85 preserved reference air",
+      "status": "prior candidate not validated by new path",
+      "old_reference": {
+        "id": "AIR-0017",
+        "from_hub": "N06-U03",
+        "to_hub": "N08-U01",
+        "from_airport_cell": 782532,
+        "to_airport_cell": 941589,
+        "great_circle_km": 162.369,
+        "actual_air_service_or_runway_verified": false,
+        "airspace_permission_verified": false
+      },
+      "actual_route_verified": false,
+      "actual_capacity": null
+    },
+    {
+      "country_id": "N08",
+      "id": "AIR-0019",
+      "from_hub": "N07-U03",
+      "to_hub": "N08-U01",
+      "network": "W85 preserved reference air",
+      "status": "prior candidate not validated by new path",
+      "old_reference": {
+        "id": "AIR-0019",
+        "from_hub": "N07-U03",
+        "to_hub": "N08-U01",
+        "from_airport_cell": 875520,
+        "to_airport_cell": 941589,
+        "great_circle_km": 151.919,
+        "actual_air_service_or_runway_verified": false,
+        "airspace_permission_verified": false
+      },
+      "actual_route_verified": false,
+      "actual_capacity": null
+    },
+    {
+      "country_id": "N08",
+      "from_hub": "N08-W105-P01",
+      "to_hub": "N08-U03",
+      "network": "conditional ferry interface design (not catchment connection)",
+      "status": "sampled sea-only route between adjacent water cells, candidate land connectors; sea depth/port/berth/permit/operation UNKNOWN",
+      "from_port_native_land_cell": 1043559,
+      "to_port_native_land_cell": 1040552,
+      "ocean_path_native_cells": [
+        1043558,
+        1043557,
+        1043556,
+        1043555,
+        1043554,
+        1040554,
+        1040553
+      ],
+      "sea_grid_path_km": 13.019216727633278,
+      "from_land_connector": {
+        "physical_grid_path_km": 1.1048015874999528,
+        "weighted_cost_proxy": 1.1381349208332863,
+        "max_sample_edge_grade_pct": 0.18102798028429565,
+        "native_cell_ids": [
+          1043560,
+          1043559
+        ],
+        "sample_yx_global": [
+          [
+            695,
+            5120
+          ],
+          [
+            695,
+            5119
+          ]
+        ],
+        "sample_subdivision": 2
+      },
+      "to_land_connector": {
+        "physical_grid_path_km": 39.569340084386916,
+        "weighted_cost_proxy": 53.619340084386906,
+        "max_sample_edge_grade_pct": 5.578340464226096,
+        "native_cell_ids": [
+          1019543,
+          1016543,
+          1016543,
+          1013543,
+          1013543,
+          1013544,
+          1013544,
+          1013545,
+          1013545,
+          1013546,
+          1013546,
+          1013547,
+          1013547,
+          1013548,
+          1016548,
+          1016548,
+          1016548,
+          1016549,
+          1016549,
+          1016550,
+          1016550,
+          1016551,
+          1019551,
+          1019551,
+          1019551,
+          1022551,
+          1022552,
+          1022552,
+          1025552,
+          1025552,
+          1028552,
+          1028552,
+          1031552,
+          1031552,
+          1034552,
+          1034552,
+          1037552,
+          1037552,
+          1040552
+        ],
+        "sample_yx_global": [
+          [
+            678,
+            5086
+          ],
+          [
+            677,
+            5086
+          ],
+          [
+            676,
+            5086
+          ],
+          [
+            675,
+            5086
+          ],
+          [
+            675,
+            5087
+          ],
+          [
+            675,
+            5088
+          ],
+          [
+            675,
+            5089
+          ],
+          [
+            675,
+            5090
+          ],
+          [
+            675,
+            5091
+          ],
+          [
+            675,
+            5092
+          ],
+          [
+            675,
+            5093
+          ],
+          [
+            675,
+            5094
+          ],
+          [
+            675,
+            5095
+          ],
+          [
+            675,
+            5096
+          ],
+          [
+            676,
+            5096
+          ],
+          [
+            677,
+            5096
+          ],
+          [
+            677,
+            5097
+          ],
+          [
+            677,
+            5098
+          ],
+          [
+            677,
+            5099
+          ],
+          [
+            677,
+            5100
+          ],
+          [
+            677,
+            5101
+          ],
+          [
+            677,
+            5102
+          ],
+          [
+            678,
+            5102
+          ],
+          [
+            679,
+            5102
+          ],
+          [
+            679,
+            5103
+          ],
+          [
+            680,
+            5103
+          ],
+          [
+            680,
+            5104
+          ],
+          [
+            681,
+            5104
+          ],
+          [
+            682,
+            5104
+          ],
+          [
+            683,
+            5104
+          ],
+          [
+            684,
+            5104
+          ],
+          [
+            685,
+            5104
+          ],
+          [
+            686,
+            5104
+          ],
+          [
+            687,
+            5104
+          ],
+          [
+            688,
+            5104
+          ],
+          [
+            689,
+            5104
+          ],
+          [
+            690,
+            5104
+          ],
+          [
+            691,
+            5104
+          ],
+          [
+            692,
+            5104
+          ]
+        ],
+        "sample_subdivision": 2
+      },
+      "actual_route_verified": false,
+      "actual_capacity": null,
+      "actual_port_exists": false,
+      "actual_service": null,
+      "used_in_catchment": false
+    },
+    {
+      "country_id": "N10",
+      "from_hub": "N10-U01",
+      "to_hub": "N10-W105-P01",
+      "network": "land-only same territory grade6 diagnostic",
+      "actual_route_verified": false,
+      "actual_capacity": null,
+      "actual_service": null,
+      "status": "conditional_grid_path",
+      "physical_grid_path_km": 212.97279227101208,
+      "weighted_cost_proxy": 234.80612560434537,
+      "max_sample_edge_grade_pct": 1.1852624202885256,
+      "native_cell_ids": [
+        412560,
+        412561,
+        412562,
+        412563,
+        412564,
+        415564,
+        415565,
+        418565,
+        418566,
+        421566,
+        421567,
+        424567,
+        424568,
+        424569,
+        427569,
+        430569,
+        433569,
+        436569,
+        439569,
+        442569,
+        445569,
+        448569,
+        451569,
+        454569,
+        457569,
+        460569,
+        463569,
+        466569,
+        469569,
+        472569,
+        475569,
+        478569,
+        481569,
+        484569,
+        487569,
+        487568,
+        487567,
+        490567,
+        493567,
+        493566,
+        496566,
+        499566,
+        502566,
+        505566,
+        508566,
+        508565,
+        508564,
+        508563,
+        511563,
+        514563,
+        517563,
+        517562,
+        520562,
+        523562,
+        526562,
+        529562,
+        532562,
+        535562,
+        538562,
+        541562,
+        544562,
+        547562,
+        550562,
+        553562,
+        556562,
+        559562,
+        562562,
+        565562,
+        568562,
+        571562,
+        574562,
+        577562,
+        580562,
+        583562,
+        586562,
+        589562,
+        589561,
+        592561,
+        592560,
+        595560,
+        595559,
+        598559,
+        598558,
+        598557,
+        601557,
+        604557,
+        607557,
+        610557,
+        613557,
+        616557
+      ],
+      "sample_yx_global": [
+        [
+          137,
+          1560
+        ],
+        [
+          137,
+          1561
+        ],
+        [
+          137,
+          1562
+        ],
+        [
+          137,
+          1563
+        ],
+        [
+          137,
+          1564
+        ],
+        [
+          138,
+          1564
+        ],
+        [
+          138,
+          1565
+        ],
+        [
+          139,
+          1565
+        ],
+        [
+          139,
+          1566
+        ],
+        [
+          140,
+          1566
+        ],
+        [
+          140,
+          1567
+        ],
+        [
+          141,
+          1567
+        ],
+        [
+          141,
+          1568
+        ],
+        [
+          141,
+          1569
+        ],
+        [
+          142,
+          1569
+        ],
+        [
+          143,
+          1569
+        ],
+        [
+          144,
+          1569
+        ],
+        [
+          145,
+          1569
+        ],
+        [
+          146,
+          1569
+        ],
+        [
+          147,
+          1569
+        ],
+        [
+          148,
+          1569
+        ],
+        [
+          149,
+          1569
+        ],
+        [
+          150,
+          1569
+        ],
+        [
+          151,
+          1569
+        ],
+        [
+          152,
+          1569
+        ],
+        [
+          153,
+          1569
+        ],
+        [
+          154,
+          1569
+        ],
+        [
+          155,
+          1569
+        ],
+        [
+          156,
+          1569
+        ],
+        [
+          157,
+          1569
+        ],
+        [
+          158,
+          1569
+        ],
+        [
+          159,
+          1569
+        ],
+        [
+          160,
+          1569
+        ],
+        [
+          161,
+          1569
+        ],
+        [
+          162,
+          1569
+        ],
+        [
+          162,
+          1568
+        ],
+        [
+          162,
+          1567
+        ],
+        [
+          163,
+          1567
+        ],
+        [
+          164,
+          1567
+        ],
+        [
+          164,
+          1566
+        ],
+        [
+          165,
+          1566
+        ],
+        [
+          166,
+          1566
+        ],
+        [
+          167,
+          1566
+        ],
+        [
+          168,
+          1566
+        ],
+        [
+          169,
+          1566
+        ],
+        [
+          169,
+          1565
+        ],
+        [
+          169,
+          1564
+        ],
+        [
+          169,
+          1563
+        ],
+        [
+          170,
+          1563
+        ],
+        [
+          171,
+          1563
+        ],
+        [
+          172,
+          1563
+        ],
+        [
+          172,
+          1562
+        ],
+        [
+          173,
+          1562
+        ],
+        [
+          174,
+          1562
+        ],
+        [
+          175,
+          1562
+        ],
+        [
+          176,
+          1562
+        ],
+        [
+          177,
+          1562
+        ],
+        [
+          178,
+          1562
+        ],
+        [
+          179,
+          1562
+        ],
+        [
+          180,
+          1562
+        ],
+        [
+          181,
+          1562
+        ],
+        [
+          182,
+          1562
+        ],
+        [
+          183,
+          1562
+        ],
+        [
+          184,
+          1562
+        ],
+        [
+          185,
+          1562
+        ],
+        [
+          186,
+          1562
+        ],
+        [
+          187,
+          1562
+        ],
+        [
+          188,
+          1562
+        ],
+        [
+          189,
+          1562
+        ],
+        [
+          190,
+          1562
+        ],
+        [
+          191,
+          1562
+        ],
+        [
+          192,
+          1562
+        ],
+        [
+          193,
+          1562
+        ],
+        [
+          194,
+          1562
+        ],
+        [
+          195,
+          1562
+        ],
+        [
+          196,
+          1562
+        ],
+        [
+          196,
+          1561
+        ],
+        [
+          197,
+          1561
+        ],
+        [
+          197,
+          1560
+        ],
+        [
+          198,
+          1560
+        ],
+        [
+          198,
+          1559
+        ],
+        [
+          199,
+          1559
+        ],
+        [
+          199,
+          1558
+        ],
+        [
+          199,
+          1557
+        ],
+        [
+          200,
+          1557
+        ],
+        [
+          201,
+          1557
+        ],
+        [
+          202,
+          1557
+        ],
+        [
+          203,
+          1557
+        ],
+        [
+          204,
+          1557
+        ],
+        [
+          205,
+          1557
+        ]
+      ],
+      "sample_subdivision": 1
+    },
+    {
+      "country_id": "N10",
+      "from_hub": "N10-U01",
+      "to_hub": "N10-W105-P02",
+      "network": "land-only same territory grade6 diagnostic",
+      "actual_route_verified": false,
+      "actual_capacity": null,
+      "actual_service": null,
+      "status": "conditional_grid_path",
+      "physical_grid_path_km": 153.3204336619179,
+      "weighted_cost_proxy": 159.98710032858455,
+      "max_sample_edge_grade_pct": 0.8963141603595979,
+      "native_cell_ids": [
+        412560,
+        412561,
+        412562,
+        412563,
+        412564,
+        415564,
+        415565,
+        418565,
+        418566,
+        421566,
+        421567,
+        424567,
+        424568,
+        424569,
+        427569,
+        427570,
+        430570,
+        430571,
+        433571,
+        433572,
+        436572,
+        436573,
+        436574,
+        439574,
+        439575,
+        439576,
+        439577,
+        439578,
+        439579,
+        439580,
+        439581,
+        439582,
+        439583,
+        439584,
+        439585,
+        439586,
+        439587,
+        439588,
+        439589,
+        439590,
+        439591,
+        439592,
+        439593,
+        439594,
+        439595,
+        439596,
+        439597,
+        439598,
+        439599,
+        439600,
+        439601,
+        439602,
+        439603,
+        439604,
+        439605,
+        439606,
+        442606,
+        442607,
+        442608,
+        445608,
+        445609,
+        448609,
+        451609,
+        454609,
+        457609,
+        460609,
+        463609,
+        466609,
+        469609,
+        472609,
+        475609,
+        478609,
+        481609,
+        484609,
+        487609,
+        490609,
+        493609,
+        496609
+      ],
+      "sample_yx_global": [
+        [
+          137,
+          1560
+        ],
+        [
+          137,
+          1561
+        ],
+        [
+          137,
+          1562
+        ],
+        [
+          137,
+          1563
+        ],
+        [
+          137,
+          1564
+        ],
+        [
+          138,
+          1564
+        ],
+        [
+          138,
+          1565
+        ],
+        [
+          139,
+          1565
+        ],
+        [
+          139,
+          1566
+        ],
+        [
+          140,
+          1566
+        ],
+        [
+          140,
+          1567
+        ],
+        [
+          141,
+          1567
+        ],
+        [
+          141,
+          1568
+        ],
+        [
+          141,
+          1569
+        ],
+        [
+          142,
+          1569
+        ],
+        [
+          142,
+          1570
+        ],
+        [
+          143,
+          1570
+        ],
+        [
+          143,
+          1571
+        ],
+        [
+          144,
+          1571
+        ],
+        [
+          144,
+          1572
+        ],
+        [
+          145,
+          1572
+        ],
+        [
+          145,
+          1573
+        ],
+        [
+          145,
+          1574
+        ],
+        [
+          146,
+          1574
+        ],
+        [
+          146,
+          1575
+        ],
+        [
+          146,
+          1576
+        ],
+        [
+          146,
+          1577
+        ],
+        [
+          146,
+          1578
+        ],
+        [
+          146,
+          1579
+        ],
+        [
+          146,
+          1580
+        ],
+        [
+          146,
+          1581
+        ],
+        [
+          146,
+          1582
+        ],
+        [
+          146,
+          1583
+        ],
+        [
+          146,
+          1584
+        ],
+        [
+          146,
+          1585
+        ],
+        [
+          146,
+          1586
+        ],
+        [
+          146,
+          1587
+        ],
+        [
+          146,
+          1588
+        ],
+        [
+          146,
+          1589
+        ],
+        [
+          146,
+          1590
+        ],
+        [
+          146,
+          1591
+        ],
+        [
+          146,
+          1592
+        ],
+        [
+          146,
+          1593
+        ],
+        [
+          146,
+          1594
+        ],
+        [
+          146,
+          1595
+        ],
+        [
+          146,
+          1596
+        ],
+        [
+          146,
+          1597
+        ],
+        [
+          146,
+          1598
+        ],
+        [
+          146,
+          1599
+        ],
+        [
+          146,
+          1600
+        ],
+        [
+          146,
+          1601
+        ],
+        [
+          146,
+          1602
+        ],
+        [
+          146,
+          1603
+        ],
+        [
+          146,
+          1604
+        ],
+        [
+          146,
+          1605
+        ],
+        [
+          146,
+          1606
+        ],
+        [
+          147,
+          1606
+        ],
+        [
+          147,
+          1607
+        ],
+        [
+          147,
+          1608
+        ],
+        [
+          148,
+          1608
+        ],
+        [
+          148,
+          1609
+        ],
+        [
+          149,
+          1609
+        ],
+        [
+          150,
+          1609
+        ],
+        [
+          151,
+          1609
+        ],
+        [
+          152,
+          1609
+        ],
+        [
+          153,
+          1609
+        ],
+        [
+          154,
+          1609
+        ],
+        [
+          155,
+          1609
+        ],
+        [
+          156,
+          1609
+        ],
+        [
+          157,
+          1609
+        ],
+        [
+          158,
+          1609
+        ],
+        [
+          159,
+          1609
+        ],
+        [
+          160,
+          1609
+        ],
+        [
+          161,
+          1609
+        ],
+        [
+          162,
+          1609
+        ],
+        [
+          163,
+          1609
+        ],
+        [
+          164,
+          1609
+        ],
+        [
+          165,
+          1609
+        ]
+      ],
+      "sample_subdivision": 1
+    },
+    {
+      "country_id": "N10",
+      "from_hub": "N10-W105-P01",
+      "to_hub": "N10-W105-P02",
+      "network": "land-only same territory grade6 diagnostic",
+      "actual_route_verified": false,
+      "actual_capacity": null,
+      "actual_service": null,
+      "status": "conditional_grid_path",
+      "physical_grid_path_km": 187.44271462465662,
+      "weighted_cost_proxy": 202.60938129132336,
+      "max_sample_edge_grade_pct": 1.1852624202885256,
+      "native_cell_ids": [
+        616557,
+        613557,
+        610557,
+        607557,
+        604557,
+        601557,
+        598557,
+        598558,
+        598559,
+        595559,
+        595560,
+        592560,
+        592561,
+        589561,
+        589562,
+        586562,
+        583562,
+        580562,
+        577562,
+        574562,
+        571562,
+        568562,
+        565562,
+        562562,
+        559562,
+        556562,
+        553562,
+        550562,
+        547562,
+        544562,
+        541562,
+        538562,
+        535562,
+        532562,
+        529562,
+        526562,
+        523562,
+        520562,
+        517562,
+        517563,
+        514563,
+        511563,
+        508563,
+        508564,
+        508565,
+        508566,
+        505566,
+        502566,
+        499566,
+        496566,
+        496567,
+        496568,
+        496569,
+        496570,
+        496571,
+        496572,
+        496573,
+        496574,
+        496575,
+        496576,
+        496577,
+        496578,
+        496579,
+        496580,
+        496581,
+        496582,
+        496583,
+        496584,
+        496585,
+        496586,
+        496587,
+        496588,
+        496589,
+        496590,
+        496591,
+        496592,
+        496593,
+        496594,
+        496595,
+        496596,
+        496597,
+        496598,
+        496599,
+        496600,
+        496601,
+        496602,
+        496603,
+        496604,
+        496605,
+        496606,
+        496607,
+        496608,
+        496609
+      ],
+      "sample_yx_global": [
+        [
+          205,
+          1557
+        ],
+        [
+          204,
+          1557
+        ],
+        [
+          203,
+          1557
+        ],
+        [
+          202,
+          1557
+        ],
+        [
+          201,
+          1557
+        ],
+        [
+          200,
+          1557
+        ],
+        [
+          199,
+          1557
+        ],
+        [
+          199,
+          1558
+        ],
+        [
+          199,
+          1559
+        ],
+        [
+          198,
+          1559
+        ],
+        [
+          198,
+          1560
+        ],
+        [
+          197,
+          1560
+        ],
+        [
+          197,
+          1561
+        ],
+        [
+          196,
+          1561
+        ],
+        [
+          196,
+          1562
+        ],
+        [
+          195,
+          1562
+        ],
+        [
+          194,
+          1562
+        ],
+        [
+          193,
+          1562
+        ],
+        [
+          192,
+          1562
+        ],
+        [
+          191,
+          1562
+        ],
+        [
+          190,
+          1562
+        ],
+        [
+          189,
+          1562
+        ],
+        [
+          188,
+          1562
+        ],
+        [
+          187,
+          1562
+        ],
+        [
+          186,
+          1562
+        ],
+        [
+          185,
+          1562
+        ],
+        [
+          184,
+          1562
+        ],
+        [
+          183,
+          1562
+        ],
+        [
+          182,
+          1562
+        ],
+        [
+          181,
+          1562
+        ],
+        [
+          180,
+          1562
+        ],
+        [
+          179,
+          1562
+        ],
+        [
+          178,
+          1562
+        ],
+        [
+          177,
+          1562
+        ],
+        [
+          176,
+          1562
+        ],
+        [
+          175,
+          1562
+        ],
+        [
+          174,
+          1562
+        ],
+        [
+          173,
+          1562
+        ],
+        [
+          172,
+          1562
+        ],
+        [
+          172,
+          1563
+        ],
+        [
+          171,
+          1563
+        ],
+        [
+          170,
+          1563
+        ],
+        [
+          169,
+          1563
+        ],
+        [
+          169,
+          1564
+        ],
+        [
+          169,
+          1565
+        ],
+        [
+          169,
+          1566
+        ],
+        [
+          168,
+          1566
+        ],
+        [
+          167,
+          1566
+        ],
+        [
+          166,
+          1566
+        ],
+        [
+          165,
+          1566
+        ],
+        [
+          165,
+          1567
+        ],
+        [
+          165,
+          1568
+        ],
+        [
+          165,
+          1569
+        ],
+        [
+          165,
+          1570
+        ],
+        [
+          165,
+          1571
+        ],
+        [
+          165,
+          1572
+        ],
+        [
+          165,
+          1573
+        ],
+        [
+          165,
+          1574
+        ],
+        [
+          165,
+          1575
+        ],
+        [
+          165,
+          1576
+        ],
+        [
+          165,
+          1577
+        ],
+        [
+          165,
+          1578
+        ],
+        [
+          165,
+          1579
+        ],
+        [
+          165,
+          1580
+        ],
+        [
+          165,
+          1581
+        ],
+        [
+          165,
+          1582
+        ],
+        [
+          165,
+          1583
+        ],
+        [
+          165,
+          1584
+        ],
+        [
+          165,
+          1585
+        ],
+        [
+          165,
+          1586
+        ],
+        [
+          165,
+          1587
+        ],
+        [
+          165,
+          1588
+        ],
+        [
+          165,
+          1589
+        ],
+        [
+          165,
+          1590
+        ],
+        [
+          165,
+          1591
+        ],
+        [
+          165,
+          1592
+        ],
+        [
+          165,
+          1593
+        ],
+        [
+          165,
+          1594
+        ],
+        [
+          165,
+          1595
+        ],
+        [
+          165,
+          1596
+        ],
+        [
+          165,
+          1597
+        ],
+        [
+          165,
+          1598
+        ],
+        [
+          165,
+          1599
+        ],
+        [
+          165,
+          1600
+        ],
+        [
+          165,
+          1601
+        ],
+        [
+          165,
+          1602
+        ],
+        [
+          165,
+          1603
+        ],
+        [
+          165,
+          1604
+        ],
+        [
+          165,
+          1605
+        ],
+        [
+          165,
+          1606
+        ],
+        [
+          165,
+          1607
+        ],
+        [
+          165,
+          1608
+        ],
+        [
+          165,
+          1609
+        ]
+      ],
+      "sample_subdivision": 1
+    },
+    {
+      "country_id": "N10",
+      "id": "ROAD-0083",
+      "from_hub": "N10-U01",
+      "to_hub": "N12-U01",
+      "network": "W85 preserved reference road",
+      "status": "prior candidate not validated by new path",
+      "old_reference": {
+        "mode": "road",
+        "path_turn_cells": [
+          412560,
+          412562,
+          397562,
+          397547,
+          397549
+        ],
+        "length_km": 42.842,
+        "cell_count": 25,
+        "full_cell_medium_check": true,
+        "actual_route_verified": false,
+        "max_coarse_edge_grade_pct": 0.404,
+        "water_overlay_cells": 0,
+        "crossed_territories": [
+          "N10",
+          "N12"
+        ],
+        "border_transitions": 1,
+        "id": "ROAD-0083",
+        "from_hub": "N10-U01",
+        "to_hub": "N12-U01",
+        "from_country": "N10",
+        "to_country": "N12",
+        "demand_proxy": 3166629,
+        "freight_proxy": 17795190,
+        "country_entry_permission_required": true
+      },
+      "actual_route_verified": false,
+      "actual_capacity": null
+    },
+    {
+      "country_id": "N10",
+      "id": "ROAD-0084",
+      "from_hub": "N10-U01",
+      "to_hub": "P084-U01",
+      "network": "W85 preserved reference road",
+      "status": "prior candidate not validated by new path",
+      "old_reference": {
+        "mode": "road",
+        "path_turn_cells": [
+          412560,
+          412627,
+          415627
+        ],
+        "length_km": 104.111,
+        "cell_count": 69,
+        "full_cell_medium_check": true,
+        "actual_route_verified": false,
+        "max_coarse_edge_grade_pct": 0.397,
+        "water_overlay_cells": 0,
+        "crossed_territories": [
+          "N10",
+          "P110",
+          "P084"
+        ],
+        "border_transitions": 2,
+        "id": "ROAD-0084",
+        "from_hub": "N10-U01",
+        "to_hub": "P084-U01",
+        "from_country": "N10",
+        "to_country": "P084",
+        "demand_proxy": 2462961,
+        "freight_proxy": 14422422,
+        "country_entry_permission_required": true
+      },
+      "actual_route_verified": false,
+      "actual_capacity": null
+    },
+    {
+      "country_id": "N10",
+      "id": "ROAD-0085",
+      "from_hub": "N10-U01",
+      "to_hub": "P102-U01",
+      "network": "W85 preserved reference road",
+      "status": "prior candidate not validated by new path",
+      "old_reference": {
+        "mode": "road",
+        "path_turn_cells": [
+          412560,
+          412562,
+          412547,
+          427547,
+          427548,
+          421548
+        ],
+        "length_km": 47.246,
+        "cell_count": 26,
+        "full_cell_medium_check": true,
+        "actual_route_verified": false,
+        "max_coarse_edge_grade_pct": 0.521,
+        "water_overlay_cells": 0,
+        "crossed_territories": [
+          "N10",
+          "P102"
+        ],
+        "border_transitions": 1,
+        "id": "ROAD-0085",
+        "from_hub": "N10-U01",
+        "to_hub": "P102-U01",
+        "from_country": "N10",
+        "to_country": "P102",
+        "demand_proxy": 1739911,
+        "freight_proxy": 10014690,
+        "country_entry_permission_required": true
+      },
+      "actual_route_verified": false,
+      "actual_capacity": null
+    },
+    {
+      "country_id": "N10",
+      "id": "ROAD-0086",
+      "from_hub": "N10-U01",
+      "to_hub": "P110-U01",
+      "network": "W85 preserved reference road",
+      "status": "prior candidate not validated by new path",
+      "old_reference": {
+        "mode": "road",
+        "path_turn_cells": [
+          412560,
+          412567,
+          406567
+        ],
+        "length_km": 16.371,
+        "cell_count": 10,
+        "full_cell_medium_check": true,
+        "actual_route_verified": false,
+        "max_coarse_edge_grade_pct": 0.397,
+        "water_overlay_cells": 0,
+        "crossed_territories": [
+          "N10",
+          "P110"
+        ],
+        "border_transitions": 1,
+        "id": "ROAD-0086",
+        "from_hub": "N10-U01",
+        "to_hub": "P110-U01",
+        "from_country": "N10",
+        "to_country": "P110",
+        "demand_proxy": 1882615,
+        "freight_proxy": 10693956,
+        "country_entry_permission_required": true
+      },
+      "actual_route_verified": false,
+      "actual_capacity": null
+    },
+    {
+      "country_id": "N10",
+      "id": "AIR-0026",
+      "from_hub": "N10-U01",
+      "to_hub": "N12-U01",
+      "network": "W85 preserved reference air",
+      "status": "prior candidate not validated by new path",
+      "old_reference": {
+        "id": "AIR-0026",
+        "from_hub": "N10-U01",
+        "to_hub": "N12-U01",
+        "from_airport_cell": 412560,
+        "to_airport_cell": 397549,
+        "great_circle_km": 21.992,
+        "actual_air_service_or_runway_verified": false,
+        "airspace_permission_verified": false
+      },
+      "actual_route_verified": false,
+      "actual_capacity": null
+    },
+    {
+      "country_id": "N10",
+      "id": "AIR-0027",
+      "from_hub": "N10-U01",
+      "to_hub": "P084-U01",
+      "network": "W85 preserved reference air",
+      "status": "prior candidate not validated by new path",
+      "old_reference": {
+        "id": "AIR-0027",
+        "from_hub": "N10-U01",
+        "to_hub": "P084-U01",
+        "from_airport_cell": 412560,
+        "to_airport_cell": 415627,
+        "great_circle_km": 101.379,
+        "actual_air_service_or_runway_verified": false,
+        "airspace_permission_verified": false
+      },
+      "actual_route_verified": false,
+      "actual_capacity": null
+    },
+    {
+      "country_id": "N10",
+      "id": "AIR-0028",
+      "from_hub": "N10-U01",
+      "to_hub": "P102-U01",
+      "network": "W85 preserved reference air",
+      "status": "prior candidate not validated by new path",
+      "old_reference": {
+        "id": "AIR-0028",
+        "from_hub": "N10-U01",
+        "to_hub": "P102-U01",
+        "from_airport_cell": 412560,
+        "to_airport_cell": 421548,
+        "great_circle_km": 20.155,
+        "actual_air_service_or_runway_verified": false,
+        "airspace_permission_verified": false
+      },
+      "actual_route_verified": false,
+      "actual_capacity": null
+    },
+    {
+      "country_id": "N10",
+      "id": "AIR-0029",
+      "from_hub": "N10-U01",
+      "to_hub": "P110-U01",
+      "network": "W85 preserved reference air",
+      "status": "prior candidate not validated by new path",
+      "old_reference": {
+        "id": "AIR-0029",
+        "from_hub": "N10-U01",
+        "to_hub": "P110-U01",
+        "from_airport_cell": 412560,
+        "to_airport_cell": 406567,
+        "great_circle_km": 12.029,
+        "actual_air_service_or_runway_verified": false,
+        "airspace_permission_verified": false
+      },
+      "actual_route_verified": false,
+      "actual_capacity": null
+    }
+  ],
+  "formal_adoption": false,
+  "world_runtime_changed": false
+}
