@@ -1,0 +1,2482 @@
+{
+  "status": "30 country-name and regional prototypes, NOT country count or accepted borders, governments, populations, capitals or real cultures",
+  "source_commit": "e6a9abf917313af095d0b2de54364d4fcc8e46a7",
+  "source_hashes": {
+    "land": "0a97ea41af8c6038b32c3fb02f765067ef2dedc44391414a412dd4a7ddf97b02",
+    "mainland_reporting": "9170c8c00ab2acdeb95bad51f520603208a24d78f19bc5d0b7994919227b77de",
+    "civilization": "0c3024f24b5239a5c0a0015e819fad7216da1cc6a4abbdb5d6551d5a9d3d9f9b",
+    "history": "96e5da3981f04bd86eb678d6239dcbfb90d46f91a545555c770343b87967c654",
+    "calendar": "2bc263a55c8d976c06c2a0f0791d49361129de6f301542e2f896a5170d933d84"
+  },
+  "world_country_count_target": [
+    150,
+    200
+  ],
+  "major_powers": "multi-polar; exact influence, economy and population undecided",
+  "families": [
+    {
+      "id": "F01",
+      "name_ja": "ヴァル・スキェル系",
+      "language_ids": [
+        "L01",
+        "L11"
+      ],
+      "origin_context": "C1/C2北方（追加調査）",
+      "hypothesis": "北方の祖語から複数地域へ分岐する候補、古い移動史は未決",
+      "sound_grammar_design": "長短母音と複合語、語尾変化を比較",
+      "writing_design": "地域別の音素字、共通表記は近代に調整"
+    },
+    {
+      "id": "F02",
+      "name_ja": "オルザ系",
+      "language_ids": [
+        "L02"
+      ],
+      "origin_context": "CV01",
+      "hypothesis": "西部山麓の古い言語系譜候補",
+      "sound_grammar_design": "子音・母音の対照と語順の柔軟性",
+      "writing_design": "商業記録に使う文字体系を独自設計"
+    },
+    {
+      "id": "F03",
+      "name_ja": "セラ・ナーヴ系",
+      "language_ids": [
+        "L03",
+        "L04"
+      ],
+      "origin_context": "CV02,CV03",
+      "hypothesis": "都市成立以前の祖語から独立した流域語へ分岐する仮説",
+      "sound_grammar_design": "後置詞、動詞の語尾、地域別リズム",
+      "writing_design": "各流域の文字・標準表記は別々に発展"
+    },
+    {
+      "id": "F04",
+      "name_ja": "ルワ・サロ系",
+      "language_ids": [
+        "L05",
+        "L09"
+      ],
+      "origin_context": "CV04・群島（追加調査）",
+      "hypothesis": "沿岸の移動による遠い系譜の候補、現地の別系統言語を残す",
+      "sound_grammar_design": "開音節と語形成、海洋交易の借用語",
+      "writing_design": "音節/音素表記の複数系統を比較"
+    },
+    {
+      "id": "F05",
+      "name_ja": "シュン系",
+      "language_ids": [
+        "L06"
+      ],
+      "origin_context": "CV05",
+      "hypothesis": "東部流域の独立系譜候補",
+      "sound_grammar_design": "声調・語順・短い語根の組合せ",
+      "writing_design": "語素字を基軸とした地域ごとの表記"
+    },
+    {
+      "id": "F06",
+      "name_ja": "ヘイロク系",
+      "language_ids": [
+        "L07"
+      ],
+      "origin_context": "東方半島（追加調査）",
+      "hypothesis": "独立系譜、シュン・ミナとの借用は別",
+      "sound_grammar_design": "語尾・敬意表現・音節の対照",
+      "writing_design": "語の音を組み立てる独自表記"
+    },
+    {
+      "id": "F07",
+      "name_ja": "ミナ系",
+      "language_ids": [
+        "L08"
+      ],
+      "origin_context": "CV17",
+      "hypothesis": "東方島嶼の独立系譜候補",
+      "sound_grammar_design": "モーラに近いリズム・助詞・文末表現",
+      "writing_design": "音節字と語素字を併用する独自体系"
+    },
+    {
+      "id": "F08",
+      "name_ja": "エルヴ・ヴェル・ドレヴ系",
+      "language_ids": [
+        "L10",
+        "L12",
+        "L13",
+        "L17"
+      ],
+      "origin_context": "CV06,CV07・C2東部（追加調査）",
+      "hypothesis": "遠い共通祖語と内海交流から別々の枝へ、島嶼語は独立した方言史を持つ",
+      "sound_grammar_design": "屈折・複合語・語順の地域差",
+      "writing_design": "複数の音素文字と地方変種"
+    },
+    {
+      "id": "F09",
+      "name_ja": "アデル系",
+      "language_ids": [
+        "L14"
+      ],
+      "origin_context": "CV08",
+      "hypothesis": "北方へ流れる河川域の独自系譜候補",
+      "sound_grammar_design": "語根と派生形、長短母音の対照",
+      "writing_design": "河川都市の記録文字から派生"
+    },
+    {
+      "id": "F10",
+      "name_ja": "ヤンバ・ムヴァ系",
+      "language_ids": [
+        "L15",
+        "L18"
+      ],
+      "origin_context": "CV10・中央森林（追加調査）",
+      "hypothesis": "古い地域移動と分岐の仮説、森林の別系統言語も維持",
+      "sound_grammar_design": "名詞分類・声調・韻律の地域差",
+      "writing_design": "口承・複数の記録方式から標準化"
+    },
+    {
+      "id": "F11",
+      "name_ja": "セクォ・トゥレン系",
+      "language_ids": [
+        "L16",
+        "L19"
+      ],
+      "origin_context": "CV09・南部高地（追加調査）",
+      "hypothesis": "高地と南部への古い移動・分岐の候補",
+      "sound_grammar_design": "接辞・一致・音節の変化",
+      "writing_design": "地域の口承、音素字を併用"
+    },
+    {
+      "id": "F12",
+      "name_ja": "ノルヴ系",
+      "language_ids": [
+        "L20"
+      ],
+      "origin_context": "C4北部（追加調査）",
+      "hypothesis": "独立系譜と複数の北方地方語",
+      "sound_grammar_design": "接辞による長い語形成を比較",
+      "writing_design": "地域ごとの表記、記録と口承の併存"
+    },
+    {
+      "id": "F13",
+      "name_ja": "アーヴェ・エストレ系",
+      "language_ids": [
+        "L21",
+        "L22"
+      ],
+      "origin_context": "CV11,CV12",
+      "hypothesis": "古い地域言語から枝分かれした仮説、後の移住者言語を別系譜で保持",
+      "sound_grammar_design": "複合語・語順・多様な発音変化",
+      "writing_design": "地域表記と近代の共通公用表記"
+    },
+    {
+      "id": "F14",
+      "name_ja": "レナ系",
+      "language_ids": [
+        "L23"
+      ],
+      "origin_context": "C4南部高地（追加調査）",
+      "hypothesis": "独立した現地系譜候補、アーヴェ系やイラム系との接触を区別",
+      "sound_grammar_design": "助詞・語尾・音節の対照",
+      "writing_design": "地域固有の記録方式と音素表記"
+    },
+    {
+      "id": "F15",
+      "name_ja": "イラム・ソラヴ系",
+      "language_ids": [
+        "L25",
+        "L27"
+      ],
+      "origin_context": "CV13・東部高原（追加調査）",
+      "hypothesis": "複数の河川・高原地域の分岐仮説、別系統の現地語も存続",
+      "sound_grammar_design": "鼻音母音・語順・接辞の地域差",
+      "writing_design": "口承・地域の記録・近代標準化"
+    },
+    {
+      "id": "F16",
+      "name_ja": "ケルナ系",
+      "language_ids": [
+        "L26"
+      ],
+      "origin_context": "C5西側高地（追加調査）",
+      "hypothesis": "独立した高地の言語系譜候補",
+      "sound_grammar_design": "助詞・後置詞・語尾の連結",
+      "writing_design": "独自の記録方式と地域ごとの表記"
+    },
+    {
+      "id": "F17",
+      "name_ja": "ベレス系",
+      "language_ids": [
+        "L28"
+      ],
+      "origin_context": "CV14",
+      "hypothesis": "南部流域・草原の独自系譜候補",
+      "sound_grammar_design": "語尾・複合語・韻律の地方差",
+      "writing_design": "地方の伝承と音素表記"
+    },
+    {
+      "id": "F18",
+      "name_ja": "オルメ・タリワ系",
+      "language_ids": [
+        "L29",
+        "L24"
+      ],
+      "origin_context": "CV15,CV16",
+      "hypothesis": "大陸内の古い系譜と地域間の多様な分岐候補",
+      "sound_grammar_design": "母音調和・接辞・語順の差を比較",
+      "writing_design": "口承と複数地域の記録表記"
+    },
+    {
+      "id": "F19",
+      "name_ja": "キアレ系",
+      "language_ids": [
+        "L30"
+      ],
+      "origin_context": "C6南東島嶼（追加調査）",
+      "hypothesis": "独立系譜候補、オルメ/タリワとの接触語を区別",
+      "sound_grammar_design": "開音節・母音長・重複語形成",
+      "writing_design": "独自音節表記と近現代の記録文字"
+    }
+  ],
+  "countries": [
+    {
+      "id": "N01",
+      "region": "C1",
+      "name_ja": "ヴァルスェン",
+      "name_en": "Valswen",
+      "motif": "北ユーラシア・内陸森林と草原",
+      "anchor_requested": [
+        72.0,
+        62.0
+      ],
+      "anchor_lon_lat": [
+        71.94,
+        62.04711341086486
+      ],
+      "anchor_distance_km": 1.197,
+      "cell_id": 263099,
+      "mainland_reporting": 1,
+      "component_cells": 511561,
+      "source_height_m": 402,
+      "primary_language_candidate_id": "L01",
+      "primary_language_candidate": "ヴァルス語",
+      "family_candidate_id": "F01",
+      "other_language_contact_candidates": [
+        "L02",
+        "L11"
+      ],
+      "history_links": [
+        {
+          "region_id": "CV01",
+          "relation": "context",
+          "event_ids": [
+            "CV01-E1",
+            "CV01-E2",
+            "CV01-E3",
+            "CV01-E4"
+          ],
+          "calendar_year_candidates": [
+            {
+              "era": "PRE",
+              "year": 5600
+            },
+            {
+              "era": "PRE",
+              "year": 4900
+            },
+            {
+              "era": "PRE",
+              "year": 2550
+            },
+            {
+              "era": "RE",
+              "year": 1961
+            }
+          ]
+        },
+        {
+          "region_id": "CV05",
+          "relation": "context",
+          "event_ids": [
+            "CV05-E1",
+            "CV05-E2",
+            "CV05-E3",
+            "CV05-E4"
+          ],
+          "calendar_year_candidates": [
+            {
+              "era": "PRE",
+              "year": 5200
+            },
+            {
+              "era": "PRE",
+              "year": 3900
+            },
+            {
+              "era": "PRE",
+              "year": 2000
+            },
+            {
+              "era": "RE",
+              "year": 1991
+            }
+          ]
+        }
+      ],
+      "local_predecessors_to_design": true,
+      "political_direction": "広域の地域連邦",
+      "economic_direction": "長距離鉄道・木材・電力・素材産業",
+      "cultural_direction": "森林生活・草原の季節移動史・多言語自治",
+      "country_status": "prototype; territory, capital, population, legal status and history not adopted"
+    },
+    {
+      "id": "N02",
+      "region": "C1",
+      "name_ja": "オルザーン",
+      "name_en": "Orzaan",
+      "motif": "西アジア・中央アジアの山麓と高原",
+      "anchor_requested": [
+        56.0,
+        32.0
+      ],
+      "anchor_lon_lat": [
+        55.97999999999999,
+        32.00545482776425
+      ],
+      "anchor_distance_km": 0.389,
+      "cell_id": 1057966,
+      "mainland_reporting": 1,
+      "component_cells": 511561,
+      "source_height_m": 341,
+      "primary_language_candidate_id": "L02",
+      "primary_language_candidate": "オルザ語",
+      "family_candidate_id": "F02",
+      "other_language_contact_candidates": [
+        "L03",
+        "L11"
+      ],
+      "history_links": [
+        {
+          "region_id": "CV01",
+          "relation": "direct",
+          "event_ids": [
+            "CV01-E1",
+            "CV01-E2",
+            "CV01-E3",
+            "CV01-E4"
+          ],
+          "calendar_year_candidates": [
+            {
+              "era": "PRE",
+              "year": 5600
+            },
+            {
+              "era": "PRE",
+              "year": 4900
+            },
+            {
+              "era": "PRE",
+              "year": 2550
+            },
+            {
+              "era": "RE",
+              "year": 1961
+            }
+          ]
+        }
+      ],
+      "local_predecessors_to_design": false,
+      "political_direction": "山麓都市の連合から地域共和国",
+      "economic_direction": "物流・工芸・水管理・素材加工",
+      "cultural_direction": "峠の市場・共同水利・異なる地域の職人文化",
+      "country_status": "prototype; territory, capital, population, legal status and history not adopted"
+    },
+    {
+      "id": "N03",
+      "region": "C1",
+      "name_ja": "セラヴァ",
+      "name_en": "Serava",
+      "motif": "南アジア西部の河川平野・沿岸",
+      "anchor_requested": [
+        69.0,
+        14.0
+      ],
+      "anchor_lon_lat": [
+        68.94,
+        14.004612096386316
+      ],
+      "anchor_distance_km": 1.274,
+      "cell_id": 1706074,
+      "mainland_reporting": 1,
+      "component_cells": 511561,
+      "source_height_m": 110,
+      "primary_language_candidate_id": "L03",
+      "primary_language_candidate": "セラヴ語",
+      "family_candidate_id": "F03",
+      "other_language_contact_candidates": [
+        "L02",
+        "L04"
+      ],
+      "history_links": [
+        {
+          "region_id": "CV02",
+          "relation": "direct",
+          "event_ids": [
+            "CV02-E1",
+            "CV02-E2",
+            "CV02-E3",
+            "CV02-E4"
+          ],
+          "calendar_year_candidates": [
+            {
+              "era": "PRE",
+              "year": 5400
+            },
+            {
+              "era": "PRE",
+              "year": 4500
+            },
+            {
+              "era": "PRE",
+              "year": 2300
+            },
+            {
+              "era": "RE",
+              "year": 2071
+            }
+          ]
+        }
+      ],
+      "local_predecessors_to_design": false,
+      "political_direction": "地域・言語ごとの自治を持つ連邦",
+      "economic_direction": "農業・医薬・IT・製造・大都市圏",
+      "cultural_direction": "河川市場・多様な食文化・文学・都市の祭事",
+      "country_status": "prototype; territory, capital, population, legal status and history not adopted"
+    },
+    {
+      "id": "N04",
+      "region": "C1",
+      "name_ja": "ナーヴェラ",
+      "name_en": "Naavera",
+      "motif": "南アジア東部・大河川平野",
+      "anchor_requested": [
+        87.8,
+        19.3
+      ],
+      "anchor_lon_lat": [
+        87.77999999999997,
+        19.268775491483765
+      ],
+      "anchor_distance_km": 0.796,
+      "cell_id": 1508231,
+      "mainland_reporting": 1,
+      "component_cells": 511561,
+      "source_height_m": 202,
+      "primary_language_candidate_id": "L04",
+      "primary_language_candidate": "ナーヴァ語",
+      "family_candidate_id": "F03",
+      "other_language_contact_candidates": [
+        "L03",
+        "L05"
+      ],
+      "history_links": [
+        {
+          "region_id": "CV03",
+          "relation": "direct",
+          "event_ids": [
+            "CV03-E1",
+            "CV03-E2",
+            "CV03-E3",
+            "CV03-E4"
+          ],
+          "calendar_year_candidates": [
+            {
+              "era": "PRE",
+              "year": 5300
+            },
+            {
+              "era": "PRE",
+              "year": 4250
+            },
+            {
+              "era": "PRE",
+              "year": 1850
+            },
+            {
+              "era": "RE",
+              "year": 2021
+            }
+          ]
+        }
+      ],
+      "local_predecessors_to_design": false,
+      "political_direction": "水利と都市自治の複数地域から国家",
+      "economic_direction": "農産加工・繊維・河川交通・サービス",
+      "cultural_direction": "季節行事・織物・歌や物語・水辺建築",
+      "country_status": "prototype; territory, capital, population, legal status and history not adopted"
+    },
+    {
+      "id": "N05",
+      "region": "C1",
+      "name_ja": "ルワンティ",
+      "name_en": "Luwanti",
+      "motif": "東南アジア大陸部・季節雨河川",
+      "anchor_requested": [
+        103.0,
+        14.0
+      ],
+      "anchor_lon_lat": [
+        103.01999999999998,
+        13.689887454660253
+      ],
+      "anchor_distance_km": 6.779,
+      "cell_id": 1718358,
+      "mainland_reporting": 1,
+      "component_cells": 511561,
+      "source_height_m": 15,
+      "primary_language_candidate_id": "L05",
+      "primary_language_candidate": "ルワン語",
+      "family_candidate_id": "F04",
+      "other_language_contact_candidates": [
+        "L04",
+        "L06",
+        "L09"
+      ],
+      "history_links": [
+        {
+          "region_id": "CV04",
+          "relation": "direct",
+          "event_ids": [
+            "CV04-E1",
+            "CV04-E2",
+            "CV04-E3",
+            "CV04-E4"
+          ],
+          "calendar_year_candidates": [
+            {
+              "era": "PRE",
+              "year": 5000
+            },
+            {
+              "era": "PRE",
+              "year": 3400
+            },
+            {
+              "era": "PRE",
+              "year": 1300
+            },
+            {
+              "era": "RE",
+              "year": 2111
+            }
+          ]
+        }
+      ],
+      "local_predecessors_to_design": false,
+      "political_direction": "河口都市と山間地域の自治を持つ国家",
+      "economic_direction": "食品・製造・観光・内陸物流",
+      "cultural_direction": "河川と山間の暮らし・市場・屋台・地域の祭り",
+      "country_status": "prototype; territory, capital, population, legal status and history not adopted"
+    },
+    {
+      "id": "N06",
+      "region": "C1",
+      "name_ja": "シュンレイ",
+      "name_en": "Shunrei",
+      "motif": "東アジア大陸東部・大平野と沿岸",
+      "anchor_requested": [
+        116.0,
+        37.0
+      ],
+      "anchor_lon_lat": [
+        115.98000000000002,
+        37.01327178382976
+      ],
+      "anchor_distance_km": 0.453,
+      "cell_id": 896466,
+      "mainland_reporting": 1,
+      "component_cells": 511561,
+      "source_height_m": 48,
+      "primary_language_candidate_id": "L06",
+      "primary_language_candidate": "シュン語",
+      "family_candidate_id": "F05",
+      "other_language_contact_candidates": [
+        "L01",
+        "L07",
+        "L05"
+      ],
+      "history_links": [
+        {
+          "region_id": "CV05",
+          "relation": "direct",
+          "event_ids": [
+            "CV05-E1",
+            "CV05-E2",
+            "CV05-E3",
+            "CV05-E4"
+          ],
+          "calendar_year_candidates": [
+            {
+              "era": "PRE",
+              "year": 5200
+            },
+            {
+              "era": "PRE",
+              "year": 3900
+            },
+            {
+              "era": "PRE",
+              "year": 2000
+            },
+            {
+              "era": "RE",
+              "year": 1991
+            }
+          ]
+        }
+      ],
+      "local_predecessors_to_design": false,
+      "political_direction": "複数都市圏と地域行政を持つ広域国",
+      "economic_direction": "大規模製造・鉄道・電子産業・研究",
+      "cultural_direction": "流域ごとの食・工芸・文字文化・大都市生活",
+      "country_status": "prototype; territory, capital, population, legal status and history not adopted"
+    },
+    {
+      "id": "N07",
+      "region": "C1",
+      "name_ja": "ヘイロク",
+      "name_en": "Heirok",
+      "motif": "東アジア半島・山地と沿岸",
+      "anchor_requested": [
+        125.0,
+        38.0
+      ],
+      "anchor_lon_lat": [
+        124.38,
+        38.65772585378388
+      ],
+      "anchor_distance_km": 17.846,
+      "cell_id": 845536,
+      "mainland_reporting": 1,
+      "component_cells": 511561,
+      "source_height_m": 17,
+      "primary_language_candidate_id": "L07",
+      "primary_language_candidate": "ヘイロク語",
+      "family_candidate_id": "F06",
+      "other_language_contact_candidates": [
+        "L06",
+        "L08"
+      ],
+      "history_links": [
+        {
+          "region_id": "CV05",
+          "relation": "context",
+          "event_ids": [
+            "CV05-E1",
+            "CV05-E2",
+            "CV05-E3",
+            "CV05-E4"
+          ],
+          "calendar_year_candidates": [
+            {
+              "era": "PRE",
+              "year": 5200
+            },
+            {
+              "era": "PRE",
+              "year": 3900
+            },
+            {
+              "era": "PRE",
+              "year": 2000
+            },
+            {
+              "era": "RE",
+              "year": 1991
+            }
+          ]
+        },
+        {
+          "region_id": "CV17",
+          "relation": "context",
+          "event_ids": [
+            "CV17-E1",
+            "CV17-E2",
+            "CV17-E3",
+            "CV17-E4"
+          ],
+          "calendar_year_candidates": [
+            {
+              "era": "PRE",
+              "year": 4000
+            },
+            {
+              "era": "PRE",
+              "year": 1350
+            },
+            {
+              "era": "RE",
+              "year": 101
+            },
+            {
+              "era": "RE",
+              "year": 2041
+            }
+          ]
+        }
+      ],
+      "local_predecessors_to_design": true,
+      "political_direction": "半島の地域社会から統合した国家",
+      "economic_direction": "造船・電子産業・映像・都市サービス",
+      "cultural_direction": "半島の独自言語・港市交流・映像や食文化",
+      "country_status": "prototype; territory, capital, population, legal status and history not adopted"
+    },
+    {
+      "id": "N08",
+      "region": "C1島嶼",
+      "name_ja": "ミナシロ",
+      "name_en": "Minashiro",
+      "motif": "日本モチーフの温帯列島・大小の島",
+      "anchor_requested": [
+        131.0,
+        35.7
+      ],
+      "anchor_lon_lat": [
+        130.98000000000002,
+        35.68533471265205
+      ],
+      "anchor_distance_km": 0.477,
+      "cell_id": 938591,
+      "mainland_reporting": 0,
+      "component_cells": 4242,
+      "source_height_m": 16,
+      "primary_language_candidate_id": "L08",
+      "primary_language_candidate": "ミナシロ語",
+      "family_candidate_id": "F07",
+      "other_language_contact_candidates": [
+        "L06",
+        "L07"
+      ],
+      "history_links": [
+        {
+          "region_id": "CV17",
+          "relation": "direct",
+          "event_ids": [
+            "CV17-E1",
+            "CV17-E2",
+            "CV17-E3",
+            "CV17-E4"
+          ],
+          "calendar_year_candidates": [
+            {
+              "era": "PRE",
+              "year": 4000
+            },
+            {
+              "era": "PRE",
+              "year": 1350
+            },
+            {
+              "era": "RE",
+              "year": 101
+            },
+            {
+              "era": "RE",
+              "year": 2041
+            }
+          ]
+        }
+      ],
+      "local_predecessors_to_design": false,
+      "political_direction": "島間の地域自治を持つ立憲国家候補",
+      "economic_direction": "精密製造・鉄道・創作・海運・サービス",
+      "cultural_direction": "島ごとの生活文化・季節行事・独自文字・都市と自然",
+      "country_status": "prototype; territory, capital, population, legal status and history not adopted"
+    },
+    {
+      "id": "N09",
+      "region": "C1島嶼",
+      "name_ja": "サロマヤ",
+      "name_en": "Saromaya",
+      "motif": "東南アジア群島・熱帯海域",
+      "anchor_requested": [
+        110.0,
+        -4.0
+      ],
+      "anchor_lon_lat": [
+        109.98000000000002,
+        -4.013987218056317
+      ],
+      "anchor_distance_km": 0.532,
+      "cell_id": 2408416,
+      "mainland_reporting": 0,
+      "component_cells": 6691,
+      "source_height_m": 50,
+      "primary_language_candidate_id": "L09",
+      "primary_language_candidate": "サロマ語",
+      "family_candidate_id": "F04",
+      "other_language_contact_candidates": [
+        "L05",
+        "L06",
+        "L24"
+      ],
+      "history_links": [
+        {
+          "region_id": "CV04",
+          "relation": "context",
+          "event_ids": [
+            "CV04-E1",
+            "CV04-E2",
+            "CV04-E3",
+            "CV04-E4"
+          ],
+          "calendar_year_candidates": [
+            {
+              "era": "PRE",
+              "year": 5000
+            },
+            {
+              "era": "PRE",
+              "year": 3400
+            },
+            {
+              "era": "PRE",
+              "year": 1300
+            },
+            {
+              "era": "RE",
+              "year": 2111
+            }
+          ]
+        },
+        {
+          "region_id": "CV17",
+          "relation": "context",
+          "event_ids": [
+            "CV17-E1",
+            "CV17-E2",
+            "CV17-E3",
+            "CV17-E4"
+          ],
+          "calendar_year_candidates": [
+            {
+              "era": "PRE",
+              "year": 4000
+            },
+            {
+              "era": "PRE",
+              "year": 1350
+            },
+            {
+              "era": "RE",
+              "year": 101
+            },
+            {
+              "era": "RE",
+              "year": 2041
+            }
+          ]
+        }
+      ],
+      "local_predecessors_to_design": true,
+      "political_direction": "島々の協定から成立する群島連邦",
+      "economic_direction": "海運・農漁業・港湾サービス・製造",
+      "cultural_direction": "島別言語・海洋交易・複数の伝承と祭事",
+      "country_status": "prototype; territory, capital, population, legal status and history not adopted"
+    },
+    {
+      "id": "N10",
+      "region": "C2",
+      "name_ja": "エルヴァン",
+      "name_en": "Ervan",
+      "motif": "西・中央ヨーロッパの河川平野",
+      "anchor_requested": [
+        8.0,
+        49.0
+      ],
+      "anchor_lon_lat": [
+        7.97999999999999,
+        49.05450422881991
+      ],
+      "anchor_distance_km": 1.223,
+      "cell_id": 550566,
+      "mainland_reporting": 2,
+      "component_cells": 511561,
+      "source_height_m": 1096,
+      "primary_language_candidate_id": "L10",
+      "primary_language_candidate": "エルヴァ語",
+      "family_candidate_id": "F08",
+      "other_language_contact_candidates": [
+        "L11",
+        "L12",
+        "L13",
+        "L17"
+      ],
+      "history_links": [
+        {
+          "region_id": "CV06",
+          "relation": "direct",
+          "event_ids": [
+            "CV06-E1",
+            "CV06-E2",
+            "CV06-E3",
+            "CV06-E4"
+          ],
+          "calendar_year_candidates": [
+            {
+              "era": "PRE",
+              "year": 4900
+            },
+            {
+              "era": "PRE",
+              "year": 2500
+            },
+            {
+              "era": "PRE",
+              "year": 1050
+            },
+            {
+              "era": "RE",
+              "year": 1861
+            }
+          ]
+        }
+      ],
+      "local_predecessors_to_design": false,
+      "political_direction": "自治都市と地域議会を統合した連邦",
+      "economic_direction": "機械・研究・金融・鉄道・食品",
+      "cultural_direction": "多地方の市・芸術・工房・公共文化",
+      "country_status": "prototype; territory, capital, population, legal status and history not adopted"
+    },
+    {
+      "id": "N11",
+      "region": "C2島嶼",
+      "name_ja": "ブレイノル",
+      "name_en": "Breynor",
+      "motif": "北西ヨーロッパの島国・港湾",
+      "anchor_requested": [
+        -8.0,
+        53.0
+      ],
+      "anchor_lon_lat": [
+        -7.5,
+        52.68675116049459
+      ],
+      "anchor_distance_km": 9.493,
+      "cell_id": 460437,
+      "mainland_reporting": 0,
+      "component_cells": 921,
+      "source_height_m": 19,
+      "primary_language_candidate_id": "L17",
+      "primary_language_candidate": "ブレイン語",
+      "family_candidate_id": "F08",
+      "other_language_contact_candidates": [
+        "L12",
+        "L13",
+        "L22"
+      ],
+      "history_links": [
+        {
+          "region_id": "CV06",
+          "relation": "context",
+          "event_ids": [
+            "CV06-E1",
+            "CV06-E2",
+            "CV06-E3",
+            "CV06-E4"
+          ],
+          "calendar_year_candidates": [
+            {
+              "era": "PRE",
+              "year": 4900
+            },
+            {
+              "era": "PRE",
+              "year": 2500
+            },
+            {
+              "era": "PRE",
+              "year": 1050
+            },
+            {
+              "era": "RE",
+              "year": 1861
+            }
+          ]
+        },
+        {
+          "region_id": "CV12",
+          "relation": "context",
+          "event_ids": [
+            "CV12-E1",
+            "CV12-E2",
+            "CV12-E3",
+            "CV12-E4"
+          ],
+          "calendar_year_candidates": [
+            {
+              "era": "PRE",
+              "year": 4200
+            },
+            {
+              "era": "PRE",
+              "year": 1600
+            },
+            {
+              "era": "PRE",
+              "year": 150
+            },
+            {
+              "era": "RE",
+              "year": 2011
+            }
+          ]
+        }
+      ],
+      "local_predecessors_to_design": true,
+      "political_direction": "島内諸地域を持つ議会制国家",
+      "economic_direction": "海運・金融・研究・メディア",
+      "cultural_direction": "独自の島嶼方言・港湾文学・越境交流",
+      "country_status": "prototype; territory, capital, population, legal status and history not adopted"
+    },
+    {
+      "id": "N12",
+      "region": "C2",
+      "name_ja": "スキェルナ",
+      "name_en": "Skjerna",
+      "motif": "北欧モチーフの氷食地形・森林",
+      "anchor_requested": [
+        15.0,
+        63.0
+      ],
+      "anchor_lon_lat": [
+        14.939999999999998,
+        63.04127406252067
+      ],
+      "anchor_distance_km": 1.079,
+      "cell_id": 244624,
+      "mainland_reporting": 2,
+      "component_cells": 511561,
+      "source_height_m": 108,
+      "primary_language_candidate_id": "L11",
+      "primary_language_candidate": "スキェル語",
+      "family_candidate_id": "F01",
+      "other_language_contact_candidates": [
+        "L01",
+        "L10"
+      ],
+      "history_links": [
+        {
+          "region_id": "CV06",
+          "relation": "context",
+          "event_ids": [
+            "CV06-E1",
+            "CV06-E2",
+            "CV06-E3",
+            "CV06-E4"
+          ],
+          "calendar_year_candidates": [
+            {
+              "era": "PRE",
+              "year": 4900
+            },
+            {
+              "era": "PRE",
+              "year": 2500
+            },
+            {
+              "era": "PRE",
+              "year": 1050
+            },
+            {
+              "era": "RE",
+              "year": 1861
+            }
+          ]
+        },
+        {
+          "region_id": "CV07",
+          "relation": "context",
+          "event_ids": [
+            "CV07-E1",
+            "CV07-E2",
+            "CV07-E3",
+            "CV07-E4"
+          ],
+          "calendar_year_candidates": [
+            {
+              "era": "PRE",
+              "year": 5100
+            },
+            {
+              "era": "PRE",
+              "year": 3650
+            },
+            {
+              "era": "PRE",
+              "year": 1600
+            },
+            {
+              "era": "RE",
+              "year": 1951
+            }
+          ]
+        }
+      ],
+      "local_predecessors_to_design": true,
+      "political_direction": "地域自治と広域公共サービスの国家",
+      "economic_direction": "再生可能エネルギー・木材・技術・海運",
+      "cultural_direction": "季節に合わせた屋外生活・工芸・多様な北方言語",
+      "country_status": "prototype; territory, capital, population, legal status and history not adopted"
+    },
+    {
+      "id": "N13",
+      "region": "C2",
+      "name_ja": "ヴェルシア",
+      "name_en": "Velsia",
+      "motif": "南ヨーロッパの内海・半島",
+      "anchor_requested": [
+        17.0,
+        43.0
+      ],
+      "anchor_lon_lat": [
+        16.97999999999999,
+        43.00012847627014
+      ],
+      "anchor_distance_km": 0.319,
+      "cell_id": 715641,
+      "mainland_reporting": 2,
+      "component_cells": 511561,
+      "source_height_m": 591,
+      "primary_language_candidate_id": "L12",
+      "primary_language_candidate": "ヴェル語",
+      "family_candidate_id": "F08",
+      "other_language_contact_candidates": [
+        "L10",
+        "L13",
+        "L14"
+      ],
+      "history_links": [
+        {
+          "region_id": "CV07",
+          "relation": "direct",
+          "event_ids": [
+            "CV07-E1",
+            "CV07-E2",
+            "CV07-E3",
+            "CV07-E4"
+          ],
+          "calendar_year_candidates": [
+            {
+              "era": "PRE",
+              "year": 5100
+            },
+            {
+              "era": "PRE",
+              "year": 3650
+            },
+            {
+              "era": "PRE",
+              "year": 1600
+            },
+            {
+              "era": "RE",
+              "year": 1951
+            }
+          ]
+        }
+      ],
+      "local_predecessors_to_design": false,
+      "political_direction": "歴史都市・地域の協約から共和国",
+      "economic_direction": "港湾・食品・建築・創作・工業",
+      "cultural_direction": "歴史ある港市・広場・多様な食と美術",
+      "country_status": "prototype; territory, capital, population, legal status and history not adopted"
+    },
+    {
+      "id": "N14",
+      "region": "C2",
+      "name_ja": "ドレヴァニ",
+      "name_en": "Drevani",
+      "motif": "東ヨーロッパの平原と河川",
+      "anchor_requested": [
+        31.0,
+        51.0
+      ],
+      "anchor_lon_lat": [
+        31.02000000000001,
+        50.956383632392615
+      ],
+      "anchor_distance_km": 0.99,
+      "cell_id": 502758,
+      "mainland_reporting": 2,
+      "component_cells": 511561,
+      "source_height_m": 1050,
+      "primary_language_candidate_id": "L13",
+      "primary_language_candidate": "ドレヴ語",
+      "family_candidate_id": "F08",
+      "other_language_contact_candidates": [
+        "L01",
+        "L10",
+        "L12"
+      ],
+      "history_links": [
+        {
+          "region_id": "CV06",
+          "relation": "context",
+          "event_ids": [
+            "CV06-E1",
+            "CV06-E2",
+            "CV06-E3",
+            "CV06-E4"
+          ],
+          "calendar_year_candidates": [
+            {
+              "era": "PRE",
+              "year": 4900
+            },
+            {
+              "era": "PRE",
+              "year": 2500
+            },
+            {
+              "era": "PRE",
+              "year": 1050
+            },
+            {
+              "era": "RE",
+              "year": 1861
+            }
+          ]
+        },
+        {
+          "region_id": "CV07",
+          "relation": "context",
+          "event_ids": [
+            "CV07-E1",
+            "CV07-E2",
+            "CV07-E3",
+            "CV07-E4"
+          ],
+          "calendar_year_candidates": [
+            {
+              "era": "PRE",
+              "year": 5100
+            },
+            {
+              "era": "PRE",
+              "year": 3650
+            },
+            {
+              "era": "PRE",
+              "year": 1600
+            },
+            {
+              "era": "RE",
+              "year": 1951
+            }
+          ]
+        }
+      ],
+      "local_predecessors_to_design": true,
+      "political_direction": "平原各地域の制度統合と自治",
+      "economic_direction": "農業・鉄道・素材産業・研究",
+      "cultural_direction": "広域交流・出版・地域ごとの建築や音楽",
+      "country_status": "prototype; territory, capital, population, legal status and history not adopted"
+    },
+    {
+      "id": "N15",
+      "region": "C3",
+      "name_ja": "アデルム",
+      "name_en": "Aderm",
+      "motif": "北アフリカの乾燥域・大河川",
+      "anchor_requested": [
+        8.0,
+        29.0
+      ],
+      "anchor_lon_lat": [
+        7.97999999999999,
+        28.9906356262623
+      ],
+      "anchor_distance_km": 0.433,
+      "cell_id": 1159566,
+      "mainland_reporting": 3,
+      "component_cells": 273967,
+      "source_height_m": 112,
+      "primary_language_candidate_id": "L14",
+      "primary_language_candidate": "アデル語",
+      "family_candidate_id": "F09",
+      "other_language_contact_candidates": [
+        "L02",
+        "L12",
+        "L15"
+      ],
+      "history_links": [
+        {
+          "region_id": "CV08",
+          "relation": "direct",
+          "event_ids": [
+            "CV08-E1",
+            "CV08-E2",
+            "CV08-E3",
+            "CV08-E4"
+          ],
+          "calendar_year_candidates": [
+            {
+              "era": "PRE",
+              "year": 5500
+            },
+            {
+              "era": "PRE",
+              "year": 4650
+            },
+            {
+              "era": "PRE",
+              "year": 2400
+            },
+            {
+              "era": "RE",
+              "year": 2091
+            }
+          ]
+        }
+      ],
+      "local_predecessors_to_design": false,
+      "political_direction": "流域都市と周辺自治の連携国家",
+      "economic_direction": "水利・農業・物流・エネルギー・研究",
+      "cultural_direction": "水辺と乾燥地の生活・記録・市場・多言語教育",
+      "country_status": "prototype; territory, capital, population, legal status and history not adopted"
+    },
+    {
+      "id": "N16",
+      "region": "C3",
+      "name_ja": "ヤンバラ",
+      "name_en": "Yambara",
+      "motif": "西アフリカの河川・沿岸と草原",
+      "anchor_requested": [
+        -10.0,
+        13.8
+      ],
+      "anchor_lon_lat": [
+        -10.02000000000001,
+        13.768528752124991
+      ],
+      "anchor_distance_km": 0.807,
+      "cell_id": 1714416,
+      "mainland_reporting": 3,
+      "component_cells": 273967,
+      "source_height_m": 268,
+      "primary_language_candidate_id": "L15",
+      "primary_language_candidate": "ヤンバ語",
+      "family_candidate_id": "F10",
+      "other_language_contact_candidates": [
+        "L14",
+        "L16",
+        "L18"
+      ],
+      "history_links": [
+        {
+          "region_id": "CV10",
+          "relation": "direct",
+          "event_ids": [
+            "CV10-E1",
+            "CV10-E2",
+            "CV10-E3",
+            "CV10-E4"
+          ],
+          "calendar_year_candidates": [
+            {
+              "era": "PRE",
+              "year": 4700
+            },
+            {
+              "era": "PRE",
+              "year": 2200
+            },
+            {
+              "era": "PRE",
+              "year": 600
+            },
+            {
+              "era": "RE",
+              "year": 2126
+            }
+          ]
+        }
+      ],
+      "local_predecessors_to_design": false,
+      "political_direction": "内陸と海岸の地域連邦",
+      "economic_direction": "農業・工芸・港湾物流・都市サービス",
+      "cultural_direction": "交易史と地域言語・織物・物語・都市文化",
+      "country_status": "prototype; territory, capital, population, legal status and history not adopted"
+    },
+    {
+      "id": "N17",
+      "region": "C3",
+      "name_ja": "セクォラ",
+      "name_en": "Sequora",
+      "motif": "東アフリカの高地・大地溝・沿岸",
+      "anchor_requested": [
+        30.0,
+        -7.5
+      ],
+      "anchor_lon_lat": [
+        29.939999999999998,
+        -7.469592316416923
+      ],
+      "anchor_distance_km": 1.458,
+      "cell_id": 2542749,
+      "mainland_reporting": 3,
+      "component_cells": 273967,
+      "source_height_m": 89,
+      "primary_language_candidate_id": "L16",
+      "primary_language_candidate": "セクォ語",
+      "family_candidate_id": "F11",
+      "other_language_contact_candidates": [
+        "L14",
+        "L15",
+        "L24"
+      ],
+      "history_links": [
+        {
+          "region_id": "CV09",
+          "relation": "direct",
+          "event_ids": [
+            "CV09-E1",
+            "CV09-E2",
+            "CV09-E3",
+            "CV09-E4"
+          ],
+          "calendar_year_candidates": [
+            {
+              "era": "PRE",
+              "year": 4500
+            },
+            {
+              "era": "PRE",
+              "year": 1800
+            },
+            {
+              "era": "PRE",
+              "year": 400
+            },
+            {
+              "era": "RE",
+              "year": 2151
+            }
+          ]
+        }
+      ],
+      "local_predecessors_to_design": false,
+      "political_direction": "高地と沿岸の地域協約国家",
+      "economic_direction": "農産加工・通信・輸送・都市産業",
+      "cultural_direction": "高地と海岸の交易・多言語市場・音楽と工芸",
+      "country_status": "prototype; territory, capital, population, legal status and history not adopted"
+    },
+    {
+      "id": "N18",
+      "region": "C3",
+      "name_ja": "ムヴァリ",
+      "name_en": "Mvari",
+      "motif": "中央アフリカの熱帯流域・森林",
+      "anchor_requested": [
+        10.0,
+        -1.0
+      ],
+      "anchor_lon_lat": [
+        10.02000000000001,
+        -1.031379730854556
+      ],
+      "anchor_distance_km": 0.812,
+      "cell_id": 2290583,
+      "mainland_reporting": 3,
+      "component_cells": 273967,
+      "source_height_m": 324,
+      "primary_language_candidate_id": "L18",
+      "primary_language_candidate": "ムヴァ語",
+      "family_candidate_id": "F10",
+      "other_language_contact_candidates": [
+        "L15",
+        "L16"
+      ],
+      "history_links": [
+        {
+          "region_id": "CV09",
+          "relation": "context",
+          "event_ids": [
+            "CV09-E1",
+            "CV09-E2",
+            "CV09-E3",
+            "CV09-E4"
+          ],
+          "calendar_year_candidates": [
+            {
+              "era": "PRE",
+              "year": 4500
+            },
+            {
+              "era": "PRE",
+              "year": 1800
+            },
+            {
+              "era": "PRE",
+              "year": 400
+            },
+            {
+              "era": "RE",
+              "year": 2151
+            }
+          ]
+        },
+        {
+          "region_id": "CV10",
+          "relation": "context",
+          "event_ids": [
+            "CV10-E1",
+            "CV10-E2",
+            "CV10-E3",
+            "CV10-E4"
+          ],
+          "calendar_year_candidates": [
+            {
+              "era": "PRE",
+              "year": 4700
+            },
+            {
+              "era": "PRE",
+              "year": 2200
+            },
+            {
+              "era": "PRE",
+              "year": 600
+            },
+            {
+              "era": "RE",
+              "year": 2126
+            }
+          ]
+        }
+      ],
+      "local_predecessors_to_design": true,
+      "political_direction": "流域単位の自治と都市連邦",
+      "economic_direction": "森林管理・水上交通・加工・研究",
+      "cultural_direction": "独自の森林地域生活・水辺文化・移動史",
+      "country_status": "prototype; territory, capital, population, legal status and history not adopted"
+    },
+    {
+      "id": "N19",
+      "region": "C3",
+      "name_ja": "トゥレンバ",
+      "name_en": "Turenba",
+      "motif": "南部アフリカの高地・草原・沿岸",
+      "anchor_requested": [
+        21.0,
+        -25.0
+      ],
+      "anchor_lon_lat": [
+        20.939999999999998,
+        -24.96092038577316
+      ],
+      "anchor_distance_km": 1.461,
+      "cell_id": 3199674,
+      "mainland_reporting": 3,
+      "component_cells": 273967,
+      "source_height_m": 869,
+      "primary_language_candidate_id": "L19",
+      "primary_language_candidate": "トゥレン語",
+      "family_candidate_id": "F11",
+      "other_language_contact_candidates": [
+        "L16",
+        "L18"
+      ],
+      "history_links": [
+        {
+          "region_id": "CV09",
+          "relation": "context",
+          "event_ids": [
+            "CV09-E1",
+            "CV09-E2",
+            "CV09-E3",
+            "CV09-E4"
+          ],
+          "calendar_year_candidates": [
+            {
+              "era": "PRE",
+              "year": 4500
+            },
+            {
+              "era": "PRE",
+              "year": 1800
+            },
+            {
+              "era": "PRE",
+              "year": 400
+            },
+            {
+              "era": "RE",
+              "year": 2151
+            }
+          ]
+        },
+        {
+          "region_id": "CV10",
+          "relation": "context",
+          "event_ids": [
+            "CV10-E1",
+            "CV10-E2",
+            "CV10-E3",
+            "CV10-E4"
+          ],
+          "calendar_year_candidates": [
+            {
+              "era": "PRE",
+              "year": 4700
+            },
+            {
+              "era": "PRE",
+              "year": 2200
+            },
+            {
+              "era": "PRE",
+              "year": 600
+            },
+            {
+              "era": "RE",
+              "year": 2126
+            }
+          ]
+        }
+      ],
+      "local_predecessors_to_design": true,
+      "political_direction": "複数の地域と都市を結ぶ共和国",
+      "economic_direction": "鉱物調査・工業・農業・商業",
+      "cultural_direction": "地域工芸・都市産業史・複数の生活言語",
+      "country_status": "prototype; territory, capital, population, legal status and history not adopted"
+    },
+    {
+      "id": "N20",
+      "region": "C4",
+      "name_ja": "ノルヴェイク",
+      "name_en": "Norveik",
+      "motif": "北米北部の森林・湖・寒冷地",
+      "anchor_requested": [
+        -102.0,
+        60.0
+      ],
+      "anchor_lon_lat": [
+        -102.06,
+        59.997089068811974
+      ],
+      "anchor_distance_km": 0.658,
+      "cell_id": 300649,
+      "mainland_reporting": 4,
+      "component_cells": 231574,
+      "source_height_m": 293,
+      "primary_language_candidate_id": "L20",
+      "primary_language_candidate": "ノルヴ語",
+      "family_candidate_id": "F12",
+      "other_language_contact_candidates": [
+        "L21",
+        "L22"
+      ],
+      "history_links": [
+        {
+          "region_id": "CV11",
+          "relation": "context",
+          "event_ids": [
+            "CV11-E1",
+            "CV11-E2",
+            "CV11-E3",
+            "CV11-E4"
+          ],
+          "calendar_year_candidates": [
+            {
+              "era": "PRE",
+              "year": 4700
+            },
+            {
+              "era": "PRE",
+              "year": 2900
+            },
+            {
+              "era": "PRE",
+              "year": 1200
+            },
+            {
+              "era": "RE",
+              "year": 1941
+            }
+          ]
+        },
+        {
+          "region_id": "CV12",
+          "relation": "context",
+          "event_ids": [
+            "CV12-E1",
+            "CV12-E2",
+            "CV12-E3",
+            "CV12-E4"
+          ],
+          "calendar_year_candidates": [
+            {
+              "era": "PRE",
+              "year": 4200
+            },
+            {
+              "era": "PRE",
+              "year": 1600
+            },
+            {
+              "era": "PRE",
+              "year": 150
+            },
+            {
+              "era": "RE",
+              "year": 2011
+            }
+          ]
+        }
+      ],
+      "local_predecessors_to_design": true,
+      "political_direction": "広域の地域自治・先住社会との協定",
+      "economic_direction": "森林管理・資源調査・研究・交通",
+      "cultural_direction": "北方地域ごとの生活史・土地と共同体の関係",
+      "country_status": "prototype; territory, capital, population, legal status and history not adopted"
+    },
+    {
+      "id": "N21",
+      "region": "C4",
+      "name_ja": "アーヴェリア",
+      "name_en": "Arveria",
+      "motif": "北米中央の大平原・河川と広域都市",
+      "anchor_requested": [
+        -100.0,
+        36.0
+      ],
+      "anchor_lon_lat": [
+        -100.02,
+        35.96800092164974
+      ],
+      "anchor_distance_km": 0.782,
+      "cell_id": 927666,
+      "mainland_reporting": 4,
+      "component_cells": 231574,
+      "source_height_m": 323,
+      "primary_language_candidate_id": "L21",
+      "primary_language_candidate": "アーヴェ語",
+      "family_candidate_id": "F13",
+      "other_language_contact_candidates": [
+        "L20",
+        "L22",
+        "L23"
+      ],
+      "history_links": [
+        {
+          "region_id": "CV11",
+          "relation": "direct",
+          "event_ids": [
+            "CV11-E1",
+            "CV11-E2",
+            "CV11-E3",
+            "CV11-E4"
+          ],
+          "calendar_year_candidates": [
+            {
+              "era": "PRE",
+              "year": 4700
+            },
+            {
+              "era": "PRE",
+              "year": 2900
+            },
+            {
+              "era": "PRE",
+              "year": 1200
+            },
+            {
+              "era": "RE",
+              "year": 1941
+            }
+          ]
+        }
+      ],
+      "local_predecessors_to_design": false,
+      "political_direction": "州・地域の連邦制候補",
+      "economic_direction": "農業機械・製造・デジタル・研究・物流",
+      "cultural_direction": "先住地域と移住者の複数の歴史・都市創作",
+      "country_status": "prototype; territory, capital, population, legal status and history not adopted"
+    },
+    {
+      "id": "N22",
+      "region": "C4",
+      "name_ja": "レナコ",
+      "name_en": "Renaco",
+      "motif": "北米南部の高地・温暖な沿岸",
+      "anchor_requested": [
+        -102.0,
+        19.0
+      ],
+      "anchor_lon_lat": [
+        -102.06,
+        19.026170690245046
+      ],
+      "anchor_distance_km": 1.363,
+      "cell_id": 1515649,
+      "mainland_reporting": 4,
+      "component_cells": 231574,
+      "source_height_m": 1837,
+      "primary_language_candidate_id": "L23",
+      "primary_language_candidate": "レナ語",
+      "family_candidate_id": "F14",
+      "other_language_contact_candidates": [
+        "L21",
+        "L25"
+      ],
+      "history_links": [
+        {
+          "region_id": "CV11",
+          "relation": "context",
+          "event_ids": [
+            "CV11-E1",
+            "CV11-E2",
+            "CV11-E3",
+            "CV11-E4"
+          ],
+          "calendar_year_candidates": [
+            {
+              "era": "PRE",
+              "year": 4700
+            },
+            {
+              "era": "PRE",
+              "year": 2900
+            },
+            {
+              "era": "PRE",
+              "year": 1200
+            },
+            {
+              "era": "RE",
+              "year": 1941
+            }
+          ]
+        },
+        {
+          "region_id": "CV13",
+          "relation": "context",
+          "event_ids": [
+            "CV13-E1",
+            "CV13-E2",
+            "CV13-E3",
+            "CV13-E4"
+          ],
+          "calendar_year_candidates": [
+            {
+              "era": "PRE",
+              "year": 4700
+            },
+            {
+              "era": "PRE",
+              "year": 2800
+            },
+            {
+              "era": "PRE",
+              "year": 900
+            },
+            {
+              "era": "RE",
+              "year": 2121
+            }
+          ]
+        }
+      ],
+      "local_predecessors_to_design": true,
+      "political_direction": "高地都市と温暖地域の自治共和国",
+      "economic_direction": "農産加工・製造・観光・港湾",
+      "cultural_direction": "独立した地域言語・高地と海岸の文化・市場",
+      "country_status": "prototype; territory, capital, population, legal status and history not adopted"
+    },
+    {
+      "id": "N23",
+      "region": "C4",
+      "name_ja": "エストレイ",
+      "name_en": "Estrey",
+      "motif": "北米東部の沿岸・河口・古い山地",
+      "anchor_requested": [
+        -68.0,
+        45.0
+      ],
+      "anchor_lon_lat": [
+        -67.98,
+        45.01836011549195
+      ],
+      "anchor_distance_km": 0.506,
+      "cell_id": 657933,
+      "mainland_reporting": 4,
+      "component_cells": 231574,
+      "source_height_m": 204,
+      "primary_language_candidate_id": "L22",
+      "primary_language_candidate": "エストレ語",
+      "family_candidate_id": "F13",
+      "other_language_contact_candidates": [
+        "L10",
+        "L20",
+        "L21"
+      ],
+      "history_links": [
+        {
+          "region_id": "CV12",
+          "relation": "direct",
+          "event_ids": [
+            "CV12-E1",
+            "CV12-E2",
+            "CV12-E3",
+            "CV12-E4"
+          ],
+          "calendar_year_candidates": [
+            {
+              "era": "PRE",
+              "year": 4200
+            },
+            {
+              "era": "PRE",
+              "year": 1600
+            },
+            {
+              "era": "PRE",
+              "year": 150
+            },
+            {
+              "era": "RE",
+              "year": 2011
+            }
+          ]
+        }
+      ],
+      "local_predecessors_to_design": false,
+      "political_direction": "港湾都市と内陸自治を持つ国家",
+      "economic_direction": "金融・港湾・教育・研究・工業",
+      "cultural_direction": "移住と港湾交流・多言語都市・独自の出版文化",
+      "country_status": "prototype; territory, capital, population, legal status and history not adopted"
+    },
+    {
+      "id": "N24",
+      "region": "C5",
+      "name_ja": "イラモア",
+      "name_en": "Iramoa",
+      "motif": "南米北部・熱帯河川と沿岸",
+      "anchor_requested": [
+        -63.0,
+        8.0
+      ],
+      "anchor_lon_lat": [
+        -63.06,
+        8.009270967577372
+      ],
+      "anchor_distance_km": 1.312,
+      "cell_id": 1935974,
+      "mainland_reporting": 5,
+      "component_cells": 204459,
+      "source_height_m": 56,
+      "primary_language_candidate_id": "L25",
+      "primary_language_candidate": "イラム語",
+      "family_candidate_id": "F15",
+      "other_language_contact_candidates": [
+        "L23",
+        "L26",
+        "L27"
+      ],
+      "history_links": [
+        {
+          "region_id": "CV13",
+          "relation": "direct",
+          "event_ids": [
+            "CV13-E1",
+            "CV13-E2",
+            "CV13-E3",
+            "CV13-E4"
+          ],
+          "calendar_year_candidates": [
+            {
+              "era": "PRE",
+              "year": 4700
+            },
+            {
+              "era": "PRE",
+              "year": 2800
+            },
+            {
+              "era": "PRE",
+              "year": 900
+            },
+            {
+              "era": "RE",
+              "year": 2121
+            }
+          ]
+        }
+      ],
+      "local_predecessors_to_design": false,
+      "political_direction": "大河の分散地域と都市を連携する国家",
+      "economic_direction": "河川輸送・農林管理・加工・研究",
+      "cultural_direction": "水辺地域の独立文化・工芸・舟運・都市交流",
+      "country_status": "prototype; territory, capital, population, legal status and history not adopted"
+    },
+    {
+      "id": "N25",
+      "region": "C5",
+      "name_ja": "ケルナヤ",
+      "name_en": "Kernaya",
+      "motif": "南米西部の高山・山間盆地",
+      "anchor_requested": [
+        -73.0,
+        -13.0
+      ],
+      "anchor_lon_lat": [
+        -73.02,
+        -12.983277744741029
+      ],
+      "anchor_distance_km": 0.56,
+      "cell_id": 2754891,
+      "mainland_reporting": 5,
+      "component_cells": 204459,
+      "source_height_m": 1740,
+      "primary_language_candidate_id": "L26",
+      "primary_language_candidate": "ケルナ語",
+      "family_candidate_id": "F16",
+      "other_language_contact_candidates": [
+        "L25",
+        "L28"
+      ],
+      "history_links": [
+        {
+          "region_id": "CV13",
+          "relation": "context",
+          "event_ids": [
+            "CV13-E1",
+            "CV13-E2",
+            "CV13-E3",
+            "CV13-E4"
+          ],
+          "calendar_year_candidates": [
+            {
+              "era": "PRE",
+              "year": 4700
+            },
+            {
+              "era": "PRE",
+              "year": 2800
+            },
+            {
+              "era": "PRE",
+              "year": 900
+            },
+            {
+              "era": "RE",
+              "year": 2121
+            }
+          ]
+        },
+        {
+          "region_id": "CV14",
+          "relation": "context",
+          "event_ids": [
+            "CV14-E1",
+            "CV14-E2",
+            "CV14-E3",
+            "CV14-E4"
+          ],
+          "calendar_year_candidates": [
+            {
+              "era": "PRE",
+              "year": 4200
+            },
+            {
+              "era": "PRE",
+              "year": 1900
+            },
+            {
+              "era": "PRE",
+              "year": 300
+            },
+            {
+              "era": "RE",
+              "year": 2061
+            }
+          ]
+        }
+      ],
+      "local_predecessors_to_design": true,
+      "political_direction": "谷ごとの自治・古い高地社会の連携",
+      "economic_direction": "高地農業・地質調査・交通・観光",
+      "cultural_direction": "高地の共同体・独立言語・山地建築・市場",
+      "country_status": "prototype; territory, capital, population, legal status and history not adopted"
+    },
+    {
+      "id": "N26",
+      "region": "C5",
+      "name_ja": "ソラヴェ",
+      "name_en": "Solave",
+      "motif": "南米東部の高原・沿岸都市",
+      "anchor_requested": [
+        -43.0,
+        -13.0
+      ],
+      "anchor_lon_lat": [
+        -43.02000000000001,
+        -12.983277744741029
+      ],
+      "anchor_distance_km": 0.56,
+      "cell_id": 2755141,
+      "mainland_reporting": 5,
+      "component_cells": 204459,
+      "source_height_m": 240,
+      "primary_language_candidate_id": "L27",
+      "primary_language_candidate": "ソラヴ語",
+      "family_candidate_id": "F15",
+      "other_language_contact_candidates": [
+        "L25",
+        "L28"
+      ],
+      "history_links": [
+        {
+          "region_id": "CV13",
+          "relation": "context",
+          "event_ids": [
+            "CV13-E1",
+            "CV13-E2",
+            "CV13-E3",
+            "CV13-E4"
+          ],
+          "calendar_year_candidates": [
+            {
+              "era": "PRE",
+              "year": 4700
+            },
+            {
+              "era": "PRE",
+              "year": 2800
+            },
+            {
+              "era": "PRE",
+              "year": 900
+            },
+            {
+              "era": "RE",
+              "year": 2121
+            }
+          ]
+        },
+        {
+          "region_id": "CV14",
+          "relation": "context",
+          "event_ids": [
+            "CV14-E1",
+            "CV14-E2",
+            "CV14-E3",
+            "CV14-E4"
+          ],
+          "calendar_year_candidates": [
+            {
+              "era": "PRE",
+              "year": 4200
+            },
+            {
+              "era": "PRE",
+              "year": 1900
+            },
+            {
+              "era": "PRE",
+              "year": 300
+            },
+            {
+              "era": "RE",
+              "year": 2061
+            }
+          ]
+        }
+      ],
+      "local_predecessors_to_design": true,
+      "political_direction": "高原と沿岸の地域連邦",
+      "economic_direction": "工業・農業・港湾・エネルギー・創作",
+      "cultural_direction": "高原と港湾の文化差・移住史・音楽と都市",
+      "country_status": "prototype; territory, capital, population, legal status and history not adopted"
+    },
+    {
+      "id": "N27",
+      "region": "C5",
+      "name_ja": "ベレスタ",
+      "name_en": "Veresta",
+      "motif": "南米南部の草原・河川平原",
+      "anchor_requested": [
+        -63.0,
+        -32.0
+      ],
+      "anchor_lon_lat": [
+        -63.06,
+        -32.00545482776425
+      ],
+      "anchor_distance_km": 1.116,
+      "cell_id": 3441974,
+      "mainland_reporting": 5,
+      "component_cells": 204459,
+      "source_height_m": 410,
+      "primary_language_candidate_id": "L28",
+      "primary_language_candidate": "ベレス語",
+      "family_candidate_id": "F17",
+      "other_language_contact_candidates": [
+        "L25",
+        "L26",
+        "L27"
+      ],
+      "history_links": [
+        {
+          "region_id": "CV14",
+          "relation": "direct",
+          "event_ids": [
+            "CV14-E1",
+            "CV14-E2",
+            "CV14-E3",
+            "CV14-E4"
+          ],
+          "calendar_year_candidates": [
+            {
+              "era": "PRE",
+              "year": 4200
+            },
+            {
+              "era": "PRE",
+              "year": 1900
+            },
+            {
+              "era": "PRE",
+              "year": 300
+            },
+            {
+              "era": "RE",
+              "year": 2061
+            }
+          ]
+        }
+      ],
+      "local_predecessors_to_design": false,
+      "political_direction": "平原・沿岸都市からなる共和国",
+      "economic_direction": "農業・物流・食品・研究・観光",
+      "cultural_direction": "牧畜や農耕の地域史・都市市場・移住文化",
+      "country_status": "prototype; territory, capital, population, legal status and history not adopted"
+    },
+    {
+      "id": "N28",
+      "region": "C6",
+      "name_ja": "オルメイラ",
+      "name_en": "Ormeira",
+      "motif": "独立大陸南部・温帯沿岸と乾燥内陸",
+      "anchor_requested": [
+        89.0,
+        -36.0
+      ],
+      "anchor_lon_lat": [
+        88.98000000000002,
+        -35.96800092164974
+      ],
+      "anchor_distance_km": 0.782,
+      "cell_id": 3572241,
+      "mainland_reporting": 6,
+      "component_cells": 91834,
+      "source_height_m": 242,
+      "primary_language_candidate_id": "L29",
+      "primary_language_candidate": "オルメ語",
+      "family_candidate_id": "F18",
+      "other_language_contact_candidates": [
+        "L24",
+        "L30"
+      ],
+      "history_links": [
+        {
+          "region_id": "CV15",
+          "relation": "direct",
+          "event_ids": [
+            "CV15-E1",
+            "CV15-E2",
+            "CV15-E3",
+            "CV15-E4"
+          ],
+          "calendar_year_candidates": [
+            {
+              "era": "PRE",
+              "year": 4500
+            },
+            {
+              "era": "PRE",
+              "year": 450
+            },
+            {
+              "era": "RE",
+              "year": 851
+            },
+            {
+              "era": "RE",
+              "year": 2081
+            }
+          ]
+        }
+      ],
+      "local_predecessors_to_design": false,
+      "political_direction": "内陸と沿岸の自治に基づく連邦",
+      "economic_direction": "資源調査・農業・研究・都市産業",
+      "cultural_direction": "独自の内陸生活史・沿岸都市・地域の権利",
+      "country_status": "prototype; territory, capital, population, legal status and history not adopted"
+    },
+    {
+      "id": "N29",
+      "region": "C6",
+      "name_ja": "タリワヌ",
+      "name_en": "Tariwanu",
+      "motif": "独立大陸北部の季節雨・沿岸",
+      "anchor_requested": [
+        81.7,
+        -16.4
+      ],
+      "anchor_lon_lat": [
+        81.66000000000003,
+        -16.37960728992437
+      ],
+      "anchor_distance_km": 0.948,
+      "cell_id": 2885180,
+      "mainland_reporting": 6,
+      "component_cells": 91834,
+      "source_height_m": 129,
+      "primary_language_candidate_id": "L24",
+      "primary_language_candidate": "タリワ語",
+      "family_candidate_id": "F18",
+      "other_language_contact_candidates": [
+        "L09",
+        "L29",
+        "L30"
+      ],
+      "history_links": [
+        {
+          "region_id": "CV16",
+          "relation": "direct",
+          "event_ids": [
+            "CV16-E1",
+            "CV16-E2",
+            "CV16-E3",
+            "CV16-E4"
+          ],
+          "calendar_year_candidates": [
+            {
+              "era": "PRE",
+              "year": 4100
+            },
+            {
+              "era": "PRE",
+              "year": 900
+            },
+            {
+              "era": "RE",
+              "year": 501
+            },
+            {
+              "era": "RE",
+              "year": 2111
+            }
+          ]
+        }
+      ],
+      "local_predecessors_to_design": false,
+      "political_direction": "沿岸と内陸交流地域の共和国",
+      "economic_direction": "漁業・農業・港湾・技術・観光",
+      "cultural_direction": "地域の季節行事・海岸交易・移動と定住の併存",
+      "country_status": "prototype; territory, capital, population, legal status and history not adopted"
+    },
+    {
+      "id": "N30",
+      "region": "C6島嶼",
+      "name_ja": "キアレヴァ",
+      "name_en": "Kiareva",
+      "motif": "南東の温帯島嶼・起伏ある地形",
+      "anchor_requested": [
+        116.0,
+        -45.0
+      ],
+      "anchor_lon_lat": [
+        116.22000000000003,
+        -45.34350279535173
+      ],
+      "anchor_distance_km": 8.223,
+      "cell_id": 3851468,
+      "mainland_reporting": 0,
+      "component_cells": 2148,
+      "source_height_m": 16,
+      "primary_language_candidate_id": "L30",
+      "primary_language_candidate": "キアレ語",
+      "family_candidate_id": "F19",
+      "other_language_contact_candidates": [
+        "L24",
+        "L29"
+      ],
+      "history_links": [
+        {
+          "region_id": "CV15",
+          "relation": "context",
+          "event_ids": [
+            "CV15-E1",
+            "CV15-E2",
+            "CV15-E3",
+            "CV15-E4"
+          ],
+          "calendar_year_candidates": [
+            {
+              "era": "PRE",
+              "year": 4500
+            },
+            {
+              "era": "PRE",
+              "year": 450
+            },
+            {
+              "era": "RE",
+              "year": 851
+            },
+            {
+              "era": "RE",
+              "year": 2081
+            }
+          ]
+        },
+        {
+          "region_id": "CV16",
+          "relation": "context",
+          "event_ids": [
+            "CV16-E1",
+            "CV16-E2",
+            "CV16-E3",
+            "CV16-E4"
+          ],
+          "calendar_year_candidates": [
+            {
+              "era": "PRE",
+              "year": 4100
+            },
+            {
+              "era": "PRE",
+              "year": 900
+            },
+            {
+              "era": "RE",
+              "year": 501
+            },
+            {
+              "era": "RE",
+              "year": 2111
+            }
+          ]
+        }
+      ],
+      "local_predecessors_to_design": true,
+      "political_direction": "島内地域と海洋交流の議会制国家",
+      "economic_direction": "農漁業・海運・再生可能エネルギー・創作",
+      "cultural_direction": "独立した島嶼言語・航海伝承・地域自治",
+      "country_status": "prototype; territory, capital, population, legal status and history not adopted"
+    }
+  ],
+  "do_not_use_as_borders": true,
+  "language_or_culture_not_sole_national_identity": true
+}
