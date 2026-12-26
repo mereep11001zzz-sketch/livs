@@ -1,0 +1,14 @@
+{
+  "status": "three single-factor ablation tests declared before outcomes; no country-target tuning or natural adoption",
+  "WORLD112_commit": "9532b42d728887b32ff51b9ab7f1ebbf31457061",
+  "source_runner_sha": "bd25a9fa309764e462f876285c69ee17db609935ecc349ff93ee281d11275709",
+  "D_control_sha": "208380d606c2698bd786644c6e228da226ee1938143346dbb5e9b08b54a166f1",
+  "G_climate_sha": "7a325396cd9bcb936ffb12e0afe1fe7d2fbc6b07b40efdf4e078c8c3d3cae9bb",
+  "G_layer_sha": "d6b57416931017fb8695da4b5d3d443a2cf5cced4c5f6f0b2b1db4de583f9ef0",
+  "U": "Replace upper wind and horizontal flow with copies of the actual unchanged lower D wind/flow, same polar mix and 2× horizontal transfers. All exchange, temperatures, and condensation unchanged. Removes upper/lower shear and explicit return together; does not separate those two upper-wind mechanisms.",
+  "X": "Set both simultaneous vertical exchange per-step fractions to constant .035. No convergence/divergence/old resolved orographic added ascent; direct orographic condensation remains absent as in G. Upper wind/condensation remain unchanged. Removes dynamic exchange bundle; no claim convergence vs orography isolated.",
+  "C": "Use unified total-column moisture saturation in existing G base loss excluding direct resolved orography (which remains in vertical exchange). common_f = min(loss_G + .016*L*veg*thermal + front*clip((qlo+qhi)/caplo,0,1), .24); remove proportionally cl=qlo*f,cu=qhi*f, surface P=cl+cu and no upper re-evap. Same layer winds/exchange. Tests common saturation+vegetation+virga bundle, not virga alone; does not put oro directly back and double count. This is a single-column-form precipitation treatment within two-layer transport, not restored D.",
+  "fixed": "D native height / land & ocean fractions / L W54 thermal adjustments / old W58 criteria / W57 paths; original lower wind & thermal fields, eastmon, all other G rules exact; no GL local changes. D and G full outputs fixed, no rerun.",
+  "runner_sha256": "185c19b10c8af99da87775e953f9c3d0a5add35c1317a29ea49ea85c6e2ae353",
+  "frozen_utc": "2026-12-26T14:05:42.473788+00:00"
+}

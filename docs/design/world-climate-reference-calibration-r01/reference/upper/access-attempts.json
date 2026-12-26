@@ -1,0 +1,20 @@
+{
+  "status": "UNAVAILABLE_NO_NUMERICAL_UPPER_DATA",
+  "period": "1991-2020",
+  "dataset": "NOAA PSL NCEP-NCAR Reanalysis 1",
+  "attempts": [
+    {"url":"https://psl.noaa.gov/thredds/fileServer/Datasets/ncep.reanalysis.derived/pressure/uwnd.mon.ltm.1991-2020.nc","receipt":"uwnd-download.log","received_bytes":0,"result":"curl 28, 25s timeout"},
+    {"url":"https://psl.noaa.gov/thredds/fileServer/Datasets/ncep.reanalysis.derived/pressure/vwnd.mon.ltm.1991-2020.nc","receipt":"vwnd-download.log","received_bytes":0,"result":"curl 28, 25s timeout"},
+    {"url":"https://psl.noaa.gov/thredds/fileServer/Datasets/ncep.reanalysis.derived/pressure/air.mon.ltm.1991-2020.nc","receipt":"air-download.log","received_bytes":0,"result":"curl 28, 25s timeout"},
+    {"url":"https://psl.noaa.gov/thredds/fileServer/Datasets/ncep.reanalysis.derived/pressure/shum.mon.ltm.1991-2020.nc","receipt":"shum-download.log","received_bytes":0,"result":"curl 28, 25s timeout"},
+    {"url":"https://www.psl.noaa.gov/thredds/dodsC/Datasets/ncep.reanalysis/Monthlies/pressure/uwnd.mon.ltm.1991-2020.nc.ascii?uwnd[0:11][2:2][30:30][20:20]","receipt":"alternate-psl.log","received_bytes":0,"result":"curl 28, connection timeout"},
+    {"url":"https://downloads.psl.noaa.gov/Datasets/ncep.reanalysis.derived/pressure/uwnd.mon.ltm.1991-2020.nc","receipt":"alternate-ftp.log","received_bytes":0,"result":"curl 28, connection timeout; alternative URL not verified"},
+    {"url":"https://psl.noaa.gov/thredds/ncss/grid/Datasets/ncep.reanalysis.derived/pressure/uwnd.mon.ltm.1991-2020.nc?var=uwnd&north=20&south=10&west=50&east=60&vertCoord=850&time=all&accept=netcdf","receipt":"ncss.log","received_bytes":0,"result":"curl 28, connection timeout"},
+    {"url":"https://upwell.pfeg.noaa.gov/erddap/griddap/noaa_psl_4f95_8084_86d9.csv?shum[(1991-01-01T00:00:00Z):1:(2020-12-01T00:00:00Z)][(850)][(20)][(55)]","receipt":"erddap.log","received_bytes":0,"result":"curl 28, connection timeout"},
+    {"url":"https://storage.googleapis.com/weatherbench2/datasets/era5-hourly-climatology/1990-2019_6h_64x32_equiangular_conservative.zarr/.zmetadata","receipt":"weatherbench2.log","received_bytes":0,"result":"curl 28, connection timeout; alternative time period"},
+    {"url":"https://psl.noaa.gov/thredds/dodsC/Datasets/ncep.reanalysis.derived/pressure/uwnd.mon.ltm.1991-2020.nc.ascii?level,lat,lon,uwnd[0:11][2:2][30:30][20:20]","received_bytes":0,"result":"web search open reported inaccessible; cloud browser navigation also timed out on ASCII request"}
+  ],
+  "retrieved_values": 0,
+  "numerical_seasonal_validation": "NOT_RUN",
+  "no_fake_values": true
+}

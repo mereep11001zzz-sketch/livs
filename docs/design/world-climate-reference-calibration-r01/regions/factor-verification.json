@@ -1,0 +1,66 @@
+{
+  "U": {
+    "checks": {
+      "temperature_exact_G": true,
+      "land_temperature_exact_G": true,
+      "sea_temperature_exact_G": true,
+      "wind_e_exact_G": true,
+      "wind_n_exact_G": true,
+      "land_fraction_exact_G": true,
+      "ocean_fraction_exact_G": true,
+      "inland_fraction_exact_G": true,
+      "ocean_E_exact_G": true,
+      "original_orographic_uplift_exact_G": true,
+      "local_lift_exact_G": true,
+      "local_lee_exact_G": true,
+      "local_cooling_exact_G": true,
+      "U_upper_wind_exact_lower": true,
+      "U_both_exchange_exact_G": true
+    },
+    "all_checks_pass": true,
+    "scope": "U replaces full horizontal operator including cap and diffusion, not just velocity vector. Exact low/upper transfer operator arrays not persisted; source assignment reviewed. X only vertical exchange policy; C condensation convention; full per-step fields not persisted."
+  },
+  "X": {
+    "checks": {
+      "temperature_exact_G": true,
+      "land_temperature_exact_G": true,
+      "sea_temperature_exact_G": true,
+      "wind_e_exact_G": true,
+      "wind_n_exact_G": true,
+      "land_fraction_exact_G": true,
+      "ocean_fraction_exact_G": true,
+      "inland_fraction_exact_G": true,
+      "ocean_E_exact_G": true,
+      "original_orographic_uplift_exact_G": true,
+      "local_lift_exact_G": true,
+      "local_lee_exact_G": true,
+      "local_cooling_exact_G": true,
+      "X_both_winds_exact_G": true,
+      "X_both_exchange_const_0035": true
+    },
+    "all_checks_pass": true,
+    "scope": "U replaces full horizontal operator including cap and diffusion, not just velocity vector. Exact low/upper transfer operator arrays not persisted; source assignment reviewed. X only vertical exchange policy; C condensation convention; full per-step fields not persisted."
+  },
+  "C": {
+    "checks": {
+      "temperature_exact_G": true,
+      "land_temperature_exact_G": true,
+      "sea_temperature_exact_G": true,
+      "wind_e_exact_G": true,
+      "wind_n_exact_G": true,
+      "land_fraction_exact_G": true,
+      "ocean_fraction_exact_G": true,
+      "inland_fraction_exact_G": true,
+      "ocean_E_exact_G": true,
+      "original_orographic_uplift_exact_G": true,
+      "local_lift_exact_G": true,
+      "local_lee_exact_G": true,
+      "local_cooling_exact_G": true,
+      "C_both_winds_exact_G": true,
+      "C_both_exchange_exact_G": true,
+      "C_reevap_exact_zero": true
+    },
+    "all_checks_pass": true,
+    "scope": "U replaces full horizontal operator including cap and diffusion, not just velocity vector. Exact low/upper transfer operator arrays not persisted; source assignment reviewed. X only vertical exchange policy; C condensation convention; full per-step fields not persisted."
+  }
+}
