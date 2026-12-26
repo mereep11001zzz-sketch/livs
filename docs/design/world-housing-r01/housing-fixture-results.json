@@ -1,0 +1,299 @@
+{
+  "status": "synthetic design fixtures only",
+  "count": 32,
+  "passed": 32,
+  "tests": [
+    {
+      "name": "家族の人数が住戸収容条件を超える",
+      "passed": true
+    },
+    {
+      "name": "本人の予算を超える",
+      "passed": true
+    },
+    {
+      "name": "空きでも必要なアクセシビリティ不足",
+      "passed": true
+    },
+    {
+      "name": "修繕中は利用可能空室と区別",
+      "passed": true
+    },
+    {
+      "name": "貸出権限なし",
+      "passed": true
+    },
+    {
+      "name": "居住者の同意なし拒否",
+      "passed": true
+    },
+    {
+      "name": "所有者の同意なし拒否",
+      "passed": true
+    },
+    {
+      "name": "単身住宅を契約",
+      "passed": true
+    },
+    {
+      "name": "家族住宅を契約",
+      "passed": true
+    },
+    {
+      "name": "二重契約防止",
+      "passed": true
+    },
+    {
+      "name": "同じID別意図拒否",
+      "passed": true
+    },
+    {
+      "name": "同居のない二重主住居確定拒否",
+      "passed": true
+    },
+    {
+      "name": "同じ住戸を二重貸出しない",
+      "passed": true
+    },
+    {
+      "name": "空き3戸と不足2世帯が併存",
+      "passed": true
+    },
+    {
+      "name": "限られた資材では修繕完了なし",
+      "passed": true
+    },
+    {
+      "name": "施工中は完成扱いなし",
+      "passed": true
+    },
+    {
+      "name": "検査未実施では開放しない",
+      "passed": true
+    },
+    {
+      "name": "許可無しでは修繕不可",
+      "passed": true
+    },
+    {
+      "name": "修繕と検査後に利用可能",
+      "passed": true
+    },
+    {
+      "name": "住戸IDを変えず修繕記録保存",
+      "passed": true
+    },
+    {
+      "name": "修繕再送で履歴重複なし",
+      "passed": true
+    },
+    {
+      "name": "調整後に必要条件が満たせる世帯",
+      "passed": true
+    },
+    {
+      "name": "修繕しても残る不足と利用可能空室",
+      "passed": true
+    },
+    {
+      "name": "賃貸契約時点では家賃支払い未発生",
+      "passed": true
+    },
+    {
+      "name": "14日家賃39200リンを支払う",
+      "passed": true
+    },
+    {
+      "name": "元H02の生活費と整合",
+      "passed": true
+    },
+    {
+      "name": "家賃再送で二重課金しない",
+      "passed": true
+    },
+    {
+      "name": "同一支払ID異なる金額拒否",
+      "passed": true
+    },
+    {
+      "name": "支払済み期間の追加請求拒否",
+      "passed": true
+    },
+    {
+      "name": "家賃支払の資金保存",
+      "passed": true
+    },
+    {
+      "name": "専有30+45m²と共用15m²が延床90m²内",
+      "passed": true
+    },
+    {
+      "name": "別の住戸共有部を二重加算しない",
+      "passed": true
+    }
+  ],
+  "comparison": {
+    "initial": {
+      "households": 4,
+      "units": 5,
+      "matched": 2,
+      "unmatched": 2,
+      "usable_empty": 2,
+      "repair_hold": 1
+    },
+    "after_repair": {
+      "matched": 3,
+      "unmatched": 1,
+      "usable_empty": 2,
+      "repair_hold": 0
+    }
+  },
+  "final": {
+    "houses": {
+      "A": {
+        "people": 1,
+        "budget": 39200,
+        "needs_accessible": false
+      },
+      "B": {
+        "people": 3,
+        "budget": 52000,
+        "needs_accessible": false
+      },
+      "C": {
+        "people": 2,
+        "budget": 31000,
+        "needs_accessible": true
+      },
+      "D": {
+        "people": 1,
+        "budget": 35000,
+        "needs_accessible": false
+      }
+    },
+    "units": {
+      "U1": {
+        "capacity": 1,
+        "net_area": 30,
+        "rent": 39200,
+        "accessible": true,
+        "condition": "ready",
+        "rights": true,
+        "owner": "OWNER1"
+      },
+      "U2": {
+        "capacity": 3,
+        "net_area": 62,
+        "rent": 48000,
+        "accessible": true,
+        "condition": "ready",
+        "rights": true,
+        "owner": "OWNER2"
+      },
+      "U3": {
+        "capacity": 2,
+        "net_area": 45,
+        "rent": 31000,
+        "accessible": false,
+        "condition": "ready",
+        "rights": true,
+        "owner": "OWNER3"
+      },
+      "U4": {
+        "capacity": 2,
+        "net_area": 45,
+        "rent": 30000,
+        "accessible": true,
+        "condition": "ready",
+        "rights": true,
+        "owner": "OWNER3"
+      },
+      "U5": {
+        "capacity": 1,
+        "net_area": 30,
+        "rent": 45000,
+        "accessible": true,
+        "condition": "ready",
+        "rights": true,
+        "owner": "OWNER4"
+      }
+    },
+    "occupancy": {
+      "U1": "A",
+      "U2": "B",
+      "U4": "C"
+    },
+    "events": {
+      "L1": [
+        "lease",
+        "A",
+        "U1",
+        true,
+        true
+      ],
+      "L2": [
+        "lease",
+        "B",
+        "U2",
+        true,
+        true
+      ],
+      "R1": [
+        "repair",
+        "U4",
+        true,
+        true,
+        true,
+        true
+      ],
+      "L3": [
+        "lease",
+        "C",
+        "U4",
+        true,
+        true
+      ]
+    },
+    "leases": {
+      "L1": {
+        "household": "A",
+        "unit": "U1",
+        "rent_14d": 39200,
+        "active": true,
+        "paid": 39200
+      },
+      "L2": {
+        "household": "B",
+        "unit": "U2",
+        "rent_14d": 48000,
+        "active": true,
+        "paid": 0
+      },
+      "L3": {
+        "household": "C",
+        "unit": "U4",
+        "rent_14d": 30000,
+        "active": true,
+        "paid": 0
+      }
+    },
+    "deposit_receivable": {},
+    "wallet": {
+      "A": 65760,
+      "OWNER1": 39200
+    },
+    "payment_events": {
+      "P1": [
+        "rent",
+        "L1",
+        39200
+      ]
+    },
+    "building_history": [
+      {
+        "unit": "U4",
+        "change": "repair_completed"
+      }
+    ]
+  }
+}
