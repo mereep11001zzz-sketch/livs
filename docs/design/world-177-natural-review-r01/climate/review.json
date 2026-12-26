@@ -1,0 +1,1443 @@
+{
+  "status": "Fixed-atmosphere temperature and hypothetical root-zone sensitivity only; not actual coupled climate/hydrology/soil or accepted biome. New precipitation not calculated.",
+  "fixed_source_sha256": {
+    "elevation-candidate.npz": "d913d8003a2491993a097bf7131c7914bba59c059687cb978cafbe974f6ca216",
+    "island-patch.npz": "aa4b2c3e8a6967e06139e740ae23f5d5af2e9193a887d7a5964f47d79f85dbd7",
+    "terrain-C-patch.npz": "33e35f29566617e1c72c52fe651e5d97ae5142a6907aae771477ede96371257b",
+    "combined-land-topology.npz": "8a46b0603b899697ac1f4e48b83f0a6be92f6c3e0047a31768e124e769d957c1",
+    "territorial-allocation-candidate.npz": "7b9df712d46b3011a01306b5b686c1f2bfabd318afa4ff07875cea9253ca25bb",
+    "climate-candidate.npz": "6457524096a189e78ea503d9dd65500eca423f006d12a47140f326f5598a2a5a"
+  },
+  "region_patch_hashes": {
+    "central": "589aafd71ba04e3b5719bada1336e0f88cb3a16e1f7c92d7f7d1e78a871f1fde",
+    "east-C2-hybrid": "1e48b19c50a8b4db61f222f60bf79d2a0be29f266c8e91dc585296ba2a55eba2",
+    "arabia": "af65584d88c0a7cdfdcef799155e7265314da67da237d07411d64d6fb24d7f77"
+  },
+  "coarse_grid": [
+    300,
+    600
+  ],
+  "new_native_land_cells": 31755,
+  "coarse_domain_fraction_changed_cells": 1547,
+  "coarse_new_land_changed_cells": 1527,
+  "thermal_reference_land_fraction_min": 0.5,
+  "thermal_distance_cutoff_km": 150,
+  "lapse_C_per_km": [
+    4,
+    6,
+    8
+  ],
+  "precipitation": "W58 same coarse atmospheric column only, frozen despite old land/ocean change; not local new-land prediction. 0.7/1.3 are hypothetical sensitivity, not inferred climate probabilities.",
+  "water": "W62 bucket demand/classification and W64 C6-E root-depth test parameters (0.5/1.0m, 0.12 fine-earth water, 0.15 stones), no geological material assignment; no frozen water model; require all tested seasonal temperatures >3C to classify hypothetically. Code 0 means unknown, not ocean.",
+  "new_land_total": {
+    "cells": 31755,
+    "supported_cells": 29714,
+    "warm_ecology_test_cells": 25514,
+    "unknown_ecology_cells": 6241,
+    "reference_distance_km_p50_p95_max": [
+      52.20237345325603,
+      155.77287940203868,
+      193.3544222411127
+    ],
+    "terrain_m_p50_p95_max": [
+      61.0,
+      1209.2999999999993,
+      2743.0
+    ],
+    "mean_seasonal_temp_C_4_6_8C_per_km": [
+      [
+        17.70654023299776,
+        24.794604705092727,
+        21.70012374556768,
+        13.60639321205192
+      ],
+      [
+        17.351599459334384,
+        24.439663931430808,
+        21.345182971905395,
+        13.251452438388666
+      ],
+      [
+        16.996658685671104,
+        24.084723157767765,
+        20.990242198242022,
+        12.89651166472586
+      ]
+    ],
+    "temp6_minmax_C_by_season": [
+      [
+        -2.9978277282774766,
+        28.534335260197565
+      ],
+      [
+        5.5881899065429685,
+        30.158839774797567
+      ],
+      [
+        2.2624958049962345,
+        29.703641841867135
+      ],
+      [
+        -8.387967679361973,
+        25.986413444506734
+      ]
+    ],
+    "frozen_W58_column_precip_mean_mm_seasons": [
+      176.61440178148897,
+      296.16824587294735,
+      251.78231222908602,
+      144.3290241928822
+    ],
+    "frozen_W58_column_annual_mm_p50_p95": [
+      744.9320282081717,
+      2048.573091648563
+    ],
+    "six_cases": [
+      {
+        "capacity_mm": 51.0,
+        "precip_stress_multiplier": 0.7,
+        "conditional_category_counts": {
+          "0": 6241,
+          "1": 2621,
+          "2": 6561,
+          "3": 5604,
+          "4": 77,
+          "5": 399,
+          "6": 232,
+          "7": 4784,
+          "8": 5236
+        },
+        "mean_water_satisfaction": 0.6571645874027285,
+        "max_balance_residual_mm": 0
+      },
+      {
+        "capacity_mm": 51.0,
+        "precip_stress_multiplier": 1,
+        "conditional_category_counts": {
+          "0": 6241,
+          "1": 6863,
+          "2": 2319,
+          "3": 3372,
+          "4": 1066,
+          "5": 3746,
+          "6": 340,
+          "7": 6476,
+          "8": 1332
+        },
+        "mean_water_satisfaction": 0.780748829531729,
+        "max_balance_residual_mm": 0
+      },
+      {
+        "capacity_mm": 51.0,
+        "precip_stress_multiplier": 1.3,
+        "conditional_category_counts": {
+          "0": 6241,
+          "1": 7950,
+          "2": 1232,
+          "3": 2774,
+          "4": 3666,
+          "5": 3423,
+          "6": 1617,
+          "7": 4140,
+          "8": 712
+        },
+        "mean_water_satisfaction": 0.8544278883709265,
+        "max_balance_residual_mm": 0
+      },
+      {
+        "capacity_mm": 102.0,
+        "precip_stress_multiplier": 0.7,
+        "conditional_category_counts": {
+          "0": 6241,
+          "1": 2621,
+          "2": 6561,
+          "3": 5382,
+          "4": 77,
+          "5": 696,
+          "6": 157,
+          "7": 4784,
+          "8": 5236
+        },
+        "mean_water_satisfaction": 0.6685110922200307,
+        "max_balance_residual_mm": 0
+      },
+      {
+        "capacity_mm": 102.0,
+        "precip_stress_multiplier": 1,
+        "conditional_category_counts": {
+          "0": 6241,
+          "1": 6863,
+          "2": 2319,
+          "3": 2589,
+          "4": 1066,
+          "5": 4529,
+          "6": 340,
+          "7": 6476,
+          "8": 1332
+        },
+        "mean_water_satisfaction": 0.7937630633368233,
+        "max_balance_residual_mm": 0
+      },
+      {
+        "capacity_mm": 102.0,
+        "precip_stress_multiplier": 1.3,
+        "conditional_category_counts": {
+          "0": 6241,
+          "1": 7950,
+          "2": 1232,
+          "3": 1989,
+          "4": 3666,
+          "5": 4208,
+          "6": 1617,
+          "7": 4140,
+          "8": 712
+        },
+        "mean_water_satisfaction": 0.8675133480429889,
+        "max_balance_residual_mm": 0
+      }
+    ],
+    "category_sensitive_cells": 20866
+  },
+  "region_summaries": {
+    "central": {
+      "cells": 942,
+      "supported_cells": 942,
+      "warm_ecology_test_cells": 942,
+      "unknown_ecology_cells": 0,
+      "reference_distance_km_p50_p95_max": [
+        25.753876436020292,
+        41.30617332549805,
+        48.42972006945676
+      ],
+      "terrain_m_p50_p95_max": [
+        33.0,
+        127.0,
+        230.0
+      ],
+      "mean_seasonal_temp_C_4_6_8C_per_km": [
+        [
+          27.468461818545293,
+          29.567214079200344,
+          29.009544780745337,
+          24.699677493371922
+        ],
+        [
+          27.42228257268178,
+          29.521034833336792,
+          28.963365534881863,
+          24.653498247508377
+        ],
+        [
+          27.376103326818246,
+          29.474855587473304,
+          28.91718628901833,
+          24.60731900164495
+        ]
+      ],
+      "temp6_minmax_C_by_season": [
+        [
+          26.64108248437304,
+          28.34617398099782
+        ],
+        [
+          28.23032095787818,
+          30.158839774797567
+        ],
+        [
+          28.004999577754468,
+          29.503503744362998
+        ],
+        [
+          23.541686119820508,
+          25.90982939921977
+        ]
+      ],
+      "frozen_W58_column_precip_mean_mm_seasons": [
+        586.1788535283483,
+        475.6382942924104,
+        755.9701916115916,
+        449.91779864511875
+      ],
+      "frozen_W58_column_annual_mm_p50_p95": [
+        2310.1105460398016,
+        2973.663755621629
+      ],
+      "six_cases": [
+        {
+          "capacity_mm": 51.0,
+          "precip_stress_multiplier": 0.7,
+          "conditional_category_counts": {
+            "1": 608,
+            "2": 334
+          },
+          "mean_water_satisfaction": 0.9225659057372515,
+          "max_balance_residual_mm": 0
+        },
+        {
+          "capacity_mm": 51.0,
+          "precip_stress_multiplier": 1,
+          "conditional_category_counts": {
+            "1": 729,
+            "2": 213
+          },
+          "mean_water_satisfaction": 0.9549283530029048,
+          "max_balance_residual_mm": 0
+        },
+        {
+          "capacity_mm": 51.0,
+          "precip_stress_multiplier": 1.3,
+          "conditional_category_counts": {
+            "1": 753,
+            "2": 189
+          },
+          "mean_water_satisfaction": 0.9701067360015567,
+          "max_balance_residual_mm": 0
+        },
+        {
+          "capacity_mm": 102.0,
+          "precip_stress_multiplier": 0.7,
+          "conditional_category_counts": {
+            "1": 608,
+            "2": 334
+          },
+          "mean_water_satisfaction": 0.9497241657471637,
+          "max_balance_residual_mm": 0
+        },
+        {
+          "capacity_mm": 102.0,
+          "precip_stress_multiplier": 1,
+          "conditional_category_counts": {
+            "1": 729,
+            "2": 213
+          },
+          "mean_water_satisfaction": 0.975339144747442,
+          "max_balance_residual_mm": 0
+        },
+        {
+          "capacity_mm": 102.0,
+          "precip_stress_multiplier": 1.3,
+          "conditional_category_counts": {
+            "1": 753,
+            "2": 189
+          },
+          "mean_water_satisfaction": 0.9837523455069178,
+          "max_balance_residual_mm": 0
+        }
+      ],
+      "category_sensitive_cells": 145
+    },
+    "east_mediterranean": {
+      "cells": 943,
+      "supported_cells": 943,
+      "warm_ecology_test_cells": 943,
+      "unknown_ecology_cells": 0,
+      "reference_distance_km_p50_p95_max": [
+        18.254548047834522,
+        39.19099201618669,
+        47.10409185190375
+      ],
+      "terrain_m_p50_p95_max": [
+        38.0,
+        123.89999999999998,
+        161.0
+      ],
+      "mean_seasonal_temp_C_4_6_8C_per_km": [
+        [
+          17.172824363659117,
+          25.68621824781977,
+          21.659408570693234,
+          11.945197152246257
+        ],
+        [
+          17.167635542108,
+          25.68102942626861,
+          21.654219749142076,
+          11.940008330695095
+        ],
+        [
+          17.162446720556893,
+          25.675840604717525,
+          21.649030927590996,
+          11.93481950914397
+        ]
+      ],
+      "temp6_minmax_C_by_season": [
+        [
+          14.400686120132075,
+          20.56831231113746
+        ],
+        [
+          24.875807616175475,
+          28.056802635420862
+        ],
+        [
+          19.621701447964558,
+          24.305513237401588
+        ],
+        [
+          8.089052560493245,
+          15.943767877863351
+        ]
+      ],
+      "frozen_W58_column_precip_mean_mm_seasons": [
+        81.31513841496307,
+        187.41399060444817,
+        100.32620045933345,
+        64.35799375219251
+      ],
+      "frozen_W58_column_annual_mm_p50_p95": [
+        364.84491093085876,
+        749.229371528723
+      ],
+      "six_cases": [
+        {
+          "capacity_mm": 51.0,
+          "precip_stress_multiplier": 0.7,
+          "conditional_category_counts": {
+            "3": 90,
+            "5": 7,
+            "7": 402,
+            "8": 444
+          },
+          "mean_water_satisfaction": 0.3929431612184243,
+          "max_balance_residual_mm": 0
+        },
+        {
+          "capacity_mm": 51.0,
+          "precip_stress_multiplier": 1,
+          "conditional_category_counts": {
+            "3": 250,
+            "4": 3,
+            "5": 24,
+            "6": 17,
+            "7": 649
+          },
+          "mean_water_satisfaction": 0.5453757282935193,
+          "max_balance_residual_mm": 0
+        },
+        {
+          "capacity_mm": 51.0,
+          "precip_stress_multiplier": 1.3,
+          "conditional_category_counts": {
+            "3": 354,
+            "4": 12,
+            "5": 57,
+            "6": 94,
+            "7": 426
+          },
+          "mean_water_satisfaction": 0.6764584190458118,
+          "max_balance_residual_mm": 0
+        },
+        {
+          "capacity_mm": 102.0,
+          "precip_stress_multiplier": 0.7,
+          "conditional_category_counts": {
+            "3": 69,
+            "5": 28,
+            "7": 402,
+            "8": 444
+          },
+          "mean_water_satisfaction": 0.3945010526114122,
+          "max_balance_residual_mm": 0
+        },
+        {
+          "capacity_mm": 102.0,
+          "precip_stress_multiplier": 1,
+          "conditional_category_counts": {
+            "3": 216,
+            "4": 3,
+            "5": 58,
+            "6": 17,
+            "7": 649
+          },
+          "mean_water_satisfaction": 0.5499803274167396,
+          "max_balance_residual_mm": 0
+        },
+        {
+          "capacity_mm": 102.0,
+          "precip_stress_multiplier": 1.3,
+          "conditional_category_counts": {
+            "3": 231,
+            "4": 12,
+            "5": 180,
+            "6": 94,
+            "7": 426
+          },
+          "mean_water_satisfaction": 0.688374162724459,
+          "max_balance_residual_mm": 0
+        }
+      ],
+      "category_sensitive_cells": 943
+    },
+    "arabia": {
+      "cells": 29870,
+      "supported_cells": 27829,
+      "warm_ecology_test_cells": 23629,
+      "unknown_ecology_cells": 6241,
+      "reference_distance_km_p50_p95_max": [
+        57.105156053359856,
+        157.0603725668812,
+        193.3544222411127
+      ],
+      "terrain_m_p50_p95_max": [
+        61.0,
+        1303.5499999999993,
+        2743.0
+      ],
+      "mean_seasonal_temp_C_4_6_8C_per_km": [
+        [
+          17.394188511096168,
+          24.602841091552982,
+          21.45408255812886,
+          13.287180667274695
+        ],
+        [
+          17.016944763914736,
+          24.22559734437296,
+          21.076838810948697,
+          12.909936920093443
+        ],
+        [
+          16.639701016733962,
+          23.848353597192254,
+          20.699595063767717,
+          12.532693172912964
+        ]
+      ],
+      "temp6_minmax_C_by_season": [
+        [
+          -2.9978277282774766,
+          28.534335260197565
+        ],
+        [
+          5.5881899065429685,
+          30.111490132202036
+        ],
+        [
+          2.2624958049962345,
+          29.703641841867135
+        ],
+        [
+          -8.387967679361973,
+          25.986413444506734
+        ]
+      ],
+      "frozen_W58_column_precip_mean_mm_seasons": [
+        166.70671821299408,
+        293.9417469478429,
+        240.6634013158158,
+        137.21647167100932
+      ],
+      "frozen_W58_column_annual_mm_p50_p95": [
+        740.3107370278952,
+        1962.5371313642354
+      ],
+      "six_cases": [
+        {
+          "capacity_mm": 51.0,
+          "precip_stress_multiplier": 0.7,
+          "conditional_category_counts": {
+            "0": 6241,
+            "1": 2013,
+            "2": 6227,
+            "3": 5514,
+            "4": 77,
+            "5": 392,
+            "6": 232,
+            "7": 4382,
+            "8": 4792
+          },
+          "mean_water_satisfaction": 0.6571287315908314,
+          "max_balance_residual_mm": 0
+        },
+        {
+          "capacity_mm": 51.0,
+          "precip_stress_multiplier": 1,
+          "conditional_category_counts": {
+            "0": 6241,
+            "1": 6134,
+            "2": 2106,
+            "3": 3122,
+            "4": 1063,
+            "5": 3722,
+            "6": 323,
+            "7": 5827,
+            "8": 1332
+          },
+          "mean_water_satisfaction": 0.7831983501782983,
+          "max_balance_residual_mm": 0
+        },
+        {
+          "capacity_mm": 51.0,
+          "precip_stress_multiplier": 1.3,
+          "conditional_category_counts": {
+            "0": 6241,
+            "1": 7197,
+            "2": 1043,
+            "3": 2420,
+            "4": 3654,
+            "5": 3366,
+            "6": 1523,
+            "7": 3714,
+            "8": 712
+          },
+          "mean_water_satisfaction": 0.8569187146905138,
+          "max_balance_residual_mm": 0
+        },
+        {
+          "capacity_mm": 102.0,
+          "precip_stress_multiplier": 0.7,
+          "conditional_category_counts": {
+            "0": 6241,
+            "1": 2013,
+            "2": 6227,
+            "3": 5313,
+            "4": 77,
+            "5": 668,
+            "6": 157,
+            "7": 4382,
+            "8": 4792
+          },
+          "mean_water_satisfaction": 0.6682355304987717,
+          "max_balance_residual_mm": 0
+        },
+        {
+          "capacity_mm": 102.0,
+          "precip_stress_multiplier": 1,
+          "conditional_category_counts": {
+            "0": 6241,
+            "1": 6134,
+            "2": 2106,
+            "3": 2373,
+            "4": 1063,
+            "5": 4471,
+            "6": 323,
+            "7": 5827,
+            "8": 1332
+          },
+          "mean_water_satisfaction": 0.7962533274734283,
+          "max_balance_residual_mm": 0
+        },
+        {
+          "capacity_mm": 102.0,
+          "precip_stress_multiplier": 1.3,
+          "conditional_category_counts": {
+            "0": 6241,
+            "1": 7197,
+            "2": 1043,
+            "3": 1758,
+            "4": 3654,
+            "5": 4028,
+            "6": 1523,
+            "7": 3714,
+            "8": 712
+          },
+          "mean_water_satisfaction": 0.8700285249926845,
+          "max_balance_residual_mm": 0
+        }
+      ],
+      "category_sensitive_cells": 19778
+    }
+  },
+  "pending_regions": {
+    "ARE": {
+      "cells": 780,
+      "supported_cells": 754,
+      "warm_ecology_test_cells": 754,
+      "unknown_ecology_cells": 26,
+      "reference_distance_km_p50_p95_max": [
+        124.89606928915165,
+        148.35649408152315,
+        153.16743355863966
+      ],
+      "terrain_m_p50_p95_max": [
+        52.0,
+        629.7499999999993,
+        1123.0
+      ],
+      "mean_seasonal_temp_C_4_6_8C_per_km": [
+        [
+          20.21020416157289,
+          26.21676563920866,
+          23.919518134088232,
+          16.617751064906564
+        ],
+        [
+          20.006533427565806,
+          26.01309490520151,
+          23.715847400081223,
+          16.41408033089958
+        ],
+        [
+          19.802862693558758,
+          25.809424171194504,
+          23.512176666074193,
+          16.210409596892575
+        ]
+      ],
+      "temp6_minmax_C_by_season": [
+        [
+          14.2036135032512,
+          21.103079818633702
+        ],
+        [
+          20.001517293792034,
+          28.3270563292059
+        ],
+        [
+          17.860861661732407,
+          24.636582154595708
+        ],
+        [
+          9.478108758984682,
+          17.73395586909029
+        ]
+      ],
+      "frozen_W58_column_precip_mean_mm_seasons": [
+        183.75900753964248,
+        263.1102654439776,
+        220.3554292044108,
+        88.84329583195854
+      ],
+      "frozen_W58_column_annual_mm_p50_p95": [
+        752.1239594272612,
+        860.579520855297
+      ],
+      "six_cases": [
+        {
+          "capacity_mm": 51.0,
+          "precip_stress_multiplier": 0.7,
+          "conditional_category_counts": {
+            "0": 26,
+            "3": 704,
+            "7": 50
+          },
+          "mean_water_satisfaction": 0.6419080396099034,
+          "max_balance_residual_mm": 0
+        },
+        {
+          "capacity_mm": 51.0,
+          "precip_stress_multiplier": 1,
+          "conditional_category_counts": {
+            "0": 26,
+            "3": 252,
+            "5": 494,
+            "6": 8
+          },
+          "mean_water_satisfaction": 0.9050392006863821,
+          "max_balance_residual_mm": 0
+        },
+        {
+          "capacity_mm": 51.0,
+          "precip_stress_multiplier": 1.3,
+          "conditional_category_counts": {
+            "0": 26,
+            "4": 345,
+            "5": 409
+          },
+          "mean_water_satisfaction": 0.9910143845100994,
+          "max_balance_residual_mm": 0
+        },
+        {
+          "capacity_mm": 102.0,
+          "precip_stress_multiplier": 0.7,
+          "conditional_category_counts": {
+            "0": 26,
+            "3": 704,
+            "7": 50
+          },
+          "mean_water_satisfaction": 0.6419080396099034,
+          "max_balance_residual_mm": 0
+        },
+        {
+          "capacity_mm": 102.0,
+          "precip_stress_multiplier": 1,
+          "conditional_category_counts": {
+            "0": 26,
+            "3": 252,
+            "5": 494,
+            "6": 8
+          },
+          "mean_water_satisfaction": 0.9150886926788603,
+          "max_balance_residual_mm": 0
+        },
+        {
+          "capacity_mm": 102.0,
+          "precip_stress_multiplier": 1.3,
+          "conditional_category_counts": {
+            "0": 26,
+            "4": 345,
+            "5": 409
+          },
+          "mean_water_satisfaction": 0.9988455043745603,
+          "max_balance_residual_mm": 0
+        }
+      ],
+      "category_sensitive_cells": 754
+    },
+    "QAT": {
+      "cells": 125,
+      "supported_cells": 125,
+      "warm_ecology_test_cells": 125,
+      "unknown_ecology_cells": 0,
+      "reference_distance_km_p50_p95_max": [
+        101.53914501149784,
+        110.47616563763025,
+        111.99002767054088
+      ],
+      "terrain_m_p50_p95_max": [
+        35.0,
+        42.0,
+        44.0
+      ],
+      "mean_seasonal_temp_C_4_6_8C_per_km": [
+        [
+          18.775647887635117,
+          26.120130876103552,
+          22.87940732390553,
+          14.237108774590057
+        ],
+        [
+          18.746959066759395,
+          26.09144205522784,
+          22.8507185030298,
+          14.208419953714351
+        ],
+        [
+          18.718270245883673,
+          26.062753234352122,
+          22.822029682154106,
+          14.179731132838622
+        ]
+      ],
+      "temp6_minmax_C_by_season": [
+        [
+          17.817580876302955,
+          19.502906102591666
+        ],
+        [
+          25.207555227059206,
+          26.483999085902806
+        ],
+        [
+          22.11103350711414,
+          23.450008983911594
+        ],
+        [
+          13.607346329755579,
+          15.117593575699125
+        ]
+      ],
+      "frozen_W58_column_precip_mean_mm_seasons": [
+        117.17665208856914,
+        235.13747021739422,
+        147.76511396350068,
+        75.35280673738143
+      ],
+      "frozen_W58_column_annual_mm_p50_p95": [
+        587.491572536834,
+        629.9790733073692
+      ],
+      "six_cases": [
+        {
+          "capacity_mm": 51.0,
+          "precip_stress_multiplier": 0.7,
+          "conditional_category_counts": {
+            "7": 125
+          },
+          "mean_water_satisfaction": 0.5085491986168438,
+          "max_balance_residual_mm": 0
+        },
+        {
+          "capacity_mm": 51.0,
+          "precip_stress_multiplier": 1,
+          "conditional_category_counts": {
+            "3": 125
+          },
+          "mean_water_satisfaction": 0.7264988551669198,
+          "max_balance_residual_mm": 0
+        },
+        {
+          "capacity_mm": 51.0,
+          "precip_stress_multiplier": 1.3,
+          "conditional_category_counts": {
+            "5": 125
+          },
+          "mean_water_satisfaction": 0.9222470519249827,
+          "max_balance_residual_mm": 0
+        },
+        {
+          "capacity_mm": 102.0,
+          "precip_stress_multiplier": 0.7,
+          "conditional_category_counts": {
+            "7": 125
+          },
+          "mean_water_satisfaction": 0.5085491986168438,
+          "max_balance_residual_mm": 0
+        },
+        {
+          "capacity_mm": 102.0,
+          "precip_stress_multiplier": 1,
+          "conditional_category_counts": {
+            "3": 125
+          },
+          "mean_water_satisfaction": 0.7264988551669198,
+          "max_balance_residual_mm": 0
+        },
+        {
+          "capacity_mm": 102.0,
+          "precip_stress_multiplier": 1.3,
+          "conditional_category_counts": {
+            "5": 125
+          },
+          "mean_water_satisfaction": 0.9428730067767033,
+          "max_balance_residual_mm": 0
+        }
+      ],
+      "category_sensitive_cells": 125
+    },
+    "KWT": {
+      "cells": 137,
+      "supported_cells": 137,
+      "warm_ecology_test_cells": 137,
+      "unknown_ecology_cells": 0,
+      "reference_distance_km_p50_p95_max": [
+        23.158424914183705,
+        32.52581882882834,
+        37.59389350037577
+      ],
+      "terrain_m_p50_p95_max": [
+        39.0,
+        46.0,
+        47.0
+      ],
+      "mean_seasonal_temp_C_4_6_8C_per_km": [
+        [
+          16.91477555989412,
+          24.805296507958076,
+          21.41147988805529,
+          12.478490179421232
+        ],
+        [
+          16.88059944997572,
+          24.771120398039663,
+          21.377303778136884,
+          12.444314069502813
+        ],
+        [
+          16.846423340057285,
+          24.736944288121254,
+          21.34312766821845,
+          12.410137959584393
+        ]
+      ],
+      "temp6_minmax_C_by_season": [
+        [
+          16.810905392235654,
+          17.820115131067034
+        ],
+        [
+          24.628744557165653,
+          27.025468375264996
+        ],
+        [
+          21.301762654726538,
+          22.336026547724156
+        ],
+        [
+          10.753148141151316,
+          12.575996725884997
+        ]
+      ],
+      "frozen_W58_column_precip_mean_mm_seasons": [
+        32.298101896209154,
+        185.14129936172057,
+        47.17016119208502,
+        57.41175951112286
+      ],
+      "frozen_W58_column_annual_mm_p50_p95": [
+        323.4504046900059,
+        338.7072378291673
+      ],
+      "six_cases": [
+        {
+          "capacity_mm": 51.0,
+          "precip_stress_multiplier": 0.7,
+          "conditional_category_counts": {
+            "8": 137
+          },
+          "mean_water_satisfaction": 0.3020287979175304,
+          "max_balance_residual_mm": 0
+        },
+        {
+          "capacity_mm": 51.0,
+          "precip_stress_multiplier": 1,
+          "conditional_category_counts": {
+            "7": 137
+          },
+          "mean_water_satisfaction": 0.4314697113107577,
+          "max_balance_residual_mm": 0
+        },
+        {
+          "capacity_mm": 51.0,
+          "precip_stress_multiplier": 1.3,
+          "conditional_category_counts": {
+            "3": 2,
+            "7": 135
+          },
+          "mean_water_satisfaction": 0.5602168662265951,
+          "max_balance_residual_mm": 0
+        },
+        {
+          "capacity_mm": 102.0,
+          "precip_stress_multiplier": 0.7,
+          "conditional_category_counts": {
+            "8": 137
+          },
+          "mean_water_satisfaction": 0.3020287979175304,
+          "max_balance_residual_mm": 0
+        },
+        {
+          "capacity_mm": 102.0,
+          "precip_stress_multiplier": 1,
+          "conditional_category_counts": {
+            "7": 137
+          },
+          "mean_water_satisfaction": 0.4314697113107577,
+          "max_balance_residual_mm": 0
+        },
+        {
+          "capacity_mm": 102.0,
+          "precip_stress_multiplier": 1.3,
+          "conditional_category_counts": {
+            "3": 2,
+            "7": 135
+          },
+          "mean_water_satisfaction": 0.560910624703985,
+          "max_balance_residual_mm": 0
+        }
+      ],
+      "category_sensitive_cells": 137
+    },
+    "OMN": {
+      "cells": 2954,
+      "supported_cells": 2068,
+      "warm_ecology_test_cells": 2068,
+      "unknown_ecology_cells": 886,
+      "reference_distance_km_p50_p95_max": [
+        109.48551273457952,
+        183.67619752653607,
+        193.3544222411127
+      ],
+      "terrain_m_p50_p95_max": [
+        59.0,
+        763.3999999999996,
+        1279.0
+      ],
+      "mean_seasonal_temp_C_4_6_8C_per_km": [
+        [
+          20.662620765363627,
+          26.2776116063331,
+          24.214394724144768,
+          17.27885059336217
+        ],
+        [
+          20.366086347015987,
+          25.981077187985647,
+          23.917860305797284,
+          16.98231617501429
+        ],
+        [
+          20.069551928668325,
+          25.684542769637897,
+          23.621325887449668,
+          16.685781756666998
+        ]
+      ],
+      "temp6_minmax_C_by_season": [
+        [
+          13.2676135032512,
+          21.265079818633705
+        ],
+        [
+          19.065517293792034,
+          28.205328289691952
+        ],
+        [
+          16.924861661732407,
+          24.79858215459571
+        ],
+        [
+          9.845697578845664,
+          17.895955869090294
+        ]
+      ],
+      "frozen_W58_column_precip_mean_mm_seasons": [
+        152.85726708878673,
+        410.9522115683901,
+        249.26831697297445,
+        159.6327427829738
+      ],
+      "frozen_W58_column_annual_mm_p50_p95": [
+        977.8555299039467,
+        1266.7842289478963
+      ],
+      "six_cases": [
+        {
+          "capacity_mm": 51.0,
+          "precip_stress_multiplier": 0.7,
+          "conditional_category_counts": {
+            "0": 886,
+            "3": 1988,
+            "5": 18,
+            "6": 18,
+            "7": 44
+          },
+          "mean_water_satisfaction": 0.7244515668988603,
+          "max_balance_residual_mm": 0
+        },
+        {
+          "capacity_mm": 51.0,
+          "precip_stress_multiplier": 1,
+          "conditional_category_counts": {
+            "0": 886,
+            "3": 489,
+            "4": 513,
+            "5": 1065,
+            "6": 1
+          },
+          "mean_water_satisfaction": 0.9249251627449314,
+          "max_balance_residual_mm": 0
+        },
+        {
+          "capacity_mm": 51.0,
+          "precip_stress_multiplier": 1.3,
+          "conditional_category_counts": {
+            "0": 886,
+            "3": 9,
+            "4": 1428,
+            "5": 631
+          },
+          "mean_water_satisfaction": 0.9885354148735722,
+          "max_balance_residual_mm": 0
+        },
+        {
+          "capacity_mm": 102.0,
+          "precip_stress_multiplier": 0.7,
+          "conditional_category_counts": {
+            "0": 886,
+            "3": 1873,
+            "5": 133,
+            "6": 18,
+            "7": 44
+          },
+          "mean_water_satisfaction": 0.7379135368691175,
+          "max_balance_residual_mm": 0
+        },
+        {
+          "capacity_mm": 102.0,
+          "precip_stress_multiplier": 1,
+          "conditional_category_counts": {
+            "0": 886,
+            "3": 231,
+            "4": 513,
+            "5": 1323,
+            "6": 1
+          },
+          "mean_water_satisfaction": 0.9556956197056876,
+          "max_balance_residual_mm": 0
+        },
+        {
+          "capacity_mm": 102.0,
+          "precip_stress_multiplier": 1.3,
+          "conditional_category_counts": {
+            "0": 886,
+            "3": 2,
+            "4": 1428,
+            "5": 638
+          },
+          "mean_water_satisfaction": 0.9987713745658436,
+          "max_balance_residual_mm": 0
+        }
+      ],
+      "category_sensitive_cells": 2068
+    },
+    "PSX": {
+      "cells": 47,
+      "supported_cells": 47,
+      "warm_ecology_test_cells": 47,
+      "unknown_ecology_cells": 0,
+      "reference_distance_km_p50_p95_max": [
+        27.888742595648463,
+        33.52548893195243,
+        33.98177390238143
+      ],
+      "terrain_m_p50_p95_max": [
+        38.0,
+        43.0,
+        44.0
+      ],
+      "mean_seasonal_temp_C_4_6_8C_per_km": [
+        [
+          15.778140107997968,
+          25.70222454516396,
+          20.671992022445174,
+          9.850746571594298
+        ],
+        [
+          15.760254150551157,
+          25.68433858771716,
+          20.654106064998363,
+          9.832860614147489
+        ],
+        [
+          15.742368193104351,
+          25.666452630270363,
+          20.63622010755155,
+          9.814974656700679
+        ]
+      ],
+      "temp6_minmax_C_by_season": [
+        [
+          15.34770739262698,
+          16.377495196662217
+        ],
+        [
+          24.9072709057118,
+          26.036991039393428
+        ],
+        [
+          20.383269587970585,
+          20.967968195415448
+        ],
+        [
+          9.152499690123731,
+          11.151197917734855
+        ]
+      ],
+      "frozen_W58_column_precip_mean_mm_seasons": [
+        49.201522166242896,
+        108.9849581170027,
+        59.695659619728175,
+        80.05914531690449
+      ],
+      "frozen_W58_column_annual_mm_p50_p95": [
+        294.5188745970973,
+        307.08526216108976
+      ],
+      "six_cases": [
+        {
+          "capacity_mm": 51.0,
+          "precip_stress_multiplier": 0.7,
+          "conditional_category_counts": {
+            "8": 47
+          },
+          "mean_water_satisfaction": 0.28914563553649403,
+          "max_balance_residual_mm": 0
+        },
+        {
+          "capacity_mm": 51.0,
+          "precip_stress_multiplier": 1,
+          "conditional_category_counts": {
+            "7": 47
+          },
+          "mean_water_satisfaction": 0.4130651936235629,
+          "max_balance_residual_mm": 0
+        },
+        {
+          "capacity_mm": 51.0,
+          "precip_stress_multiplier": 1.3,
+          "conditional_category_counts": {
+            "7": 47
+          },
+          "mean_water_satisfaction": 0.5369847517106319,
+          "max_balance_residual_mm": 0
+        },
+        {
+          "capacity_mm": 102.0,
+          "precip_stress_multiplier": 0.7,
+          "conditional_category_counts": {
+            "8": 47
+          },
+          "mean_water_satisfaction": 0.28914563553649403,
+          "max_balance_residual_mm": 0
+        },
+        {
+          "capacity_mm": 102.0,
+          "precip_stress_multiplier": 1,
+          "conditional_category_counts": {
+            "7": 47
+          },
+          "mean_water_satisfaction": 0.4130651936235629,
+          "max_balance_residual_mm": 0
+        },
+        {
+          "capacity_mm": 102.0,
+          "precip_stress_multiplier": 1.3,
+          "conditional_category_counts": {
+            "7": 47
+          },
+          "mean_water_satisfaction": 0.5369847517106319,
+          "max_balance_residual_mm": 0
+        }
+      ],
+      "category_sensitive_cells": 47
+    }
+  },
+  "representative_17_revisit": [
+    {
+      "id": "C1-S",
+      "radius_km": 45,
+      "coarse_changed_fraction_cells_in_radius": 0,
+      "new_land_native_cells_within_radius": 0,
+      "old_land_majority_samples": 58,
+      "new_land_majority_samples": 58,
+      "coupled_validation_required": true
+    },
+    {
+      "id": "C1-P",
+      "radius_km": 40,
+      "coarse_changed_fraction_cells_in_radius": 0,
+      "new_land_native_cells_within_radius": 0,
+      "old_land_majority_samples": 45,
+      "new_land_majority_samples": 45,
+      "coupled_validation_required": true
+    },
+    {
+      "id": "C1-I",
+      "radius_km": 32,
+      "coarse_changed_fraction_cells_in_radius": 0,
+      "new_land_native_cells_within_radius": 0,
+      "old_land_majority_samples": 32,
+      "new_land_majority_samples": 32,
+      "coupled_validation_required": true
+    },
+    {
+      "id": "C1-N",
+      "radius_km": 45,
+      "coarse_changed_fraction_cells_in_radius": 0,
+      "new_land_native_cells_within_radius": 0,
+      "old_land_majority_samples": 58,
+      "new_land_majority_samples": 58,
+      "coupled_validation_required": true
+    },
+    {
+      "id": "C2-M",
+      "radius_km": 45,
+      "coarse_changed_fraction_cells_in_radius": 0,
+      "new_land_native_cells_within_radius": 0,
+      "old_land_majority_samples": 57,
+      "new_land_majority_samples": 57,
+      "coupled_validation_required": true
+    },
+    {
+      "id": "C2-S",
+      "radius_km": 32,
+      "coarse_changed_fraction_cells_in_radius": 0,
+      "new_land_native_cells_within_radius": 0,
+      "old_land_majority_samples": 30,
+      "new_land_majority_samples": 30,
+      "coupled_validation_required": true
+    },
+    {
+      "id": "C3-T",
+      "radius_km": 55,
+      "coarse_changed_fraction_cells_in_radius": 0,
+      "new_land_native_cells_within_radius": 0,
+      "old_land_majority_samples": 86,
+      "new_land_majority_samples": 86,
+      "coupled_validation_required": true
+    },
+    {
+      "id": "C3-D",
+      "radius_km": 50,
+      "coarse_changed_fraction_cells_in_radius": 0,
+      "new_land_native_cells_within_radius": 0,
+      "old_land_majority_samples": 72,
+      "new_land_majority_samples": 72,
+      "coupled_validation_required": true
+    },
+    {
+      "id": "C3-S",
+      "radius_km": 45,
+      "coarse_changed_fraction_cells_in_radius": 0,
+      "new_land_native_cells_within_radius": 0,
+      "old_land_majority_samples": 58,
+      "new_land_majority_samples": 58,
+      "coupled_validation_required": true
+    },
+    {
+      "id": "C4-P",
+      "radius_km": 60,
+      "coarse_changed_fraction_cells_in_radius": 0,
+      "new_land_native_cells_within_radius": 0,
+      "old_land_majority_samples": 103,
+      "new_land_majority_samples": 103,
+      "coupled_validation_required": true
+    },
+    {
+      "id": "C4-W",
+      "radius_km": 45,
+      "coarse_changed_fraction_cells_in_radius": 0,
+      "new_land_native_cells_within_radius": 0,
+      "old_land_majority_samples": 58,
+      "new_land_majority_samples": 58,
+      "coupled_validation_required": true
+    },
+    {
+      "id": "C5-T",
+      "radius_km": 55,
+      "coarse_changed_fraction_cells_in_radius": 0,
+      "new_land_native_cells_within_radius": 0,
+      "old_land_majority_samples": 87,
+      "new_land_majority_samples": 87,
+      "coupled_validation_required": true
+    },
+    {
+      "id": "C5-S",
+      "radius_km": 45,
+      "coarse_changed_fraction_cells_in_radius": 0,
+      "new_land_native_cells_within_radius": 0,
+      "old_land_majority_samples": 58,
+      "new_land_majority_samples": 58,
+      "coupled_validation_required": true
+    },
+    {
+      "id": "C6-D",
+      "radius_km": 45,
+      "coarse_changed_fraction_cells_in_radius": 0,
+      "new_land_native_cells_within_radius": 0,
+      "old_land_majority_samples": 59,
+      "new_land_majority_samples": 59,
+      "coupled_validation_required": true
+    },
+    {
+      "id": "C6-E",
+      "radius_km": 35,
+      "coarse_changed_fraction_cells_in_radius": 0,
+      "new_land_native_cells_within_radius": 0,
+      "old_land_majority_samples": 36,
+      "new_land_majority_samples": 36,
+      "coupled_validation_required": true
+    },
+    {
+      "id": "C7-I",
+      "radius_km": 40,
+      "coarse_changed_fraction_cells_in_radius": 0,
+      "new_land_native_cells_within_radius": 0,
+      "old_land_majority_samples": 76,
+      "new_land_majority_samples": 76,
+      "coupled_validation_required": true
+    },
+    {
+      "id": "C7-C",
+      "radius_km": 30,
+      "coarse_changed_fraction_cells_in_radius": 0,
+      "new_land_native_cells_within_radius": 0,
+      "old_land_majority_samples": 17,
+      "new_land_majority_samples": 17,
+      "coupled_validation_required": true
+    }
+  ],
+  "output_npz_sha256": "f27f4a13d58d19f73511f4097a2fdf556e33b4e2d46989d488fc5654ab353bfc"
+}
