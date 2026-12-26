@@ -1,0 +1,1562 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:livs:world101:contract:0.1.0",
+  "title": "WORLD101-D design candidate",
+  "$defs": {
+    "Version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "Counter": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)$"
+    },
+    "SignedInt": {
+      "type": "string",
+      "pattern": "^(0|-?[1-9][0-9]*)$"
+    },
+    "ID": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_-]*:[A-Za-z0-9_-]+$"
+    },
+    "LiveID": {
+      "type": "string",
+      "pattern": "^(?!design:|candidate:|zone:)[a-z][a-z0-9_-]*:[A-Za-z0-9_-]+$"
+    },
+    "Hash": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "GitHash": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{40}$"
+    },
+    "TimeRef": {
+      "type": "object",
+      "properties": {
+        "world_time_us": {
+          "$ref": "#/$defs/Counter"
+        },
+        "world_min": {
+          "$ref": "#/$defs/Counter"
+        },
+        "tick_id": {
+          "$ref": "#/$defs/Counter"
+        }
+      },
+      "required": [
+        "world_time_us",
+        "world_min",
+        "tick_id"
+      ],
+      "additionalProperties": false
+    },
+    "Coordinates": {
+      "type": "object",
+      "properties": {
+        "x_m": {
+          "type": "number"
+        },
+        "y_m": {
+          "type": "number"
+        },
+        "z_m": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "x_m",
+        "y_m",
+        "z_m"
+      ],
+      "additionalProperties": false
+    },
+    "WorldContext": {
+      "type": "object",
+      "properties": {
+        "world_id": {
+          "type": "string",
+          "pattern": "^world:"
+        },
+        "branch_id": {
+          "type": "string",
+          "pattern": "^branch:"
+        },
+        "schema_version": {
+          "$ref": "#/$defs/Version"
+        }
+      },
+      "required": [
+        "world_id",
+        "branch_id",
+        "schema_version"
+      ],
+      "additionalProperties": false
+    },
+    "LiveRef": {
+      "type": "object",
+      "properties": {
+        "context": {
+          "$ref": "#/$defs/WorldContext"
+        },
+        "id": {
+          "$ref": "#/$defs/LiveID"
+        },
+        "revision": {
+          "$ref": "#/$defs/Counter"
+        }
+      },
+      "required": [
+        "context",
+        "id",
+        "revision"
+      ],
+      "additionalProperties": false
+    },
+    "PayloadRef": {
+      "type": "object",
+      "properties": {
+        "contract": {
+          "type": "string",
+          "minLength": 1
+        },
+        "record_id": {
+          "$ref": "#/$defs/LiveID"
+        },
+        "version": {
+          "$ref": "#/$defs/Version"
+        },
+        "revision": {
+          "$ref": "#/$defs/Counter"
+        }
+      },
+      "required": [
+        "contract",
+        "record_id",
+        "version",
+        "revision"
+      ],
+      "additionalProperties": false
+    },
+    "DesignRef": {
+      "type": "object",
+      "properties": {
+        "commit": {
+          "$ref": "#/$defs/GitHash"
+        },
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "raw_key": {
+          "type": "string",
+          "minLength": 1
+        },
+        "catalog_version": {
+          "$ref": "#/$defs/Version"
+        },
+        "status": {
+          "enum": [
+            "candidate",
+            "provisional",
+            "verified_design",
+            "unknown"
+          ]
+        },
+        "blob_sha": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/GitHash"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "commit",
+        "path",
+        "raw_key",
+        "catalog_version",
+        "status",
+        "blob_sha"
+      ],
+      "additionalProperties": false
+    },
+    "DesignAggregate": {
+      "type": "object",
+      "properties": {
+        "source": {
+          "$ref": "#/$defs/DesignRef"
+        },
+        "zone_ref": {
+          "$ref": "#/$defs/DesignRef"
+        },
+        "metric": {
+          "type": "string",
+          "minLength": 1
+        },
+        "scenario": {
+          "type": "string",
+          "minLength": 1
+        },
+        "period": {
+          "type": "string",
+          "minLength": 1
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1
+        },
+        "denominator_ref": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/DesignRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "status": {
+          "enum": [
+            "estimated",
+            "verified_design",
+            "unknown"
+          ]
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "unknown_reason": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "derivation_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/DesignRef"
+          }
+        }
+      },
+      "required": [
+        "source",
+        "zone_ref",
+        "metric",
+        "scenario",
+        "period",
+        "unit",
+        "denominator_ref",
+        "status",
+        "value",
+        "unknown_reason",
+        "derivation_refs"
+      ],
+      "additionalProperties": false
+    },
+    "DesignMap": {
+      "type": "object",
+      "properties": {
+        "source": {
+          "$ref": "#/$defs/DesignRef"
+        },
+        "context": {
+          "$ref": "#/$defs/WorldContext"
+        },
+        "mapping_version": {
+          "$ref": "#/$defs/Version"
+        },
+        "runtime_targets": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/LiveRef"
+          },
+          "uniqueItems": true
+        },
+        "status": {
+          "enum": [
+            "unmapped",
+            "linked"
+          ]
+        },
+        "generation_receipt_ref": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/LiveRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "source",
+        "context",
+        "mapping_version",
+        "runtime_targets",
+        "status",
+        "generation_receipt_ref"
+      ],
+      "additionalProperties": false
+    },
+    "FrameRef": {
+      "type": "object",
+      "properties": {
+        "frame_id": {
+          "$ref": "#/$defs/LiveID"
+        },
+        "version": {
+          "$ref": "#/$defs/Version"
+        },
+        "orientation": {
+          "enum": [
+            "production_xyz",
+            "region_enu",
+            "EX01_eun",
+            "gltf"
+          ]
+        },
+        "parent_frame": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/LiveRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "origin": {
+          "type": "object",
+          "properties": {
+            "latitude_rad": {
+              "type": "number",
+              "minimum": -1.5707963267948966,
+              "maximum": 1.5707963267948966
+            },
+            "longitude_rad": {
+              "type": "number",
+              "minimum": -3.141592653589793,
+              "exclusiveMaximum": 3.141592653589793
+            },
+            "height_m": {
+              "type": "number"
+            },
+            "planet_model": {
+              "$ref": "#/$defs/Version"
+            }
+          },
+          "required": [
+            "latitude_rad",
+            "longitude_rad",
+            "height_m",
+            "planet_model"
+          ],
+          "additionalProperties": false
+        },
+        "basis_row_major": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 9,
+          "maxItems": 9
+        }
+      },
+      "required": [
+        "frame_id",
+        "version",
+        "orientation",
+        "parent_frame",
+        "basis_row_major"
+      ],
+      "additionalProperties": false
+    },
+    "Location": {
+      "type": "object",
+      "properties": {
+        "frame": {
+          "$ref": "#/$defs/FrameRef"
+        },
+        "position": {
+          "$ref": "#/$defs/Coordinates"
+        }
+      },
+      "required": [
+        "frame",
+        "position"
+      ],
+      "additionalProperties": false
+    },
+    "EntityState": {
+      "type": "object",
+      "properties": {
+        "self": {
+          "$ref": "#/$defs/LiveRef"
+        },
+        "entity_kind": {
+          "enum": [
+            "individual",
+            "object",
+            "lot",
+            "organization",
+            "place",
+            "resource",
+            "account",
+            "design",
+            "right"
+          ]
+        },
+        "authority_region": {
+          "$ref": "#/$defs/LiveID"
+        },
+        "authority_epoch": {
+          "$ref": "#/$defs/Counter"
+        },
+        "lod": {
+          "enum": [
+            "aggregate",
+            "simplified",
+            "detailed"
+          ]
+        },
+        "location": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Location"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "payload_ref": {
+          "$ref": "#/$defs/PayloadRef"
+        },
+        "provenance": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/DesignRef"
+          }
+        }
+      },
+      "required": [
+        "self",
+        "entity_kind",
+        "authority_region",
+        "authority_epoch",
+        "lod",
+        "location",
+        "payload_ref",
+        "provenance"
+      ],
+      "additionalProperties": false
+    },
+    "FactRef": {
+      "type": "object",
+      "properties": {
+        "fact": {
+          "$ref": "#/$defs/LiveRef"
+        },
+        "subject": {
+          "$ref": "#/$defs/LiveRef"
+        },
+        "effective_from": {
+          "$ref": "#/$defs/TimeRef"
+        },
+        "announced_at": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TimeRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "scope_ref": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/LiveRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "fact",
+        "subject",
+        "effective_from",
+        "announced_at",
+        "scope_ref"
+      ],
+      "additionalProperties": false
+    },
+    "KnowledgeRef": {
+      "type": "object",
+      "properties": {
+        "observer": {
+          "$ref": "#/$defs/LiveRef"
+        },
+        "observation_ref": {
+          "$ref": "#/$defs/PayloadRef"
+        },
+        "belief_ref": {
+          "$ref": "#/$defs/PayloadRef"
+        },
+        "source_fact": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/FactRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "observed_at": {
+          "$ref": "#/$defs/TimeRef"
+        },
+        "received_at": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TimeRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "confidence": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      },
+      "required": [
+        "observer",
+        "observation_ref",
+        "belief_ref",
+        "source_fact",
+        "observed_at",
+        "received_at",
+        "confidence"
+      ],
+      "additionalProperties": false
+    },
+    "Command": {
+      "type": "object",
+      "properties": {
+        "context": {
+          "$ref": "#/$defs/WorldContext"
+        },
+        "command_id": {
+          "$ref": "#/$defs/LiveID"
+        },
+        "actor_id": {
+          "$ref": "#/$defs/LiveID"
+        },
+        "controller_id": {
+          "$ref": "#/$defs/LiveID"
+        },
+        "authority_region": {
+          "$ref": "#/$defs/LiveID"
+        },
+        "authority_epoch": {
+          "$ref": "#/$defs/Counter"
+        },
+        "expected_revisions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/LiveRef"
+          },
+          "uniqueItems": true
+        },
+        "intent_ref": {
+          "$ref": "#/$defs/PayloadRef"
+        },
+        "payload_hash": {
+          "$ref": "#/$defs/Hash"
+        },
+        "submitted_at": {
+          "$ref": "#/$defs/TimeRef"
+        }
+      },
+      "required": [
+        "context",
+        "command_id",
+        "actor_id",
+        "controller_id",
+        "authority_region",
+        "authority_epoch",
+        "expected_revisions",
+        "intent_ref",
+        "payload_hash",
+        "submitted_at"
+      ],
+      "additionalProperties": false
+    },
+    "Receipt": {
+      "type": "object",
+      "properties": {
+        "context": {
+          "$ref": "#/$defs/WorldContext"
+        },
+        "command_id": {
+          "$ref": "#/$defs/LiveID"
+        },
+        "payload_hash": {
+          "$ref": "#/$defs/Hash"
+        },
+        "status": {
+          "enum": [
+            "pending",
+            "committed",
+            "rejected",
+            "interrupted"
+          ]
+        },
+        "commit_seq": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Counter"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "outcome_ref": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PayloadRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "context",
+        "command_id",
+        "payload_hash",
+        "status",
+        "commit_seq",
+        "outcome_ref",
+        "reason"
+      ],
+      "additionalProperties": false
+    },
+    "Claim": {
+      "type": "object",
+      "properties": {
+        "resource": {
+          "$ref": "#/$defs/LiveRef"
+        },
+        "kind": {
+          "enum": [
+            "actor",
+            "room",
+            "equipment",
+            "seat",
+            "storage",
+            "stock",
+            "service"
+          ]
+        },
+        "start_us": {
+          "$ref": "#/$defs/Counter"
+        },
+        "end_us": {
+          "$ref": "#/$defs/Counter"
+        },
+        "quantity": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1
+        },
+        "compatibility_rule": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PayloadRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "resource",
+        "kind",
+        "start_us",
+        "end_us",
+        "quantity",
+        "unit",
+        "compatibility_rule"
+      ],
+      "additionalProperties": false
+    },
+    "Reservation": {
+      "type": "object",
+      "properties": {
+        "self": {
+          "$ref": "#/$defs/LiveRef"
+        },
+        "actor": {
+          "$ref": "#/$defs/LiveRef"
+        },
+        "claims": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Claim"
+          },
+          "minItems": 1
+        },
+        "service_ref": {
+          "$ref": "#/$defs/PayloadRef"
+        },
+        "status": {
+          "enum": [
+            "held",
+            "prepared",
+            "dispatched",
+            "arrived",
+            "executing",
+            "committed",
+            "cancelled",
+            "failed",
+            "interrupted"
+          ]
+        },
+        "command_id": {
+          "$ref": "#/$defs/LiveID"
+        },
+        "expires_at": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TimeRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "self",
+        "actor",
+        "claims",
+        "service_ref",
+        "status",
+        "command_id",
+        "expires_at"
+      ],
+      "additionalProperties": false
+    },
+    "Inventory": {
+      "type": "object",
+      "properties": {
+        "self": {
+          "$ref": "#/$defs/LiveRef"
+        },
+        "location": {
+          "$ref": "#/$defs/LiveRef"
+        },
+        "item_design": {
+          "$ref": "#/$defs/LiveRef"
+        },
+        "lot": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/LiveRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "serials": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/LiveID"
+          },
+          "uniqueItems": true
+        },
+        "unit": {
+          "enum": [
+            "item",
+            "kg",
+            "L",
+            "m",
+            "kWh",
+            "J"
+          ]
+        },
+        "on_hand": {
+          "type": "number",
+          "minimum": 0
+        },
+        "reserved": {
+          "type": "number",
+          "minimum": 0
+        },
+        "stage": {
+          "enum": [
+            "stored",
+            "transit",
+            "received"
+          ]
+        }
+      },
+      "required": [
+        "self",
+        "location",
+        "item_design",
+        "lot",
+        "serials",
+        "unit",
+        "on_hand",
+        "reserved",
+        "stage"
+      ],
+      "additionalProperties": false
+    },
+    "PostingLine": {
+      "type": "object",
+      "properties": {
+        "account": {
+          "$ref": "#/$defs/LiveRef"
+        },
+        "domain": {
+          "enum": [
+            "money",
+            "mass",
+            "energy",
+            "item"
+          ]
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1
+        },
+        "signed_minor": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SignedInt"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "signed_si": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "account",
+        "domain",
+        "unit",
+        "signed_minor",
+        "signed_si"
+      ],
+      "additionalProperties": false
+    },
+    "LedgerPosting": {
+      "type": "object",
+      "properties": {
+        "self": {
+          "$ref": "#/$defs/LiveRef"
+        },
+        "command_id": {
+          "$ref": "#/$defs/LiveID"
+        },
+        "lines": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/PostingLine"
+          },
+          "minItems": 2
+        },
+        "rule_ref": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PayloadRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "self",
+        "command_id",
+        "lines",
+        "rule_ref"
+      ],
+      "additionalProperties": false
+    },
+    "Rights": {
+      "type": "object",
+      "properties": {
+        "self": {
+          "$ref": "#/$defs/LiveRef"
+        },
+        "asset": {
+          "$ref": "#/$defs/LiveRef"
+        },
+        "holder": {
+          "$ref": "#/$defs/LiveRef"
+        },
+        "kind": {
+          "enum": [
+            "ownership",
+            "share",
+            "use",
+            "lease",
+            "access",
+            "custody",
+            "license"
+          ]
+        },
+        "effective_from": {
+          "$ref": "#/$defs/TimeRef"
+        },
+        "effective_to": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TimeRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "authority_ref": {
+          "$ref": "#/$defs/PayloadRef"
+        }
+      },
+      "required": [
+        "self",
+        "asset",
+        "holder",
+        "kind",
+        "effective_from",
+        "effective_to",
+        "authority_ref"
+      ],
+      "additionalProperties": false
+    },
+    "Delta": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/LiveID"
+        },
+        "before_revision": {
+          "$ref": "#/$defs/Counter"
+        },
+        "after_revision": {
+          "$ref": "#/$defs/Counter"
+        },
+        "content_hash": {
+          "$ref": "#/$defs/Hash"
+        }
+      },
+      "required": [
+        "id",
+        "before_revision",
+        "after_revision",
+        "content_hash"
+      ],
+      "additionalProperties": false
+    },
+    "CommitEvent": {
+      "type": "object",
+      "properties": {
+        "context": {
+          "$ref": "#/$defs/WorldContext"
+        },
+        "commit_seq": {
+          "$ref": "#/$defs/Counter"
+        },
+        "command_id": {
+          "$ref": "#/$defs/LiveID"
+        },
+        "time": {
+          "$ref": "#/$defs/TimeRef"
+        },
+        "deltas": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Delta"
+          }
+        },
+        "causes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/LiveID"
+          }
+        },
+        "receipt_ref": {
+          "$ref": "#/$defs/LiveID"
+        },
+        "posting_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/LiveRef"
+          }
+        },
+        "rule_bundle_hash": {
+          "$ref": "#/$defs/Hash"
+        }
+      },
+      "required": [
+        "context",
+        "commit_seq",
+        "command_id",
+        "time",
+        "deltas",
+        "causes",
+        "receipt_ref",
+        "posting_refs",
+        "rule_bundle_hash"
+      ],
+      "additionalProperties": false
+    },
+    "Transfer": {
+      "type": "object",
+      "properties": {
+        "self": {
+          "$ref": "#/$defs/LiveRef"
+        },
+        "entity": {
+          "$ref": "#/$defs/LiveRef"
+        },
+        "source_region": {
+          "$ref": "#/$defs/LiveID"
+        },
+        "destination_region": {
+          "$ref": "#/$defs/LiveID"
+        },
+        "old_epoch": {
+          "$ref": "#/$defs/Counter"
+        },
+        "next_epoch": {
+          "$ref": "#/$defs/Counter"
+        },
+        "status": {
+          "enum": [
+            "prepared",
+            "committed",
+            "aborted"
+          ]
+        },
+        "commit_seq": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Counter"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "self",
+        "entity",
+        "source_region",
+        "destination_region",
+        "old_epoch",
+        "next_epoch",
+        "status",
+        "commit_seq"
+      ],
+      "additionalProperties": false
+    },
+    "Snapshot": {
+      "type": "object",
+      "properties": {
+        "context": {
+          "$ref": "#/$defs/WorldContext"
+        },
+        "commit_seq": {
+          "$ref": "#/$defs/Counter"
+        },
+        "time": {
+          "$ref": "#/$defs/TimeRef"
+        },
+        "data_bundle_hash": {
+          "$ref": "#/$defs/Hash"
+        },
+        "rule_bundle_hash": {
+          "$ref": "#/$defs/Hash"
+        },
+        "state_hash": {
+          "$ref": "#/$defs/Hash"
+        },
+        "receipt_hash": {
+          "$ref": "#/$defs/Hash"
+        }
+      },
+      "required": [
+        "context",
+        "commit_seq",
+        "time",
+        "data_bundle_hash",
+        "rule_bundle_hash",
+        "state_hash",
+        "receipt_hash"
+      ],
+      "additionalProperties": false
+    },
+    "Migration": {
+      "type": "object",
+      "properties": {
+        "context": {
+          "$ref": "#/$defs/WorldContext"
+        },
+        "from_version": {
+          "$ref": "#/$defs/Version"
+        },
+        "to_version": {
+          "$ref": "#/$defs/Version"
+        },
+        "rule_hash": {
+          "$ref": "#/$defs/Hash"
+        },
+        "input_hash": {
+          "$ref": "#/$defs/Hash"
+        },
+        "output_hash": {
+          "$ref": "#/$defs/Hash"
+        },
+        "old_snapshot_ref": {
+          "$ref": "#/$defs/LiveID"
+        },
+        "result": {
+          "enum": [
+            "passed",
+            "failed",
+            "pending"
+          ]
+        }
+      },
+      "required": [
+        "context",
+        "from_version",
+        "to_version",
+        "rule_hash",
+        "input_hash",
+        "output_hash",
+        "old_snapshot_ref",
+        "result"
+      ],
+      "additionalProperties": false
+    },
+    "Branch": {
+      "type": "object",
+      "properties": {
+        "context": {
+          "$ref": "#/$defs/WorldContext"
+        },
+        "parent_branch": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^branch:"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "fork_seq": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Counter"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "fork_hash": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Hash"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "context",
+        "parent_branch",
+        "fork_seq",
+        "fork_hash"
+      ],
+      "additionalProperties": false
+    },
+    "BioClock": {
+      "type": "object",
+      "properties": {
+        "individual": {
+          "$ref": "#/$defs/LiveRef"
+        },
+        "bio_time_us": {
+          "$ref": "#/$defs/Counter"
+        },
+        "action_seconds": {
+          "type": "number",
+          "minimum": 0
+        },
+        "rate_rule": {
+          "$ref": "#/$defs/PayloadRef"
+        }
+      },
+      "required": [
+        "individual",
+        "bio_time_us",
+        "action_seconds",
+        "rate_rule"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "record_type": {
+          "const": "DesignRef"
+        },
+        "record": {
+          "$ref": "#/$defs/DesignRef"
+        }
+      },
+      "required": [
+        "record_type",
+        "record"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "record_type": {
+          "const": "DesignAggregate"
+        },
+        "record": {
+          "$ref": "#/$defs/DesignAggregate"
+        }
+      },
+      "required": [
+        "record_type",
+        "record"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "record_type": {
+          "const": "DesignMap"
+        },
+        "record": {
+          "$ref": "#/$defs/DesignMap"
+        }
+      },
+      "required": [
+        "record_type",
+        "record"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "record_type": {
+          "const": "EntityState"
+        },
+        "record": {
+          "$ref": "#/$defs/EntityState"
+        }
+      },
+      "required": [
+        "record_type",
+        "record"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "record_type": {
+          "const": "Command"
+        },
+        "record": {
+          "$ref": "#/$defs/Command"
+        }
+      },
+      "required": [
+        "record_type",
+        "record"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "record_type": {
+          "const": "Receipt"
+        },
+        "record": {
+          "$ref": "#/$defs/Receipt"
+        }
+      },
+      "required": [
+        "record_type",
+        "record"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "record_type": {
+          "const": "Reservation"
+        },
+        "record": {
+          "$ref": "#/$defs/Reservation"
+        }
+      },
+      "required": [
+        "record_type",
+        "record"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "record_type": {
+          "const": "Inventory"
+        },
+        "record": {
+          "$ref": "#/$defs/Inventory"
+        }
+      },
+      "required": [
+        "record_type",
+        "record"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "record_type": {
+          "const": "LedgerPosting"
+        },
+        "record": {
+          "$ref": "#/$defs/LedgerPosting"
+        }
+      },
+      "required": [
+        "record_type",
+        "record"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "record_type": {
+          "const": "Rights"
+        },
+        "record": {
+          "$ref": "#/$defs/Rights"
+        }
+      },
+      "required": [
+        "record_type",
+        "record"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "record_type": {
+          "const": "FactRef"
+        },
+        "record": {
+          "$ref": "#/$defs/FactRef"
+        }
+      },
+      "required": [
+        "record_type",
+        "record"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "record_type": {
+          "const": "KnowledgeRef"
+        },
+        "record": {
+          "$ref": "#/$defs/KnowledgeRef"
+        }
+      },
+      "required": [
+        "record_type",
+        "record"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "record_type": {
+          "const": "CommitEvent"
+        },
+        "record": {
+          "$ref": "#/$defs/CommitEvent"
+        }
+      },
+      "required": [
+        "record_type",
+        "record"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "record_type": {
+          "const": "Transfer"
+        },
+        "record": {
+          "$ref": "#/$defs/Transfer"
+        }
+      },
+      "required": [
+        "record_type",
+        "record"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "record_type": {
+          "const": "Snapshot"
+        },
+        "record": {
+          "$ref": "#/$defs/Snapshot"
+        }
+      },
+      "required": [
+        "record_type",
+        "record"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "record_type": {
+          "const": "Migration"
+        },
+        "record": {
+          "$ref": "#/$defs/Migration"
+        }
+      },
+      "required": [
+        "record_type",
+        "record"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "record_type": {
+          "const": "Branch"
+        },
+        "record": {
+          "$ref": "#/$defs/Branch"
+        }
+      },
+      "required": [
+        "record_type",
+        "record"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "record_type": {
+          "const": "BioClock"
+        },
+        "record": {
+          "$ref": "#/$defs/BioClock"
+        }
+      },
+      "required": [
+        "record_type",
+        "record"
+      ],
+      "additionalProperties": false
+    }
+  ]
+}

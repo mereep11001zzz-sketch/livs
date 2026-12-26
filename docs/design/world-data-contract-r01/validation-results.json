@@ -1,0 +1,314 @@
+{
+  "scope": "synthetic schema and selected semantic examples, not production tests",
+  "schema_id": "urn:livs:world101:contract:0.1.0",
+  "count": 61,
+  "passed": 61,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "schema:DesignRef",
+      "passed": true,
+      "expected": true
+    },
+    {
+      "name": "schema:DesignAggregate",
+      "passed": true,
+      "expected": true
+    },
+    {
+      "name": "schema:DesignMap",
+      "passed": true,
+      "expected": true
+    },
+    {
+      "name": "schema:EntityState",
+      "passed": true,
+      "expected": true
+    },
+    {
+      "name": "schema:Command",
+      "passed": true,
+      "expected": true
+    },
+    {
+      "name": "schema:Receipt",
+      "passed": true,
+      "expected": true
+    },
+    {
+      "name": "schema:Reservation",
+      "passed": true,
+      "expected": true
+    },
+    {
+      "name": "schema:Inventory",
+      "passed": true,
+      "expected": true
+    },
+    {
+      "name": "schema:LedgerPosting",
+      "passed": true,
+      "expected": true
+    },
+    {
+      "name": "schema:Rights",
+      "passed": true,
+      "expected": true
+    },
+    {
+      "name": "schema:FactRef",
+      "passed": true,
+      "expected": true
+    },
+    {
+      "name": "schema:KnowledgeRef",
+      "passed": true,
+      "expected": true
+    },
+    {
+      "name": "schema:CommitEvent",
+      "passed": true,
+      "expected": true
+    },
+    {
+      "name": "schema:Transfer",
+      "passed": true,
+      "expected": true
+    },
+    {
+      "name": "schema:Snapshot",
+      "passed": true,
+      "expected": true
+    },
+    {
+      "name": "schema:Migration",
+      "passed": true,
+      "expected": true
+    },
+    {
+      "name": "schema:Branch",
+      "passed": true,
+      "expected": true
+    },
+    {
+      "name": "schema:BioClock",
+      "passed": true,
+      "expected": true
+    },
+    {
+      "name": "unknown aggregate",
+      "passed": true,
+      "expected": true
+    },
+    {
+      "name": "unknown != zero",
+      "passed": true,
+      "expected": false
+    },
+    {
+      "name": "known zero",
+      "passed": true,
+      "expected": true
+    },
+    {
+      "name": "mapping unminted",
+      "passed": true,
+      "expected": true
+    },
+    {
+      "name": "mapping requires generation receipt",
+      "passed": true,
+      "expected": false
+    },
+    {
+      "name": "candidate id cannot be live",
+      "passed": true,
+      "expected": false
+    },
+    {
+      "name": "raw country key cannot be live",
+      "passed": true,
+      "expected": false
+    },
+    {
+      "name": "schema_version separate",
+      "passed": true,
+      "expected": false
+    },
+    {
+      "name": "cross-sector same actor overlap",
+      "passed": true,
+      "expected": false
+    },
+    {
+      "name": "adjacent booking",
+      "passed": true,
+      "expected": true
+    },
+    {
+      "name": "cancel releases slot",
+      "passed": true,
+      "expected": true
+    },
+    {
+      "name": "illegal interval",
+      "passed": true,
+      "expected": false
+    },
+    {
+      "name": "money exact",
+      "passed": true,
+      "expected": true
+    },
+    {
+      "name": "money large exact",
+      "passed": true,
+      "expected": false
+    },
+    {
+      "name": "money unbalanced",
+      "passed": true,
+      "expected": false
+    },
+    {
+      "name": "cross-currency not netted",
+      "passed": true,
+      "expected": false
+    },
+    {
+      "name": "mass input=output+waste",
+      "passed": true,
+      "expected": true
+    },
+    {
+      "name": "energy input=output+heat",
+      "passed": true,
+      "expected": true
+    },
+    {
+      "name": "inventory reserve valid",
+      "passed": true,
+      "expected": true
+    },
+    {
+      "name": "negative available",
+      "passed": true,
+      "expected": false
+    },
+    {
+      "name": "fraction of indivisible item",
+      "passed": true,
+      "expected": false
+    },
+    {
+      "name": "dispatch separate transit",
+      "passed": true,
+      "expected": true
+    },
+    {
+      "name": "retry after handoff same receipt",
+      "passed": true,
+      "expected": "same_receipt"
+    },
+    {
+      "name": "retry payload collision",
+      "passed": true,
+      "expected": "changed_payload"
+    },
+    {
+      "name": "unseen old epoch",
+      "passed": true,
+      "expected": "stale_epoch"
+    },
+    {
+      "name": "stale revision",
+      "passed": true,
+      "expected": "stale_revision"
+    },
+    {
+      "name": "fresh valid command",
+      "passed": true,
+      "expected": "new"
+    },
+    {
+      "name": "handoff commit",
+      "passed": true,
+      "expected": true
+    },
+    {
+      "name": "handoff before commit",
+      "passed": true,
+      "expected": true
+    },
+    {
+      "name": "handoff wrong fence",
+      "passed": true,
+      "expected": false
+    },
+    {
+      "name": "world_min floor",
+      "passed": true,
+      "expected": true
+    },
+    {
+      "name": "inconsistent time",
+      "passed": true,
+      "expected": false
+    },
+    {
+      "name": "fact effective before knowledge",
+      "passed": true,
+      "expected": true
+    },
+    {
+      "name": "physics rule before announce distinct",
+      "passed": true,
+      "expected": true
+    },
+    {
+      "name": "replay snapshot hash",
+      "passed": true,
+      "expected": true
+    },
+    {
+      "name": "double replay rejected",
+      "passed": true,
+      "expected": true
+    },
+    {
+      "name": "branch mixing rejected",
+      "passed": true,
+      "expected": true
+    },
+    {
+      "name": "LOD same stable ID and revision",
+      "passed": true,
+      "expected": true
+    },
+    {
+      "name": "mm to meter",
+      "passed": true,
+      "expected": true
+    },
+    {
+      "name": "gltf proper rotation",
+      "passed": true,
+      "expected": true
+    },
+    {
+      "name": "mirror rejected",
+      "passed": true,
+      "expected": false
+    },
+    {
+      "name": "dateline geodesic compact sphere",
+      "passed": true,
+      "expected": true
+    },
+    {
+      "name": "world clock vs independent biological time",
+      "passed": true,
+      "expected": true
+    }
+  ]
+}

@@ -1,0 +1,604 @@
+[
+  {
+    "record_type": "DesignRef",
+    "record": {
+      "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+      "path": "synthetic-example-not-source.csv",
+      "raw_key": "U-N01-U01",
+      "catalog_version": "0.1.0",
+      "status": "candidate",
+      "blob_sha": null
+    }
+  },
+  {
+    "record_type": "DesignAggregate",
+    "record": {
+      "source": {
+        "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+        "path": "synthetic-example-not-source.csv",
+        "raw_key": "U-N01-U01",
+        "catalog_version": "0.1.0",
+        "status": "candidate",
+        "blob_sha": null
+      },
+      "zone_ref": {
+        "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+        "path": "synthetic-example-not-source.csv",
+        "raw_key": "U-N01-U01",
+        "catalog_version": "0.1.0",
+        "status": "candidate",
+        "blob_sha": null
+      },
+      "metric": "staff_slots_design",
+      "scenario": "synthetic",
+      "period": "world year",
+      "unit": "role slots",
+      "denominator_ref": null,
+      "status": "estimated",
+      "value": 100,
+      "unknown_reason": null,
+      "derivation_refs": []
+    }
+  },
+  {
+    "record_type": "DesignMap",
+    "record": {
+      "source": {
+        "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+        "path": "synthetic-example-not-source.csv",
+        "raw_key": "U-N01-U01",
+        "catalog_version": "0.1.0",
+        "status": "candidate",
+        "blob_sha": null
+      },
+      "context": {
+        "world_id": "world:synthetic",
+        "branch_id": "branch:main",
+        "schema_version": "0.1.0"
+      },
+      "mapping_version": "0.1.0",
+      "runtime_targets": [],
+      "status": "unmapped",
+      "generation_receipt_ref": null
+    }
+  },
+  {
+    "record_type": "EntityState",
+    "record": {
+      "self": {
+        "context": {
+          "world_id": "world:synthetic",
+          "branch_id": "branch:main",
+          "schema_version": "0.1.0"
+        },
+        "id": "liv:alice",
+        "revision": "0"
+      },
+      "entity_kind": "individual",
+      "authority_region": "region:source",
+      "authority_epoch": "1",
+      "lod": "aggregate",
+      "location": {
+        "frame": {
+          "frame_id": "frame:x",
+          "version": "0.1.0",
+          "orientation": "production_xyz",
+          "parent_frame": null,
+          "basis_row_major": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "position": {
+          "x_m": 0,
+          "y_m": 0,
+          "z_m": 0
+        }
+      },
+      "payload_ref": {
+        "contract": "existing:action",
+        "record_id": "individual:x",
+        "version": "1.0.0",
+        "revision": "0"
+      },
+      "provenance": []
+    }
+  },
+  {
+    "record_type": "Command",
+    "record": {
+      "context": {
+        "world_id": "world:synthetic",
+        "branch_id": "branch:main",
+        "schema_version": "0.1.0"
+      },
+      "command_id": "command:x",
+      "actor_id": "liv:alice",
+      "controller_id": "controller:x",
+      "authority_region": "region:source",
+      "authority_epoch": "1",
+      "expected_revisions": [
+        {
+          "context": {
+            "world_id": "world:synthetic",
+            "branch_id": "branch:main",
+            "schema_version": "0.1.0"
+          },
+          "id": "liv:alice",
+          "revision": "0"
+        }
+      ],
+      "intent_ref": {
+        "contract": "existing:action",
+        "record_id": "intent:x",
+        "version": "1.0.0",
+        "revision": "0"
+      },
+      "payload_hash": "4039511016be9fd409b027671e524636a2b973c15ce85d89465092155f92c9f2",
+      "submitted_at": {
+        "world_time_us": "0",
+        "world_min": "0",
+        "tick_id": "0"
+      }
+    }
+  },
+  {
+    "record_type": "Receipt",
+    "record": {
+      "context": {
+        "world_id": "world:synthetic",
+        "branch_id": "branch:main",
+        "schema_version": "0.1.0"
+      },
+      "command_id": "command:x",
+      "payload_hash": "4039511016be9fd409b027671e524636a2b973c15ce85d89465092155f92c9f2",
+      "status": "committed",
+      "commit_seq": "1",
+      "outcome_ref": {
+        "contract": "existing:action",
+        "record_id": "outcome:x",
+        "version": "1.0.0",
+        "revision": "0"
+      },
+      "reason": null
+    }
+  },
+  {
+    "record_type": "Reservation",
+    "record": {
+      "self": {
+        "context": {
+          "world_id": "world:synthetic",
+          "branch_id": "branch:main",
+          "schema_version": "0.1.0"
+        },
+        "id": "reservation:medical",
+        "revision": "0"
+      },
+      "actor": {
+        "context": {
+          "world_id": "world:synthetic",
+          "branch_id": "branch:main",
+          "schema_version": "0.1.0"
+        },
+        "id": "liv:alice",
+        "revision": "0"
+      },
+      "claims": [
+        {
+          "resource": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "id": "liv:alice",
+            "revision": "0"
+          },
+          "kind": "actor",
+          "start_us": "100",
+          "end_us": "200",
+          "quantity": 1,
+          "unit": "slot",
+          "compatibility_rule": null
+        },
+        {
+          "resource": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "id": "room:clinic",
+            "revision": "0"
+          },
+          "kind": "room",
+          "start_us": "100",
+          "end_us": "200",
+          "quantity": 1,
+          "unit": "slot",
+          "compatibility_rule": null
+        }
+      ],
+      "service_ref": {
+        "contract": "existing:action",
+        "record_id": "service:clinic",
+        "version": "1.0.0",
+        "revision": "0"
+      },
+      "status": "held",
+      "command_id": "command:medical",
+      "expires_at": null
+    }
+  },
+  {
+    "record_type": "Inventory",
+    "record": {
+      "self": {
+        "context": {
+          "world_id": "world:synthetic",
+          "branch_id": "branch:main",
+          "schema_version": "0.1.0"
+        },
+        "id": "inventory:item",
+        "revision": "0"
+      },
+      "location": {
+        "context": {
+          "world_id": "world:synthetic",
+          "branch_id": "branch:main",
+          "schema_version": "0.1.0"
+        },
+        "id": "place:shop",
+        "revision": "0"
+      },
+      "item_design": {
+        "context": {
+          "world_id": "world:synthetic",
+          "branch_id": "branch:main",
+          "schema_version": "0.1.0"
+        },
+        "id": "designbook:x",
+        "revision": "0"
+      },
+      "lot": null,
+      "serials": [],
+      "unit": "item",
+      "on_hand": 10,
+      "reserved": 1,
+      "stage": "stored"
+    }
+  },
+  {
+    "record_type": "LedgerPosting",
+    "record": {
+      "self": {
+        "context": {
+          "world_id": "world:synthetic",
+          "branch_id": "branch:main",
+          "schema_version": "0.1.0"
+        },
+        "id": "posting:x",
+        "revision": "0"
+      },
+      "command_id": "command:x",
+      "lines": [
+        {
+          "account": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "id": "account:a0",
+            "revision": "0"
+          },
+          "domain": "money",
+          "unit": "currency:RIN",
+          "signed_minor": "-500",
+          "signed_si": null
+        },
+        {
+          "account": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "id": "account:a1",
+            "revision": "0"
+          },
+          "domain": "money",
+          "unit": "currency:RIN",
+          "signed_minor": "500",
+          "signed_si": null
+        }
+      ],
+      "rule_ref": null
+    }
+  },
+  {
+    "record_type": "Rights",
+    "record": {
+      "self": {
+        "context": {
+          "world_id": "world:synthetic",
+          "branch_id": "branch:main",
+          "schema_version": "0.1.0"
+        },
+        "id": "right:x",
+        "revision": "0"
+      },
+      "asset": {
+        "context": {
+          "world_id": "world:synthetic",
+          "branch_id": "branch:main",
+          "schema_version": "0.1.0"
+        },
+        "id": "obj:x",
+        "revision": "0"
+      },
+      "holder": {
+        "context": {
+          "world_id": "world:synthetic",
+          "branch_id": "branch:main",
+          "schema_version": "0.1.0"
+        },
+        "id": "liv:alice",
+        "revision": "0"
+      },
+      "kind": "ownership",
+      "effective_from": {
+        "world_time_us": "0",
+        "world_min": "0",
+        "tick_id": "0"
+      },
+      "effective_to": null,
+      "authority_ref": {
+        "contract": "existing:action",
+        "record_id": "rule:x",
+        "version": "1.0.0",
+        "revision": "0"
+      }
+    }
+  },
+  {
+    "record_type": "FactRef",
+    "record": {
+      "fact": {
+        "context": {
+          "world_id": "world:synthetic",
+          "branch_id": "branch:main",
+          "schema_version": "0.1.0"
+        },
+        "id": "fact:x",
+        "revision": "0"
+      },
+      "subject": {
+        "context": {
+          "world_id": "world:synthetic",
+          "branch_id": "branch:main",
+          "schema_version": "0.1.0"
+        },
+        "id": "liv:alice",
+        "revision": "0"
+      },
+      "effective_from": {
+        "world_time_us": "100",
+        "world_min": "0",
+        "tick_id": "0"
+      },
+      "announced_at": {
+        "world_time_us": "90",
+        "world_min": "0",
+        "tick_id": "0"
+      },
+      "scope_ref": null
+    }
+  },
+  {
+    "record_type": "KnowledgeRef",
+    "record": {
+      "observer": {
+        "context": {
+          "world_id": "world:synthetic",
+          "branch_id": "branch:main",
+          "schema_version": "0.1.0"
+        },
+        "id": "liv:alice",
+        "revision": "0"
+      },
+      "observation_ref": {
+        "contract": "existing:action",
+        "record_id": "obs:x",
+        "version": "1.0.0",
+        "revision": "0"
+      },
+      "belief_ref": {
+        "contract": "existing:action",
+        "record_id": "belief:x",
+        "version": "1.0.0",
+        "revision": "0"
+      },
+      "source_fact": {
+        "fact": {
+          "context": {
+            "world_id": "world:synthetic",
+            "branch_id": "branch:main",
+            "schema_version": "0.1.0"
+          },
+          "id": "fact:x",
+          "revision": "0"
+        },
+        "subject": {
+          "context": {
+            "world_id": "world:synthetic",
+            "branch_id": "branch:main",
+            "schema_version": "0.1.0"
+          },
+          "id": "liv:alice",
+          "revision": "0"
+        },
+        "effective_from": {
+          "world_time_us": "100",
+          "world_min": "0",
+          "tick_id": "0"
+        },
+        "announced_at": {
+          "world_time_us": "90",
+          "world_min": "0",
+          "tick_id": "0"
+        },
+        "scope_ref": null
+      },
+      "observed_at": {
+        "world_time_us": "115",
+        "world_min": "0",
+        "tick_id": "0"
+      },
+      "received_at": {
+        "world_time_us": "115",
+        "world_min": "0",
+        "tick_id": "0"
+      },
+      "confidence": 0.8
+    }
+  },
+  {
+    "record_type": "CommitEvent",
+    "record": {
+      "context": {
+        "world_id": "world:synthetic",
+        "branch_id": "branch:main",
+        "schema_version": "0.1.0"
+      },
+      "commit_seq": "1",
+      "command_id": "command:x",
+      "time": {
+        "world_time_us": "100",
+        "world_min": "0",
+        "tick_id": "0"
+      },
+      "deltas": [
+        {
+          "id": "liv:alice",
+          "before_revision": "0",
+          "after_revision": "1",
+          "content_hash": "55af5b1d18b0d9ddda33273d987fd0579ef9b07af3a077c79d0accb6c8f17127"
+        }
+      ],
+      "causes": [],
+      "receipt_ref": "receipt:x",
+      "posting_refs": [],
+      "rule_bundle_hash": "13c43d05388c2dbb11d5f4bd9bd7bd68e4afc7eee78ed27ec5a040df6c92b344"
+    }
+  },
+  {
+    "record_type": "Transfer",
+    "record": {
+      "self": {
+        "context": {
+          "world_id": "world:synthetic",
+          "branch_id": "branch:main",
+          "schema_version": "0.1.0"
+        },
+        "id": "transfer:x",
+        "revision": "0"
+      },
+      "entity": {
+        "context": {
+          "world_id": "world:synthetic",
+          "branch_id": "branch:main",
+          "schema_version": "0.1.0"
+        },
+        "id": "liv:alice",
+        "revision": "0"
+      },
+      "source_region": "region:source",
+      "destination_region": "region:dest",
+      "old_epoch": "1",
+      "next_epoch": "2",
+      "status": "committed",
+      "commit_seq": "2"
+    }
+  },
+  {
+    "record_type": "Snapshot",
+    "record": {
+      "context": {
+        "world_id": "world:synthetic",
+        "branch_id": "branch:main",
+        "schema_version": "0.1.0"
+      },
+      "commit_seq": "1",
+      "time": {
+        "world_time_us": "100",
+        "world_min": "0",
+        "tick_id": "0"
+      },
+      "data_bundle_hash": "519b3ed503c6a825347f28dfd269c0a422e3b923858410e3abbab2d2a99837f2",
+      "rule_bundle_hash": "13c43d05388c2dbb11d5f4bd9bd7bd68e4afc7eee78ed27ec5a040df6c92b344",
+      "state_hash": "5ad6e4509c71ed28dee6eb8f92c7b53ab2f0fbe266b0ba6ed512d0764dfc5f43",
+      "receipt_hash": "28e8136b91e19bd8c99a2b38860924f5a74c5ae98218e4cb0c4ac5ca6abc3160"
+    }
+  },
+  {
+    "record_type": "Migration",
+    "record": {
+      "context": {
+        "world_id": "world:synthetic",
+        "branch_id": "branch:main",
+        "schema_version": "0.1.0"
+      },
+      "from_version": "0.1.0",
+      "to_version": "0.2.0",
+      "rule_hash": "39a2df91b76a451b993e9bf833facc69d3cdd31c220f914f3de1231d5870f727",
+      "input_hash": "26c4f38e162a98454d54dcd80b8e01c962b52de3b4c965ccfe9d1a91ae7f1862",
+      "output_hash": "e5396a5787cfb54f2f489fc64a419526b04056feae5dd1785217ec70f4dc8b18",
+      "old_snapshot_ref": "snapshot:x",
+      "result": "passed"
+    }
+  },
+  {
+    "record_type": "Branch",
+    "record": {
+      "context": {
+        "world_id": "world:synthetic",
+        "branch_id": "branch:main",
+        "schema_version": "0.1.0"
+      },
+      "parent_branch": null,
+      "fork_seq": null,
+      "fork_hash": null
+    }
+  },
+  {
+    "record_type": "BioClock",
+    "record": {
+      "individual": {
+        "context": {
+          "world_id": "world:synthetic",
+          "branch_id": "branch:main",
+          "schema_version": "0.1.0"
+        },
+        "id": "liv:alice",
+        "revision": "0"
+      },
+      "bio_time_us": "0",
+      "action_seconds": 0.0,
+      "rate_rule": {
+        "contract": "existing:action",
+        "record_id": "rate:x",
+        "version": "1.0.0",
+        "revision": "0"
+      }
+    }
+  }
+]

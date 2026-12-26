@@ -1,0 +1,202 @@
+{
+  "schema_version": "WORLD101-C-v1",
+  "scope": "candidate design ledger; NOT runtime or adoption",
+  "country_id": {
+    "pattern": "^(N(0[1-9]|[12][0-9]|30)|P(00[1-9]|0[1-9][0-9]|1[0-3][0-9]|14[012]))$",
+    "namespace": "existing candidate IDs; not sovereign entity IDs"
+  },
+  "fields": {
+    "registry_version": {
+      "type": "string"
+    },
+    "record_kind": {
+      "type": "string"
+    },
+    "country_id": {
+      "type": "string"
+    },
+    "revision": {
+      "type": "number"
+    },
+    "name": {
+      "type": "object",
+      "fields": [
+        "display_ja",
+        "display_en",
+        "prototype_status",
+        "formal_ja",
+        "formal_en",
+        "formal_adoption"
+      ]
+    },
+    "geography": {
+      "type": "object",
+      "fields": [
+        "atlas_grid_index",
+        "land_cells",
+        "land_km2",
+        "mainland_overlap_counts_C1_C6",
+        "continental_survey",
+        "geographic_forum",
+        "forum_basis",
+        "formal_border",
+        "full_natural_replay",
+        "local_patch"
+      ]
+    },
+    "people": {
+      "type": "object",
+      "fields": [
+        "population_candidate",
+        "urban_candidate",
+        "rural_candidate",
+        "age_cohorts_candidate",
+        "household_count_candidate",
+        "non_private_group_setting_people_candidate",
+        "zone_ids",
+        "urban_hub_ids",
+        "actual_person_ids",
+        "actual_household_ids",
+        "actual_employed_people"
+      ]
+    },
+    "history_culture": {
+      "type": "object",
+      "fields": [
+        "prototype",
+        "nearest_history_survey",
+        "nearest_history_semantics",
+        "formal_history_events",
+        "actual_cultural_groups",
+        "actual_language_distributions",
+        "leisure_demand_14d"
+      ]
+    },
+    "institutions": {
+      "type": "object",
+      "fields": [
+        "constitutional_form_candidate",
+        "territorial_form_candidate",
+        "primary_economic_hub_candidate",
+        "primary_city_display_ja",
+        "government_seat_candidate",
+        "government_seat_display_ja",
+        "capital_adopted",
+        "service_policy_candidate",
+        "fiscal_candidate",
+        "justice_candidate",
+        "land_rights_candidate",
+        "currency_candidate",
+        "international_interest_candidate",
+        "regional_interest_candidate",
+        "ratified_organization_ids",
+        "actual_institution_ids"
+      ]
+    },
+    "economy": {
+      "type": "object",
+      "fields": [
+        "wage_80h_index",
+        "common_basket_price_index",
+        "priority_tech_ids",
+        "industry_direction",
+        "sector_survey_ids",
+        "organization_ids",
+        "brand_ids",
+        "jobs",
+        "landuse_candidate_km2",
+        "food_candidate",
+        "demand_14d",
+        "actual_market_exchange_rate",
+        "actual_company_ids"
+      ]
+    },
+    "service_envelopes": {
+      "type": "object",
+      "fields": [
+        "housing",
+        "utility",
+        "education",
+        "health",
+        "safety",
+        "digital",
+        "culture",
+        "actual_facility_ids",
+        "actual_capacities"
+      ]
+    },
+    "transport": {
+      "type": "object",
+      "fields": [
+        "modes",
+        "road_transit_refs",
+        "domestic_road_without_third_country_refs",
+        "actual_services"
+      ]
+    },
+    "gate": {
+      "type": "object",
+      "fields": [
+        "country_identity",
+        "content",
+        "runtime",
+        "district_successor",
+        "required_confirmations"
+      ]
+    },
+    "refs": {
+      "type": "object",
+      "fields": [
+        "atlas",
+        "cities",
+        "pop",
+        "currency",
+        "economy",
+        "government",
+        "services",
+        "fiscal",
+        "justice",
+        "international",
+        "food",
+        "landuse",
+        "landrights",
+        "technology",
+        "industry",
+        "employment",
+        "age",
+        "housing",
+        "education",
+        "health",
+        "safety",
+        "digital",
+        "culture",
+        "demand",
+        "commerce",
+        "prototype",
+        "language",
+        "history",
+        "calendar",
+        "hubs",
+        "zones",
+        "households",
+        "utility",
+        "brands",
+        "international_orgs",
+        "island",
+        "road",
+        "sea",
+        "rail",
+        "air"
+      ]
+    }
+  },
+  "rules": [
+    "172 unique country_id candidates, 30 N prototypes and 142 P provisional aliases. W72 unnamed fields are null/blank; W73 display alias not formal adoption.",
+    "All source catalogs resolve pinned path and blob SHA, each row refs includes same source key and candidate status.",
+    "Counts in 14-day aggregates are not runtime IDs or actual capacities. All actual_* null in v1. Repeated W79 clinic/W95 primary+specialist and W98 connection/W86 and W99 leisure/W96 are not additive.",
+    "Country and zone cross-source identities exact, preservation of stable U-/R- keys. Cannot normalize through display names.",
+    "History nearest geography survey proxies are not ancestry; P languages and histories remain unknown.",
+    "Formal successor: require validated natural geography and explicit candidate-to-successor mapping with retained identities, no silent renumbering, split/merge control and population/zone conservation. District must resolve representative actual world positions, lawful ownership and access, actual people/facilities, route acceptance, service and persistence tests before accepting runtime conversion."
+  ]
+}
+
