@@ -1,0 +1,50 @@
+{
+  "schema": "grid-column mm/model season for 9 moisture/transfer arrays, upper wind same model units as prior, frac fields dimensionless per step, local_cooling C; no gameplay-day conversion",
+  "synthetic_tests": [
+    {
+      "id": "horizontal_positivity_mass_periodic_boundary",
+      "passed": true
+    },
+    {
+      "id": "uniform_symmetric_horizontal_exchange",
+      "passed": true
+    },
+    {
+      "id": "zero_exchange_degenerate_exact",
+      "passed": true
+    },
+    {
+      "id": "simultaneous_vertical_exchange_mass",
+      "passed": true
+    },
+    {
+      "id": "one_layer_no_upper_rain_degenerate",
+      "passed": true
+    },
+    {
+      "id": "dry_lower_virga_returns_to_lower",
+      "passed": true
+    },
+    {
+      "id": "humid_lower_rain_falls",
+      "passed": true
+    },
+    {
+      "id": "synthetic_fail_closed_invalid_fraction",
+      "passed": true
+    }
+  ],
+  "lower_fields_equal_D": {
+    "temperature": false,
+    "land_temperature": false,
+    "sea_temperature": true,
+    "wind_e": false,
+    "wind_n": false
+  },
+  "full_layer_npz_sha256": "618521cceb872b4be5c576ae04abfbb42a4e87b242d03175b237f8a7ea1ad182",
+  "max_layer_low_residual": 1.4530087355524302e-08,
+  "max_layer_upper_residual": 1.1175870895385742e-08,
+  "max_rain_origin_residual": 7.081325748004019e-09,
+  "max_per_step_atmosphere_residual": 8.207280188798904e-09,
+  "max_per_step_exchange_residual": 7.450580596923828e-09
+}

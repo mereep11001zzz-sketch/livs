@@ -1,0 +1,2789 @@
+{
+  "controls": {
+    "diffusion": 0.035,
+    "monsoon_scale": 1.0,
+    "oro_scale": 1.0,
+    "ocean_evap_scale": 1.0,
+    "wind_mode": "old",
+    "layer_mode": "GL"
+  },
+  "layer_summary": {
+    "schema": "grid-column mm/model season for 9 moisture/transfer arrays, upper wind same model units as prior, frac fields dimensionless per step, local_cooling C; no gameplay-day conversion",
+    "synthetic_tests": [
+      {
+        "id": "horizontal_positivity_mass_periodic_boundary",
+        "passed": true
+      },
+      {
+        "id": "uniform_symmetric_horizontal_exchange",
+        "passed": true
+      },
+      {
+        "id": "zero_exchange_degenerate_exact",
+        "passed": true
+      },
+      {
+        "id": "simultaneous_vertical_exchange_mass",
+        "passed": true
+      },
+      {
+        "id": "one_layer_no_upper_rain_degenerate",
+        "passed": true
+      },
+      {
+        "id": "dry_lower_virga_returns_to_lower",
+        "passed": true
+      },
+      {
+        "id": "humid_lower_rain_falls",
+        "passed": true
+      },
+      {
+        "id": "synthetic_fail_closed_invalid_fraction",
+        "passed": true
+      }
+    ],
+    "lower_fields_equal_D": {
+      "temperature": false,
+      "land_temperature": false,
+      "sea_temperature": true,
+      "wind_e": false,
+      "wind_n": false
+    },
+    "full_layer_npz_sha256": "618521cceb872b4be5c576ae04abfbb42a4e87b242d03175b237f8a7ea1ad182",
+    "max_layer_low_residual": 1.4530087355524302e-08,
+    "max_layer_upper_residual": 1.1175870895385742e-08,
+    "max_rain_origin_residual": 7.081325748004019e-09,
+    "max_per_step_atmosphere_residual": 8.207280188798904e-09,
+    "max_per_step_exchange_residual": 7.450580596923828e-09
+  },
+  "wind_gate_diagnostics": [
+    {
+      "season": 0,
+      "old_global_abs_G01_amplitude": 1785.7805846373794,
+      "new_global_abs_G01_amplitude": 1785.7805846373794,
+      "G01_weighted_gate": 1.0,
+      "gate_p05_p50_p95": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "nonzero_gate_cells": 180000
+    },
+    {
+      "season": 1,
+      "old_global_abs_G01_amplitude": 15110.451100777824,
+      "new_global_abs_G01_amplitude": 15110.451100777824,
+      "G01_weighted_gate": 1.0,
+      "gate_p05_p50_p95": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "nonzero_gate_cells": 180000
+    },
+    {
+      "season": 2,
+      "old_global_abs_G01_amplitude": 3983.664381114153,
+      "new_global_abs_G01_amplitude": 3983.664381114153,
+      "G01_weighted_gate": 1.0,
+      "gate_p05_p50_p95": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "nonzero_gate_cells": 180000
+    },
+    {
+      "season": 3,
+      "old_global_abs_G01_amplitude": 13049.935041580848,
+      "new_global_abs_G01_amplitude": 13049.935041580848,
+      "G01_weighted_gate": 1.0,
+      "gate_p05_p50_p95": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "nonzero_gate_cells": 180000
+    }
+  ],
+  "base_source_commit": "aa8ecba2129afb25c3882a1d97a33017a1e7f6af",
+  "status": "global 300x600 conservative two-moisture-layer illustrative transport comparison, D terrain and W109 L ocean fixed; no real atmospheric circulation claim or game-day conversion",
+  "mode": "W58",
+  "source_hashes": {
+    "elevation-candidate.npz": "d913d8003a2491993a097bf7131c7914bba59c059687cb978cafbe974f6ca216",
+    "island-patch.npz": "aa4b2c3e8a6967e06139e740ae23f5d5af2e9193a887d7a5964f47d79f85dbd7",
+    "combined-land-topology.npz": "8a46b0603b899697ac1f4e48b83f0a6be92f6c3e0047a31768e124e769d957c1",
+    "terrain-C-patch.npz": "33e35f29566617e1c72c52fe651e5d97ae5142a6907aae771477ede96371257b",
+    "territorial-allocation-candidate.npz": "7b9df712d46b3011a01306b5b686c1f2bfabd318afa4ff07875cea9253ca25bb",
+    "preferred_height_input": "e1505c78f8ddc7c87516798ef6b3975a48a5ef5dd72c3b0b64393ca5cd20065c",
+    "candidate_height_input_1": "1914b248dd7b077306137dc04e663cce27d0fd2848c00f93ddfa7eba63a594c1",
+    "current_ocean_candidate": "6a43be25e4529149c740fcee0a3f0f3060ddd120df818bbacd9bcc58358f5772",
+    "local_module": "f515e5f162ea477822327db7a79102a1a256b2486f5f94c555697293d32acc58",
+    "W111_D_control": "208380d606c2698bd786644c6e228da226ee1938143346dbb5e9b08b54a166f1",
+    "old_W58": "6457524096a189e78ea503d9dd65500eca423f006d12a47140f326f5598a2a5a"
+  },
+  "output_sha256": "749d13761f75eee3fcb8e72351c9b18b8b3f9db5aaa33d898d089ac30ef551d4",
+  "native_height_sha256": "c190ef4dce6cdb4a780e3579ec3ee37e60656226a87c62f5df72ffd5205463ff",
+  "native_land_cells": 1664541,
+  "native_ocean_cells": 2830193,
+  "native_inland_cells": 5266,
+  "model_years": 3,
+  "season_steps": 128,
+  "mass_checks": [
+    {
+      "year": 1,
+      "season": 0,
+      "atmosphere_residual_mm_cell": -5.587935447692871e-09,
+      "land_residual_mm_cell": 9.313225746154785e-10,
+      "precip_partition_residual_mm_cell": -1.7071215552277863e-09,
+      "low_layer_residual_mm_cell": -1.1175870895385742e-08,
+      "upper_layer_residual_mm_cell": 5.587935447692871e-09,
+      "rain_origin_residual_mm_cell": -8.731149137020111e-10,
+      "min_storage": 0.0,
+      "min_low_store": 0.0,
+      "min_upper_store": 0.0,
+      "max_per_step_horizontal_mass_residual": 3.725290298461914e-09,
+      "max_per_step_vertical_exchange_residual": 3.725290298461914e-09,
+      "max_per_step_surface_rain_residual": 4.307366907596588e-09,
+      "max_per_step_atmosphere_residual": 4.889443516731262e-09,
+      "lower_initial_mm_cell_sum": 0.0,
+      "lower_final_mm_cell_sum": 9446959.352571737,
+      "upper_initial_mm_cell_sum": 0.0,
+      "upper_final_mm_cell_sum": 7248710.896863127,
+      "min_max_up_fraction": [
+        0.035,
+        0.24
+      ],
+      "min_max_down_fraction": [
+        0.035,
+        0.24
+      ],
+      "max_low_horizontal_outflow_fraction": 0.9200000000000004,
+      "max_upper_horizontal_outflow_fraction": 0.9200000000000004,
+      "max_local_lift": 0.11821519341660951,
+      "max_local_lee": 0.13,
+      "min_local_cooling_C": -0.5570632756243276,
+      "max_up_mm_per_cell_step": 68.25492734502558,
+      "max_down_mm_per_cell_step": 23.127234804133035,
+      "max_low_condensation_mm_per_cell_step": 16.62744127674744,
+      "max_upper_condensation_mm_per_cell_step": 3.6191936570450074,
+      "max_upper_reevap_mm_per_cell_step": 0.8236941713323335,
+      "max_low_store_mm_cell": 326.3711537192128,
+      "max_upper_store_mm_cell": 159.05602942985533,
+      "sums": {
+        "P": 35706139.74600217,
+        "land_P": 6996682.597179926,
+        "ocean_P": 28701947.752642207,
+        "inland_P": 7509.396180035391,
+        "ocean_E": 47889279.97620644,
+        "land_E": 4512530.019230591,
+        "snowfall": 924934.7228989212,
+        "melt": 3141.08656358339,
+        "runoff": 1033219.9848689738,
+        "up": 48258791.28981206,
+        "down": 26718892.692657012,
+        "low_cond": 21490274.84181534,
+        "upper_cond": 14291187.700291913,
+        "upper_reevap": 75322.79610508593
+      },
+      "land_storage_change": 1450932.59308036
+    },
+    {
+      "year": 1,
+      "season": 1,
+      "atmosphere_residual_mm_cell": -3.725290298461914e-09,
+      "land_residual_mm_cell": 1.862645149230957e-09,
+      "precip_partition_residual_mm_cell": -7.607013685628772e-09,
+      "low_layer_residual_mm_cell": -8.09086486697197e-09,
+      "upper_layer_residual_mm_cell": 1.862645149230957e-09,
+      "rain_origin_residual_mm_cell": -2.510205376893282e-09,
+      "min_storage": 0.0,
+      "min_low_store": 0.0,
+      "min_upper_store": 0.0,
+      "max_per_step_horizontal_mass_residual": 3.725290298461914e-09,
+      "max_per_step_vertical_exchange_residual": 7.450580596923828e-09,
+      "max_per_step_surface_rain_residual": 5.296897143125534e-09,
+      "max_per_step_atmosphere_residual": 5.9371814131736755e-09,
+      "lower_initial_mm_cell_sum": 9446959.352571737,
+      "lower_final_mm_cell_sum": 9889223.594394648,
+      "upper_initial_mm_cell_sum": 7248710.896863127,
+      "upper_final_mm_cell_sum": 7652133.987823702,
+      "min_max_up_fraction": [
+        0.035,
+        0.24
+      ],
+      "min_max_down_fraction": [
+        0.035,
+        0.24
+      ],
+      "max_low_horizontal_outflow_fraction": 0.9200000000000004,
+      "max_upper_horizontal_outflow_fraction": 0.9200000000000004,
+      "max_local_lift": 0.13,
+      "max_local_lee": 0.13,
+      "min_local_cooling_C": -2.0276435142629823,
+      "max_up_mm_per_cell_step": 51.31696765104683,
+      "max_down_mm_per_cell_step": 36.71481408768493,
+      "max_low_condensation_mm_per_cell_step": 10.054487240702395,
+      "max_upper_condensation_mm_per_cell_step": 5.362392584947344,
+      "max_upper_reevap_mm_per_cell_step": 0.6941597271942259,
+      "max_low_store_mm_cell": 295.84241494676354,
+      "max_upper_store_mm_cell": 295.02014043915585,
+      "sums": {
+        "P": 52796932.36560639,
+        "land_P": 13611996.759889446,
+        "ocean_P": 39166334.75217298,
+        "inland_P": 18600.853543974616,
+        "ocean_E": 45898110.9840219,
+        "land_E": 7744508.714367975,
+        "snowfall": 683595.3536735658,
+        "melt": 627939.1030109898,
+        "runoff": 3893569.5401930474,
+        "up": 66876177.45540551,
+        "down": 44636083.80502353,
+        "low_cond": 30991218.382047176,
+        "upper_cond": 21836670.559421405,
+        "upper_reevap": 30956.575862189107
+      },
+      "land_storage_change": 1973918.5053284224
+    },
+    {
+      "year": 1,
+      "season": 2,
+      "atmosphere_residual_mm_cell": 8.381903171539307e-09,
+      "land_residual_mm_cell": 0.0,
+      "precip_partition_residual_mm_cell": 5.122274160385132e-09,
+      "low_layer_residual_mm_cell": -1.6880221664905548e-09,
+      "upper_layer_residual_mm_cell": 6.51925802230835e-09,
+      "rain_origin_residual_mm_cell": -3.5433913581073284e-09,
+      "min_storage": 0.0,
+      "min_low_store": 0.0,
+      "min_upper_store": 0.0,
+      "max_per_step_horizontal_mass_residual": 3.725290298461914e-09,
+      "max_per_step_vertical_exchange_residual": 3.725290298461914e-09,
+      "max_per_step_surface_rain_residual": 6.402842700481415e-09,
+      "max_per_step_atmosphere_residual": 6.51925802230835e-09,
+      "lower_initial_mm_cell_sum": 9889223.594394648,
+      "lower_final_mm_cell_sum": 9754831.493035764,
+      "upper_initial_mm_cell_sum": 7652133.987823702,
+      "upper_final_mm_cell_sum": 7662081.166483105,
+      "min_max_up_fraction": [
+        0.035,
+        0.24
+      ],
+      "min_max_down_fraction": [
+        0.035,
+        0.24
+      ],
+      "max_low_horizontal_outflow_fraction": 0.9200000000000004,
+      "max_upper_horizontal_outflow_fraction": 0.9200000000000004,
+      "max_local_lift": 0.11031544054282671,
+      "max_local_lee": 0.13,
+      "min_local_cooling_C": -0.5799314903907445,
+      "max_up_mm_per_cell_step": 78.37571849558418,
+      "max_down_mm_per_cell_step": 41.65062769724995,
+      "max_low_condensation_mm_per_cell_step": 19.339306722084164,
+      "max_upper_condensation_mm_per_cell_step": 5.1610813415102035,
+      "max_upper_reevap_mm_per_cell_step": 0.6022270901600664,
+      "max_low_store_mm_cell": 374.348353756394,
+      "max_upper_store_mm_cell": 285.42864473118374,
+      "sums": {
+        "P": 53694082.990429915,
+        "land_P": 14120269.30749942,
+        "ocean_P": 39548647.78510128,
+        "inland_P": 25165.897829214577,
+        "ocean_E": 46288480.257687524,
+        "land_E": 7281157.810042916,
+        "snowfall": 1521357.943080931,
+        "melt": 121595.20312069566,
+        "runoff": 5120735.027843377,
+        "up": 66085660.812547386,
+        "down": 43476043.546776064,
+        "low_cond": 31117404.89723932,
+        "upper_cond": 22599670.087111913,
+        "upper_reevap": 22991.993921313617
+      },
+      "land_storage_change": 1718376.4696131274
+    },
+    {
+      "year": 1,
+      "season": 3,
+      "atmosphere_residual_mm_cell": 0.0,
+      "land_residual_mm_cell": -9.313225746154785e-10,
+      "precip_partition_residual_mm_cell": 2.9176590032875538e-09,
+      "low_layer_residual_mm_cell": 8.149072527885437e-10,
+      "upper_layer_residual_mm_cell": -3.725290298461914e-09,
+      "rain_origin_residual_mm_cell": -2.901288098655641e-09,
+      "min_storage": 0.0,
+      "min_low_store": 0.0,
+      "min_upper_store": 0.0,
+      "max_per_step_horizontal_mass_residual": 7.450580596923828e-09,
+      "max_per_step_vertical_exchange_residual": 7.450580596923828e-09,
+      "max_per_step_surface_rain_residual": 7.508788257837296e-09,
+      "max_per_step_atmosphere_residual": 6.28642737865448e-09,
+      "lower_initial_mm_cell_sum": 9754831.493035764,
+      "lower_final_mm_cell_sum": 10042854.021532204,
+      "upper_initial_mm_cell_sum": 7662081.166483105,
+      "upper_final_mm_cell_sum": 8367416.9891362535,
+      "min_max_up_fraction": [
+        0.035,
+        0.24
+      ],
+      "min_max_down_fraction": [
+        0.035,
+        0.24
+      ],
+      "max_low_horizontal_outflow_fraction": 0.9200000000000004,
+      "max_upper_horizontal_outflow_fraction": 0.9200000000000004,
+      "max_local_lift": 0.13,
+      "max_local_lee": 0.13,
+      "min_local_cooling_C": -2.023391329017577,
+      "max_up_mm_per_cell_step": 44.47272687157026,
+      "max_down_mm_per_cell_step": 24.182444545641978,
+      "max_low_condensation_mm_per_cell_step": 9.242119096339371,
+      "max_upper_condensation_mm_per_cell_step": 4.975368367696299,
+      "max_upper_reevap_mm_per_cell_step": 0.6243303231186361,
+      "max_low_store_mm_cell": 234.54847086055372,
+      "max_upper_store_mm_cell": 188.48131740467602,
+      "sums": {
+        "P": 54035724.85009536,
+        "land_P": 14021041.853413884,
+        "ocean_P": 39988396.10879076,
+        "inland_P": 26286.88789071596,
+        "ocean_E": 48209498.50292063,
+        "land_E": 6819584.698324326,
+        "snowfall": 2048503.054490127,
+        "melt": 800553.704787482,
+        "runoff": 5689084.594544858,
+        "up": 71713523.2528372,
+        "down": 47559649.14899488,
+        "low_cond": 30596087.024953,
+        "upper_cond": 23448538.281189173,
+        "upper_reevap": 8900.456046809335
+      },
+      "land_storage_change": 1512372.5605447004
+    },
+    {
+      "year": 2,
+      "season": 0,
+      "atmosphere_residual_mm_cell": -9.313225746154785e-10,
+      "land_residual_mm_cell": -9.313225746154785e-10,
+      "precip_partition_residual_mm_cell": 5.002220859751105e-10,
+      "low_layer_residual_mm_cell": -9.364157449454069e-09,
+      "upper_layer_residual_mm_cell": 6.51925802230835e-09,
+      "rain_origin_residual_mm_cell": -1.913576852530241e-09,
+      "min_storage": 0.0,
+      "min_low_store": 0.0,
+      "min_upper_store": 0.0,
+      "max_per_step_horizontal_mass_residual": 7.450580596923828e-09,
+      "max_per_step_vertical_exchange_residual": 7.450580596923828e-09,
+      "max_per_step_surface_rain_residual": 6.05359673500061e-09,
+      "max_per_step_atmosphere_residual": 7.566995918750763e-09,
+      "lower_initial_mm_cell_sum": 10042854.021532204,
+      "lower_final_mm_cell_sum": 10091496.195751503,
+      "upper_initial_mm_cell_sum": 8367416.9891362535,
+      "upper_final_mm_cell_sum": 7928240.614246951,
+      "min_max_up_fraction": [
+        0.035,
+        0.24
+      ],
+      "min_max_down_fraction": [
+        0.035,
+        0.24
+      ],
+      "max_low_horizontal_outflow_fraction": 0.9200000000000004,
+      "max_upper_horizontal_outflow_fraction": 0.9200000000000004,
+      "max_local_lift": 0.11821519341660951,
+      "max_local_lee": 0.13,
+      "min_local_cooling_C": -0.5570632756243276,
+      "max_up_mm_per_cell_step": 80.40534927061168,
+      "max_down_mm_per_cell_step": 25.5198872938543,
+      "max_low_condensation_mm_per_cell_step": 19.851916732509483,
+      "max_upper_condensation_mm_per_cell_step": 4.688440579087207,
+      "max_upper_reevap_mm_per_cell_step": 0.4870976905875069,
+      "max_low_store_mm_cell": 384.2512043530172,
+      "max_upper_store_mm_cell": 206.27208054230005,
+      "sums": {
+        "P": 55193518.05108908,
+        "land_P": 13671973.727020133,
+        "ocean_P": 41505249.699614845,
+        "inland_P": 16294.62445410291,
+        "ocean_E": 47889279.97620644,
+        "land_E": 6913703.874212636,
+        "snowfall": 1848495.370484047,
+        "melt": 362635.5016726165,
+        "runoff": 5595825.779265011,
+        "up": 68272511.2074677,
+        "down": 45516346.63449481,
+        "low_cond": 32017486.097994823,
+        "upper_cond": 23195340.94786219,
+        "upper_reevap": 19308.99476793217
+      },
+      "land_storage_change": 1162444.0735424878
+    },
+    {
+      "year": 2,
+      "season": 1,
+      "atmosphere_residual_mm_cell": 0.0,
+      "land_residual_mm_cell": 0.0,
+      "precip_partition_residual_mm_cell": 1.331500243395567e-09,
+      "low_layer_residual_mm_cell": 2.240994945168495e-09,
+      "upper_layer_residual_mm_cell": -1.862645149230957e-09,
+      "rain_origin_residual_mm_cell": 3.7834979593753815e-10,
+      "min_storage": 0.0,
+      "min_low_store": 0.0,
+      "min_upper_store": 0.0,
+      "max_per_step_horizontal_mass_residual": 7.450580596923828e-09,
+      "max_per_step_vertical_exchange_residual": 3.725290298461914e-09,
+      "max_per_step_surface_rain_residual": 6.868503987789154e-09,
+      "max_per_step_atmosphere_residual": 6.868503987789154e-09,
+      "lower_initial_mm_cell_sum": 10091496.195751503,
+      "lower_final_mm_cell_sum": 10009296.888535017,
+      "upper_initial_mm_cell_sum": 7928240.614246951,
+      "upper_final_mm_cell_sum": 7768583.418486454,
+      "min_max_up_fraction": [
+        0.035,
+        0.24
+      ],
+      "min_max_down_fraction": [
+        0.035,
+        0.24
+      ],
+      "max_low_horizontal_outflow_fraction": 0.9200000000000004,
+      "max_upper_horizontal_outflow_fraction": 0.9200000000000004,
+      "max_local_lift": 0.13,
+      "max_local_lee": 0.13,
+      "min_local_cooling_C": -2.0276435142629823,
+      "max_up_mm_per_cell_step": 54.33479516649831,
+      "max_down_mm_per_cell_step": 38.090543081743185,
+      "max_low_condensation_mm_per_cell_step": 10.22377592657897,
+      "max_upper_condensation_mm_per_cell_step": 5.606128634827325,
+      "max_upper_reevap_mm_per_cell_step": 0.7970062178592691,
+      "max_low_store_mm_cell": 299.18691537015667,
+      "max_upper_store_mm_cell": 298.2854674179117,
+      "sums": {
+        "P": 55003786.21477223,
+        "land_P": 14906876.105109297,
+        "ocean_P": 40077433.61659245,
+        "inland_P": 19476.493070481876,
+        "ocean_E": 45898110.9840219,
+        "land_E": 8863818.727773346,
+        "snowfall": 743324.3883191388,
+        "melt": 3316636.903920874,
+        "runoff": 7383625.037687195,
+        "up": 68894202.68702495,
+        "down": 46444014.894833915,
+        "low_cond": 32409394.74153656,
+        "upper_cond": 22609844.987951536,
+        "upper_reevap": 15453.514715865633
+      },
+      "land_storage_change": -1340567.6603512447
+    },
+    {
+      "year": 2,
+      "season": 2,
+      "atmosphere_residual_mm_cell": 9.313225746154785e-09,
+      "land_residual_mm_cell": 0.0,
+      "precip_partition_residual_mm_cell": -9.873474482446909e-09,
+      "low_layer_residual_mm_cell": -8.440110832452774e-10,
+      "upper_layer_residual_mm_cell": 7.450580596923828e-09,
+      "rain_origin_residual_mm_cell": -2.713932190090418e-09,
+      "min_storage": 0.0,
+      "min_low_store": 0.0,
+      "min_upper_store": 0.0,
+      "max_per_step_horizontal_mass_residual": 3.725290298461914e-09,
+      "max_per_step_vertical_exchange_residual": 3.725290298461914e-09,
+      "max_per_step_surface_rain_residual": 5.238689482212067e-09,
+      "max_per_step_atmosphere_residual": 6.170012056827545e-09,
+      "lower_initial_mm_cell_sum": 10009296.888535017,
+      "lower_final_mm_cell_sum": 9777524.153198443,
+      "upper_initial_mm_cell_sum": 7768583.418486454,
+      "upper_final_mm_cell_sum": 7685699.176022224,
+      "min_max_up_fraction": [
+        0.035,
+        0.24
+      ],
+      "min_max_down_fraction": [
+        0.035,
+        0.24
+      ],
+      "max_low_horizontal_outflow_fraction": 0.9200000000000004,
+      "max_upper_horizontal_outflow_fraction": 0.9200000000000004,
+      "max_local_lift": 0.11031544054282671,
+      "max_local_lee": 0.13,
+      "min_local_cooling_C": -0.5799314903907445,
+      "max_up_mm_per_cell_step": 78.45798381940891,
+      "max_down_mm_per_cell_step": 41.95853533821563,
+      "max_low_condensation_mm_per_cell_step": 19.360716256730477,
+      "max_upper_condensation_mm_per_cell_step": 5.195816558192176,
+      "max_upper_reevap_mm_per_cell_step": 0.616839320578176,
+      "max_low_store_mm_cell": 374.7434239669971,
+      "max_upper_store_mm_cell": 287.38097138746224,
+      "sums": {
+        "P": 54230700.687444136,
+        "land_P": 14509456.343149107,
+        "ocean_P": 39695563.36138377,
+        "inland_P": 25680.98291126136,
+        "ocean_E": 46288480.257687524,
+        "land_E": 7627563.451955818,
+        "snowfall": 1579404.1446365695,
+        "melt": 148249.7019296003,
+        "runoff": 6037866.828280499,
+        "up": 66515629.90506956,
+        "down": 43822917.21748059,
+        "low_cond": 31473765.97584868,
+        "upper_cond": 22775596.93005319,
+        "upper_reevap": 18662.218457729636
+      },
+      "land_storage_change": 844026.0629127901
+    },
+    {
+      "year": 2,
+      "season": 3,
+      "atmosphere_residual_mm_cell": -1.862645149230957e-09,
+      "land_residual_mm_cell": 2.7939677238464355e-09,
+      "precip_partition_residual_mm_cell": -6.657501216977835e-10,
+      "low_layer_residual_mm_cell": -7.043126970529556e-09,
+      "upper_layer_residual_mm_cell": 1.862645149230957e-09,
+      "rain_origin_residual_mm_cell": -3.334207576699555e-09,
+      "min_storage": 0.0,
+      "min_low_store": 0.0,
+      "min_upper_store": 0.0,
+      "max_per_step_horizontal_mass_residual": 7.450580596923828e-09,
+      "max_per_step_vertical_exchange_residual": 7.450580596923828e-09,
+      "max_per_step_surface_rain_residual": 5.878973752260208e-09,
+      "max_per_step_atmosphere_residual": 7.916241884231567e-09,
+      "lower_initial_mm_cell_sum": 9777524.153198443,
+      "lower_final_mm_cell_sum": 10060501.992103044,
+      "upper_initial_mm_cell_sum": 7685699.176022224,
+      "upper_final_mm_cell_sum": 8381499.138803242,
+      "min_max_up_fraction": [
+        0.035,
+        0.24
+      ],
+      "min_max_down_fraction": [
+        0.035,
+        0.24
+      ],
+      "max_low_horizontal_outflow_fraction": 0.9200000000000004,
+      "max_upper_horizontal_outflow_fraction": 0.9200000000000004,
+      "max_local_lift": 0.13,
+      "max_local_lee": 0.13,
+      "min_local_cooling_C": -2.023391329017577,
+      "max_up_mm_per_cell_step": 44.503261971611245,
+      "max_down_mm_per_cell_step": 24.212502063237917,
+      "max_low_condensation_mm_per_cell_step": 9.243662911644831,
+      "max_upper_condensation_mm_per_cell_step": 4.976149817366686,
+      "max_upper_reevap_mm_per_cell_step": 0.632920770066231,
+      "max_low_store_mm_cell": 234.57894722476772,
+      "max_upper_store_mm_cell": 188.51358286054634,
+      "sums": {
+        "P": 54149945.95572032,
+        "land_P": 14107367.337896379,
+        "ocean_P": 40015562.09034752,
+        "inland_P": 27016.527476423154,
+        "ocean_E": 48209498.50292063,
+        "land_E": 6919225.25448531,
+        "snowfall": 2087426.9746583216,
+        "melt": 949449.6748019649,
+        "runoff": 6113709.151327625,
+        "up": 71837376.7968324,
+        "down": 47655351.53724098,
+        "low_cond": 30671755.46287752,
+        "upper_cond": 23486225.296810396,
+        "upper_reevap": 8034.803967591766
+      },
+      "land_storage_change": 1074432.932083441
+    },
+    {
+      "year": 3,
+      "season": 0,
+      "atmosphere_residual_mm_cell": -3.725290298461914e-09,
+      "land_residual_mm_cell": -1.862645149230957e-09,
+      "precip_partition_residual_mm_cell": -2.61206878349185e-09,
+      "low_layer_residual_mm_cell": 1.4530087355524302e-08,
+      "upper_layer_residual_mm_cell": -1.1175870895385742e-08,
+      "rain_origin_residual_mm_cell": 7.081325748004019e-09,
+      "min_storage": 0.0,
+      "min_low_store": 0.0,
+      "min_upper_store": 0.0,
+      "max_per_step_horizontal_mass_residual": 3.725290298461914e-09,
+      "max_per_step_vertical_exchange_residual": 7.450580596923828e-09,
+      "max_per_step_surface_rain_residual": 5.587935447692871e-09,
+      "max_per_step_atmosphere_residual": 6.6356733441352844e-09,
+      "lower_initial_mm_cell_sum": 10060501.992103044,
+      "lower_final_mm_cell_sum": 10101023.902213331,
+      "upper_initial_mm_cell_sum": 8381499.138803242,
+      "upper_final_mm_cell_sum": 7938875.662598411,
+      "min_max_up_fraction": [
+        0.035,
+        0.24
+      ],
+      "min_max_down_fraction": [
+        0.035,
+        0.24
+      ],
+      "max_low_horizontal_outflow_fraction": 0.9200000000000004,
+      "max_upper_horizontal_outflow_fraction": 0.9200000000000004,
+      "max_local_lift": 0.11821519341660951,
+      "max_local_lee": 0.13,
+      "min_local_cooling_C": -0.5570632756243276,
+      "max_up_mm_per_cell_step": 80.41441757032992,
+      "max_down_mm_per_cell_step": 25.520376484701803,
+      "max_low_condensation_mm_per_cell_step": 19.854166027328272,
+      "max_upper_condensation_mm_per_cell_step": 4.688613442402084,
+      "max_upper_reevap_mm_per_cell_step": 0.488115021789289,
+      "max_low_store_mm_cell": 384.2945714060411,
+      "max_upper_store_mm_cell": 206.27990865944648,
+      "sums": {
+        "P": 55288725.87491715,
+        "land_P": 13748014.65519325,
+        "ocean_P": 41523538.24460039,
+        "inland_P": 17172.975123504926,
+        "ocean_E": 47889279.97620644,
+        "land_E": 6997344.332616162,
+        "snowfall": 1911407.2294294192,
+        "melt": 366597.0841154345,
+        "runoff": 5701168.06765444,
+        "up": 68382486.60863662,
+        "down": 45589409.07126493,
+        "low_cond": 32069282.0737,
+        "upper_cond": 23235701.01357653,
+        "upper_reevap": 16257.212359387058
+      },
+      "land_storage_change": 1049502.2549226508
+    },
+    {
+      "year": 3,
+      "season": 1,
+      "atmosphere_residual_mm_cell": 0.0,
+      "land_residual_mm_cell": -1.862645149230957e-09,
+      "precip_partition_residual_mm_cell": -4.776666173711419e-09,
+      "low_layer_residual_mm_cell": 2.9976945370435715e-09,
+      "upper_layer_residual_mm_cell": -7.450580596923828e-09,
+      "rain_origin_residual_mm_cell": -4.449248081073165e-09,
+      "min_storage": 0.0,
+      "min_low_store": 0.0,
+      "min_upper_store": 0.0,
+      "max_per_step_horizontal_mass_residual": 3.725290298461914e-09,
+      "max_per_step_vertical_exchange_residual": 3.725290298461914e-09,
+      "max_per_step_surface_rain_residual": 6.9267116487026215e-09,
+      "max_per_step_atmosphere_residual": 5.704350769519806e-09,
+      "lower_initial_mm_cell_sum": 10101023.902213331,
+      "lower_final_mm_cell_sum": 10012605.916412558,
+      "upper_initial_mm_cell_sum": 7938875.662598411,
+      "upper_final_mm_cell_sum": 7772108.952690797,
+      "min_max_up_fraction": [
+        0.035,
+        0.24
+      ],
+      "min_max_down_fraction": [
+        0.035,
+        0.24
+      ],
+      "max_low_horizontal_outflow_fraction": 0.9200000000000004,
+      "max_upper_horizontal_outflow_fraction": 0.9200000000000004,
+      "max_local_lift": 0.13,
+      "max_local_lee": 0.13,
+      "min_local_cooling_C": -2.0276435142629823,
+      "max_up_mm_per_cell_step": 54.33487169852348,
+      "max_down_mm_per_cell_step": 38.090735216639224,
+      "max_low_condensation_mm_per_cell_step": 10.223809187919757,
+      "max_upper_condensation_mm_per_cell_step": 5.60618618725978,
+      "max_upper_reevap_mm_per_cell_step": 0.7980510012574902,
+      "max_low_store_mm_cell": 299.1873557222593,
+      "max_upper_store_mm_cell": 298.28634864480483,
+      "sums": {
+        "P": 55042125.31182553,
+        "land_P": 14936980.540272584,
+        "ocean_P": 40085558.254980244,
+        "inland_P": 19586.516572703727,
+        "ocean_E": 45898110.9840219,
+        "land_E": 8888829.632095242,
+        "snowfall": 746451.0842159082,
+        "melt": 3418136.643769326,
+        "runoff": 7515567.815624753,
+        "up": 68934940.65934913,
+        "down": 46475935.033977315,
+        "low_cond": 32430764.907214597,
+        "upper_cond": 22625772.335279435,
+        "upper_reevap": 14411.930668498597
+      },
+      "land_storage_change": -1467416.907447409
+    },
+    {
+      "year": 3,
+      "season": 2,
+      "atmosphere_residual_mm_cell": -1.862645149230957e-09,
+      "land_residual_mm_cell": 0.0,
+      "precip_partition_residual_mm_cell": 7.385096978396177e-09,
+      "low_layer_residual_mm_cell": -2.066371962428093e-09,
+      "upper_layer_residual_mm_cell": 1.862645149230957e-09,
+      "rain_origin_residual_mm_cell": 1.6625563148409128e-09,
+      "min_storage": 0.0,
+      "min_low_store": 0.0,
+      "min_upper_store": 0.0,
+      "max_per_step_horizontal_mass_residual": 3.725290298461914e-09,
+      "max_per_step_vertical_exchange_residual": 7.450580596923828e-09,
+      "max_per_step_surface_rain_residual": 5.0640664994716644e-09,
+      "max_per_step_atmosphere_residual": 8.207280188798904e-09,
+      "lower_initial_mm_cell_sum": 10012605.916412558,
+      "lower_final_mm_cell_sum": 9778639.72297769,
+      "upper_initial_mm_cell_sum": 7772108.952690797,
+      "upper_final_mm_cell_sum": 7687092.480116516,
+      "min_max_up_fraction": [
+        0.035,
+        0.24
+      ],
+      "min_max_down_fraction": [
+        0.035,
+        0.24
+      ],
+      "max_low_horizontal_outflow_fraction": 0.9200000000000004,
+      "max_upper_horizontal_outflow_fraction": 0.9200000000000004,
+      "max_local_lift": 0.11031544054282671,
+      "max_local_lee": 0.13,
+      "min_local_cooling_C": -0.5799314903907445,
+      "max_up_mm_per_cell_step": 78.45820236641113,
+      "max_down_mm_per_cell_step": 41.95861755075451,
+      "max_low_condensation_mm_per_cell_step": 19.3607716230522,
+      "max_upper_condensation_mm_per_cell_step": 5.195825782296057,
+      "max_upper_reevap_mm_per_cell_step": 0.6171847412333179,
+      "max_low_store_mm_cell": 374.74449557449316,
+      "max_upper_store_mm_cell": 287.38148620207255,
+      "sums": {
+        "P": 54245291.403436795,
+        "land_P": 14518509.681251712,
+        "ocean_P": 39701078.2423563,
+        "inland_P": 25703.479828774995,
+        "ocean_E": 46288480.257687524,
+        "land_E": 7637828.479740122,
+        "snowfall": 1584046.0130958622,
+        "melt": 148380.27417426388,
+        "runoff": 6066885.140351547,
+        "up": 66533453.554631695,
+        "down": 43835888.17203568,
+        "low_cond": 31481225.047329832,
+        "upper_cond": 22782581.855170295,
+        "upper_reevap": 18515.499063333296
+      },
+      "land_storage_change": 813796.0611600429
+    },
+    {
+      "year": 3,
+      "season": 3,
+      "atmosphere_residual_mm_cell": 0.0,
+      "land_residual_mm_cell": -8.381903171539307e-09,
+      "precip_partition_residual_mm_cell": 3.041350282728672e-09,
+      "low_layer_residual_mm_cell": -8.207280188798904e-09,
+      "upper_layer_residual_mm_cell": 3.725290298461914e-09,
+      "rain_origin_residual_mm_cell": -4.500179784372449e-09,
+      "min_storage": 0.0,
+      "min_low_store": 0.0,
+      "min_upper_store": 0.0,
+      "max_per_step_horizontal_mass_residual": 3.725290298461914e-09,
+      "max_per_step_vertical_exchange_residual": 3.725290298461914e-09,
+      "max_per_step_surface_rain_residual": 7.2177499532699585e-09,
+      "max_per_step_atmosphere_residual": 6.402842700481415e-09,
+      "lower_initial_mm_cell_sum": 9778639.72297769,
+      "lower_final_mm_cell_sum": 10060964.13727979,
+      "upper_initial_mm_cell_sum": 7687092.480116516,
+      "upper_final_mm_cell_sum": 8381899.005509,
+      "min_max_up_fraction": [
+        0.035,
+        0.24
+      ],
+      "min_max_down_fraction": [
+        0.035,
+        0.24
+      ],
+      "max_low_horizontal_outflow_fraction": 0.9200000000000004,
+      "max_upper_horizontal_outflow_fraction": 0.9200000000000004,
+      "max_local_lift": 0.13,
+      "max_local_lee": 0.13,
+      "min_local_cooling_C": -2.023391329017577,
+      "max_up_mm_per_cell_step": 44.50332391367394,
+      "max_down_mm_per_cell_step": 24.21252737524705,
+      "max_low_condensation_mm_per_cell_step": 9.243666028221536,
+      "max_upper_condensation_mm_per_cell_step": 4.976152340737973,
+      "max_upper_reevap_mm_per_cell_step": 0.6331448787434314,
+      "max_low_store_mm_cell": 234.5793926071383,
+      "max_upper_store_mm_cell": 188.51358149075736,
+      "sums": {
+        "P": 54154062.295251995,
+        "land_P": 14110046.31838655,
+        "ocean_P": 40016971.73862818,
+        "inland_P": 27044.23823726618,
+        "ocean_E": 48209498.50292063,
+        "land_E": 6921694.732025953,
+        "snowfall": 2088577.9392665944,
+        "melt": 955994.604362654,
+        "runoff": 6128205.381848634,
+        "up": 71842177.39955486,
+        "down": 47659394.610738255,
+        "low_cond": 30674064.027711354,
+        "upper_cond": 23487976.26342412,
+        "upper_reevap": 7977.995883475214
+      },
+      "land_storage_change": 1060146.2045119703
+    }
+  ],
+  "maximum_atmosphere_residual_mm_cell": 9.313225746154785e-09,
+  "maximum_land_residual_mm_cell": 8.381903171539307e-09,
+  "maximum_precip_partition_residual_mm_cell": 9.873474482446909e-09,
+  "old_region_pass": 17,
+  "new_region_pass": 12,
+  "old_contrast_pass": 5,
+  "new_contrast_pass": 4,
+  "old_regions": [
+    {
+      "id": "C1-S",
+      "name": "C1南部季節雨平野",
+      "criteria": {
+        "p": [
+          700,
+          2400
+        ],
+        "warm": [
+          20,
+          40
+        ],
+        "summer_winter_ratio": [
+          2,
+          1000
+        ]
+      },
+      "cells": 58,
+      "T_seasons_C": [
+        21.62842216713941,
+        30.216788865599565,
+        26.11620193946987,
+        14.7624563860697
+      ],
+      "P_seasons_mm": [
+        0.5492579655151238,
+        490.160376151306,
+        208.08642116398093,
+        14.671998276217725
+      ],
+      "values": {
+        "p": 713.4680535570199,
+        "p_min": 0.5492579655151238,
+        "warm": 30.216788865599565,
+        "cold": 14.7624563860697,
+        "summer_winter_ratio": 33.40788125267309
+      },
+      "checks": {
+        "p": true,
+        "warm": true,
+        "summer_winter_ratio": true
+      },
+      "passed": true
+    },
+    {
+      "id": "C1-P",
+      "name": "C1北側高原",
+      "criteria": {
+        "p": [
+          0,
+          600
+        ],
+        "cold": [
+          -65,
+          0
+        ]
+      },
+      "cells": 45,
+      "T_seasons_C": [
+        -16.057854356639766,
+        3.6431458822019684,
+        -6.8860065941561865,
+        -27.74334014308226
+      ],
+      "P_seasons_mm": [
+        11.99834394431186,
+        46.06691993111876,
+        17.63860473794374,
+        17.798899919626493
+      ],
+      "values": {
+        "p": 93.50276853300085,
+        "p_min": 11.99834394431186,
+        "warm": 3.6431458822019684,
+        "cold": -27.74334014308226,
+        "summer_winter_ratio": 2.588189165574311
+      },
+      "checks": {
+        "p": true,
+        "cold": true
+      },
+      "passed": true
+    },
+    {
+      "id": "C1-I",
+      "name": "C1東方温帯群島",
+      "criteria": {
+        "p": [
+          600,
+          2400
+        ],
+        "warm": [
+          15,
+          32
+        ],
+        "cold": [
+          -10,
+          15
+        ]
+      },
+      "cells": 32,
+      "T_seasons_C": [
+        12.94530349638311,
+        24.680040949605928,
+        18.511546071569622,
+        6.443883300509053
+      ],
+      "P_seasons_mm": [
+        87.40221917674491,
+        490.06152465136756,
+        321.61460604791813,
+        85.32108984767949
+      ],
+      "values": {
+        "p": 984.3994397237101,
+        "p_min": 85.32108984767949,
+        "warm": 24.680040949605928,
+        "cold": 6.443883300509053,
+        "summer_winter_ratio": 5.743732593269212
+      },
+      "checks": {
+        "p": true,
+        "warm": true,
+        "cold": true
+      },
+      "passed": true
+    },
+    {
+      "id": "C1-N",
+      "name": "C1北方森林",
+      "criteria": {
+        "p": [
+          200,
+          1200
+        ],
+        "warm": [
+          10,
+          25
+        ],
+        "cold": [
+          -55,
+          0
+        ]
+      },
+      "cells": 58,
+      "T_seasons_C": [
+        -16.816693531910367,
+        14.208458236712618,
+        -4.081528827259037,
+        -29.495582678640215
+      ],
+      "P_seasons_mm": [
+        44.479894898564055,
+        173.53108842548346,
+        105.4264278463898,
+        18.934045542831512
+      ],
+      "values": {
+        "p": 342.3714567132688,
+        "p_min": 18.934045542831512,
+        "warm": 14.208458236712618,
+        "cold": -29.495582678640215,
+        "summer_winter_ratio": 9.165029630510363
+      },
+      "checks": {
+        "p": true,
+        "warm": true,
+        "cold": true
+      },
+      "passed": true
+    },
+    {
+      "id": "C2-M",
+      "name": "C2中部河川平野",
+      "criteria": {
+        "p": [
+          450,
+          1400
+        ],
+        "warm": [
+          12,
+          30
+        ],
+        "cold": [
+          -20,
+          10
+        ]
+      },
+      "cells": 57,
+      "T_seasons_C": [
+        -6.555482935624784,
+        18.494169630849274,
+        4.26114173867252,
+        -18.4822559007923
+      ],
+      "P_seasons_mm": [
+        85.08458447816145,
+        184.68380936719464,
+        166.09734962868026,
+        112.33551739689483
+      ],
+      "values": {
+        "p": 548.2012608709312,
+        "p_min": 85.08458447816145,
+        "warm": 18.494169630849274,
+        "cold": -18.4822559007923,
+        "summer_winter_ratio": 1.644037555056471
+      },
+      "checks": {
+        "p": true,
+        "warm": true,
+        "cold": true
+      },
+      "passed": true
+    },
+    {
+      "id": "C2-S",
+      "name": "C2南部温暖半島",
+      "criteria": {
+        "p": [
+          300,
+          1400
+        ],
+        "warm": [
+          20,
+          38
+        ],
+        "cold": [
+          -5,
+          18
+        ]
+      },
+      "cells": 30,
+      "T_seasons_C": [
+        9.087530386478221,
+        23.59728502031082,
+        15.81274509573178,
+        1.4613706486808864
+      ],
+      "P_seasons_mm": [
+        141.33875778920086,
+        193.17167045899595,
+        177.59632578164377,
+        189.10079521841095
+      ],
+      "values": {
+        "p": 701.2075492482516,
+        "p_min": 141.33875778920086,
+        "warm": 23.59728502031082,
+        "cold": 1.4613706486808864,
+        "summer_winter_ratio": 1.0215275416260579
+      },
+      "checks": {
+        "p": true,
+        "warm": true,
+        "cold": true
+      },
+      "passed": true
+    },
+    {
+      "id": "C3-T",
+      "name": "C3中央熱帯森林",
+      "criteria": {
+        "p": [
+          1200,
+          4000
+        ],
+        "p_min": [
+          120,
+          1500
+        ],
+        "cold": [
+          18,
+          40
+        ]
+      },
+      "cells": 86,
+      "T_seasons_C": [
+        26.946795432591788,
+        28.53341429206407,
+        28.541992525286823,
+        23.04011204440191
+      ],
+      "P_seasons_mm": [
+        393.39829732973783,
+        326.6439719129206,
+        518.1023043960653,
+        246.27145808840433
+      ],
+      "values": {
+        "p": 1484.416031727128,
+        "p_min": 246.27145808840433,
+        "warm": 28.541992525286823,
+        "cold": 23.04011204440191,
+        "summer_winter_ratio": 1.3263574043390156
+      },
+      "checks": {
+        "p": true,
+        "p_min": true,
+        "cold": true
+      },
+      "passed": true
+    },
+    {
+      "id": "C3-D",
+      "name": "C3北部乾燥域",
+      "criteria": {
+        "p": [
+          0,
+          350
+        ],
+        "warm": [
+          20,
+          45
+        ]
+      },
+      "cells": 72,
+      "T_seasons_C": [
+        19.07371866116502,
+        29.73063730344772,
+        24.48278474477648,
+        11.103718892462833
+      ],
+      "P_seasons_mm": [
+        44.37159916109057,
+        163.54929771524516,
+        114.34045123200202,
+        25.25717444359717
+      ],
+      "values": {
+        "p": 347.51852255193495,
+        "p_min": 25.25717444359717,
+        "warm": 29.73063730344772,
+        "cold": 11.103718892462833,
+        "summer_winter_ratio": 6.475360024157642
+      },
+      "checks": {
+        "p": true,
+        "warm": true
+      },
+      "passed": true
+    },
+    {
+      "id": "C3-S",
+      "name": "C3南方草原",
+      "criteria": {
+        "p": [
+          300,
+          1200
+        ],
+        "warm": [
+          18,
+          38
+        ]
+      },
+      "cells": 58,
+      "T_seasons_C": [
+        20.51449214267413,
+        8.210974597318385,
+        15.540455031518116,
+        25.341608740824384
+      ],
+      "P_seasons_mm": [
+        44.70127269149117,
+        90.77999883935888,
+        33.460140051340524,
+        138.04299860424874
+      ],
+      "values": {
+        "p": 306.98441018643933,
+        "p_min": 33.460140051340524,
+        "warm": 25.341608740824384,
+        "cold": 8.210974597318385,
+        "summer_winter_ratio": 0.657621174251751
+      },
+      "checks": {
+        "p": true,
+        "warm": true
+      },
+      "passed": true
+    },
+    {
+      "id": "C4-P",
+      "name": "C4中央大平原",
+      "criteria": {
+        "p": [
+          300,
+          1200
+        ],
+        "warm": [
+          15,
+          35
+        ],
+        "cold": [
+          -30,
+          8
+        ]
+      },
+      "cells": 103,
+      "T_seasons_C": [
+        2.1730253141788927,
+        23.941911670038856,
+        11.97472516483904,
+        -9.557655275659657
+      ],
+      "P_seasons_mm": [
+        116.97209807285645,
+        264.9229459609137,
+        231.2508081987887,
+        66.73610137263718
+      ],
+      "values": {
+        "p": 679.881953605196,
+        "p_min": 66.73610137263718,
+        "warm": 23.941911670038856,
+        "cold": -9.557655275659657,
+        "summer_winter_ratio": 3.9697096550733804
+      },
+      "checks": {
+        "p": true,
+        "warm": true,
+        "cold": true
+      },
+      "passed": true
+    },
+    {
+      "id": "C4-W",
+      "name": "C4西側高山",
+      "criteria": {
+        "cold": [
+          -50,
+          0
+        ],
+        "warm": [
+          -10,
+          24
+        ]
+      },
+      "cells": 58,
+      "T_seasons_C": [
+        -17.1342468353224,
+        3.3200421416023578,
+        -7.749667224288564,
+        -27.28521941321892
+      ],
+      "P_seasons_mm": [
+        302.5028830363853,
+        238.00811185786438,
+        485.60316606095887,
+        460.55470483311467
+      ],
+      "values": {
+        "p": 1486.6688657883233,
+        "p_min": 238.00811185786438,
+        "warm": 3.3200421416023578,
+        "cold": -27.28521941321892,
+        "summer_winter_ratio": 0.5167857571753791
+      },
+      "checks": {
+        "cold": true,
+        "warm": true
+      },
+      "passed": true
+    },
+    {
+      "id": "C5-T",
+      "name": "C5熱帯大流域森林",
+      "criteria": {
+        "p": [
+          1200,
+          4000
+        ],
+        "p_min": [
+          120,
+          1500
+        ],
+        "cold": [
+          18,
+          40
+        ]
+      },
+      "cells": 87,
+      "T_seasons_C": [
+        28.17778435852387,
+        20.070027365417033,
+        25.40189449983414,
+        29.62970897317598
+      ],
+      "P_seasons_mm": [
+        343.41265139335604,
+        150.3841489992051,
+        178.59636495587324,
+        840.1737650568865
+      ],
+      "values": {
+        "p": 1512.5669304053208,
+        "p_min": 150.3841489992051,
+        "warm": 29.62970897317598,
+        "cold": 20.070027365417033,
+        "summer_winter_ratio": 0.17899172201481783
+      },
+      "checks": {
+        "p": true,
+        "p_min": true,
+        "cold": true
+      },
+      "passed": true
+    },
+    {
+      "id": "C5-S",
+      "name": "C5南部草原",
+      "criteria": {
+        "p": [
+          250,
+          1000
+        ],
+        "warm": [
+          12,
+          30
+        ]
+      },
+      "cells": 58,
+      "T_seasons_C": [
+        15.225396029952924,
+        0.2651414333009088,
+        8.377984075970964,
+        23.2453132920288
+      ],
+      "P_seasons_mm": [
+        75.56042446702779,
+        78.73035840766573,
+        62.475351612832036,
+        207.45067031209086
+      ],
+      "values": {
+        "p": 424.2168047996164,
+        "p_min": 62.475351612832036,
+        "warm": 23.2453132920288,
+        "cold": 0.2651414333009088,
+        "summer_winter_ratio": 0.37951363709369074
+      },
+      "checks": {
+        "p": true,
+        "warm": true
+      },
+      "passed": true
+    },
+    {
+      "id": "C6-D",
+      "name": "C6内陸乾燥盆地",
+      "criteria": {
+        "p": [
+          0,
+          350
+        ],
+        "warm": [
+          18,
+          40
+        ]
+      },
+      "cells": 59,
+      "T_seasons_C": [
+        21.1859286120855,
+        5.777626781934244,
+        14.827754352091391,
+        27.67297069129315
+      ],
+      "P_seasons_mm": [
+        28.683948567918772,
+        32.868620104632505,
+        19.835114198260715,
+        122.44307011565623
+      ],
+      "values": {
+        "p": 203.8307529864682,
+        "p_min": 19.835114198260715,
+        "warm": 27.67297069129315,
+        "cold": 5.777626781934244,
+        "summer_winter_ratio": 0.2684400192970149
+      },
+      "checks": {
+        "p": true,
+        "warm": true
+      },
+      "passed": true
+    },
+    {
+      "id": "C6-E",
+      "name": "C6東岸生活圏",
+      "criteria": {
+        "p": [
+          500,
+          1800
+        ],
+        "warm": [
+          18,
+          38
+        ]
+      },
+      "cells": 36,
+      "T_seasons_C": [
+        23.472669542561356,
+        10.828284281411445,
+        18.301756698641476,
+        28.657654447037984
+      ],
+      "P_seasons_mm": [
+        191.32565216953932,
+        14.976257008204897,
+        26.39140098740232,
+        487.81268405963795
+      ],
+      "values": {
+        "p": 720.5059942247844,
+        "p_min": 14.976257008204897,
+        "warm": 28.657654447037984,
+        "cold": 10.828284281411445,
+        "summer_winter_ratio": 0.03070083558215547
+      },
+      "checks": {
+        "p": true,
+        "warm": true
+      },
+      "passed": true
+    },
+    {
+      "id": "C7-I",
+      "name": "C7氷床内陸",
+      "criteria": {
+        "warm": [
+          -60,
+          0
+        ],
+        "p": [
+          10,
+          400
+        ]
+      },
+      "cells": 76,
+      "T_seasons_C": [
+        -28.13786847334524,
+        -44.9608921724094,
+        -40.863113419854,
+        -2.694913534150531
+      ],
+      "P_seasons_mm": [
+        8.874300688598467,
+        1.9111591212110124,
+        1.3672709242247485,
+        21.92338562197142
+      ],
+      "values": {
+        "p": 34.07611635600565,
+        "p_min": 1.3672709242247485,
+        "warm": -2.694913534150531,
+        "cold": -44.9608921724094,
+        "summer_winter_ratio": 0.08717445170948715
+      },
+      "checks": {
+        "warm": true,
+        "p": true
+      },
+      "passed": true
+    },
+    {
+      "id": "C7-C",
+      "name": "C7沿岸露岩",
+      "criteria": {
+        "warm": [
+          -10,
+          12
+        ],
+        "p": [
+          20,
+          800
+        ]
+      },
+      "cells": 17,
+      "T_seasons_C": [
+        -5.289513737044419,
+        -20.47893441282364,
+        -13.998858338260455,
+        5.716479267270902
+      ],
+      "P_seasons_mm": [
+        151.13544400590516,
+        32.666658308838514,
+        107.41989704640442,
+        182.28408914862615
+      ],
+      "values": {
+        "p": 473.50608850977426,
+        "p_min": 32.666658308838514,
+        "warm": 5.716479267270902,
+        "cold": -20.47893441282364,
+        "summer_winter_ratio": 0.1792074034624251
+      },
+      "checks": {
+        "warm": true,
+        "p": true
+      },
+      "passed": true
+    }
+  ],
+  "new_regions": [
+    {
+      "id": "C1-S",
+      "name": "C1南部季節雨平野",
+      "criteria": {
+        "p": [
+          700,
+          2400
+        ],
+        "warm": [
+          20,
+          40
+        ],
+        "summer_winter_ratio": [
+          2,
+          1000
+        ]
+      },
+      "cells": 58,
+      "T_seasons_C": [
+        21.62842216713941,
+        30.216788865599565,
+        26.11620193946987,
+        14.7624563860697
+      ],
+      "P_seasons_mm": [
+        149.802008480175,
+        369.2718331644229,
+        188.98799439375793,
+        138.56678195798415
+      ],
+      "values": {
+        "p": 846.6286179963399,
+        "p_min": 138.56678195798415,
+        "warm": 30.216788865599565,
+        "cold": 14.7624563860697,
+        "summer_winter_ratio": 2.6649376419551443
+      },
+      "checks": {
+        "p": true,
+        "warm": true,
+        "summer_winter_ratio": true
+      },
+      "passed": true
+    },
+    {
+      "id": "C1-P",
+      "name": "C1北側高原",
+      "criteria": {
+        "p": [
+          0,
+          600
+        ],
+        "cold": [
+          -65,
+          0
+        ]
+      },
+      "cells": 45,
+      "T_seasons_C": [
+        -16.067034409480314,
+        3.6428087066417323,
+        -6.892130070834411,
+        -27.758799904107132
+      ],
+      "P_seasons_mm": [
+        31.986772174026378,
+        19.773868808982474,
+        40.68649599367522,
+        51.6477034154785
+      ],
+      "values": {
+        "p": 144.09484039216258,
+        "p_min": 19.773868808982474,
+        "warm": 3.6428087066417323,
+        "cold": -27.758799904107132,
+        "summer_winter_ratio": 0.38286056303243804
+      },
+      "checks": {
+        "p": true,
+        "cold": true
+      },
+      "passed": true
+    },
+    {
+      "id": "C1-I",
+      "name": "C1東方温帯群島",
+      "criteria": {
+        "p": [
+          600,
+          2400
+        ],
+        "warm": [
+          15,
+          32
+        ],
+        "cold": [
+          -10,
+          15
+        ]
+      },
+      "cells": 32,
+      "T_seasons_C": [
+        12.898382118547426,
+        24.617838875793925,
+        18.472430423645786,
+        6.445259180293772
+      ],
+      "P_seasons_mm": [
+        108.07989297173559,
+        689.4376724268801,
+        284.03780488365294,
+        89.05261316043536
+      ],
+      "values": {
+        "p": 1170.607983442704,
+        "p_min": 89.05261316043536,
+        "warm": 24.617838875793925,
+        "cold": 6.445259180293772,
+        "summer_winter_ratio": 7.741913998467439
+      },
+      "checks": {
+        "p": true,
+        "warm": true,
+        "cold": true
+      },
+      "passed": true
+    },
+    {
+      "id": "C1-N",
+      "name": "C1北方森林",
+      "criteria": {
+        "p": [
+          200,
+          1200
+        ],
+        "warm": [
+          10,
+          25
+        ],
+        "cold": [
+          -55,
+          0
+        ]
+      },
+      "cells": 58,
+      "T_seasons_C": [
+        -16.816693531025017,
+        14.208458240874524,
+        -4.081528826340445,
+        -29.49558267598179
+      ],
+      "P_seasons_mm": [
+        64.36949472955153,
+        164.595845387715,
+        123.37869390112054,
+        46.187326414264724
+      ],
+      "values": {
+        "p": 398.5313604326518,
+        "p_min": 46.187326414264724,
+        "warm": 14.208458240874524,
+        "cold": -29.49558267598179,
+        "summer_winter_ratio": 3.563658218954202
+      },
+      "checks": {
+        "p": true,
+        "warm": true,
+        "cold": true
+      },
+      "passed": true
+    },
+    {
+      "id": "C2-M",
+      "name": "C2中部河川平野",
+      "criteria": {
+        "p": [
+          450,
+          1400
+        ],
+        "warm": [
+          12,
+          30
+        ],
+        "cold": [
+          -20,
+          10
+        ]
+      },
+      "cells": 57,
+      "T_seasons_C": [
+        -6.555482930092556,
+        18.494169618754547,
+        4.261141742912445,
+        -18.482255900297666
+      ],
+      "P_seasons_mm": [
+        130.39206662720696,
+        234.3386264153015,
+        243.63112225959694,
+        164.87772246300125
+      ],
+      "values": {
+        "p": 773.2395377651067,
+        "p_min": 130.39206662720696,
+        "warm": 18.494169618754547,
+        "cold": -18.482255900297666,
+        "summer_winter_ratio": 1.4212873814283027
+      },
+      "checks": {
+        "p": true,
+        "warm": true,
+        "cold": true
+      },
+      "passed": true
+    },
+    {
+      "id": "C2-S",
+      "name": "C2南部温暖半島",
+      "criteria": {
+        "p": [
+          300,
+          1400
+        ],
+        "warm": [
+          20,
+          38
+        ],
+        "cold": [
+          -5,
+          18
+        ]
+      },
+      "cells": 30,
+      "T_seasons_C": [
+        9.081223835335805,
+        23.597285218032834,
+        15.80576136762733,
+        1.4613708163626893
+      ],
+      "P_seasons_mm": [
+        160.2848079493296,
+        231.31840738583998,
+        225.10658292376047,
+        213.98650645739843
+      ],
+      "values": {
+        "p": 830.6963047163285,
+        "p_min": 160.2848079493296,
+        "warm": 23.597285218032834,
+        "cold": 1.4613708163626893,
+        "summer_winter_ratio": 1.0809952983268694
+      },
+      "checks": {
+        "p": true,
+        "warm": true,
+        "cold": true
+      },
+      "passed": true
+    },
+    {
+      "id": "C3-T",
+      "name": "C3中央熱帯森林",
+      "criteria": {
+        "p": [
+          1200,
+          4000
+        ],
+        "p_min": [
+          120,
+          1500
+        ],
+        "cold": [
+          18,
+          40
+        ]
+      },
+      "cells": 86,
+      "T_seasons_C": [
+        26.94679543602606,
+        28.53341428808533,
+        28.54199252614039,
+        23.040112051826675
+      ],
+      "P_seasons_mm": [
+        279.2752247237466,
+        223.95949816277763,
+        265.95771375324637,
+        271.61216241562744
+      ],
+      "values": {
+        "p": 1040.804599055398,
+        "p_min": 223.95949816277763,
+        "warm": 28.54199252614039,
+        "cold": 23.040112051826675,
+        "summer_winter_ratio": 0.8245562207927547
+      },
+      "checks": {
+        "p": false,
+        "p_min": true,
+        "cold": true
+      },
+      "passed": false
+    },
+    {
+      "id": "C3-D",
+      "name": "C3北部乾燥域",
+      "criteria": {
+        "p": [
+          0,
+          350
+        ],
+        "warm": [
+          20,
+          45
+        ]
+      },
+      "cells": 72,
+      "T_seasons_C": [
+        19.07371866113583,
+        29.73063730343458,
+        24.482784744766406,
+        11.103718892334538
+      ],
+      "P_seasons_mm": [
+        176.57075957858265,
+        297.19746958168406,
+        288.33703442762567,
+        103.08087179759895
+      ],
+      "values": {
+        "p": 865.1861353854913,
+        "p_min": 103.08087179759895,
+        "warm": 29.73063730343458,
+        "cold": 11.103718892334538,
+        "summer_winter_ratio": 2.8831485842032496
+      },
+      "checks": {
+        "p": false,
+        "warm": true
+      },
+      "passed": false
+    },
+    {
+      "id": "C3-S",
+      "name": "C3南方草原",
+      "criteria": {
+        "p": [
+          300,
+          1200
+        ],
+        "warm": [
+          18,
+          38
+        ]
+      },
+      "cells": 58,
+      "T_seasons_C": [
+        20.514491734681386,
+        8.210973559100081,
+        15.54045444943954,
+        25.341608399337744
+      ],
+      "P_seasons_mm": [
+        277.26871592460515,
+        192.6216986826809,
+        198.59790094796668,
+        373.4130110281761
+      ],
+      "values": {
+        "p": 1041.9013265834287,
+        "p_min": 192.6216986826809,
+        "warm": 25.341608399337744,
+        "cold": 8.210973559100081,
+        "summer_winter_ratio": 0.5158408866158831
+      },
+      "checks": {
+        "p": true,
+        "warm": true
+      },
+      "passed": true
+    },
+    {
+      "id": "C4-P",
+      "name": "C4中央大平原",
+      "criteria": {
+        "p": [
+          300,
+          1200
+        ],
+        "warm": [
+          15,
+          35
+        ],
+        "cold": [
+          -30,
+          8
+        ]
+      },
+      "cells": 103,
+      "T_seasons_C": [
+        2.1730253147897143,
+        23.941911668619547,
+        11.97472516487006,
+        -9.557655271785736
+      ],
+      "P_seasons_mm": [
+        270.4911222049007,
+        317.4829274716519,
+        393.96629873252215,
+        201.75204380152272
+      ],
+      "values": {
+        "p": 1183.6923922105975,
+        "p_min": 201.75204380152272,
+        "warm": 23.941911668619547,
+        "cold": -9.557655271785736,
+        "summer_winter_ratio": 1.5736293000529977
+      },
+      "checks": {
+        "p": true,
+        "warm": true,
+        "cold": true
+      },
+      "passed": true
+    },
+    {
+      "id": "C4-W",
+      "name": "C4西側高山",
+      "criteria": {
+        "cold": [
+          -50,
+          0
+        ],
+        "warm": [
+          -10,
+          24
+        ]
+      },
+      "cells": 58,
+      "T_seasons_C": [
+        -17.134246828620515,
+        3.320041995316716,
+        -7.749667247479841,
+        -27.28521910642941
+      ],
+      "P_seasons_mm": [
+        158.4978717232871,
+        167.72004120941298,
+        263.0394536985534,
+        222.4888874659118
+      ],
+      "values": {
+        "p": 811.7462540971653,
+        "p_min": 158.4978717232871,
+        "warm": 3.320041995316716,
+        "cold": -27.28521910642941,
+        "summer_winter_ratio": 0.7538355875643896
+      },
+      "checks": {
+        "cold": true,
+        "warm": true
+      },
+      "passed": true
+    },
+    {
+      "id": "C5-T",
+      "name": "C5熱帯大流域森林",
+      "criteria": {
+        "p": [
+          1200,
+          4000
+        ],
+        "p_min": [
+          120,
+          1500
+        ],
+        "cold": [
+          18,
+          40
+        ]
+      },
+      "cells": 87,
+      "T_seasons_C": [
+        28.177784351961748,
+        20.070027363953297,
+        25.40189449863207,
+        29.62970897312767
+      ],
+      "P_seasons_mm": [
+        277.55666055460244,
+        252.60489439147668,
+        257.24857228104327,
+        349.1286544649569
+      ],
+      "values": {
+        "p": 1136.5387816920793,
+        "p_min": 252.60489439147668,
+        "warm": 29.62970897312767,
+        "cold": 20.070027363953297,
+        "summer_winter_ratio": 0.7235295389276946
+      },
+      "checks": {
+        "p": false,
+        "p_min": true,
+        "cold": true
+      },
+      "passed": false
+    },
+    {
+      "id": "C5-S",
+      "name": "C5南部草原",
+      "criteria": {
+        "p": [
+          250,
+          1000
+        ],
+        "warm": [
+          12,
+          30
+        ]
+      },
+      "cells": 58,
+      "T_seasons_C": [
+        15.22319802445511,
+        0.26512966934998655,
+        8.375042019067438,
+        23.21341425025653
+      ],
+      "P_seasons_mm": [
+        294.878662798321,
+        283.5964674258432,
+        203.25807851944745,
+        438.11847493438813
+      ],
+      "values": {
+        "p": 1219.8516836779997,
+        "p_min": 203.25807851944745,
+        "warm": 23.21341425025653,
+        "cold": 0.26512966934998655,
+        "summer_winter_ratio": 0.6473054291269367
+      },
+      "checks": {
+        "p": false,
+        "warm": true
+      },
+      "passed": false
+    },
+    {
+      "id": "C6-D",
+      "name": "C6内陸乾燥盆地",
+      "criteria": {
+        "p": [
+          0,
+          350
+        ],
+        "warm": [
+          18,
+          40
+        ]
+      },
+      "cells": 59,
+      "T_seasons_C": [
+        21.185928611904995,
+        5.777626777621482,
+        14.827754351120559,
+        27.672970691094903
+      ],
+      "P_seasons_mm": [
+        154.98170476687,
+        103.6253609558702,
+        82.35551595285702,
+        183.19500185435547
+      ],
+      "values": {
+        "p": 524.1575835299527,
+        "p_min": 82.35551595285702,
+        "warm": 27.672970691094903,
+        "cold": 5.777626777621482,
+        "summer_winter_ratio": 0.5656560490567036
+      },
+      "checks": {
+        "p": false,
+        "warm": true
+      },
+      "passed": false
+    },
+    {
+      "id": "C6-E",
+      "name": "C6東岸生活圏",
+      "criteria": {
+        "p": [
+          500,
+          1800
+        ],
+        "warm": [
+          18,
+          38
+        ]
+      },
+      "cells": 36,
+      "T_seasons_C": [
+        23.472670911202034,
+        10.828289357279155,
+        18.30175866185683,
+        28.657656710072793
+      ],
+      "P_seasons_mm": [
+        300.8871082250655,
+        82.7187997180714,
+        101.07681110870156,
+        417.1889869093936
+      ],
+      "values": {
+        "p": 901.871705961232,
+        "p_min": 82.7187997180714,
+        "warm": 28.657656710072793,
+        "cold": 10.828289357279155,
+        "summer_winter_ratio": 0.19827656604951685
+      },
+      "checks": {
+        "p": true,
+        "warm": true
+      },
+      "passed": true
+    },
+    {
+      "id": "C7-I",
+      "name": "C7氷床内陸",
+      "criteria": {
+        "warm": [
+          -60,
+          0
+        ],
+        "p": [
+          10,
+          400
+        ]
+      },
+      "cells": 76,
+      "T_seasons_C": [
+        -28.13786847334524,
+        -44.9608921724094,
+        -40.863113419854,
+        -2.694913534150531
+      ],
+      "P_seasons_mm": [
+        16.661419994458385,
+        7.317005915245108,
+        7.287984272116139,
+        28.49943083894034
+      ],
+      "values": {
+        "p": 59.76584102075997,
+        "p_min": 7.287984272116139,
+        "warm": -2.694913534150531,
+        "cold": -44.9608921724094,
+        "summer_winter_ratio": 0.2567421769436701
+      },
+      "checks": {
+        "warm": true,
+        "p": true
+      },
+      "passed": true
+    },
+    {
+      "id": "C7-C",
+      "name": "C7沿岸露岩",
+      "criteria": {
+        "warm": [
+          -10,
+          12
+        ],
+        "p": [
+          20,
+          800
+        ]
+      },
+      "cells": 17,
+      "T_seasons_C": [
+        -5.289514511763151,
+        -20.47893464762775,
+        -13.998859208118612,
+        5.536077792499005
+      ],
+      "P_seasons_mm": [
+        178.09135048118102,
+        84.55276587287173,
+        138.6023990180791,
+        183.1530871064198
+      ],
+      "values": {
+        "p": 584.3996024785516,
+        "p_min": 84.55276587287173,
+        "warm": 5.536077792499005,
+        "cold": -20.47893464762775,
+        "summer_winter_ratio": 0.4616507819152562
+      },
+      "checks": {
+        "warm": true,
+        "p": true
+      },
+      "passed": true
+    }
+  ],
+  "old_contrasts": [
+    {
+      "name": "G01 wetter",
+      "threshold": 2.0,
+      "actual": 7.630448432178867,
+      "passed": true
+    },
+    {
+      "name": "C3 tropical wetter",
+      "threshold": 3.0,
+      "actual": 4.271473131350255,
+      "passed": true
+    },
+    {
+      "name": "C6 east wetter",
+      "threshold": 1.5,
+      "actual": 3.534824768432352,
+      "passed": true
+    },
+    {
+      "name": "C7 coast warmer",
+      "threshold": 5.0,
+      "actual": 8.411392801421433,
+      "passed": true
+    },
+    {
+      "name": "C4 range colder",
+      "threshold": 3.0,
+      "actual": 20.6218695284365,
+      "passed": true
+    }
+  ],
+  "new_contrasts": [
+    {
+      "name": "G01 wetter",
+      "threshold": 2.0,
+      "actual": 5.875495719986853,
+      "passed": true
+    },
+    {
+      "name": "C3 tropical wetter",
+      "threshold": 3.0,
+      "actual": 1.2029834465524096,
+      "passed": false
+    },
+    {
+      "name": "C6 east wetter",
+      "threshold": 1.5,
+      "actual": 1.7206117669567114,
+      "passed": true
+    },
+    {
+      "name": "C7 coast warmer",
+      "threshold": 5.0,
+      "actual": 8.230991326649535,
+      "passed": true
+    },
+    {
+      "name": "C4 range colder",
+      "threshold": 3.0,
+      "actual": 20.621869673302832,
+      "passed": true
+    }
+  ],
+  "new_countries": [
+    {
+      "reference": "ARE",
+      "cells": 780,
+      "mean_T_C": [
+        20.821343600759977,
+        28.342041517156083,
+        24.6725198278504,
+        15.146721437417256
+      ],
+      "mean_precip_mm": [
+        285.108144498349,
+        367.20337413030137,
+        330.64038511180564,
+        182.59856350367622
+      ],
+      "coldest_native_C": 8.256970458604247,
+      "hottest_native_C": 29.771648150367955,
+      "annual_precip_mm_p05_p50_p95": [
+        735.7387592419344,
+        1234.1398134864144,
+        1324.7565196672224
+      ],
+      "mean_runoff_mm_model_season": [
+        62.62938760995991,
+        139.05970599982186,
+        108.95716128555283,
+        61.14712140850149
+      ],
+      "status": "climate design comparison; no local measured climate or resource supply proof"
+    },
+    {
+      "reference": "QAT",
+      "cells": 125,
+      "mean_T_C": [
+        20.322699112983756,
+        27.471412501445585,
+        24.17297192483576,
+        14.974232299452815
+      ],
+      "mean_precip_mm": [
+        153.02401456012737,
+        258.1010532456419,
+        225.5629520990548,
+        110.94009333232636
+      ],
+      "coldest_native_C": 14.282155670709777,
+      "hottest_native_C": 28.03742055681057,
+      "annual_precip_mm_p05_p50_p95": [
+        620.3134627245705,
+        730.054478988769,
+        912.5358096190594
+      ],
+      "mean_runoff_mm_model_season": [
+        4.771040435124298,
+        17.443840490667508,
+        23.944487771207065,
+        11.944204105579946
+      ],
+      "status": "climate design comparison; no local measured climate or resource supply proof"
+    },
+    {
+      "reference": "KWT",
+      "cells": 137,
+      "mean_T_C": [
+        17.5170910054095,
+        26.570547661484074,
+        22.210201085304856,
+        11.019270124555083
+      ],
+      "mean_precip_mm": [
+        82.62330393319374,
+        156.36770385742247,
+        109.89570788832371,
+        116.23713594255483
+      ],
+      "coldest_native_C": 10.317154133242067,
+      "hottest_native_C": 27.798528397765484,
+      "annual_precip_mm_p05_p50_p95": [
+        429.9988229073456,
+        464.26075432613254,
+        485.39126324355954
+      ],
+      "mean_runoff_mm_model_season": [
+        1.1177069145124474,
+        1.8587144660861525,
+        1.092767359191053,
+        8.926895607568083
+      ],
+      "status": "climate design comparison; no local measured climate or resource supply proof"
+    },
+    {
+      "reference": "OMN",
+      "cells": 2954,
+      "mean_T_C": [
+        22.268743194310126,
+        28.471364078425964,
+        25.61315428220273,
+        17.099568921551537
+      ],
+      "mean_precip_mm": [
+        333.40054252513454,
+        618.7779047649688,
+        412.87800516168875,
+        232.2684106118626
+      ],
+      "coldest_native_C": 7.8165255774861535,
+      "hottest_native_C": 30.43668884211771,
+      "annual_precip_mm_p05_p50_p95": [
+        1054.3194627026066,
+        1648.7902307561287,
+        2019.3750360857798
+      ],
+      "mean_runoff_mm_model_season": [
+        114.16835012301254,
+        378.8673563763193,
+        192.3140407205057,
+        82.55582902337484
+      ],
+      "status": "climate design comparison; no local measured climate or resource supply proof"
+    },
+    {
+      "reference": "PSX",
+      "cells": 47,
+      "mean_T_C": [
+        15.614685802177581,
+        25.814343459315925,
+        20.591294377258976,
+        9.551727781188923
+      ],
+      "mean_precip_mm": [
+        153.807589021143,
+        298.9200186226869,
+        250.55097643540742,
+        137.88642562831896
+      ],
+      "coldest_native_C": 9.228298419636744,
+      "hottest_native_C": 26.102683567157438,
+      "annual_precip_mm_p05_p50_p95": [
+        822.373021494405,
+        850.2628544696137,
+        861.469545992582
+      ],
+      "mean_runoff_mm_model_season": [
+        28.06639927314668,
+        31.878119267597747,
+        53.58093717022286,
+        44.842752805426116
+      ],
+      "status": "climate design comparison; no local measured climate or resource supply proof"
+    }
+  ],
+  "proposed_corridors": [
+    {
+      "id": "C2-M",
+      "path_lon_lat": [
+        [
+          4.5,
+          52.185511493985864
+        ],
+        [
+          5.099999999999994,
+          52.185511493985864
+        ],
+        [
+          5.699999999999989,
+          52.185511493985864
+        ],
+        [
+          6.300000000000011,
+          52.185511493985864
+        ],
+        [
+          6.900000000000006,
+          52.185511493985864
+        ],
+        [
+          7.5,
+          52.185511493985864
+        ],
+        [
+          8.099999999999994,
+          52.185511493985864
+        ],
+        [
+          8.699999999999989,
+          52.185511493985864
+        ],
+        [
+          9.300000000000011,
+          52.185511493985864
+        ],
+        [
+          9.900000000000006,
+          52.185511493985864
+        ],
+        [
+          10.5,
+          52.185511493985864
+        ],
+        [
+          11.099999999999994,
+          52.185511493985864
+        ],
+        [
+          11.699999999999989,
+          52.185511493985864
+        ],
+        [
+          12.300000000000011,
+          52.185511493985864
+        ],
+        [
+          12.900000000000006,
+          52.185511493985864
+        ],
+        [
+          13.5,
+          52.185511493985864
+        ],
+        [
+          14.099999999999994,
+          52.185511493985864
+        ],
+        [
+          14.699999999999989,
+          52.185511493985864
+        ],
+        [
+          15.300000000000011,
+          52.185511493985864
+        ],
+        [
+          15.900000000000006,
+          52.185511493985864
+        ],
+        [
+          16.5,
+          52.185511493985864
+        ],
+        [
+          17.099999999999994,
+          52.185511493985864
+        ],
+        [
+          17.69999999999999,
+          52.185511493985864
+        ],
+        [
+          18.30000000000001,
+          52.185511493985864
+        ],
+        [
+          18.900000000000006,
+          52.185511493985864
+        ],
+        [
+          19.5,
+          52.185511493985864
+        ],
+        [
+          20.099999999999994,
+          51.56679365914917
+        ],
+        [
+          20.69999999999999,
+          50.956383632392615
+        ]
+      ],
+      "path_length_km": 232.00504102102568,
+      "path_max_land_elevation_m": 408.72,
+      "source_lon_lat": [
+        4.5,
+        52.185511493985864
+      ],
+      "target_lon_lat": [
+        20.69999999999999,
+        50.956383632392615
+      ]
+    },
+    {
+      "id": "C4-P",
+      "path_lon_lat": [
+        [
+          -96.3,
+          27.602411470430667
+        ],
+        [
+          -96.3,
+          28.034296534881282
+        ],
+        [
+          -96.3,
+          28.467922105347988
+        ],
+        [
+          -96.3,
+          28.9033345398473
+        ],
+        [
+          -96.3,
+          29.34058157502373
+        ],
+        [
+          -96.3,
+          29.779712392066028
+        ],
+        [
+          -96.3,
+          30.2207776865338
+        ],
+        [
+          -96.3,
+          30.663829742385975
+        ],
+        [
+          -96.3,
+          31.108922510528515
+        ],
+        [
+          -96.3,
+          31.556111692227372
+        ],
+        [
+          -96.3,
+          32.00545482776425
+        ],
+        [
+          -96.3,
+          32.45701139074777
+        ],
+        [
+          -96.3,
+          32.91084288853131
+        ],
+        [
+          -96.3,
+          33.36701296923175
+        ],
+        [
+          -96.3,
+          33.82558753589147
+        ],
+        [
+          -96.3,
+          34.28663486837891
+        ],
+        [
+          -96.3,
+          34.750225753682464
+        ],
+        [
+          -96.3,
+          35.21643362531897
+        ],
+        [
+          -96.3,
+          35.68533471265205
+        ],
+        [
+          -96.3,
+          36.157008200998845
+        ],
+        [
+          -96.3,
+          36.63153640349692
+        ],
+        [
+          -96.3,
+          37.10900494580852
+        ],
+        [
+          -96.3,
+          37.58950296485686
+        ],
+        [
+          -96.3,
+          38.07312332292364
+        ],
+        [
+          -96.3,
+          38.55996283858733
+        ],
+        [
+          -96.3,
+          39.0501225361535
+        ],
+        [
+          -96.3,
+          39.54370791542256
+        ],
+        [
+          -96.3,
+          40.04082924386225
+        ],
+        [
+          -96.9,
+          40.541601873504526
+        ],
+        [
+          -97.5,
+          41.04614658517557
+        ],
+        [
+          -98.1,
+          41.55458996299927
+        ],
+        [
+          -98.7,
+          42.06706480249517
+        ],
+        [
+          -99.3,
+          42.5837105560308
+        ],
+        [
+          -99.9,
+          43.10467381989598
+        ]
+      ],
+      "path_length_km": 360.37029551547465,
+      "path_max_land_elevation_m": 336.04,
+      "source_lon_lat": [
+        -96.3,
+        27.602411470430667
+      ],
+      "target_lon_lat": [
+        -99.9,
+        43.10467381989598
+      ]
+    },
+    {
+      "id": "C5-S",
+      "path_lon_lat": [
+        [
+          -60.900000000000006,
+          -40.04082924386225
+        ],
+        [
+          -61.5,
+          -39.54370791542256
+        ],
+        [
+          -62.099999999999994,
+          -39.05012253615349
+        ],
+        [
+          -62.7,
+          -38.55996283858733
+        ],
+        [
+          -63.3,
+          -38.07312332292364
+        ]
+      ],
+      "path_length_km": 59.12873571933205,
+      "path_max_land_elevation_m": 261.72,
+      "source_lon_lat": [
+        -60.900000000000006,
+        -40.04082924386225
+      ],
+      "target_lon_lat": [
+        -63.3,
+        -38.07312332292364
+      ]
+    }
+  ],
+  "global_fields_minmax": {
+    "temperature_C": [
+      -46.25602943566662,
+      31.2864423793092
+    ],
+    "annual_precip_mm": [
+      31.108570733324385,
+      5961.978159181746
+    ]
+  }
+}

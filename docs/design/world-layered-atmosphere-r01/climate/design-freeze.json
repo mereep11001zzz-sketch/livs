@@ -1,0 +1,17 @@
+{
+  "status": "predeclared single two-layer G and GL comparison, no outcome tuning",
+  "W111_commit": "2a3cf852aca3e896e7735045ffffc4361b14ed69",
+  "D_control_sha": "208380d606c2698bd786644c6e228da226ee1938143346dbb5e9b08b54a166f1",
+  "scope": "Both D native terrain, W109 L ocean thermal offsets fixed. G lower T,u,v bit exact W111 D; original eastmon & G01 lower restored. GL module adds fine directional uplift/descending excess and local air cooling; no country regions/rain values. One-pass predictor: local correction based on old lower fields, corrected generic thermal pressure wind only recomputed after cooling, no repeated feedback. Upper circulation common broad return proxy, no independently solved air mass momentum. Old D 21 arrays remain available as control.",
+  "upper_wind": "Invert near-tropical low trade component and equatorward meridional term; retain original mid-/polar prevailing, add opposite original G01 return vector; eastmon retained in lower; upper does not include surface thermal/corridor flows. Same two horizontal transfer passes with original .78 cap + .035 mixing, same symmetric polar mix applied each layer.",
+  "exchange": "Simultaneous qL→qU and qU→qL; fraction .035 background (same old common mixing) + clip(3.5*convergence/divergence in 1/km,0,.13), positive old oro*L ascent only. Final up/down each capped .24. Original oro direct condensation removed in both. Local lift/lee extra unresolved fine directional relief, bound 0..0.13; cooling ≤0 land (bound -8°C as fail closed). Same original land/sea evaporation input lower, no extra source.",
+  "condensation": "Both use old latitude and frontal condensation; lower vegetation term only as previously. Upper moisture threshold original 3.5 exp(T*.035) proxy with 1 km colder (6°C inherited lapse), no calibrated pressure/height. Low and upper condensate generated; upper rain re-evaporates up to lower moisture-proxy deficit, remainder surface precip shares original land/ocean/inland partition. Every transfer equal opposite, no added water. All 12 seasonal and per-step mass cancellation/positivity tests.",
+  "references": [
+    "https://www.noaa.gov/jetstream/global/global-atmospheric-circulations",
+    "https://gmd.copernicus.org/articles/18/4335/2025/",
+    "https://journals.ametsoc.org/view/journals/hydr/21/1/jhm-d-19-0101.1.xml"
+  ],
+  "reference_caveat": "Atmospheric circulation and layer-resolved moisture transport inspiration only; WAM2layers and 2L-DRM are offline tracer models, not used or claimed calibrated standalone solver here.",
+  "runner_sha256": "bd25a9fa309764e462f876285c69ee17db609935ecc349ff93ee281d11275709",
+  "frozen_utc": "2026-12-26T13:55:49.258636+00:00"
+}

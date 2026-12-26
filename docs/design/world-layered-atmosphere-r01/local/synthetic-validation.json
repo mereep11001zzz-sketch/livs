@@ -1,0 +1,114 @@
+{
+  "tests": [
+    {
+      "name": "uniform inland flat terrain: all local terms zero",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "east upwind extra lift in west ridge block",
+      "passed": true,
+      "details": 0.13
+    },
+    {
+      "name": "east lee extra in neighboring eastern block",
+      "passed": true,
+      "details": 0.13
+    },
+    {
+      "name": "west wind reverses upslope and lee spatially",
+      "passed": true,
+      "details": [
+        0.13,
+        0.0
+      ]
+    },
+    {
+      "name": "same fine ridge without movement: no exchange",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "mirror geometry with east/west wind reversal",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "linear terrain coarse slope exactly accounted in interior",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "cool coastal lowland only for approaching marine air at west shore",
+      "passed": true,
+      "details": [
+        -1.2024529421469061,
+        0.0
+      ]
+    },
+    {
+      "name": "periodic longitude seam rotation: east fields covariant",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "periodic longitude seam rotation: west fields covariant",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "actual marine cooling across seam only onshore central latitudes",
+      "passed": true,
+      "details": [
+        -1.2024529421469061,
+        0.0
+      ]
+    },
+    {
+      "name": "no sea-air cooling if temperatures equal",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "warm sea never triggers artificial cooling",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "coastal highland blocks shallow marine rays behind it",
+      "passed": true,
+      "details": 0.0
+    },
+    {
+      "name": "zero coastal wind no artificial correction",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "no open ocean means no marine cooling even if inland water",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "native bathymetry change leaves local terms invariant",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "finite bounded exchange/cooling for strong wind",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "pure ocean block outputs zero",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "input-array invariance",
+      "passed": true,
+      "details": "Every case compared frozen pre/post native and coarse arrays"
+    }
+  ],
+  "all_pass": true
+}

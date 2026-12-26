@@ -1,0 +1,31 @@
+{
+  "status": "coefficient rationale fixed before W112 new climate results; no W112 precipitation targets used in local module",
+  "local_module_sha256": "f515e5f162ea477822327db7a79102a1a256b2486f5f94c555697293d32acc58",
+  "module_file_mtime_utc": "2026-12-26T13:56:02.727080+00:00",
+  "interface": "build_local_fields(native_height,native_land,coarse_L,coarse_O,h,tland,tsea,u,v,R)",
+  "constants": {
+    "RELIEF_DENOM": 18000.0,
+    "EXCHANGE_CAP": 0.13,
+    "LOWLAND_CEILING_M": 400.0,
+    "FETCH_DECAY_KM": 12.0,
+    "FETCH_LIMIT_KM": 30.0,
+    "WIND_FULL_M_S": 5.0,
+    "THERMAL_COUPLING": 0.35,
+    "COOLING_CAP_C": 4.0
+  },
+  "interpretation": {
+    "lift": "unresolved positive fine ascent excess over W109 coarse resolved uplift, nonnegative per-step area-weighted interlayer exchange only",
+    "lee": "unresolved positive fine descent excess over resolved descent, nonnegative per-step area-weighted interlayer exchange only",
+    "cooling": "land-only mean C<=0, direction-dependent connected ocean contact and real cooler upstream sea, no water source"
+  },
+  "source_rationale": {
+    "orographic_normal_wind_width_height_slope": "https://www.weather.gov/media/owp/oh/hdsc/docs/TM7.pdf#page=66",
+    "windward_lee": "https://cloudatlas.wmo.int/en/orographic-influences-on-the-windward-side.html",
+    "rain_shadow": "https://forecast.weather.gov/glossary.php?word=rain+shadow",
+    "Oman_monsoon_coastal_cooling": "https://met.caa.gov.om/en/publication/how-the-indian-monsoon-affects-the-temperature-along-the-southeast-coast-of-oman/",
+    "Oman_fog": "https://met.caa.gov.om/en/publication/fog/"
+  },
+  "numeric_values_not_observed": true,
+  "global_common_no_country_masks": true,
+  "known_uncertainty": "Cardinal ray mixture, empirical lowland cap, no actual marine boundary-layer depth, fog interception or upwelling solution; local exchange must conserve water in caller."
+}
