@@ -1,0 +1,683 @@
+{
+  "baseline": "2b774cf5120a12e9cce89d213bc2d88188a187cb",
+  "raw_container_identity_claimed": false,
+  "verified": [
+    {
+      "path": "docs/design/world-elevation-r01/elevation-candidate.npz",
+      "bytes": 5659747,
+      "npz_sha256": "d913d8003a2491993a097bf7131c7914bba59c059687cb978cafbe974f6ca216",
+      "baseline_evidence": "W51; recorded integer height hash",
+      "arrays": {
+        "height_m": {
+          "dtype": "int16",
+          "shape": [
+            1500,
+            3000
+          ],
+          "decoded_sha256": "95440513468b98adff1e760bd03559bb6891e94e68645fde585afb4a484df131"
+        },
+        "landmask": {
+          "dtype": "bool",
+          "shape": [
+            1500,
+            3000
+          ],
+          "decoded_sha256": "0a97ea41af8c6038b32c3fb02f765067ef2dedc44391414a412dd4a7ddf97b02"
+        },
+        "oceanmask": {
+          "dtype": "bool",
+          "shape": [
+            1500,
+            3000
+          ],
+          "decoded_sha256": "8f5ebeb8b168e5a313a27db78c7c2f719cfdcbc6bfa69b160fc6bc5634ea5277"
+        }
+      }
+    },
+    {
+      "path": "docs/design/world-watersheds-r01/watershed-candidate.npz",
+      "bytes": 6509238,
+      "npz_sha256": "0446f22c33600481ade254aa1240394335a41b4f4ac9bde9e1932a7e9660663a",
+      "baseline_evidence": "W52; 4 recorded routing array hashes",
+      "arrays": {
+        "next_cell": {
+          "dtype": "int32",
+          "shape": [
+            1500,
+            3000
+          ],
+          "decoded_sha256": "6e407c45c8307ccdcd049c70527a3c8bdd5e83ca8ec58475460c1f65d585ec8d"
+        },
+        "outlet_id": {
+          "dtype": "int32",
+          "shape": [
+            1500,
+            3000
+          ],
+          "decoded_sha256": "ae50c456163adbe9a1cb4d5dd35c0a5f46183e897a2920faa1558d11d7260b14"
+        },
+        "accum_cells": {
+          "dtype": "int32",
+          "shape": [
+            1500,
+            3000
+          ],
+          "decoded_sha256": "e1775948ef743ed9214af1bca876669273f57200c2e98248d54e7d0c945b47db"
+        },
+        "diagnostic_spill_m": {
+          "dtype": "int32",
+          "shape": [
+            1500,
+            3000
+          ],
+          "decoded_sha256": "faed19852a9a4acebc466c1dfeb0405e858669fc1ccb63cf6f0b9c732b500a20"
+        }
+      }
+    },
+    {
+      "path": "docs/design/world-climate-r01/climate-candidate.npz",
+      "bytes": 16125024,
+      "npz_sha256": "9af17bad3e81082a9b0f1876413b9ffeccccf4a5e429721ee16d95eead5df7b9",
+      "baseline_evidence": "W53; annual precipitation, annual runoff and seasonal temperature canonical little-endian float32 hashes",
+      "arrays": {
+        "temperature": {
+          "dtype": "float64",
+          "shape": [
+            4,
+            300,
+            600
+          ],
+          "decoded_sha256": "a63691f06172aed17f4fd5560e9bed340c9193a69d926331715a4cd1db0b939a"
+        },
+        "precip": {
+          "dtype": "float64",
+          "shape": [
+            4,
+            300,
+            600
+          ],
+          "decoded_sha256": "817d737a876d8df1edcf56f6ba009f8ce370f5b47722cf9e28e8dcfa628f43ac"
+        },
+        "wind_e": {
+          "dtype": "float64",
+          "shape": [
+            4,
+            300,
+            600
+          ],
+          "decoded_sha256": "c9a65dba426d15ee0c848e1accb94e19b140b546f125af2190fce5d96768c2f6"
+        },
+        "wind_n": {
+          "dtype": "float64",
+          "shape": [
+            4,
+            300,
+            600
+          ],
+          "decoded_sha256": "d6b11f40d62f3c9fac3b0fe8242a00fc7044bf361032547bde255834e542d4af"
+        },
+        "runoff_land_mm": {
+          "dtype": "float64",
+          "shape": [
+            300,
+            600
+          ],
+          "decoded_sha256": "673dc7bf3c5f70683600f9890feb912376d7708e6b02d483a6f07c25ee098879"
+        },
+        "land_fraction": {
+          "dtype": "float64",
+          "shape": [
+            300,
+            600
+          ],
+          "decoded_sha256": "ffa80cd376ebb562d1001e1227e4dc14f6ab2316efebea8baafb7d6d077ff638"
+        },
+        "ocean_fraction": {
+          "dtype": "float64",
+          "shape": [
+            300,
+            600
+          ],
+          "decoded_sha256": "e6e44d774b243abd41fb18514fe41219c29685585638de01505c6d9c09aa777c"
+        },
+        "inland_fraction": {
+          "dtype": "float64",
+          "shape": [
+            300,
+            600
+          ],
+          "decoded_sha256": "2fa05da707ba8551fe8616ded51b06c9f79a0be84d57ea1a75174fcd15346eaf"
+        }
+      }
+    },
+    {
+      "path": "docs/design/world-ocean-r01/ocean-current-candidate.npz",
+      "bytes": 29185701,
+      "npz_sha256": "41f94c6cd664591712047967a83f05984640dc87378bb37b8f71fdf13e0bac0c",
+      "baseline_evidence": "W54; fx+fy combined recorded hash",
+      "arrays": {
+        "wet": {
+          "dtype": "bool",
+          "shape": [
+            300,
+            600
+          ],
+          "decoded_sha256": "c3c4b6c74c760de49ee5d38099349d19ec32cb695836fd37416677b0227da6c6"
+        },
+        "vertex": {
+          "dtype": "bool",
+          "shape": [
+            301,
+            600
+          ],
+          "decoded_sha256": "f805980bc0fcdb45db9ccf1eb02f86fea0c3c24b5e9d0375740bba098cdd36ef"
+        },
+        "fx": {
+          "dtype": "float64",
+          "shape": [
+            4,
+            300,
+            600
+          ],
+          "decoded_sha256": "0faec7e26aca84ba20897308db6aaf064e6208e0ff8ac5feb5fabe926765b6b5"
+        },
+        "fy": {
+          "dtype": "float64",
+          "shape": [
+            4,
+            301,
+            600
+          ],
+          "decoded_sha256": "72c3984313f291a6ff6c4b95308ad10199bcf8f3140a00c9a2a7f8669d28741c"
+        },
+        "u": {
+          "dtype": "float64",
+          "shape": [
+            4,
+            300,
+            600
+          ],
+          "decoded_sha256": "d68043bf8109ded816c2d1fc04e1ff458242249ef453c4cf01f14f892fb2b6cf"
+        },
+        "v": {
+          "dtype": "float64",
+          "shape": [
+            4,
+            300,
+            600
+          ],
+          "decoded_sha256": "dea2efbc2049dc1bc242e31b75c719cb00da2deeadda622ef39a396691b5f265"
+        },
+        "sst": {
+          "dtype": "float64",
+          "shape": [
+            4,
+            300,
+            600
+          ],
+          "decoded_sha256": "05c55d197985f63f81dc6c9d85e6039cd1b0c3c8134a531aff02fe0366247c55"
+        },
+        "sst_control": {
+          "dtype": "float64",
+          "shape": [
+            4,
+            300,
+            600
+          ],
+          "decoded_sha256": "ff97a4a27b1551cc6ca38ece793e4ef9999c51abf93310137524e28042903410"
+        },
+        "sst_delta": {
+          "dtype": "float64",
+          "shape": [
+            4,
+            300,
+            600
+          ],
+          "decoded_sha256": "4dc3556f5ea512c91cfe64f32c04f22ddd5ae0aa9678d93788d8ec1ff4e2d5d0"
+        },
+        "ocean_air_adjustment": {
+          "dtype": "float64",
+          "shape": [
+            4,
+            300,
+            600
+          ],
+          "decoded_sha256": "36edc8ad87e1f839b378e90dc912c174b316bdf60291c97e8f61fca44af8b638"
+        },
+        "land_air_adjustment": {
+          "dtype": "float64",
+          "shape": [
+            4,
+            300,
+            600
+          ],
+          "decoded_sha256": "577bed348f6f2ff5aa6e06a6b6814957656c1103a5fee131514161e950f66c49"
+        }
+      }
+    },
+    {
+      "path": "docs/design/world-ocean-r01/climate-candidate.npz",
+      "bytes": 19070740,
+      "npz_sha256": "b8239a9e4f90e0ad326e872bfddc0338a2136a90db6cfc972d210e948f634f55",
+      "baseline_evidence": "W54; annual precipitation, annual runoff and seasonal temperature canonical little-endian float32 hashes",
+      "arrays": {
+        "temperature": {
+          "dtype": "float64",
+          "shape": [
+            4,
+            300,
+            600
+          ],
+          "decoded_sha256": "985c9cd490215166d4905d9dcfcefb58f317e76370eaacdfc263f166f02cba94"
+        },
+        "precip": {
+          "dtype": "float64",
+          "shape": [
+            4,
+            300,
+            600
+          ],
+          "decoded_sha256": "a7ba3c07dccdf650c2f76fa8ae70c0f97548ee5ac78d271da971c7b0b00711b3"
+        },
+        "wind_e": {
+          "dtype": "float64",
+          "shape": [
+            4,
+            300,
+            600
+          ],
+          "decoded_sha256": "1a92ea5b49c92534b31931702795719096ae6e52eb99e26f9e41b69b279e4d16"
+        },
+        "wind_n": {
+          "dtype": "float64",
+          "shape": [
+            4,
+            300,
+            600
+          ],
+          "decoded_sha256": "ef58f9338be9bc33e0ef10492c961a92a2c70400251eea8d6e10ba257dfaad4f"
+        },
+        "runoff_land_mm": {
+          "dtype": "float64",
+          "shape": [
+            300,
+            600
+          ],
+          "decoded_sha256": "ccbcf4eb5d923b78b05db854041713876f7ba808c09d75277d806e8a0490bcb3"
+        },
+        "land_fraction": {
+          "dtype": "float64",
+          "shape": [
+            300,
+            600
+          ],
+          "decoded_sha256": "ffa80cd376ebb562d1001e1227e4dc14f6ab2316efebea8baafb7d6d077ff638"
+        },
+        "ocean_fraction": {
+          "dtype": "float64",
+          "shape": [
+            300,
+            600
+          ],
+          "decoded_sha256": "e6e44d774b243abd41fb18514fe41219c29685585638de01505c6d9c09aa777c"
+        },
+        "inland_fraction": {
+          "dtype": "float64",
+          "shape": [
+            300,
+            600
+          ],
+          "decoded_sha256": "2fa05da707ba8551fe8616ded51b06c9f79a0be84d57ea1a75174fcd15346eaf"
+        }
+      }
+    },
+    {
+      "path": "docs/design/world-water-terrain-r01/elevation-candidate.npz",
+      "bytes": 5659792,
+      "npz_sha256": "5c5eb8c60fe57695d0b08b7633b2fd9b45461f263fc09723985d72538438363c",
+      "baseline_evidence": "W60; corrected elevation recorded hash (distinct from W51)",
+      "arrays": {
+        "height_m": {
+          "dtype": "int16",
+          "shape": [
+            1500,
+            3000
+          ],
+          "decoded_sha256": "3871e0179e23ce644ce41cb998a740cf37aa49e18f335871e44fa17b570c97e1"
+        },
+        "landmask": {
+          "dtype": "bool",
+          "shape": [
+            1500,
+            3000
+          ],
+          "decoded_sha256": "0a97ea41af8c6038b32c3fb02f765067ef2dedc44391414a412dd4a7ddf97b02"
+        },
+        "oceanmask": {
+          "dtype": "bool",
+          "shape": [
+            1500,
+            3000
+          ],
+          "decoded_sha256": "8f5ebeb8b168e5a313a27db78c7c2f719cfdcbc6bfa69b160fc6bc5634ea5277"
+        }
+      }
+    },
+    {
+      "path": "docs/design/world-water-terrain-r01/routed/watershed-candidate.npz",
+      "bytes": 6509524,
+      "npz_sha256": "98749731daa25227eb1422a95659d377e279c844a758c2710032a53e77bdbeae",
+      "baseline_evidence": "W60; 4 recorded routing array hashes",
+      "arrays": {
+        "next_cell": {
+          "dtype": "int32",
+          "shape": [
+            1500,
+            3000
+          ],
+          "decoded_sha256": "5931e124473721f40a3ca2b217c4764d8873c244872d3466013e3e42e6eb156d"
+        },
+        "outlet_id": {
+          "dtype": "int32",
+          "shape": [
+            1500,
+            3000
+          ],
+          "decoded_sha256": "50b9de1a2e74f22b63bd1c764af844b2a409e8f94a3c6e2e1ae4181ab28fda69"
+        },
+        "accum_cells": {
+          "dtype": "int32",
+          "shape": [
+            1500,
+            3000
+          ],
+          "decoded_sha256": "4d7ffec61b1c3826e6a0414e56c7377d393537969c38630cb9dbb8a75bd0dc71"
+        },
+        "diagnostic_spill_m": {
+          "dtype": "int32",
+          "shape": [
+            1500,
+            3000
+          ],
+          "decoded_sha256": "bcf52d0ac7bd754122f2bc9567fe13a48a4193fa73043f10c05e948711de078c"
+        }
+      }
+    },
+    {
+      "path": "docs/design/world-climate-calibration-r01/climate-candidate.npz",
+      "bytes": 19111051,
+      "npz_sha256": "100d0a7602c2047ac57b07bd4398d7d1b47031e14ec25752dd7eb9dd4f5c9dd8",
+      "baseline_evidence": "W55; 3 prior canonical float32 hashes",
+      "arrays": {
+        "temperature": {
+          "dtype": "float64",
+          "shape": [
+            4,
+            300,
+            600
+          ],
+          "decoded_sha256": "985c9cd490215166d4905d9dcfcefb58f317e76370eaacdfc263f166f02cba94"
+        },
+        "precip": {
+          "dtype": "float64",
+          "shape": [
+            4,
+            300,
+            600
+          ],
+          "decoded_sha256": "8b376bf9a413e0a039cf3582d5e4de49f3a10a6714605235f5f8c5bc6efa06d3"
+        },
+        "wind_e": {
+          "dtype": "float64",
+          "shape": [
+            4,
+            300,
+            600
+          ],
+          "decoded_sha256": "1a92ea5b49c92534b31931702795719096ae6e52eb99e26f9e41b69b279e4d16"
+        },
+        "wind_n": {
+          "dtype": "float64",
+          "shape": [
+            4,
+            300,
+            600
+          ],
+          "decoded_sha256": "ef58f9338be9bc33e0ef10492c961a92a2c70400251eea8d6e10ba257dfaad4f"
+        },
+        "runoff_land_mm": {
+          "dtype": "float64",
+          "shape": [
+            300,
+            600
+          ],
+          "decoded_sha256": "e2ad70483299a59ec0e5b201f57ef39c4ed6515dc40bb65163fc0c4d903082c3"
+        },
+        "land_fraction": {
+          "dtype": "float64",
+          "shape": [
+            300,
+            600
+          ],
+          "decoded_sha256": "ffa80cd376ebb562d1001e1227e4dc14f6ab2316efebea8baafb7d6d077ff638"
+        },
+        "ocean_fraction": {
+          "dtype": "float64",
+          "shape": [
+            300,
+            600
+          ],
+          "decoded_sha256": "e6e44d774b243abd41fb18514fe41219c29685585638de01505c6d9c09aa777c"
+        },
+        "inland_fraction": {
+          "dtype": "float64",
+          "shape": [
+            300,
+            600
+          ],
+          "decoded_sha256": "2fa05da707ba8551fe8616ded51b06c9f79a0be84d57ea1a75174fcd15346eaf"
+        }
+      }
+    },
+    {
+      "path": "docs/design/world-climate-calibration-r01/ecosystem-potential.npz",
+      "bytes": 445799,
+      "npz_sha256": "3b25a166a7deffe666716bcfd93a12789964d344a106d4547ddcbce109c181bb",
+      "baseline_evidence": "W55; prior green_proxy canonical float32 hash",
+      "arrays": {
+        "category": {
+          "dtype": "int8",
+          "shape": [
+            300,
+            600
+          ],
+          "decoded_sha256": "99b24f1098f089a7f98a75375ee1a3d354ae668e6d4cb9043e5b2cae5bc885de"
+        },
+        "green_proxy": {
+          "dtype": "float64",
+          "shape": [
+            300,
+            600
+          ],
+          "decoded_sha256": "625774a4ec405fe32eb35b02bcb01a30613f9187c368fd12637336af093eeb22"
+        }
+      }
+    },
+    {
+      "path": "docs/design/world-climate-cause-r01/temperature-snowmix/climate-candidate.npz",
+      "bytes": 19113708,
+      "npz_sha256": "a526044a80de137ac3181b8c51d0e2999d515623b4b8390e32b49cf1b1a908c1",
+      "baseline_evidence": "W56; exact prior climate_stats entries; original annual precipitation/runoff SHA unavailable; temperature matches subsequent W57/W58",
+      "arrays": {
+        "temperature": {
+          "dtype": "float64",
+          "shape": [
+            4,
+            300,
+            600
+          ],
+          "decoded_sha256": "8e6c3704367448ad42fd282941542d571ebdc74e323fc45dd2f0e2b628768559"
+        },
+        "precip": {
+          "dtype": "float64",
+          "shape": [
+            4,
+            300,
+            600
+          ],
+          "decoded_sha256": "5c14ac0a80697e7cbd06766ad366c89a14fb204bb23e2df60657c0d1ffc534c1"
+        },
+        "wind_e": {
+          "dtype": "float64",
+          "shape": [
+            4,
+            300,
+            600
+          ],
+          "decoded_sha256": "8af8fdfaef425ca6ea48281d7004a8467980b3651760f2d22e39f35552167271"
+        },
+        "wind_n": {
+          "dtype": "float64",
+          "shape": [
+            4,
+            300,
+            600
+          ],
+          "decoded_sha256": "08dc31a5f64a98c894f864ace6f7182d42a9abce70f629020b7d5c9987f8ed4a"
+        },
+        "runoff_land_mm": {
+          "dtype": "float64",
+          "shape": [
+            300,
+            600
+          ],
+          "decoded_sha256": "4c7788c41197674dca1975ff78edf5649d66a1f6b5b5164e816a28817428a0a2"
+        },
+        "land_fraction": {
+          "dtype": "float64",
+          "shape": [
+            300,
+            600
+          ],
+          "decoded_sha256": "ffa80cd376ebb562d1001e1227e4dc14f6ab2316efebea8baafb7d6d077ff638"
+        },
+        "ocean_fraction": {
+          "dtype": "float64",
+          "shape": [
+            300,
+            600
+          ],
+          "decoded_sha256": "e6e44d774b243abd41fb18514fe41219c29685585638de01505c6d9c09aa777c"
+        },
+        "inland_fraction": {
+          "dtype": "float64",
+          "shape": [
+            300,
+            600
+          ],
+          "decoded_sha256": "2fa05da707ba8551fe8616ded51b06c9f79a0be84d57ea1a75174fcd15346eaf"
+        }
+      }
+    }
+  ],
+  "pinned_sources": {
+    "world-watersheds-r01/validate-watersheds.py": "574e32fcd39435e98e2cd444fd770b9eeeaa523ea2f935d37e3b322fcbd64570",
+    "world-watersheds-r01/build-watersheds.py": "47319197eb261e40b117d0ce157e22ce66493aba9d5fb2b946302e658346079a",
+    "world-watersheds-r01/watershed-review.json": "3c449458e5627a8eb263c3b67ed7c90a1a7fdef64f77eeb8f5d6917901f8f2a2",
+    "world-water-terrain-r01/validation.json": "45e1a8dbaf48f205acd654eb3d6f87db27594c60fbf1feda04acb77c9240123c",
+    "world-water-terrain-r01/terrain-comparison.json": "87a5858ed931571481927714dc583ced9b93abb1f374a41d22273aeebd79f6a9",
+    "world-water-terrain-r01/review-terrain.py": "9748409b5380785c85523db6b754c2f753fc1e4f2bc233186b68308aa4dc6b0e",
+    "world-water-terrain-r01/validate-terrain.py": "ef2febb10208ae1f6045edb044b64317d00d62110077a7b737a65b715a20edac",
+    "world-water-terrain-r01/elevation-review.json": "04765cc92da5bf41022c82f7f23c5686ffe42daa645fdc17ea0b2663df35dd4a",
+    "world-water-terrain-r01/draw-terrain.py": "5e981490f3ca8774ddae52b262d4aeb5daf67c121fffeeab374a9b19511c16b0",
+    "world-water-terrain-r01/build-local-terrain.py": "70a89a09baf268a618460169947ac7ce26aae55f92caa4856cc68c36ea24c2f9",
+    "world-water-terrain-r01/local-terrain-review.json": "4be67e7fb123457034549faa1b662a30f62d620f852872cab1a1d17faaac8bc1",
+    "world-water-terrain-r01/reroute-candidate.py": "1b3478d495ca281a270b6ee2a216c8777b0c59a4e3c7f1d8eb19f05ff067a9e6",
+    "world-seafloor-sections-r01/sea-sections.json": "d4ae527f3f650d6c5caa341f614b37784996c98c9a1144db85cfa35b31848f80",
+    "world-seafloor-sections-r01/build-sea-sections.py": "bf8c67c62be1214fa98ce8ee5ac28226eb4d83c055ba9cf17de0d0f4386c1308",
+    "world-water-network-r01/water-network-review.json": "8bc566604e85f40955ba16ce231c21942ca94cff0086df1382374c17bfa06db0",
+    "world-water-network-r01/seasonal-audit.json": "ef94b771ae5ebe30b0e19b87d9428baba268e7a77b856bed37f7e8e63164df5d",
+    "world-water-network-r01/replay-seasonal.py": "24460bcd36f3e454a6903a9edf48f8860fe5312291774205ad64e76a5f6f429e",
+    "world-water-network-r01/validate-water-network.py": "affb0d1fc85396aa334c362129cc3c962e3dca2716e18276338185896b83420b",
+    "world-water-network-r01/water-network-validation.json": "3c59ac81f32f1577ca617152106168b9067b406e21b9b29e1efd1728a124eaf0",
+    "world-water-network-r01/draw-water-network.py": "a3265616a0f1743df61da3e0a2f63fe1caa00cf7c8921eb440e35109254b1cf9",
+    "world-water-network-r01/build-water-network.py": "cab097c629706520c6ef3fcdcbbd40611548464a83851d8ff38c3731e4d8d118",
+    "world-soil-r01/soil-review.json": "312a12e42afb4de582bee57e82616379401d09c64b60507dd7a3d623d9a295ac",
+    "world-soil-r01/validation.json": "9f59c203470cd9ee02c1e9349576b20a02f09de1c4b399886280f2b08fca1ace",
+    "world-soil-r01/draw-soil.py": "59680219fc3c55084d6c7003b69879af7c4a9f25799004667875ad7ca0637dad",
+    "world-soil-r01/validate-soil.py": "cd3ad19fe32e0b3ad2afe85123211a2f765be8312ca1ffab053f07df04034af6",
+    "world-soil-r01/build-soil.py": "15c57f151bab1a8364e0ac6a5c817b942d91793c5f389c4d7328dc51d4f33583",
+    "world-plate-structure-r01/build-plate-r01.py": "9131b5fcc76383aead7731e8036111fd478643f4b692300b13a8a0295cf9f53f",
+    "world-plate-structure-r01/plate-draft.json": "f511fef5607f04a1fa03db005d65de9b525bf4779aed9a3eb22457ea7dceaf9b",
+    "world-ocean-r01/climate-review.json": "e5868c1f4bf43d441178411f943cf8393125420bdec4ad72ce4b4e1b0f19f648",
+    "world-ocean-r01/ocean-review.json": "cd0dc6c1badbb59d793e6129360e9cb97e00e89340e5274eb2129c05891a2e1b",
+    "world-ocean-r01/build-ocean.py": "96153d98f5b9ffe396c6ef0cb543850f59e06768e3c19876f1a30365be97d4cf",
+    "world-ocean-r01/validate-ocean.py": "4b987942bfcbb572bcd42e2e7bb1f9d0eb66781fb8df07006c30a187361aae0f",
+    "world-resources-r01/validation.json": "3816ca40350538d85be2cea872cecdedeb4ebe1acd39ce8a17d9baf803690414",
+    "world-resources-r01/build-resources.py": "b3e8b31e46ab7dcc79e421f138b4ab01c2486e0f6227c5ae82d65fa14ec7d5ab",
+    "world-resources-r01/resource-review.json": "c2400fb636a1f298854f64930e8ebf1a370a053c0f6b579cb1fdf1afa4778fe1",
+    "world-resources-r01/validate-resources.py": "c40b83ed73eca38c07956f710a2887ae6baaeff9cb75d12cb185ac74d0ea12e3",
+    "world-resources-r01/draw-resources.py": "623cda79188ad05060b5a275e10f61746f4c5392be51ba90acdf445345020700",
+    "world-moisture-corridors-r01/corridor-plan.json": "fcfdebec55dd15c0e2bd4771e932bdd49a8e3941739cb3376d256d9fcd065201",
+    "world-moisture-corridors-r01/trace-moisture.py": "26b3894333c8472d53c08f1067f1a58cfbf756062a010195e6c63085f10d52bf",
+    "world-moisture-corridors-r01/corridor-review.json": "e2f15d71075aa53a5a28f8785a3ebaef43649e7ed8de943066275605fe75b4a6",
+    "world-moisture-corridors-r01/plan-corridors.py": "200fe1f862d5ab703986d3683cc6ced45ec5421728da7edeed4f0b692aed1535",
+    "world-moisture-corridors-r01/adjust-corridors.py": "cb55f0c849f5e69fa40a1a411cc0a56e8f965cb8ff8645ce2e9fc46a1bbd2667",
+    "world-moisture-corridors-r01/adjustment-review.json": "7299895272579e8c429744a8551c4a55653fa9c486ffbef8dd0f1ccd918ae1ea",
+    "world-moisture-corridors-r01/review-corridors.py": "6027ffbae3441341e0fedbba6bd4662c19170fd17944913ca395c9a0be25192b",
+    "world-moisture-corridors-r01/analyze-corridors.py": "1b0ffd01637288943b880b07926f646b0aa6b6ef811bf4244cfb9b021f80a52b",
+    "world-moisture-corridors-r01/validate-corridors.py": "fb5b07e474f690ca74d7b20542b0f20c955235eb6f3f1ad36b9416f82d9ec9f7",
+    "world-map-draft-r04/world-map-draft-04.json": "eca4bc77a7299354f41bf77f099eab0e41d031ec339ae6411792acc24c8e7c14",
+    "world-map-draft-r04/build-r04.py": "dd38915a97956bc8f8efb7feb69330a933c39e16e8e6369565e52b2a8731cb6d",
+    "world-map-draft-r04/landmask-r04-rle.json": "669c6354cced24dff21c766738658ea27e2f14ade5c2413dda3960fad98f2036",
+    "world-lake-balance-r01/validation.json": "e00cb996c925e7e96da49e5253e081228a4aa09fdb453b5e454e0f3d18d1f563",
+    "world-lake-balance-r01/lake-balance-review.json": "77e83839daf160ce11de374bd0dad6e09285babd6e4d3e385c2a2d881cfbcd67",
+    "world-lake-balance-r01/select-shallow-sites.py": "a8fcca78b888de60d05c6ee71feb16d11d3aac3ea143e33c12d8bf01060bd655",
+    "world-lake-balance-r01/existing-water-review.json": "a7a5aed6b0114f16fdb39fbda8f98ee08b827f547905be024e044f9286ac38f3",
+    "world-lake-balance-r01/simulate-lakes.py": "315abe38f2a56e5ad92be0d75a9f20b53a115f5e8104be1e688b95cfed9fa0f4",
+    "world-lake-balance-r01/validate-lake-balance.py": "72999cb60c0b62efcdbaf764219489b23cfa20657311412d1ed997a624d5ac66",
+    "world-lake-balance-r01/shallow-balance-review.json": "a95ef34e2d947f11ffc3bfdc2b1356767250ba85b053401209e6902121785ff1",
+    "world-lake-balance-r01/shallow-input.json": "49c011f71d2e1e5a5a3844888ff9828faff4395f5cc669471df36fbabd549b19",
+    "world-lake-balance-r01/existing-water-check.py": "caeb2a38685fc149ec5b2f5918ce99341c933420ec62744f5828911e0485fa07",
+    "world-lake-balance-r01/draw-lake-balance.py": "ace742bc0773d8c5d1f2e976e5d148ad4f6f2db7a4793613514951835780bdc0",
+    "world-g01-sections-r01/g01-sections.json": "22fe3c4abf7e793f9646e89aff13c6ef89f93287a201249c01fea4e63bbb13b1",
+    "world-g01-sections-r01/build-g01-sections.py": "e3bda1c48fd99f93c0bf8beb99056c9fd83802147495808dbe383d4e613c3e06",
+    "world-elevation-r01/build-elevation.py": "b8fa0fe1cb76412edd3208743c08d5be74b262211549fc500a8a6b5118520f93",
+    "world-elevation-r01/elevation-review.json": "78b14cfc1a0610e35662ef2599246aa1246a3337466deb65e1c46f2baada6a9d",
+    "world-geography-structure-r01/build-geography.py": "92cf7a7f524e39b19ebd2c08f640b216202555b90f7cd57de34644ba7b4c73d4",
+    "world-geography-structure-r01/checks.json": "2a2ed40d04c2029c71e189db52fc11d43f21f673fd28fe3f3e93a11262f2be09",
+    "world-geography-structure-r01/zones.json": "d6ff6dbb501d9dc25b71d0634bfd7bd2fa61c6d287e84506476b75b0dc2f55db",
+    "world-climate-r01/validate-climate.py": "af000bf56564a44b8250105d7d16bd1e1d3505dd90e826f4a69a46ca537b0b49",
+    "world-climate-r01/build-climate.py": "0cfb534a43bbf2baff7a4fb467e50185093876520c407fe12a48e0b2ca47d3c4",
+    "world-climate-r01/climate-review.json": "1deb3173b45a4964de1fb5c8aa8470f1d9d0ca51942de89d2868bfe7c2c9e253",
+    "world-climate-fronts-r01/draw-review.py": "8da85e590c52e6e6b38aca6b129dc1db79465cc3ace3c096e05bd6ac0117792a",
+    "world-climate-fronts-r01/test-fronts.py": "28078808d9677de1bda1d4635fa49055057b3661c5bdb1b033f5842a576e1deb",
+    "world-climate-fronts-r01/test-fronts-balanced.py": "75a32ea1cdc3824b8460db22cb401d5c0e3e25c4a60c4146e0e0203dd12fa8e8",
+    "world-climate-fronts-r01/review-fronts.py": "edff7878c7b8f39534d3cd8f35006ed6f623991d697cc1fdfea0eb01a876fa68",
+    "world-climate-fronts-r01/balanced-review.json": "afbb381978ddc7028873c9684e45d6055125a7acd600cf100945d8aee2bed426",
+    "world-climate-fronts-r01/front-review.json": "1ed9e4c35181bc29414455e1fc8217a9592f4fcae52477b84306baae9de96738",
+    "world-climate-calibration-r01/calibration-review.json": "5de35f81d54af34ac2e838c32d248a845566c77f5c7357c9cdfcae616f952edb",
+    "world-climate-calibration-r01/climate-review.json": "dcade1febe952d1ea149a133553182081f2dff20e816524c0e427d323cf89f81",
+    "world-climate-calibration-r01/calibrate-climate.py": "b00fcb7ed69a61b35859aa2c79b7f4c940d59ab98b374c9c32f0a3b1611c3bd8",
+    "world-climate-calibration-r01/validate-calibration.py": "cdbabca341d39b4e3f0d99b57f9be240dcab0be5c63067a0a3c1452b235799e2",
+    "world-climate-cause-r01/run-cause.py": "85e7b3fc576b51aa3accd67c9a55d1073c7f8de92ef4dfbd11b6dfb6ca08e5ca",
+    "world-climate-cause-r01/cause-review.json": "bdc03974bd765ad05ee1a3f31a6fa30db8e054fdd007b52a45933249a7d2710e",
+    "world-climate-cause-r01/review-causes.py": "ba92e9500a9fd2136d2785d8190edbc29653690ab6a2f81f33f42ab809e4806e",
+    "world-c7-ice-r01/review-conditioned.py": "ddaf13a1d78fe692362b06fd9dd34c3fe40cdb1e74d122e5e419b5b0b86ac1dd",
+    "world-c7-ice-r01/ice-review.json": "1e9d66536e2a465cae922da3689f63e2409b33d8e44be851595c7263e11de29c",
+    "world-c7-ice-r01/validate-ice.py": "cd6527ef777143e0d33bc8b9cbd16a5f679e949b5d4924d5f33fb0c04f617612",
+    "world-c7-ice-r01/validation.json": "69c64650b4ba7189b53dde06a01f9b568fd4db90743af4c76c1cfc7c7624d84e",
+    "world-c7-ice-r01/build-ice.py": "7639eecfbc652ff5affc2bba38b37d688217db4e32af8ebad085dffe5df309ef",
+    "world-c7-ice-r01/draw-ice.py": "ff5859f9e4e5ea30039366d7dc7fa92fa364da0cd7e84e1db3b80908b056157f",
+    "world-c7-ice-r01/compare-drainage.py": "5a2483e2468b23a94223aa38c6e2d476753a0141e62ed4321929e5031857893c",
+    "world-c7-ice-r01/conditioned-review.json": "9e6dadde135142511068fc18d967802aa966a9e8313f8516281155bb6bb4150d",
+    "world-c7-ice-r01/drainage-comparison.json": "7e248b03dad94a93f8fe2099d858070bdd1435dfe7559670b774386d1a8d1bf3",
+    "world-biomes-r01/biome-validation.json": "6f3e0cde3df7acac0670901aee051390a8acdb3d246f0c2a6a5a3a6f7cece487",
+    "world-biomes-r01/draw-biomes.py": "35c9f5a4457f4b3b68317bb19e2e20a971d85840273db554713712c83bdc8289",
+    "world-biomes-r01/build-biomes.py": "6497533a9bfade6a28760110e18a02f7cb7f61fb0fb3a9b68a6fc64a96351adc",
+    "world-biomes-r01/validate-biomes.py": "fdb7b1d9a6a7270ad9b8e9da912d5729f4c273f05bafaf20307963c9fbe6c8cf",
+    "world-biomes-r01/biome-review.json": "337547de9d7bae15949628f2152d329dcadbcd6967294505f94dd59e80d241cf",
+    "world-water-terrain-r01/routed/watershed-review.json": "4c1d37a20bad31b1d864d0c9ca9ddedcb17b7d10b995390d955405a6c55680b6",
+    "world-climate-fronts-r01/balanced/climate-review.json": "7c4ecbb80593f0bbb00fd34c0057c1dbc32f16a0051b3b78f50f70a021c7b2c0"
+  }
+}
