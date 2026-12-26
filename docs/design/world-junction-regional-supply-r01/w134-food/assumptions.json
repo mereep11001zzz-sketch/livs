@@ -1,0 +1,102 @@
+{
+  "scope": "nominal LP not actual farm, supply, storage, routes or nutrition",
+  "land_fractions": {
+    "housing": 0.15,
+    "food": 0.45,
+    "industry": 0.1,
+    "protected": 0.3
+  },
+  "compact_m2_per_person": [
+    60,
+    180
+  ],
+  "season_days": 14,
+  "water_loss_fraction": 0.25,
+  "food_equiv_per_slot": 5000,
+  "road_water_m3_per_slot": 25,
+  "external_water_source": "separate hypothetical delivery infrastructure except S5 shared road trucks; no verified source/right/capacity",
+  "initial_storage": 0,
+  "food_storage_loss": 0,
+  "water_storage_loss": 0,
+  "scenario": [
+    {
+      "id": "S0_RAIN70",
+      "rain": 0.042,
+      "irrig": 0,
+      "water_per_meal": 0,
+      "capture": 0.1,
+      "external_water_share": 0,
+      "food_import_share": 0.7,
+      "slots_day": 150,
+      "days_storage_food": 3,
+      "days_storage_water": 3,
+      "disrupt": false
+    },
+    {
+      "id": "S1_IRRIG70",
+      "rain": 0.042,
+      "irrig": 0.084,
+      "water_per_meal": 0.5,
+      "capture": 0.1,
+      "external_water_share": 0.5,
+      "food_import_share": 0.7,
+      "slots_day": 150,
+      "days_storage_food": 3,
+      "days_storage_water": 3,
+      "disrupt": false
+    },
+    {
+      "id": "S2_IRRIG_FULL",
+      "rain": 0.042,
+      "irrig": 0.084,
+      "water_per_meal": 0.5,
+      "capture": 0.1,
+      "external_water_share": 2,
+      "food_import_share": 1,
+      "slots_day": 400,
+      "days_storage_food": 7,
+      "days_storage_water": 7,
+      "disrupt": false
+    },
+    {
+      "id": "S3_DISRUPT",
+      "rain": 0.042,
+      "irrig": 0.084,
+      "water_per_meal": 0.5,
+      "capture": 0.1,
+      "external_water_share": 2,
+      "food_import_share": 1,
+      "slots_day": 400,
+      "days_storage_food": 7,
+      "days_storage_water": 7,
+      "disrupt": true
+    },
+    {
+      "id": "S4_HIGH_WATER_CROP",
+      "rain": 0.021,
+      "irrig": 0.042,
+      "water_per_meal": 2,
+      "capture": 0.1,
+      "external_water_share": 0.5,
+      "food_import_share": 0.7,
+      "slots_day": 150,
+      "days_storage_food": 3,
+      "days_storage_water": 3,
+      "disrupt": false
+    },
+    {
+      "id": "S5_ROAD_ONLY",
+      "rain": 0.042,
+      "irrig": 0.084,
+      "water_per_meal": 0.5,
+      "capture": 0.1,
+      "external_water_share": 2,
+      "food_import_share": 1,
+      "slots_day": 400,
+      "days_storage_food": 7,
+      "days_storage_water": 7,
+      "disrupt": false,
+      "road_water": true
+    }
+  ]
+}

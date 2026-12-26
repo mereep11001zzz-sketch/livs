@@ -1,0 +1,98 @@
+{
+  "base": "45781b1303f221d1689632aa636aaeecbb51374d",
+  "forcing": "W109 preferred L historical forcing; not C nor new atmosphere",
+  "source_sha256": "ae5735cf86dc6255c4faaff740deaff55283e34caea7299e65765f01c2cb33b4",
+  "source_chunks": [
+    {
+      "repo": "docs/design/world-integrated-natural-r01/water/chunks/seasonal-water.npz.part000",
+      "git_blob": "d9914a922cf7a3d58e00573a50121c9421ed7263"
+    },
+    {
+      "repo": "docs/design/world-integrated-natural-r01/water/chunks/seasonal-water.npz.part001",
+      "git_blob": "047b0c93228f57875dd27b5b41fb3b56746a666a"
+    },
+    {
+      "repo": "docs/design/world-integrated-natural-r01/water/chunks/seasonal-water.npz.part002",
+      "git_blob": "59b5765a8461a3c63eb42536beb0e634e02dc8ec"
+    }
+  ],
+  "atlas_sha256": "78fe31a31de0c0e07c2c6e94f3bf26031cff090e6c1f3c80336e490c6b194a65",
+  "routing_sha256": {
+    "land": "f20a768d0e5eef894f078fe83c87062798f8afa6e2dfda9ff6ac1ce5ca0bad7e",
+    "next": "49299ff527ecb21911a3a4cdcc780a071fee85b2c3547c01ff4c1b1bdd5679a4",
+    "rank": "37cd0d46d7e2d5346dec58ff4f83ab9ba074bb96bb16b682f0772a7d872052de",
+    "out": "c2733b6e098b3af3abf2b7e46f17bdf3e260ce0f08fd32a784c343a88a75e96b",
+    "acc": "0b4d72c238607280254ceb4d96c21323c6beb98ce7d5f53e0d5a9a51ea2cbde0",
+    "z": "64e08bc5b05b51e262c385ea3af12655a89b7a9f75535d4640cfc85a810bbf0b"
+  },
+  "land_cells": 1664541,
+  "edges": 1631889,
+  "terminals": 32652,
+  "detached_unassigned_cells": 697,
+  "new_five_cells": 4043,
+  "global_balance_m3": {
+    "generated_m3": [
+      1073443047638.5305,
+      1047084418560.1509,
+      1129431023539.4648,
+      1208680542616.926
+    ],
+    "imports_gross_m3": [
+      1956430263174.3901,
+      1478902378735.3298,
+      2023037336081.4976,
+      2075055959271.6204
+    ],
+    "exports_gross_m3": [
+      1956430263174.3901,
+      1478902378735.33,
+      2023037336081.4983,
+      2075055959271.62
+    ],
+    "sea_terminal_m3": [
+      1059858931105.0721,
+      1022332078815.0969,
+      1110675875187.812,
+      1184604500589.5383
+    ],
+    "inland_terminal_m3": [
+      13584116533.4589,
+      24752339745.063866,
+      18755148351.652596,
+      24076042027.388363
+    ],
+    "land_precip_m3": [
+      1742915531562.7246,
+      1897836196243.2583,
+      1899860439897.7593,
+      1931935568589.1116
+    ],
+    "land_evap_m3": [
+      596967823399.1787,
+      856433531549.7896,
+      724335563996.7297,
+      659231407687.1104
+    ],
+    "land_storage_delta_m3": [
+      72504660525.03296,
+      -5681753866.71203,
+      46093852361.56055,
+      64023618285.09526
+    ]
+  },
+  "max_country_bucket_residual_m3": 0.005269646644592285,
+  "checks": [
+    "SHA / decoded SHA all arrays",
+    "same land fractions",
+    "strict descending rank",
+    "all edges land-to-land and preserve terminal label",
+    "coarse to fine conservation",
+    "P-E-runoff = delta storage",
+    "independent basin totals equal routed terminals",
+    "per grid owner continuity includes unassigned detached",
+    "new five exact areas",
+    "W133 W121 stored routing hashes exactly match all five declared arrays"
+  ],
+  "actual_storage_capacity": null,
+  "actual_supply": null
+}

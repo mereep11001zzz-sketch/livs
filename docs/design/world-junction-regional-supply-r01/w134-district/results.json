@@ -1,0 +1,807 @@
+{
+  "scope": "synthetic design resource ledger; no actual location, game, actual nutrition or capacity",
+  "source": {
+    "fixture": {
+      "path": "docs/design/world-district-country-conditions-r01/w131-life/fixture.json",
+      "commit": "45781b1303f221d1689632aa636aaeecbb51374d",
+      "blob": "eb526842096b362993adccf34b5df3448f3aa980",
+      "sha256": "9725c81261bdf22907883a3080f9b1218674a298b86a13ee2d2b62415b58530c"
+    },
+    "events": {
+      "path": "docs/design/world-district-country-conditions-r01/w131-life/event-log.csv",
+      "commit": "45781b1303f221d1689632aa636aaeecbb51374d",
+      "blob": "ddfbdf7827681421c232392c170644e37e4fd248",
+      "sha256": "2a336df9b8476245e3eb36c51b1d9ad3a13a7378b946e535f0ca35d828d5f28e"
+    },
+    "layout": {
+      "path": "docs/design/world-reference-production-evidence-r01/w132-district/design-candidate.json",
+      "commit": "45781b1303f221d1689632aa636aaeecbb51374d",
+      "blob": "353f4b0bb6a281ff7dbbc8d3f3a0cdeb1ba08c65",
+      "sha256": "1a107d609e6e39c0e0174a8a1affb931f9477bdc896604dca09aa12f6da8261c"
+    },
+    "seats": {
+      "path": "docs/design/world-local-mesh-and-supply-evidence-r01/w133-root/adaptive-breakfast-results.json",
+      "commit": "45781b1303f221d1689632aa636aaeecbb51374d",
+      "blob": "23dab68b1fa538eeb042ad62987e28df977c57e1",
+      "sha256": "4fcbf666fbc8dd75454f41947c1d593659e38adbf5a0b5ae2f5d9bfabd17c0fb"
+    },
+    "water": {
+      "path": "docs/design/world-local-mesh-and-supply-evidence-r01/w133-water/storage-outage-14d.csv",
+      "commit": "45781b1303f221d1689632aa636aaeecbb51374d",
+      "blob": "fb0ec0932f2db5937b8f13de95089f3f8692a34b",
+      "sha256": "b25eb1b78eed4b4aa0478c78c92135988c2f0df2c5a5e90ec506abf2d2f729fa"
+    },
+    "delivery": {
+      "path": "docs/design/world-local-mesh-and-supply-evidence-r01/w133-root/joint-delivery-screen.csv",
+      "commit": "45781b1303f221d1689632aa636aaeecbb51374d",
+      "blob": "d8ff8466fd557a6e15d32fdb72a761027cd020da",
+      "sha256": "cc50c519feb457df3b4d52bfca2f8884c29fa6a4303bdd0e71b3ff0eea60f233"
+    }
+  },
+  "scenario_inputs": {
+    "normal": {},
+    "road-delay": {
+      "road_days": [
+        3,
+        4,
+        5
+      ]
+    },
+    "power": {
+      "power_days": [
+        4,
+        5,
+        6
+      ]
+    },
+    "water": {
+      "water_days": [
+        4,
+        5,
+        6
+      ]
+    },
+    "combined": {
+      "road_days": [
+        3,
+        4,
+        5
+      ],
+      "power_days": [
+        4,
+        5,
+        6
+      ],
+      "water_days": [
+        4,
+        5,
+        6
+      ]
+    },
+    "combined-reserve": {
+      "road_days": [
+        3,
+        4,
+        5
+      ],
+      "power_days": [
+        4,
+        5,
+        6
+      ],
+      "water_days": [
+        4,
+        5,
+        6
+      ],
+      "reserve": true
+    }
+  },
+  "boundary": {
+    "national_id": null,
+    "regional_reference_only": "P147 hypothetical pipeline loss and road load comparison",
+    "prior_water": {
+      "country_id": "P147",
+      "local_share": "0.5",
+      "storage_initial_days": "3",
+      "condition": "3d_pipe_plus_7d_drought",
+      "total_net_demand_m3": "368053.84",
+      "failed_net_m3": "6572.390000000058",
+      "initial_gross_storage_m3": "105158.23999999999",
+      "end_gross_storage_m3": "0.0",
+      "minimum_storage_m3": "0.0",
+      "conditional_source_input_m3": "376817.0266666666",
+      "domestic_and_transmission_losses_m3": "120493.81666666662",
+      "delivered_m3": "361481.44999999995",
+      "spill_m3": "0",
+      "residual_m3": "2.9103830456733704e-11",
+      "actual_capacity": ""
+    },
+    "prior_delivery": {
+      "country_id": "P147",
+      "scenario": "road_all_daily_gross_outage",
+      "food_equivalents_per_day": "730266",
+      "food_slot_5000_equiv": "147",
+      "road_water_m3_day": "35052.746666666666",
+      "water_slot_20m3": "1753",
+      "combined_delivery_slots": "1900",
+      "candidate_nearest_main_hub": "P063-U01",
+      "one_way_coarse_km": "27.037",
+      "illustrative_roundtrip_slot_km": "102740.59999999999",
+      "actual_capacity": "",
+      "actual_road": "",
+      "actual_source": "",
+      "status": "arithmetic lower-bound/conditional reference only"
+    },
+    "mapping": "scale-free failure labels only; district quantities independent"
+  },
+  "summary": [
+    {
+      "scenario": "normal",
+      "initial": {
+        "meal_equiv": 480,
+        "drink": 75,
+        "water": 3000,
+        "power": 37500
+      },
+      "end": {
+        "meal_equiv": 144,
+        "drink": 33,
+        "water": 1656,
+        "power": 12300
+      },
+      "consumed": {
+        "meal_equiv": 336,
+        "water": 1344,
+        "power": 25200,
+        "drink": 42
+      },
+      "unfulfilled_orders": [],
+      "actual_capacity": null
+    },
+    {
+      "scenario": "road-delay",
+      "initial": {
+        "meal_equiv": 480,
+        "drink": 75,
+        "water": 3000,
+        "power": 37500
+      },
+      "end": {
+        "meal_equiv": 144,
+        "drink": 33,
+        "water": 1656,
+        "power": 12300
+      },
+      "consumed": {
+        "meal_equiv": 336,
+        "water": 1344,
+        "power": 25200,
+        "drink": 42
+      },
+      "unfulfilled_orders": [],
+      "actual_capacity": null
+    },
+    {
+      "scenario": "power",
+      "initial": {
+        "meal_equiv": 480,
+        "drink": 75,
+        "water": 3000,
+        "power": 37500
+      },
+      "end": {
+        "meal_equiv": 168,
+        "drink": 33,
+        "water": 1698,
+        "power": 17220
+      },
+      "consumed": {
+        "meal_equiv": 312,
+        "water": 1302,
+        "power": 20280,
+        "drink": 42
+      },
+      "unfulfilled_orders": [],
+      "actual_capacity": null
+    },
+    {
+      "scenario": "water",
+      "initial": {
+        "meal_equiv": 480,
+        "drink": 75,
+        "water": 3000,
+        "power": 37500
+      },
+      "end": {
+        "meal_equiv": 160,
+        "drink": 33,
+        "water": 1820,
+        "power": 13260
+      },
+      "consumed": {
+        "meal_equiv": 320,
+        "water": 1180,
+        "power": 24240,
+        "drink": 42
+      },
+      "unfulfilled_orders": [],
+      "actual_capacity": null
+    },
+    {
+      "scenario": "combined",
+      "initial": {
+        "meal_equiv": 480,
+        "drink": 75,
+        "water": 3000,
+        "power": 37500
+      },
+      "end": {
+        "meal_equiv": 168,
+        "drink": 33,
+        "water": 1824,
+        "power": 17220
+      },
+      "consumed": {
+        "meal_equiv": 312,
+        "water": 1176,
+        "power": 20280,
+        "drink": 42
+      },
+      "unfulfilled_orders": [],
+      "actual_capacity": null
+    },
+    {
+      "scenario": "combined-reserve",
+      "initial": {
+        "meal_equiv": 528,
+        "drink": 87,
+        "water": 3400,
+        "power": 42500
+      },
+      "end": {
+        "meal_equiv": 192,
+        "drink": 45,
+        "water": 2056,
+        "power": 17300
+      },
+      "consumed": {
+        "meal_equiv": 336,
+        "water": 1344,
+        "power": 25200,
+        "drink": 42
+      },
+      "unfulfilled_orders": [],
+      "actual_capacity": null
+    }
+  ],
+  "checks": {
+    "41_original_actions": true,
+    "8_people": true,
+    "84_days": true,
+    "all_original_plan_rows_replayed": true,
+    "no_negative": true,
+    "road_delay_rejected": true,
+    "power_outage": true,
+    "water_outage": true,
+    "normal_meals_all": true,
+    "combined_fails": true,
+    "finite_boundary_cap_rejects": true,
+    "default_cap_unchanged": true
+  },
+  "world_clock": {
+    "day_index": 0,
+    "day_minutes": 1440,
+    "days_per_month": 14,
+    "days_per_week": 7,
+    "months_per_year": 4,
+    "real_seconds_per_game_day": 7200
+  },
+  "people_ids": [
+    "liv:w131-aya",
+    "liv:w131-ren",
+    "liv:w131-mio",
+    "liv:w131-sora",
+    "liv:w131-nagi",
+    "liv:w131-emi",
+    "liv:w131-kai",
+    "liv:w131-tomo"
+  ],
+  "layout_reservations": [
+    {
+      "room_id": "D-HOME:F1:living_kitchen",
+      "item_index": 1,
+      "previous_type": "table",
+      "candidate_fixture_type": "FX16",
+      "original_bbox": [
+        34.6,
+        110.8,
+        35.4,
+        112.2
+      ],
+      "service_clear": [
+        33.4,
+        110.8,
+        34.6,
+        112.2
+      ],
+      "original_retained": true,
+      "yaw_WD_swap": true
+    },
+    {
+      "room_id": "D-HOME:F1:bath",
+      "item_index": 1,
+      "previous_type": "toilet",
+      "candidate_fixture_type": "FX17",
+      "original_bbox": [
+        34.65,
+        118.6083,
+        35.4,
+        119.3083
+      ],
+      "service_clear": [
+        33.45,
+        118.6083,
+        34.65,
+        119.3083
+      ],
+      "original_retained": true,
+      "yaw_WD_swap": true
+    },
+    {
+      "room_id": "D-STORE:F1:retail",
+      "item_index": 2,
+      "previous_type": "display",
+      "candidate_fixture_type": "FX18",
+      "original_bbox": [
+        50.6,
+        113.55,
+        51.15,
+        114.75
+      ],
+      "service_clear": [
+        51.15,
+        113.55,
+        52.35,
+        114.75
+      ],
+      "original_retained": true,
+      "yaw_WD_swap": true
+    },
+    {
+      "room_id": "D-STORE:F1:staff",
+      "item_index": 1,
+      "previous_type": "locker",
+      "candidate_fixture_type": "FX19",
+      "original_bbox": [
+        78.9,
+        125.275,
+        79.4,
+        126.475
+      ],
+      "service_clear": [
+        77.7,
+        125.275,
+        78.9,
+        126.475
+      ],
+      "original_retained": true,
+      "yaw_WD_swap": true
+    },
+    {
+      "room_id": "D-WORK:F1:staff",
+      "item_index": 1,
+      "previous_type": "locker",
+      "candidate_fixture_type": "FX19",
+      "original_bbox": [
+        126.9,
+        124.275,
+        127.4,
+        125.475
+      ],
+      "service_clear": [
+        125.7,
+        124.275,
+        126.9,
+        125.475
+      ],
+      "original_retained": true,
+      "yaw_WD_swap": true
+    },
+    {
+      "room_id": "D-SCHOOL:F1:toilets",
+      "item_index": 1,
+      "previous_type": "toilet",
+      "candidate_fixture_type": "FX17",
+      "original_bbox": [
+        186.65,
+        119.275,
+        187.4,
+        119.975
+      ],
+      "service_clear": [
+        185.45,
+        119.275,
+        186.65,
+        119.975
+      ],
+      "original_retained": true,
+      "yaw_WD_swap": true
+    },
+    {
+      "room_id": "D-SCHOOL:F2:staff",
+      "item_index": 1,
+      "previous_type": "locker",
+      "candidate_fixture_type": "FX19",
+      "original_bbox": [
+        186.9,
+        119.675,
+        187.4,
+        120.875
+      ],
+      "service_clear": [
+        185.7,
+        119.675,
+        186.9,
+        120.875
+      ],
+      "original_retained": true,
+      "yaw_WD_swap": true
+    },
+    {
+      "room_id": "D-CLINIC:F1:staff",
+      "item_index": 1,
+      "previous_type": "locker",
+      "candidate_fixture_type": "FX19",
+      "original_bbox": [
+        40.9,
+        41.775,
+        41.4,
+        42.975
+      ],
+      "service_clear": [
+        39.7,
+        41.775,
+        40.9,
+        42.975
+      ],
+      "original_retained": true,
+      "yaw_WD_swap": true
+    },
+    {
+      "room_id": "D-SERVICE:F1:staff",
+      "item_index": 1,
+      "previous_type": "locker",
+      "candidate_fixture_type": "FX19",
+      "original_bbox": [
+        84.9,
+        41.775,
+        85.4,
+        42.975
+      ],
+      "service_clear": [
+        83.7,
+        41.775,
+        84.9,
+        42.975
+      ],
+      "original_retained": true,
+      "yaw_WD_swap": true
+    }
+  ],
+  "adaptive_selected_rows": [
+    {
+      "layout": "A-alt78",
+      "mode": "adaptive",
+      "world_id": "world:w131-fixture",
+      "branch_id": "branch:main",
+      "world_time_minutes": [
+        390,
+        405
+      ],
+      "world_time_us": [
+        "23400000000",
+        "24300000000"
+      ],
+      "conditional_group_fit": true,
+      "actual_pose_pass": false,
+      "actual_body_position": null,
+      "assignments": [
+        {
+          "actor_id": "liv:w131-aya",
+          "hypothetical_profile_id": "P1700",
+          "seat_id": "A-alt78:seat-W",
+          "status": "hypothetical_fit_claim",
+          "settings": {
+            "width": 0.52,
+            "depth": 0.49,
+            "seat": 0.44,
+            "footrest": 0,
+            "capacity": 160,
+            "table_height": 0.7,
+            "reach_m": 0.564468776815866,
+            "fixture_bbox": [
+              28.41,
+              114.49,
+              28.9,
+              115.01
+            ],
+            "pulled": [
+              28.06,
+              114.49,
+              28.549999999999997,
+              115.01
+            ],
+            "sweep": [
+              28.06,
+              114.49,
+              28.9,
+              115.01
+            ],
+            "knee": [
+              28.9,
+              114.54,
+              28.959999999999997,
+              114.96
+            ],
+            "pass_individual": true,
+            "reasons": []
+          }
+        },
+        {
+          "actor_id": "liv:w131-ren",
+          "hypothetical_profile_id": "P1800",
+          "seat_id": "A-alt78:seat-E",
+          "status": "hypothetical_fit_claim",
+          "settings": {
+            "width": 0.52,
+            "depth": 0.55,
+            "seat": 0.48,
+            "footrest": 0,
+            "capacity": 160,
+            "table_height": 0.7,
+            "reach_m": 0.642748006609122,
+            "fixture_bbox": [
+              30.3,
+              114.49,
+              30.85,
+              115.01
+            ],
+            "pulled": [
+              30.650000000000002,
+              114.49,
+              31.200000000000003,
+              115.01
+            ],
+            "sweep": [
+              30.3,
+              114.49,
+              31.200000000000003,
+              115.01
+            ],
+            "knee": [
+              30.240000000000002,
+              114.525,
+              30.3,
+              114.975
+            ],
+            "pass_individual": true,
+            "reasons": []
+          }
+        },
+        {
+          "actor_id": "liv:w131-mio",
+          "hypothetical_profile_id": "C10-hypothetical",
+          "seat_id": "A-alt78:seat-N",
+          "status": "hypothetical_fit_claim",
+          "settings": {
+            "width": 0.52,
+            "depth": 0.35,
+            "seat": 0.35,
+            "footrest": 0.03,
+            "capacity": 160,
+            "table_height": 0.7,
+            "reach_m": 0.405123437979093,
+            "fixture_bbox": [
+              29.34,
+              115.15,
+              29.860000000000003,
+              115.5
+            ],
+            "pulled": [
+              29.34,
+              115.5,
+              29.860000000000003,
+              115.85
+            ],
+            "sweep": [
+              29.34,
+              115.15,
+              29.860000000000003,
+              115.85
+            ],
+            "knee": [
+              29.43,
+              115.11,
+              29.770000000000003,
+              115.15
+            ],
+            "pass_individual": true,
+            "reasons": []
+          }
+        }
+      ],
+      "reason": ""
+    },
+    {
+      "layout": "B-full-test-room",
+      "mode": "adaptive",
+      "world_id": "world:w131-fixture",
+      "branch_id": "branch:main",
+      "world_time_minutes": [
+        390,
+        405
+      ],
+      "world_time_us": [
+        "23400000000",
+        "24300000000"
+      ],
+      "conditional_group_fit": true,
+      "actual_pose_pass": false,
+      "actual_body_position": null,
+      "assignments": [
+        {
+          "actor_id": "liv:w131-aya",
+          "hypothetical_profile_id": "P1700",
+          "seat_id": "B-full-test-room:seat-W",
+          "status": "hypothetical_fit_claim",
+          "settings": {
+            "width": 0.52,
+            "depth": 0.49,
+            "seat": 0.44,
+            "footrest": 0,
+            "capacity": 160,
+            "table_height": 0.7,
+            "reach_m": 0.564468776815866,
+            "fixture_bbox": [
+              28.51,
+              111.74,
+              29.0,
+              112.26
+            ],
+            "pulled": [
+              28.16,
+              111.74,
+              28.65,
+              112.26
+            ],
+            "sweep": [
+              28.16,
+              111.74,
+              29.0,
+              112.26
+            ],
+            "knee": [
+              29.0,
+              111.79,
+              29.06,
+              112.21
+            ],
+            "pass_individual": true,
+            "reasons": []
+          }
+        },
+        {
+          "actor_id": "liv:w131-ren",
+          "hypothetical_profile_id": "P1800",
+          "seat_id": "B-full-test-room:seat-E",
+          "status": "hypothetical_fit_claim",
+          "settings": {
+            "width": 0.52,
+            "depth": 0.55,
+            "seat": 0.48,
+            "footrest": 0,
+            "capacity": 160,
+            "table_height": 0.7,
+            "reach_m": 0.642748006609122,
+            "fixture_bbox": [
+              30.4,
+              111.74,
+              30.95,
+              112.26
+            ],
+            "pulled": [
+              30.75,
+              111.74,
+              31.3,
+              112.26
+            ],
+            "sweep": [
+              30.4,
+              111.74,
+              31.3,
+              112.26
+            ],
+            "knee": [
+              30.34,
+              111.775,
+              30.4,
+              112.225
+            ],
+            "pass_individual": true,
+            "reasons": []
+          }
+        },
+        {
+          "actor_id": "liv:w131-mio",
+          "hypothetical_profile_id": "C10-hypothetical",
+          "seat_id": "B-full-test-room:seat-N",
+          "status": "hypothetical_fit_claim",
+          "settings": {
+            "width": 0.52,
+            "depth": 0.35,
+            "seat": 0.35,
+            "footrest": 0.03,
+            "capacity": 160,
+            "table_height": 0.7,
+            "reach_m": 0.405123437979093,
+            "fixture_bbox": [
+              29.44,
+              112.4,
+              29.960000000000004,
+              112.75
+            ],
+            "pulled": [
+              29.44,
+              112.75,
+              29.960000000000004,
+              113.1
+            ],
+            "sweep": [
+              29.44,
+              112.4,
+              29.960000000000004,
+              113.1
+            ],
+            "knee": [
+              29.53,
+              112.36,
+              29.870000000000005,
+              112.4
+            ],
+            "pass_individual": true,
+            "reasons": []
+          }
+        }
+      ],
+      "reason": ""
+    }
+  ],
+  "original_initial_reference": {
+    "drink_price_lyn": 150,
+    "home_raw": 3,
+    "home_ready": 3,
+    "home_water_reserve_l": 6,
+    "meal_price_lyn": 800,
+    "packed_lunch": {
+      "aya": 1,
+      "mio": 1
+    },
+    "ride_fare_lyn": 80,
+    "service_balance_lyn": 1000,
+    "store_balance_lyn": 10000,
+    "store_drink": 4,
+    "store_meal": 5,
+    "utility_power_budget_wh": 2500,
+    "utility_water_budget_l": 200,
+    "work_balance_lyn": 50000,
+    "work_wage_lyn_min": 8
+  },
+  "unit_contract": {
+    "meal_equiv": "abstract single meal unit (not calories)",
+    "drink": "count",
+    "water": "L",
+    "power": "Wh (energy, not power in W)"
+  },
+  "actual_capacity": null
+}
