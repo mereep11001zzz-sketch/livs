@@ -1,0 +1,244 @@
+{
+  "status": "synthetic life history tests only",
+  "count": 32,
+  "passed": 32,
+  "tests": [
+    {
+      "name": "未来の出生を拒否",
+      "passed": true
+    },
+    {
+      "name": "出生前の親との矛盾を拒否",
+      "passed": true
+    },
+    {
+      "name": "不明な親を架空で補わない",
+      "passed": true
+    },
+    {
+      "name": "三世代の血縁参照",
+      "passed": true
+    },
+    {
+      "name": "同じ出生イベント再送は1人",
+      "passed": true
+    },
+    {
+      "name": "同一出生ID内容変更拒否",
+      "passed": true
+    },
+    {
+      "name": "別イベントで同一個体の出生拒否",
+      "passed": true
+    },
+    {
+      "name": "生物学的親と同居は別",
+      "passed": true
+    },
+    {
+      "name": "法的手続未成立の養親は拒否",
+      "passed": true
+    },
+    {
+      "name": "本人/関係者の同意条件を確認",
+      "passed": true
+    },
+    {
+      "name": "養親の関係を別記録",
+      "passed": true
+    },
+    {
+      "name": "養親成立後も生物学的親を維持",
+      "passed": true
+    },
+    {
+      "name": "養親と同居を強制しない",
+      "passed": true
+    },
+    {
+      "name": "養親イベント再送で重複なし",
+      "passed": true
+    },
+    {
+      "name": "循環家系拒否",
+      "passed": true
+    },
+    {
+      "name": "自分自身を後見人にしない",
+      "passed": true
+    },
+    {
+      "name": "移住許可なし",
+      "passed": true
+    },
+    {
+      "name": "移住・世帯移動を一度だけ",
+      "passed": true
+    },
+    {
+      "name": "移住後も親のID維持",
+      "passed": true
+    },
+    {
+      "name": "移住再送で世帯重複なし",
+      "passed": true
+    },
+    {
+      "name": "移住の意図変更拒否",
+      "passed": true
+    },
+    {
+      "name": "死亡前後の年齢矛盾拒否",
+      "passed": true
+    },
+    {
+      "name": "死亡後も個体IDと系譜を保持",
+      "passed": true
+    },
+    {
+      "name": "死亡した人を現住人口から除外",
+      "passed": true
+    },
+    {
+      "name": "死亡後の移住拒否",
+      "passed": true
+    },
+    {
+      "name": "死亡イベント再送",
+      "passed": true
+    },
+    {
+      "name": "後見者の死亡は関係と履歴の変化",
+      "passed": true
+    },
+    {
+      "name": "法的親の過去記録は保持",
+      "passed": true
+    },
+    {
+      "name": "世帯現住者は生存IDと1対1",
+      "passed": true
+    },
+    {
+      "name": "人口収支 4+1-2=3",
+      "passed": true
+    },
+    {
+      "name": "国際移動で世界人口を増減させない",
+      "passed": true
+    },
+    {
+      "name": "成人・子の世代間年齢の整合",
+      "passed": true
+    }
+  ],
+  "family_fixture": {
+    "people": {
+      "G": {
+        "born": -67,
+        "died": -2,
+        "place": "N08",
+        "household": null
+      },
+      "A": {
+        "born": -38,
+        "died": null,
+        "place": "N06",
+        "household": "H3"
+      },
+      "B": {
+        "born": -36,
+        "died": null,
+        "place": "N08",
+        "household": "H1"
+      },
+      "X": {
+        "born": -33,
+        "died": -1,
+        "place": "N08",
+        "household": null
+      },
+      "C": {
+        "born": -8,
+        "died": null,
+        "place": "N08",
+        "household": "H1"
+      }
+    },
+    "ancestry": {
+      "A": [
+        "G"
+      ],
+      "B": [],
+      "X": [],
+      "G": [],
+      "C": [
+        "A"
+      ]
+    },
+    "legal_parent": {
+      "C": [
+        "X"
+      ]
+    },
+    "guardians": {
+      "C": [
+        {
+          "guardian": "X",
+          "from": -6,
+          "active": false,
+          "to": -1
+        }
+      ]
+    },
+    "households": {
+      "H1": [
+        "B",
+        "C"
+      ],
+      "H2": [],
+      "H3": [
+        "A"
+      ]
+    },
+    "events": {
+      "E1": [
+        "birth",
+        "C",
+        -8,
+        [
+          "A"
+        ],
+        "H1",
+        "N08"
+      ],
+      "K1": [
+        "care",
+        "C",
+        "X",
+        -6,
+        true,
+        true,
+        true
+      ],
+      "M1": [
+        "move",
+        "A",
+        -3,
+        "N06",
+        "H3",
+        true
+      ],
+      "D1": [
+        "death",
+        "G",
+        -2
+      ],
+      "D2": [
+        "death",
+        "X",
+        -1
+      ]
+    }
+  }
+}
