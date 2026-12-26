@@ -1,0 +1,7454 @@
+{
+  "checks": {
+    "W109-L_native_height_same": true,
+    "W109-L_all_masks_equal": true,
+    "W109-L_same_thermal": true,
+    "W109-L_all_finite_nonnegative_precip": true,
+    "W109-L_mass_12": true,
+    "W109-L_same_held_sources": true,
+    "W109-L_old_region_count_matches": true,
+    "W109-L_all_new_country_means": true,
+    "baseline-replay_native_height_same": true,
+    "baseline-replay_all_masks_equal": true,
+    "baseline-replay_same_thermal": true,
+    "baseline-replay_all_finite_nonnegative_precip": true,
+    "baseline-replay_mass_12": true,
+    "baseline-replay_same_held_sources": true,
+    "baseline-replay_old_region_count_matches": true,
+    "baseline-replay_all_new_country_means": true,
+    "diffusion-zero_native_height_same": true,
+    "diffusion-zero_all_masks_equal": true,
+    "diffusion-zero_same_thermal": true,
+    "diffusion-zero_all_finite_nonnegative_precip": true,
+    "diffusion-zero_mass_12": true,
+    "diffusion-zero_same_held_sources": true,
+    "diffusion-zero_old_region_count_matches": true,
+    "diffusion-zero_all_new_country_means": true,
+    "monsoon-zero_native_height_same": true,
+    "monsoon-zero_all_masks_equal": true,
+    "monsoon-zero_same_thermal": true,
+    "monsoon-zero_all_finite_nonnegative_precip": true,
+    "monsoon-zero_mass_12": true,
+    "monsoon-zero_same_held_sources": true,
+    "monsoon-zero_old_region_count_matches": true,
+    "monsoon-zero_all_new_country_means": true,
+    "both-zero_native_height_same": true,
+    "both-zero_all_masks_equal": true,
+    "both-zero_same_thermal": true,
+    "both-zero_all_finite_nonnegative_precip": true,
+    "both-zero_mass_12": true,
+    "both-zero_same_held_sources": true,
+    "both-zero_old_region_count_matches": true,
+    "both-zero_all_new_country_means": true,
+    "oro-zero_native_height_same": true,
+    "oro-zero_all_masks_equal": true,
+    "oro-zero_same_thermal": true,
+    "oro-zero_all_finite_nonnegative_precip": true,
+    "oro-zero_mass_12": true,
+    "oro-zero_same_held_sources": true,
+    "oro-zero_old_region_count_matches": true,
+    "oro-zero_all_new_country_means": true,
+    "evap-half_native_height_same": true,
+    "evap-half_all_masks_equal": true,
+    "evap-half_same_thermal": true,
+    "evap-half_all_finite_nonnegative_precip": true,
+    "evap-half_mass_12": true,
+    "evap-half_same_held_sources": true,
+    "evap-half_old_region_count_matches": true,
+    "evap-half_all_new_country_means": true,
+    "evap-75_native_height_same": true,
+    "evap-75_all_masks_equal": true,
+    "evap-75_same_thermal": true,
+    "evap-75_all_finite_nonnegative_precip": true,
+    "evap-75_mass_12": true,
+    "evap-75_same_held_sources": true,
+    "evap-75_old_region_count_matches": true,
+    "evap-75_all_new_country_means": true,
+    "subsidence_native_height_same": true,
+    "subsidence_all_masks_equal": true,
+    "subsidence_same_thermal": true,
+    "subsidence_all_finite_nonnegative_precip": true,
+    "subsidence_mass_12": true,
+    "subsidence_same_held_sources": true,
+    "subsidence_old_region_count_matches": true,
+    "subsidence_all_new_country_means": true
+  },
+  "independent_check_count": 72,
+  "all_pass": true,
+  "cases": [
+    {
+      "case": "W109-L",
+      "controls": {},
+      "full_output_SHA256": "65c3a8161786f4124c096fc69e79d13f12c000797ebac9f07fc1fcc69f80bb0c",
+      "old17_pass": 17,
+      "old17_failed": [],
+      "five_contrasts_pass": 5,
+      "old17": [
+        {
+          "id": "C1-S",
+          "name": "C1 南部季節雨平野",
+          "criteria": {
+            "p": [
+              700,
+              2400
+            ],
+            "warm": [
+              20,
+              40
+            ],
+            "summer_winter_ratio": [
+              2,
+              1000
+            ]
+          },
+          "P_seasons_mm": [
+            0.5290036932594636,
+            490.1514758271891,
+            208.04827932951986,
+            14.375162802856588
+          ],
+          "T_seasons_C": [
+            21.62842216713941,
+            30.216788865599565,
+            26.11620193946987,
+            14.7624563860697
+          ],
+          "values": {
+            "p": 713.103921652825,
+            "p_min": 0.5290036932594636,
+            "warm": 30.216788865599565,
+            "cold": 14.7624563860697,
+            "summer_winter_ratio": 34.09710780665299
+          },
+          "checks": {
+            "p": true,
+            "warm": true,
+            "summer_winter_ratio": true
+          },
+          "pass": true
+        },
+        {
+          "id": "C1-P",
+          "name": "C1 北側高原・雨陰",
+          "criteria": {
+            "p": [
+              0,
+              600
+            ],
+            "cold": [
+              -65,
+              0
+            ]
+          },
+          "P_seasons_mm": [
+            8.938659169709991,
+            45.82045678107811,
+            15.665655653868278,
+            13.91667246778533
+          ],
+          "T_seasons_C": [
+            -16.067034409480314,
+            3.6428087066417323,
+            -6.892130070834411,
+            -27.758799904107132
+          ],
+          "values": {
+            "p": 84.3414440724417,
+            "p_min": 8.938659169709991,
+            "warm": 3.6428087066417323,
+            "cold": -27.758799904107132,
+            "summer_winter_ratio": 3.292486539950155
+          },
+          "checks": {
+            "p": true,
+            "cold": true
+          },
+          "pass": true
+        },
+        {
+          "id": "C1-I",
+          "name": "C1 東方温帯群島",
+          "criteria": {
+            "p": [
+              600,
+              2400
+            ],
+            "warm": [
+              15,
+              32
+            ],
+            "cold": [
+              -10,
+              15
+            ]
+          },
+          "P_seasons_mm": [
+            86.56812361052916,
+            491.994355546192,
+            321.75891222675256,
+            84.49564420278654
+          ],
+          "T_seasons_C": [
+            12.946155783246697,
+            24.680328352995478,
+            18.511983970406785,
+            6.445259180293772
+          ],
+          "values": {
+            "p": 984.8170355862603,
+            "p_min": 84.49564420278654,
+            "warm": 24.680328352995478,
+            "cold": 6.445259180293772,
+            "summer_winter_ratio": 5.822718557721426
+          },
+          "checks": {
+            "p": true,
+            "warm": true,
+            "cold": true
+          },
+          "pass": true
+        },
+        {
+          "id": "C1-N",
+          "name": "C1 北方森林",
+          "criteria": {
+            "p": [
+              200,
+              1200
+            ],
+            "warm": [
+              10,
+              25
+            ],
+            "cold": [
+              -55,
+              0
+            ]
+          },
+          "P_seasons_mm": [
+            44.039682888705805,
+            171.46298147851584,
+            103.9503220994192,
+            18.84102679792506
+          ],
+          "T_seasons_C": [
+            -16.816693531025017,
+            14.208458240874524,
+            -4.081528826340445,
+            -29.49558267598179
+          ],
+          "values": {
+            "p": 338.29401326456593,
+            "p_min": 18.84102679792506,
+            "warm": 14.208458240874524,
+            "cold": -29.49558267598179,
+            "summer_winter_ratio": 9.100511522938806
+          },
+          "checks": {
+            "p": true,
+            "warm": true,
+            "cold": true
+          },
+          "pass": true
+        },
+        {
+          "id": "C2-M",
+          "name": "C2 中部河川平野",
+          "criteria": {
+            "p": [
+              450,
+              1400
+            ],
+            "warm": [
+              12,
+              30
+            ],
+            "cold": [
+              -20,
+              10
+            ]
+          },
+          "P_seasons_mm": [
+            85.08673038277463,
+            184.67906730554137,
+            166.09714894968226,
+            112.3471981561824
+          ],
+          "T_seasons_C": [
+            -6.555482930092556,
+            18.494169618754547,
+            4.261141742912445,
+            -18.482255900297666
+          ],
+          "values": {
+            "p": 548.2101447941807,
+            "p_min": 85.08673038277463,
+            "warm": 18.494169618754547,
+            "cold": -18.482255900297666,
+            "summer_winter_ratio": 1.6438244151741543
+          },
+          "checks": {
+            "p": true,
+            "warm": true,
+            "cold": true
+          },
+          "pass": true
+        },
+        {
+          "id": "C2-S",
+          "name": "C2 南部温暖半島候補",
+          "criteria": {
+            "p": [
+              300,
+              1400
+            ],
+            "warm": [
+              20,
+              38
+            ],
+            "cold": [
+              -5,
+              18
+            ]
+          },
+          "P_seasons_mm": [
+            141.3435023327321,
+            192.40177730561143,
+            177.4889394731918,
+            189.11751697342
+          ],
+          "T_seasons_C": [
+            9.087530538769066,
+            23.597285218032834,
+            15.812745265430214,
+            1.4613708163626893
+          ],
+          "values": {
+            "p": 700.3517360849553,
+            "p_min": 141.3435023327321,
+            "warm": 23.597285218032834,
+            "cold": 1.4613708163626893,
+            "summer_winter_ratio": 1.0173662407626314
+          },
+          "checks": {
+            "p": true,
+            "warm": true,
+            "cold": true
+          },
+          "pass": true
+        },
+        {
+          "id": "C3-T",
+          "name": "C3 中央熱帯森林",
+          "criteria": {
+            "p": [
+              1200,
+              4000
+            ],
+            "p_min": [
+              120,
+              1500
+            ],
+            "cold": [
+              18,
+              40
+            ]
+          },
+          "P_seasons_mm": [
+            316.4151172738533,
+            320.24965559664975,
+            443.463725720263,
+            223.17659373093332
+          ],
+          "T_seasons_C": [
+            26.94679543602606,
+            28.53341428808533,
+            28.54199252614039,
+            23.040112051826675
+          ],
+          "values": {
+            "p": 1303.3050923216995,
+            "p_min": 223.17659373093332,
+            "warm": 28.54199252614039,
+            "cold": 23.040112051826675,
+            "summer_winter_ratio": 1.4349607646702855
+          },
+          "checks": {
+            "p": true,
+            "p_min": true,
+            "cold": true
+          },
+          "pass": true
+        },
+        {
+          "id": "C3-D",
+          "name": "C3 北部乾燥域",
+          "criteria": {
+            "p": [
+              0,
+              350
+            ],
+            "warm": [
+              20,
+              45
+            ]
+          },
+          "P_seasons_mm": [
+            44.13932357157981,
+            143.23037402754466,
+            95.99994423659746,
+            24.20308436745192
+          ],
+          "T_seasons_C": [
+            19.07371866113583,
+            29.73063730343458,
+            24.482784744766406,
+            11.103718892334538
+          ],
+          "values": {
+            "p": 307.57272620317383,
+            "p_min": 24.20308436745192,
+            "warm": 29.73063730343458,
+            "cold": 11.103718892334538,
+            "summer_winter_ratio": 5.917856247287206
+          },
+          "checks": {
+            "p": true,
+            "warm": true
+          },
+          "pass": true
+        },
+        {
+          "id": "C3-S",
+          "name": "C3 南方草原",
+          "criteria": {
+            "p": [
+              300,
+              1200
+            ],
+            "warm": [
+              18,
+              38
+            ]
+          },
+          "P_seasons_mm": [
+            44.70127303733203,
+            90.77998310642043,
+            33.46013147864341,
+            138.043005360771
+          ],
+          "T_seasons_C": [
+            20.514491734681386,
+            8.210973559100081,
+            15.54045444943954,
+            25.341608399337744
+          ],
+          "values": {
+            "p": 306.98439298316686,
+            "p_min": 33.46013147864341,
+            "warm": 25.341608399337744,
+            "cold": 8.210973559100081,
+            "summer_winter_ratio": 0.6576210280931645
+          },
+          "checks": {
+            "p": true,
+            "warm": true
+          },
+          "pass": true
+        },
+        {
+          "id": "C4-P",
+          "name": "C4 中央大平原",
+          "criteria": {
+            "p": [
+              300,
+              1200
+            ],
+            "warm": [
+              15,
+              35
+            ],
+            "cold": [
+              -30,
+              8
+            ]
+          },
+          "P_seasons_mm": [
+            116.96944715637022,
+            264.9229278802969,
+            231.25040412039112,
+            66.73840832659437
+          ],
+          "T_seasons_C": [
+            2.1730253147897143,
+            23.941911668619547,
+            11.97472516487006,
+            -9.557655271785736
+          ],
+          "values": {
+            "p": 679.8811874836526,
+            "p_min": 66.73840832659437,
+            "warm": 23.941911668619547,
+            "cold": -9.557655271785736,
+            "summer_winter_ratio": 3.9695721627620637
+          },
+          "checks": {
+            "p": true,
+            "warm": true,
+            "cold": true
+          },
+          "pass": true
+        },
+        {
+          "id": "C4-W",
+          "name": "C4 西側高山",
+          "criteria": {
+            "cold": [
+              -50,
+              0
+            ],
+            "warm": [
+              -10,
+              24
+            ]
+          },
+          "P_seasons_mm": [
+            302.40468733896205,
+            237.97853822309176,
+            485.6025465825873,
+            460.5670423404158
+          ],
+          "T_seasons_C": [
+            -17.134246828620515,
+            3.320041995316716,
+            -7.749667247479841,
+            -27.28521910642941
+          ],
+          "values": {
+            "p": 1486.5528144850568,
+            "p_min": 237.97853822309176,
+            "warm": 3.320041995316716,
+            "cold": -27.28521910642941,
+            "summer_winter_ratio": 0.5167077023440081
+          },
+          "checks": {
+            "cold": true,
+            "warm": true
+          },
+          "pass": true
+        },
+        {
+          "id": "C5-T",
+          "name": "C5 熱帯大流域森林",
+          "criteria": {
+            "p": [
+              1200,
+              4000
+            ],
+            "p_min": [
+              120,
+              1500
+            ],
+            "cold": [
+              18,
+              40
+            ]
+          },
+          "P_seasons_mm": [
+            343.23835659158027,
+            150.3841416302203,
+            178.59630201666843,
+            838.2529450893744
+          ],
+          "T_seasons_C": [
+            28.177784351961748,
+            20.070027363953297,
+            25.40189449863207,
+            29.62970897312767
+          ],
+          "values": {
+            "p": 1510.4717453278433,
+            "p_min": 150.3841416302203,
+            "warm": 29.62970897312767,
+            "cold": 20.070027363953297,
+            "summer_winter_ratio": 0.17940186492775922
+          },
+          "checks": {
+            "p": true,
+            "p_min": true,
+            "cold": true
+          },
+          "pass": true
+        },
+        {
+          "id": "C5-S",
+          "name": "C5 南部草原",
+          "criteria": {
+            "p": [
+              250,
+              1000
+            ],
+            "warm": [
+              12,
+              30
+            ]
+          },
+          "P_seasons_mm": [
+            75.56047390780144,
+            78.73035366189741,
+            62.47533726448496,
+            207.4509688432061
+          ],
+          "T_seasons_C": [
+            15.22540073597553,
+            0.26512966934998655,
+            8.377989081894993,
+            23.24532107470501
+          ],
+          "values": {
+            "p": 424.21713367738994,
+            "p_min": 62.47533726448496,
+            "warm": 23.24532107470501,
+            "cold": 0.26512966934998655,
+            "summer_winter_ratio": 0.379513068080211
+          },
+          "checks": {
+            "p": true,
+            "warm": true
+          },
+          "pass": true
+        },
+        {
+          "id": "C6-D",
+          "name": "C6 内陸乾燥盆地",
+          "criteria": {
+            "p": [
+              0,
+              350
+            ],
+            "warm": [
+              18,
+              40
+            ]
+          },
+          "P_seasons_mm": [
+            28.683950036230527,
+            32.868619001569044,
+            19.83511232742561,
+            122.44312429184781
+          ],
+          "T_seasons_C": [
+            21.185928611904995,
+            5.777626777621482,
+            14.827754351120559,
+            27.672970691094903
+          ],
+          "values": {
+            "p": 203.830805657073,
+            "p_min": 19.83511232742561,
+            "warm": 27.672970691094903,
+            "cold": 5.777626777621482,
+            "summer_winter_ratio": 0.26843989151424663
+          },
+          "checks": {
+            "p": true,
+            "warm": true
+          },
+          "pass": true
+        },
+        {
+          "id": "C6-E",
+          "name": "C6 東岸生活圏候補",
+          "criteria": {
+            "p": [
+              500,
+              1800
+            ],
+            "warm": [
+              18,
+              38
+            ]
+          },
+          "P_seasons_mm": [
+            191.32574583243093,
+            14.976261090768231,
+            26.391402881788377,
+            487.8130517352051
+          ],
+          "T_seasons_C": [
+            23.472670911202034,
+            10.828289357279155,
+            18.30175866185683,
+            28.657656710072793
+          ],
+          "values": {
+            "p": 720.5064615401926,
+            "p_min": 14.976261090768231,
+            "warm": 28.657656710072793,
+            "cold": 10.828289357279155,
+            "summer_winter_ratio": 0.03070082081136618
+          },
+          "checks": {
+            "p": true,
+            "warm": true
+          },
+          "pass": true
+        },
+        {
+          "id": "C7-I",
+          "name": "C7 氷床内陸候補",
+          "criteria": {
+            "warm": [
+              -60,
+              0
+            ],
+            "p": [
+              10,
+              400
+            ]
+          },
+          "P_seasons_mm": [
+            8.87430130405774,
+            1.911159190831031,
+            1.3672709556492937,
+            21.923386835885015
+          ],
+          "T_seasons_C": [
+            -28.13786847334524,
+            -44.9608921724094,
+            -40.863113419854,
+            -2.694913534150531
+          ],
+          "values": {
+            "p": 34.07611828642308,
+            "p_min": 1.3672709556492937,
+            "warm": -2.694913534150531,
+            "cold": -44.9608921724094,
+            "summer_winter_ratio": 0.08717445005818054
+          },
+          "checks": {
+            "warm": true,
+            "p": true
+          },
+          "pass": true
+        },
+        {
+          "id": "C7-C",
+          "name": "C7 沿岸露岩候補",
+          "criteria": {
+            "warm": [
+              -10,
+              12
+            ],
+            "p": [
+              20,
+              800
+            ]
+          },
+          "P_seasons_mm": [
+            151.1354487620012,
+            32.666659292004546,
+            107.41989569069014,
+            182.28407933456901
+          ],
+          "T_seasons_C": [
+            -5.289514511763151,
+            -20.47893464762775,
+            -13.998859208118612,
+            5.716479128702228
+          ],
+          "values": {
+            "p": 473.5060830792649,
+            "p_min": 32.666659292004546,
+            "warm": 5.716479128702228,
+            "cold": -20.47893464762775,
+            "summer_winter_ratio": 0.17920741850442845
+          },
+          "checks": {
+            "warm": true,
+            "p": true
+          },
+          "pass": true
+        }
+      ],
+      "new5": [
+        {
+          "reference": "OMN",
+          "cells": 2954,
+          "mean_P_mm_model_year": 1464.9480566489399,
+          "mean_P_season": [
+            168.66458368229806,
+            727.423591791823,
+            451.86401504314904,
+            116.99586613166936
+          ],
+          "land_T_coarse_season": [
+            22.879935716874343,
+            29.12582001912768,
+            26.22002748164792,
+            17.681824827667683
+          ],
+          "lowland_cells": 2637,
+          "lowland_P_mm_model_year": 1367.332438938611,
+          "upland_P_mm_model_year": 2276.97450428975,
+          "model_runoff_land_mm_mean": 715.8330336217794,
+          "delta_from_L_mm": 0.0
+        },
+        {
+          "reference": "ARE",
+          "cells": 780,
+          "mean_P_mm_model_year": 1268.2436382410585,
+          "mean_P_season": [
+            257.86485192180595,
+            470.0807200746663,
+            377.9365987587467,
+            162.36146748583752
+          ],
+          "land_T_coarse_season": [
+            20.85252605521199,
+            28.335975070014026,
+            24.68972826626449,
+            15.121311505793225
+          ],
+          "lowland_cells": 700,
+          "lowland_P_mm_model_year": 1160.0515105994052,
+          "upland_P_mm_model_year": 2214.9247551055237,
+          "model_runoff_land_mm_mean": 501.51024228284456,
+          "delta_from_L_mm": 0.0
+        },
+        {
+          "reference": "KWT",
+          "cells": 137,
+          "mean_P_mm_model_year": 156.07822895989707,
+          "mean_P_season": [
+            13.103207676955835,
+            62.284708787666396,
+            12.556208726729247,
+            68.13410376854554
+          ],
+          "land_T_coarse_season": [
+            17.586945548680593,
+            27.16215501843377,
+            22.273519618218074,
+            11.02324501506603
+          ],
+          "lowland_cells": 137,
+          "lowland_P_mm_model_year": 156.07822895989707,
+          "upland_P_mm_model_year": null,
+          "model_runoff_land_mm_mean": 1.6432670607879316,
+          "delta_from_L_mm": 0.0
+        },
+        {
+          "reference": "QAT",
+          "cells": 125,
+          "mean_P_mm_model_year": 333.7790551266298,
+          "mean_P_season": [
+            58.01098648693421,
+            146.73262623731728,
+            94.86193360522017,
+            34.17350879715792
+          ],
+          "land_T_coarse_season": [
+            20.537495356371533,
+            28.050993750630305,
+            24.33588980108843,
+            14.97322669945283
+          ],
+          "lowland_cells": 125,
+          "lowland_P_mm_model_year": 333.7790551266298,
+          "upland_P_mm_model_year": null,
+          "model_runoff_land_mm_mean": 3.2672427914634885,
+          "delta_from_L_mm": 0.0
+        },
+        {
+          "reference": "PSX",
+          "cells": 47,
+          "mean_P_mm_model_year": 429.62739284843144,
+          "mean_P_season": [
+            97.01084652923129,
+            149.3085386202757,
+            105.43683904078867,
+            77.87116865813593
+          ],
+          "land_T_coarse_season": [
+            15.681759145008249,
+            25.998949056460745,
+            20.648348467705596,
+            9.556181785057392
+          ],
+          "lowland_cells": 47,
+          "lowland_P_mm_model_year": 429.62739284843144,
+          "upland_P_mm_model_year": null,
+          "model_runoff_land_mm_mean": 9.040276178925392,
+          "delta_from_L_mm": 0.0
+        }
+      ],
+      "global_model_year_precip_mean_land": 1028.8612836802904
+    },
+    {
+      "case": "baseline-replay",
+      "controls": {
+        "diffusion": 0.035,
+        "monsoon_scale": 1.0,
+        "oro_scale": 1.0,
+        "ocean_evap_scale": 1.0
+      },
+      "full_output_SHA256": "65c3a8161786f4124c096fc69e79d13f12c000797ebac9f07fc1fcc69f80bb0c",
+      "old17_pass": 17,
+      "old17_failed": [],
+      "five_contrasts_pass": 5,
+      "old17": [
+        {
+          "id": "C1-S",
+          "name": "C1 南部季節雨平野",
+          "criteria": {
+            "p": [
+              700,
+              2400
+            ],
+            "warm": [
+              20,
+              40
+            ],
+            "summer_winter_ratio": [
+              2,
+              1000
+            ]
+          },
+          "P_seasons_mm": [
+            0.5290036932594636,
+            490.1514758271891,
+            208.04827932951986,
+            14.375162802856588
+          ],
+          "T_seasons_C": [
+            21.62842216713941,
+            30.216788865599565,
+            26.11620193946987,
+            14.7624563860697
+          ],
+          "values": {
+            "p": 713.103921652825,
+            "p_min": 0.5290036932594636,
+            "warm": 30.216788865599565,
+            "cold": 14.7624563860697,
+            "summer_winter_ratio": 34.09710780665299
+          },
+          "checks": {
+            "p": true,
+            "warm": true,
+            "summer_winter_ratio": true
+          },
+          "pass": true
+        },
+        {
+          "id": "C1-P",
+          "name": "C1 北側高原・雨陰",
+          "criteria": {
+            "p": [
+              0,
+              600
+            ],
+            "cold": [
+              -65,
+              0
+            ]
+          },
+          "P_seasons_mm": [
+            8.938659169709991,
+            45.82045678107811,
+            15.665655653868278,
+            13.91667246778533
+          ],
+          "T_seasons_C": [
+            -16.067034409480314,
+            3.6428087066417323,
+            -6.892130070834411,
+            -27.758799904107132
+          ],
+          "values": {
+            "p": 84.3414440724417,
+            "p_min": 8.938659169709991,
+            "warm": 3.6428087066417323,
+            "cold": -27.758799904107132,
+            "summer_winter_ratio": 3.292486539950155
+          },
+          "checks": {
+            "p": true,
+            "cold": true
+          },
+          "pass": true
+        },
+        {
+          "id": "C1-I",
+          "name": "C1 東方温帯群島",
+          "criteria": {
+            "p": [
+              600,
+              2400
+            ],
+            "warm": [
+              15,
+              32
+            ],
+            "cold": [
+              -10,
+              15
+            ]
+          },
+          "P_seasons_mm": [
+            86.56812361052916,
+            491.994355546192,
+            321.75891222675256,
+            84.49564420278654
+          ],
+          "T_seasons_C": [
+            12.946155783246697,
+            24.680328352995478,
+            18.511983970406785,
+            6.445259180293772
+          ],
+          "values": {
+            "p": 984.8170355862603,
+            "p_min": 84.49564420278654,
+            "warm": 24.680328352995478,
+            "cold": 6.445259180293772,
+            "summer_winter_ratio": 5.822718557721426
+          },
+          "checks": {
+            "p": true,
+            "warm": true,
+            "cold": true
+          },
+          "pass": true
+        },
+        {
+          "id": "C1-N",
+          "name": "C1 北方森林",
+          "criteria": {
+            "p": [
+              200,
+              1200
+            ],
+            "warm": [
+              10,
+              25
+            ],
+            "cold": [
+              -55,
+              0
+            ]
+          },
+          "P_seasons_mm": [
+            44.039682888705805,
+            171.46298147851584,
+            103.9503220994192,
+            18.84102679792506
+          ],
+          "T_seasons_C": [
+            -16.816693531025017,
+            14.208458240874524,
+            -4.081528826340445,
+            -29.49558267598179
+          ],
+          "values": {
+            "p": 338.29401326456593,
+            "p_min": 18.84102679792506,
+            "warm": 14.208458240874524,
+            "cold": -29.49558267598179,
+            "summer_winter_ratio": 9.100511522938806
+          },
+          "checks": {
+            "p": true,
+            "warm": true,
+            "cold": true
+          },
+          "pass": true
+        },
+        {
+          "id": "C2-M",
+          "name": "C2 中部河川平野",
+          "criteria": {
+            "p": [
+              450,
+              1400
+            ],
+            "warm": [
+              12,
+              30
+            ],
+            "cold": [
+              -20,
+              10
+            ]
+          },
+          "P_seasons_mm": [
+            85.08673038277463,
+            184.67906730554137,
+            166.09714894968226,
+            112.3471981561824
+          ],
+          "T_seasons_C": [
+            -6.555482930092556,
+            18.494169618754547,
+            4.261141742912445,
+            -18.482255900297666
+          ],
+          "values": {
+            "p": 548.2101447941807,
+            "p_min": 85.08673038277463,
+            "warm": 18.494169618754547,
+            "cold": -18.482255900297666,
+            "summer_winter_ratio": 1.6438244151741543
+          },
+          "checks": {
+            "p": true,
+            "warm": true,
+            "cold": true
+          },
+          "pass": true
+        },
+        {
+          "id": "C2-S",
+          "name": "C2 南部温暖半島候補",
+          "criteria": {
+            "p": [
+              300,
+              1400
+            ],
+            "warm": [
+              20,
+              38
+            ],
+            "cold": [
+              -5,
+              18
+            ]
+          },
+          "P_seasons_mm": [
+            141.3435023327321,
+            192.40177730561143,
+            177.4889394731918,
+            189.11751697342
+          ],
+          "T_seasons_C": [
+            9.087530538769066,
+            23.597285218032834,
+            15.812745265430214,
+            1.4613708163626893
+          ],
+          "values": {
+            "p": 700.3517360849553,
+            "p_min": 141.3435023327321,
+            "warm": 23.597285218032834,
+            "cold": 1.4613708163626893,
+            "summer_winter_ratio": 1.0173662407626314
+          },
+          "checks": {
+            "p": true,
+            "warm": true,
+            "cold": true
+          },
+          "pass": true
+        },
+        {
+          "id": "C3-T",
+          "name": "C3 中央熱帯森林",
+          "criteria": {
+            "p": [
+              1200,
+              4000
+            ],
+            "p_min": [
+              120,
+              1500
+            ],
+            "cold": [
+              18,
+              40
+            ]
+          },
+          "P_seasons_mm": [
+            316.4151172738533,
+            320.24965559664975,
+            443.463725720263,
+            223.17659373093332
+          ],
+          "T_seasons_C": [
+            26.94679543602606,
+            28.53341428808533,
+            28.54199252614039,
+            23.040112051826675
+          ],
+          "values": {
+            "p": 1303.3050923216995,
+            "p_min": 223.17659373093332,
+            "warm": 28.54199252614039,
+            "cold": 23.040112051826675,
+            "summer_winter_ratio": 1.4349607646702855
+          },
+          "checks": {
+            "p": true,
+            "p_min": true,
+            "cold": true
+          },
+          "pass": true
+        },
+        {
+          "id": "C3-D",
+          "name": "C3 北部乾燥域",
+          "criteria": {
+            "p": [
+              0,
+              350
+            ],
+            "warm": [
+              20,
+              45
+            ]
+          },
+          "P_seasons_mm": [
+            44.13932357157981,
+            143.23037402754466,
+            95.99994423659746,
+            24.20308436745192
+          ],
+          "T_seasons_C": [
+            19.07371866113583,
+            29.73063730343458,
+            24.482784744766406,
+            11.103718892334538
+          ],
+          "values": {
+            "p": 307.57272620317383,
+            "p_min": 24.20308436745192,
+            "warm": 29.73063730343458,
+            "cold": 11.103718892334538,
+            "summer_winter_ratio": 5.917856247287206
+          },
+          "checks": {
+            "p": true,
+            "warm": true
+          },
+          "pass": true
+        },
+        {
+          "id": "C3-S",
+          "name": "C3 南方草原",
+          "criteria": {
+            "p": [
+              300,
+              1200
+            ],
+            "warm": [
+              18,
+              38
+            ]
+          },
+          "P_seasons_mm": [
+            44.70127303733203,
+            90.77998310642043,
+            33.46013147864341,
+            138.043005360771
+          ],
+          "T_seasons_C": [
+            20.514491734681386,
+            8.210973559100081,
+            15.54045444943954,
+            25.341608399337744
+          ],
+          "values": {
+            "p": 306.98439298316686,
+            "p_min": 33.46013147864341,
+            "warm": 25.341608399337744,
+            "cold": 8.210973559100081,
+            "summer_winter_ratio": 0.6576210280931645
+          },
+          "checks": {
+            "p": true,
+            "warm": true
+          },
+          "pass": true
+        },
+        {
+          "id": "C4-P",
+          "name": "C4 中央大平原",
+          "criteria": {
+            "p": [
+              300,
+              1200
+            ],
+            "warm": [
+              15,
+              35
+            ],
+            "cold": [
+              -30,
+              8
+            ]
+          },
+          "P_seasons_mm": [
+            116.96944715637022,
+            264.9229278802969,
+            231.25040412039112,
+            66.73840832659437
+          ],
+          "T_seasons_C": [
+            2.1730253147897143,
+            23.941911668619547,
+            11.97472516487006,
+            -9.557655271785736
+          ],
+          "values": {
+            "p": 679.8811874836526,
+            "p_min": 66.73840832659437,
+            "warm": 23.941911668619547,
+            "cold": -9.557655271785736,
+            "summer_winter_ratio": 3.9695721627620637
+          },
+          "checks": {
+            "p": true,
+            "warm": true,
+            "cold": true
+          },
+          "pass": true
+        },
+        {
+          "id": "C4-W",
+          "name": "C4 西側高山",
+          "criteria": {
+            "cold": [
+              -50,
+              0
+            ],
+            "warm": [
+              -10,
+              24
+            ]
+          },
+          "P_seasons_mm": [
+            302.40468733896205,
+            237.97853822309176,
+            485.6025465825873,
+            460.5670423404158
+          ],
+          "T_seasons_C": [
+            -17.134246828620515,
+            3.320041995316716,
+            -7.749667247479841,
+            -27.28521910642941
+          ],
+          "values": {
+            "p": 1486.5528144850568,
+            "p_min": 237.97853822309176,
+            "warm": 3.320041995316716,
+            "cold": -27.28521910642941,
+            "summer_winter_ratio": 0.5167077023440081
+          },
+          "checks": {
+            "cold": true,
+            "warm": true
+          },
+          "pass": true
+        },
+        {
+          "id": "C5-T",
+          "name": "C5 熱帯大流域森林",
+          "criteria": {
+            "p": [
+              1200,
+              4000
+            ],
+            "p_min": [
+              120,
+              1500
+            ],
+            "cold": [
+              18,
+              40
+            ]
+          },
+          "P_seasons_mm": [
+            343.23835659158027,
+            150.3841416302203,
+            178.59630201666843,
+            838.2529450893744
+          ],
+          "T_seasons_C": [
+            28.177784351961748,
+            20.070027363953297,
+            25.40189449863207,
+            29.62970897312767
+          ],
+          "values": {
+            "p": 1510.4717453278433,
+            "p_min": 150.3841416302203,
+            "warm": 29.62970897312767,
+            "cold": 20.070027363953297,
+            "summer_winter_ratio": 0.17940186492775922
+          },
+          "checks": {
+            "p": true,
+            "p_min": true,
+            "cold": true
+          },
+          "pass": true
+        },
+        {
+          "id": "C5-S",
+          "name": "C5 南部草原",
+          "criteria": {
+            "p": [
+              250,
+              1000
+            ],
+            "warm": [
+              12,
+              30
+            ]
+          },
+          "P_seasons_mm": [
+            75.56047390780144,
+            78.73035366189741,
+            62.47533726448496,
+            207.4509688432061
+          ],
+          "T_seasons_C": [
+            15.22540073597553,
+            0.26512966934998655,
+            8.377989081894993,
+            23.24532107470501
+          ],
+          "values": {
+            "p": 424.21713367738994,
+            "p_min": 62.47533726448496,
+            "warm": 23.24532107470501,
+            "cold": 0.26512966934998655,
+            "summer_winter_ratio": 0.379513068080211
+          },
+          "checks": {
+            "p": true,
+            "warm": true
+          },
+          "pass": true
+        },
+        {
+          "id": "C6-D",
+          "name": "C6 内陸乾燥盆地",
+          "criteria": {
+            "p": [
+              0,
+              350
+            ],
+            "warm": [
+              18,
+              40
+            ]
+          },
+          "P_seasons_mm": [
+            28.683950036230527,
+            32.868619001569044,
+            19.83511232742561,
+            122.44312429184781
+          ],
+          "T_seasons_C": [
+            21.185928611904995,
+            5.777626777621482,
+            14.827754351120559,
+            27.672970691094903
+          ],
+          "values": {
+            "p": 203.830805657073,
+            "p_min": 19.83511232742561,
+            "warm": 27.672970691094903,
+            "cold": 5.777626777621482,
+            "summer_winter_ratio": 0.26843989151424663
+          },
+          "checks": {
+            "p": true,
+            "warm": true
+          },
+          "pass": true
+        },
+        {
+          "id": "C6-E",
+          "name": "C6 東岸生活圏候補",
+          "criteria": {
+            "p": [
+              500,
+              1800
+            ],
+            "warm": [
+              18,
+              38
+            ]
+          },
+          "P_seasons_mm": [
+            191.32574583243093,
+            14.976261090768231,
+            26.391402881788377,
+            487.8130517352051
+          ],
+          "T_seasons_C": [
+            23.472670911202034,
+            10.828289357279155,
+            18.30175866185683,
+            28.657656710072793
+          ],
+          "values": {
+            "p": 720.5064615401926,
+            "p_min": 14.976261090768231,
+            "warm": 28.657656710072793,
+            "cold": 10.828289357279155,
+            "summer_winter_ratio": 0.03070082081136618
+          },
+          "checks": {
+            "p": true,
+            "warm": true
+          },
+          "pass": true
+        },
+        {
+          "id": "C7-I",
+          "name": "C7 氷床内陸候補",
+          "criteria": {
+            "warm": [
+              -60,
+              0
+            ],
+            "p": [
+              10,
+              400
+            ]
+          },
+          "P_seasons_mm": [
+            8.87430130405774,
+            1.911159190831031,
+            1.3672709556492937,
+            21.923386835885015
+          ],
+          "T_seasons_C": [
+            -28.13786847334524,
+            -44.9608921724094,
+            -40.863113419854,
+            -2.694913534150531
+          ],
+          "values": {
+            "p": 34.07611828642308,
+            "p_min": 1.3672709556492937,
+            "warm": -2.694913534150531,
+            "cold": -44.9608921724094,
+            "summer_winter_ratio": 0.08717445005818054
+          },
+          "checks": {
+            "warm": true,
+            "p": true
+          },
+          "pass": true
+        },
+        {
+          "id": "C7-C",
+          "name": "C7 沿岸露岩候補",
+          "criteria": {
+            "warm": [
+              -10,
+              12
+            ],
+            "p": [
+              20,
+              800
+            ]
+          },
+          "P_seasons_mm": [
+            151.1354487620012,
+            32.666659292004546,
+            107.41989569069014,
+            182.28407933456901
+          ],
+          "T_seasons_C": [
+            -5.289514511763151,
+            -20.47893464762775,
+            -13.998859208118612,
+            5.716479128702228
+          ],
+          "values": {
+            "p": 473.5060830792649,
+            "p_min": 32.666659292004546,
+            "warm": 5.716479128702228,
+            "cold": -20.47893464762775,
+            "summer_winter_ratio": 0.17920741850442845
+          },
+          "checks": {
+            "warm": true,
+            "p": true
+          },
+          "pass": true
+        }
+      ],
+      "new5": [
+        {
+          "reference": "OMN",
+          "cells": 2954,
+          "mean_P_mm_model_year": 1464.9480566489399,
+          "mean_P_season": [
+            168.66458368229806,
+            727.423591791823,
+            451.86401504314904,
+            116.99586613166936
+          ],
+          "land_T_coarse_season": [
+            22.879935716874343,
+            29.12582001912768,
+            26.22002748164792,
+            17.681824827667683
+          ],
+          "lowland_cells": 2637,
+          "lowland_P_mm_model_year": 1367.332438938611,
+          "upland_P_mm_model_year": 2276.97450428975,
+          "model_runoff_land_mm_mean": 715.8330336217794,
+          "delta_from_L_mm": 0.0
+        },
+        {
+          "reference": "ARE",
+          "cells": 780,
+          "mean_P_mm_model_year": 1268.2436382410585,
+          "mean_P_season": [
+            257.86485192180595,
+            470.0807200746663,
+            377.9365987587467,
+            162.36146748583752
+          ],
+          "land_T_coarse_season": [
+            20.85252605521199,
+            28.335975070014026,
+            24.68972826626449,
+            15.121311505793225
+          ],
+          "lowland_cells": 700,
+          "lowland_P_mm_model_year": 1160.0515105994052,
+          "upland_P_mm_model_year": 2214.9247551055237,
+          "model_runoff_land_mm_mean": 501.51024228284456,
+          "delta_from_L_mm": 0.0
+        },
+        {
+          "reference": "KWT",
+          "cells": 137,
+          "mean_P_mm_model_year": 156.07822895989707,
+          "mean_P_season": [
+            13.103207676955835,
+            62.284708787666396,
+            12.556208726729247,
+            68.13410376854554
+          ],
+          "land_T_coarse_season": [
+            17.586945548680593,
+            27.16215501843377,
+            22.273519618218074,
+            11.02324501506603
+          ],
+          "lowland_cells": 137,
+          "lowland_P_mm_model_year": 156.07822895989707,
+          "upland_P_mm_model_year": null,
+          "model_runoff_land_mm_mean": 1.6432670607879316,
+          "delta_from_L_mm": 0.0
+        },
+        {
+          "reference": "QAT",
+          "cells": 125,
+          "mean_P_mm_model_year": 333.7790551266298,
+          "mean_P_season": [
+            58.01098648693421,
+            146.73262623731728,
+            94.86193360522017,
+            34.17350879715792
+          ],
+          "land_T_coarse_season": [
+            20.537495356371533,
+            28.050993750630305,
+            24.33588980108843,
+            14.97322669945283
+          ],
+          "lowland_cells": 125,
+          "lowland_P_mm_model_year": 333.7790551266298,
+          "upland_P_mm_model_year": null,
+          "model_runoff_land_mm_mean": 3.2672427914634885,
+          "delta_from_L_mm": 0.0
+        },
+        {
+          "reference": "PSX",
+          "cells": 47,
+          "mean_P_mm_model_year": 429.62739284843144,
+          "mean_P_season": [
+            97.01084652923129,
+            149.3085386202757,
+            105.43683904078867,
+            77.87116865813593
+          ],
+          "land_T_coarse_season": [
+            15.681759145008249,
+            25.998949056460745,
+            20.648348467705596,
+            9.556181785057392
+          ],
+          "lowland_cells": 47,
+          "lowland_P_mm_model_year": 429.62739284843144,
+          "upland_P_mm_model_year": null,
+          "model_runoff_land_mm_mean": 9.040276178925392,
+          "delta_from_L_mm": 0.0
+        }
+      ],
+      "global_model_year_precip_mean_land": 1028.8612836802904
+    },
+    {
+      "case": "diffusion-zero",
+      "controls": {
+        "diffusion": 0.0,
+        "monsoon_scale": 1.0,
+        "oro_scale": 1.0,
+        "ocean_evap_scale": 1.0
+      },
+      "full_output_SHA256": "0ccdfef9eef34f8f22c674b6bd79866eaf0c757b6f9a3fa7f91b670daf9e1b45",
+      "old17_pass": 16,
+      "old17_failed": [
+        "C3-S"
+      ],
+      "five_contrasts_pass": 5,
+      "old17": [
+        {
+          "id": "C1-S",
+          "name": "C1 南部季節雨平野",
+          "criteria": {
+            "p": [
+              700,
+              2400
+            ],
+            "warm": [
+              20,
+              40
+            ],
+            "summer_winter_ratio": [
+              2,
+              1000
+            ]
+          },
+          "P_seasons_mm": [
+            0.5263861013010892,
+            492.44281049752703,
+            197.52445244770544,
+            13.084014196615616
+          ],
+          "T_seasons_C": [
+            21.62842216713941,
+            30.216788865599565,
+            26.11620193946987,
+            14.7624563860697
+          ],
+          "values": {
+            "p": 703.5776632431492,
+            "p_min": 0.5263861013010892,
+            "warm": 30.216788865599565,
+            "cold": 14.7624563860697,
+            "summer_winter_ratio": 37.6369822821581
+          },
+          "checks": {
+            "p": true,
+            "warm": true,
+            "summer_winter_ratio": true
+          },
+          "pass": true
+        },
+        {
+          "id": "C1-P",
+          "name": "C1 北側高原・雨陰",
+          "criteria": {
+            "p": [
+              0,
+              600
+            ],
+            "cold": [
+              -65,
+              0
+            ]
+          },
+          "P_seasons_mm": [
+            8.863854083732186,
+            45.618564071302565,
+            13.592954922015961,
+            14.799875680837836
+          ],
+          "T_seasons_C": [
+            -16.067034409480314,
+            3.6428087066417323,
+            -6.892130070834411,
+            -27.758799904107132
+          ],
+          "values": {
+            "p": 82.87524875788854,
+            "p_min": 8.863854083732186,
+            "warm": 3.6428087066417323,
+            "cold": -27.758799904107132,
+            "summer_winter_ratio": 3.082361301883588
+          },
+          "checks": {
+            "p": true,
+            "cold": true
+          },
+          "pass": true
+        },
+        {
+          "id": "C1-I",
+          "name": "C1 東方温帯群島",
+          "criteria": {
+            "p": [
+              600,
+              2400
+            ],
+            "warm": [
+              15,
+              32
+            ],
+            "cold": [
+              -10,
+              15
+            ]
+          },
+          "P_seasons_mm": [
+            87.77558115993682,
+            493.92338162636867,
+            325.72955152066214,
+            84.14003120162454
+          ],
+          "T_seasons_C": [
+            12.946155783246697,
+            24.680328352995478,
+            18.511983970406785,
+            6.445259180293772
+          ],
+          "values": {
+            "p": 991.5685455085921,
+            "p_min": 84.14003120162454,
+            "warm": 24.680328352995478,
+            "cold": 6.445259180293772,
+            "summer_winter_ratio": 5.870254319763459
+          },
+          "checks": {
+            "p": true,
+            "warm": true,
+            "cold": true
+          },
+          "pass": true
+        },
+        {
+          "id": "C1-N",
+          "name": "C1 北方森林",
+          "criteria": {
+            "p": [
+              200,
+              1200
+            ],
+            "warm": [
+              10,
+              25
+            ],
+            "cold": [
+              -55,
+              0
+            ]
+          },
+          "P_seasons_mm": [
+            44.216686587481405,
+            171.2234039361343,
+            103.73429074325931,
+            18.584396362738694
+          ],
+          "T_seasons_C": [
+            -16.816693531025017,
+            14.208458240874524,
+            -4.081528826340445,
+            -29.49558267598179
+          ],
+          "values": {
+            "p": 337.7587776296137,
+            "p_min": 18.584396362738694,
+            "warm": 14.208458240874524,
+            "cold": -29.49558267598179,
+            "summer_winter_ratio": 9.213288427243914
+          },
+          "checks": {
+            "p": true,
+            "warm": true,
+            "cold": true
+          },
+          "pass": true
+        },
+        {
+          "id": "C2-M",
+          "name": "C2 中部河川平野",
+          "criteria": {
+            "p": [
+              450,
+              1400
+            ],
+            "warm": [
+              12,
+              30
+            ],
+            "cold": [
+              -20,
+              10
+            ]
+          },
+          "P_seasons_mm": [
+            83.98454083742564,
+            185.0573825418315,
+            167.01833683900122,
+            111.77885731534107
+          ],
+          "T_seasons_C": [
+            -6.555482930092556,
+            18.494169618754547,
+            4.261141742912445,
+            -18.482255900297666
+          ],
+          "values": {
+            "p": 547.8391175335994,
+            "p_min": 83.98454083742564,
+            "warm": 18.494169618754547,
+            "cold": -18.482255900297666,
+            "summer_winter_ratio": 1.6555669559205033
+          },
+          "checks": {
+            "p": true,
+            "warm": true,
+            "cold": true
+          },
+          "pass": true
+        },
+        {
+          "id": "C2-S",
+          "name": "C2 南部温暖半島候補",
+          "criteria": {
+            "p": [
+              300,
+              1400
+            ],
+            "warm": [
+              20,
+              38
+            ],
+            "cold": [
+              -5,
+              18
+            ]
+          },
+          "P_seasons_mm": [
+            145.89485369966897,
+            195.07265919645337,
+            182.39275953200186,
+            199.05987410754338
+          ],
+          "T_seasons_C": [
+            9.087530538769066,
+            23.597285218032834,
+            15.812745265430214,
+            1.4613708163626893
+          ],
+          "values": {
+            "p": 722.4201465356675,
+            "p_min": 145.89485369966897,
+            "warm": 23.597285218032834,
+            "cold": 1.4613708163626893,
+            "summer_winter_ratio": 0.9799697707588427
+          },
+          "checks": {
+            "p": true,
+            "warm": true,
+            "cold": true
+          },
+          "pass": true
+        },
+        {
+          "id": "C3-T",
+          "name": "C3 中央熱帯森林",
+          "criteria": {
+            "p": [
+              1200,
+              4000
+            ],
+            "p_min": [
+              120,
+              1500
+            ],
+            "cold": [
+              18,
+              40
+            ]
+          },
+          "P_seasons_mm": [
+            314.19945922460147,
+            320.34133345638696,
+            439.2673731345561,
+            221.77942535135583
+          ],
+          "T_seasons_C": [
+            26.94679543602606,
+            28.53341428808533,
+            28.54199252614039,
+            23.040112051826675
+          ],
+          "values": {
+            "p": 1295.5875911669004,
+            "p_min": 221.77942535135583,
+            "warm": 28.54199252614039,
+            "cold": 23.040112051826675,
+            "summer_winter_ratio": 1.4444141197898932
+          },
+          "checks": {
+            "p": true,
+            "p_min": true,
+            "cold": true
+          },
+          "pass": true
+        },
+        {
+          "id": "C3-D",
+          "name": "C3 北部乾燥域",
+          "criteria": {
+            "p": [
+              0,
+              350
+            ],
+            "warm": [
+              20,
+              45
+            ]
+          },
+          "P_seasons_mm": [
+            42.38008327025679,
+            139.27246986323416,
+            92.73350032686699,
+            23.678358831520157
+          ],
+          "T_seasons_C": [
+            19.07371866113583,
+            29.73063730343458,
+            24.482784744766406,
+            11.103718892334538
+          ],
+          "values": {
+            "p": 298.0644122918781,
+            "p_min": 23.678358831520157,
+            "warm": 29.73063730343458,
+            "cold": 11.103718892334538,
+            "summer_winter_ratio": 5.881846408959621
+          },
+          "checks": {
+            "p": true,
+            "warm": true
+          },
+          "pass": true
+        },
+        {
+          "id": "C3-S",
+          "name": "C3 南方草原",
+          "criteria": {
+            "p": [
+              300,
+              1200
+            ],
+            "warm": [
+              18,
+              38
+            ]
+          },
+          "P_seasons_mm": [
+            42.46441388672848,
+            89.26759163433704,
+            32.609523898135315,
+            134.01232600541428
+          ],
+          "T_seasons_C": [
+            20.514491734681386,
+            8.210973559100081,
+            15.54045444943954,
+            25.341608399337744
+          ],
+          "values": {
+            "p": 298.3538554246151,
+            "p_min": 32.609523898135315,
+            "warm": 25.341608399337744,
+            "cold": 8.210973559100081,
+            "summer_winter_ratio": 0.6661147843276036
+          },
+          "checks": {
+            "p": false,
+            "warm": true
+          },
+          "pass": false
+        },
+        {
+          "id": "C4-P",
+          "name": "C4 中央大平原",
+          "criteria": {
+            "p": [
+              300,
+              1200
+            ],
+            "warm": [
+              15,
+              35
+            ],
+            "cold": [
+              -30,
+              8
+            ]
+          },
+          "P_seasons_mm": [
+            111.48587203622866,
+            265.4831837136458,
+            223.6894609077917,
+            62.96725692415871
+          ],
+          "T_seasons_C": [
+            2.1730253147897143,
+            23.941911668619547,
+            11.97472516487006,
+            -9.557655271785736
+          ],
+          "values": {
+            "p": 663.6257735818249,
+            "p_min": 62.96725692415871,
+            "warm": 23.941911668619547,
+            "cold": -9.557655271785736,
+            "summer_winter_ratio": 4.2162100857181795
+          },
+          "checks": {
+            "p": true,
+            "warm": true,
+            "cold": true
+          },
+          "pass": true
+        },
+        {
+          "id": "C4-W",
+          "name": "C4 西側高山",
+          "criteria": {
+            "cold": [
+              -50,
+              0
+            ],
+            "warm": [
+              -10,
+              24
+            ]
+          },
+          "P_seasons_mm": [
+            302.9313123310507,
+            242.66693367867788,
+            489.8354790571428,
+            464.0222611915122
+          ],
+          "T_seasons_C": [
+            -17.134246828620515,
+            3.320041995316716,
+            -7.749667247479841,
+            -27.28521910642941
+          ],
+          "values": {
+            "p": 1499.4559862583835,
+            "p_min": 242.66693367867788,
+            "warm": 3.320041995316716,
+            "cold": -27.28521910642941,
+            "summer_winter_ratio": 0.5229639911144778
+          },
+          "checks": {
+            "cold": true,
+            "warm": true
+          },
+          "pass": true
+        },
+        {
+          "id": "C5-T",
+          "name": "C5 熱帯大流域森林",
+          "criteria": {
+            "p": [
+              1200,
+              4000
+            ],
+            "p_min": [
+              120,
+              1500
+            ],
+            "cold": [
+              18,
+              40
+            ]
+          },
+          "P_seasons_mm": [
+            340.35162098480697,
+            149.95564969451607,
+            173.62576115520628,
+            849.9105666776758
+          ],
+          "T_seasons_C": [
+            28.177784351961748,
+            20.070027363953297,
+            25.40189449863207,
+            29.62970897312767
+          ],
+          "values": {
+            "p": 1513.843598512205,
+            "p_min": 149.95564969451607,
+            "warm": 29.62970897312767,
+            "cold": 20.070027363953297,
+            "summer_winter_ratio": 0.17643697534047248
+          },
+          "checks": {
+            "p": true,
+            "p_min": true,
+            "cold": true
+          },
+          "pass": true
+        },
+        {
+          "id": "C5-S",
+          "name": "C5 南部草原",
+          "criteria": {
+            "p": [
+              250,
+              1000
+            ],
+            "warm": [
+              12,
+              30
+            ]
+          },
+          "P_seasons_mm": [
+            72.59152355398976,
+            78.17991983080213,
+            61.45625016864359,
+            206.3617827379937
+          ],
+          "T_seasons_C": [
+            15.22540073597553,
+            0.26512966934998655,
+            8.377989081894993,
+            23.24532107470501
+          ],
+          "values": {
+            "p": 418.5894762914292,
+            "p_min": 61.45625016864359,
+            "warm": 23.24532107470501,
+            "cold": 0.26512966934998655,
+            "summer_winter_ratio": 0.3788488294369065
+          },
+          "checks": {
+            "p": true,
+            "warm": true
+          },
+          "pass": true
+        },
+        {
+          "id": "C6-D",
+          "name": "C6 内陸乾燥盆地",
+          "criteria": {
+            "p": [
+              0,
+              350
+            ],
+            "warm": [
+              18,
+              40
+            ]
+          },
+          "P_seasons_mm": [
+            27.699136129722053,
+            33.165461412391835,
+            19.774121240979426,
+            117.22537777298305
+          ],
+          "T_seasons_C": [
+            21.185928611904995,
+            5.777626777621482,
+            14.827754351120559,
+            27.672970691094903
+          ],
+          "values": {
+            "p": 197.86409655607636,
+            "p_min": 19.774121240979426,
+            "warm": 27.672970691094903,
+            "cold": 5.777626777621482,
+            "summer_winter_ratio": 0.28292049078843307
+          },
+          "checks": {
+            "p": true,
+            "warm": true
+          },
+          "pass": true
+        },
+        {
+          "id": "C6-E",
+          "name": "C6 東岸生活圏候補",
+          "criteria": {
+            "p": [
+              500,
+              1800
+            ],
+            "warm": [
+              18,
+              38
+            ]
+          },
+          "P_seasons_mm": [
+            190.28744069970944,
+            15.197063679035807,
+            25.392954395514266,
+            487.42759002607505
+          ],
+          "T_seasons_C": [
+            23.472670911202034,
+            10.828289357279155,
+            18.30175866185683,
+            28.657656710072793
+          ],
+          "values": {
+            "p": 718.3050488003346,
+            "p_min": 15.197063679035807,
+            "warm": 28.657656710072793,
+            "cold": 10.828289357279155,
+            "summer_winter_ratio": 0.03117809494169757
+          },
+          "checks": {
+            "p": true,
+            "warm": true
+          },
+          "pass": true
+        },
+        {
+          "id": "C7-I",
+          "name": "C7 氷床内陸候補",
+          "criteria": {
+            "warm": [
+              -60,
+              0
+            ],
+            "p": [
+              10,
+              400
+            ]
+          },
+          "P_seasons_mm": [
+            8.41350141626468,
+            1.654761136820843,
+            1.1413856859570122,
+            20.95548956745035
+          ],
+          "T_seasons_C": [
+            -28.13786847334524,
+            -44.9608921724094,
+            -40.863113419854,
+            -2.694913534150531
+          ],
+          "values": {
+            "p": 32.165137806492886,
+            "p_min": 1.1413856859570122,
+            "warm": -2.694913534150531,
+            "cold": -44.9608921724094,
+            "summer_winter_ratio": 0.07896552029932735
+          },
+          "checks": {
+            "warm": true,
+            "p": true
+          },
+          "pass": true
+        },
+        {
+          "id": "C7-C",
+          "name": "C7 沿岸露岩候補",
+          "criteria": {
+            "warm": [
+              -10,
+              12
+            ],
+            "p": [
+              20,
+              800
+            ]
+          },
+          "P_seasons_mm": [
+            150.66722169962668,
+            30.873490391334666,
+            106.71588462539636,
+            181.78660401942835
+          ],
+          "T_seasons_C": [
+            -5.289514511763151,
+            -20.47893464762775,
+            -13.998859208118612,
+            5.716479128702228
+          ],
+          "values": {
+            "p": 470.04320073578606,
+            "p_min": 30.873490391334666,
+            "warm": 5.716479128702228,
+            "cold": -20.47893464762775,
+            "summer_winter_ratio": 0.16983369351041444
+          },
+          "checks": {
+            "warm": true,
+            "p": true
+          },
+          "pass": true
+        }
+      ],
+      "new5": [
+        {
+          "reference": "OMN",
+          "cells": 2954,
+          "mean_P_mm_model_year": 1448.9348152975833,
+          "mean_P_season": [
+            163.00190447072393,
+            726.4382771884524,
+            450.1603890148663,
+            109.33424462353918
+          ],
+          "land_T_coarse_season": [
+            22.879935716874343,
+            29.12582001912768,
+            26.22002748164792,
+            17.681824827667683
+          ],
+          "lowland_cells": 2637,
+          "lowland_P_mm_model_year": 1353.8729627643647,
+          "upland_P_mm_model_year": 2239.7174813231286,
+          "model_runoff_land_mm_mean": 710.8557231869429,
+          "delta_from_L_mm": -16.013241351356555
+        },
+        {
+          "reference": "ARE",
+          "cells": 780,
+          "mean_P_mm_model_year": 1290.8031140693224,
+          "mean_P_season": [
+            270.6829987060959,
+            470.2897581413023,
+            386.16303106159125,
+            163.6673261603307
+          ],
+          "land_T_coarse_season": [
+            20.85252605521199,
+            28.335975070014026,
+            24.68972826626449,
+            15.121311505793225
+          ],
+          "lowland_cells": 700,
+          "lowland_P_mm_model_year": 1179.9187728739075,
+          "upland_P_mm_model_year": 2261.041099529203,
+          "model_runoff_land_mm_mean": 524.4332233833102,
+          "delta_from_L_mm": 22.559475828263885
+        },
+        {
+          "reference": "KWT",
+          "cells": 137,
+          "mean_P_mm_model_year": 144.1163781441755,
+          "mean_P_season": [
+            11.512937843758255,
+            56.77042095194915,
+            11.602325224237797,
+            64.23069412423027
+          ],
+          "land_T_coarse_season": [
+            17.586945548680593,
+            27.16215501843377,
+            22.273519618218074,
+            11.02324501506603
+          ],
+          "lowland_cells": 137,
+          "lowland_P_mm_model_year": 144.1163781441755,
+          "upland_P_mm_model_year": null,
+          "model_runoff_land_mm_mean": 1.3901568877723045,
+          "delta_from_L_mm": -11.961850815721562
+        },
+        {
+          "reference": "QAT",
+          "cells": 125,
+          "mean_P_mm_model_year": 309.2598018553249,
+          "mean_P_season": [
+            54.29429427939138,
+            138.12821060223843,
+            86.20986972703072,
+            30.62742724666448
+          ],
+          "land_T_coarse_season": [
+            20.537495356371533,
+            28.050993750630305,
+            24.33588980108843,
+            14.97322669945283
+          ],
+          "lowland_cells": 125,
+          "lowland_P_mm_model_year": 309.2598018553249,
+          "upland_P_mm_model_year": null,
+          "model_runoff_land_mm_mean": 2.254175055182972,
+          "delta_from_L_mm": -24.519253271304933
+        },
+        {
+          "reference": "PSX",
+          "cells": 47,
+          "mean_P_mm_model_year": 407.8431751092313,
+          "mean_P_season": [
+            91.5920586962437,
+            143.5368145334337,
+            100.48921781393608,
+            72.22508406561782
+          ],
+          "land_T_coarse_season": [
+            15.681759145008249,
+            25.998949056460745,
+            20.648348467705596,
+            9.556181785057392
+          ],
+          "lowland_cells": 47,
+          "lowland_P_mm_model_year": 407.8431751092313,
+          "upland_P_mm_model_year": null,
+          "model_runoff_land_mm_mean": 6.9938301197115536,
+          "delta_from_L_mm": -21.78421773920013
+        }
+      ],
+      "global_model_year_precip_mean_land": 1027.0399475340141
+    },
+    {
+      "case": "monsoon-zero",
+      "controls": {
+        "diffusion": 0.035,
+        "monsoon_scale": 0.0,
+        "oro_scale": 1.0,
+        "ocean_evap_scale": 1.0
+      },
+      "full_output_SHA256": "998696886a02c80a4eee9928831a960eab0a1423cec17be0640ccbead398539b",
+      "old17_pass": 14,
+      "old17_failed": [
+        "C1-S",
+        "C1-I",
+        "C3-S"
+      ],
+      "five_contrasts_pass": 4,
+      "old17": [
+        {
+          "id": "C1-S",
+          "name": "C1 南部季節雨平野",
+          "criteria": {
+            "p": [
+              700,
+              2400
+            ],
+            "warm": [
+              20,
+              40
+            ],
+            "summer_winter_ratio": [
+              2,
+              1000
+            ]
+          },
+          "P_seasons_mm": [
+            0.04349810345146538,
+            14.777448544592986,
+            3.102889236392982,
+            0.12397234506600255
+          ],
+          "T_seasons_C": [
+            21.62842216713941,
+            30.216788865599565,
+            26.11620193946987,
+            14.7624563860697
+          ],
+          "values": {
+            "p": 18.047808229503435,
+            "p_min": 0.04349810345146538,
+            "warm": 30.216788865599565,
+            "cold": 14.7624563860697,
+            "summer_winter_ratio": 119.1995564553168
+          },
+          "checks": {
+            "p": false,
+            "warm": true,
+            "summer_winter_ratio": true
+          },
+          "pass": false
+        },
+        {
+          "id": "C1-P",
+          "name": "C1 北側高原・雨陰",
+          "criteria": {
+            "p": [
+              0,
+              600
+            ],
+            "cold": [
+              -65,
+              0
+            ]
+          },
+          "P_seasons_mm": [
+            10.299595110025118,
+            3.039564790779652,
+            15.046376066386186,
+            12.083053440119526
+          ],
+          "T_seasons_C": [
+            -16.067034409480314,
+            3.6428087066417323,
+            -6.892130070834411,
+            -27.758799904107132
+          ],
+          "values": {
+            "p": 40.46858940731048,
+            "p_min": 3.039564790779652,
+            "warm": 3.6428087066417323,
+            "cold": -27.758799904107132,
+            "summer_winter_ratio": 0.2515560165187504
+          },
+          "checks": {
+            "p": true,
+            "cold": true
+          },
+          "pass": true
+        },
+        {
+          "id": "C1-I",
+          "name": "C1 東方温帯群島",
+          "criteria": {
+            "p": [
+              600,
+              2400
+            ],
+            "warm": [
+              15,
+              32
+            ],
+            "cold": [
+              -10,
+              15
+            ]
+          },
+          "P_seasons_mm": [
+            59.203898416957664,
+            304.1351207754492,
+            167.68190589916784,
+            67.63935756190746
+          ],
+          "T_seasons_C": [
+            12.946155783246697,
+            24.680328352995478,
+            18.511983970406785,
+            6.445259180293772
+          ],
+          "values": {
+            "p": 598.6602826534821,
+            "p_min": 59.203898416957664,
+            "warm": 24.680328352995478,
+            "cold": 6.445259180293772,
+            "summer_winter_ratio": 4.496422375051199
+          },
+          "checks": {
+            "p": false,
+            "warm": true,
+            "cold": true
+          },
+          "pass": false
+        },
+        {
+          "id": "C1-N",
+          "name": "C1 北方森林",
+          "criteria": {
+            "p": [
+              200,
+              1200
+            ],
+            "warm": [
+              10,
+              25
+            ],
+            "cold": [
+              -55,
+              0
+            ]
+          },
+          "P_seasons_mm": [
+            42.96139015320785,
+            147.46454123894657,
+            93.81174221322959,
+            26.76209871188989
+          ],
+          "T_seasons_C": [
+            -16.816693531025017,
+            14.208458240874524,
+            -4.081528826340445,
+            -29.49558267598179
+          ],
+          "values": {
+            "p": 310.9997723172739,
+            "p_min": 26.76209871188989,
+            "warm": 14.208458240874524,
+            "cold": -29.49558267598179,
+            "summer_winter_ratio": 5.51020093104398
+          },
+          "checks": {
+            "p": true,
+            "warm": true,
+            "cold": true
+          },
+          "pass": true
+        },
+        {
+          "id": "C2-M",
+          "name": "C2 中部河川平野",
+          "criteria": {
+            "p": [
+              450,
+              1400
+            ],
+            "warm": [
+              12,
+              30
+            ],
+            "cold": [
+              -20,
+              10
+            ]
+          },
+          "P_seasons_mm": [
+            85.13375281802136,
+            182.73946596728672,
+            165.58535213418972,
+            112.18649944610061
+          ],
+          "T_seasons_C": [
+            -6.555482930092556,
+            18.494169618754547,
+            4.261141742912445,
+            -18.482255900297666
+          ],
+          "values": {
+            "p": 545.6450703655984,
+            "p_min": 85.13375281802136,
+            "warm": 18.494169618754547,
+            "cold": -18.482255900297666,
+            "summer_winter_ratio": 1.6288899900569844
+          },
+          "checks": {
+            "p": true,
+            "warm": true,
+            "cold": true
+          },
+          "pass": true
+        },
+        {
+          "id": "C2-S",
+          "name": "C2 南部温暖半島候補",
+          "criteria": {
+            "p": [
+              300,
+              1400
+            ],
+            "warm": [
+              20,
+              38
+            ],
+            "cold": [
+              -5,
+              18
+            ]
+          },
+          "P_seasons_mm": [
+            140.04845341467905,
+            125.64860564282732,
+            144.26688087340304,
+            194.7692767861107
+          ],
+          "T_seasons_C": [
+            9.087530538769066,
+            23.597285218032834,
+            15.812745265430214,
+            1.4613708163626893
+          ],
+          "values": {
+            "p": 604.7332167170201,
+            "p_min": 125.64860564282732,
+            "warm": 23.597285218032834,
+            "cold": 1.4613708163626893,
+            "summer_winter_ratio": 0.645115121420359
+          },
+          "checks": {
+            "p": true,
+            "warm": true,
+            "cold": true
+          },
+          "pass": true
+        },
+        {
+          "id": "C3-T",
+          "name": "C3 中央熱帯森林",
+          "criteria": {
+            "p": [
+              1200,
+              4000
+            ],
+            "p_min": [
+              120,
+              1500
+            ],
+            "cold": [
+              18,
+              40
+            ]
+          },
+          "P_seasons_mm": [
+            286.66186917833153,
+            467.38533947772197,
+            411.55569849638186,
+            208.1022302789821
+          ],
+          "T_seasons_C": [
+            26.94679543602606,
+            28.53341428808533,
+            28.54199252614039,
+            23.040112051826675
+          ],
+          "values": {
+            "p": 1373.7051374314174,
+            "p_min": 208.1022302789821,
+            "warm": 28.54199252614039,
+            "cold": 23.040112051826675,
+            "summer_winter_ratio": 2.2459410398972883
+          },
+          "checks": {
+            "p": true,
+            "p_min": true,
+            "cold": true
+          },
+          "pass": true
+        },
+        {
+          "id": "C3-D",
+          "name": "C3 北部乾燥域",
+          "criteria": {
+            "p": [
+              0,
+              350
+            ],
+            "warm": [
+              20,
+              45
+            ]
+          },
+          "P_seasons_mm": [
+            45.64636158845871,
+            129.25244475907874,
+            93.01681104235614,
+            23.62596948172118
+          ],
+          "T_seasons_C": [
+            19.07371866113583,
+            29.73063730343458,
+            24.482784744766406,
+            11.103718892334538
+          ],
+          "values": {
+            "p": 291.54158687161475,
+            "p_min": 23.62596948172118,
+            "warm": 29.73063730343458,
+            "cold": 11.103718892334538,
+            "summer_winter_ratio": 5.47077845246004
+          },
+          "checks": {
+            "p": true,
+            "warm": true
+          },
+          "pass": true
+        },
+        {
+          "id": "C3-S",
+          "name": "C3 南方草原",
+          "criteria": {
+            "p": [
+              300,
+              1200
+            ],
+            "warm": [
+              18,
+              38
+            ]
+          },
+          "P_seasons_mm": [
+            41.32303082371691,
+            92.35967722607548,
+            33.277959646330274,
+            130.73032721775064
+          ],
+          "T_seasons_C": [
+            20.514491734681386,
+            8.210973559100081,
+            15.54045444943954,
+            25.341608399337744
+          ],
+          "values": {
+            "p": 297.6909949138733,
+            "p_min": 33.277959646330274,
+            "warm": 25.341608399337744,
+            "cold": 8.210973559100081,
+            "summer_winter_ratio": 0.7064900638719952
+          },
+          "checks": {
+            "p": false,
+            "warm": true
+          },
+          "pass": false
+        },
+        {
+          "id": "C4-P",
+          "name": "C4 中央大平原",
+          "criteria": {
+            "p": [
+              300,
+              1200
+            ],
+            "warm": [
+              15,
+              35
+            ],
+            "cold": [
+              -30,
+              8
+            ]
+          },
+          "P_seasons_mm": [
+            117.33368081886518,
+            264.9121867078106,
+            231.04841996598898,
+            66.36975166305588
+          ],
+          "T_seasons_C": [
+            2.1730253147897143,
+            23.941911668619547,
+            11.97472516487006,
+            -9.557655271785736
+          ],
+          "values": {
+            "p": 679.6640391557206,
+            "p_min": 66.36975166305588,
+            "warm": 23.941911668619547,
+            "cold": -9.557655271785736,
+            "summer_winter_ratio": 3.991459664527742
+          },
+          "checks": {
+            "p": true,
+            "warm": true,
+            "cold": true
+          },
+          "pass": true
+        },
+        {
+          "id": "C4-W",
+          "name": "C4 西側高山",
+          "criteria": {
+            "cold": [
+              -50,
+              0
+            ],
+            "warm": [
+              -10,
+              24
+            ]
+          },
+          "P_seasons_mm": [
+            303.1602884059816,
+            237.02155243747225,
+            480.25058657717955,
+            448.9103013509557
+          ],
+          "T_seasons_C": [
+            -17.134246828620515,
+            3.320041995316716,
+            -7.749667247479841,
+            -27.28521910642941
+          ],
+          "values": {
+            "p": 1469.342728771589,
+            "p_min": 237.02155243747225,
+            "warm": 3.320041995316716,
+            "cold": -27.28521910642941,
+            "summer_winter_ratio": 0.5279931240699466
+          },
+          "checks": {
+            "cold": true,
+            "warm": true
+          },
+          "pass": true
+        },
+        {
+          "id": "C5-T",
+          "name": "C5 熱帯大流域森林",
+          "criteria": {
+            "p": [
+              1200,
+              4000
+            ],
+            "p_min": [
+              120,
+              1500
+            ],
+            "cold": [
+              18,
+              40
+            ]
+          },
+          "P_seasons_mm": [
+            343.1332113191734,
+            150.38697667351917,
+            178.5953585889461,
+            842.590248571816
+          ],
+          "T_seasons_C": [
+            28.177784351961748,
+            20.070027363953297,
+            25.40189449863207,
+            29.62970897312767
+          ],
+          "values": {
+            "p": 1514.7057951534548,
+            "p_min": 150.38697667351917,
+            "warm": 29.62970897312767,
+            "cold": 20.070027363953297,
+            "summer_winter_ratio": 0.17848174356209787
+          },
+          "checks": {
+            "p": true,
+            "p_min": true,
+            "cold": true
+          },
+          "pass": true
+        },
+        {
+          "id": "C5-S",
+          "name": "C5 南部草原",
+          "criteria": {
+            "p": [
+              250,
+              1000
+            ],
+            "warm": [
+              12,
+              30
+            ]
+          },
+          "P_seasons_mm": [
+            75.56323057067726,
+            78.73047637429467,
+            62.483695151341784,
+            207.4588500199563
+          ],
+          "T_seasons_C": [
+            15.22540073597553,
+            0.26512966934998655,
+            8.377989081894993,
+            23.24532107470501
+          ],
+          "values": {
+            "p": 424.23625211627,
+            "p_min": 62.483695151341784,
+            "warm": 23.24532107470501,
+            "cold": 0.26512966934998655,
+            "summer_winter_ratio": 0.37949924221946313
+          },
+          "checks": {
+            "p": true,
+            "warm": true
+          },
+          "pass": true
+        },
+        {
+          "id": "C6-D",
+          "name": "C6 内陸乾燥盆地",
+          "criteria": {
+            "p": [
+              0,
+              350
+            ],
+            "warm": [
+              18,
+              40
+            ]
+          },
+          "P_seasons_mm": [
+            27.81896242386591,
+            38.75410317418998,
+            21.943144256944006,
+            121.92759085354415
+          ],
+          "T_seasons_C": [
+            21.185928611904995,
+            5.777626777621482,
+            14.827754351120559,
+            27.672970691094903
+          ],
+          "values": {
+            "p": 210.44380070854405,
+            "p_min": 21.943144256944006,
+            "warm": 27.672970691094903,
+            "cold": 5.777626777621482,
+            "summer_winter_ratio": 0.31784523013122
+          },
+          "checks": {
+            "p": true,
+            "warm": true
+          },
+          "pass": true
+        },
+        {
+          "id": "C6-E",
+          "name": "C6 東岸生活圏候補",
+          "criteria": {
+            "p": [
+              500,
+              1800
+            ],
+            "warm": [
+              18,
+              38
+            ]
+          },
+          "P_seasons_mm": [
+            183.82973550456902,
+            20.32446027200335,
+            30.216062524697698,
+            432.27770019639115
+          ],
+          "T_seasons_C": [
+            23.472670911202034,
+            10.828289357279155,
+            18.30175866185683,
+            28.657656710072793
+          ],
+          "values": {
+            "p": 666.6479584976612,
+            "p_min": 20.32446027200335,
+            "warm": 28.657656710072793,
+            "cold": 10.828289357279155,
+            "summer_winter_ratio": 0.04701713797119213
+          },
+          "checks": {
+            "p": true,
+            "warm": true
+          },
+          "pass": true
+        },
+        {
+          "id": "C7-I",
+          "name": "C7 氷床内陸候補",
+          "criteria": {
+            "warm": [
+              -60,
+              0
+            ],
+            "p": [
+              10,
+              400
+            ]
+          },
+          "P_seasons_mm": [
+            8.873736829404542,
+            1.9115334596905318,
+            1.3676778750912904,
+            21.92420467628988
+          ],
+          "T_seasons_C": [
+            -28.13786847334524,
+            -44.9608921724094,
+            -40.863113419854,
+            -2.694913534150531
+          ],
+          "values": {
+            "p": 34.077152840476245,
+            "p_min": 1.3676778750912904,
+            "warm": -2.694913534150531,
+            "cold": -44.9608921724094,
+            "summer_winter_ratio": 0.08718826921725358
+          },
+          "checks": {
+            "warm": true,
+            "p": true
+          },
+          "pass": true
+        },
+        {
+          "id": "C7-C",
+          "name": "C7 沿岸露岩候補",
+          "criteria": {
+            "warm": [
+              -10,
+              12
+            ],
+            "p": [
+              20,
+              800
+            ]
+          },
+          "P_seasons_mm": [
+            151.12239217304815,
+            32.823119902168486,
+            107.5212067383045,
+            182.1250540068721
+          ],
+          "T_seasons_C": [
+            -5.289514511763151,
+            -20.47893464762775,
+            -13.998859208118612,
+            5.716479128702228
+          ],
+          "values": {
+            "p": 473.5917728203932,
+            "p_min": 32.823119902168486,
+            "warm": 5.716479128702228,
+            "cold": -20.47893464762775,
+            "summer_winter_ratio": 0.1802229796507293
+          },
+          "checks": {
+            "warm": true,
+            "p": true
+          },
+          "pass": true
+        }
+      ],
+      "new5": [
+        {
+          "reference": "OMN",
+          "cells": 2954,
+          "mean_P_mm_model_year": 494.6928570505891,
+          "mean_P_season": [
+            137.64634221272053,
+            169.25299840340156,
+            156.467531396509,
+            31.32598503795615
+          ],
+          "land_T_coarse_season": [
+            22.879935716874343,
+            29.12582001912768,
+            26.22002748164792,
+            17.681824827667683
+          ],
+          "lowland_cells": 2637,
+          "lowland_P_mm_model_year": 392.71769067251194,
+          "upland_P_mm_model_year": 1342.9846984985056,
+          "model_runoff_land_mm_mean": 98.48242839866677,
+          "delta_from_L_mm": -970.2551995983508
+        },
+        {
+          "reference": "ARE",
+          "cells": 780,
+          "mean_P_mm_model_year": 704.5431610041298,
+          "mean_P_season": [
+            207.80902975360945,
+            176.35492552892694,
+            226.62729020117752,
+            93.75191552041576
+          ],
+          "land_T_coarse_season": [
+            20.85252605521199,
+            28.335975070014026,
+            24.68972826626449,
+            15.121311505793225
+          ],
+          "lowland_cells": 700,
+          "lowland_P_mm_model_year": 537.906557689943,
+          "upland_P_mm_model_year": 2162.613440003263,
+          "model_runoff_land_mm_mean": 218.85976973418636,
+          "delta_from_L_mm": -563.7004772369287
+        },
+        {
+          "reference": "KWT",
+          "cells": 137,
+          "mean_P_mm_model_year": 150.1131510299651,
+          "mean_P_season": [
+            10.146372068742672,
+            91.52856069586063,
+            12.290952383240322,
+            36.14726588212144
+          ],
+          "land_T_coarse_season": [
+            17.586945548680593,
+            27.16215501843377,
+            22.273519618218074,
+            11.02324501506603
+          ],
+          "lowland_cells": 137,
+          "lowland_P_mm_model_year": 150.1131510299651,
+          "upland_P_mm_model_year": null,
+          "model_runoff_land_mm_mean": 0.652214802447313,
+          "delta_from_L_mm": -5.965077929931965
+        },
+        {
+          "reference": "QAT",
+          "cells": 125,
+          "mean_P_mm_model_year": 318.54198191622413,
+          "mean_P_season": [
+            57.59638669202562,
+            163.58096229833527,
+            82.1104017583448,
+            15.254231167518562
+          ],
+          "land_T_coarse_season": [
+            20.537495356371533,
+            28.050993750630305,
+            24.33588980108843,
+            14.97322669945283
+          ],
+          "lowland_cells": 125,
+          "lowland_P_mm_model_year": 318.54198191622413,
+          "upland_P_mm_model_year": null,
+          "model_runoff_land_mm_mean": 4.536229748185635,
+          "delta_from_L_mm": -15.237073210405697
+        },
+        {
+          "reference": "PSX",
+          "cells": 47,
+          "mean_P_mm_model_year": 376.373567776163,
+          "mean_P_season": [
+            97.18490671973858,
+            104.8979105334498,
+            94.63876559639753,
+            79.65198492657714
+          ],
+          "land_T_coarse_season": [
+            15.681759145008249,
+            25.998949056460745,
+            20.648348467705596,
+            9.556181785057392
+          ],
+          "lowland_cells": 47,
+          "lowland_P_mm_model_year": 376.373567776163,
+          "upland_P_mm_model_year": null,
+          "model_runoff_land_mm_mean": 7.5711066396561,
+          "delta_from_L_mm": -53.253825072268455
+        }
+      ],
+      "global_model_year_precip_mean_land": 958.5093267582442
+    },
+    {
+      "case": "both-zero",
+      "controls": {
+        "diffusion": 0.0,
+        "monsoon_scale": 0.0,
+        "oro_scale": 1.0,
+        "ocean_evap_scale": 1.0
+      },
+      "full_output_SHA256": "3a4d9df6995c9cf2c45f2003e2f35dba4614bca07400af067bacfdb0fb100a70",
+      "old17_pass": 14,
+      "old17_failed": [
+        "C1-S",
+        "C1-I",
+        "C3-S"
+      ],
+      "five_contrasts_pass": 4,
+      "old17": [
+        {
+          "id": "C1-S",
+          "name": "C1 南部季節雨平野",
+          "criteria": {
+            "p": [
+              700,
+              2400
+            ],
+            "warm": [
+              20,
+              40
+            ],
+            "summer_winter_ratio": [
+              2,
+              1000
+            ]
+          },
+          "P_seasons_mm": [
+            0.031715205408665355,
+            11.648800404863342,
+            2.3443552282136215,
+            0.08538267215950514
+          ],
+          "T_seasons_C": [
+            21.62842216713941,
+            30.216788865599565,
+            26.11620193946987,
+            14.7624563860697
+          ],
+          "values": {
+            "p": 14.110253510645135,
+            "p_min": 0.031715205408665355,
+            "warm": 30.216788865599565,
+            "cold": 14.7624563860697,
+            "summer_winter_ratio": 116.48800404863341
+          },
+          "checks": {
+            "p": false,
+            "warm": true,
+            "summer_winter_ratio": true
+          },
+          "pass": false
+        },
+        {
+          "id": "C1-P",
+          "name": "C1 北側高原・雨陰",
+          "criteria": {
+            "p": [
+              0,
+              600
+            ],
+            "cold": [
+              -65,
+              0
+            ]
+          },
+          "P_seasons_mm": [
+            9.909904701447832,
+            2.8790403737833117,
+            14.28174980452733,
+            12.349486636992749
+          ],
+          "T_seasons_C": [
+            -16.067034409480314,
+            3.6428087066417323,
+            -6.892130070834411,
+            -27.758799904107132
+          ],
+          "values": {
+            "p": 39.42018151675122,
+            "p_min": 2.8790403737833117,
+            "warm": 3.6428087066417323,
+            "cold": -27.758799904107132,
+            "summer_winter_ratio": 0.23313036876846188
+          },
+          "checks": {
+            "p": true,
+            "cold": true
+          },
+          "pass": true
+        },
+        {
+          "id": "C1-I",
+          "name": "C1 東方温帯群島",
+          "criteria": {
+            "p": [
+              600,
+              2400
+            ],
+            "warm": [
+              15,
+              32
+            ],
+            "cold": [
+              -10,
+              15
+            ]
+          },
+          "P_seasons_mm": [
+            57.9297586633202,
+            296.4691716585514,
+            165.20243877367005,
+            66.19219166310816
+          ],
+          "T_seasons_C": [
+            12.946155783246697,
+            24.680328352995478,
+            18.511983970406785,
+            6.445259180293772
+          ],
+          "values": {
+            "p": 585.7935607586498,
+            "p_min": 57.9297586633202,
+            "warm": 24.680328352995478,
+            "cold": 6.445259180293772,
+            "summer_winter_ratio": 4.478914569976186
+          },
+          "checks": {
+            "p": false,
+            "warm": true,
+            "cold": true
+          },
+          "pass": false
+        },
+        {
+          "id": "C1-N",
+          "name": "C1 北方森林",
+          "criteria": {
+            "p": [
+              200,
+              1200
+            ],
+            "warm": [
+              10,
+              25
+            ],
+            "cold": [
+              -55,
+              0
+            ]
+          },
+          "P_seasons_mm": [
+            43.02654114135402,
+            147.2547133547324,
+            93.85964985788941,
+            26.50029905466149
+          ],
+          "T_seasons_C": [
+            -16.816693531025017,
+            14.208458240874524,
+            -4.081528826340445,
+            -29.49558267598179
+          ],
+          "values": {
+            "p": 310.6412034086373,
+            "p_min": 26.50029905466149,
+            "warm": 14.208458240874524,
+            "cold": -29.49558267598179,
+            "summer_winter_ratio": 5.556718928001297
+          },
+          "checks": {
+            "p": true,
+            "warm": true,
+            "cold": true
+          },
+          "pass": true
+        },
+        {
+          "id": "C2-M",
+          "name": "C2 中部河川平野",
+          "criteria": {
+            "p": [
+              450,
+              1400
+            ],
+            "warm": [
+              12,
+              30
+            ],
+            "cold": [
+              -20,
+              10
+            ]
+          },
+          "P_seasons_mm": [
+            84.01705357734626,
+            183.36322325715201,
+            166.56335875219577,
+            111.41203563533206
+          ],
+          "T_seasons_C": [
+            -6.555482930092556,
+            18.494169618754547,
+            4.261141742912445,
+            -18.482255900297666
+          ],
+          "values": {
+            "p": 545.3556712220261,
+            "p_min": 84.01705357734626,
+            "warm": 18.494169618754547,
+            "cold": -18.482255900297666,
+            "summer_winter_ratio": 1.645811623596276
+          },
+          "checks": {
+            "p": true,
+            "warm": true,
+            "cold": true
+          },
+          "pass": true
+        },
+        {
+          "id": "C2-S",
+          "name": "C2 南部温暖半島候補",
+          "criteria": {
+            "p": [
+              300,
+              1400
+            ],
+            "warm": [
+              20,
+              38
+            ],
+            "cold": [
+              -5,
+              18
+            ]
+          },
+          "P_seasons_mm": [
+            144.32315002333434,
+            126.7140588003027,
+            151.7284384773096,
+            197.82001956770074
+          ],
+          "T_seasons_C": [
+            9.087530538769066,
+            23.597285218032834,
+            15.812745265430214,
+            1.4613708163626893
+          ],
+          "values": {
+            "p": 620.5856668686474,
+            "p_min": 126.7140588003027,
+            "warm": 23.597285218032834,
+            "cold": 1.4613708163626893,
+            "summer_winter_ratio": 0.6405522508652711
+          },
+          "checks": {
+            "p": true,
+            "warm": true,
+            "cold": true
+          },
+          "pass": true
+        },
+        {
+          "id": "C3-T",
+          "name": "C3 中央熱帯森林",
+          "criteria": {
+            "p": [
+              1200,
+              4000
+            ],
+            "p_min": [
+              120,
+              1500
+            ],
+            "cold": [
+              18,
+              40
+            ]
+          },
+          "P_seasons_mm": [
+            284.8603294278871,
+            470.41570597478835,
+            410.3867644322804,
+            208.38513496784324
+          ],
+          "T_seasons_C": [
+            26.94679543602606,
+            28.53341428808533,
+            28.54199252614039,
+            23.040112051826675
+          ],
+          "values": {
+            "p": 1374.047934802799,
+            "p_min": 208.38513496784324,
+            "warm": 28.54199252614039,
+            "cold": 23.040112051826675,
+            "summer_winter_ratio": 2.2574340825576646
+          },
+          "checks": {
+            "p": true,
+            "p_min": true,
+            "cold": true
+          },
+          "pass": true
+        },
+        {
+          "id": "C3-D",
+          "name": "C3 北部乾燥域",
+          "criteria": {
+            "p": [
+              0,
+              350
+            ],
+            "warm": [
+              20,
+              45
+            ]
+          },
+          "P_seasons_mm": [
+            43.92446429836236,
+            126.12584417960514,
+            92.04403081751616,
+            23.37721847361542
+          ],
+          "T_seasons_C": [
+            19.07371866113583,
+            29.73063730343458,
+            24.482784744766406,
+            11.103718892334538
+          ],
+          "values": {
+            "p": 285.4715577690991,
+            "p_min": 23.37721847361542,
+            "warm": 29.73063730343458,
+            "cold": 11.103718892334538,
+            "summer_winter_ratio": 5.39524598796715
+          },
+          "checks": {
+            "p": true,
+            "warm": true
+          },
+          "pass": true
+        },
+        {
+          "id": "C3-S",
+          "name": "C3 南方草原",
+          "criteria": {
+            "p": [
+              300,
+              1200
+            ],
+            "warm": [
+              18,
+              38
+            ]
+          },
+          "P_seasons_mm": [
+            39.489950412906005,
+            90.75548931344612,
+            32.326486555932334,
+            127.07001045120627
+          ],
+          "T_seasons_C": [
+            20.514491734681386,
+            8.210973559100081,
+            15.54045444943954,
+            25.341608399337744
+          ],
+          "values": {
+            "p": 289.64193673349075,
+            "p_min": 32.326486555932334,
+            "warm": 25.341608399337744,
+            "cold": 8.210973559100081,
+            "summer_winter_ratio": 0.7142164306997945
+          },
+          "checks": {
+            "p": false,
+            "warm": true
+          },
+          "pass": false
+        },
+        {
+          "id": "C4-P",
+          "name": "C4 中央大平原",
+          "criteria": {
+            "p": [
+              300,
+              1200
+            ],
+            "warm": [
+              15,
+              35
+            ],
+            "cold": [
+              -30,
+              8
+            ]
+          },
+          "P_seasons_mm": [
+            111.8344956514256,
+            265.47586837411876,
+            223.49538741299517,
+            62.65731846272556
+          ],
+          "T_seasons_C": [
+            2.1730253147897143,
+            23.941911668619547,
+            11.97472516487006,
+            -9.557655271785736
+          ],
+          "values": {
+            "p": 663.463069901265,
+            "p_min": 62.65731846272556,
+            "warm": 23.941911668619547,
+            "cold": -9.557655271785736,
+            "summer_winter_ratio": 4.236949088908882
+          },
+          "checks": {
+            "p": true,
+            "warm": true,
+            "cold": true
+          },
+          "pass": true
+        },
+        {
+          "id": "C4-W",
+          "name": "C4 西側高山",
+          "criteria": {
+            "cold": [
+              -50,
+              0
+            ],
+            "warm": [
+              -10,
+              24
+            ]
+          },
+          "P_seasons_mm": [
+            303.926882576564,
+            241.71942758083586,
+            484.84125838776646,
+            452.36562512458795
+          ],
+          "T_seasons_C": [
+            -17.134246828620515,
+            3.320041995316716,
+            -7.749667247479841,
+            -27.28521910642941
+          ],
+          "values": {
+            "p": 1482.8531936697543,
+            "p_min": 241.71942758083586,
+            "warm": 3.320041995316716,
+            "cold": -27.28521910642941,
+            "summer_winter_ratio": 0.5343452600189568
+          },
+          "checks": {
+            "cold": true,
+            "warm": true
+          },
+          "pass": true
+        },
+        {
+          "id": "C5-T",
+          "name": "C5 熱帯大流域森林",
+          "criteria": {
+            "p": [
+              1200,
+              4000
+            ],
+            "p_min": [
+              120,
+              1500
+            ],
+            "cold": [
+              18,
+              40
+            ]
+          },
+          "P_seasons_mm": [
+            340.2236726061575,
+            149.95801048981227,
+            173.6257448567049,
+            854.473717511092
+          ],
+          "T_seasons_C": [
+            28.177784351961748,
+            20.070027363953297,
+            25.40189449863207,
+            29.62970897312767
+          ],
+          "values": {
+            "p": 1518.2811454637667,
+            "p_min": 149.95801048981227,
+            "warm": 29.62970897312767,
+            "cold": 20.070027363953297,
+            "summer_winter_ratio": 0.17549751082644113
+          },
+          "checks": {
+            "p": true,
+            "p_min": true,
+            "cold": true
+          },
+          "pass": true
+        },
+        {
+          "id": "C5-S",
+          "name": "C5 南部草原",
+          "criteria": {
+            "p": [
+              250,
+              1000
+            ],
+            "warm": [
+              12,
+              30
+            ]
+          },
+          "P_seasons_mm": [
+            72.59398882919666,
+            78.18120321197934,
+            61.46366806615354,
+            206.36926277380502
+          ],
+          "T_seasons_C": [
+            15.22540073597553,
+            0.26512966934998655,
+            8.377989081894993,
+            23.24532107470501
+          ],
+          "values": {
+            "p": 418.60812288113453,
+            "p_min": 61.46366806615354,
+            "warm": 23.24532107470501,
+            "cold": 0.26512966934998655,
+            "summer_winter_ratio": 0.37884131658536446
+          },
+          "checks": {
+            "p": true,
+            "warm": true
+          },
+          "pass": true
+        },
+        {
+          "id": "C6-D",
+          "name": "C6 内陸乾燥盆地",
+          "criteria": {
+            "p": [
+              0,
+              350
+            ],
+            "warm": [
+              18,
+              40
+            ]
+          },
+          "P_seasons_mm": [
+            27.61323825950262,
+            38.335531822517154,
+            21.671561969317498,
+            119.5271273750571
+          ],
+          "T_seasons_C": [
+            21.185928611904995,
+            5.777626777621482,
+            14.827754351120559,
+            27.672970691094903
+          ],
+          "values": {
+            "p": 207.1474594263944,
+            "p_min": 21.671561969317498,
+            "warm": 27.672970691094903,
+            "cold": 5.777626777621482,
+            "summer_winter_ratio": 0.320726622185325
+          },
+          "checks": {
+            "p": true,
+            "warm": true
+          },
+          "pass": true
+        },
+        {
+          "id": "C6-E",
+          "name": "C6 東岸生活圏候補",
+          "criteria": {
+            "p": [
+              500,
+              1800
+            ],
+            "warm": [
+              18,
+              38
+            ]
+          },
+          "P_seasons_mm": [
+            182.04175015704018,
+            21.117873100008612,
+            28.896470209010563,
+            432.5726075259758
+          ],
+          "T_seasons_C": [
+            23.472670911202034,
+            10.828289357279155,
+            18.30175866185683,
+            28.657656710072793
+          ],
+          "values": {
+            "p": 664.6287009920352,
+            "p_min": 21.117873100008612,
+            "warm": 28.657656710072793,
+            "cold": 10.828289357279155,
+            "summer_winter_ratio": 0.04881925654236091
+          },
+          "checks": {
+            "p": true,
+            "warm": true
+          },
+          "pass": true
+        },
+        {
+          "id": "C7-I",
+          "name": "C7 氷床内陸候補",
+          "criteria": {
+            "warm": [
+              -60,
+              0
+            ],
+            "p": [
+              10,
+              400
+            ]
+          },
+          "P_seasons_mm": [
+            8.412932005451687,
+            1.6550572762976028,
+            1.1417178910990478,
+            20.956236155030723
+          ],
+          "T_seasons_C": [
+            -28.13786847334524,
+            -44.9608921724094,
+            -40.863113419854,
+            -2.694913534150531
+          ],
+          "values": {
+            "p": 32.16594332787906,
+            "p_min": 1.1417178910990478,
+            "warm": -2.694913534150531,
+            "cold": -44.9608921724094,
+            "summer_winter_ratio": 0.07897683840045353
+          },
+          "checks": {
+            "warm": true,
+            "p": true
+          },
+          "pass": true
+        },
+        {
+          "id": "C7-C",
+          "name": "C7 沿岸露岩候補",
+          "criteria": {
+            "warm": [
+              -10,
+              12
+            ],
+            "p": [
+              20,
+              800
+            ]
+          },
+          "P_seasons_mm": [
+            150.65557879348432,
+            31.021714178024496,
+            106.81341615087416,
+            181.6317883776557
+          ],
+          "T_seasons_C": [
+            -5.289514511763151,
+            -20.47893464762775,
+            -13.998859208118612,
+            5.716479128702228
+          ],
+          "values": {
+            "p": 470.12249750003866,
+            "p_min": 31.021714178024496,
+            "warm": 5.716479128702228,
+            "cold": -20.47893464762775,
+            "summer_winter_ratio": 0.17079452035963535
+          },
+          "checks": {
+            "warm": true,
+            "p": true
+          },
+          "pass": true
+        }
+      ],
+      "new5": [
+        {
+          "reference": "OMN",
+          "cells": 2954,
+          "mean_P_mm_model_year": 484.0737128633257,
+          "mean_P_season": [
+            134.73443073854935,
+            166.58593699608528,
+            151.97495636311024,
+            30.778388765581894
+          ],
+          "land_T_coarse_season": [
+            22.879935716874343,
+            29.12582001912768,
+            26.22002748164792,
+            17.681824827667683
+          ],
+          "lowland_cells": 2637,
+          "lowland_P_mm_model_year": 382.9583450942774,
+          "upland_P_mm_model_year": 1325.2132232954405,
+          "model_runoff_land_mm_mean": 96.54507220234346,
+          "delta_from_L_mm": -980.8743437856142
+        },
+        {
+          "reference": "ARE",
+          "cells": 780,
+          "mean_P_mm_model_year": 724.950880824364,
+          "mean_P_season": [
+            216.7765682238536,
+            176.82037016159316,
+            235.8373712230816,
+            95.51657121583875
+          ],
+          "land_T_coarse_season": [
+            20.85252605521199,
+            28.335975070014026,
+            24.68972826626449,
+            15.121311505793225
+          ],
+          "lowland_cells": 700,
+          "lowland_P_mm_model_year": 556.0378121147352,
+          "upland_P_mm_model_year": 2202.9402320336167,
+          "model_runoff_land_mm_mean": 227.30299559955716,
+          "delta_from_L_mm": -543.2927574166945
+        },
+        {
+          "reference": "KWT",
+          "cells": 137,
+          "mean_P_mm_model_year": 148.31672391759827,
+          "mean_P_season": [
+            8.678059496026465,
+            93.79759661525405,
+            11.29999797213755,
+            34.541069834180135
+          ],
+          "land_T_coarse_season": [
+            17.586945548680593,
+            27.16215501843377,
+            22.273519618218074,
+            11.02324501506603
+          ],
+          "lowland_cells": 137,
+          "lowland_P_mm_model_year": 148.31672391759827,
+          "upland_P_mm_model_year": null,
+          "model_runoff_land_mm_mean": 0.6624724179452451,
+          "delta_from_L_mm": -7.761505042298808
+        },
+        {
+          "reference": "QAT",
+          "cells": 125,
+          "mean_P_mm_model_year": 312.9725496926588,
+          "mean_P_season": [
+            54.40561728021671,
+            163.90914520200275,
+            79.4512866416653,
+            15.206500568774421
+          ],
+          "land_T_coarse_season": [
+            20.537495356371533,
+            28.050993750630305,
+            24.33588980108843,
+            14.97322669945283
+          ],
+          "lowland_cells": 125,
+          "lowland_P_mm_model_year": 312.9725496926588,
+          "upland_P_mm_model_year": null,
+          "model_runoff_land_mm_mean": 4.549521974053806,
+          "delta_from_L_mm": -20.80650543397104
+        },
+        {
+          "reference": "PSX",
+          "cells": 47,
+          "mean_P_mm_model_year": 364.5017945269491,
+          "mean_P_season": [
+            92.03099607275486,
+            102.92875768036279,
+            93.86793585438161,
+            75.67410491944983
+          ],
+          "land_T_coarse_season": [
+            15.681759145008249,
+            25.998949056460745,
+            20.648348467705596,
+            9.556181785057392
+          ],
+          "lowland_cells": 47,
+          "lowland_P_mm_model_year": 364.5017945269491,
+          "upland_P_mm_model_year": null,
+          "model_runoff_land_mm_mean": 6.292241843443578,
+          "delta_from_L_mm": -65.12559832148236
+        }
+      ],
+      "global_model_year_precip_mean_land": 957.0057568011572
+    },
+    {
+      "case": "oro-zero",
+      "controls": {
+        "diffusion": 0.035,
+        "monsoon_scale": 1.0,
+        "oro_scale": 0.0,
+        "ocean_evap_scale": 1.0
+      },
+      "full_output_SHA256": "8750c3861b59110ea5695d7cdf0c5a7b58030c54c6737a5dfc8fd4322dfadd82",
+      "old17_pass": 15,
+      "old17_failed": [
+        "C3-D",
+        "C3-S"
+      ],
+      "five_contrasts_pass": 5,
+      "old17": [
+        {
+          "id": "C1-S",
+          "name": "C1 南部季節雨平野",
+          "criteria": {
+            "p": [
+              700,
+              2400
+            ],
+            "warm": [
+              20,
+              40
+            ],
+            "summer_winter_ratio": [
+              2,
+              1000
+            ]
+          },
+          "P_seasons_mm": [
+            1.204572233381372,
+            456.80732191686,
+            222.79372580670287,
+            19.54799867722786
+          ],
+          "T_seasons_C": [
+            21.62842216713941,
+            30.216788865599565,
+            26.11620193946987,
+            14.7624563860697
+          ],
+          "values": {
+            "p": 700.3536186341721,
+            "p_min": 1.204572233381372,
+            "warm": 30.216788865599565,
+            "cold": 14.7624563860697,
+            "summer_winter_ratio": 23.368495642933038
+          },
+          "checks": {
+            "p": true,
+            "warm": true,
+            "summer_winter_ratio": true
+          },
+          "pass": true
+        },
+        {
+          "id": "C1-P",
+          "name": "C1 北側高原・雨陰",
+          "criteria": {
+            "p": [
+              0,
+              600
+            ],
+            "cold": [
+              -65,
+              0
+            ]
+          },
+          "P_seasons_mm": [
+            14.194810087027642,
+            91.38225314770261,
+            23.136590362464656,
+            21.508601129352126
+          ],
+          "T_seasons_C": [
+            -16.067034409480314,
+            3.6428087066417323,
+            -6.892130070834411,
+            -27.758799904107132
+          ],
+          "values": {
+            "p": 150.22225472654705,
+            "p_min": 14.194810087027642,
+            "warm": 3.6428087066417323,
+            "cold": -27.758799904107132,
+            "summer_winter_ratio": 4.248637677463648
+          },
+          "checks": {
+            "p": true,
+            "cold": true
+          },
+          "pass": true
+        },
+        {
+          "id": "C1-I",
+          "name": "C1 東方温帯群島",
+          "criteria": {
+            "p": [
+              600,
+              2400
+            ],
+            "warm": [
+              15,
+              32
+            ],
+            "cold": [
+              -10,
+              15
+            ]
+          },
+          "P_seasons_mm": [
+            86.41891332884914,
+            479.5235075310084,
+            337.5725411641363,
+            82.07190959981322
+          ],
+          "T_seasons_C": [
+            12.946155783246697,
+            24.680328352995478,
+            18.511983970406785,
+            6.445259180293772
+          ],
+          "values": {
+            "p": 985.586871623807,
+            "p_min": 82.07190959981322,
+            "warm": 24.680328352995478,
+            "cold": 6.445259180293772,
+            "summer_winter_ratio": 5.8427238974844045
+          },
+          "checks": {
+            "p": true,
+            "warm": true,
+            "cold": true
+          },
+          "pass": true
+        },
+        {
+          "id": "C1-N",
+          "name": "C1 北方森林",
+          "criteria": {
+            "p": [
+              200,
+              1200
+            ],
+            "warm": [
+              10,
+              25
+            ],
+            "cold": [
+              -55,
+              0
+            ]
+          },
+          "P_seasons_mm": [
+            49.714716816827,
+            185.08328356519692,
+            118.48463922399297,
+            20.375543569635322
+          ],
+          "T_seasons_C": [
+            -16.816693531025017,
+            14.208458240874524,
+            -4.081528826340445,
+            -29.49558267598179
+          ],
+          "values": {
+            "p": 373.6581831756522,
+            "p_min": 20.375543569635322,
+            "warm": 14.208458240874524,
+            "cold": -29.49558267598179,
+            "summer_winter_ratio": 9.083599803492728
+          },
+          "checks": {
+            "p": true,
+            "warm": true,
+            "cold": true
+          },
+          "pass": true
+        },
+        {
+          "id": "C2-M",
+          "name": "C2 中部河川平野",
+          "criteria": {
+            "p": [
+              450,
+              1400
+            ],
+            "warm": [
+              12,
+              30
+            ],
+            "cold": [
+              -20,
+              10
+            ]
+          },
+          "P_seasons_mm": [
+            110.58183664767819,
+            212.14326436410215,
+            206.739210762569,
+            138.38735389515887
+          ],
+          "T_seasons_C": [
+            -6.555482930092556,
+            18.494169618754547,
+            4.261141742912445,
+            -18.482255900297666
+          ],
+          "values": {
+            "p": 667.8516656695082,
+            "p_min": 110.58183664767819,
+            "warm": 18.494169618754547,
+            "cold": -18.482255900297666,
+            "summer_winter_ratio": 1.5329671273635317
+          },
+          "checks": {
+            "p": true,
+            "warm": true,
+            "cold": true
+          },
+          "pass": true
+        },
+        {
+          "id": "C2-S",
+          "name": "C2 南部温暖半島候補",
+          "criteria": {
+            "p": [
+              300,
+              1400
+            ],
+            "warm": [
+              20,
+              38
+            ],
+            "cold": [
+              -5,
+              18
+            ]
+          },
+          "P_seasons_mm": [
+            132.49546234254495,
+            207.66093084928153,
+            167.91597521477306,
+            170.35694756664273
+          ],
+          "T_seasons_C": [
+            9.087530538769066,
+            23.597285218032834,
+            15.812745265430214,
+            1.4613708163626893
+          ],
+          "values": {
+            "p": 678.4293159732423,
+            "p_min": 132.49546234254495,
+            "warm": 23.597285218032834,
+            "cold": 1.4613708163626893,
+            "summer_winter_ratio": 1.2189754149477565
+          },
+          "checks": {
+            "p": true,
+            "warm": true,
+            "cold": true
+          },
+          "pass": true
+        },
+        {
+          "id": "C3-T",
+          "name": "C3 中央熱帯森林",
+          "criteria": {
+            "p": [
+              1200,
+              4000
+            ],
+            "p_min": [
+              120,
+              1500
+            ],
+            "cold": [
+              18,
+              40
+            ]
+          },
+          "P_seasons_mm": [
+            370.06321354678477,
+            375.5820026312886,
+            532.5610057544557,
+            251.7623548589281
+          ],
+          "T_seasons_C": [
+            26.94679543602606,
+            28.53341428808533,
+            28.54199252614039,
+            23.040112051826675
+          ],
+          "values": {
+            "p": 1529.968576791457,
+            "p_min": 251.7623548589281,
+            "warm": 28.54199252614039,
+            "cold": 23.040112051826675,
+            "summer_winter_ratio": 1.491811604803829
+          },
+          "checks": {
+            "p": true,
+            "p_min": true,
+            "cold": true
+          },
+          "pass": true
+        },
+        {
+          "id": "C3-D",
+          "name": "C3 北部乾燥域",
+          "criteria": {
+            "p": [
+              0,
+              350
+            ],
+            "warm": [
+              20,
+              45
+            ]
+          },
+          "P_seasons_mm": [
+            44.70251384974957,
+            203.92467854217574,
+            147.79253270207363,
+            25.652740424907492
+          ],
+          "T_seasons_C": [
+            19.07371866113583,
+            29.73063730343458,
+            24.482784744766406,
+            11.103718892334538
+          ],
+          "values": {
+            "p": 422.0724655189064,
+            "p_min": 25.652740424907492,
+            "warm": 29.73063730343458,
+            "cold": 11.103718892334538,
+            "summer_winter_ratio": 7.949430554568562
+          },
+          "checks": {
+            "p": false,
+            "warm": true
+          },
+          "pass": false
+        },
+        {
+          "id": "C3-S",
+          "name": "C3 南方草原",
+          "criteria": {
+            "p": [
+              300,
+              1200
+            ],
+            "warm": [
+              18,
+              38
+            ]
+          },
+          "P_seasons_mm": [
+            49.089585284780554,
+            61.511581597424076,
+            24.414098007388915,
+            157.8103796335508
+          ],
+          "T_seasons_C": [
+            20.514491734681386,
+            8.210973559100081,
+            15.54045444943954,
+            25.341608399337744
+          ],
+          "values": {
+            "p": 292.8256445231444,
+            "p_min": 24.414098007388915,
+            "warm": 25.341608399337744,
+            "cold": 8.210973559100081,
+            "summer_winter_ratio": 0.3897815957369802
+          },
+          "checks": {
+            "p": false,
+            "warm": true
+          },
+          "pass": false
+        },
+        {
+          "id": "C4-P",
+          "name": "C4 中央大平原",
+          "criteria": {
+            "p": [
+              300,
+              1200
+            ],
+            "warm": [
+              15,
+              35
+            ],
+            "cold": [
+              -30,
+              8
+            ]
+          },
+          "P_seasons_mm": [
+            173.1666683063464,
+            278.71434121647405,
+            290.47413921063435,
+            128.05316711379794
+          ],
+          "T_seasons_C": [
+            2.1730253147897143,
+            23.941911668619547,
+            11.97472516487006,
+            -9.557655271785736
+          ],
+          "values": {
+            "p": 870.4083158472528,
+            "p_min": 128.05316711379794,
+            "warm": 23.941911668619547,
+            "cold": -9.557655271785736,
+            "summer_winter_ratio": 2.1765517206519926
+          },
+          "checks": {
+            "p": true,
+            "warm": true,
+            "cold": true
+          },
+          "pass": true
+        },
+        {
+          "id": "C4-W",
+          "name": "C4 西側高山",
+          "criteria": {
+            "cold": [
+              -50,
+              0
+            ],
+            "warm": [
+              -10,
+              24
+            ]
+          },
+          "P_seasons_mm": [
+            131.87876461022893,
+            122.56645479069435,
+            210.18869772964806,
+            216.09161199395777
+          ],
+          "T_seasons_C": [
+            -17.134246828620515,
+            3.320041995316716,
+            -7.749667247479841,
+            -27.28521910642941
+          ],
+          "values": {
+            "p": 680.7255291245291,
+            "p_min": 122.56645479069435,
+            "warm": 3.320041995316716,
+            "cold": -27.28521910642941,
+            "summer_winter_ratio": 0.5671967257762948
+          },
+          "checks": {
+            "cold": true,
+            "warm": true
+          },
+          "pass": true
+        },
+        {
+          "id": "C5-T",
+          "name": "C5 熱帯大流域森林",
+          "criteria": {
+            "p": [
+              1200,
+              4000
+            ],
+            "p_min": [
+              120,
+              1500
+            ],
+            "cold": [
+              18,
+              40
+            ]
+          },
+          "P_seasons_mm": [
+            447.43636956955885,
+            174.1703084959378,
+            261.9211396625753,
+            1081.184929553806
+          ],
+          "T_seasons_C": [
+            28.177784351961748,
+            20.070027363953297,
+            25.40189449863207,
+            29.62970897312767
+          ],
+          "values": {
+            "p": 1964.712747281878,
+            "p_min": 174.1703084959378,
+            "warm": 29.62970897312767,
+            "cold": 20.070027363953297,
+            "summer_winter_ratio": 0.16109206088158862
+          },
+          "checks": {
+            "p": true,
+            "p_min": true,
+            "cold": true
+          },
+          "pass": true
+        },
+        {
+          "id": "C5-S",
+          "name": "C5 南部草原",
+          "criteria": {
+            "p": [
+              250,
+              1000
+            ],
+            "warm": [
+              12,
+              30
+            ]
+          },
+          "P_seasons_mm": [
+            114.71598577806398,
+            171.5167464122207,
+            102.14903645582064,
+            184.6701607616406
+          ],
+          "T_seasons_C": [
+            15.22540073597553,
+            0.26512966934998655,
+            8.377989081894993,
+            23.24532107470501
+          ],
+          "values": {
+            "p": 573.0519294077459,
+            "p_min": 102.14903645582064,
+            "warm": 23.24532107470501,
+            "cold": 0.26512966934998655,
+            "summer_winter_ratio": 0.9287734721453055
+          },
+          "checks": {
+            "p": true,
+            "warm": true
+          },
+          "pass": true
+        },
+        {
+          "id": "C6-D",
+          "name": "C6 内陸乾燥盆地",
+          "criteria": {
+            "p": [
+              0,
+              350
+            ],
+            "warm": [
+              18,
+              40
+            ]
+          },
+          "P_seasons_mm": [
+            25.877201054807355,
+            35.69614446104275,
+            20.087741886136424,
+            100.54102234409142
+          ],
+          "T_seasons_C": [
+            21.185928611904995,
+            5.777626777621482,
+            14.827754351120559,
+            27.672970691094903
+          ],
+          "values": {
+            "p": 182.20210974607795,
+            "p_min": 20.087741886136424,
+            "warm": 27.672970691094903,
+            "cold": 5.777626777621482,
+            "summer_winter_ratio": 0.3550405956573261
+          },
+          "checks": {
+            "p": true,
+            "warm": true
+          },
+          "pass": true
+        },
+        {
+          "id": "C6-E",
+          "name": "C6 東岸生活圏候補",
+          "criteria": {
+            "p": [
+              500,
+              1800
+            ],
+            "warm": [
+              18,
+              38
+            ]
+          },
+          "P_seasons_mm": [
+            162.65394927809442,
+            14.594979977596498,
+            27.111384237055333,
+            401.7302229450173
+          ],
+          "T_seasons_C": [
+            23.472670911202034,
+            10.828289357279155,
+            18.30175866185683,
+            28.657656710072793
+          ],
+          "values": {
+            "p": 606.0905364377636,
+            "p_min": 14.594979977596498,
+            "warm": 28.657656710072793,
+            "cold": 10.828289357279155,
+            "summer_winter_ratio": 0.036330301142401315
+          },
+          "checks": {
+            "p": true,
+            "warm": true
+          },
+          "pass": true
+        },
+        {
+          "id": "C7-I",
+          "name": "C7 氷床内陸候補",
+          "criteria": {
+            "warm": [
+              -60,
+              0
+            ],
+            "p": [
+              10,
+              400
+            ]
+          },
+          "P_seasons_mm": [
+            9.676436985026797,
+            2.0978565793690334,
+            1.4956790663811905,
+            24.239213927135488
+          ],
+          "T_seasons_C": [
+            -28.13786847334524,
+            -44.9608921724094,
+            -40.863113419854,
+            -2.694913534150531
+          ],
+          "values": {
+            "p": 37.50918655791251,
+            "p_min": 1.4956790663811905,
+            "warm": -2.694913534150531,
+            "cold": -44.9608921724094,
+            "summer_winter_ratio": 0.08654804506760469
+          },
+          "checks": {
+            "warm": true,
+            "p": true
+          },
+          "pass": true
+        },
+        {
+          "id": "C7-C",
+          "name": "C7 沿岸露岩候補",
+          "criteria": {
+            "warm": [
+              -10,
+              12
+            ],
+            "p": [
+              20,
+              800
+            ]
+          },
+          "P_seasons_mm": [
+            155.16745197678054,
+            33.32251792935004,
+            110.95505671540496,
+            161.16731073877244
+          ],
+          "T_seasons_C": [
+            -5.289514511763151,
+            -20.47893464762775,
+            -13.998859208118612,
+            5.716479128702228
+          ],
+          "values": {
+            "p": 460.612337360308,
+            "p_min": 33.32251792935004,
+            "warm": 5.716479128702228,
+            "cold": -20.47893464762775,
+            "summer_winter_ratio": 0.20675729945857785
+          },
+          "checks": {
+            "warm": true,
+            "p": true
+          },
+          "pass": true
+        }
+      ],
+      "new5": [
+        {
+          "reference": "OMN",
+          "cells": 2954,
+          "mean_P_mm_model_year": 1279.41056102125,
+          "mean_P_season": [
+            136.65256360377228,
+            633.5403423659858,
+            399.0471437813128,
+            110.17051127017007
+          ],
+          "land_T_coarse_season": [
+            22.879935716874343,
+            29.12582001912768,
+            26.22002748164792,
+            17.681824827667683
+          ],
+          "lowland_cells": 2637,
+          "lowland_P_mm_model_year": 1339.5376402223685,
+          "upland_P_mm_model_year": 779.2367192125766,
+          "model_runoff_land_mm_mean": 532.1541156368467,
+          "delta_from_L_mm": -185.53749562768985
+        },
+        {
+          "reference": "ARE",
+          "cells": 780,
+          "mean_P_mm_model_year": 1183.055752139084,
+          "mean_P_season": [
+            219.90708656846584,
+            483.24987804665443,
+            328.8258461971025,
+            151.0729413268607
+          ],
+          "land_T_coarse_season": [
+            20.85252605521199,
+            28.335975070014026,
+            24.68972826626449,
+            15.121311505793225
+          ],
+          "lowland_cells": 700,
+          "lowland_P_mm_model_year": 1222.0246002147653,
+          "upland_P_mm_model_year": 842.0783314768727,
+          "model_runoff_land_mm_mean": 405.4329627327486,
+          "delta_from_L_mm": -85.18788610197453
+        },
+        {
+          "reference": "KWT",
+          "cells": 137,
+          "mean_P_mm_model_year": 155.040955365965,
+          "mean_P_season": [
+            11.187571987476717,
+            64.02932501859898,
+            12.51507001867895,
+            67.30898834121031
+          ],
+          "land_T_coarse_season": [
+            17.586945548680593,
+            27.16215501843377,
+            22.273519618218074,
+            11.02324501506603
+          ],
+          "lowland_cells": 137,
+          "lowland_P_mm_model_year": 155.040955365965,
+          "upland_P_mm_model_year": null,
+          "model_runoff_land_mm_mean": 1.6619955842982401,
+          "delta_from_L_mm": -1.0372735939320705
+        },
+        {
+          "reference": "QAT",
+          "cells": 125,
+          "mean_P_mm_model_year": 295.33285912609466,
+          "mean_P_season": [
+            50.97619052591271,
+            132.3401269619093,
+            77.885595346797,
+            34.13094629147579
+          ],
+          "land_T_coarse_season": [
+            20.537495356371533,
+            28.050993750630305,
+            24.33588980108843,
+            14.97322669945283
+          ],
+          "lowland_cells": 125,
+          "lowland_P_mm_model_year": 295.33285912609466,
+          "upland_P_mm_model_year": null,
+          "model_runoff_land_mm_mean": 1.400976842242957,
+          "delta_from_L_mm": -38.44619600053517
+        },
+        {
+          "reference": "PSX",
+          "cells": 47,
+          "mean_P_mm_model_year": 440.26315781924706,
+          "mean_P_season": [
+            92.57876564092331,
+            156.7837220296666,
+            117.1894099015021,
+            73.71126024715521
+          ],
+          "land_T_coarse_season": [
+            15.681759145008249,
+            25.998949056460745,
+            20.648348467705596,
+            9.556181785057392
+          ],
+          "lowland_cells": 47,
+          "lowland_P_mm_model_year": 440.26315781924706,
+          "upland_P_mm_model_year": null,
+          "model_runoff_land_mm_mean": 10.444942103518631,
+          "delta_from_L_mm": 10.635764970815615
+        }
+      ],
+      "global_model_year_precip_mean_land": 999.6394135745741
+    },
+    {
+      "case": "evap-half",
+      "controls": {},
+      "full_output_SHA256": "58ebb329199fcaa5dcc23b0a2f9a81f442b4df22fa5d60abcf665bced4e22ab6",
+      "old17_pass": 9,
+      "old17_failed": [
+        "C1-S",
+        "C1-I",
+        "C2-M",
+        "C3-T",
+        "C3-S",
+        "C5-T",
+        "C5-S",
+        "C6-E"
+      ],
+      "five_contrasts_pass": 5,
+      "old17": [
+        {
+          "id": "C1-S",
+          "name": "C1 南部季節雨平野",
+          "criteria": {
+            "p": [
+              700,
+              2400
+            ],
+            "warm": [
+              20,
+              40
+            ],
+            "summer_winter_ratio": [
+              2,
+              1000
+            ]
+          },
+          "P_seasons_mm": [
+            0.4585116069290031,
+            277.1331994647209,
+            167.4788549064028,
+            4.965100895435201
+          ],
+          "T_seasons_C": [
+            21.62842216713941,
+            30.216788865599565,
+            26.11620193946987,
+            14.7624563860697
+          ],
+          "values": {
+            "p": 450.0356668734879,
+            "p_min": 0.4585116069290031,
+            "warm": 30.216788865599565,
+            "cold": 14.7624563860697,
+            "summer_winter_ratio": 55.81622716257605
+          },
+          "checks": {
+            "p": false,
+            "warm": true,
+            "summer_winter_ratio": true
+          },
+          "pass": false
+        },
+        {
+          "id": "C1-P",
+          "name": "C1 北側高原・雨陰",
+          "criteria": {
+            "p": [
+              0,
+              600
+            ],
+            "cold": [
+              -65,
+              0
+            ]
+          },
+          "P_seasons_mm": [
+            6.29646989767091,
+            33.8627239340398,
+            10.872527361229418,
+            8.212312045513011
+          ],
+          "T_seasons_C": [
+            -16.067034409480314,
+            3.6428087066417323,
+            -6.892130070834411,
+            -27.758799904107132
+          ],
+          "values": {
+            "p": 59.24403323845314,
+            "p_min": 6.29646989767091,
+            "warm": 3.6428087066417323,
+            "cold": -27.758799904107132,
+            "summer_winter_ratio": 4.12340930865401
+          },
+          "checks": {
+            "p": true,
+            "cold": true
+          },
+          "pass": true
+        },
+        {
+          "id": "C1-I",
+          "name": "C1 東方温帯群島",
+          "criteria": {
+            "p": [
+              600,
+              2400
+            ],
+            "warm": [
+              15,
+              32
+            ],
+            "cold": [
+              -10,
+              15
+            ]
+          },
+          "P_seasons_mm": [
+            34.043698878319326,
+            221.06570227655138,
+            176.16283716416848,
+            42.808293332838986
+          ],
+          "T_seasons_C": [
+            12.946155783246697,
+            24.680328352995478,
+            18.511983970406785,
+            6.445259180293772
+          ],
+          "values": {
+            "p": 474.0805316518782,
+            "p_min": 34.043698878319326,
+            "warm": 24.680328352995478,
+            "cold": 6.445259180293772,
+            "summer_winter_ratio": 5.164085859666076
+          },
+          "checks": {
+            "p": false,
+            "warm": true,
+            "cold": true
+          },
+          "pass": false
+        },
+        {
+          "id": "C1-N",
+          "name": "C1 北方森林",
+          "criteria": {
+            "p": [
+              200,
+              1200
+            ],
+            "warm": [
+              10,
+              25
+            ],
+            "cold": [
+              -55,
+              0
+            ]
+          },
+          "P_seasons_mm": [
+            23.366088474825823,
+            151.61541726918017,
+            88.05527805650478,
+            13.621645046344801
+          ],
+          "T_seasons_C": [
+            -16.816693531025017,
+            14.208458240874524,
+            -4.081528826340445,
+            -29.49558267598179
+          ],
+          "values": {
+            "p": 276.65842884685554,
+            "p_min": 13.621645046344801,
+            "warm": 14.208458240874524,
+            "cold": -29.49558267598179,
+            "summer_winter_ratio": 11.13047776192526
+          },
+          "checks": {
+            "p": true,
+            "warm": true,
+            "cold": true
+          },
+          "pass": true
+        },
+        {
+          "id": "C2-M",
+          "name": "C2 中部河川平野",
+          "criteria": {
+            "p": [
+              450,
+              1400
+            ],
+            "warm": [
+              12,
+              30
+            ],
+            "cold": [
+              -20,
+              10
+            ]
+          },
+          "P_seasons_mm": [
+            46.474568435984196,
+            140.3741898969754,
+            111.68220091865608,
+            66.70648395673038
+          ],
+          "T_seasons_C": [
+            -6.555482930092556,
+            18.494169618754547,
+            4.261141742912445,
+            -18.482255900297666
+          ],
+          "values": {
+            "p": 365.23744320834606,
+            "p_min": 46.474568435984196,
+            "warm": 18.494169618754547,
+            "cold": -18.482255900297666,
+            "summer_winter_ratio": 2.104356002154604
+          },
+          "checks": {
+            "p": false,
+            "warm": true,
+            "cold": true
+          },
+          "pass": false
+        },
+        {
+          "id": "C2-S",
+          "name": "C2 南部温暖半島候補",
+          "criteria": {
+            "p": [
+              300,
+              1400
+            ],
+            "warm": [
+              20,
+              38
+            ],
+            "cold": [
+              -5,
+              18
+            ]
+          },
+          "P_seasons_mm": [
+            86.88043314196938,
+            128.19716428309923,
+            81.39014803651149,
+            101.66076826306099
+          ],
+          "T_seasons_C": [
+            9.087530538769066,
+            23.597285218032834,
+            15.812745265430214,
+            1.4613708163626893
+          ],
+          "values": {
+            "p": 398.1285137246411,
+            "p_min": 81.39014803651149,
+            "warm": 23.597285218032834,
+            "cold": 1.4613708163626893,
+            "summer_winter_ratio": 1.2610288754790022
+          },
+          "checks": {
+            "p": true,
+            "warm": true,
+            "cold": true
+          },
+          "pass": true
+        },
+        {
+          "id": "C3-T",
+          "name": "C3 中央熱帯森林",
+          "criteria": {
+            "p": [
+              1200,
+              4000
+            ],
+            "p_min": [
+              120,
+              1500
+            ],
+            "cold": [
+              18,
+              40
+            ]
+          },
+          "P_seasons_mm": [
+            240.77754517446192,
+            262.6682461911811,
+            373.5310711825384,
+            180.40348489344873
+          ],
+          "T_seasons_C": [
+            26.94679543602606,
+            28.53341428808533,
+            28.54199252614039,
+            23.040112051826675
+          ],
+          "values": {
+            "p": 1057.3803474416302,
+            "p_min": 180.40348489344873,
+            "warm": 28.54199252614039,
+            "cold": 23.040112051826675,
+            "summer_winter_ratio": 1.4560042803292863
+          },
+          "checks": {
+            "p": false,
+            "p_min": true,
+            "cold": true
+          },
+          "pass": false
+        },
+        {
+          "id": "C3-D",
+          "name": "C3 北部乾燥域",
+          "criteria": {
+            "p": [
+              0,
+              350
+            ],
+            "warm": [
+              20,
+              45
+            ]
+          },
+          "P_seasons_mm": [
+            23.319626809518358,
+            86.92431822891318,
+            44.1763996659817,
+            11.818925608225701
+          ],
+          "T_seasons_C": [
+            19.07371866113583,
+            29.73063730343458,
+            24.482784744766406,
+            11.103718892334538
+          ],
+          "values": {
+            "p": 166.23927031263895,
+            "p_min": 11.818925608225701,
+            "warm": 29.73063730343458,
+            "cold": 11.103718892334538,
+            "summer_winter_ratio": 7.354671745155571
+          },
+          "checks": {
+            "p": true,
+            "warm": true
+          },
+          "pass": true
+        },
+        {
+          "id": "C3-S",
+          "name": "C3 南方草原",
+          "criteria": {
+            "p": [
+              300,
+              1200
+            ],
+            "warm": [
+              18,
+              38
+            ]
+          },
+          "P_seasons_mm": [
+            16.927248628095185,
+            45.59561598655317,
+            17.047518113599573,
+            84.07043240672844
+          ],
+          "T_seasons_C": [
+            20.514491734681386,
+            8.210973559100081,
+            15.54045444943954,
+            25.341608399337744
+          ],
+          "values": {
+            "p": 163.64081513497638,
+            "p_min": 16.927248628095185,
+            "warm": 25.341608399337744,
+            "cold": 8.210973559100081,
+            "summer_winter_ratio": 0.5423502018636459
+          },
+          "checks": {
+            "p": false,
+            "warm": true
+          },
+          "pass": false
+        },
+        {
+          "id": "C4-P",
+          "name": "C4 中央大平原",
+          "criteria": {
+            "p": [
+              300,
+              1200
+            ],
+            "warm": [
+              15,
+              35
+            ],
+            "cold": [
+              -30,
+              8
+            ]
+          },
+          "P_seasons_mm": [
+            76.35187673004886,
+            176.065010569542,
+            162.39035690812025,
+            36.342474099365255
+          ],
+          "T_seasons_C": [
+            2.1730253147897143,
+            23.941911668619547,
+            11.97472516487006,
+            -9.557655271785736
+          ],
+          "values": {
+            "p": 451.1497183070764,
+            "p_min": 36.342474099365255,
+            "warm": 23.941911668619547,
+            "cold": -9.557655271785736,
+            "summer_winter_ratio": 4.844607169235545
+          },
+          "checks": {
+            "p": true,
+            "warm": true,
+            "cold": true
+          },
+          "pass": true
+        },
+        {
+          "id": "C4-W",
+          "name": "C4 西側高山",
+          "criteria": {
+            "cold": [
+              -50,
+              0
+            ],
+            "warm": [
+              -10,
+              24
+            ]
+          },
+          "P_seasons_mm": [
+            156.60988458045438,
+            136.02624229043815,
+            261.03154710906176,
+            240.88746902917336
+          ],
+          "T_seasons_C": [
+            -17.134246828620515,
+            3.320041995316716,
+            -7.749667247479841,
+            -27.28521910642941
+          ],
+          "values": {
+            "p": 794.5551430091276,
+            "p_min": 136.02624229043815,
+            "warm": 3.320041995316716,
+            "cold": -27.28521910642941,
+            "summer_winter_ratio": 0.5646879135666634
+          },
+          "checks": {
+            "cold": true,
+            "warm": true
+          },
+          "pass": true
+        },
+        {
+          "id": "C5-T",
+          "name": "C5 熱帯大流域森林",
+          "criteria": {
+            "p": [
+              1200,
+              4000
+            ],
+            "p_min": [
+              120,
+              1500
+            ],
+            "cold": [
+              18,
+              40
+            ]
+          },
+          "P_seasons_mm": [
+            264.00352599478504,
+            122.8784001908781,
+            105.13459295582449,
+            507.1207306050652
+          ],
+          "T_seasons_C": [
+            28.177784351961748,
+            20.070027363953297,
+            25.40189449863207,
+            29.62970897312767
+          ],
+          "values": {
+            "p": 999.1372497465528,
+            "p_min": 105.13459295582449,
+            "warm": 29.62970897312767,
+            "cold": 20.070027363953297,
+            "summer_winter_ratio": 0.242306008757061
+          },
+          "checks": {
+            "p": false,
+            "p_min": false,
+            "cold": true
+          },
+          "pass": false
+        },
+        {
+          "id": "C5-S",
+          "name": "C5 南部草原",
+          "criteria": {
+            "p": [
+              250,
+              1000
+            ],
+            "warm": [
+              12,
+              30
+            ]
+          },
+          "P_seasons_mm": [
+            33.59665511588565,
+            40.68615538792008,
+            36.142168990998634,
+            92.2532486913238
+          ],
+          "T_seasons_C": [
+            15.22540073597553,
+            0.26512966934998655,
+            8.377989081894993,
+            23.24532107470501
+          ],
+          "values": {
+            "p": 202.67822818612817,
+            "p_min": 33.59665511588565,
+            "warm": 23.24532107470501,
+            "cold": 0.26512966934998655,
+            "summer_winter_ratio": 0.4410268035552283
+          },
+          "checks": {
+            "p": false,
+            "warm": true
+          },
+          "pass": false
+        },
+        {
+          "id": "C6-D",
+          "name": "C6 内陸乾燥盆地",
+          "criteria": {
+            "p": [
+              0,
+              350
+            ],
+            "warm": [
+              18,
+              40
+            ]
+          },
+          "P_seasons_mm": [
+            13.849543813219483,
+            18.738828407014864,
+            10.944115105396932,
+            78.61253934507123
+          ],
+          "T_seasons_C": [
+            21.185928611904995,
+            5.777626777621482,
+            14.827754351120559,
+            27.672970691094903
+          ],
+          "values": {
+            "p": 122.1450266707025,
+            "p_min": 10.944115105396932,
+            "warm": 27.672970691094903,
+            "cold": 5.777626777621482,
+            "summer_winter_ratio": 0.23836945814408084
+          },
+          "checks": {
+            "p": true,
+            "warm": true
+          },
+          "pass": true
+        },
+        {
+          "id": "C6-E",
+          "name": "C6 東岸生活圏候補",
+          "criteria": {
+            "p": [
+              500,
+              1800
+            ],
+            "warm": [
+              18,
+              38
+            ]
+          },
+          "P_seasons_mm": [
+            78.8727973516498,
+            6.125676873851432,
+            17.040033901800346,
+            252.38960849867257
+          ],
+          "T_seasons_C": [
+            23.472670911202034,
+            10.828289357279155,
+            18.30175866185683,
+            28.657656710072793
+          ],
+          "values": {
+            "p": 354.42811662597416,
+            "p_min": 6.125676873851432,
+            "warm": 28.657656710072793,
+            "cold": 10.828289357279155,
+            "summer_winter_ratio": 0.02427071744470672
+          },
+          "checks": {
+            "p": false,
+            "warm": true
+          },
+          "pass": false
+        },
+        {
+          "id": "C7-I",
+          "name": "C7 氷床内陸候補",
+          "criteria": {
+            "warm": [
+              -60,
+              0
+            ],
+            "p": [
+              10,
+              400
+            ]
+          },
+          "P_seasons_mm": [
+            5.61640693098568,
+            0.8159438397721687,
+            0.6524787059100282,
+            14.259935463981439
+          ],
+          "T_seasons_C": [
+            -28.13786847334524,
+            -44.9608921724094,
+            -40.863113419854,
+            -2.694913534150531
+          ],
+          "values": {
+            "p": 21.344764940649316,
+            "p_min": 0.6524787059100282,
+            "warm": -2.694913534150531,
+            "cold": -44.9608921724094,
+            "summer_winter_ratio": 0.05721932205325377
+          },
+          "checks": {
+            "warm": true,
+            "p": true
+          },
+          "pass": true
+        },
+        {
+          "id": "C7-C",
+          "name": "C7 沿岸露岩候補",
+          "criteria": {
+            "warm": [
+              -10,
+              12
+            ],
+            "p": [
+              20,
+              800
+            ]
+          },
+          "P_seasons_mm": [
+            85.8210175892214,
+            17.046294533178138,
+            54.38488843985471,
+            107.86383238410107
+          ],
+          "T_seasons_C": [
+            -5.289514511763151,
+            -20.47893464762775,
+            -13.998859208118612,
+            5.716479128702228
+          ],
+          "values": {
+            "p": 265.11603294635535,
+            "p_min": 17.046294533178138,
+            "warm": 5.716479128702228,
+            "cold": -20.47893464762775,
+            "summer_winter_ratio": 0.15803531319447842
+          },
+          "checks": {
+            "warm": true,
+            "p": true
+          },
+          "pass": true
+        }
+      ],
+      "new5": [
+        {
+          "reference": "OMN",
+          "cells": 2954,
+          "mean_P_mm_model_year": 800.4181373247587,
+          "mean_P_season": [
+            75.46618510560901,
+            353.91215862114984,
+            306.63594156521134,
+            64.403852032787
+          ],
+          "land_T_coarse_season": [
+            22.879935716874343,
+            29.12582001912768,
+            26.22002748164792,
+            17.681824827667683
+          ],
+          "lowland_cells": 2637,
+          "lowland_P_mm_model_year": 743.6413171127141,
+          "upland_P_mm_model_year": 1272.7224745460899,
+          "model_runoff_land_mm_mean": 193.44990654709918,
+          "delta_from_L_mm": -664.5299193241812
+        },
+        {
+          "reference": "ARE",
+          "cells": 780,
+          "mean_P_mm_model_year": 603.5073573898476,
+          "mean_P_season": [
+            109.48968681185401,
+            209.33229892880587,
+            219.57149407019315,
+            65.11387757899581
+          ],
+          "land_T_coarse_season": [
+            20.85252605521199,
+            28.335975070014026,
+            24.68972826626449,
+            15.121311505793225
+          ],
+          "lowland_cells": 700,
+          "lowland_P_mm_model_year": 527.5791427576073,
+          "upland_P_mm_model_year": 1267.8792354219509,
+          "model_runoff_land_mm_mean": 122.10034954336163,
+          "delta_from_L_mm": -664.736280851211
+        },
+        {
+          "reference": "KWT",
+          "cells": 137,
+          "mean_P_mm_model_year": 90.45128297026784,
+          "mean_P_season": [
+            7.506339103048935,
+            38.291487888668385,
+            7.96217622526578,
+            36.691279753284796
+          ],
+          "land_T_coarse_season": [
+            17.586945548680593,
+            27.16215501843377,
+            22.273519618218074,
+            11.02324501506603
+          ],
+          "lowland_cells": 137,
+          "lowland_P_mm_model_year": 90.45128297026784,
+          "upland_P_mm_model_year": null,
+          "model_runoff_land_mm_mean": 0.36180513188107133,
+          "delta_from_L_mm": -65.62694598962923
+        },
+        {
+          "reference": "QAT",
+          "cells": 125,
+          "mean_P_mm_model_year": 173.91163071073552,
+          "mean_P_season": [
+            30.186639527738873,
+            75.3812313756828,
+            50.714643233410364,
+            17.629116573903328
+          ],
+          "land_T_coarse_season": [
+            20.537495356371533,
+            28.050993750630305,
+            24.33588980108843,
+            14.97322669945283
+          ],
+          "lowland_cells": 125,
+          "lowland_P_mm_model_year": 173.91163071073552,
+          "upland_P_mm_model_year": null,
+          "model_runoff_land_mm_mean": 0.6991224680673577,
+          "delta_from_L_mm": -159.8674244158943
+        },
+        {
+          "reference": "PSX",
+          "cells": 47,
+          "mean_P_mm_model_year": 212.9006930441379,
+          "mean_P_season": [
+            43.92467062134995,
+            82.23089940567608,
+            48.85601935777688,
+            37.88910365933488
+          ],
+          "land_T_coarse_season": [
+            15.681759145008249,
+            25.998949056460745,
+            20.648348467705596,
+            9.556181785057392
+          ],
+          "lowland_cells": 47,
+          "lowland_P_mm_model_year": 212.9006930441379,
+          "upland_P_mm_model_year": null,
+          "model_runoff_land_mm_mean": 0.8517664926883144,
+          "delta_from_L_mm": -216.72669980429353
+        }
+      ],
+      "global_model_year_precip_mean_land": 617.4906673588097
+    },
+    {
+      "case": "evap-75",
+      "controls": {},
+      "full_output_SHA256": "099cec4e6503e0fcc70c46b1df7ac397c21620150630065bcd0efabcb97f7da8",
+      "old17_pass": 15,
+      "old17_failed": [
+        "C1-S",
+        "C3-S"
+      ],
+      "five_contrasts_pass": 5,
+      "old17": [
+        {
+          "id": "C1-S",
+          "name": "C1 南部季節雨平野",
+          "criteria": {
+            "p": [
+              700,
+              2400
+            ],
+            "warm": [
+              20,
+              40
+            ],
+            "summer_winter_ratio": [
+              2,
+              1000
+            ]
+          },
+          "P_seasons_mm": [
+            0.4993169586389221,
+            383.9888300548617,
+            192.1943956983092,
+            13.525442847472595
+          ],
+          "T_seasons_C": [
+            21.62842216713941,
+            30.216788865599565,
+            26.11620193946987,
+            14.7624563860697
+          ],
+          "values": {
+            "p": 590.2079855592824,
+            "p_min": 0.4993169586389221,
+            "warm": 30.216788865599565,
+            "cold": 14.7624563860697,
+            "summer_winter_ratio": 28.390111465120345
+          },
+          "checks": {
+            "p": false,
+            "warm": true,
+            "summer_winter_ratio": true
+          },
+          "pass": false
+        },
+        {
+          "id": "C1-P",
+          "name": "C1 北側高原・雨陰",
+          "criteria": {
+            "p": [
+              0,
+              600
+            ],
+            "cold": [
+              -65,
+              0
+            ]
+          },
+          "P_seasons_mm": [
+            7.727279361134109,
+            40.03289742529626,
+            13.609693563497045,
+            11.327507359203045
+          ],
+          "T_seasons_C": [
+            -16.067034409480314,
+            3.6428087066417323,
+            -6.892130070834411,
+            -27.758799904107132
+          ],
+          "values": {
+            "p": 72.69737770913046,
+            "p_min": 7.727279361134109,
+            "warm": 3.6428087066417323,
+            "cold": -27.758799904107132,
+            "summer_winter_ratio": 3.5341312219736936
+          },
+          "checks": {
+            "p": true,
+            "cold": true
+          },
+          "pass": true
+        },
+        {
+          "id": "C1-I",
+          "name": "C1 東方温帯群島",
+          "criteria": {
+            "p": [
+              600,
+              2400
+            ],
+            "warm": [
+              15,
+              32
+            ],
+            "cold": [
+              -10,
+              15
+            ]
+          },
+          "P_seasons_mm": [
+            59.01710218550948,
+            350.46955463121697,
+            258.1808010260078,
+            66.38909182330075
+          ],
+          "T_seasons_C": [
+            12.946155783246697,
+            24.680328352995478,
+            18.511983970406785,
+            6.445259180293772
+          ],
+          "values": {
+            "p": 734.056549666035,
+            "p_min": 59.01710218550948,
+            "warm": 24.680328352995478,
+            "cold": 6.445259180293772,
+            "summer_winter_ratio": 5.279023179952762
+          },
+          "checks": {
+            "p": true,
+            "warm": true,
+            "cold": true
+          },
+          "pass": true
+        },
+        {
+          "id": "C1-N",
+          "name": "C1 北方森林",
+          "criteria": {
+            "p": [
+              200,
+              1200
+            ],
+            "warm": [
+              10,
+              25
+            ],
+            "cold": [
+              -55,
+              0
+            ]
+          },
+          "P_seasons_mm": [
+            34.500043211396985,
+            161.98497091338487,
+            96.25748299580195,
+            16.41885200318832
+          ],
+          "T_seasons_C": [
+            -16.816693531025017,
+            14.208458240874524,
+            -4.081528826340445,
+            -29.49558267598179
+          ],
+          "values": {
+            "p": 309.16134912377214,
+            "p_min": 16.41885200318832,
+            "warm": 14.208458240874524,
+            "cold": -29.49558267598179,
+            "summer_winter_ratio": 9.865791523178938
+          },
+          "checks": {
+            "p": true,
+            "warm": true,
+            "cold": true
+          },
+          "pass": true
+        },
+        {
+          "id": "C2-M",
+          "name": "C2 中部河川平野",
+          "criteria": {
+            "p": [
+              450,
+              1400
+            ],
+            "warm": [
+              12,
+              30
+            ],
+            "cold": [
+              -20,
+              10
+            ]
+          },
+          "P_seasons_mm": [
+            66.52180049361523,
+            163.26880344061595,
+            139.79250935274536,
+            89.83982145610919
+          ],
+          "T_seasons_C": [
+            -6.555482930092556,
+            18.494169618754547,
+            4.261141742912445,
+            -18.482255900297666
+          ],
+          "values": {
+            "p": 459.42293474308576,
+            "p_min": 66.52180049361523,
+            "warm": 18.494169618754547,
+            "cold": -18.482255900297666,
+            "summer_winter_ratio": 1.8173322341293847
+          },
+          "checks": {
+            "p": true,
+            "warm": true,
+            "cold": true
+          },
+          "pass": true
+        },
+        {
+          "id": "C2-S",
+          "name": "C2 南部温暖半島候補",
+          "criteria": {
+            "p": [
+              300,
+              1400
+            ],
+            "warm": [
+              20,
+              38
+            ],
+            "cold": [
+              -5,
+              18
+            ]
+          },
+          "P_seasons_mm": [
+            114.6796553854471,
+            172.72701505638122,
+            130.37704132380156,
+            145.82154716996462
+          ],
+          "T_seasons_C": [
+            9.087530538769066,
+            23.597285218032834,
+            15.812745265430214,
+            1.4613708163626893
+          ],
+          "values": {
+            "p": 563.6052589355945,
+            "p_min": 114.6796553854471,
+            "warm": 23.597285218032834,
+            "cold": 1.4613708163626893,
+            "summer_winter_ratio": 1.1845095488875625
+          },
+          "checks": {
+            "p": true,
+            "warm": true,
+            "cold": true
+          },
+          "pass": true
+        },
+        {
+          "id": "C3-T",
+          "name": "C3 中央熱帯森林",
+          "criteria": {
+            "p": [
+              1200,
+              4000
+            ],
+            "p_min": [
+              120,
+              1500
+            ],
+            "cold": [
+              18,
+              40
+            ]
+          },
+          "P_seasons_mm": [
+            290.8096825291692,
+            296.16160189069416,
+            409.5170211549109,
+            206.1045174038588
+          ],
+          "T_seasons_C": [
+            26.94679543602606,
+            28.53341428808533,
+            28.54199252614039,
+            23.040112051826675
+          ],
+          "values": {
+            "p": 1202.592822978633,
+            "p_min": 206.1045174038588,
+            "warm": 28.54199252614039,
+            "cold": 23.040112051826675,
+            "summer_winter_ratio": 1.4369486201526083
+          },
+          "checks": {
+            "p": true,
+            "p_min": true,
+            "cold": true
+          },
+          "pass": true
+        },
+        {
+          "id": "C3-D",
+          "name": "C3 北部乾燥域",
+          "criteria": {
+            "p": [
+              0,
+              350
+            ],
+            "warm": [
+              20,
+              45
+            ]
+          },
+          "P_seasons_mm": [
+            33.73326969452246,
+            115.26626306179651,
+            67.70890242005981,
+            17.469748633008393
+          ],
+          "T_seasons_C": [
+            19.07371866113583,
+            29.73063730343458,
+            24.482784744766406,
+            11.103718892334538
+          ],
+          "values": {
+            "p": 234.17818380938718,
+            "p_min": 17.469748633008393,
+            "warm": 29.73063730343458,
+            "cold": 11.103718892334538,
+            "summer_winter_ratio": 6.59804931846618
+          },
+          "checks": {
+            "p": true,
+            "warm": true
+          },
+          "pass": true
+        },
+        {
+          "id": "C3-S",
+          "name": "C3 南方草原",
+          "criteria": {
+            "p": [
+              300,
+              1200
+            ],
+            "warm": [
+              18,
+              38
+            ]
+          },
+          "P_seasons_mm": [
+            30.56308038678501,
+            68.27931465565386,
+            25.46433764466427,
+            111.5243807357912
+          ],
+          "T_seasons_C": [
+            20.514491734681386,
+            8.210973559100081,
+            15.54045444943954,
+            25.341608399337744
+          ],
+          "values": {
+            "p": 235.83111342289433,
+            "p_min": 25.46433764466427,
+            "warm": 25.341608399337744,
+            "cold": 8.210973559100081,
+            "summer_winter_ratio": 0.612236662559124
+          },
+          "checks": {
+            "p": false,
+            "warm": true
+          },
+          "pass": false
+        },
+        {
+          "id": "C4-P",
+          "name": "C4 中央大平原",
+          "criteria": {
+            "p": [
+              300,
+              1200
+            ],
+            "warm": [
+              15,
+              35
+            ],
+            "cold": [
+              -30,
+              8
+            ]
+          },
+          "P_seasons_mm": [
+            97.01050553779604,
+            230.33483742448018,
+            200.622784611449,
+            52.111129045964624
+          ],
+          "T_seasons_C": [
+            2.1730253147897143,
+            23.941911668619547,
+            11.97472516487006,
+            -9.557655271785736
+          ],
+          "values": {
+            "p": 580.0792566196899,
+            "p_min": 52.111129045964624,
+            "warm": 23.941911668619547,
+            "cold": -9.557655271785736,
+            "summer_winter_ratio": 4.420069985843395
+          },
+          "checks": {
+            "p": true,
+            "warm": true,
+            "cold": true
+          },
+          "pass": true
+        },
+        {
+          "id": "C4-W",
+          "name": "C4 西側高山",
+          "criteria": {
+            "cold": [
+              -50,
+              0
+            ],
+            "warm": [
+              -10,
+              24
+            ]
+          },
+          "P_seasons_mm": [
+            229.67736752234842,
+            187.04729382579131,
+            373.35985426954505,
+            350.858310744595
+          ],
+          "T_seasons_C": [
+            -17.134246828620515,
+            3.320041995316716,
+            -7.749667247479841,
+            -27.28521910642941
+          ],
+          "values": {
+            "p": 1140.9428263622797,
+            "p_min": 187.04729382579131,
+            "warm": 3.320041995316716,
+            "cold": -27.28521910642941,
+            "summer_winter_ratio": 0.5331134765735994
+          },
+          "checks": {
+            "cold": true,
+            "warm": true
+          },
+          "pass": true
+        },
+        {
+          "id": "C5-T",
+          "name": "C5 熱帯大流域森林",
+          "criteria": {
+            "p": [
+              1200,
+              4000
+            ],
+            "p_min": [
+              120,
+              1500
+            ],
+            "cold": [
+              18,
+              40
+            ]
+          },
+          "P_seasons_mm": [
+            303.6995568455524,
+            140.40414841837858,
+            145.49961089324856,
+            673.5038830481288
+          ],
+          "T_seasons_C": [
+            28.177784351961748,
+            20.070027363953297,
+            25.40189449863207,
+            29.62970897312767
+          ],
+          "values": {
+            "p": 1263.1071992053085,
+            "p_min": 140.40414841837858,
+            "warm": 29.62970897312767,
+            "cold": 20.070027363953297,
+            "summer_winter_ratio": 0.2084682092446752
+          },
+          "checks": {
+            "p": true,
+            "p_min": true,
+            "cold": true
+          },
+          "pass": true
+        },
+        {
+          "id": "C5-S",
+          "name": "C5 南部草原",
+          "criteria": {
+            "p": [
+              250,
+              1000
+            ],
+            "warm": [
+              12,
+              30
+            ]
+          },
+          "P_seasons_mm": [
+            50.20419485028373,
+            59.592937476624755,
+            49.90649032541247,
+            144.31045498512265
+          ],
+          "T_seasons_C": [
+            15.22540073597553,
+            0.26512966934998655,
+            8.377989081894993,
+            23.24532107470501
+          ],
+          "values": {
+            "p": 304.0140776374436,
+            "p_min": 49.90649032541247,
+            "warm": 23.24532107470501,
+            "cold": 0.26512966934998655,
+            "summer_winter_ratio": 0.41294955020943114
+          },
+          "checks": {
+            "p": true,
+            "warm": true
+          },
+          "pass": true
+        },
+        {
+          "id": "C6-D",
+          "name": "C6 内陸乾燥盆地",
+          "criteria": {
+            "p": [
+              0,
+              350
+            ],
+            "warm": [
+              18,
+              40
+            ]
+          },
+          "P_seasons_mm": [
+            20.668448636515627,
+            26.053230077578423,
+            15.69749692005363,
+            101.54479134019255
+          ],
+          "T_seasons_C": [
+            21.185928611904995,
+            5.777626777621482,
+            14.827754351120559,
+            27.672970691094903
+          ],
+          "values": {
+            "p": 163.96396697434022,
+            "p_min": 15.69749692005363,
+            "warm": 27.672970691094903,
+            "cold": 5.777626777621482,
+            "summer_winter_ratio": 0.256568847438916
+          },
+          "checks": {
+            "p": true,
+            "warm": true
+          },
+          "pass": true
+        },
+        {
+          "id": "C6-E",
+          "name": "C6 東岸生活圏候補",
+          "criteria": {
+            "p": [
+              500,
+              1800
+            ],
+            "warm": [
+              18,
+              38
+            ]
+          },
+          "P_seasons_mm": [
+            145.14579995830252,
+            10.30565904400529,
+            22.043695550039562,
+            372.483505090203
+          ],
+          "T_seasons_C": [
+            23.472670911202034,
+            10.828289357279155,
+            18.30175866185683,
+            28.657656710072793
+          ],
+          "values": {
+            "p": 549.9786596425504,
+            "p_min": 10.30565904400529,
+            "warm": 28.657656710072793,
+            "cold": 10.828289357279155,
+            "summer_winter_ratio": 0.027667423934677606
+          },
+          "checks": {
+            "p": true,
+            "warm": true
+          },
+          "pass": true
+        },
+        {
+          "id": "C7-I",
+          "name": "C7 氷床内陸候補",
+          "criteria": {
+            "warm": [
+              -60,
+              0
+            ],
+            "p": [
+              10,
+              400
+            ]
+          },
+          "P_seasons_mm": [
+            7.398278911483612,
+            1.3304813323576372,
+            0.9988370661914783,
+            18.192464814582898
+          ],
+          "T_seasons_C": [
+            -28.13786847334524,
+            -44.9608921724094,
+            -40.863113419854,
+            -2.694913534150531
+          ],
+          "values": {
+            "p": 27.920062124615626,
+            "p_min": 0.9988370661914783,
+            "warm": -2.694913534150531,
+            "cold": -44.9608921724094,
+            "summer_winter_ratio": 0.07313364878909298
+          },
+          "checks": {
+            "warm": true,
+            "p": true
+          },
+          "pass": true
+        },
+        {
+          "id": "C7-C",
+          "name": "C7 沿岸露岩候補",
+          "criteria": {
+            "warm": [
+              -10,
+              12
+            ],
+            "p": [
+              20,
+              800
+            ]
+          },
+          "P_seasons_mm": [
+            118.91245225685967,
+            24.938686301953215,
+            81.13838057279726,
+            145.39732440768913
+          ],
+          "T_seasons_C": [
+            -5.289514511763151,
+            -20.47893464762775,
+            -13.998859208118612,
+            5.716479128702228
+          ],
+          "values": {
+            "p": 370.38684353929926,
+            "p_min": 24.938686301953215,
+            "warm": 5.716479128702228,
+            "cold": -20.47893464762775,
+            "summer_winter_ratio": 0.1715209437556498
+          },
+          "checks": {
+            "warm": true,
+            "p": true
+          },
+          "pass": true
+        }
+      ],
+      "new5": [
+        {
+          "reference": "OMN",
+          "cells": 2954,
+          "mean_P_mm_model_year": 1127.4475069572713,
+          "mean_P_season": [
+            118.05762294323794,
+            533.3363075850943,
+            383.1339346013872,
+            92.91964182755144
+          ],
+          "land_T_coarse_season": [
+            22.879935716874343,
+            29.12582001912768,
+            26.22002748164792,
+            17.681824827667683
+          ],
+          "lowland_cells": 2637,
+          "lowland_P_mm_model_year": 1047.7778149502299,
+          "upland_P_mm_model_year": 1790.188761918055,
+          "model_runoff_land_mm_mean": 440.89203763634373,
+          "delta_from_L_mm": -337.50054969166854
+        },
+        {
+          "reference": "ARE",
+          "cells": 780,
+          "mean_P_mm_model_year": 927.4713232498693,
+          "mean_P_season": [
+            179.6861308261643,
+            325.196996934396,
+            305.2713592813674,
+            117.31683620794253
+          ],
+          "land_T_coarse_season": [
+            20.85252605521199,
+            28.335975070014026,
+            24.68972826626449,
+            15.121311505793225
+          ],
+          "lowland_cells": 700,
+          "lowland_P_mm_model_year": 833.1224049717363,
+          "upland_P_mm_model_year": 1753.0243581835334,
+          "model_runoff_land_mm_mean": 267.91606576355696,
+          "delta_from_L_mm": -340.7723149911892
+        },
+        {
+          "reference": "KWT",
+          "cells": 137,
+          "mean_P_mm_model_year": 123.04509576455283,
+          "mean_P_season": [
+            10.216180716509594,
+            50.434127967626274,
+            10.313756106437921,
+            52.081030973979075
+          ],
+          "land_T_coarse_season": [
+            17.586945548680593,
+            27.16215501843377,
+            22.273519618218074,
+            11.02324501506603
+          ],
+          "lowland_cells": 137,
+          "lowland_P_mm_model_year": 123.04509576455283,
+          "upland_P_mm_model_year": null,
+          "model_runoff_land_mm_mean": 0.5754038264996859,
+          "delta_from_L_mm": -33.03313319534425
+        },
+        {
+          "reference": "QAT",
+          "cells": 125,
+          "mean_P_mm_model_year": 249.92444007253565,
+          "mean_P_season": [
+            44.19005682185916,
+            109.89857909288399,
+            70.04448451153426,
+            25.791319646258174
+          ],
+          "land_T_coarse_season": [
+            20.537495356371533,
+            28.050993750630305,
+            24.33588980108843,
+            14.97322669945283
+          ],
+          "lowland_cells": 125,
+          "lowland_P_mm_model_year": 249.92444007253565,
+          "upland_P_mm_model_year": null,
+          "model_runoff_land_mm_mean": 1.0464528968260878,
+          "delta_from_L_mm": -83.85461505409418
+        },
+        {
+          "reference": "PSX",
+          "cells": 47,
+          "mean_P_mm_model_year": 307.9361370319421,
+          "mean_P_season": [
+            65.67559306305682,
+            112.92267031320112,
+            73.1652447052652,
+            56.17262895041903
+          ],
+          "land_T_coarse_season": [
+            15.681759145008249,
+            25.998949056460745,
+            20.648348467705596,
+            9.556181785057392
+          ],
+          "lowland_cells": 47,
+          "lowland_P_mm_model_year": 307.9361370319421,
+          "upland_P_mm_model_year": null,
+          "model_runoff_land_mm_mean": 1.9424837575101965,
+          "delta_from_L_mm": -121.69125581648933
+        }
+      ],
+      "global_model_year_precip_mean_land": 827.6751738198375
+    },
+    {
+      "case": "subsidence",
+      "controls": {
+        "diffusion": 0.035,
+        "monsoon_scale": 1.0,
+        "oro_scale": 1.0,
+        "ocean_evap_scale": 1.0,
+        "subtropical_background_condensation_scale": 0.5,
+        "subtropical_center_abs_ITCZ_lat_deg": 28,
+        "subtropical_width_deg": 8
+      },
+      "full_output_SHA256": "c50d58fd42f4c8f76a6b85c0eb6a49a27e1be81630a572aa9abdfeaf9bdc7303",
+      "old17_pass": 15,
+      "old17_failed": [
+        "C1-S",
+        "C3-S"
+      ],
+      "five_contrasts_pass": 5,
+      "old17": [
+        {
+          "id": "C1-S",
+          "name": "C1 南部季節雨平野",
+          "criteria": {
+            "p": [
+              700,
+              2400
+            ],
+            "warm": [
+              20,
+              40
+            ],
+            "summer_winter_ratio": [
+              2,
+              1000
+            ]
+          },
+          "P_seasons_mm": [
+            0.38016477386648717,
+            486.29538903112416,
+            199.49404475888755,
+            7.7359247164658465
+          ],
+          "T_seasons_C": [
+            21.62842216713941,
+            30.216788865599565,
+            26.11620193946987,
+            14.7624563860697
+          ],
+          "values": {
+            "p": 693.905523280344,
+            "p_min": 0.38016477386648717,
+            "warm": 30.216788865599565,
+            "cold": 14.7624563860697,
+            "summer_winter_ratio": 62.86195986318853
+          },
+          "checks": {
+            "p": false,
+            "warm": true,
+            "summer_winter_ratio": true
+          },
+          "pass": false
+        },
+        {
+          "id": "C1-P",
+          "name": "C1 北側高原・雨陰",
+          "criteria": {
+            "p": [
+              0,
+              600
+            ],
+            "cold": [
+              -65,
+              0
+            ]
+          },
+          "P_seasons_mm": [
+            9.845065761980512,
+            32.88374144753334,
+            14.800494445078224,
+            14.958553400068618
+          ],
+          "T_seasons_C": [
+            -16.067034409480314,
+            3.6428087066417323,
+            -6.892130070834411,
+            -27.758799904107132
+          ],
+          "values": {
+            "p": 72.4878550546607,
+            "p_min": 9.845065761980512,
+            "warm": 3.6428087066417323,
+            "cold": -27.758799904107132,
+            "summer_winter_ratio": 2.198323632509979
+          },
+          "checks": {
+            "p": true,
+            "cold": true
+          },
+          "pass": true
+        },
+        {
+          "id": "C1-I",
+          "name": "C1 東方温帯群島",
+          "criteria": {
+            "p": [
+              600,
+              2400
+            ],
+            "warm": [
+              15,
+              32
+            ],
+            "cold": [
+              -10,
+              15
+            ]
+          },
+          "P_seasons_mm": [
+            70.51725211986731,
+            419.5756726125159,
+            321.33593708510995,
+            82.39026871389882
+          ],
+          "T_seasons_C": [
+            12.946155783246697,
+            24.680328352995478,
+            18.511983970406785,
+            6.445259180293772
+          ],
+          "values": {
+            "p": 893.819130531392,
+            "p_min": 70.51725211986731,
+            "warm": 24.680328352995478,
+            "cold": 6.445259180293772,
+            "summer_winter_ratio": 5.0925391937911675
+          },
+          "checks": {
+            "p": true,
+            "warm": true,
+            "cold": true
+          },
+          "pass": true
+        },
+        {
+          "id": "C1-N",
+          "name": "C1 北方森林",
+          "criteria": {
+            "p": [
+              200,
+              1200
+            ],
+            "warm": [
+              10,
+              25
+            ],
+            "cold": [
+              -55,
+              0
+            ]
+          },
+          "P_seasons_mm": [
+            44.603606124310446,
+            177.26618715500933,
+            107.19817110408627,
+            18.982175742100413
+          ],
+          "T_seasons_C": [
+            -16.816693531025017,
+            14.208458240874524,
+            -4.081528826340445,
+            -29.49558267598179
+          ],
+          "values": {
+            "p": 348.05014012550646,
+            "p_min": 18.982175742100413,
+            "warm": 14.208458240874524,
+            "cold": -29.49558267598179,
+            "summer_winter_ratio": 9.338560002995447
+          },
+          "checks": {
+            "p": true,
+            "warm": true,
+            "cold": true
+          },
+          "pass": true
+        },
+        {
+          "id": "C2-M",
+          "name": "C2 中部河川平野",
+          "criteria": {
+            "p": [
+              450,
+              1400
+            ],
+            "warm": [
+              12,
+              30
+            ],
+            "cold": [
+              -20,
+              10
+            ]
+          },
+          "P_seasons_mm": [
+            86.52347501492223,
+            186.44366713710752,
+            172.07081599187345,
+            115.38984507690469
+          ],
+          "T_seasons_C": [
+            -6.555482930092556,
+            18.494169618754547,
+            4.261141742912445,
+            -18.482255900297666
+          ],
+          "values": {
+            "p": 560.4278032208078,
+            "p_min": 86.52347501492223,
+            "warm": 18.494169618754547,
+            "cold": -18.482255900297666,
+            "summer_winter_ratio": 1.6157718819437454
+          },
+          "checks": {
+            "p": true,
+            "warm": true,
+            "cold": true
+          },
+          "pass": true
+        },
+        {
+          "id": "C2-S",
+          "name": "C2 南部温暖半島候補",
+          "criteria": {
+            "p": [
+              300,
+              1400
+            ],
+            "warm": [
+              20,
+              38
+            ],
+            "cold": [
+              -5,
+              18
+            ]
+          },
+          "P_seasons_mm": [
+            131.18308615696887,
+            175.4288485602269,
+            162.3574249857397,
+            198.05335001237168
+          ],
+          "T_seasons_C": [
+            9.087530538769066,
+            23.597285218032834,
+            15.812745265430214,
+            1.4613708163626893
+          ],
+          "values": {
+            "p": 667.0227097153072,
+            "p_min": 131.18308615696887,
+            "warm": 23.597285218032834,
+            "cold": 1.4613708163626893,
+            "summer_winter_ratio": 0.8857656209767141
+          },
+          "checks": {
+            "p": true,
+            "warm": true,
+            "cold": true
+          },
+          "pass": true
+        },
+        {
+          "id": "C3-T",
+          "name": "C3 中央熱帯森林",
+          "criteria": {
+            "p": [
+              1200,
+              4000
+            ],
+            "p_min": [
+              120,
+              1500
+            ],
+            "cold": [
+              18,
+              40
+            ]
+          },
+          "P_seasons_mm": [
+            325.4573500217579,
+            330.25259773213537,
+            459.7544779124659,
+            229.9019387324421
+          ],
+          "T_seasons_C": [
+            26.94679543602606,
+            28.53341428808533,
+            28.54199252614039,
+            23.040112051826675
+          ],
+          "values": {
+            "p": 1345.3663643988014,
+            "p_min": 229.9019387324421,
+            "warm": 28.54199252614039,
+            "cold": 23.040112051826675,
+            "summer_winter_ratio": 1.4364933134229918
+          },
+          "checks": {
+            "p": true,
+            "p_min": true,
+            "cold": true
+          },
+          "pass": true
+        },
+        {
+          "id": "C3-D",
+          "name": "C3 北部乾燥域",
+          "criteria": {
+            "p": [
+              0,
+              350
+            ],
+            "warm": [
+              20,
+              45
+            ]
+          },
+          "P_seasons_mm": [
+            28.514024005697674,
+            140.243906555806,
+            64.76802689840873,
+            16.001480673868432
+          ],
+          "T_seasons_C": [
+            19.07371866113583,
+            29.73063730343458,
+            24.482784744766406,
+            11.103718892334538
+          ],
+          "values": {
+            "p": 249.52743813378083,
+            "p_min": 16.001480673868432,
+            "warm": 29.73063730343458,
+            "cold": 11.103718892334538,
+            "summer_winter_ratio": 8.764433080548251
+          },
+          "checks": {
+            "p": true,
+            "warm": true
+          },
+          "pass": true
+        },
+        {
+          "id": "C3-S",
+          "name": "C3 南方草原",
+          "criteria": {
+            "p": [
+              300,
+              1200
+            ],
+            "warm": [
+              18,
+              38
+            ]
+          },
+          "P_seasons_mm": [
+            36.376672996440625,
+            81.12537965139803,
+            22.908642115229625,
+            144.61604461468013
+          ],
+          "T_seasons_C": [
+            20.514491734681386,
+            8.210973559100081,
+            15.54045444943954,
+            25.341608399337744
+          ],
+          "values": {
+            "p": 285.0267393777484,
+            "p_min": 22.908642115229625,
+            "warm": 25.341608399337744,
+            "cold": 8.210973559100081,
+            "summer_winter_ratio": 0.5609708097573214
+          },
+          "checks": {
+            "p": false,
+            "warm": true
+          },
+          "pass": false
+        },
+        {
+          "id": "C4-P",
+          "name": "C4 中央大平原",
+          "criteria": {
+            "p": [
+              300,
+              1200
+            ],
+            "warm": [
+              15,
+              35
+            ],
+            "cold": [
+              -30,
+              8
+            ]
+          },
+          "P_seasons_mm": [
+            128.87285977562587,
+            267.60847433236916,
+            255.9713637147561,
+            73.71296769834078
+          ],
+          "T_seasons_C": [
+            2.1730253147897143,
+            23.941911668619547,
+            11.97472516487006,
+            -9.557655271785736
+          ],
+          "values": {
+            "p": 726.1656655210919,
+            "p_min": 73.71296769834078,
+            "warm": 23.941911668619547,
+            "cold": -9.557655271785736,
+            "summer_winter_ratio": 3.630412432009474
+          },
+          "checks": {
+            "p": true,
+            "warm": true,
+            "cold": true
+          },
+          "pass": true
+        },
+        {
+          "id": "C4-W",
+          "name": "C4 西側高山",
+          "criteria": {
+            "cold": [
+              -50,
+              0
+            ],
+            "warm": [
+              -10,
+              24
+            ]
+          },
+          "P_seasons_mm": [
+            314.42876359417346,
+            248.56006857148773,
+            518.6251419396986,
+            483.97161026589083
+          ],
+          "T_seasons_C": [
+            -17.134246828620515,
+            3.320041995316716,
+            -7.749667247479841,
+            -27.28521910642941
+          ],
+          "values": {
+            "p": 1565.5855843712507,
+            "p_min": 248.56006857148773,
+            "warm": 3.320041995316716,
+            "cold": -27.28521910642941,
+            "summer_winter_ratio": 0.5135839857113322
+          },
+          "checks": {
+            "cold": true,
+            "warm": true
+          },
+          "pass": true
+        },
+        {
+          "id": "C5-T",
+          "name": "C5 熱帯大流域森林",
+          "criteria": {
+            "p": [
+              1200,
+              4000
+            ],
+            "p_min": [
+              120,
+              1500
+            ],
+            "cold": [
+              18,
+              40
+            ]
+          },
+          "P_seasons_mm": [
+            365.2249263341596,
+            150.03091128045787,
+            196.56226371879333,
+            873.1142630168824
+          ],
+          "T_seasons_C": [
+            28.177784351961748,
+            20.070027363953297,
+            25.40189449863207,
+            29.62970897312767
+          ],
+          "values": {
+            "p": 1584.9323643502933,
+            "p_min": 150.03091128045787,
+            "warm": 29.62970897312767,
+            "cold": 20.070027363953297,
+            "summer_winter_ratio": 0.17183422334901988
+          },
+          "checks": {
+            "p": true,
+            "p_min": true,
+            "cold": true
+          },
+          "pass": true
+        },
+        {
+          "id": "C5-S",
+          "name": "C5 南部草原",
+          "criteria": {
+            "p": [
+              250,
+              1000
+            ],
+            "warm": [
+              12,
+              30
+            ]
+          },
+          "P_seasons_mm": [
+            70.36403534551853,
+            85.07563219585744,
+            62.41691627169558,
+            191.1950096401722
+          ],
+          "T_seasons_C": [
+            15.22540073597553,
+            0.26512966934998655,
+            8.377989081894993,
+            23.24532107470501
+          ],
+          "values": {
+            "p": 409.05159345324375,
+            "p_min": 62.41691627169558,
+            "warm": 23.24532107470501,
+            "cold": 0.26512966934998655,
+            "summer_winter_ratio": 0.44496784908753234
+          },
+          "checks": {
+            "p": true,
+            "warm": true
+          },
+          "pass": true
+        },
+        {
+          "id": "C6-D",
+          "name": "C6 内陸乾燥盆地",
+          "criteria": {
+            "p": [
+              0,
+              350
+            ],
+            "warm": [
+              18,
+              40
+            ]
+          },
+          "P_seasons_mm": [
+            17.858246297913684,
+            27.359735441639273,
+            12.000008383262262,
+            115.20732863057266
+          ],
+          "T_seasons_C": [
+            21.185928611904995,
+            5.777626777621482,
+            14.827754351120559,
+            27.672970691094903
+          ],
+          "values": {
+            "p": 172.42531875338787,
+            "p_min": 12.000008383262262,
+            "warm": 27.672970691094903,
+            "cold": 5.777626777621482,
+            "summer_winter_ratio": 0.2374825956547594
+          },
+          "checks": {
+            "p": true,
+            "warm": true
+          },
+          "pass": true
+        },
+        {
+          "id": "C6-E",
+          "name": "C6 東岸生活圏候補",
+          "criteria": {
+            "p": [
+              500,
+              1800
+            ],
+            "warm": [
+              18,
+              38
+            ]
+          },
+          "P_seasons_mm": [
+            161.2265945772928,
+            10.10073237602046,
+            18.364708653036033,
+            507.051674784301
+          ],
+          "T_seasons_C": [
+            23.472670911202034,
+            10.828289357279155,
+            18.30175866185683,
+            28.657656710072793
+          ],
+          "values": {
+            "p": 696.7437103906502,
+            "p_min": 10.10073237602046,
+            "warm": 28.657656710072793,
+            "cold": 10.828289357279155,
+            "summer_winter_ratio": 0.019920518713042998
+          },
+          "checks": {
+            "p": true,
+            "warm": true
+          },
+          "pass": true
+        },
+        {
+          "id": "C7-I",
+          "name": "C7 氷床内陸候補",
+          "criteria": {
+            "warm": [
+              -60,
+              0
+            ],
+            "p": [
+              10,
+              400
+            ]
+          },
+          "P_seasons_mm": [
+            9.001016213750347,
+            1.945064415951652,
+            1.3791962124482466,
+            22.11020157189571
+          ],
+          "T_seasons_C": [
+            -28.13786847334524,
+            -44.9608921724094,
+            -40.863113419854,
+            -2.694913534150531
+          ],
+          "values": {
+            "p": 34.43547841404596,
+            "p_min": 1.3791962124482466,
+            "warm": -2.694913534150531,
+            "cold": -44.9608921724094,
+            "summer_winter_ratio": 0.08797135610124986
+          },
+          "checks": {
+            "warm": true,
+            "p": true
+          },
+          "pass": true
+        },
+        {
+          "id": "C7-C",
+          "name": "C7 沿岸露岩候補",
+          "criteria": {
+            "warm": [
+              -10,
+              12
+            ],
+            "p": [
+              20,
+              800
+            ]
+          },
+          "P_seasons_mm": [
+            155.0431957269045,
+            33.02525263854895,
+            108.0899612573112,
+            186.34952470180102
+          ],
+          "T_seasons_C": [
+            -5.289514511763151,
+            -20.47893464762775,
+            -13.998859208118612,
+            5.716479128702228
+          ],
+          "values": {
+            "p": 482.50793432456567,
+            "p_min": 33.02525263854895,
+            "warm": 5.716479128702228,
+            "cold": -20.47893464762775,
+            "summer_winter_ratio": 0.17722209214859225
+          },
+          "checks": {
+            "warm": true,
+            "p": true
+          },
+          "pass": true
+        }
+      ],
+      "new5": [
+        {
+          "reference": "OMN",
+          "cells": 2954,
+          "mean_P_mm_model_year": 1440.732529811174,
+          "mean_P_season": [
+            156.5009683548737,
+            728.4388091073896,
+            457.3160651836561,
+            98.47668716524875
+          ],
+          "land_T_coarse_season": [
+            22.879935716874343,
+            29.12582001912768,
+            26.22002748164792,
+            17.681824827667683
+          ],
+          "lowland_cells": 2637,
+          "lowland_P_mm_model_year": 1335.478068709519,
+          "upland_P_mm_model_year": 2316.303551656804,
+          "model_runoff_land_mm_mean": 721.5358068466888,
+          "delta_from_L_mm": -24.215526837765992
+        },
+        {
+          "reference": "ARE",
+          "cells": 780,
+          "mean_P_mm_model_year": 1176.9008281051124,
+          "mean_P_season": [
+            237.67094507620524,
+            451.2960363842468,
+            358.51658405462655,
+            129.41726259003624
+          ],
+          "land_T_coarse_season": [
+            20.85252605521199,
+            28.335975070014026,
+            24.68972826626449,
+            15.121311505793225
+          ],
+          "lowland_cells": 700,
+          "lowland_P_mm_model_year": 1051.6962918857246,
+          "upland_P_mm_model_year": 2272.4405200247575,
+          "model_runoff_land_mm_mean": 461.8399481461417,
+          "delta_from_L_mm": -91.34281013594614
+        },
+        {
+          "reference": "KWT",
+          "cells": 137,
+          "mean_P_mm_model_year": 120.54232453900424,
+          "mean_P_season": [
+            7.577873533899958,
+            55.24060716767154,
+            7.43660119124532,
+            50.287242646187266
+          ],
+          "land_T_coarse_season": [
+            17.586945548680593,
+            27.16215501843377,
+            22.273519618218074,
+            11.02324501506603
+          ],
+          "lowland_cells": 137,
+          "lowland_P_mm_model_year": 120.54232453900424,
+          "upland_P_mm_model_year": null,
+          "model_runoff_land_mm_mean": 0.6153419247258787,
+          "delta_from_L_mm": -35.535904420892834
+        },
+        {
+          "reference": "QAT",
+          "cells": 125,
+          "mean_P_mm_model_year": 268.74647136290434,
+          "mean_P_season": [
+            42.04283980348348,
+            139.1225691045628,
+            67.38345757187577,
+            20.19760488298241
+          ],
+          "land_T_coarse_season": [
+            20.537495356371533,
+            28.050993750630305,
+            24.33588980108843,
+            14.97322669945283
+          ],
+          "lowland_cells": 125,
+          "lowland_P_mm_model_year": 268.74647136290434,
+          "upland_P_mm_model_year": null,
+          "model_runoff_land_mm_mean": 2.0533347463000804,
+          "delta_from_L_mm": -65.03258376372548
+        },
+        {
+          "reference": "PSX",
+          "cells": 47,
+          "mean_P_mm_model_year": 293.11642662245197,
+          "mean_P_season": [
+            55.51349275118893,
+            115.25776220789325,
+            58.762631574244665,
+            63.58254008912514
+          ],
+          "land_T_coarse_season": [
+            15.681759145008249,
+            25.998949056460745,
+            20.648348467705596,
+            9.556181785057392
+          ],
+          "lowland_cells": 47,
+          "lowland_P_mm_model_year": 293.11642662245197,
+          "upland_P_mm_model_year": null,
+          "model_runoff_land_mm_mean": 2.7775530739337606,
+          "delta_from_L_mm": -136.51096622597947
+        }
+      ],
+      "global_model_year_precip_mean_land": 1061.6128869940333
+    }
+  ],
+  "factorial": [
+    {
+      "reference": "OMN",
+      "diffusion_removed_delta": -16.013241351356555,
+      "monsoon_removed_delta": -970.2551995983508,
+      "interaction_mm": 5.394097164093182
+    },
+    {
+      "reference": "ARE",
+      "diffusion_removed_delta": 22.559475828263885,
+      "monsoon_removed_delta": -563.7004772369287,
+      "interaction_mm": -2.151756008029679
+    },
+    {
+      "reference": "KWT",
+      "diffusion_removed_delta": -11.961850815721562,
+      "monsoon_removed_delta": -5.965077929931965,
+      "interaction_mm": 10.165423703354719
+    },
+    {
+      "reference": "QAT",
+      "diffusion_removed_delta": -24.519253271304933,
+      "monsoon_removed_delta": -15.237073210405697,
+      "interaction_mm": 18.94982104773959
+    },
+    {
+      "reference": "PSX",
+      "diffusion_removed_delta": -21.78421773920013,
+      "monsoon_removed_delta": -53.253825072268455,
+      "interaction_mm": 9.912444489986228
+    }
+  ]
+}

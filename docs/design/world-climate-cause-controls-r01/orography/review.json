@@ -1,0 +1,4488 @@
+{
+  "status": "all-year global parameter ablation, not an estimate of actual physical precipitation contribution; feedback and downstream redistribution included",
+  "revision": "aa8ecba2129afb25c3882a1d97a33017a1e7f6af",
+  "runner_sha256": "59eaa49b27e7b9c03c3e15156a07cef53f1612228f9cfac75a96fb7854809e15",
+  "baseline_climate_sha256": "65c3a8161786f4124c096fc69e79d13f12c000797ebac9f07fc1fcc69f80bb0c",
+  "zero_climate_sha256": "8750c3861b59110ea5695d7cdf0c5a7b58030c54c6737a5dfc8fd4322dfadd82",
+  "zero_decoded_field_sha256": {
+    "temperature": "457c1db20557e6fe1c81b3ffe392b59242b6ee612b33a90b9fc1940e438cbe3e",
+    "land_temperature": "f94a89afbd15fb14fde8244b0dca975e584701f1f46f92eb88cf3b64b8c2e4a2",
+    "sea_temperature": "56687801729fe48984fe3dd7c03667e32cbc453d9ad099f74452e7f8c39befda",
+    "precip": "d5a6dc5b09f06a08b6308074f6ef648e519b464efbcc0b4df69612ef8a8e5964",
+    "wind_e": "2b543eb678bf80d5f988cad9c1e8dc76448b5d2a8feca86ba6a45942214c3c36",
+    "wind_n": "ba4affb8b311a661bec00e5218a708c339d073ea70c1a69ce8edcd3592ec9da1",
+    "runoff_land_mm": "b59a6f47f151f5ce2007da6ad7f03a412f990d1651bf317d5bd6a2cbd478e25a",
+    "land_fraction": "aed1f98e42a1aa72ed76c814caea70e614d57d761b3327d2add3c9345f8b0646",
+    "ocean_fraction": "8678de94f2a73b622cc6f4843058f0015251156143351a72e8e60187605a7289",
+    "inland_fraction": "7b91a837c81534ea9afdcde685fee6bc052b87dde538a55766431016e547d39d",
+    "land_P": "8e77b5b5cfb2a9f94b3fc3dff42a1bfb7fc0431f90952fdfb4d72360d1a10cc9",
+    "land_E": "42bc69c92e031d2d2b1849c1a61f0fed1debc600fa2b56e5f0515dcd7f42d167",
+    "ocean_P": "5f53316c7a809bb7e6b050f902f459c57097a3011d6eecd850191f2c9781c0ba",
+    "inland_P": "474d00578bef3ccd62198e31d5a014b7807e83fa59e2fb640a074fce492a2531",
+    "ocean_E": "8875a055695255330946f9ff310e9cd39f0f3d4948758608d87945783d507a99",
+    "runoff": "893902df542a9c7e9a3e880ded7afa173651574453c4feea1fce2249cb7665bc",
+    "snowfall": "c8cfdd5fc87b5a3a57b180f0dc03cb0153047ad9f3fdb4d1af75940d05efd770",
+    "melt": "6f48aabd2d8aacaf717e2c6732d12f42bf79e617a80ba6696f322e42959b3f10",
+    "green_proxy": "c8d4aafa6cd98d361fbe1e38fdd6b62f06c2fc3695f6a158b8053d6d09d29bca",
+    "final_soil_mm_cell": "5d566b478585de1b07d9ba090824e6596a192b127927c9d5ba2011c4d787f6e2",
+    "final_snow_mm_cell": "52538ef59f5395d0306c537bfc72ffb2431ee54006908485650da17ef16ec874"
+  },
+  "exact_frozen_fields": {
+    "temperature": {
+      "sha256": "457c1db20557e6fe1c81b3ffe392b59242b6ee612b33a90b9fc1940e438cbe3e",
+      "shape": [
+        4,
+        300,
+        600
+      ],
+      "array_equal": true
+    },
+    "land_temperature": {
+      "sha256": "f94a89afbd15fb14fde8244b0dca975e584701f1f46f92eb88cf3b64b8c2e4a2",
+      "shape": [
+        4,
+        300,
+        600
+      ],
+      "array_equal": true
+    },
+    "sea_temperature": {
+      "sha256": "56687801729fe48984fe3dd7c03667e32cbc453d9ad099f74452e7f8c39befda",
+      "shape": [
+        4,
+        300,
+        600
+      ],
+      "array_equal": true
+    },
+    "wind_e": {
+      "sha256": "2b543eb678bf80d5f988cad9c1e8dc76448b5d2a8feca86ba6a45942214c3c36",
+      "shape": [
+        4,
+        300,
+        600
+      ],
+      "array_equal": true
+    },
+    "wind_n": {
+      "sha256": "ba4affb8b311a661bec00e5218a708c339d073ea70c1a69ce8edcd3592ec9da1",
+      "shape": [
+        4,
+        300,
+        600
+      ],
+      "array_equal": true
+    },
+    "land_fraction": {
+      "sha256": "aed1f98e42a1aa72ed76c814caea70e614d57d761b3327d2add3c9345f8b0646",
+      "shape": [
+        300,
+        600
+      ],
+      "array_equal": true
+    },
+    "ocean_fraction": {
+      "sha256": "8678de94f2a73b622cc6f4843058f0015251156143351a72e8e60187605a7289",
+      "shape": [
+        300,
+        600
+      ],
+      "array_equal": true
+    },
+    "inland_fraction": {
+      "sha256": "7b91a837c81534ea9afdcde685fee6bc052b87dde538a55766431016e547d39d",
+      "shape": [
+        300,
+        600
+      ],
+      "array_equal": true
+    },
+    "ocean_E": {
+      "sha256": "8875a055695255330946f9ff310e9cd39f0f3d4948758608d87945783d507a99",
+      "shape": [
+        4,
+        300,
+        600
+      ],
+      "array_equal": true
+    }
+  },
+  "geometry_height_matched": true,
+  "source_inputs_match_byte_or_verified_consumed_array": true,
+  "ocean_boundary_input_provenance": {
+    "W109_original_container_sha256": "3883d881818e2ad3ee9529077d452d2b8cbacfa9116f9148a1a77586cd10bdac",
+    "W110_reconstructed_container_sha256": "6a43be25e4529149c740fcee0a3f0f3060ddd120df818bbacd9bcc58358f5772",
+    "container_byte_identity": false,
+    "consumed_array_sha256_verified": {
+      "ocean_air_adjustment": "f95ae82eecace439129ee1dfe2db691ef6591eb95834ef6850d798544a3ea56d",
+      "land_air_adjustment": "00cbabd33771481bb04b4a6bcbc1807f9a598fd3039330986fbc5608050a2e2d",
+      "ocean_fraction": "8678de94f2a73b622cc6f4843058f0015251156143351a72e8e60187605a7289"
+    }
+  },
+  "global": {
+    "global_area_weighted_land_annual_precip_mm": {
+      "baseline": 1028.8612836802904,
+      "oro_zero": 999.6394135745741,
+      "baseline_minus_zero": 29.221870105716356
+    },
+    "land_coarse_rain_increase_cells_when_oro_removed": 42752,
+    "land_coarse_rain_decrease_cells_when_oro_removed": 27247,
+    "annual_delta_mm_all_land_cells_min_median_p95_max": [
+      -30069.08519600206,
+      -8.694533420384317,
+      548.4410428698668,
+      5933.523543175412
+    ],
+    "retained_global_region_pass": {
+      "baseline": 17,
+      "zero": 15
+    },
+    "retained_global_contrast_pass": {
+      "baseline": 5,
+      "zero": 5
+    },
+    "zero_region_fail_ids": [
+      "C3-D",
+      "C3-S"
+    ],
+    "zero_contrast_fail_names": [],
+    "all_mass_checks_passed": true,
+    "zero_mass_residual_max": {
+      "maximum_atmosphere_residual_mm_cell": 9.313225746154785e-09,
+      "maximum_land_residual_mm_cell": 8.381903171539307e-09,
+      "maximum_precip_partition_residual_mm_cell": 1.3098542694933712e-08
+    }
+  },
+  "countries": {
+    "OMN": {
+      "native_cells": 2954,
+      "coarse_cells": 152,
+      "baseline_annual_mm": 1464.9480566489399,
+      "zero_annual_mm": 1279.41056102125,
+      "effect_mm": 185.53749562768974,
+      "baseline_season_mean_mm": [
+        168.66458368229806,
+        727.423591791823,
+        451.86401504314904,
+        116.99586613166936
+      ],
+      "zero_season_mean_mm": [
+        136.65256360377228,
+        633.5403423659858,
+        399.0471437813128,
+        110.17051127017007
+      ],
+      "baseline_orographic_loss_term_mean": [
+        0.010136548542883452,
+        0.009744444081746578,
+        0.009783265794999581,
+        0.006571541752219191
+      ],
+      "height_m_min_median_p95_max": [
+        28.0,
+        59.0,
+        763.3999999999996,
+        1279.0
+      ],
+      "baseline_runoff_model_mm_annual": 715.8330336217794,
+      "zero_runoff_model_mm_annual": 532.1541156368467
+    },
+    "ARE": {
+      "native_cells": 780,
+      "coarse_cells": 46,
+      "baseline_annual_mm": 1268.2436382410585,
+      "zero_annual_mm": 1183.055752139084,
+      "effect_mm": 85.18788610197453,
+      "baseline_season_mean_mm": [
+        257.86485192180595,
+        470.0807200746663,
+        377.9365987587467,
+        162.36146748583752
+      ],
+      "zero_season_mean_mm": [
+        219.90708656846584,
+        483.24987804665443,
+        328.8258461971025,
+        151.0729413268607
+      ],
+      "baseline_orographic_loss_term_mean": [
+        0.009957060545723888,
+        0.0068925635578733725,
+        0.009148702116726998,
+        0.00756927867245261
+      ],
+      "height_m_min_median_p95_max": [
+        30.0,
+        52.0,
+        629.7499999999993,
+        1123.0
+      ],
+      "baseline_runoff_model_mm_annual": 501.51024228284456,
+      "zero_runoff_model_mm_annual": 405.4329627327486
+    },
+    "KWT": {
+      "native_cells": 137,
+      "coarse_cells": 10,
+      "baseline_annual_mm": 156.07822895989707,
+      "zero_annual_mm": 155.040955365965,
+      "effect_mm": 1.0372735939321043,
+      "baseline_season_mean_mm": [
+        13.103207676955835,
+        62.284708787666396,
+        12.556208726729247,
+        68.13410376854554
+      ],
+      "zero_season_mean_mm": [
+        11.187571987476717,
+        64.02932501859898,
+        12.51507001867895,
+        67.30898834121031
+      ],
+      "baseline_orographic_loss_term_mean": [
+        0.0015610147072456697,
+        0.003135779196066218,
+        0.0015235299046091955,
+        0.0012325950181282133
+      ],
+      "height_m_min_median_p95_max": [
+        28.0,
+        39.0,
+        46.0,
+        47.0
+      ],
+      "baseline_runoff_model_mm_annual": 1.6432670607879316,
+      "zero_runoff_model_mm_annual": 1.6619955842982401
+    },
+    "QAT": {
+      "native_cells": 125,
+      "coarse_cells": 9,
+      "baseline_annual_mm": 333.7790551266298,
+      "zero_annual_mm": 295.33285912609466,
+      "effect_mm": 38.44619600053507,
+      "baseline_season_mean_mm": [
+        58.01098648693421,
+        146.73262623731728,
+        94.86193360522017,
+        34.17350879715792
+      ],
+      "zero_season_mean_mm": [
+        50.97619052591271,
+        132.3401269619093,
+        77.885595346797,
+        34.13094629147579
+      ],
+      "baseline_orographic_loss_term_mean": [
+        0.002926530817389819,
+        0.0036633971882184917,
+        0.0027920215808009794,
+        0.0003945321328707009
+      ],
+      "height_m_min_median_p95_max": [
+        30.0,
+        35.0,
+        42.0,
+        44.0
+      ],
+      "baseline_runoff_model_mm_annual": 3.2672427914634885,
+      "zero_runoff_model_mm_annual": 1.400976842242957
+    },
+    "PSX": {
+      "native_cells": 47,
+      "coarse_cells": 5,
+      "baseline_annual_mm": 429.62739284843144,
+      "zero_annual_mm": 440.26315781924706,
+      "effect_mm": -10.635764970815446,
+      "baseline_season_mean_mm": [
+        97.01084652923129,
+        149.3085386202757,
+        105.43683904078867,
+        77.87116865813593
+      ],
+      "zero_season_mean_mm": [
+        92.57876564092331,
+        156.7837220296666,
+        117.1894099015021,
+        73.71126024715521
+      ],
+      "baseline_orographic_loss_term_mean": [
+        0.0005610324963132811,
+        0.0015920657439371638,
+        0.0005651879507984275,
+        0.0012877716601872751
+      ],
+      "height_m_min_median_p95_max": [
+        32.0,
+        38.0,
+        43.0,
+        44.0
+      ],
+      "baseline_runoff_model_mm_annual": 9.040276178925392,
+      "zero_runoff_model_mm_annual": 10.444942103518631
+    }
+  },
+  "transects": {
+    "Dhofar": {
+      "n_native": 40,
+      "n_native_land": 33,
+      "n_distinct_land_climate_blocks": 8,
+      "native_max_land_m": 64,
+      "baseline_mean_annual_mm_distinct_land_blocks": 1532.9189565919578,
+      "zero_mean_annual_mm_distinct_land_blocks": 1563.3112206643755,
+      "mean_effect_mm_distinct_land_blocks": -30.39226407241776,
+      "max_oro_term_actual": 0.004063954897194016,
+      "native_land_ocean_center_max_km": 54.4169245558866,
+      "native_land_adjacent_grade_max_pct": 0.23104152839465808,
+      "samples": [
+        {
+          "native_cell_id": 1663849,
+          "native_row": 554,
+          "native_col": 1849,
+          "coarse_row": 110,
+          "coarse_col": 369,
+          "earth_target_lon_lat_deg": [
+            54.1,
+            16.4
+          ],
+          "LIVS_lon_lat_deg": [
+            41.94,
+            15.10962345350045
+          ],
+          "inverse_source_error_km_at_LIVS_radius": 0.9480744336367584,
+          "distance_along_km": 0.0,
+          "height_m": -3063,
+          "medium": "ocean",
+          "ocean_center_distance_km": 0.0,
+          "adjacent_native_land_grade_max_pct": null,
+          "climate_block_land_fraction": 0.0,
+          "climate_block_mean_land_height_m": 0.0,
+          "baseline_precip_season_mm": [
+            146.4609897638244,
+            496.66491926438357,
+            283.28369875187934,
+            71.82434983041097
+          ],
+          "zero_precip_season_mm": [
+            150.60217656634194,
+            497.69950959230266,
+            292.3769810802944,
+            75.44277449676959
+          ],
+          "oro_loss_term_season": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "wind_e_season": [
+            -4.6398932054322835,
+            -3.258095677248162,
+            -4.471091454484145,
+            -3.0574941382747003
+          ],
+          "wind_n_season": [
+            -1.9682614589651275,
+            2.4090108433324526,
+            -1.5167813572105269,
+            -5.27089333995142
+          ]
+        },
+        {
+          "native_cell_id": 1660849,
+          "native_row": 553,
+          "native_col": 1849,
+          "coarse_row": 110,
+          "coarse_col": 369,
+          "earth_target_lon_lat_deg": [
+            54.1,
+            16.43875
+          ],
+          "LIVS_lon_lat_deg": [
+            41.94,
+            15.188768223978116
+          ],
+          "inverse_source_error_km_at_LIVS_radius": 0.9489464939127237,
+          "distance_along_km": 1.7266710382131094,
+          "height_m": -2755,
+          "medium": "ocean",
+          "ocean_center_distance_km": 0.0,
+          "adjacent_native_land_grade_max_pct": null,
+          "climate_block_land_fraction": 0.0,
+          "climate_block_mean_land_height_m": 0.0,
+          "baseline_precip_season_mm": [
+            146.4609897638244,
+            496.66491926438357,
+            283.28369875187934,
+            71.82434983041097
+          ],
+          "zero_precip_season_mm": [
+            150.60217656634194,
+            497.69950959230266,
+            292.3769810802944,
+            75.44277449676959
+          ],
+          "oro_loss_term_season": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "wind_e_season": [
+            -4.6398932054322835,
+            -3.258095677248162,
+            -4.471091454484145,
+            -3.0574941382747003
+          ],
+          "wind_n_season": [
+            -1.9682614589651275,
+            2.4090108433324526,
+            -1.5167813572105269,
+            -5.27089333995142
+          ]
+        },
+        {
+          "native_cell_id": 1657849,
+          "native_row": 552,
+          "native_col": 1849,
+          "coarse_row": 110,
+          "coarse_col": 369,
+          "earth_target_lon_lat_deg": [
+            54.1,
+            16.51625
+          ],
+          "LIVS_lon_lat_deg": [
+            41.94,
+            15.267942685708395
+          ],
+          "inverse_source_error_km_at_LIVS_radius": 0.9719193178352211,
+          "distance_along_km": 3.4539898390725456,
+          "height_m": -2458,
+          "medium": "ocean",
+          "ocean_center_distance_km": 0.0,
+          "adjacent_native_land_grade_max_pct": null,
+          "climate_block_land_fraction": 0.0,
+          "climate_block_mean_land_height_m": 0.0,
+          "baseline_precip_season_mm": [
+            146.4609897638244,
+            496.66491926438357,
+            283.28369875187934,
+            71.82434983041097
+          ],
+          "zero_precip_season_mm": [
+            150.60217656634194,
+            497.69950959230266,
+            292.3769810802944,
+            75.44277449676959
+          ],
+          "oro_loss_term_season": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "wind_e_season": [
+            -4.6398932054322835,
+            -3.258095677248162,
+            -4.471091454484145,
+            -3.0574941382747003
+          ],
+          "wind_n_season": [
+            -1.9682614589651275,
+            2.4090108433324526,
+            -1.5167813572105269,
+            -5.27089333995142
+          ]
+        },
+        {
+          "native_cell_id": 1654849,
+          "native_row": 551,
+          "native_col": 1849,
+          "coarse_row": 110,
+          "coarse_col": 369,
+          "earth_target_lon_lat_deg": [
+            54.1,
+            16.59375
+          ],
+          "LIVS_lon_lat_deg": [
+            41.94,
+            15.347147023488871
+          ],
+          "inverse_source_error_km_at_LIVS_radius": 0.9970130047574743,
+          "distance_along_km": 5.181960434236413,
+          "height_m": -1952,
+          "medium": "ocean",
+          "ocean_center_distance_km": 0.0,
+          "adjacent_native_land_grade_max_pct": null,
+          "climate_block_land_fraction": 0.0,
+          "climate_block_mean_land_height_m": 0.0,
+          "baseline_precip_season_mm": [
+            146.4609897638244,
+            496.66491926438357,
+            283.28369875187934,
+            71.82434983041097
+          ],
+          "zero_precip_season_mm": [
+            150.60217656634194,
+            497.69950959230266,
+            292.3769810802944,
+            75.44277449676959
+          ],
+          "oro_loss_term_season": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "wind_e_season": [
+            -4.6398932054322835,
+            -3.258095677248162,
+            -4.471091454484145,
+            -3.0574941382747003
+          ],
+          "wind_n_season": [
+            -1.9682614589651275,
+            2.4090108433324526,
+            -1.5167813572105269,
+            -5.27089333995142
+          ]
+        },
+        {
+          "native_cell_id": 1651849,
+          "native_row": 550,
+          "native_col": 1849,
+          "coarse_row": 110,
+          "coarse_col": 369,
+          "earth_target_lon_lat_deg": [
+            54.1,
+            16.671249999999997
+          ],
+          "LIVS_lon_lat_deg": [
+            41.94,
+            15.426381422694531
+          ],
+          "inverse_source_error_km_at_LIVS_radius": 1.0241754486655854,
+          "distance_along_km": 6.910586867959341,
+          "height_m": -1384,
+          "medium": "ocean",
+          "ocean_center_distance_km": 0.0,
+          "adjacent_native_land_grade_max_pct": null,
+          "climate_block_land_fraction": 0.0,
+          "climate_block_mean_land_height_m": 0.0,
+          "baseline_precip_season_mm": [
+            146.4609897638244,
+            496.66491926438357,
+            283.28369875187934,
+            71.82434983041097
+          ],
+          "zero_precip_season_mm": [
+            150.60217656634194,
+            497.69950959230266,
+            292.3769810802944,
+            75.44277449676959
+          ],
+          "oro_loss_term_season": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "wind_e_season": [
+            -4.6398932054322835,
+            -3.258095677248162,
+            -4.471091454484145,
+            -3.0574941382747003
+          ],
+          "wind_n_season": [
+            -1.9682614589651275,
+            2.4090108433324526,
+            -1.5167813572105269,
+            -5.27089333995142
+          ]
+        },
+        {
+          "native_cell_id": 1648849,
+          "native_row": 549,
+          "native_col": 1849,
+          "coarse_row": 109,
+          "coarse_col": 369,
+          "earth_target_lon_lat_deg": [
+            54.1,
+            16.748749999999998
+          ],
+          "LIVS_lon_lat_deg": [
+            41.94,
+            15.505646069282538
+          ],
+          "inverse_source_error_km_at_LIVS_radius": 1.053349801952624,
+          "distance_along_km": 8.639873197197339,
+          "height_m": -753,
+          "medium": "ocean",
+          "ocean_center_distance_km": 0.0,
+          "adjacent_native_land_grade_max_pct": null,
+          "climate_block_land_fraction": 0.72,
+          "climate_block_mean_land_height_m": 33.72222222222223,
+          "baseline_precip_season_mm": [
+            216.03283396599954,
+            727.3539040478549,
+            458.41738325090085,
+            121.9819291555171
+          ],
+          "zero_precip_season_mm": [
+            231.90510282288577,
+            677.5403432555017,
+            470.835070297702,
+            127.63833647568534
+          ],
+          "oro_loss_term_season": [
+            0.0003255309230583279,
+            0.004063954897194016,
+            0.0003145523899319693,
+            0.00025621038389321224
+          ],
+          "wind_e_season": [
+            -4.725448883104743,
+            -2.9602197600602143,
+            -4.566083079657602,
+            -3.7191829919982293
+          ],
+          "wind_n_season": [
+            -1.8329958173490444,
+            2.861635735050148,
+            -1.3657650229801352,
+            -5.533698590123096
+          ]
+        },
+        {
+          "native_cell_id": 1645848,
+          "native_row": 548,
+          "native_col": 1848,
+          "coarse_row": 109,
+          "coarse_col": 369,
+          "earth_target_lon_lat_deg": [
+            54.1,
+            16.826249999999998
+          ],
+          "LIVS_lon_lat_deg": [
+            41.81999999999999,
+            15.584941149796952
+          ],
+          "inverse_source_error_km_at_LIVS_radius": 1.0844761694008442,
+          "distance_along_km": 11.698360466708928,
+          "height_m": -55,
+          "medium": "ocean",
+          "ocean_center_distance_km": 0.0,
+          "adjacent_native_land_grade_max_pct": null,
+          "climate_block_land_fraction": 0.72,
+          "climate_block_mean_land_height_m": 33.72222222222223,
+          "baseline_precip_season_mm": [
+            216.03283396599954,
+            727.3539040478549,
+            458.41738325090085,
+            121.9819291555171
+          ],
+          "zero_precip_season_mm": [
+            231.90510282288577,
+            677.5403432555017,
+            470.835070297702,
+            127.63833647568534
+          ],
+          "oro_loss_term_season": [
+            0.0003255309230583279,
+            0.004063954897194016,
+            0.0003145523899319693,
+            0.00025621038389321224
+          ],
+          "wind_e_season": [
+            -4.725448883104743,
+            -2.9602197600602143,
+            -4.566083079657602,
+            -3.7191829919982293
+          ],
+          "wind_n_season": [
+            -1.8329958173490444,
+            2.861635735050148,
+            -1.3657650229801352,
+            -5.533698590123096
+          ]
+        },
+        {
+          "native_cell_id": 1642848,
+          "native_row": 547,
+          "native_col": 1848,
+          "coarse_row": 109,
+          "coarse_col": 369,
+          "earth_target_lon_lat_deg": [
+            54.1,
+            16.90375
+          ],
+          "LIVS_lon_lat_deg": [
+            41.81999999999999,
+            15.664266851373524
+          ],
+          "inverse_source_error_km_at_LIVS_radius": 1.1174930987628218,
+          "distance_along_km": 13.428978809165931,
+          "height_m": 30,
+          "medium": "land",
+          "ocean_center_distance_km": 1.730618342457003,
+          "adjacent_native_land_grade_max_pct": 0.23104152839465808,
+          "climate_block_land_fraction": 0.72,
+          "climate_block_mean_land_height_m": 33.72222222222223,
+          "baseline_precip_season_mm": [
+            216.03283396599954,
+            727.3539040478549,
+            458.41738325090085,
+            121.9819291555171
+          ],
+          "zero_precip_season_mm": [
+            231.90510282288577,
+            677.5403432555017,
+            470.835070297702,
+            127.63833647568534
+          ],
+          "oro_loss_term_season": [
+            0.0003255309230583279,
+            0.004063954897194016,
+            0.0003145523899319693,
+            0.00025621038389321224
+          ],
+          "wind_e_season": [
+            -4.725448883104743,
+            -2.9602197600602143,
+            -4.566083079657602,
+            -3.7191829919982293
+          ],
+          "wind_n_season": [
+            -1.8329958173490444,
+            2.861635735050148,
+            -1.3657650229801352,
+            -5.533698590123096
+          ]
+        },
+        {
+          "native_cell_id": 1639848,
+          "native_row": 546,
+          "native_col": 1848,
+          "coarse_row": 109,
+          "coarse_col": 369,
+          "earth_target_lon_lat_deg": [
+            54.1,
+            16.98125
+          ],
+          "LIVS_lon_lat_deg": [
+            41.81999999999999,
+            15.743623361744541
+          ],
+          "inverse_source_error_km_at_LIVS_radius": 1.1523388458953232,
+          "distance_along_km": 15.160269295250027,
+          "height_m": 34,
+          "medium": "land",
+          "ocean_center_distance_km": 3.461908828541098,
+          "adjacent_native_land_grade_max_pct": 0.23104152839465808,
+          "climate_block_land_fraction": 0.72,
+          "climate_block_mean_land_height_m": 33.72222222222223,
+          "baseline_precip_season_mm": [
+            216.03283396599954,
+            727.3539040478549,
+            458.41738325090085,
+            121.9819291555171
+          ],
+          "zero_precip_season_mm": [
+            231.90510282288577,
+            677.5403432555017,
+            470.835070297702,
+            127.63833647568534
+          ],
+          "oro_loss_term_season": [
+            0.0003255309230583279,
+            0.004063954897194016,
+            0.0003145523899319693,
+            0.00025621038389321224
+          ],
+          "wind_e_season": [
+            -4.725448883104743,
+            -2.9602197600602143,
+            -4.566083079657602,
+            -3.7191829919982293
+          ],
+          "wind_n_season": [
+            -1.8329958173490444,
+            2.861635735050148,
+            -1.3657650229801352,
+            -5.533698590123096
+          ]
+        },
+        {
+          "native_cell_id": 1633848,
+          "native_row": 544,
+          "native_col": 1848,
+          "coarse_row": 108,
+          "coarse_col": 369,
+          "earth_target_lon_lat_deg": [
+            54.1,
+            17.05875
+          ],
+          "LIVS_lon_lat_deg": [
+            41.81999999999999,
+            15.90242956281089
+          ],
+          "inverse_source_error_km_at_LIVS_radius": 1.188952411033096,
+          "distance_along_km": 18.624883146739904,
+          "height_m": 39,
+          "medium": "land",
+          "ocean_center_distance_km": 6.926522680030976,
+          "adjacent_native_land_grade_max_pct": 0.1730770938772428,
+          "climate_block_land_fraction": 1.0,
+          "climate_block_mean_land_height_m": 44.68,
+          "baseline_precip_season_mm": [
+            249.89749849862358,
+            761.5952971737024,
+            531.8646274258804,
+            143.63097978014758
+          ],
+          "zero_precip_season_mm": [
+            256.64865570509056,
+            733.1194077216622,
+            547.0261024243397,
+            150.37939096715655
+          ],
+          "oro_loss_term_season": [
+            0.0005232657176346275,
+            0.002111956390120178,
+            0.0005068700775922949,
+            0.0004293624960210583
+          ],
+          "wind_e_season": [
+            -4.709391458711647,
+            -2.864430338142754,
+            -4.561830698330653,
+            -3.8642624641895247
+          ],
+          "wind_n_season": [
+            -1.826872363106373,
+            2.946432661862699,
+            -1.3390970692717175,
+            -5.594647445541712
+          ]
+        },
+        {
+          "native_cell_id": 1630848,
+          "native_row": 543,
+          "native_col": 1848,
+          "coarse_row": 108,
+          "coarse_col": 369,
+          "earth_target_lon_lat_deg": [
+            54.1,
+            17.174999999999997
+          ],
+          "LIVS_lon_lat_deg": [
+            41.81999999999999,
+            15.981879631997355
+          ],
+          "inverse_source_error_km_at_LIVS_radius": 0.8355645890266317,
+          "distance_along_km": 20.358214769541352,
+          "height_m": 42,
+          "medium": "land",
+          "ocean_center_distance_km": 8.566884582507642,
+          "adjacent_native_land_grade_max_pct": 0.1730770938772428,
+          "climate_block_land_fraction": 1.0,
+          "climate_block_mean_land_height_m": 44.68,
+          "baseline_precip_season_mm": [
+            249.89749849862358,
+            761.5952971737024,
+            531.8646274258804,
+            143.63097978014758
+          ],
+          "zero_precip_season_mm": [
+            256.64865570509056,
+            733.1194077216622,
+            547.0261024243397,
+            150.37939096715655
+          ],
+          "oro_loss_term_season": [
+            0.0005232657176346275,
+            0.002111956390120178,
+            0.0005068700775922949,
+            0.0004293624960210583
+          ],
+          "wind_e_season": [
+            -4.709391458711647,
+            -2.864430338142754,
+            -4.561830698330653,
+            -3.8642624641895247
+          ],
+          "wind_n_season": [
+            -1.826872363106373,
+            2.946432661862699,
+            -1.3390970692717175,
+            -5.594647445541712
+          ]
+        },
+        {
+          "native_cell_id": 1627848,
+          "native_row": 542,
+          "native_col": 1848,
+          "coarse_row": 108,
+          "coarse_col": 369,
+          "earth_target_lon_lat_deg": [
+            54.1,
+            17.252499999999998
+          ],
+          "LIVS_lon_lat_deg": [
+            41.81999999999999,
+            16.06136126697044
+          ],
+          "inverse_source_error_km_at_LIVS_radius": 0.8405122020952577,
+          "distance_along_km": 22.092235050977123,
+          "height_m": 44,
+          "medium": "land",
+          "ocean_center_distance_km": 10.020936855303923,
+          "adjacent_native_land_grade_max_pct": 0.11533890470669672,
+          "climate_block_land_fraction": 1.0,
+          "climate_block_mean_land_height_m": 44.68,
+          "baseline_precip_season_mm": [
+            249.89749849862358,
+            761.5952971737024,
+            531.8646274258804,
+            143.63097978014758
+          ],
+          "zero_precip_season_mm": [
+            256.64865570509056,
+            733.1194077216622,
+            547.0261024243397,
+            150.37939096715655
+          ],
+          "oro_loss_term_season": [
+            0.0005232657176346275,
+            0.002111956390120178,
+            0.0005068700775922949,
+            0.0004293624960210583
+          ],
+          "wind_e_season": [
+            -4.709391458711647,
+            -2.864430338142754,
+            -4.561830698330653,
+            -3.8642624641895247
+          ],
+          "wind_n_season": [
+            -1.826872363106373,
+            2.946432661862699,
+            -1.3390970692717175,
+            -5.594647445541712
+          ]
+        },
+        {
+          "native_cell_id": 1624848,
+          "native_row": 541,
+          "native_col": 1848,
+          "coarse_row": 108,
+          "coarse_col": 369,
+          "earth_target_lon_lat_deg": [
+            54.1,
+            17.33
+          ],
+          "LIVS_lon_lat_deg": [
+            41.81999999999999,
+            16.140874658518715
+          ],
+          "inverse_source_error_km_at_LIVS_radius": 0.8490263011149722,
+          "distance_along_km": 23.826948153408175,
+          "height_m": 46,
+          "medium": "land",
+          "ocean_center_distance_km": 11.553132167723584,
+          "adjacent_native_land_grade_max_pct": 0.11529283990517922,
+          "climate_block_land_fraction": 1.0,
+          "climate_block_mean_land_height_m": 44.68,
+          "baseline_precip_season_mm": [
+            249.89749849862358,
+            761.5952971737024,
+            531.8646274258804,
+            143.63097978014758
+          ],
+          "zero_precip_season_mm": [
+            256.64865570509056,
+            733.1194077216622,
+            547.0261024243397,
+            150.37939096715655
+          ],
+          "oro_loss_term_season": [
+            0.0005232657176346275,
+            0.002111956390120178,
+            0.0005068700775922949,
+            0.0004293624960210583
+          ],
+          "wind_e_season": [
+            -4.709391458711647,
+            -2.864430338142754,
+            -4.561830698330653,
+            -3.8642624641895247
+          ],
+          "wind_n_season": [
+            -1.826872363106373,
+            2.946432661862699,
+            -1.3390970692717175,
+            -5.594647445541712
+          ]
+        },
+        {
+          "native_cell_id": 1621848,
+          "native_row": 540,
+          "native_col": 1848,
+          "coarse_row": 108,
+          "coarse_col": 369,
+          "earth_target_lon_lat_deg": [
+            54.1,
+            17.4075
+          ],
+          "LIVS_lon_lat_deg": [
+            41.81999999999999,
+            16.220419998056972
+          ],
+          "inverse_source_error_km_at_LIVS_radius": 0.8611468044975477,
+          "distance_along_km": 25.56235825285742,
+          "height_m": 48,
+          "medium": "land",
+          "ocean_center_distance_km": 13.136433537282677,
+          "adjacent_native_land_grade_max_pct": 0.1152465345588763,
+          "climate_block_land_fraction": 1.0,
+          "climate_block_mean_land_height_m": 44.68,
+          "baseline_precip_season_mm": [
+            249.89749849862358,
+            761.5952971737024,
+            531.8646274258804,
+            143.63097978014758
+          ],
+          "zero_precip_season_mm": [
+            256.64865570509056,
+            733.1194077216622,
+            547.0261024243397,
+            150.37939096715655
+          ],
+          "oro_loss_term_season": [
+            0.0005232657176346275,
+            0.002111956390120178,
+            0.0005068700775922949,
+            0.0004293624960210583
+          ],
+          "wind_e_season": [
+            -4.709391458711647,
+            -2.864430338142754,
+            -4.561830698330653,
+            -3.8642624641895247
+          ],
+          "wind_n_season": [
+            -1.826872363106373,
+            2.946432661862699,
+            -1.3390970692717175,
+            -5.594647445541712
+          ]
+        },
+        {
+          "native_cell_id": 1618848,
+          "native_row": 539,
+          "native_col": 1848,
+          "coarse_row": 107,
+          "coarse_col": 369,
+          "earth_target_lon_lat_deg": [
+            54.1,
+            17.485
+          ],
+          "LIVS_lon_lat_deg": [
+            41.81999999999999,
+            16.299997477631333
+          ],
+          "inverse_source_error_km_at_LIVS_radius": 0.8768703486202224,
+          "distance_along_km": 27.298469539121296,
+          "height_m": 50,
+          "medium": "land",
+          "ocean_center_distance_km": 14.754647357768745,
+          "adjacent_native_land_grade_max_pct": 0.1151999883777044,
+          "climate_block_land_fraction": 1.0,
+          "climate_block_mean_land_height_m": 53.92,
+          "baseline_precip_season_mm": [
+            233.69629669756483,
+            771.4054540270807,
+            526.9899407834478,
+            144.26959683623946
+          ],
+          "zero_precip_season_mm": [
+            237.32288199885687,
+            744.080356663715,
+            534.5678453693308,
+            149.39590474488213
+          ],
+          "oro_loss_term_season": [
+            0.0010794277264221013,
+            0.0021027560505817,
+            0.0010482893606071854,
+            0.0008618370544535602
+          ],
+          "wind_e_season": [
+            -4.670600739326396,
+            -2.906239218419607,
+            -4.535867425704163,
+            -3.729102639462517
+          ],
+          "wind_n_season": [
+            -1.9312119734405317,
+            2.7878413162169937,
+            -1.4223726113199064,
+            -5.535867867490534
+          ]
+        },
+        {
+          "native_cell_id": 1615848,
+          "native_row": 538,
+          "native_col": 1848,
+          "coarse_row": 107,
+          "coarse_col": 369,
+          "earth_target_lon_lat_deg": [
+            54.1,
+            17.5625
+          ],
+          "LIVS_lon_lat_deg": [
+            41.81999999999999,
+            16.37960728992437
+          ],
+          "inverse_source_error_km_at_LIVS_radius": 0.8961533917173932,
+          "distance_along_km": 29.0352862158815,
+          "height_m": 52,
+          "medium": "land",
+          "ocean_center_distance_km": 16.397667388264754,
+          "adjacent_native_land_grade_max_pct": 0.11515320106959867,
+          "climate_block_land_fraction": 1.0,
+          "climate_block_mean_land_height_m": 53.92,
+          "baseline_precip_season_mm": [
+            233.69629669756483,
+            771.4054540270807,
+            526.9899407834478,
+            144.26959683623946
+          ],
+          "zero_precip_season_mm": [
+            237.32288199885687,
+            744.080356663715,
+            534.5678453693308,
+            149.39590474488213
+          ],
+          "oro_loss_term_season": [
+            0.0010794277264221013,
+            0.0021027560505817,
+            0.0010482893606071854,
+            0.0008618370544535602
+          ],
+          "wind_e_season": [
+            -4.670600739326396,
+            -2.906239218419607,
+            -4.535867425704163,
+            -3.729102639462517
+          ],
+          "wind_n_season": [
+            -1.9312119734405317,
+            2.7878413162169937,
+            -1.4223726113199064,
+            -5.535867867490534
+          ]
+        },
+        {
+          "native_cell_id": 1612848,
+          "native_row": 537,
+          "native_col": 1848,
+          "coarse_row": 107,
+          "coarse_col": 369,
+          "earth_target_lon_lat_deg": [
+            54.1,
+            17.64
+          ],
+          "LIVS_lon_lat_deg": [
+            41.81999999999999,
+            16.459249628260224
+          ],
+          "inverse_source_error_km_at_LIVS_radius": 0.918917380592905,
+          "distance_along_km": 30.772812500816425,
+          "height_m": 54,
+          "medium": "land",
+          "ocean_center_distance_km": 18.058931709592756,
+          "adjacent_native_land_grade_max_pct": 0.11510617234057588,
+          "climate_block_land_fraction": 1.0,
+          "climate_block_mean_land_height_m": 53.92,
+          "baseline_precip_season_mm": [
+            233.69629669756483,
+            771.4054540270807,
+            526.9899407834478,
+            144.26959683623946
+          ],
+          "zero_precip_season_mm": [
+            237.32288199885687,
+            744.080356663715,
+            534.5678453693308,
+            149.39590474488213
+          ],
+          "oro_loss_term_season": [
+            0.0010794277264221013,
+            0.0021027560505817,
+            0.0010482893606071854,
+            0.0008618370544535602
+          ],
+          "wind_e_season": [
+            -4.670600739326396,
+            -2.906239218419607,
+            -4.535867425704163,
+            -3.729102639462517
+          ],
+          "wind_n_season": [
+            -1.9312119734405317,
+            2.7878413162169937,
+            -1.4223726113199064,
+            -5.535867867490534
+          ]
+        },
+        {
+          "native_cell_id": 1609848,
+          "native_row": 536,
+          "native_col": 1848,
+          "coarse_row": 107,
+          "coarse_col": 369,
+          "earth_target_lon_lat_deg": [
+            54.1,
+            17.717499999999998
+          ],
+          "LIVS_lon_lat_deg": [
+            41.81999999999999,
+            16.538924686609853
+          ],
+          "inverse_source_error_km_at_LIVS_radius": 0.9450552751371432,
+          "distance_along_km": 32.51105262571591,
+          "height_m": 55,
+          "medium": "land",
+          "ocean_center_distance_km": 19.734024779882066,
+          "adjacent_native_land_grade_max_pct": 0.057529450947280715,
+          "climate_block_land_fraction": 1.0,
+          "climate_block_mean_land_height_m": 53.92,
+          "baseline_precip_season_mm": [
+            233.69629669756483,
+            771.4054540270807,
+            526.9899407834478,
+            144.26959683623946
+          ],
+          "zero_precip_season_mm": [
+            237.32288199885687,
+            744.080356663715,
+            534.5678453693308,
+            149.39590474488213
+          ],
+          "oro_loss_term_season": [
+            0.0010794277264221013,
+            0.0021027560505817,
+            0.0010482893606071854,
+            0.0008618370544535602
+          ],
+          "wind_e_season": [
+            -4.670600739326396,
+            -2.906239218419607,
+            -4.535867425704163,
+            -3.729102639462517
+          ],
+          "wind_n_season": [
+            -1.9312119734405317,
+            2.7878413162169937,
+            -1.4223726113199064,
+            -5.535867867490534
+          ]
+        },
+        {
+          "native_cell_id": 1606848,
+          "native_row": 535,
+          "native_col": 1848,
+          "coarse_row": 107,
+          "coarse_col": 369,
+          "earth_target_lon_lat_deg": [
+            54.1,
+            17.794999999999998
+          ],
+          "LIVS_lon_lat_deg": [
+            41.81999999999999,
+            16.61863265959624
+          ],
+          "inverse_source_error_km_at_LIVS_radius": 0.9744386654315004,
+          "distance_along_km": 34.250010836594996,
+          "height_m": 56,
+          "medium": "land",
+          "ocean_center_distance_km": 21.419880392717264,
+          "adjacent_native_land_grade_max_pct": 0.057505694716751043,
+          "climate_block_land_fraction": 1.0,
+          "climate_block_mean_land_height_m": 53.92,
+          "baseline_precip_season_mm": [
+            233.69629669756483,
+            771.4054540270807,
+            526.9899407834478,
+            144.26959683623946
+          ],
+          "zero_precip_season_mm": [
+            237.32288199885687,
+            744.080356663715,
+            534.5678453693308,
+            149.39590474488213
+          ],
+          "oro_loss_term_season": [
+            0.0010794277264221013,
+            0.0021027560505817,
+            0.0010482893606071854,
+            0.0008618370544535602
+          ],
+          "wind_e_season": [
+            -4.670600739326396,
+            -2.906239218419607,
+            -4.535867425704163,
+            -3.729102639462517
+          ],
+          "wind_n_season": [
+            -1.9312119734405317,
+            2.7878413162169937,
+            -1.4223726113199064,
+            -5.535867867490534
+          ]
+        },
+        {
+          "native_cell_id": 1603848,
+          "native_row": 534,
+          "native_col": 1848,
+          "coarse_row": 106,
+          "coarse_col": 369,
+          "earth_target_lon_lat_deg": [
+            54.1,
+            17.8725
+          ],
+          "LIVS_lon_lat_deg": [
+            41.81999999999999,
+            16.698373742499655
+          ],
+          "inverse_source_error_km_at_LIVS_radius": 1.0069247919680493,
+          "distance_along_km": 35.98969139380788,
+          "height_m": 57,
+          "medium": "land",
+          "ocean_center_distance_km": 23.114309962952074,
+          "adjacent_native_land_grade_max_pct": 0.05748181732869878,
+          "climate_block_land_fraction": 1.0,
+          "climate_block_mean_land_height_m": 58.4,
+          "baseline_precip_season_mm": [
+            214.6277193828618,
+            765.2111038440314,
+            515.8546660037572,
+            145.4989507712169
+          ],
+          "zero_precip_season_mm": [
+            218.0961899730852,
+            749.511954485538,
+            521.5015066664307,
+            150.23977791857445
+          ],
+          "oro_loss_term_season": [
+            0.0013454084876596453,
+            0.0015027672226872583,
+            0.0013097672268796443,
+            0.0010476286005722927
+          ],
+          "wind_e_season": [
+            -4.6216322095178635,
+            -2.9335126508529688,
+            -4.499200397678166,
+            -3.598724200439172
+          ],
+          "wind_n_season": [
+            -2.035662360293955,
+            2.606741901317208,
+            -1.5094030211690506,
+            -5.451766894449285
+          ]
+        },
+        {
+          "native_cell_id": 1600848,
+          "native_row": 533,
+          "native_col": 1848,
+          "coarse_row": 106,
+          "coarse_col": 369,
+          "earth_target_lon_lat_deg": [
+            54.1,
+            17.95
+          ],
+          "LIVS_lon_lat_deg": [
+            41.81999999999999,
+            16.778148131263002
+          ],
+          "inverse_source_error_km_at_LIVS_radius": 1.0423629440950075,
+          "distance_along_km": 37.73009857216588,
+          "height_m": 57,
+          "medium": "land",
+          "ocean_center_distance_km": 24.81571334251608,
+          "adjacent_native_land_grade_max_pct": 0.05743369847473977,
+          "climate_block_land_fraction": 1.0,
+          "climate_block_mean_land_height_m": 58.4,
+          "baseline_precip_season_mm": [
+            214.6277193828618,
+            765.2111038440314,
+            515.8546660037572,
+            145.4989507712169
+          ],
+          "zero_precip_season_mm": [
+            218.0961899730852,
+            749.511954485538,
+            521.5015066664307,
+            150.23977791857445
+          ],
+          "oro_loss_term_season": [
+            0.0013454084876596453,
+            0.0015027672226872583,
+            0.0013097672268796443,
+            0.0010476286005722927
+          ],
+          "wind_e_season": [
+            -4.6216322095178635,
+            -2.9335126508529688,
+            -4.499200397678166,
+            -3.598724200439172
+          ],
+          "wind_n_season": [
+            -2.035662360293955,
+            2.606741901317208,
+            -1.5094030211690506,
+            -5.451766894449285
+          ]
+        },
+        {
+          "native_cell_id": 1597848,
+          "native_row": 532,
+          "native_col": 1848,
+          "coarse_row": 106,
+          "coarse_col": 369,
+          "earth_target_lon_lat_deg": [
+            54.1,
+            18.0275
+          ],
+          "LIVS_lon_lat_deg": [
+            41.81999999999999,
+            16.85795602249715
+          ],
+          "inverse_source_error_km_at_LIVS_radius": 1.0805999095214143,
+          "distance_along_km": 39.47123666105252,
+          "height_m": 58,
+          "medium": "land",
+          "ocean_center_distance_km": 26.52289573151308,
+          "adjacent_native_land_grade_max_pct": 0.05743369847473977,
+          "climate_block_land_fraction": 1.0,
+          "climate_block_mean_land_height_m": 58.4,
+          "baseline_precip_season_mm": [
+            214.6277193828618,
+            765.2111038440314,
+            515.8546660037572,
+            145.4989507712169
+          ],
+          "zero_precip_season_mm": [
+            218.0961899730852,
+            749.511954485538,
+            521.5015066664307,
+            150.23977791857445
+          ],
+          "oro_loss_term_season": [
+            0.0013454084876596453,
+            0.0015027672226872583,
+            0.0013097672268796443,
+            0.0010476286005722927
+          ],
+          "wind_e_season": [
+            -4.6216322095178635,
+            -2.9335126508529688,
+            -4.499200397678166,
+            -3.598724200439172
+          ],
+          "wind_n_season": [
+            -2.035662360293955,
+            2.606741901317208,
+            -1.5094030211690506,
+            -5.451766894449285
+          ]
+        },
+        {
+          "native_cell_id": 1594848,
+          "native_row": 531,
+          "native_col": 1848,
+          "coarse_row": 106,
+          "coarse_col": 369,
+          "earth_target_lon_lat_deg": [
+            54.1,
+            18.105
+          ],
+          "LIVS_lon_lat_deg": [
+            41.81999999999999,
+            16.937797613486325
+          ],
+          "inverse_source_error_km_at_LIVS_radius": 1.1214843327554345,
+          "distance_along_km": 41.21310996454229,
+          "height_m": 58,
+          "medium": "land",
+          "ocean_center_distance_km": 28.234948339295386,
+          "adjacent_native_land_grade_max_pct": 0.05738509316476202,
+          "climate_block_land_fraction": 1.0,
+          "climate_block_mean_land_height_m": 58.4,
+          "baseline_precip_season_mm": [
+            214.6277193828618,
+            765.2111038440314,
+            515.8546660037572,
+            145.4989507712169
+          ],
+          "zero_precip_season_mm": [
+            218.0961899730852,
+            749.511954485538,
+            521.5015066664307,
+            150.23977791857445
+          ],
+          "oro_loss_term_season": [
+            0.0013454084876596453,
+            0.0015027672226872583,
+            0.0013097672268796443,
+            0.0010476286005722927
+          ],
+          "wind_e_season": [
+            -4.6216322095178635,
+            -2.9335126508529688,
+            -4.499200397678166,
+            -3.598724200439172
+          ],
+          "wind_n_season": [
+            -2.035662360293955,
+            2.606741901317208,
+            -1.5094030211690506,
+            -5.451766894449285
+          ]
+        },
+        {
+          "native_cell_id": 1591848,
+          "native_row": 530,
+          "native_col": 1848,
+          "coarse_row": 106,
+          "coarse_col": 369,
+          "earth_target_lon_lat_deg": [
+            54.1,
+            18.182499999999997
+          ],
+          "LIVS_lon_lat_deg": [
+            41.81999999999999,
+            17.01767310219358
+          ],
+          "inverse_source_error_km_at_LIVS_radius": 1.1648699854706848,
+          "distance_along_km": 42.955722801518675,
+          "height_m": 59,
+          "medium": "land",
+          "ocean_center_distance_km": 29.951168538015427,
+          "adjacent_native_land_grade_max_pct": 0.05738509316476202,
+          "climate_block_land_fraction": 1.0,
+          "climate_block_mean_land_height_m": 58.4,
+          "baseline_precip_season_mm": [
+            214.6277193828618,
+            765.2111038440314,
+            515.8546660037572,
+            145.4989507712169
+          ],
+          "zero_precip_season_mm": [
+            218.0961899730852,
+            749.511954485538,
+            521.5015066664307,
+            150.23977791857445
+          ],
+          "oro_loss_term_season": [
+            0.0013454084876596453,
+            0.0015027672226872583,
+            0.0013097672268796443,
+            0.0010476286005722927
+          ],
+          "wind_e_season": [
+            -4.6216322095178635,
+            -2.9335126508529688,
+            -4.499200397678166,
+            -3.598724200439172
+          ],
+          "wind_n_season": [
+            -2.035662360293955,
+            2.606741901317208,
+            -1.5094030211690506,
+            -5.451766894449285
+          ]
+        },
+        {
+          "native_cell_id": 1588847,
+          "native_row": 529,
+          "native_col": 1847,
+          "coarse_row": 105,
+          "coarse_col": 369,
+          "earth_target_lon_lat_deg": [
+            54.1,
+            18.29875
+          ],
+          "LIVS_lon_lat_deg": [
+            41.69999999999999,
+            17.09758268726625
+          ],
+          "inverse_source_error_km_at_LIVS_radius": 0.8293667644238732,
+          "distance_along_km": 46.00587745872139,
+          "height_m": 60,
+          "medium": "land",
+          "ocean_center_distance_km": 32.16510957337067,
+          "adjacent_native_land_grade_max_pct": 0.057360607702793096,
+          "climate_block_land_fraction": 1.0,
+          "climate_block_mean_land_height_m": 60.6,
+          "baseline_precip_season_mm": [
+            187.61750513196623,
+            719.3782225390578,
+            486.9324204815686,
+            145.14010985028028
+          ],
+          "zero_precip_season_mm": [
+            198.09669451188307,
+            736.1006272174653,
+            501.42909476536653,
+            152.3965830269683
+          ],
+          "oro_loss_term_season": [
+            0.0007820040716297984,
+            0.0008036694738931478,
+            0.0007628582391490362,
+            0.0005931213673389477
+          ],
+          "wind_e_season": [
+            -4.570153665368955,
+            -2.959355508479701,
+            -4.458262436585279,
+            -3.4662937052276184
+          ],
+          "wind_n_season": [
+            -2.123854559118412,
+            2.4323798017996276,
+            -1.586025732971375,
+            -5.359105151410463
+          ]
+        },
+        {
+          "native_cell_id": 1585847,
+          "native_row": 528,
+          "native_col": 1847,
+          "coarse_row": 105,
+          "coarse_col": 369,
+          "earth_target_lon_lat_deg": [
+            54.1,
+            18.37625
+          ],
+          "LIVS_lon_lat_deg": [
+            41.69999999999999,
+            17.177526568041458
+          ],
+          "inverse_source_error_km_at_LIVS_radius": 0.8344449767176483,
+          "distance_along_km": 47.74998237915776,
+          "height_m": 60,
+          "medium": "land",
+          "ocean_center_distance_km": 33.86279825175125,
+          "adjacent_native_land_grade_max_pct": 0.057311270383920566,
+          "climate_block_land_fraction": 1.0,
+          "climate_block_mean_land_height_m": 60.6,
+          "baseline_precip_season_mm": [
+            187.61750513196623,
+            719.3782225390578,
+            486.9324204815686,
+            145.14010985028028
+          ],
+          "zero_precip_season_mm": [
+            198.09669451188307,
+            736.1006272174653,
+            501.42909476536653,
+            152.3965830269683
+          ],
+          "oro_loss_term_season": [
+            0.0007820040716297984,
+            0.0008036694738931478,
+            0.0007628582391490362,
+            0.0005931213673389477
+          ],
+          "wind_e_season": [
+            -4.570153665368955,
+            -2.959355508479701,
+            -4.458262436585279,
+            -3.4662937052276184
+          ],
+          "wind_n_season": [
+            -2.123854559118412,
+            2.4323798017996276,
+            -1.586025732971375,
+            -5.359105151410463
+          ]
+        },
+        {
+          "native_cell_id": 1582848,
+          "native_row": 527,
+          "native_col": 1848,
+          "coarse_row": 105,
+          "coarse_col": 369,
+          "earth_target_lon_lat_deg": [
+            54.1,
+            18.45375
+          ],
+          "LIVS_lon_lat_deg": [
+            41.81999999999999,
+            17.257504944551716
+          ],
+          "inverse_source_error_km_at_LIVS_radius": 0.8446829091379406,
+          "distance_along_km": 50.79922937560082,
+          "height_m": 60,
+          "medium": "land",
+          "ocean_center_distance_km": 35.11986185857005,
+          "adjacent_native_land_grade_max_pct": 0.05728641821144358,
+          "climate_block_land_fraction": 1.0,
+          "climate_block_mean_land_height_m": 60.6,
+          "baseline_precip_season_mm": [
+            187.61750513196623,
+            719.3782225390578,
+            486.9324204815686,
+            145.14010985028028
+          ],
+          "zero_precip_season_mm": [
+            198.09669451188307,
+            736.1006272174653,
+            501.42909476536653,
+            152.3965830269683
+          ],
+          "oro_loss_term_season": [
+            0.0007820040716297984,
+            0.0008036694738931478,
+            0.0007628582391490362,
+            0.0005931213673389477
+          ],
+          "wind_e_season": [
+            -4.570153665368955,
+            -2.959355508479701,
+            -4.458262436585279,
+            -3.4662937052276184
+          ],
+          "wind_n_season": [
+            -2.123854559118412,
+            2.4323798017996276,
+            -1.586025732971375,
+            -5.359105151410463
+          ]
+        },
+        {
+          "native_cell_id": 1579847,
+          "native_row": 526,
+          "native_col": 1847,
+          "coarse_row": 105,
+          "coarse_col": 369,
+          "earth_target_lon_lat_deg": [
+            54.1,
+            18.53125
+          ],
+          "LIVS_lon_lat_deg": [
+            41.69999999999999,
+            17.33751801753052
+          ],
+          "inverse_source_error_km_at_LIVS_radius": 0.8600860246284253,
+          "distance_along_km": 53.848020479266644,
+          "height_m": 61,
+          "medium": "land",
+          "ocean_center_distance_km": 37.273248818033736,
+          "adjacent_native_land_grade_max_pct": 0.0,
+          "climate_block_land_fraction": 1.0,
+          "climate_block_mean_land_height_m": 60.6,
+          "baseline_precip_season_mm": [
+            187.61750513196623,
+            719.3782225390578,
+            486.9324204815686,
+            145.14010985028028
+          ],
+          "zero_precip_season_mm": [
+            198.09669451188307,
+            736.1006272174653,
+            501.42909476536653,
+            152.3965830269683
+          ],
+          "oro_loss_term_season": [
+            0.0007820040716297984,
+            0.0008036694738931478,
+            0.0007628582391490362,
+            0.0005931213673389477
+          ],
+          "wind_e_season": [
+            -4.570153665368955,
+            -2.959355508479701,
+            -4.458262436585279,
+            -3.4662937052276184
+          ],
+          "wind_n_season": [
+            -2.123854559118412,
+            2.4323798017996276,
+            -1.586025732971375,
+            -5.359105151410463
+          ]
+        },
+        {
+          "native_cell_id": 1576847,
+          "native_row": 525,
+          "native_col": 1847,
+          "coarse_row": 105,
+          "coarse_col": 369,
+          "earth_target_lon_lat_deg": [
+            54.1,
+            18.60875
+          ],
+          "LIVS_lon_lat_deg": [
+            41.69999999999999,
+            17.417565988417966
+          ],
+          "inverse_source_error_km_at_LIVS_radius": 0.8805722950001079,
+          "distance_along_km": 55.59439629367475,
+          "height_m": 61,
+          "medium": "land",
+          "ocean_center_distance_km": 38.984903238818426,
+          "adjacent_native_land_grade_max_pct": 0.0572363460436203,
+          "climate_block_land_fraction": 1.0,
+          "climate_block_mean_land_height_m": 60.6,
+          "baseline_precip_season_mm": [
+            187.61750513196623,
+            719.3782225390578,
+            486.9324204815686,
+            145.14010985028028
+          ],
+          "zero_precip_season_mm": [
+            198.09669451188307,
+            736.1006272174653,
+            501.42909476536653,
+            152.3965830269683
+          ],
+          "oro_loss_term_season": [
+            0.0007820040716297984,
+            0.0008036694738931478,
+            0.0007628582391490362,
+            0.0005931213673389477
+          ],
+          "wind_e_season": [
+            -4.570153665368955,
+            -2.959355508479701,
+            -4.458262436585279,
+            -3.4662937052276184
+          ],
+          "wind_n_season": [
+            -2.123854559118412,
+            2.4323798017996276,
+            -1.586025732971375,
+            -5.359105151410463
+          ]
+        },
+        {
+          "native_cell_id": 1573847,
+          "native_row": 524,
+          "native_col": 1847,
+          "coarse_row": 104,
+          "coarse_col": 369,
+          "earth_target_lon_lat_deg": [
+            54.1,
+            18.68625
+          ],
+          "LIVS_lon_lat_deg": [
+            41.69999999999999,
+            17.49764905936651
+          ],
+          "inverse_source_error_km_at_LIVS_radius": 0.9059842870850101,
+          "distance_along_km": 57.34153787262511,
+          "height_m": 62,
+          "medium": "land",
+          "ocean_center_distance_km": 40.68049294213476,
+          "adjacent_native_land_grade_max_pct": 0.0572363460436203,
+          "climate_block_land_fraction": 1.0,
+          "climate_block_mean_land_height_m": 62.28,
+          "baseline_precip_season_mm": [
+            162.89783802328287,
+            683.5446993051087,
+            459.84733714960316,
+            145.6901811538491
+          ],
+          "zero_precip_season_mm": [
+            179.07066327327237,
+            708.37154447298,
+            480.1636401245228,
+            154.68813333180105
+          ],
+          "oro_loss_term_season": [
+            0.00043198237788056036,
+            0.000498350484365703,
+            0.00042207258879469096,
+            0.00031782975411204684
+          ],
+          "wind_e_season": [
+            -4.520745815029123,
+            -2.9927416357047076,
+            -4.417038719944443,
+            -3.3261253337307246
+          ],
+          "wind_n_season": [
+            -2.1908110972480555,
+            2.2754720864110487,
+            -1.6479763687203883,
+            -5.265837363181302
+          ]
+        },
+        {
+          "native_cell_id": 1570847,
+          "native_row": 523,
+          "native_col": 1847,
+          "coarse_row": 104,
+          "coarse_col": 369,
+          "earth_target_lon_lat_deg": [
+            54.1,
+            18.763749999999998
+          ],
+          "LIVS_lon_lat_deg": [
+            41.69999999999999,
+            17.577767433246663
+          ],
+          "inverse_source_error_km_at_LIVS_radius": 0.936105814684437,
+          "distance_along_km": 59.08944964206572,
+          "height_m": 62,
+          "medium": "land",
+          "ocean_center_distance_km": 41.74648614444594,
+          "adjacent_native_land_grade_max_pct": 0.0,
+          "climate_block_land_fraction": 1.0,
+          "climate_block_mean_land_height_m": 62.28,
+          "baseline_precip_season_mm": [
+            162.89783802328287,
+            683.5446993051087,
+            459.84733714960316,
+            145.6901811538491
+          ],
+          "zero_precip_season_mm": [
+            179.07066327327237,
+            708.37154447298,
+            480.1636401245228,
+            154.68813333180105
+          ],
+          "oro_loss_term_season": [
+            0.00043198237788056036,
+            0.000498350484365703,
+            0.00042207258879469096,
+            0.00031782975411204684
+          ],
+          "wind_e_season": [
+            -4.520745815029123,
+            -2.9927416357047076,
+            -4.417038719944443,
+            -3.3261253337307246
+          ],
+          "wind_n_season": [
+            -2.1908110972480555,
+            2.2754720864110487,
+            -1.6479763687203883,
+            -5.265837363181302
+          ]
+        },
+        {
+          "native_cell_id": 1564847,
+          "native_row": 521,
+          "native_col": 1847,
+          "coarse_row": 104,
+          "coarse_col": 369,
+          "earth_target_lon_lat_deg": [
+            54.1,
+            18.84125
+          ],
+          "LIVS_lon_lat_deg": [
+            41.69999999999999,
+            17.73811090490889
+          ],
+          "inverse_source_error_km_at_LIVS_radius": 0.9706803401864249,
+          "distance_along_km": 62.587601535295825,
+          "height_m": 63,
+          "medium": "land",
+          "ocean_center_distance_km": 44.010983877446044,
+          "adjacent_native_land_grade_max_pct": 0.057160315812148865,
+          "climate_block_land_fraction": 1.0,
+          "climate_block_mean_land_height_m": 62.28,
+          "baseline_precip_season_mm": [
+            162.89783802328287,
+            683.5446993051087,
+            459.84733714960316,
+            145.6901811538491
+          ],
+          "zero_precip_season_mm": [
+            179.07066327327237,
+            708.37154447298,
+            480.1636401245228,
+            154.68813333180105
+          ],
+          "oro_loss_term_season": [
+            0.00043198237788056036,
+            0.000498350484365703,
+            0.00042207258879469096,
+            0.00031782975411204684
+          ],
+          "wind_e_season": [
+            -4.520745815029123,
+            -2.9927416357047076,
+            -4.417038719944443,
+            -3.3261253337307246
+          ],
+          "wind_n_season": [
+            -2.1908110972480555,
+            2.2754720864110487,
+            -1.6479763687203883,
+            -5.265837363181302
+          ]
+        },
+        {
+          "native_cell_id": 1561847,
+          "native_row": 520,
+          "native_col": 1847,
+          "coarse_row": 104,
+          "coarse_col": 369,
+          "earth_target_lon_lat_deg": [
+            54.1,
+            18.91875
+          ],
+          "LIVS_lon_lat_deg": [
+            41.69999999999999,
+            17.81833641207462
+          ],
+          "inverse_source_error_km_at_LIVS_radius": 1.0094286321031214,
+          "distance_along_km": 64.33785059045124,
+          "height_m": 63,
+          "medium": "land",
+          "ocean_center_distance_km": 45.20303688173028,
+          "adjacent_native_land_grade_max_pct": 0.0,
+          "climate_block_land_fraction": 1.0,
+          "climate_block_mean_land_height_m": 62.28,
+          "baseline_precip_season_mm": [
+            162.89783802328287,
+            683.5446993051087,
+            459.84733714960316,
+            145.6901811538491
+          ],
+          "zero_precip_season_mm": [
+            179.07066327327237,
+            708.37154447298,
+            480.1636401245228,
+            154.68813333180105
+          ],
+          "oro_loss_term_season": [
+            0.00043198237788056036,
+            0.000498350484365703,
+            0.00042207258879469096,
+            0.00031782975411204684
+          ],
+          "wind_e_season": [
+            -4.520745815029123,
+            -2.9927416357047076,
+            -4.417038719944443,
+            -3.3261253337307246
+          ],
+          "wind_n_season": [
+            -2.1908110972480555,
+            2.2754720864110487,
+            -1.6479763687203883,
+            -5.265837363181302
+          ]
+        },
+        {
+          "native_cell_id": 1558847,
+          "native_row": 519,
+          "native_col": 1847,
+          "coarse_row": 103,
+          "coarse_col": 369,
+          "earth_target_lon_lat_deg": [
+            54.1,
+            18.99625
+          ],
+          "LIVS_lon_lat_deg": [
+            41.69999999999999,
+            17.89859804095103
+          ],
+          "inverse_source_error_km_at_LIVS_radius": 1.0520639562922776,
+          "distance_along_km": 66.08888769908503,
+          "height_m": 63,
+          "medium": "land",
+          "ocean_center_distance_km": 46.43102147559651,
+          "adjacent_native_land_grade_max_pct": 0.0,
+          "climate_block_land_fraction": 1.0,
+          "climate_block_mean_land_height_m": 63.32,
+          "baseline_precip_season_mm": [
+            144.42775757633362,
+            667.8262401661063,
+            434.38736932480657,
+            146.6923884259334
+          ],
+          "zero_precip_season_mm": [
+            163.5878603009915,
+            687.9055041212878,
+            458.3482307349104,
+            156.94182618757497
+          ],
+          "oro_loss_term_season": [
+            0.00019885210906669194,
+            0.00025821100271680443,
+            0.00019449998408102473,
+            0.00014113784825346324
+          ],
+          "wind_e_season": [
+            -4.474172454000585,
+            -3.036234308599621,
+            -4.376249641823072,
+            -3.175601585702934
+          ],
+          "wind_n_season": [
+            -2.2381207793537787,
+            2.1334717327142254,
+            -1.697534338647868,
+            -5.171609004402796
+          ]
+        },
+        {
+          "native_cell_id": 1555847,
+          "native_row": 518,
+          "native_col": 1847,
+          "coarse_row": 103,
+          "coarse_col": 369,
+          "earth_target_lon_lat_deg": [
+            54.1,
+            19.07375
+          ],
+          "LIVS_lon_lat_deg": [
+            41.69999999999999,
+            17.978895998086667
+          ],
+          "inverse_source_error_km_at_LIVS_radius": 1.0983039544243638,
+          "distance_along_km": 67.84071736738777,
+          "height_m": 63,
+          "medium": "land",
+          "ocean_center_distance_km": 47.692252289665404,
+          "adjacent_native_land_grade_max_pct": 0.0,
+          "climate_block_land_fraction": 1.0,
+          "climate_block_mean_land_height_m": 63.32,
+          "baseline_precip_season_mm": [
+            144.42775757633362,
+            667.8262401661063,
+            434.38736932480657,
+            146.6923884259334
+          ],
+          "zero_precip_season_mm": [
+            163.5878603009915,
+            687.9055041212878,
+            458.3482307349104,
+            156.94182618757497
+          ],
+          "oro_loss_term_season": [
+            0.00019885210906669194,
+            0.00025821100271680443,
+            0.00019449998408102473,
+            0.00014113784825346324
+          ],
+          "wind_e_season": [
+            -4.474172454000585,
+            -3.036234308599621,
+            -4.376249641823072,
+            -3.175601585702934
+          ],
+          "wind_n_season": [
+            -2.2381207793537787,
+            2.1334717327142254,
+            -1.697534338647868,
+            -5.171609004402796
+          ]
+        },
+        {
+          "native_cell_id": 1552847,
+          "native_row": 517,
+          "native_col": 1847,
+          "coarse_row": 103,
+          "coarse_col": 369,
+          "earth_target_lon_lat_deg": [
+            54.1,
+            19.15125
+          ],
+          "LIVS_lon_lat_deg": [
+            41.69999999999999,
+            18.059230490783555
+          ],
+          "inverse_source_error_km_at_LIVS_radius": 1.147879092076645,
+          "distance_along_km": 69.59334411798783,
+          "height_m": 63,
+          "medium": "land",
+          "ocean_center_distance_km": 48.98424973186899,
+          "adjacent_native_land_grade_max_pct": 0.05703112918177604,
+          "climate_block_land_fraction": 1.0,
+          "climate_block_mean_land_height_m": 63.32,
+          "baseline_precip_season_mm": [
+            144.42775757633362,
+            667.8262401661063,
+            434.38736932480657,
+            146.6923884259334
+          ],
+          "zero_precip_season_mm": [
+            163.5878603009915,
+            687.9055041212878,
+            458.3482307349104,
+            156.94182618757497
+          ],
+          "oro_loss_term_season": [
+            0.00019885210906669194,
+            0.00025821100271680443,
+            0.00019449998408102473,
+            0.00014113784825346324
+          ],
+          "wind_e_season": [
+            -4.474172454000585,
+            -3.036234308599621,
+            -4.376249641823072,
+            -3.175601585702934
+          ],
+          "wind_n_season": [
+            -2.2381207793537787,
+            2.1334717327142254,
+            -1.697534338647868,
+            -5.171609004402796
+          ]
+        },
+        {
+          "native_cell_id": 1549847,
+          "native_row": 516,
+          "native_col": 1847,
+          "coarse_row": 103,
+          "coarse_col": 369,
+          "earth_target_lon_lat_deg": [
+            54.1,
+            19.228749999999998
+          ],
+          "LIVS_lon_lat_deg": [
+            41.69999999999999,
+            18.13960172710323
+          ],
+          "inverse_source_error_km_at_LIVS_radius": 1.2005380336571876,
+          "distance_along_km": 71.34677249008385,
+          "height_m": 64,
+          "medium": "land",
+          "ocean_center_distance_km": 50.30473002221489,
+          "adjacent_native_land_grade_max_pct": 0.05703112918177604,
+          "climate_block_land_fraction": 1.0,
+          "climate_block_mean_land_height_m": 63.32,
+          "baseline_precip_season_mm": [
+            144.42775757633362,
+            667.8262401661063,
+            434.38736932480657,
+            146.6923884259334
+          ],
+          "zero_precip_season_mm": [
+            163.5878603009915,
+            687.9055041212878,
+            458.3482307349104,
+            156.94182618757497
+          ],
+          "oro_loss_term_season": [
+            0.00019885210906669194,
+            0.00025821100271680443,
+            0.00019449998408102473,
+            0.00014113784825346324
+          ],
+          "wind_e_season": [
+            -4.474172454000585,
+            -3.036234308599621,
+            -4.376249641823072,
+            -3.175601585702934
+          ],
+          "wind_n_season": [
+            -2.2381207793537787,
+            2.1334717327142254,
+            -1.697534338647868,
+            -5.171609004402796
+          ]
+        },
+        {
+          "native_cell_id": 1546847,
+          "native_row": 515,
+          "native_col": 1847,
+          "coarse_row": 103,
+          "coarse_col": 369,
+          "earth_target_lon_lat_deg": [
+            54.1,
+            19.345
+          ],
+          "LIVS_lon_lat_deg": [
+            41.69999999999999,
+            18.220009915872904
+          ],
+          "inverse_source_error_km_at_LIVS_radius": 0.8298063112967516,
+          "distance_along_km": 73.10100703957873,
+          "height_m": 64,
+          "medium": "land",
+          "ocean_center_distance_km": 51.651593848377125,
+          "adjacent_native_land_grade_max_pct": 0.0,
+          "climate_block_land_fraction": 1.0,
+          "climate_block_mean_land_height_m": 63.32,
+          "baseline_precip_season_mm": [
+            144.42775757633362,
+            667.8262401661063,
+            434.38736932480657,
+            146.6923884259334
+          ],
+          "zero_precip_season_mm": [
+            163.5878603009915,
+            687.9055041212878,
+            458.3482307349104,
+            156.94182618757497
+          ],
+          "oro_loss_term_season": [
+            0.00019885210906669194,
+            0.00025821100271680443,
+            0.00019449998408102473,
+            0.00014113784825346324
+          ],
+          "wind_e_season": [
+            -4.474172454000585,
+            -3.036234308599621,
+            -4.376249641823072,
+            -3.175601585702934
+          ],
+          "wind_n_season": [
+            -2.2381207793537787,
+            2.1334717327142254,
+            -1.697534338647868,
+            -5.171609004402796
+          ]
+        },
+        {
+          "native_cell_id": 1543847,
+          "native_row": 514,
+          "native_col": 1847,
+          "coarse_row": 102,
+          "coarse_col": 369,
+          "earth_target_lon_lat_deg": [
+            54.1,
+            19.4225
+          ],
+          "LIVS_lon_lat_deg": [
+            41.69999999999999,
+            18.300455266691614
+          ],
+          "inverse_source_error_km_at_LIVS_radius": 0.8422549146944505,
+          "distance_along_km": 74.85605233921426,
+          "height_m": 64,
+          "medium": "land",
+          "ocean_center_distance_km": 53.022914297400334,
+          "adjacent_native_land_grade_max_pct": 0.0,
+          "climate_block_land_fraction": 1.0,
+          "climate_block_mean_land_height_m": 64.0,
+          "baseline_precip_season_mm": [
+            132.7363142766098,
+            658.3003079350012,
+            410.1119048312486,
+            149.4928749200798
+          ],
+          "zero_precip_season_mm": [
+            153.55158678858666,
+            678.9047692064412,
+            436.6828778018328,
+            160.4413019586829
+          ],
+          "oro_loss_term_season": [
+            0.000137779366156703,
+            0.0001715262535534163,
+            0.00013483985759354288,
+            9.381818004244252e-05
+          ],
+          "wind_e_season": [
+            -4.428622483608293,
+            -3.0869489894459377,
+            -4.334138279792432,
+            -3.0155843585070685
+          ],
+          "wind_n_season": [
+            -2.2691350181685666,
+            1.9982075439290614,
+            -1.7393489974108012,
+            -5.071371636013875
+          ]
+        },
+        {
+          "native_cell_id": 1540847,
+          "native_row": 513,
+          "native_col": 1847,
+          "coarse_row": 102,
+          "coarse_col": 369,
+          "earth_target_lon_lat_deg": [
+            54.1,
+            19.5
+          ],
+          "LIVS_lon_lat_deg": [
+            41.69999999999999,
+            18.380937989936434
+          ],
+          "inverse_source_error_km_at_LIVS_radius": 0.8615325224863061,
+          "distance_along_km": 76.6119129787061,
+          "height_m": 64,
+          "medium": "land",
+          "ocean_center_distance_km": 54.4169245558866,
+          "adjacent_native_land_grade_max_pct": 0.0,
+          "climate_block_land_fraction": 1.0,
+          "climate_block_mean_land_height_m": 64.0,
+          "baseline_precip_season_mm": [
+            132.7363142766098,
+            658.3003079350012,
+            410.1119048312486,
+            149.4928749200798
+          ],
+          "zero_precip_season_mm": [
+            153.55158678858666,
+            678.9047692064412,
+            436.6828778018328,
+            160.4413019586829
+          ],
+          "oro_loss_term_season": [
+            0.000137779366156703,
+            0.0001715262535534163,
+            0.00013483985759354288,
+            9.381818004244252e-05
+          ],
+          "wind_e_season": [
+            -4.428622483608293,
+            -3.0869489894459377,
+            -4.334138279792432,
+            -3.0155843585070685
+          ],
+          "wind_n_season": [
+            -2.2691350181685666,
+            1.9982075439290614,
+            -1.7393489974108012,
+            -5.071371636013875
+          ]
+        }
+      ]
+    },
+    "Hajar": {
+      "n_native": 38,
+      "n_native_land": 21,
+      "n_distinct_land_climate_blocks": 7,
+      "native_max_land_m": 1045,
+      "baseline_mean_annual_mm_distinct_land_blocks": 1407.6312000019905,
+      "zero_mean_annual_mm_distinct_land_blocks": 847.6270262064282,
+      "mean_effect_mm_distinct_land_blocks": 560.0041737955625,
+      "max_oro_term_actual": 0.13,
+      "native_land_ocean_center_max_km": 40.377355351349856,
+      "native_land_adjacent_grade_max_pct": 26.917103243627384,
+      "samples": [
+        {
+          "native_cell_id": 1345885,
+          "native_row": 448,
+          "native_col": 1885,
+          "coarse_row": 89,
+          "coarse_col": 377,
+          "earth_target_lon_lat_deg": [
+            57.7,
+            24.7
+          ],
+          "LIVS_lon_lat_deg": [
+            46.25999999999999,
+            23.70326781358746
+          ],
+          "inverse_source_error_km_at_LIVS_radius": 0.8136198118723806,
+          "distance_along_km": 0.0,
+          "height_m": -1541,
+          "medium": "ocean",
+          "ocean_center_distance_km": 0.0,
+          "adjacent_native_land_grade_max_pct": null,
+          "climate_block_land_fraction": 0.0,
+          "climate_block_mean_land_height_m": 0.0,
+          "baseline_precip_season_mm": [
+            49.85173896088519,
+            132.52427257139584,
+            84.05244895954552,
+            50.77605271322158
+          ],
+          "zero_precip_season_mm": [
+            53.52276784313084,
+            133.8657551761021,
+            88.82978138352723,
+            52.78981684715773
+          ],
+          "oro_loss_term_season": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "wind_e_season": [
+            -2.1260784621780298,
+            -3.026569617723516,
+            -1.9146252228922391,
+            1.1511306854897727
+          ],
+          "wind_n_season": [
+            -1.663611564243453,
+            1.245597311663421,
+            -1.1520094585463028,
+            -3.6904905602184734
+          ]
+        },
+        {
+          "native_cell_id": 1348885,
+          "native_row": 449,
+          "native_col": 1885,
+          "coarse_row": 89,
+          "coarse_col": 377,
+          "earth_target_lon_lat_deg": [
+            57.688750000000006,
+            24.665
+          ],
+          "LIVS_lon_lat_deg": [
+            46.25999999999999,
+            23.619861646388078
+          ],
+          "inverse_source_error_km_at_LIVS_radius": 1.0548590009663388,
+          "distance_along_km": 1.819640292622548,
+          "height_m": -1531,
+          "medium": "ocean",
+          "ocean_center_distance_km": 0.0,
+          "adjacent_native_land_grade_max_pct": null,
+          "climate_block_land_fraction": 0.0,
+          "climate_block_mean_land_height_m": 0.0,
+          "baseline_precip_season_mm": [
+            49.85173896088519,
+            132.52427257139584,
+            84.05244895954552,
+            50.77605271322158
+          ],
+          "zero_precip_season_mm": [
+            53.52276784313084,
+            133.8657551761021,
+            88.82978138352723,
+            52.78981684715773
+          ],
+          "oro_loss_term_season": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "wind_e_season": [
+            -2.1260784621780298,
+            -3.026569617723516,
+            -1.9146252228922391,
+            1.1511306854897727
+          ],
+          "wind_n_season": [
+            -1.663611564243453,
+            1.245597311663421,
+            -1.1520094585463028,
+            -3.6904905602184734
+          ]
+        },
+        {
+          "native_cell_id": 1351885,
+          "native_row": 450,
+          "native_col": 1885,
+          "coarse_row": 90,
+          "coarse_col": 377,
+          "earth_target_lon_lat_deg": [
+            57.655,
+            24.56
+          ],
+          "LIVS_lon_lat_deg": [
+            46.25999999999999,
+            23.536508540672365
+          ],
+          "inverse_source_error_km_at_LIVS_radius": 0.44088313648455474,
+          "distance_along_km": 3.638122963250219,
+          "height_m": -1523,
+          "medium": "ocean",
+          "ocean_center_distance_km": 0.0,
+          "adjacent_native_land_grade_max_pct": null,
+          "climate_block_land_fraction": 0.0,
+          "climate_block_mean_land_height_m": 0.0,
+          "baseline_precip_season_mm": [
+            48.74467614739052,
+            139.73202463743988,
+            86.24661892719242,
+            51.111086307819505
+          ],
+          "zero_precip_season_mm": [
+            51.858948281731145,
+            141.43509356783053,
+            90.27698491424194,
+            52.869293416257605
+          ],
+          "oro_loss_term_season": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "wind_e_season": [
+            -2.311970571512522,
+            -3.1576079868460174,
+            -2.100954207177222,
+            1.0270423034852818
+          ],
+          "wind_n_season": [
+            -1.7866085693875449,
+            1.0866457721577343,
+            -1.2670600260764464,
+            -3.6547318170396337
+          ]
+        },
+        {
+          "native_cell_id": 1357885,
+          "native_row": 452,
+          "native_col": 1885,
+          "coarse_row": 90,
+          "coarse_col": 377,
+          "earth_target_lon_lat_deg": [
+            57.6325,
+            24.49
+          ],
+          "LIVS_lon_lat_deg": [
+            46.25999999999999,
+            23.369960406154355
+          ],
+          "inverse_source_error_km_at_LIVS_radius": 0.914811696838567,
+          "distance_along_km": 7.2716396012423195,
+          "height_m": -1504,
+          "medium": "ocean",
+          "ocean_center_distance_km": 0.0,
+          "adjacent_native_land_grade_max_pct": null,
+          "climate_block_land_fraction": 0.0,
+          "climate_block_mean_land_height_m": 0.0,
+          "baseline_precip_season_mm": [
+            48.74467614739052,
+            139.73202463743988,
+            86.24661892719242,
+            51.111086307819505
+          ],
+          "zero_precip_season_mm": [
+            51.858948281731145,
+            141.43509356783053,
+            90.27698491424194,
+            52.869293416257605
+          ],
+          "oro_loss_term_season": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "wind_e_season": [
+            -2.311970571512522,
+            -3.1576079868460174,
+            -2.100954207177222,
+            1.0270423034852818
+          ],
+          "wind_n_season": [
+            -1.7866085693875449,
+            1.0866457721577343,
+            -1.2670600260764464,
+            -3.6547318170396337
+          ]
+        },
+        {
+          "native_cell_id": 1357884,
+          "native_row": 452,
+          "native_col": 1884,
+          "coarse_row": 90,
+          "coarse_col": 376,
+          "earth_target_lon_lat_deg": [
+            57.59875,
+            24.384999999999998
+          ],
+          "LIVS_lon_lat_deg": [
+            46.139999999999986,
+            23.369960406154355
+          ],
+          "inverse_source_error_km_at_LIVS_radius": 1.1990653867399912,
+          "distance_along_km": 9.674860313665471,
+          "height_m": -1509,
+          "medium": "ocean",
+          "ocean_center_distance_km": 0.0,
+          "adjacent_native_land_grade_max_pct": null,
+          "climate_block_land_fraction": 0.0,
+          "climate_block_mean_land_height_m": 0.0,
+          "baseline_precip_season_mm": [
+            64.34022561572009,
+            134.3766363295956,
+            100.02555989723517,
+            32.21151215227315
+          ],
+          "zero_precip_season_mm": [
+            68.69939585207904,
+            137.02385826451746,
+            105.2536350066804,
+            33.03800839701999
+          ],
+          "oro_loss_term_season": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "wind_e_season": [
+            -2.4065667160887116,
+            -3.3971541617355347,
+            -2.20310757536373,
+            1.1373809499421874
+          ],
+          "wind_n_season": [
+            -1.8293546009546775,
+            0.8663276041126242,
+            -1.3275840070435048,
+            -3.466313154778783
+          ]
+        },
+        {
+          "native_cell_id": 1363884,
+          "native_row": 454,
+          "native_col": 1884,
+          "coarse_row": 90,
+          "coarse_col": 376,
+          "earth_target_lon_lat_deg": [
+            57.57625,
+            24.314999999999998
+          ],
+          "LIVS_lon_lat_deg": [
+            46.139999999999986,
+            23.20362120811705
+          ],
+          "inverse_source_error_km_at_LIVS_radius": 0.9223533981065319,
+          "distance_along_km": 13.303818664762824,
+          "height_m": -1508,
+          "medium": "ocean",
+          "ocean_center_distance_km": 0.0,
+          "adjacent_native_land_grade_max_pct": null,
+          "climate_block_land_fraction": 0.0,
+          "climate_block_mean_land_height_m": 0.0,
+          "baseline_precip_season_mm": [
+            64.34022561572009,
+            134.3766363295956,
+            100.02555989723517,
+            32.21151215227315
+          ],
+          "zero_precip_season_mm": [
+            68.69939585207904,
+            137.02385826451746,
+            105.2536350066804,
+            33.03800839701999
+          ],
+          "oro_loss_term_season": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "wind_e_season": [
+            -2.4065667160887116,
+            -3.3971541617355347,
+            -2.20310757536373,
+            1.1373809499421874
+          ],
+          "wind_n_season": [
+            -1.8293546009546775,
+            0.8663276041126242,
+            -1.3275840070435048,
+            -3.466313154778783
+          ]
+        },
+        {
+          "native_cell_id": 1366883,
+          "native_row": 455,
+          "native_col": 1883,
+          "coarse_row": 91,
+          "coarse_col": 376,
+          "earth_target_lon_lat_deg": [
+            57.55375,
+            24.244999999999997
+          ],
+          "LIVS_lon_lat_deg": [
+            46.02000000000001,
+            23.120529277879047
+          ],
+          "inverse_source_error_km_at_LIVS_radius": 0.9179779312344107,
+          "distance_along_km": 16.31707348932107,
+          "height_m": -1442,
+          "medium": "ocean",
+          "ocean_center_distance_km": 0.0,
+          "adjacent_native_land_grade_max_pct": null,
+          "climate_block_land_fraction": 0.0,
+          "climate_block_mean_land_height_m": 0.0,
+          "baseline_precip_season_mm": [
+            60.35712229201135,
+            156.95210281004336,
+            99.85903221147322,
+            31.592882293560713
+          ],
+          "zero_precip_season_mm": [
+            63.97613013721059,
+            162.73389287230972,
+            104.31272990201182,
+            32.34532138482758
+          ],
+          "oro_loss_term_season": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "wind_e_season": [
+            -2.606048777423399,
+            -3.5206385559577296,
+            -2.4068207712522387,
+            0.9602172988583678
+          ],
+          "wind_n_season": [
+            -1.9706942065211215,
+            0.7284890566230072,
+            -1.4670944076705497,
+            -3.511750043528975
+          ]
+        },
+        {
+          "native_cell_id": 1369883,
+          "native_row": 456,
+          "native_col": 1883,
+          "coarse_row": 91,
+          "coarse_col": 376,
+          "earth_target_lon_lat_deg": [
+            57.52,
+            24.14
+          ],
+          "LIVS_lon_lat_deg": [
+            46.02000000000001,
+            23.037488765452288
+          ],
+          "inverse_source_error_km_at_LIVS_radius": 0.5731554629550195,
+          "distance_along_km": 18.128736432308823,
+          "height_m": -1401,
+          "medium": "ocean",
+          "ocean_center_distance_km": 0.0,
+          "adjacent_native_land_grade_max_pct": null,
+          "climate_block_land_fraction": 0.0,
+          "climate_block_mean_land_height_m": 0.0,
+          "baseline_precip_season_mm": [
+            60.35712229201135,
+            156.95210281004336,
+            99.85903221147322,
+            31.592882293560713
+          ],
+          "zero_precip_season_mm": [
+            63.97613013721059,
+            162.73389287230972,
+            104.31272990201182,
+            32.34532138482758
+          ],
+          "oro_loss_term_season": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "wind_e_season": [
+            -2.606048777423399,
+            -3.5206385559577296,
+            -2.4068207712522387,
+            0.9602172988583678
+          ],
+          "wind_n_season": [
+            -1.9706942065211215,
+            0.7284890566230072,
+            -1.4670944076705497,
+            -3.511750043528975
+          ]
+        },
+        {
+          "native_cell_id": 1372883,
+          "native_row": 457,
+          "native_col": 1883,
+          "coarse_row": 91,
+          "coarse_col": 376,
+          "earth_target_lon_lat_deg": [
+            57.4975,
+            24.07
+          ],
+          "LIVS_lon_lat_deg": [
+            46.02000000000001,
+            22.95449940139281
+          ],
+          "inverse_source_error_km_at_LIVS_radius": 1.1053651312724857,
+          "distance_along_km": 19.939283491026526,
+          "height_m": -1374,
+          "medium": "ocean",
+          "ocean_center_distance_km": 0.0,
+          "adjacent_native_land_grade_max_pct": null,
+          "climate_block_land_fraction": 0.0,
+          "climate_block_mean_land_height_m": 0.0,
+          "baseline_precip_season_mm": [
+            60.35712229201135,
+            156.95210281004336,
+            99.85903221147322,
+            31.592882293560713
+          ],
+          "zero_precip_season_mm": [
+            63.97613013721059,
+            162.73389287230972,
+            104.31272990201182,
+            32.34532138482758
+          ],
+          "oro_loss_term_season": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "wind_e_season": [
+            -2.606048777423399,
+            -3.5206385559577296,
+            -2.4068207712522387,
+            0.9602172988583678
+          ],
+          "wind_n_season": [
+            -1.9706942065211215,
+            0.7284890566230072,
+            -1.4670944076705497,
+            -3.511750043528975
+          ]
+        },
+        {
+          "native_cell_id": 1372882,
+          "native_row": 457,
+          "native_col": 1882,
+          "coarse_row": 91,
+          "coarse_col": 376,
+          "earth_target_lon_lat_deg": [
+            57.475,
+            24.0
+          ],
+          "LIVS_lon_lat_deg": [
+            45.900000000000006,
+            22.95449940139281
+          ],
+          "inverse_source_error_km_at_LIVS_radius": 1.36676040783687,
+          "distance_along_km": 22.349971081161115,
+          "height_m": -1284,
+          "medium": "ocean",
+          "ocean_center_distance_km": 0.0,
+          "adjacent_native_land_grade_max_pct": null,
+          "climate_block_land_fraction": 0.0,
+          "climate_block_mean_land_height_m": 0.0,
+          "baseline_precip_season_mm": [
+            60.35712229201135,
+            156.95210281004336,
+            99.85903221147322,
+            31.592882293560713
+          ],
+          "zero_precip_season_mm": [
+            63.97613013721059,
+            162.73389287230972,
+            104.31272990201182,
+            32.34532138482758
+          ],
+          "oro_loss_term_season": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "wind_e_season": [
+            -2.606048777423399,
+            -3.5206385559577296,
+            -2.4068207712522387,
+            0.9602172988583678
+          ],
+          "wind_n_season": [
+            -1.9706942065211215,
+            0.7284890566230072,
+            -1.4670944076705497,
+            -3.511750043528975
+          ]
+        },
+        {
+          "native_cell_id": 1375882,
+          "native_row": 458,
+          "native_col": 1882,
+          "coarse_row": 91,
+          "coarse_col": 376,
+          "earth_target_lon_lat_deg": [
+            57.463750000000005,
+            23.965
+          ],
+          "LIVS_lon_lat_deg": [
+            45.900000000000006,
+            22.87156091751424
+          ],
+          "inverse_source_error_km_at_LIVS_radius": 0.905767953500477,
+          "distance_along_km": 24.159408106527646,
+          "height_m": -1209,
+          "medium": "ocean",
+          "ocean_center_distance_km": 0.0,
+          "adjacent_native_land_grade_max_pct": null,
+          "climate_block_land_fraction": 0.0,
+          "climate_block_mean_land_height_m": 0.0,
+          "baseline_precip_season_mm": [
+            60.35712229201135,
+            156.95210281004336,
+            99.85903221147322,
+            31.592882293560713
+          ],
+          "zero_precip_season_mm": [
+            63.97613013721059,
+            162.73389287230972,
+            104.31272990201182,
+            32.34532138482758
+          ],
+          "oro_loss_term_season": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "wind_e_season": [
+            -2.606048777423399,
+            -3.5206385559577296,
+            -2.4068207712522387,
+            0.9602172988583678
+          ],
+          "wind_n_season": [
+            -1.9706942065211215,
+            0.7284890566230072,
+            -1.4670944076705497,
+            -3.511750043528975
+          ]
+        },
+        {
+          "native_cell_id": 1378882,
+          "native_row": 459,
+          "native_col": 1882,
+          "coarse_row": 91,
+          "coarse_col": 376,
+          "earth_target_lon_lat_deg": [
+            57.441250000000004,
+            23.895
+          ],
+          "LIVS_lon_lat_deg": [
+            45.900000000000006,
+            22.78867304687741
+          ],
+          "inverse_source_error_km_at_LIVS_radius": 0.6866448408257726,
+          "distance_along_km": 25.967740922252474,
+          "height_m": -1084,
+          "medium": "ocean",
+          "ocean_center_distance_km": 0.0,
+          "adjacent_native_land_grade_max_pct": null,
+          "climate_block_land_fraction": 0.0,
+          "climate_block_mean_land_height_m": 0.0,
+          "baseline_precip_season_mm": [
+            60.35712229201135,
+            156.95210281004336,
+            99.85903221147322,
+            31.592882293560713
+          ],
+          "zero_precip_season_mm": [
+            63.97613013721059,
+            162.73389287230972,
+            104.31272990201182,
+            32.34532138482758
+          ],
+          "oro_loss_term_season": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "wind_e_season": [
+            -2.606048777423399,
+            -3.5206385559577296,
+            -2.4068207712522387,
+            0.9602172988583678
+          ],
+          "wind_n_season": [
+            -1.9706942065211215,
+            0.7284890566230072,
+            -1.4670944076705497,
+            -3.511750043528975
+          ]
+        },
+        {
+          "native_cell_id": 1381882,
+          "native_row": 460,
+          "native_col": 1882,
+          "coarse_row": 92,
+          "coarse_col": 376,
+          "earth_target_lon_lat_deg": [
+            57.41875,
+            23.825
+          ],
+          "LIVS_lon_lat_deg": [
+            45.900000000000006,
+            22.70583552377998
+          ],
+          "inverse_source_error_km_at_LIVS_radius": 0.8353530289233475,
+          "distance_along_km": 27.774975325061153,
+          "height_m": -872,
+          "medium": "ocean",
+          "ocean_center_distance_km": 0.0,
+          "adjacent_native_land_grade_max_pct": null,
+          "climate_block_land_fraction": 0.12,
+          "climate_block_mean_land_height_m": 30.000000000000004,
+          "baseline_precip_season_mm": [
+            62.272713956260404,
+            220.89048982521288,
+            118.87864489128725,
+            31.62820287639949
+          ],
+          "zero_precip_season_mm": [
+            61.88383880108114,
+            231.1579030573795,
+            118.80120884291023,
+            31.10732789988045
+          ],
+          "oro_loss_term_season": [
+            0.0010188843611676126,
+            0.0007247492721820954,
+            0.0008809991758648295,
+            0.0007423738351320837
+          ],
+          "wind_e_season": [
+            -2.9319806001927775,
+            -3.6237463609104763,
+            -2.741884960978658,
+            0.5327995223387986
+          ],
+          "wind_n_season": [
+            -2.162441205645285,
+            0.6498971070653532,
+            -1.6631109183454882,
+            -3.711869175660418
+          ]
+        },
+        {
+          "native_cell_id": 1384881,
+          "native_row": 461,
+          "native_col": 1881,
+          "coarse_row": 92,
+          "coarse_col": 376,
+          "earth_target_lon_lat_deg": [
+            57.385,
+            23.72
+          ],
+          "LIVS_lon_lat_deg": [
+            45.78,
+            22.62304808374618
+          ],
+          "inverse_source_error_km_at_LIVS_radius": 0.7886848224462614,
+          "distance_along_km": 30.791324036116865,
+          "height_m": -612,
+          "medium": "ocean",
+          "ocean_center_distance_km": 0.0,
+          "adjacent_native_land_grade_max_pct": null,
+          "climate_block_land_fraction": 0.12,
+          "climate_block_mean_land_height_m": 30.000000000000004,
+          "baseline_precip_season_mm": [
+            62.272713956260404,
+            220.89048982521288,
+            118.87864489128725,
+            31.62820287639949
+          ],
+          "zero_precip_season_mm": [
+            61.88383880108114,
+            231.1579030573795,
+            118.80120884291023,
+            31.10732789988045
+          ],
+          "oro_loss_term_season": [
+            0.0010188843611676126,
+            0.0007247492721820954,
+            0.0008809991758648295,
+            0.0007423738351320837
+          ],
+          "wind_e_season": [
+            -2.9319806001927775,
+            -3.6237463609104763,
+            -2.741884960978658,
+            0.5327995223387986
+          ],
+          "wind_n_season": [
+            -2.162441205645285,
+            0.6498971070653532,
+            -1.6631109183454882,
+            -3.711869175660418
+          ]
+        },
+        {
+          "native_cell_id": 1387881,
+          "native_row": 462,
+          "native_col": 1881,
+          "coarse_row": 92,
+          "coarse_col": 376,
+          "earth_target_lon_lat_deg": [
+            57.3625,
+            23.65
+          ],
+          "LIVS_lon_lat_deg": [
+            45.78,
+            22.54031046351663
+          ],
+          "inverse_source_error_km_at_LIVS_radius": 1.3240307629764219,
+          "distance_along_km": 32.596378896454695,
+          "height_m": -374,
+          "medium": "ocean",
+          "ocean_center_distance_km": 0.0,
+          "adjacent_native_land_grade_max_pct": null,
+          "climate_block_land_fraction": 0.12,
+          "climate_block_mean_land_height_m": 30.000000000000004,
+          "baseline_precip_season_mm": [
+            62.272713956260404,
+            220.89048982521288,
+            118.87864489128725,
+            31.62820287639949
+          ],
+          "zero_precip_season_mm": [
+            61.88383880108114,
+            231.1579030573795,
+            118.80120884291023,
+            31.10732789988045
+          ],
+          "oro_loss_term_season": [
+            0.0010188843611676126,
+            0.0007247492721820954,
+            0.0008809991758648295,
+            0.0007423738351320837
+          ],
+          "wind_e_season": [
+            -2.9319806001927775,
+            -3.6237463609104763,
+            -2.741884960978658,
+            0.5327995223387986
+          ],
+          "wind_n_season": [
+            -2.162441205645285,
+            0.6498971070653532,
+            -1.6631109183454882,
+            -3.711869175660418
+          ]
+        },
+        {
+          "native_cell_id": 1387880,
+          "native_row": 462,
+          "native_col": 1880,
+          "coarse_row": 92,
+          "coarse_col": 376,
+          "earth_target_lon_lat_deg": [
+            57.35125,
+            23.615
+          ],
+          "LIVS_lon_lat_deg": [
+            45.66,
+            22.54031046351663
+          ],
+          "inverse_source_error_km_at_LIVS_radius": 1.0299263306845683,
+          "distance_along_km": 35.01438433213451,
+          "height_m": -197,
+          "medium": "ocean",
+          "ocean_center_distance_km": 0.0,
+          "adjacent_native_land_grade_max_pct": null,
+          "climate_block_land_fraction": 0.12,
+          "climate_block_mean_land_height_m": 30.000000000000004,
+          "baseline_precip_season_mm": [
+            62.272713956260404,
+            220.89048982521288,
+            118.87864489128725,
+            31.62820287639949
+          ],
+          "zero_precip_season_mm": [
+            61.88383880108114,
+            231.1579030573795,
+            118.80120884291023,
+            31.10732789988045
+          ],
+          "oro_loss_term_season": [
+            0.0010188843611676126,
+            0.0007247492721820954,
+            0.0008809991758648295,
+            0.0007423738351320837
+          ],
+          "wind_e_season": [
+            -2.9319806001927775,
+            -3.6237463609104763,
+            -2.741884960978658,
+            0.5327995223387986
+          ],
+          "wind_n_season": [
+            -2.162441205645285,
+            0.6498971070653532,
+            -1.6631109183454882,
+            -3.711869175660418
+          ]
+        },
+        {
+          "native_cell_id": 1390880,
+          "native_row": 463,
+          "native_col": 1880,
+          "coarse_row": 92,
+          "coarse_col": 376,
+          "earth_target_lon_lat_deg": [
+            57.32875,
+            23.544999999999998
+          ],
+          "LIVS_lon_lat_deg": [
+            45.66,
+            22.457622401038336
+          ],
+          "inverse_source_error_km_at_LIVS_radius": 0.6041323775405587,
+          "distance_along_km": 36.818358010060784,
+          "height_m": -55,
+          "medium": "ocean",
+          "ocean_center_distance_km": 0.0,
+          "adjacent_native_land_grade_max_pct": null,
+          "climate_block_land_fraction": 0.12,
+          "climate_block_mean_land_height_m": 30.000000000000004,
+          "baseline_precip_season_mm": [
+            62.272713956260404,
+            220.89048982521288,
+            118.87864489128725,
+            31.62820287639949
+          ],
+          "zero_precip_season_mm": [
+            61.88383880108114,
+            231.1579030573795,
+            118.80120884291023,
+            31.10732789988045
+          ],
+          "oro_loss_term_season": [
+            0.0010188843611676126,
+            0.0007247492721820954,
+            0.0008809991758648295,
+            0.0007423738351320837
+          ],
+          "wind_e_season": [
+            -2.9319806001927775,
+            -3.6237463609104763,
+            -2.741884960978658,
+            0.5327995223387986
+          ],
+          "wind_n_season": [
+            -2.162441205645285,
+            0.6498971070653532,
+            -1.6631109183454882,
+            -3.711869175660418
+          ]
+        },
+        {
+          "native_cell_id": 1393880,
+          "native_row": 464,
+          "native_col": 1880,
+          "coarse_row": 92,
+          "coarse_col": 376,
+          "earth_target_lon_lat_deg": [
+            57.30625,
+            23.474999999999998
+          ],
+          "LIVS_lon_lat_deg": [
+            45.66,
+            22.374983635454658
+          ],
+          "inverse_source_error_km_at_LIVS_radius": 0.4916010803009913,
+          "distance_along_km": 38.62125619658443,
+          "height_m": 30,
+          "medium": "land",
+          "ocean_center_distance_km": 1.8028981865236458,
+          "adjacent_native_land_grade_max_pct": 26.917103243627384,
+          "climate_block_land_fraction": 0.12,
+          "climate_block_mean_land_height_m": 30.000000000000004,
+          "baseline_precip_season_mm": [
+            62.272713956260404,
+            220.89048982521288,
+            118.87864489128725,
+            31.62820287639949
+          ],
+          "zero_precip_season_mm": [
+            61.88383880108114,
+            231.1579030573795,
+            118.80120884291023,
+            31.10732789988045
+          ],
+          "oro_loss_term_season": [
+            0.0010188843611676126,
+            0.0007247492721820954,
+            0.0008809991758648295,
+            0.0007423738351320837
+          ],
+          "wind_e_season": [
+            -2.9319806001927775,
+            -3.6237463609104763,
+            -2.741884960978658,
+            0.5327995223387986
+          ],
+          "wind_n_season": [
+            -2.162441205645285,
+            0.6498971070653532,
+            -1.6631109183454882,
+            -3.711869175660418
+          ]
+        },
+        {
+          "native_cell_id": 1396880,
+          "native_row": 465,
+          "native_col": 1880,
+          "coarse_row": 93,
+          "coarse_col": 376,
+          "earth_target_lon_lat_deg": [
+            57.28375,
+            23.404999999999998
+          ],
+          "LIVS_lon_lat_deg": [
+            45.66,
+            22.292393907095462
+          ],
+          "inverse_source_error_km_at_LIVS_radius": 0.8308172966175339,
+          "distance_along_km": 40.423084556829046,
+          "height_m": 515,
+          "medium": "land",
+          "ocean_center_distance_km": 3.604726546768256,
+          "adjacent_native_land_grade_max_pct": 26.917103243627384,
+          "climate_block_land_fraction": 1.0,
+          "climate_block_mean_land_height_m": 753.32,
+          "baseline_precip_season_mm": [
+            577.5597876140761,
+            1008.2855957572385,
+            1154.8521437119527,
+            333.792889950477
+          ],
+          "zero_precip_season_mm": [
+            72.5450623798181,
+            392.70328828654965,
+            246.15567849119054,
+            53.219280935117304
+          ],
+          "oro_loss_term_season": [
+            0.13,
+            0.056889284528045383,
+            0.13,
+            0.13
+          ],
+          "wind_e_season": [
+            -3.871780562806402,
+            -3.5732592930934532,
+            -3.694409967431882,
+            -1.1679765834560414
+          ],
+          "wind_n_season": [
+            -2.4787012189103397,
+            0.9663250620849971,
+            -1.9873168475064082,
+            -4.437651836368093
+          ]
+        },
+        {
+          "native_cell_id": 1399880,
+          "native_row": 466,
+          "native_col": 1880,
+          "coarse_row": 93,
+          "coarse_col": 376,
+          "earth_target_lon_lat_deg": [
+            57.25,
+            23.299999999999997
+          ],
+          "LIVS_lon_lat_deg": [
+            45.66,
+            22.20985295746736
+          ],
+          "inverse_source_error_km_at_LIVS_radius": 1.042697051329768,
+          "distance_along_km": 42.22384873024561,
+          "height_m": 857,
+          "medium": "land",
+          "ocean_center_distance_km": 5.405490720184818,
+          "adjacent_native_land_grade_max_pct": 18.991937148056923,
+          "climate_block_land_fraction": 1.0,
+          "climate_block_mean_land_height_m": 753.32,
+          "baseline_precip_season_mm": [
+            577.5597876140761,
+            1008.2855957572385,
+            1154.8521437119527,
+            333.792889950477
+          ],
+          "zero_precip_season_mm": [
+            72.5450623798181,
+            392.70328828654965,
+            246.15567849119054,
+            53.219280935117304
+          ],
+          "oro_loss_term_season": [
+            0.13,
+            0.056889284528045383,
+            0.13,
+            0.13
+          ],
+          "wind_e_season": [
+            -3.871780562806402,
+            -3.5732592930934532,
+            -3.694409967431882,
+            -1.1679765834560414
+          ],
+          "wind_n_season": [
+            -2.4787012189103397,
+            0.9663250620849971,
+            -1.9873168475064082,
+            -4.437651836368093
+          ]
+        },
+        {
+          "native_cell_id": 1399879,
+          "native_row": 466,
+          "native_col": 1879,
+          "coarse_row": 93,
+          "coarse_col": 375,
+          "earth_target_lon_lat_deg": [
+            57.23875,
+            23.265
+          ],
+          "LIVS_lon_lat_deg": [
+            45.53999999999999,
+            22.20985295746736
+          ],
+          "inverse_source_error_km_at_LIVS_radius": 1.2695521085024744,
+          "distance_along_km": 44.64760204724678,
+          "height_m": 870,
+          "medium": "land",
+          "ocean_center_distance_km": 5.923132716080232,
+          "adjacent_native_land_grade_max_pct": 15.160230530466288,
+          "climate_block_land_fraction": 1.0,
+          "climate_block_mean_land_height_m": 893.72,
+          "baseline_precip_season_mm": [
+            460.2992423710845,
+            937.6151701355145,
+            758.0845059031162,
+            228.31955799619755
+          ],
+          "zero_precip_season_mm": [
+            78.66308283902083,
+            403.8765318803094,
+            246.0952168230478,
+            40.59680449774254
+          ],
+          "oro_loss_term_season": [
+            0.09115404081696356,
+            0.04919582963894998,
+            0.07889647329749662,
+            0.11379810771475228
+          ],
+          "wind_e_season": [
+            -3.982203562441637,
+            -3.7272074154709487,
+            -3.8164087589167153,
+            -1.2366573418560538
+          ],
+          "wind_n_season": [
+            -2.527679817214824,
+            0.8132577736169254,
+            -2.066486673003687,
+            -4.380943010093874
+          ]
+        },
+        {
+          "native_cell_id": 1402879,
+          "native_row": 467,
+          "native_col": 1879,
+          "coarse_row": 93,
+          "coarse_col": 375,
+          "earth_target_lon_lat_deg": [
+            57.2275,
+            23.23
+          ],
+          "LIVS_lon_lat_deg": [
+            45.53999999999999,
+            22.12736052924397
+          ],
+          "inverse_source_error_km_at_LIVS_radius": 1.112746448706219,
+          "distance_along_km": 46.4473076478258,
+          "height_m": 1022,
+          "medium": "land",
+          "ocean_center_distance_km": 7.601478844432145,
+          "adjacent_native_land_grade_max_pct": 8.44582580345901,
+          "climate_block_land_fraction": 1.0,
+          "climate_block_mean_land_height_m": 893.72,
+          "baseline_precip_season_mm": [
+            460.2992423710845,
+            937.6151701355145,
+            758.0845059031162,
+            228.31955799619755
+          ],
+          "zero_precip_season_mm": [
+            78.66308283902083,
+            403.8765318803094,
+            246.0952168230478,
+            40.59680449774254
+          ],
+          "oro_loss_term_season": [
+            0.09115404081696356,
+            0.04919582963894998,
+            0.07889647329749662,
+            0.11379810771475228
+          ],
+          "wind_e_season": [
+            -3.982203562441637,
+            -3.7272074154709487,
+            -3.8164087589167153,
+            -1.2366573418560538
+          ],
+          "wind_n_season": [
+            -2.527679817214824,
+            0.8132577736169254,
+            -2.066486673003687,
+            -4.380943010093874
+          ]
+        },
+        {
+          "native_cell_id": 1405879,
+          "native_row": 468,
+          "native_col": 1879,
+          "coarse_row": 93,
+          "coarse_col": 375,
+          "earth_target_lon_lat_deg": [
+            57.205,
+            23.16
+          ],
+          "LIVS_lon_lat_deg": [
+            45.53999999999999,
+            22.04491636625634
+          ],
+          "inverse_source_error_km_at_LIVS_radius": 0.9965240152190102,
+          "distance_along_km": 48.245960264306994,
+          "height_m": 1045,
+          "medium": "land",
+          "ocean_center_distance_km": 9.324181869599581,
+          "adjacent_native_land_grade_max_pct": 1.7801461672342966,
+          "climate_block_land_fraction": 1.0,
+          "climate_block_mean_land_height_m": 893.72,
+          "baseline_precip_season_mm": [
+            460.2992423710845,
+            937.6151701355145,
+            758.0845059031162,
+            228.31955799619755
+          ],
+          "zero_precip_season_mm": [
+            78.66308283902083,
+            403.8765318803094,
+            246.0952168230478,
+            40.59680449774254
+          ],
+          "oro_loss_term_season": [
+            0.09115404081696356,
+            0.04919582963894998,
+            0.07889647329749662,
+            0.11379810771475228
+          ],
+          "wind_e_season": [
+            -3.982203562441637,
+            -3.7272074154709487,
+            -3.8164087589167153,
+            -1.2366573418560538
+          ],
+          "wind_n_season": [
+            -2.527679817214824,
+            0.8132577736169254,
+            -2.066486673003687,
+            -4.380943010093874
+          ]
+        },
+        {
+          "native_cell_id": 1408878,
+          "native_row": 469,
+          "native_col": 1878,
+          "coarse_row": 93,
+          "coarse_col": 375,
+          "earth_target_lon_lat_deg": [
+            57.17125,
+            23.055
+          ],
+          "LIVS_lon_lat_deg": [
+            45.41999999999999,
+            21.962520213483465
+          ],
+          "inverse_source_error_km_at_LIVS_radius": 0.4204851944090288,
+          "distance_along_km": 51.26641689042077,
+          "height_m": 990,
+          "medium": "land",
+          "ocean_center_distance_km": 11.839317370900249,
+          "adjacent_native_land_grade_max_pct": 8.404936178892932,
+          "climate_block_land_fraction": 1.0,
+          "climate_block_mean_land_height_m": 893.72,
+          "baseline_precip_season_mm": [
+            460.2992423710845,
+            937.6151701355145,
+            758.0845059031162,
+            228.31955799619755
+          ],
+          "zero_precip_season_mm": [
+            78.66308283902083,
+            403.8765318803094,
+            246.0952168230478,
+            40.59680449774254
+          ],
+          "oro_loss_term_season": [
+            0.09115404081696356,
+            0.04919582963894998,
+            0.07889647329749662,
+            0.11379810771475228
+          ],
+          "wind_e_season": [
+            -3.982203562441637,
+            -3.7272074154709487,
+            -3.8164087589167153,
+            -1.2366573418560538
+          ],
+          "wind_n_season": [
+            -2.527679817214824,
+            0.8132577736169254,
+            -2.066486673003687,
+            -4.380943010093874
+          ]
+        },
+        {
+          "native_cell_id": 1411878,
+          "native_row": 470,
+          "native_col": 1878,
+          "coarse_row": 94,
+          "coarse_col": 375,
+          "earth_target_lon_lat_deg": [
+            57.14875,
+            22.985
+          ],
+          "LIVS_lon_lat_deg": [
+            45.41999999999999,
+            21.880171817042793
+          ],
+          "inverse_source_error_km_at_LIVS_radius": 0.9147712631866695,
+          "distance_along_km": 53.06298020495493,
+          "height_m": 839,
+          "medium": "land",
+          "ocean_center_distance_km": 13.498954348700599,
+          "adjacent_native_land_grade_max_pct": 9.579360547442,
+          "climate_block_land_fraction": 1.0,
+          "climate_block_mean_land_height_m": 448.32,
+          "baseline_precip_season_mm": [
+            58.91768229725508,
+            665.6155743998164,
+            215.5074188065786,
+            41.08555558613775
+          ],
+          "zero_precip_season_mm": [
+            71.72296617053244,
+            490.44721481955116,
+            254.86858142073675,
+            48.19350310772797
+          ],
+          "oro_loss_term_season": [
+            0.0,
+            0.01644230198505147,
+            0.0,
+            0.0
+          ],
+          "wind_e_season": [
+            -4.089265750370084,
+            -3.6988887066088383,
+            -3.9387689267049453,
+            -1.4901596743277556
+          ],
+          "wind_n_season": [
+            -2.6092771593542587,
+            0.9069668905703804,
+            -2.152058501734782,
+            -4.662518132219932
+          ]
+        },
+        {
+          "native_cell_id": 1414877,
+          "native_row": 471,
+          "native_col": 1877,
+          "coarse_row": 94,
+          "coarse_col": 375,
+          "earth_target_lon_lat_deg": [
+            57.115,
+            22.88
+          ],
+          "LIVS_lon_lat_deg": [
+            45.30000000000001,
+            21.797870924180945
+          ],
+          "inverse_source_error_km_at_LIVS_radius": 1.1207662043637179,
+          "distance_along_km": 56.08445959224381,
+          "height_m": 598,
+          "medium": "land",
+          "ocean_center_distance_km": 16.12780900591523,
+          "adjacent_native_land_grade_max_pct": 8.688257240703072,
+          "climate_block_land_fraction": 1.0,
+          "climate_block_mean_land_height_m": 448.32,
+          "baseline_precip_season_mm": [
+            58.91768229725508,
+            665.6155743998164,
+            215.5074188065786,
+            41.08555558613775
+          ],
+          "zero_precip_season_mm": [
+            71.72296617053244,
+            490.44721481955116,
+            254.86858142073675,
+            48.19350310772797
+          ],
+          "oro_loss_term_season": [
+            0.0,
+            0.01644230198505147,
+            0.0,
+            0.0
+          ],
+          "wind_e_season": [
+            -4.089265750370084,
+            -3.6988887066088383,
+            -3.9387689267049453,
+            -1.4901596743277556
+          ],
+          "wind_n_season": [
+            -2.6092771593542587,
+            0.9069668905703804,
+            -2.152058501734782,
+            -4.662518132219932
+          ]
+        },
+        {
+          "native_cell_id": 1417877,
+          "native_row": 472,
+          "native_col": 1877,
+          "coarse_row": 94,
+          "coarse_col": 375,
+          "earth_target_lon_lat_deg": [
+            57.0925,
+            22.81
+          ],
+          "LIVS_lon_lat_deg": [
+            45.30000000000001,
+            21.71561728326445
+          ],
+          "inverse_source_error_km_at_LIVS_radius": 0.8023302818166783,
+          "distance_along_km": 57.87895566192627,
+          "height_m": 450,
+          "medium": "land",
+          "ocean_center_distance_km": 17.748673272944963,
+          "adjacent_native_land_grade_max_pct": 8.247440743973835,
+          "climate_block_land_fraction": 1.0,
+          "climate_block_mean_land_height_m": 448.32,
+          "baseline_precip_season_mm": [
+            58.91768229725508,
+            665.6155743998164,
+            215.5074188065786,
+            41.08555558613775
+          ],
+          "zero_precip_season_mm": [
+            71.72296617053244,
+            490.44721481955116,
+            254.86858142073675,
+            48.19350310772797
+          ],
+          "oro_loss_term_season": [
+            0.0,
+            0.01644230198505147,
+            0.0,
+            0.0
+          ],
+          "wind_e_season": [
+            -4.089265750370084,
+            -3.6988887066088383,
+            -3.9387689267049453,
+            -1.4901596743277556
+          ],
+          "wind_n_season": [
+            -2.6092771593542587,
+            0.9069668905703804,
+            -2.152058501734782,
+            -4.662518132219932
+          ]
+        },
+        {
+          "native_cell_id": 1420877,
+          "native_row": 473,
+          "native_col": 1877,
+          "coarse_row": 94,
+          "coarse_col": 375,
+          "earth_target_lon_lat_deg": [
+            57.07,
+            22.74
+          ],
+          "LIVS_lon_lat_deg": [
+            45.30000000000001,
+            21.633410643770564
+          ],
+          "inverse_source_error_km_at_LIVS_radius": 0.7720402445910052,
+          "distance_along_km": 59.67242631963664,
+          "height_m": 326,
+          "medium": "land",
+          "ocean_center_distance_km": 19.39917645292376,
+          "adjacent_native_land_grade_max_pct": 6.913968704584454,
+          "climate_block_land_fraction": 1.0,
+          "climate_block_mean_land_height_m": 448.32,
+          "baseline_precip_season_mm": [
+            58.91768229725508,
+            665.6155743998164,
+            215.5074188065786,
+            41.08555558613775
+          ],
+          "zero_precip_season_mm": [
+            71.72296617053244,
+            490.44721481955116,
+            254.86858142073675,
+            48.19350310772797
+          ],
+          "oro_loss_term_season": [
+            0.0,
+            0.01644230198505147,
+            0.0,
+            0.0
+          ],
+          "wind_e_season": [
+            -4.089265750370084,
+            -3.6988887066088383,
+            -3.9387689267049453,
+            -1.4901596743277556
+          ],
+          "wind_n_season": [
+            -2.6092771593542587,
+            0.9069668905703804,
+            -2.152058501734782,
+            -4.662518132219932
+          ]
+        },
+        {
+          "native_cell_id": 1423877,
+          "native_row": 474,
+          "native_col": 1877,
+          "coarse_row": 94,
+          "coarse_col": 375,
+          "earth_target_lon_lat_deg": [
+            57.036249999999995,
+            22.634999999999998
+          ],
+          "LIVS_lon_lat_deg": [
+            45.30000000000001,
+            21.551250756278183
+          ],
+          "inverse_source_error_km_at_LIVS_radius": 0.5447192433773379,
+          "distance_along_km": 61.46487700689932,
+          "height_m": 231,
+          "medium": "land",
+          "ocean_center_distance_km": 21.072098537534664,
+          "adjacent_native_land_grade_max_pct": 5.30000633630141,
+          "climate_block_land_fraction": 1.0,
+          "climate_block_mean_land_height_m": 448.32,
+          "baseline_precip_season_mm": [
+            58.91768229725508,
+            665.6155743998164,
+            215.5074188065786,
+            41.08555558613775
+          ],
+          "zero_precip_season_mm": [
+            71.72296617053244,
+            490.44721481955116,
+            254.86858142073675,
+            48.19350310772797
+          ],
+          "oro_loss_term_season": [
+            0.0,
+            0.01644230198505147,
+            0.0,
+            0.0
+          ],
+          "wind_e_season": [
+            -4.089265750370084,
+            -3.6988887066088383,
+            -3.9387689267049453,
+            -1.4901596743277556
+          ],
+          "wind_n_season": [
+            -2.6092771593542587,
+            0.9069668905703804,
+            -2.152058501734782,
+            -4.662518132219932
+          ]
+        },
+        {
+          "native_cell_id": 1429877,
+          "native_row": 476,
+          "native_col": 1877,
+          "coarse_row": 95,
+          "coarse_col": 375,
+          "earth_target_lon_lat_deg": [
+            57.01375,
+            22.564999999999998
+          ],
+          "LIVS_lon_lat_deg": [
+            45.30000000000001,
+            21.387070245067935
+          ],
+          "inverse_source_error_km_at_LIVS_radius": 1.076332387015874,
+          "distance_along_km": 65.04674011718225,
+          "height_m": 166,
+          "medium": "land",
+          "ocean_center_distance_km": 24.46587405826537,
+          "adjacent_native_land_grade_max_pct": 2.5706607759046323,
+          "climate_block_land_fraction": 1.0,
+          "climate_block_mean_land_height_m": 122.0,
+          "baseline_precip_season_mm": [
+            58.31370489456401,
+            607.8465209338945,
+            246.2527818288221,
+            49.93094036128943
+          ],
+          "zero_precip_season_mm": [
+            68.1969816945082,
+            565.5688174974863,
+            277.7006088700071,
+            58.42145231111648
+          ],
+          "oro_loss_term_season": [
+            0.0,
+            0.003808005306596002,
+            0.0,
+            0.0
+          ],
+          "wind_e_season": [
+            -4.170770584735524,
+            -3.647256467012696,
+            -4.033863481792392,
+            -1.7180212802550194
+          ],
+          "wind_n_season": [
+            -2.610631593551001,
+            1.1229373446711672,
+            -2.144574930190169,
+            -4.918515579776209
+          ]
+        },
+        {
+          "native_cell_id": 1429876,
+          "native_row": 476,
+          "native_col": 1876,
+          "coarse_row": 95,
+          "coarse_col": 375,
+          "earth_target_lon_lat_deg": [
+            56.99125,
+            22.494999999999997
+          ],
+          "LIVS_lon_lat_deg": [
+            45.18000000000001,
+            21.387070245067935
+          ],
+          "inverse_source_error_km_at_LIVS_radius": 1.316206321774012,
+          "distance_along_km": 67.48445398898244,
+          "height_m": 105,
+          "medium": "land",
+          "ocean_center_distance_km": 25.295589620244023,
+          "adjacent_native_land_grade_max_pct": 2.5023445411562193,
+          "climate_block_land_fraction": 1.0,
+          "climate_block_mean_land_height_m": 122.0,
+          "baseline_precip_season_mm": [
+            58.31370489456401,
+            607.8465209338945,
+            246.2527818288221,
+            49.93094036128943
+          ],
+          "zero_precip_season_mm": [
+            68.1969816945082,
+            565.5688174974863,
+            277.7006088700071,
+            58.42145231111648
+          ],
+          "oro_loss_term_season": [
+            0.0,
+            0.003808005306596002,
+            0.0,
+            0.0
+          ],
+          "wind_e_season": [
+            -4.170770584735524,
+            -3.647256467012696,
+            -4.033863481792392,
+            -1.7180212802550194
+          ],
+          "wind_n_season": [
+            -2.610631593551001,
+            1.1229373446711672,
+            -2.144574930190169,
+            -4.918515579776209
+          ]
+        },
+        {
+          "native_cell_id": 1432875,
+          "native_row": 477,
+          "native_col": 1875,
+          "coarse_row": 95,
+          "coarse_col": 375,
+          "earth_target_lon_lat_deg": [
+            56.957499999999996,
+            22.39
+          ],
+          "LIVS_lon_lat_deg": [
+            45.06,
+            21.305049127935533
+          ],
+          "inverse_source_error_km_at_LIVS_radius": 0.4816163758826443,
+          "distance_along_km": 70.50898895963287,
+          "height_m": 83,
+          "medium": "land",
+          "ocean_center_distance_km": 27.925329609687115,
+          "adjacent_native_land_grade_max_pct": 1.5169666217669098,
+          "climate_block_land_fraction": 1.0,
+          "climate_block_mean_land_height_m": 122.0,
+          "baseline_precip_season_mm": [
+            58.31370489456401,
+            607.8465209338945,
+            246.2527818288221,
+            49.93094036128943
+          ],
+          "zero_precip_season_mm": [
+            68.1969816945082,
+            565.5688174974863,
+            277.7006088700071,
+            58.42145231111648
+          ],
+          "oro_loss_term_season": [
+            0.0,
+            0.003808005306596002,
+            0.0,
+            0.0
+          ],
+          "wind_e_season": [
+            -4.170770584735524,
+            -3.647256467012696,
+            -4.033863481792392,
+            -1.7180212802550194
+          ],
+          "wind_n_season": [
+            -2.610631593551001,
+            1.1229373446711672,
+            -2.144574930190169,
+            -4.918515579776209
+          ]
+        },
+        {
+          "native_cell_id": 1438875,
+          "native_row": 479,
+          "native_col": 1875,
+          "coarse_row": 95,
+          "coarse_col": 375,
+          "earth_target_lon_lat_deg": [
+            56.934999999999995,
+            22.32
+          ],
+          "LIVS_lon_lat_deg": [
+            45.06,
+            21.14114394508913
+          ],
+          "inverse_source_error_km_at_LIVS_radius": 0.6106683861765725,
+          "distance_along_km": 74.08484533682417,
+          "height_m": 72,
+          "medium": "land",
+          "ocean_center_distance_km": 31.186686364496186,
+          "adjacent_native_land_grade_max_pct": 0.72730054562141,
+          "climate_block_land_fraction": 1.0,
+          "climate_block_mean_land_height_m": 122.0,
+          "baseline_precip_season_mm": [
+            58.31370489456401,
+            607.8465209338945,
+            246.2527818288221,
+            49.93094036128943
+          ],
+          "zero_precip_season_mm": [
+            68.1969816945082,
+            565.5688174974863,
+            277.7006088700071,
+            58.42145231111648
+          ],
+          "oro_loss_term_season": [
+            0.0,
+            0.003808005306596002,
+            0.0,
+            0.0
+          ],
+          "wind_e_season": [
+            -4.170770584735524,
+            -3.647256467012696,
+            -4.033863481792392,
+            -1.7180212802550194
+          ],
+          "wind_n_season": [
+            -2.610631593551001,
+            1.1229373446711672,
+            -2.144574930190169,
+            -4.918515579776209
+          ]
+        },
+        {
+          "native_cell_id": 1441875,
+          "native_row": 480,
+          "native_col": 1875,
+          "coarse_row": 96,
+          "coarse_col": 375,
+          "earth_target_lon_lat_deg": [
+            56.912499999999994,
+            22.25
+          ],
+          "LIVS_lon_lat_deg": [
+            45.06,
+            21.059259392331533
+          ],
+          "inverse_source_error_km_at_LIVS_radius": 1.0371026722521033,
+          "distance_along_km": 75.871289152003,
+          "height_m": 64,
+          "medium": "land",
+          "ocean_center_distance_km": 32.840542237537015,
+          "adjacent_native_land_grade_max_pct": 0.44781705038952835,
+          "climate_block_land_fraction": 1.0,
+          "climate_block_mean_land_height_m": 60.96,
+          "baseline_precip_season_mm": [
+            59.831532873101494,
+            611.845700354043,
+            282.66062318302477,
+            58.60381979579402
+          ],
+          "zero_precip_season_mm": [
+            68.16219721781945,
+            609.3609900190572,
+            311.62335950016455,
+            66.75199497182501
+          ],
+          "oro_loss_term_season": [
+            0.0005365662941120323,
+            0.000787073947100831,
+            0.0005205297666353051,
+            0.00024253350253851638
+          ],
+          "wind_e_season": [
+            -4.236049690358147,
+            -3.589212864052322,
+            -4.109445526068196,
+            -1.9147381779356547
+          ],
+          "wind_n_season": [
+            -2.5302706998492495,
+            1.4384436821576094,
+            -2.043109453979838,
+            -5.112373867964328
+          ]
+        },
+        {
+          "native_cell_id": 1444874,
+          "native_row": 481,
+          "native_col": 1874,
+          "coarse_row": 96,
+          "coarse_col": 374,
+          "earth_target_lon_lat_deg": [
+            56.87875,
+            22.145
+          ],
+          "LIVS_lon_lat_deg": [
+            44.94,
+            20.9774198757282
+          ],
+          "inverse_source_error_km_at_LIVS_radius": 1.2480634474044616,
+          "distance_along_km": 78.89784906100643,
+          "height_m": 61,
+          "medium": "land",
+          "ocean_center_distance_km": 35.4369348901084,
+          "adjacent_native_land_grade_max_pct": 0.11201587084788886,
+          "climate_block_land_fraction": 1.0,
+          "climate_block_mean_land_height_m": 59.96,
+          "baseline_precip_season_mm": [
+            60.87673182929706,
+            622.2107489711519,
+            269.313077150349,
+            52.12704175999904
+          ],
+          "zero_precip_season_mm": [
+            71.66096243550756,
+            631.3729521501991,
+            301.16359762593,
+            61.36777889878114
+          ],
+          "oro_loss_term_season": [
+            0.0,
+            7.526593005040069e-05,
+            0.0,
+            0.0
+          ],
+          "wind_e_season": [
+            -4.228020063180486,
+            -3.556849642831712,
+            -4.11215045746332,
+            -1.9756314019076866
+          ],
+          "wind_n_season": [
+            -2.515153254946619,
+            1.3547867409072123,
+            -2.0529391061356486,
+            -4.9901263779239065
+          ]
+        },
+        {
+          "native_cell_id": 1447874,
+          "native_row": 482,
+          "native_col": 1874,
+          "coarse_row": 96,
+          "coarse_col": 374,
+          "earth_target_lon_lat_deg": [
+            56.856249999999996,
+            22.075
+          ],
+          "LIVS_lon_lat_deg": [
+            44.94,
+            20.895625154353972
+          ],
+          "inverse_source_error_km_at_LIVS_radius": 0.9838613201845688,
+          "distance_along_km": 80.68233305942091,
+          "height_m": 60,
+          "medium": "land",
+          "ocean_center_distance_km": 37.07199055503309,
+          "adjacent_native_land_grade_max_pct": 0.056069150470283324,
+          "climate_block_land_fraction": 1.0,
+          "climate_block_mean_land_height_m": 59.96,
+          "baseline_precip_season_mm": [
+            60.87673182929706,
+            622.2107489711519,
+            269.313077150349,
+            52.12704175999904
+          ],
+          "zero_precip_season_mm": [
+            71.66096243550756,
+            631.3729521501991,
+            301.16359762593,
+            61.36777889878114
+          ],
+          "oro_loss_term_season": [
+            0.0,
+            7.526593005040069e-05,
+            0.0,
+            0.0
+          ],
+          "wind_e_season": [
+            -4.228020063180486,
+            -3.556849642831712,
+            -4.11215045746332,
+            -1.9756314019076866
+          ],
+          "wind_n_season": [
+            -2.515153254946619,
+            1.3547867409072123,
+            -2.0529391061356486,
+            -4.9901263779239065
+          ]
+        },
+        {
+          "native_cell_id": 1450874,
+          "native_row": 483,
+          "native_col": 1874,
+          "coarse_row": 96,
+          "coarse_col": 374,
+          "earth_target_lon_lat_deg": [
+            56.8225,
+            21.97
+          ],
+          "LIVS_lon_lat_deg": [
+            44.94,
+            20.81387498830721
+          ],
+          "inverse_source_error_km_at_LIVS_radius": 0.17084332245122077,
+          "distance_along_km": 82.46584501138102,
+          "height_m": 59,
+          "medium": "land",
+          "ocean_center_distance_km": 38.719340260659656,
+          "adjacent_native_land_grade_max_pct": 0.05609956182044752,
+          "climate_block_land_fraction": 1.0,
+          "climate_block_mean_land_height_m": 59.96,
+          "baseline_precip_season_mm": [
+            60.87673182929706,
+            622.2107489711519,
+            269.313077150349,
+            52.12704175999904
+          ],
+          "zero_precip_season_mm": [
+            71.66096243550756,
+            631.3729521501991,
+            301.16359762593,
+            61.36777889878114
+          ],
+          "oro_loss_term_season": [
+            0.0,
+            7.526593005040069e-05,
+            0.0,
+            0.0
+          ],
+          "wind_e_season": [
+            -4.228020063180486,
+            -3.556849642831712,
+            -4.11215045746332,
+            -1.9756314019076866
+          ],
+          "wind_n_season": [
+            -2.515153254946619,
+            1.3547867409072123,
+            -2.0529391061356486,
+            -4.9901263779239065
+          ]
+        },
+        {
+          "native_cell_id": 1453874,
+          "native_row": 484,
+          "native_col": 1874,
+          "coarse_row": 96,
+          "coarse_col": 374,
+          "earth_target_lon_lat_deg": [
+            56.8,
+            21.9
+          ],
+          "LIVS_lon_lat_deg": [
+            44.94,
+            20.73216913870152
+          ],
+          "inverse_source_error_km_at_LIVS_radius": 0.592495572454882,
+          "distance_along_km": 84.24839012857927,
+          "height_m": 60,
+          "medium": "land",
+          "ocean_center_distance_km": 40.377355351349856,
+          "adjacent_native_land_grade_max_pct": 0.05612984267232666,
+          "climate_block_land_fraction": 1.0,
+          "climate_block_mean_land_height_m": 59.96,
+          "baseline_precip_season_mm": [
+            60.87673182929706,
+            622.2107489711519,
+            269.313077150349,
+            52.12704175999904
+          ],
+          "zero_precip_season_mm": [
+            71.66096243550756,
+            631.3729521501991,
+            301.16359762593,
+            61.36777889878114
+          ],
+          "oro_loss_term_season": [
+            0.0,
+            7.526593005040069e-05,
+            0.0,
+            0.0
+          ],
+          "wind_e_season": [
+            -4.228020063180486,
+            -3.556849642831712,
+            -4.11215045746332,
+            -1.9756314019076866
+          ],
+          "wind_n_season": [
+            -2.515153254946619,
+            1.3547867409072123,
+            -2.0529391061356486,
+            -4.9901263779239065
+          ]
+        }
+      ]
+    }
+  },
+  "regional_npz_sha256": "ab24bf8d08247e2a92fb52b549fb1f8014213c6d5527dde3b449af7e32d0e5a6"
+}

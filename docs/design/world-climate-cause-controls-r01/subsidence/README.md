@@ -1,0 +1,3 @@
+# 全球共通の亜熱帯背景凝結感度（補助診断）
+WORLD109 Lの標高・皮膜・海面・季節風・地形性凝結・等方拡散・海洋蒸発を固定し、背景凝結だけをITCZ相対緯度28°を中心（幅8°）に、最大50%低減する試験。NOAA全球循環（[公式](https://www.noaa.gov/jetstream/global/global-atmospheric-circulations)）の亜熱帯下降・乾燥を機構の参考とし、係数は未校正。国別係数・雨量上書きなし。
+実行: `python build-subsidence-probe.py W58 SOURCE_DIR OUTPUT_DIR OCEAN_L OLD_W58 SOURCE_DIR/L-from-C-height-patch.npz`（他4制御環境変数を基準値設定）。SOURCE_DIRとW54境界は上位の入力準備通り。12季の保存則を検査し、全地域旧17/17→15/17かつ5対照5/5、新地域詳細12/30。同じ新5国の年間降水柱はOMN1441・ARE1177・KWT121・QAT269・PSX293mm/モデル年（丸め）。2国過湿と季節性が解決しておらず正式採用なし。review.jsonに全生計算の結果SHAと保存則、selected-climate-columns.npzに新5国の213気候格子の実出力を保存。全候補の巨大NPZは再現コードで再計算でき、固定基準のW109 L完全原本を保持する。

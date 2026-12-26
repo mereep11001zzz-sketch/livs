@@ -1,0 +1,62 @@
+--- W109-fixed-build-global-climate.py
++++ W110-build-controlled-climate.py
+@@ -2,12 +2,19 @@
+ """WORLD109 original global seasonal moisture box-model rerun. Numerical design model, not measured climate.
+ W53/W55/W56/W57/W58 final equations transcribed from fixed reference scripts (see provenance).
+ Optional target terrain is exact same native topology; no regional rain targets inserted."""
+-import numpy as np, json, math, hashlib, sys, heapq, time
++import numpy as np, json, math, hashlib, sys, heapq, time, os
+ from pathlib import Path
+ from scipy import ndimage
+ from scipy.spatial import cKDTree
+ R=1250.;H,W=1500,3000;CH,CW=300,600;fac=5
+ mode,src,out,oceanarg,oldarg,*extras=sys.argv[1:]
++diffusion=float(os.getenv('W110_DIFFUSION','.035'))
++monsoon_scale=float(os.getenv('W110_MONSOON_SCALE','1'))
++oro_scale=float(os.getenv('W110_ORO_SCALE','1'))
++ocean_evap_scale=float(os.getenv('W110_OCEAN_EVAP_SCALE','1'))
++assert 0<=diffusion<=.035 and 0<=monsoon_scale<=1 and 0<=oro_scale<=1 and 0<=ocean_evap_scale<=1
++controls=dict(diffusion=diffusion,monsoon_scale=monsoon_scale,oro_scale=oro_scale,ocean_evap_scale=ocean_evap_scale)
++print('W110 controls',json.dumps(controls),flush=True)
+ src=Path(src);out=Path(out);out.mkdir(exist_ok=True,parents=True)
+ sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
+ Z=np.load(src/'elevation-candidate.npz');Lnative=Z['landmask'].copy();Onative=Z['oceanmask'].copy();height=Z['height_m'].copy()
+@@ -111,17 +118,17 @@
+  gx=(np.roll(therm,-1,1)-np.roll(therm,1,1))*.5;gy=np.zeros_like(therm);gy[1:-1]=(therm[:-2]-therm[2:])*.5
+  u+=np.clip(1.3*gx,-3,3);v+=np.clip(1.3*gy,-3,3)
+  monsoon=([.13,1.10,.29,-.95][j] if final_mode else np.sin(2*np.pi*center/56))*g(X,85,29)*g(Y,16,19)
+- v+=8.5*monsoon;u+=3.3*monsoon
++ monsoon*=monsoon_scale; v+=8.5*monsoon;u+=3.3*monsoon
+  eastmon=np.sin(2*np.pi*center/56)*g(X,120,13)*g(Y,29,17)
+  u-=3.0*eastmon;v+=2.0*eastmon
+  if final_mode:u+=corridor_u[j];v+=corridor_v[j]
+  wz=np.where(u>=0,np.roll(h,1,1),np.roll(h,-1,1));nz=np.vstack([h[:1],h[:-1]]);sz=np.vstack([h[1:],h[-1:]])
+  vz=np.where(v>=0,sz,nz);uplift=np.maximum(0,h-wz)*np.abs(u)+np.maximum(0,h-vz)*np.abs(v)
+- oro=np.clip(uplift/18000,0,.13)
++ oro=np.clip(uplift/18000,0,.13)*oro_scale
+  loss=np.clip(.007+.026*g(p,0,12)+.020*g(ab,51,16)+oro*L,.006,.18) if coupled else np.clip(.009+.032*g(p,0,12)+.023*g(ab,51,16)+oro*L,.007,.18)
+  flows=np.stack([np.maximum(u,0)/ew,np.maximum(-u,0)/ew,np.maximum(v,0)/northdist,np.maximum(-v,0)/southdist]);flows[2,0]=0;flows[3,-1]=0
+  flows*=np.minimum((.78 if coupled else .82)/np.maximum(flows.sum(axis=0),1e-9),3.5)
+- if coupled:flows+=.035;flows[2,0]=0;flows[3,-1]=0
++ if coupled:flows+=diffusion;flows[2,0]=0;flows[3,-1]=0
+  assert flows.sum(0).max()<=1+1e-12
+  pf=np.zeros_like(flows);front=np.zeros_like(L)
+  if final_mode:
+@@ -144,7 +151,7 @@
+  for j,F in enumerate(fields):
+   ini_at=float(vapor.sum());ini_ls=float((soil+snow).sum());tot={k:np.zeros_like(L) for k in ['P','land_P','ocean_P','inland_P','ocean_E','land_E','snowfall','melt','runoff']}
+   # eo, thermal and snow fraction are fixed per season; precompute exact expression with unchanged arithmetic.
+-  eo=1.25*O*np.clip(.65+.12*np.maximum(F['tsea'],0),.15,4.2)
++  eo=1.25*ocean_evap_scale*O*np.clip(.65+.12*np.maximum(F['tsea'],0),.15,4.2)
+   thermal=np.clip((F['tland']+3)/22,0,1);frac=np.clip((1-F['tland'])/3,0,1)
+   moisture_denom=3.5*np.exp(np.clip(F['T'],-45,40)*.035)
+   for t in range(128):
+@@ -209,7 +216,7 @@
+  # Native land temperature from common tland at block plus original lapse delta for local cell height.
+  ty,tx=sy//5,sx//5;ts=arrays['land_temperature'][:,ty,tx]-.006*(height[sy,sx]-h[ty,tx]);ps=P[:,ty,tx]
+  country.append(dict(reference=name,cells=int(len(sy)),mean_T_C=ts.mean(1).tolist(),mean_precip_mm=ps.mean(1).tolist(),coldest_native_C=float(ts.min()),hottest_native_C=float(ts.max()),annual_precip_mm_p05_p50_p95=np.percentile(ps.sum(0),[5,50,95]).tolist(),mean_runoff_mm_model_season=(arrays['runoff'][:,ty,tx]/L[ty,tx]).mean(1).tolist(),status='climate design comparison; no local measured climate or resource supply proof'))
+-report=dict(status='global 300x600 conservative illustrative atmosphere box-model recomputed with new topography, new W54 ocean adjustment and W57 path candidate; not dynamical forecast, final tuning or gameplay-day conversion',mode=mode,source_hashes=source_hashes,output_sha256=sha(outnpz),native_height_sha256=hashlib.sha256(height.tobytes()).hexdigest(),native_land_cells=int(land.sum()),native_ocean_cells=int(ocean.sum()),native_inland_cells=int(water.sum()),model_years=3,season_steps=128,mass_checks=checks,maximum_atmosphere_residual_mm_cell=max(abs(a['atmosphere_residual_mm_cell']) for a in checks),maximum_land_residual_mm_cell=max(abs(a['land_residual_mm_cell']) for a in checks),maximum_precip_partition_residual_mm_cell=max(abs(a['precip_partition_residual_mm_cell']) for a in checks),old_region_pass=sum(x['passed'] for x in oldr),new_region_pass=sum(x['passed'] for x in newr),old_contrast_pass=sum(x['passed'] for x in oldc),new_contrast_pass=sum(x['passed'] for x in newc),old_regions=oldr,new_regions=newr,old_contrasts=oldc,new_contrasts=newc,new_countries=country,proposed_corridors=plans,global_fields_minmax={'temperature_C':[float(T.min()),float(T.max())],'annual_precip_mm':[float(P.sum(0).min()),float(P.sum(0).max())]})
++report=dict(controls=controls,base_source_commit='aa8ecba2129afb25c3882a1d97a33017a1e7f6af',status='global 300x600 conservative illustrative atmosphere box-model recomputed with new topography, new W54 ocean adjustment and W57 path candidate; not dynamical forecast, final tuning or gameplay-day conversion',mode=mode,source_hashes=source_hashes,output_sha256=sha(outnpz),native_height_sha256=hashlib.sha256(height.tobytes()).hexdigest(),native_land_cells=int(land.sum()),native_ocean_cells=int(ocean.sum()),native_inland_cells=int(water.sum()),model_years=3,season_steps=128,mass_checks=checks,maximum_atmosphere_residual_mm_cell=max(abs(a['atmosphere_residual_mm_cell']) for a in checks),maximum_land_residual_mm_cell=max(abs(a['land_residual_mm_cell']) for a in checks),maximum_precip_partition_residual_mm_cell=max(abs(a['precip_partition_residual_mm_cell']) for a in checks),old_region_pass=sum(x['passed'] for x in oldr),new_region_pass=sum(x['passed'] for x in newr),old_contrast_pass=sum(x['passed'] for x in oldc),new_contrast_pass=sum(x['passed'] for x in newc),old_regions=oldr,new_regions=newr,old_contrasts=oldc,new_contrasts=newc,new_countries=country,proposed_corridors=plans,global_fields_minmax={'temperature_C':[float(T.min()),float(T.max())],'annual_precip_mm':[float(P.sum(0).min()),float(P.sum(0).max())]})
+ (out/'review.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')
+ print(json.dumps({k:report[k] for k in ['old_region_pass','new_region_pass','new_contrast_pass','maximum_atmosphere_residual_mm_cell','maximum_land_residual_mm_cell','new_countries']},ensure_ascii=False),flush=True)
+ 

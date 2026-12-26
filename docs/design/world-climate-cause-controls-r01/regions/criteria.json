@@ -1,0 +1,48 @@
+{
+  "schema": "WORLD110-regional-holdout-v1",
+  "predeclared_before_ablation_results": true,
+  "source_commit": "aa8ecba",
+  "source_references": {
+    "OMN": [
+      "https://met.caa.gov.om/en/publication/monsoon/",
+      "https://met.caa.gov.om/en/publication/how-the-indian-monsoon-affects-the-temperature-along-the-southeast-coast-of-oman/",
+      "https://api.ncsi.gov.om/uploads/pdfs/statistical_year_book_2026___issue_54_1778134524.pdf",
+      "https://home.moe.gov.om/en/pages/2/show/1?GetLang=en"
+    ],
+    "ARE": [
+      "https://moccae.gov.ae/assets/download/e6100ac6/NAP%20Roadmap%20for%20the%20UAE_Updated%20Acknoweldgments_05122023.pdf.aspx",
+      "https://www.moccae.gov.ae/assets/download/513f1b35/UAE%20National%20Red%20List%20Plants%20Report.pdf.aspx",
+      "https://atlas.fgic.gov.ae/uaeatlas/Environment/MarineAndTerrestrial?lang=en"
+    ],
+    "KWT": [
+      "https://met.gov.kw/Climate/climate.php?lang=eng"
+    ],
+    "QAT": [
+      "https://www.mecc.gov.qa/Publications/QatarNAPEnglish.pdf",
+      "https://www.data.gov.qa/pages/qatar-climate/?flg=en-gb"
+    ],
+    "PSX": [
+      "https://unfccc.int/sites/default/files/resource/Initial%20National%20Communication%20Report_%20State%20of%20Palestine.pdf",
+      "https://www.pcbs.gov.ps/Downloads/book2688.pdf"
+    ]
+  },
+  "criteria_scope": "5 new regional screens separately from existing W58 17 and W109 five coarse country broad tests (22). Geography-only group, heldout coarse checkerboard parity odd, even group diagnostic; no tuning by country or result; thresholds are relative design screens, not Earth climate calibrated values.",
+  "season_order": [
+    "spring",
+    "summer",
+    "autumn",
+    "winter"
+  ],
+  "temperature": "land_temperature if given, column temperature if missing legacy; classify separately",
+  "precipitation": "precip = mm per model season, no conversion to Earth calendar or 14 world days",
+  "thermal_dryness_proxy": "annual P / (128*sum(clip(.1+.038*max(T_land,0),.08,2.2))) < 1 conservative bare-surface thermal demand screen only; below 1 means dry under formula; no real PET claim. If >=1 fails conservative screen but not proof humid climate.",
+  "thresholds": {
+    "Dhofar_geometry": "southern proxy strip coast-to-moderate-inland terrain has >=100m relative relief above coastal median; no copying real elevation but need resolved slope",
+    "Dhofar_climate": "coast summer P>=1.5×inner summer P; coast summer P>=1.5×coast winter P; coast summer T<=inner summer T−1°C; all independently evaluated, geometry required",
+    "Oman_Hajar": "mountain annual P>=1.2×inner annual P; mountain summer T<=inner T−1°C, winter thermal pattern diagnostic",
+    "Oman_dry": "southern inland and northern lowland annual P/bare thermal demand <1, compare country area fraction with index <1 (majority >50%)",
+    "UAE": "NE uplands annual P>=1.2×SW dry lowland; summer T<=SW T−1°C; national (winter+spring)>=1.5×(summer+autumn), winter P>summer P; SW proxy<1 and national majority dry",
+    "QAT_KWT": "summer T>winter T; summer P among seasonal minima; (winter+spring)>=2×(summer+autumn); winter P>=2×summer P; annual P lower than PSX same run and national majority dry (<1)",
+    "PSX": "summer T>winter T; winter P>=2×summer P and cold half (winter+spring)>=1.5×warm half (summer+autumn). West >east diagnostic only, geography insufficient at 47 cells flat and no genuine local hills. No direct Earth annual mm."
+  }
+}

@@ -1,0 +1,1543 @@
+{
+  "status": "Controlled matched full atmosphere tests; single controls and combined 2x2. No geography-specific parameter, no adoption, global annual visualization float32 only. Local full arrays retained separately.",
+  "fixed_commit": "aa8ecba2129afb25c3882a1d97a33017a1e7f6af",
+  "fixed_W109_L_sha256": "65c3a8161786f4124c096fc69e79d13f12c000797ebac9f07fc1fcc69f80bb0c",
+  "runner_sha256": "59eaa49b27e7b9c03c3e15156a07cef53f1612228f9cfac75a96fb7854809e15",
+  "baseline_all_exact": true,
+  "baseline_arrays": {
+    "temperature": {
+      "equal": true,
+      "fixed_decoded_sha256": "457c1db20557e6fe1c81b3ffe392b59242b6ee612b33a90b9fc1940e438cbe3e",
+      "replay_decoded_sha256": "457c1db20557e6fe1c81b3ffe392b59242b6ee612b33a90b9fc1940e438cbe3e",
+      "max_abs_difference": 0.0
+    },
+    "land_temperature": {
+      "equal": true,
+      "fixed_decoded_sha256": "f94a89afbd15fb14fde8244b0dca975e584701f1f46f92eb88cf3b64b8c2e4a2",
+      "replay_decoded_sha256": "f94a89afbd15fb14fde8244b0dca975e584701f1f46f92eb88cf3b64b8c2e4a2",
+      "max_abs_difference": 0.0
+    },
+    "sea_temperature": {
+      "equal": true,
+      "fixed_decoded_sha256": "56687801729fe48984fe3dd7c03667e32cbc453d9ad099f74452e7f8c39befda",
+      "replay_decoded_sha256": "56687801729fe48984fe3dd7c03667e32cbc453d9ad099f74452e7f8c39befda",
+      "max_abs_difference": 0.0
+    },
+    "precip": {
+      "equal": true,
+      "fixed_decoded_sha256": "d2f5307e8a8b0a1f6579e8b935d0cd89fe1def994162d7942ccd9e70ece1dc9a",
+      "replay_decoded_sha256": "d2f5307e8a8b0a1f6579e8b935d0cd89fe1def994162d7942ccd9e70ece1dc9a",
+      "max_abs_difference": 0.0
+    },
+    "wind_e": {
+      "equal": true,
+      "fixed_decoded_sha256": "2b543eb678bf80d5f988cad9c1e8dc76448b5d2a8feca86ba6a45942214c3c36",
+      "replay_decoded_sha256": "2b543eb678bf80d5f988cad9c1e8dc76448b5d2a8feca86ba6a45942214c3c36",
+      "max_abs_difference": 0.0
+    },
+    "wind_n": {
+      "equal": true,
+      "fixed_decoded_sha256": "ba4affb8b311a661bec00e5218a708c339d073ea70c1a69ce8edcd3592ec9da1",
+      "replay_decoded_sha256": "ba4affb8b311a661bec00e5218a708c339d073ea70c1a69ce8edcd3592ec9da1",
+      "max_abs_difference": 0.0
+    },
+    "runoff_land_mm": {
+      "equal": true,
+      "fixed_decoded_sha256": "279db9ba7dded01776e935e1e51b9dc818ba446d6804971cf1b7067de414091b",
+      "replay_decoded_sha256": "279db9ba7dded01776e935e1e51b9dc818ba446d6804971cf1b7067de414091b",
+      "max_abs_difference": 0.0
+    },
+    "land_fraction": {
+      "equal": true,
+      "fixed_decoded_sha256": "aed1f98e42a1aa72ed76c814caea70e614d57d761b3327d2add3c9345f8b0646",
+      "replay_decoded_sha256": "aed1f98e42a1aa72ed76c814caea70e614d57d761b3327d2add3c9345f8b0646",
+      "max_abs_difference": 0.0
+    },
+    "ocean_fraction": {
+      "equal": true,
+      "fixed_decoded_sha256": "8678de94f2a73b622cc6f4843058f0015251156143351a72e8e60187605a7289",
+      "replay_decoded_sha256": "8678de94f2a73b622cc6f4843058f0015251156143351a72e8e60187605a7289",
+      "max_abs_difference": 0.0
+    },
+    "inland_fraction": {
+      "equal": true,
+      "fixed_decoded_sha256": "7b91a837c81534ea9afdcde685fee6bc052b87dde538a55766431016e547d39d",
+      "replay_decoded_sha256": "7b91a837c81534ea9afdcde685fee6bc052b87dde538a55766431016e547d39d",
+      "max_abs_difference": 0.0
+    },
+    "land_P": {
+      "equal": true,
+      "fixed_decoded_sha256": "f3c4ac8cd802f17ff59c7e5899e87c599b0db401879fc34d6f665191c3036a02",
+      "replay_decoded_sha256": "f3c4ac8cd802f17ff59c7e5899e87c599b0db401879fc34d6f665191c3036a02",
+      "max_abs_difference": 0.0
+    },
+    "land_E": {
+      "equal": true,
+      "fixed_decoded_sha256": "862ff0111e30f0e4055a556f6b00403a435b5e92c3943dd957491b993fd983f4",
+      "replay_decoded_sha256": "862ff0111e30f0e4055a556f6b00403a435b5e92c3943dd957491b993fd983f4",
+      "max_abs_difference": 0.0
+    },
+    "ocean_P": {
+      "equal": true,
+      "fixed_decoded_sha256": "a21060592f620ce4d37aac3b85c6cd60c49ee610c43a2002aabf8021ebd40051",
+      "replay_decoded_sha256": "a21060592f620ce4d37aac3b85c6cd60c49ee610c43a2002aabf8021ebd40051",
+      "max_abs_difference": 0.0
+    },
+    "inland_P": {
+      "equal": true,
+      "fixed_decoded_sha256": "59d436f9c5101c0fa816f4fb68aa37378993b48b33d73bc3562b4c5516110a17",
+      "replay_decoded_sha256": "59d436f9c5101c0fa816f4fb68aa37378993b48b33d73bc3562b4c5516110a17",
+      "max_abs_difference": 0.0
+    },
+    "ocean_E": {
+      "equal": true,
+      "fixed_decoded_sha256": "8875a055695255330946f9ff310e9cd39f0f3d4948758608d87945783d507a99",
+      "replay_decoded_sha256": "8875a055695255330946f9ff310e9cd39f0f3d4948758608d87945783d507a99",
+      "max_abs_difference": 0.0
+    },
+    "runoff": {
+      "equal": true,
+      "fixed_decoded_sha256": "4d7ccd34773b254901e26d4e23a5327cf309ae2d7430285cab91daaa94461df8",
+      "replay_decoded_sha256": "4d7ccd34773b254901e26d4e23a5327cf309ae2d7430285cab91daaa94461df8",
+      "max_abs_difference": 0.0
+    },
+    "snowfall": {
+      "equal": true,
+      "fixed_decoded_sha256": "3217106a0616ed5bf36c1b9e52806a278c59a5221e2dc384ee35734cfb128618",
+      "replay_decoded_sha256": "3217106a0616ed5bf36c1b9e52806a278c59a5221e2dc384ee35734cfb128618",
+      "max_abs_difference": 0.0
+    },
+    "melt": {
+      "equal": true,
+      "fixed_decoded_sha256": "98d4dadc5090adb9d2aa76f45d9ed50733ac0d95be525daf440b5eaa378d71bb",
+      "replay_decoded_sha256": "98d4dadc5090adb9d2aa76f45d9ed50733ac0d95be525daf440b5eaa378d71bb",
+      "max_abs_difference": 0.0
+    },
+    "green_proxy": {
+      "equal": true,
+      "fixed_decoded_sha256": "c663d52113ec91edbf4fb8775d8eb7a7d6d21f6613a0550cd73d38db72a5a98f",
+      "replay_decoded_sha256": "c663d52113ec91edbf4fb8775d8eb7a7d6d21f6613a0550cd73d38db72a5a98f",
+      "max_abs_difference": 0.0
+    },
+    "final_soil_mm_cell": {
+      "equal": true,
+      "fixed_decoded_sha256": "8d03d16213c1f8ac80e97dd812a8ef9e7619b3f7c7af17140fbde9d88aeb44d8",
+      "replay_decoded_sha256": "8d03d16213c1f8ac80e97dd812a8ef9e7619b3f7c7af17140fbde9d88aeb44d8",
+      "max_abs_difference": 0.0
+    },
+    "final_snow_mm_cell": {
+      "equal": true,
+      "fixed_decoded_sha256": "73fc613fb76097b0adf3c2f29dbbcc1ae76694a9d037a5c9c2f6c0792ee69f4e",
+      "replay_decoded_sha256": "73fc613fb76097b0adf3c2f29dbbcc1ae76694a9d037a5c9c2f6c0792ee69f4e",
+      "max_abs_difference": 0.0
+    }
+  },
+  "case_reports": {
+    "baseline-replay": {
+      "controls": {
+        "diffusion": 0.035,
+        "monsoon_scale": 1.0,
+        "oro_scale": 1.0,
+        "ocean_evap_scale": 1.0
+      },
+      "output_sha256": "65c3a8161786f4124c096fc69e79d13f12c000797ebac9f07fc1fcc69f80bb0c",
+      "old17_pass": 17,
+      "new17_pass": 17,
+      "old5_contrasts_pass": 5,
+      "new5_contrasts_pass": 5,
+      "failed_regions": [],
+      "failed_contrasts": [],
+      "atmospheric_mass_residual": 1.4901161193847656e-08,
+      "land_mass_residual": 7.450580596923828e-09,
+      "global_precip_total_km3_per_model_year": 23375.60736179812,
+      "global_land_precip_mm_per_model_year": 1028.8612836802904,
+      "global_land_runoff_km3_per_model_year": 4458.639032355082,
+      "country": {
+        "ARE": {
+          "cells": 780,
+          "baseline_annual_mm": 1268.2436382410585,
+          "annual_mm": 1268.2436382410585,
+          "delta_mm": 0.0,
+          "relative_delta_pct": 0.0,
+          "season_mean_mm": [
+            257.86485192180595,
+            470.0807200746663,
+            377.9365987587467,
+            162.36146748583752
+          ],
+          "p05_p50_p95_annual_mm": [
+            620.6060063631049,
+            1161.2801834200538,
+            3130.7867052755946
+          ],
+          "terrain_groups": {
+            "below300m": {
+              "cells": 700,
+              "baseline_annual_mm": 1160.0515105994052,
+              "candidate_annual_mm": 1160.0515105994052,
+              "baseline_season_mean_mm": [
+                212.85230426864396,
+                465.93324600386734,
+                316.15595331385805,
+                165.1100070130367
+              ],
+              "candidate_season_mean_mm": [
+                212.85230426864396,
+                465.93324600386734,
+                316.15595331385805,
+                165.1100070130367
+              ]
+            },
+            "atleast300m": {
+              "cells": 80,
+              "baseline_annual_mm": 2214.9247551055237,
+              "candidate_annual_mm": 2214.9247551055237,
+              "baseline_season_mean_mm": [
+                651.7246438869648,
+                506.3711181941675,
+                918.5172464015461,
+                138.31174662284442
+              ],
+              "candidate_season_mean_mm": [
+                651.7246438869648,
+                506.3711181941675,
+                918.5172464015461,
+                138.31174662284442
+              ]
+            }
+          },
+          "mean_runoff_mm_by_season": [
+            86.07509376963493,
+            202.85285030993867,
+            170.26016203511026,
+            42.322136168160995
+          ]
+        },
+        "QAT": {
+          "cells": 125,
+          "baseline_annual_mm": 333.7790551266298,
+          "annual_mm": 333.7790551266298,
+          "delta_mm": 0.0,
+          "relative_delta_pct": 0.0,
+          "season_mean_mm": [
+            58.01098648693421,
+            146.73262623731728,
+            94.86193360522017,
+            34.17350879715792
+          ],
+          "p05_p50_p95_annual_mm": [
+            277.4227411124637,
+            338.65538663682963,
+            393.1122379227686
+          ],
+          "terrain_groups": {
+            "below300m": {
+              "cells": 125,
+              "baseline_annual_mm": 333.7790551266298,
+              "candidate_annual_mm": 333.7790551266298,
+              "baseline_season_mean_mm": [
+                58.01098648693421,
+                146.73262623731728,
+                94.86193360522017,
+                34.17350879715792
+              ],
+              "candidate_season_mean_mm": [
+                58.01098648693421,
+                146.73262623731728,
+                94.86193360522017,
+                34.17350879715792
+              ]
+            }
+          },
+          "mean_runoff_mm_by_season": [
+            0.2442872487105304,
+            1.6041741735859067,
+            1.282087333978423,
+            0.13669403518863144
+          ]
+        },
+        "KWT": {
+          "cells": 137,
+          "baseline_annual_mm": 156.07822895989707,
+          "annual_mm": 156.07822895989707,
+          "delta_mm": 0.0,
+          "relative_delta_pct": 0.0,
+          "season_mean_mm": [
+            13.103207676955835,
+            62.284708787666396,
+            12.556208726729247,
+            68.13410376854554
+          ],
+          "p05_p50_p95_annual_mm": [
+            148.33596111650596,
+            153.31681784950484,
+            171.77760171669888
+          ],
+          "terrain_groups": {
+            "below300m": {
+              "cells": 137,
+              "baseline_annual_mm": 156.07822895989707,
+              "candidate_annual_mm": 156.07822895989707,
+              "baseline_season_mean_mm": [
+                13.103207676955835,
+                62.284708787666396,
+                12.556208726729247,
+                68.13410376854554
+              ],
+              "candidate_season_mean_mm": [
+                13.103207676955835,
+                62.284708787666396,
+                12.556208726729247,
+                68.13410376854554
+              ]
+            }
+          },
+          "mean_runoff_mm_by_season": [
+            0.1329892938636385,
+            0.2491388351506658,
+            0.05022483490691689,
+            1.2109140968667096
+          ]
+        },
+        "OMN": {
+          "cells": 2954,
+          "baseline_annual_mm": 1464.9480566489399,
+          "annual_mm": 1464.9480566489399,
+          "delta_mm": 0.0,
+          "relative_delta_pct": 0.0,
+          "season_mean_mm": [
+            168.66458368229806,
+            727.423591791823,
+            451.86401504314904,
+            116.99586613166936
+          ],
+          "p05_p50_p95_annual_mm": [
+            856.9464572839317,
+            1391.5651061621925,
+            2498.060541530744
+          ],
+          "terrain_groups": {
+            "below300m": {
+              "cells": 2637,
+              "baseline_annual_mm": 1367.332438938611,
+              "candidate_annual_mm": 1367.332438938611,
+              "baseline_season_mean_mm": [
+                139.50429400058593,
+                697.3349187996522,
+                416.8566235964545,
+                113.63660254191788
+              ],
+              "candidate_season_mean_mm": [
+                139.50429400058593,
+                697.3349187996522,
+                416.8566235964545,
+                113.63660254191788
+              ]
+            },
+            "atleast300m": {
+              "cells": 317,
+              "baseline_annual_mm": 2276.97450428975,
+              "candidate_annual_mm": 2276.97450428975,
+              "baseline_season_mean_mm": [
+                411.2377189841162,
+                977.7195876289136,
+                743.0769211785577,
+                144.94027649816084
+              ],
+              "candidate_season_mean_mm": [
+                411.2377189841162,
+                977.7195876289136,
+                743.0769211785577,
+                144.94027649816084
+              ]
+            }
+          },
+          "mean_runoff_mm_by_season": [
+            36.198907639291065,
+            400.69320677758043,
+            238.32428287618268,
+            40.61663632872756
+          ]
+        },
+        "PSX": {
+          "cells": 47,
+          "baseline_annual_mm": 429.62739284843144,
+          "annual_mm": 429.62739284843144,
+          "delta_mm": 0.0,
+          "relative_delta_pct": 0.0,
+          "season_mean_mm": [
+            97.01084652923129,
+            149.3085386202757,
+            105.43683904078867,
+            77.87116865813593
+          ],
+          "p05_p50_p95_annual_mm": [
+            382.1919989379608,
+            432.6555936159354,
+            455.3692882450192
+          ],
+          "terrain_groups": {
+            "below300m": {
+              "cells": 47,
+              "baseline_annual_mm": 429.62739284843144,
+              "candidate_annual_mm": 429.62739284843144,
+              "baseline_season_mean_mm": [
+                97.01084652923129,
+                149.3085386202757,
+                105.43683904078867,
+                77.87116865813593
+              ],
+              "candidate_season_mean_mm": [
+                97.01084652923129,
+                149.3085386202757,
+                105.43683904078867,
+                77.87116865813593
+              ]
+            }
+          },
+          "mean_runoff_mm_by_season": [
+            2.9082535929173288,
+            1.787807536092938,
+            1.2280465666928675,
+            3.1161684832222556
+          ]
+        }
+      },
+      "full_local_npz": "../baseline-replay/climate-candidate.npz"
+    },
+    "diffusion-zero": {
+      "controls": {
+        "diffusion": 0.0,
+        "monsoon_scale": 1.0,
+        "oro_scale": 1.0,
+        "ocean_evap_scale": 1.0
+      },
+      "output_sha256": "0ccdfef9eef34f8f22c674b6bd79866eaf0c757b6f9a3fa7f91b670daf9e1b45",
+      "old17_pass": 17,
+      "new17_pass": 16,
+      "old5_contrasts_pass": 5,
+      "new5_contrasts_pass": 5,
+      "failed_regions": [
+        {
+          "id": "C3-S",
+          "values": {
+            "p": 298.3538554246151,
+            "p_min": 32.609523898135315,
+            "warm": 25.341608399337744,
+            "cold": 8.210973559100081,
+            "summer_winter_ratio": 0.6661147843276036
+          },
+          "failed": [
+            "p"
+          ],
+          "criteria": {
+            "p": [
+              300,
+              1200
+            ],
+            "warm": [
+              18,
+              38
+            ]
+          }
+        }
+      ],
+      "failed_contrasts": [],
+      "atmospheric_mass_residual": 1.1175870895385742e-08,
+      "land_mass_residual": 7.450580596923828e-09,
+      "global_precip_total_km3_per_model_year": 23353.982639391197,
+      "global_land_precip_mm_per_model_year": 1027.0399475340141,
+      "global_land_runoff_km3_per_model_year": 4467.970877681594,
+      "country": {
+        "ARE": {
+          "cells": 780,
+          "baseline_annual_mm": 1268.2436382410585,
+          "annual_mm": 1290.8031140693224,
+          "delta_mm": 22.559475828264112,
+          "relative_delta_pct": 1.7787966876421146,
+          "season_mean_mm": [
+            270.6829987060959,
+            470.2897581413023,
+            386.16303106159125,
+            163.6673261603307
+          ],
+          "p05_p50_p95_annual_mm": [
+            640.2072459727655,
+            1174.5913854258285,
+            3268.3591852696395
+          ],
+          "terrain_groups": {
+            "below300m": {
+              "cells": 700,
+              "baseline_annual_mm": 1160.0515105994052,
+              "candidate_annual_mm": 1179.9187728739075,
+              "baseline_season_mean_mm": [
+                212.85230426864396,
+                465.93324600386734,
+                316.15595331385805,
+                165.1100070130367
+              ],
+              "candidate_season_mean_mm": [
+                222.05436166735183,
+                467.5448227619122,
+                321.89679805397253,
+                168.42279039067063
+              ]
+            },
+            "atleast300m": {
+              "cells": 80,
+              "baseline_annual_mm": 2214.9247551055237,
+              "candidate_annual_mm": 2261.041099529203,
+              "baseline_season_mean_mm": [
+                651.7246438869648,
+                506.3711181941675,
+                918.5172464015461,
+                138.31174662284442
+              ],
+              "candidate_season_mean_mm": [
+                696.1835727951024,
+                494.3079427109716,
+                948.4925698782756,
+                122.05701414485304
+              ]
+            }
+          },
+          "mean_runoff_mm_by_season": [
+            93.92990883831887,
+            209.25021276506993,
+            177.61645435757487,
+            43.63664742234856
+          ]
+        },
+        "QAT": {
+          "cells": 125,
+          "baseline_annual_mm": 333.7790551266298,
+          "annual_mm": 309.2598018553249,
+          "delta_mm": -24.519253271304866,
+          "relative_delta_pct": -7.345953227053981,
+          "season_mean_mm": [
+            54.29429427939138,
+            138.12821060223843,
+            86.20986972703072,
+            30.62742724666448
+          ],
+          "p05_p50_p95_annual_mm": [
+            262.2723881219551,
+            308.24444617864697,
+            359.1141963747756
+          ],
+          "terrain_groups": {
+            "below300m": {
+              "cells": 125,
+              "baseline_annual_mm": 333.7790551266298,
+              "candidate_annual_mm": 309.2598018553249,
+              "baseline_season_mean_mm": [
+                58.01098648693421,
+                146.73262623731728,
+                94.86193360522017,
+                34.17350879715792
+              ],
+              "candidate_season_mean_mm": [
+                54.29429427939138,
+                138.12821060223843,
+                86.20986972703072,
+                30.62742724666448
+              ]
+            }
+          },
+          "mean_runoff_mm_by_season": [
+            0.2317049279950128,
+            1.093399655108398,
+            0.8065607630929024,
+            0.12250970898665778
+          ]
+        },
+        "KWT": {
+          "cells": 137,
+          "baseline_annual_mm": 156.07822895989707,
+          "annual_mm": 144.1163781441755,
+          "delta_mm": -11.961850815721556,
+          "relative_delta_pct": -7.66400983368094,
+          "season_mean_mm": [
+            11.512937843758255,
+            56.77042095194915,
+            11.602325224237797,
+            64.23069412423027
+          ],
+          "p05_p50_p95_annual_mm": [
+            134.2326468538636,
+            142.09777190865807,
+            160.0570198928189
+          ],
+          "terrain_groups": {
+            "below300m": {
+              "cells": 137,
+              "baseline_annual_mm": 156.07822895989707,
+              "candidate_annual_mm": 144.1163781441755,
+              "baseline_season_mean_mm": [
+                13.103207676955835,
+                62.284708787666396,
+                12.556208726729247,
+                68.13410376854554
+              ],
+              "candidate_season_mean_mm": [
+                11.512937843758255,
+                56.77042095194915,
+                11.602325224237797,
+                64.23069412423027
+              ]
+            }
+          },
+          "mean_runoff_mm_by_season": [
+            0.0873501003935423,
+            0.22708168380779647,
+            0.04640930089695115,
+            1.0293158026740175
+          ]
+        },
+        "OMN": {
+          "cells": 2954,
+          "baseline_annual_mm": 1464.9480566489399,
+          "annual_mm": 1448.9348152975833,
+          "delta_mm": -16.013241351356506,
+          "relative_delta_pct": -1.0930927740869345,
+          "season_mean_mm": [
+            163.00190447072393,
+            726.4382771884524,
+            450.1603890148663,
+            109.33424462353918
+          ],
+          "p05_p50_p95_annual_mm": [
+            840.8733027669568,
+            1386.0977186774305,
+            2468.1274202617697
+          ],
+          "terrain_groups": {
+            "below300m": {
+              "cells": 2637,
+              "baseline_annual_mm": 1367.332438938611,
+              "candidate_annual_mm": 1353.8729627643647,
+              "baseline_season_mean_mm": [
+                139.50429400058593,
+                697.3349187996522,
+                416.8566235964545,
+                113.63660254191788
+              ],
+              "candidate_season_mean_mm": [
+                133.08452822280023,
+                696.7540594415241,
+                417.2484354179035,
+                106.78593968214129
+              ]
+            },
+            "atleast300m": {
+              "cells": 317,
+              "baseline_annual_mm": 2276.97450428975,
+              "candidate_annual_mm": 2239.7174813231286,
+              "baseline_season_mean_mm": [
+                411.2377189841162,
+                977.7195876289136,
+                743.0769211785577,
+                144.94027649816084
+              ],
+              "candidate_season_mean_mm": [
+                411.8729491577042,
+                973.3697667741534,
+                723.942160734709,
+                130.5326046565619
+              ]
+            }
+          },
+          "mean_runoff_mm_by_season": [
+            34.81018665855309,
+            399.9140450783982,
+            237.6549134764423,
+            38.476577973547634
+          ]
+        },
+        "PSX": {
+          "cells": 47,
+          "baseline_annual_mm": 429.62739284843144,
+          "annual_mm": 407.8431751092313,
+          "delta_mm": -21.784217739200272,
+          "relative_delta_pct": -5.070490872281363,
+          "season_mean_mm": [
+            91.5920586962437,
+            143.5368145334337,
+            100.48921781393608,
+            72.22508406561782
+          ],
+          "p05_p50_p95_annual_mm": [
+            366.3503437075685,
+            414.9082109158843,
+            428.8317222027883
+          ],
+          "terrain_groups": {
+            "below300m": {
+              "cells": 47,
+              "baseline_annual_mm": 429.62739284843144,
+              "candidate_annual_mm": 407.8431751092313,
+              "baseline_season_mean_mm": [
+                97.01084652923129,
+                149.3085386202757,
+                105.43683904078867,
+                77.87116865813593
+              ],
+              "candidate_season_mean_mm": [
+                91.5920586962437,
+                143.5368145334337,
+                100.48921781393608,
+                72.22508406561782
+              ]
+            }
+          },
+          "mean_runoff_mm_by_season": [
+            2.0841443651494007,
+            1.6862470073602591,
+            0.7325345078232266,
+            2.490904239378668
+          ]
+        }
+      },
+      "full_local_npz": "../diffusion-zero/climate-candidate.npz"
+    },
+    "monsoon-zero": {
+      "controls": {
+        "diffusion": 0.035,
+        "monsoon_scale": 0.0,
+        "oro_scale": 1.0,
+        "ocean_evap_scale": 1.0
+      },
+      "output_sha256": "998696886a02c80a4eee9928831a960eab0a1423cec17be0640ccbead398539b",
+      "old17_pass": 17,
+      "new17_pass": 14,
+      "old5_contrasts_pass": 5,
+      "new5_contrasts_pass": 4,
+      "failed_regions": [
+        {
+          "id": "C1-S",
+          "values": {
+            "p": 18.047808229503435,
+            "p_min": 0.04349810345146538,
+            "warm": 30.216788865599565,
+            "cold": 14.7624563860697,
+            "summer_winter_ratio": 119.1995564553168
+          },
+          "failed": [
+            "p"
+          ],
+          "criteria": {
+            "p": [
+              700,
+              2400
+            ],
+            "warm": [
+              20,
+              40
+            ],
+            "summer_winter_ratio": [
+              2,
+              1000
+            ]
+          }
+        },
+        {
+          "id": "C1-I",
+          "values": {
+            "p": 598.6602826534821,
+            "p_min": 59.203898416957664,
+            "warm": 24.680328352995478,
+            "cold": 6.445259180293772,
+            "summer_winter_ratio": 4.496422375051199
+          },
+          "failed": [
+            "p"
+          ],
+          "criteria": {
+            "p": [
+              600,
+              2400
+            ],
+            "warm": [
+              15,
+              32
+            ],
+            "cold": [
+              -10,
+              15
+            ]
+          }
+        },
+        {
+          "id": "C3-S",
+          "values": {
+            "p": 297.6909949138733,
+            "p_min": 33.277959646330274,
+            "warm": 25.341608399337744,
+            "cold": 8.210973559100081,
+            "summer_winter_ratio": 0.7064900638719952
+          },
+          "failed": [
+            "p"
+          ],
+          "criteria": {
+            "p": [
+              300,
+              1200
+            ],
+            "warm": [
+              18,
+              38
+            ]
+          }
+        }
+      ],
+      "failed_contrasts": [
+        {
+          "name": "G01 wetter",
+          "threshold": 2.0,
+          "actual": 0.44597077619520814,
+          "passed": false
+        }
+      ],
+      "atmospheric_mass_residual": 7.450580596923828e-09,
+      "land_mass_residual": 7.450580596923828e-09,
+      "global_precip_total_km3_per_model_year": 23117.00418566764,
+      "global_land_precip_mm_per_model_year": 958.5093267582442,
+      "global_land_runoff_km3_per_model_year": 4212.694750595634,
+      "country": {
+        "ARE": {
+          "cells": 780,
+          "baseline_annual_mm": 1268.2436382410585,
+          "annual_mm": 704.5431610041298,
+          "delta_mm": -563.7004772369287,
+          "relative_delta_pct": -44.44733332301444,
+          "season_mean_mm": [
+            207.80902975360945,
+            176.35492552892694,
+            226.62729020117752,
+            93.75191552041576
+          ],
+          "p05_p50_p95_annual_mm": [
+            298.2838903425196,
+            457.02484053553013,
+            3355.4322142614014
+          ],
+          "terrain_groups": {
+            "below300m": {
+              "cells": 700,
+              "baseline_annual_mm": 1160.0515105994052,
+              "candidate_annual_mm": 537.906557689943,
+              "baseline_season_mean_mm": [
+                212.85230426864396,
+                465.93324600386734,
+                316.15595331385805,
+                165.1100070130367
+              ],
+              "candidate_season_mean_mm": [
+                154.87495044965465,
+                150.17758006996817,
+                172.11212209878474,
+                60.74190507153675
+              ]
+            },
+            "atleast300m": {
+              "cells": 80,
+              "baseline_annual_mm": 2214.9247551055237,
+              "candidate_annual_mm": 2162.613440003263,
+              "baseline_season_mean_mm": [
+                651.7246438869648,
+                506.3711181941675,
+                918.5172464015461,
+                138.31174662284442
+              ],
+              "candidate_season_mean_mm": [
+                670.9822236632273,
+                405.40669829482766,
+                703.6350110971055,
+                382.5895069481036
+              ]
+            }
+          },
+          "mean_runoff_mm_by_season": [
+            70.873185685058,
+            32.7133005029591,
+            71.9326205026275,
+            43.34066304354189
+          ]
+        },
+        "QAT": {
+          "cells": 125,
+          "baseline_annual_mm": 333.7790551266298,
+          "annual_mm": 318.54198191622413,
+          "delta_mm": -15.23707321040568,
+          "relative_delta_pct": -4.565017779388536,
+          "season_mean_mm": [
+            57.59638669202562,
+            163.58096229833527,
+            82.1104017583448,
+            15.254231167518562
+          ],
+          "p05_p50_p95_annual_mm": [
+            257.3364849884243,
+            304.4293119281252,
+            395.6907147994964
+          ],
+          "terrain_groups": {
+            "below300m": {
+              "cells": 125,
+              "baseline_annual_mm": 333.7790551266298,
+              "candidate_annual_mm": 318.54198191622413,
+              "baseline_season_mean_mm": [
+                58.01098648693421,
+                146.73262623731728,
+                94.86193360522017,
+                34.17350879715792
+              ],
+              "candidate_season_mean_mm": [
+                57.59638669202562,
+                163.58096229833527,
+                82.1104017583448,
+                15.254231167518562
+              ]
+            }
+          },
+          "mean_runoff_mm_by_season": [
+            0.2329183685035582,
+            2.87433280175715,
+            1.3679616532548473,
+            0.06101692467007428
+          ]
+        },
+        "KWT": {
+          "cells": 137,
+          "baseline_annual_mm": 156.07822895989707,
+          "annual_mm": 150.1131510299651,
+          "delta_mm": -5.965077929931978,
+          "relative_delta_pct": -3.821851368818796,
+          "season_mean_mm": [
+            10.146372068742672,
+            91.52856069586063,
+            12.290952383240322,
+            36.14726588212144
+          ],
+          "p05_p50_p95_annual_mm": [
+            134.45381434963943,
+            148.19368245476295,
+            180.61072949737442
+          ],
+          "terrain_groups": {
+            "below300m": {
+              "cells": 137,
+              "baseline_annual_mm": 156.07822895989707,
+              "candidate_annual_mm": 150.1131510299651,
+              "baseline_season_mean_mm": [
+                13.103207676955835,
+                62.284708787666396,
+                12.556208726729247,
+                68.13410376854554
+              ],
+              "candidate_season_mean_mm": [
+                10.146372068742672,
+                91.52856069586063,
+                12.290952383240322,
+                36.14726588212144
+              ]
+            }
+          },
+          "mean_runoff_mm_by_season": [
+            0.04058548827497069,
+            0.3661142427834431,
+            0.049177095333889725,
+            0.19633797605500986
+          ]
+        },
+        "OMN": {
+          "cells": 2954,
+          "baseline_annual_mm": 1464.9480566489399,
+          "annual_mm": 494.6928570505891,
+          "delta_mm": -970.2551995983506,
+          "relative_delta_pct": -66.2313721769633,
+          "season_mean_mm": [
+            137.64634221272053,
+            169.25299840340156,
+            156.467531396509,
+            31.32598503795615
+          ],
+          "p05_p50_p95_annual_mm": [
+            206.36526611390767,
+            361.35399521150777,
+            1607.9670751805913
+          ],
+          "terrain_groups": {
+            "below300m": {
+              "cells": 2637,
+              "baseline_annual_mm": 1367.332438938611,
+              "candidate_annual_mm": 392.71769067251194,
+              "baseline_season_mean_mm": [
+                139.50429400058593,
+                697.3349187996522,
+                416.8566235964545,
+                113.63660254191788
+              ],
+              "candidate_season_mean_mm": [
+                98.43598632278521,
+                151.59083687746656,
+                117.21156337798918,
+                25.479304094269985
+              ]
+            },
+            "atleast300m": {
+              "cells": 317,
+              "baseline_annual_mm": 2276.97450428975,
+              "candidate_annual_mm": 1342.9846984985056,
+              "baseline_season_mean_mm": [
+                411.2377189841162,
+                977.7195876289136,
+                743.0769211785577,
+                144.94027649816084
+              ],
+              "candidate_season_mean_mm": [
+                463.8220787482542,
+                316.1776669961159,
+                483.0226975316362,
+                79.96225522250076
+              ]
+            }
+          },
+          "mean_runoff_mm_by_season": [
+            32.48641892795891,
+            19.768411858424045,
+            40.74508945279344,
+            5.4825081594905605
+          ]
+        },
+        "PSX": {
+          "cells": 47,
+          "baseline_annual_mm": 429.62739284843144,
+          "annual_mm": 376.373567776163,
+          "delta_mm": -53.25382507226874,
+          "relative_delta_pct": -12.395351404200595,
+          "season_mean_mm": [
+            97.18490671973858,
+            104.8979105334498,
+            94.63876559639753,
+            79.65198492657714
+          ],
+          "p05_p50_p95_annual_mm": [
+            349.12899360628455,
+            354.45723511615853,
+            419.6156689163041
+          ],
+          "terrain_groups": {
+            "below300m": {
+              "cells": 47,
+              "baseline_annual_mm": 429.62739284843144,
+              "candidate_annual_mm": 376.373567776163,
+              "baseline_season_mean_mm": [
+                97.01084652923129,
+                149.3085386202757,
+                105.43683904078867,
+                77.87116865813593
+              ],
+              "candidate_season_mean_mm": [
+                97.18490671973858,
+                104.8979105334498,
+                94.63876559639753,
+                79.65198492657714
+              ]
+            }
+          },
+          "mean_runoff_mm_by_season": [
+            2.8993592325573148,
+            0.6410211717402096,
+            0.3785550623855903,
+            3.6521711729729853
+          ]
+        }
+      },
+      "full_local_npz": "../monsoon-zero/climate-candidate.npz"
+    },
+    "both-zero": {
+      "controls": {
+        "diffusion": 0.0,
+        "monsoon_scale": 0.0,
+        "oro_scale": 1.0,
+        "ocean_evap_scale": 1.0
+      },
+      "output_sha256": "3a4d9df6995c9cf2c45f2003e2f35dba4614bca07400af067bacfdb0fb100a70",
+      "old17_pass": 17,
+      "new17_pass": 14,
+      "old5_contrasts_pass": 5,
+      "new5_contrasts_pass": 4,
+      "failed_regions": [
+        {
+          "id": "C1-S",
+          "values": {
+            "p": 14.110253510645135,
+            "p_min": 0.031715205408665355,
+            "warm": 30.216788865599565,
+            "cold": 14.7624563860697,
+            "summer_winter_ratio": 116.48800404863341
+          },
+          "failed": [
+            "p"
+          ],
+          "criteria": {
+            "p": [
+              700,
+              2400
+            ],
+            "warm": [
+              20,
+              40
+            ],
+            "summer_winter_ratio": [
+              2,
+              1000
+            ]
+          }
+        },
+        {
+          "id": "C1-I",
+          "values": {
+            "p": 585.7935607586498,
+            "p_min": 57.9297586633202,
+            "warm": 24.680328352995478,
+            "cold": 6.445259180293772,
+            "summer_winter_ratio": 4.478914569976186
+          },
+          "failed": [
+            "p"
+          ],
+          "criteria": {
+            "p": [
+              600,
+              2400
+            ],
+            "warm": [
+              15,
+              32
+            ],
+            "cold": [
+              -10,
+              15
+            ]
+          }
+        },
+        {
+          "id": "C3-S",
+          "values": {
+            "p": 289.64193673349075,
+            "p_min": 32.326486555932334,
+            "warm": 25.341608399337744,
+            "cold": 8.210973559100081,
+            "summer_winter_ratio": 0.7142164306997945
+          },
+          "failed": [
+            "p"
+          ],
+          "criteria": {
+            "p": [
+              300,
+              1200
+            ],
+            "warm": [
+              18,
+              38
+            ]
+          }
+        }
+      ],
+      "failed_contrasts": [
+        {
+          "name": "G01 wetter",
+          "threshold": 2.0,
+          "actual": 0.3579449147043912,
+          "passed": false
+        }
+      ],
+      "atmospheric_mass_residual": 1.1175870895385742e-08,
+      "land_mass_residual": 9.313225746154785e-09,
+      "global_precip_total_km3_per_model_year": 23095.861182580204,
+      "global_land_precip_mm_per_model_year": 957.0057568011572,
+      "global_land_runoff_km3_per_model_year": 4223.829361089845,
+      "country": {
+        "ARE": {
+          "cells": 780,
+          "baseline_annual_mm": 1268.2436382410585,
+          "annual_mm": 724.950880824364,
+          "delta_mm": -543.2927574166945,
+          "relative_delta_pct": -42.83820088151149,
+          "season_mean_mm": [
+            216.7765682238536,
+            176.82037016159316,
+            235.8373712230816,
+            95.51657121583875
+          ],
+          "p05_p50_p95_annual_mm": [
+            294.6987047769677,
+            491.9977873099696,
+            3410.39234672757
+          ],
+          "terrain_groups": {
+            "below300m": {
+              "cells": 700,
+              "baseline_annual_mm": 1160.0515105994052,
+              "candidate_annual_mm": 556.0378121147352,
+              "baseline_season_mean_mm": [
+                212.85230426864396,
+                465.93324600386734,
+                316.15595331385805,
+                165.1100070130367
+              ],
+              "candidate_season_mean_mm": [
+                161.8427777984037,
+                152.5329339586795,
+                180.71677636063413,
+                60.94532399701811
+              ]
+            },
+            "atleast300m": {
+              "cells": 80,
+              "baseline_annual_mm": 2214.9247551055237,
+              "candidate_annual_mm": 2202.9402320336167,
+              "baseline_season_mean_mm": [
+                651.7246438869648,
+                506.3711181941675,
+                918.5172464015461,
+                138.31174662284442
+              ],
+              "candidate_season_mean_mm": [
+                697.4472344465408,
+                389.3354369370838,
+                718.1425762694896,
+                398.0149843805015
+              ]
+            }
+          },
+          "mean_runoff_mm_by_season": [
+            75.28870158259811,
+            31.843277243141934,
+            74.63235670421903,
+            45.53866006959848
+          ]
+        },
+        "QAT": {
+          "cells": 125,
+          "baseline_annual_mm": 333.7790551266298,
+          "annual_mm": 312.9725496926588,
+          "delta_mm": -20.806505433971,
+          "relative_delta_pct": -6.233616254344487,
+          "season_mean_mm": [
+            54.40561728021671,
+            163.90914520200275,
+            79.4512866416653,
+            15.206500568774421
+          ],
+          "p05_p50_p95_annual_mm": [
+            255.10357487700264,
+            299.4898479058791,
+            386.879113808138
+          ],
+          "terrain_groups": {
+            "below300m": {
+              "cells": 125,
+              "baseline_annual_mm": 333.7790551266298,
+              "candidate_annual_mm": 312.9725496926588,
+              "baseline_season_mean_mm": [
+                58.01098648693421,
+                146.73262623731728,
+                94.86193360522017,
+                34.17350879715792
+              ],
+              "candidate_season_mean_mm": [
+                54.40561728021671,
+                163.90914520200275,
+                79.4512866416653,
+                15.206500568774421
+              ]
+            }
+          },
+          "mean_runoff_mm_by_season": [
+            0.22146272050287996,
+            2.927939354765589,
+            1.3392938965102414,
+            0.06082600227509768
+          ]
+        },
+        "KWT": {
+          "cells": 137,
+          "baseline_annual_mm": 156.07822895989707,
+          "annual_mm": 148.31672391759827,
+          "delta_mm": -7.761505042298812,
+          "relative_delta_pct": -4.972830031466502,
+          "season_mean_mm": [
+            8.678059496026465,
+            93.79759661525405,
+            11.29999797213755,
+            34.541069834180135
+          ],
+          "p05_p50_p95_annual_mm": [
+            128.8074469881225,
+            144.28187221872048,
+            180.0414012873639
+          ],
+          "terrain_groups": {
+            "below300m": {
+              "cells": 137,
+              "baseline_annual_mm": 156.07822895989707,
+              "candidate_annual_mm": 148.31672391759827,
+              "baseline_season_mean_mm": [
+                13.103207676955835,
+                62.284708787666396,
+                12.556208726729247,
+                68.13410376854554
+              ],
+              "candidate_season_mean_mm": [
+                8.678059496026465,
+                93.79759661525405,
+                11.29999797213755,
+                34.541069834180135
+              ]
+            }
+          },
+          "mean_runoff_mm_by_season": [
+            0.03471223798410584,
+            0.3769366258339945,
+            0.045234082551633,
+            0.20558947157551227
+          ]
+        },
+        "OMN": {
+          "cells": 2954,
+          "baseline_annual_mm": 1464.9480566489399,
+          "annual_mm": 484.0737128633257,
+          "delta_mm": -980.8743437856142,
+          "relative_delta_pct": -66.95625413704829,
+          "season_mean_mm": [
+            134.73443073854935,
+            166.58593699608528,
+            151.97495636311024,
+            30.778388765581894
+          ],
+          "p05_p50_p95_annual_mm": [
+            197.2152325988139,
+            352.0354539479043,
+            1583.4697236729535
+          ],
+          "terrain_groups": {
+            "below300m": {
+              "cells": 2637,
+              "baseline_annual_mm": 1367.332438938611,
+              "candidate_annual_mm": 382.9583450942774,
+              "baseline_season_mean_mm": [
+                139.50429400058593,
+                697.3349187996522,
+                416.8566235964545,
+                113.63660254191788
+              ],
+              "candidate_season_mean_mm": [
+                95.6472711803842,
+                149.7176073712823,
+                113.25813581447784,
+                24.33533072813285
+              ]
+            },
+            "atleast300m": {
+              "cells": 317,
+              "baseline_annual_mm": 2276.97450428975,
+              "candidate_annual_mm": 1325.2132232954405,
+              "baseline_season_mean_mm": [
+                411.2377189841162,
+                977.7195876289136,
+                743.0769211785577,
+                144.94027649816084
+              ],
+              "candidate_season_mean_mm": [
+                459.88534479179947,
+                306.90702602007565,
+                474.04516389226205,
+                84.37568859130236
+              ]
+            }
+          },
+          "mean_runoff_mm_by_season": [
+            32.2491158346257,
+            18.75276531307332,
+            39.619933048515435,
+            5.923258006128561
+          ]
+        },
+        "PSX": {
+          "cells": 47,
+          "baseline_annual_mm": 429.62739284843144,
+          "annual_mm": 364.5017945269491,
+          "delta_mm": -65.12559832148258,
+          "relative_delta_pct": -15.158623357253676,
+          "season_mean_mm": [
+            92.03099607275486,
+            102.92875768036279,
+            93.86793585438161,
+            75.67410491944983
+          ],
+          "p05_p50_p95_annual_mm": [
+            339.3189549988144,
+            348.4559387463533,
+            400.69112099626994
+          ],
+          "terrain_groups": {
+            "below300m": {
+              "cells": 47,
+              "baseline_annual_mm": 429.62739284843144,
+              "candidate_annual_mm": 364.5017945269491,
+              "baseline_season_mean_mm": [
+                97.01084652923129,
+                149.3085386202757,
+                105.43683904078867,
+                77.87116865813593
+              ],
+              "candidate_season_mean_mm": [
+                92.03099607275486,
+                102.92875768036279,
+                93.86793585438161,
+                75.67410491944983
+              ]
+            }
+          },
+          "mean_runoff_mm_by_season": [
+            2.145187695003495,
+            0.6410873439212179,
+            0.37547174341752654,
+            3.1304950611013345
+          ]
+        }
+      },
+      "full_local_npz": "../both-zero/climate-candidate.npz"
+    }
+  },
+  "factorial_interaction": {
+    "ARE": {
+      "diffusion_zero_minus_baseline_mm_season": [
+        12.818146784289922,
+        0.20903806663596924,
+        8.226432302844557,
+        1.3058586744931802
+      ],
+      "monsoon_zero_minus_baseline_mm_season": [
+        -50.0558221681965,
+        -293.7257945457394,
+        -151.30930855756918,
+        -68.60955196542176
+      ],
+      "interaction_mm_season": [
+        -3.8506083140458145,
+        0.2564065660301935,
+        0.9836487190595449,
+        0.4587970209298078
+      ],
+      "diffusion_zero_minus_baseline_mm_year": 22.55947582826363,
+      "monsoon_zero_minus_baseline_mm_year": -563.7004772369269,
+      "interaction_mm_year": -2.1517560080262683,
+      "both_zero_minus_baseline_mm_year": -543.2927574166894
+    },
+    "QAT": {
+      "diffusion_zero_minus_baseline_mm_season": [
+        -3.7166922075428275,
+        -8.604415635078851,
+        -8.652063878189452,
+        -3.54608155049344
+      ],
+      "monsoon_zero_minus_baseline_mm_season": [
+        -0.41459979490858956,
+        16.84833606101799,
+        -12.751531846875366,
+        -18.91927762963936
+      ],
+      "interaction_mm_season": [
+        0.5259227957339192,
+        8.932598538746333,
+        5.99294876150995,
+        3.498350951749302
+      ],
+      "diffusion_zero_minus_baseline_mm_year": -24.51925327130457,
+      "monsoon_zero_minus_baseline_mm_year": -15.237073210405327,
+      "interaction_mm_year": 18.949821047739505,
+      "both_zero_minus_baseline_mm_year": -20.806505433970393
+    },
+    "KWT": {
+      "diffusion_zero_minus_baseline_mm_season": [
+        -1.5902698331975795,
+        -5.514287835717248,
+        -0.9538835024914505,
+        -3.903409644315275
+      ],
+      "monsoon_zero_minus_baseline_mm_season": [
+        -2.9568356082131633,
+        29.243851908194237,
+        -0.26525634348892524,
+        -31.986837886424105
+      ],
+      "interaction_mm_season": [
+        0.12195726048137345,
+        7.783323755110665,
+        -0.03707090861132123,
+        2.297213596373979
+      ],
+      "diffusion_zero_minus_baseline_mm_year": -11.961850815721553,
+      "monsoon_zero_minus_baseline_mm_year": -5.9650779299319545,
+      "interaction_mm_year": 10.165423703354696,
+      "both_zero_minus_baseline_mm_year": -7.761505042298822
+    },
+    "OMN": {
+      "diffusion_zero_minus_baseline_mm_season": [
+        -5.66267921157413,
+        -0.9853146033706253,
+        -1.703626028282713,
+        -7.661621508130182
+      ],
+      "monsoon_zero_minus_baseline_mm_season": [
+        -31.018241469577532,
+        -558.1705933884215,
+        -295.39648364664004,
+        -85.6698810937132
+      ],
+      "interaction_mm_season": [
+        2.7507677374029527,
+        -1.6817468039456571,
+        -2.7889490051160237,
+        7.114025235755932
+      ],
+      "diffusion_zero_minus_baseline_mm_year": -16.01324135135765,
+      "monsoon_zero_minus_baseline_mm_year": -970.2551995983523,
+      "interaction_mm_year": 5.394097164097204,
+      "both_zero_minus_baseline_mm_year": -980.8743437856127
+    },
+    "PSX": {
+      "diffusion_zero_minus_baseline_mm_season": [
+        -5.41878783298759,
+        -5.771724086841999,
+        -4.94762122685259,
+        -5.646084592518108
+      ],
+      "monsoon_zero_minus_baseline_mm_season": [
+        0.1740601905072907,
+        -44.410628086825895,
+        -10.798073444391136,
+        1.7808162684412139
+      ],
+      "interaction_mm_season": [
+        0.2648771860038721,
+        3.8025712337550033,
+        4.17679148483667,
+        1.6682045853907965
+      ],
+      "diffusion_zero_minus_baseline_mm_year": -21.784217739200287,
+      "monsoon_zero_minus_baseline_mm_year": -53.253825072268526,
+      "interaction_mm_year": 9.912444489986342,
+      "both_zero_minus_baseline_mm_year": -65.12559832148249
+    }
+  },
+  "compact_npz_sha256": "2eca5b827476780616fabab11036d997e33a9d8686339140303a69e2a2b78fb8",
+  "compact_npz_bytes": 2783741
+}
