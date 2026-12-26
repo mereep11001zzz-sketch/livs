@@ -1,0 +1,55 @@
+{
+  "status": "actual source JSON only; Earth ref climatology not LIVS model-year equivalence; no target threshold assigned",
+  "site_count": 3,
+  "retrieved_count": 3,
+  "quality_land_anchors_count": 0,
+  "non_land_anchors": [],
+  "near_coast_anchors": [],
+  "days_in_mean_month": {
+    "JAN": 31.0,
+    "FEB": 28.25,
+    "MAR": 31.0,
+    "APR": 30.0,
+    "MAY": 31.0,
+    "JUN": 30.0,
+    "JUL": 31.0,
+    "AUG": 31.0,
+    "SEP": 30.0,
+    "OCT": 31.0,
+    "NOV": 30.0,
+    "DEC": 31.0
+  },
+  "seasonal_frame": "Northern hemisphere MAM,JJA,SON,DJF; southern sites retain months, local spring/autumn swapped. Precip totals on Earth calendar only. No direct game time conversion.",
+  "source_land_raster_decoded_SHA256": "1232ac08bae2e2ae79ef0806576f49f6516068850b96f902562101d751d77792",
+  "source_land_geojson_sha256": "9e0729ee253ca7d7a5c4ae9395fb1902264c5377c52e224d13dd85010e2835d9",
+  "checks": [
+    {
+      "id": "C5-S-PAIR-02",
+      "season_precip_sum_exact": true,
+      "RH_pct_bounded": true,
+      "precip_nonnegative": true,
+      "wind_nonnegative": true,
+      "wind_direction_degree_range": true,
+      "response_coordinates_match": true
+    },
+    {
+      "id": "C7-C-ALT-02",
+      "season_precip_sum_exact": true,
+      "RH_pct_bounded": true,
+      "precip_nonnegative": true,
+      "wind_nonnegative": true,
+      "wind_direction_degree_range": true,
+      "response_coordinates_match": true
+    },
+    {
+      "id": "OMN-MUSCAT-PAIR-02",
+      "season_precip_sum_exact": true,
+      "RH_pct_bounded": true,
+      "precip_nonnegative": true,
+      "wind_nonnegative": true,
+      "wind_direction_degree_range": true,
+      "response_coordinates_match": true
+    }
+  ],
+  "checks_all_pass": true
+}

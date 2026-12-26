@@ -1,0 +1,1129 @@
+[
+  {
+    "id": "IGRA-MUM00041256",
+    "kind": "IGRA_station_surface_reference",
+    "station_id": "MUM00041256",
+    "label": "Muscat",
+    "earth_lon_lat": [
+      58.2615,
+      23.6087
+    ],
+    "livs_lon_lat": null,
+    "station_elevation_m": 2.0,
+    "source": "NOAA NCEI IGRA2 station list; coordinates latest, not necessarily constant throughout 2001–2020",
+    "coastline_QA": {
+      "R03_source_land_at_nearest_grid_point": true,
+      "opposite_raster_sample_distance_km": 23.666286980649804,
+      "shoreline_caution": true,
+      "nearest_source_raster_row_col": [
+        450,
+        1986
+      ]
+    },
+    "status": "received",
+    "request_url": "https://power.larc.nasa.gov/api/temporal/climatology/point?parameters=T2M%2CRH2M%2CPRECTOTCORR%2CWS10M%2CWD10M&community=AG&longitude=58.261500&latitude=23.608700&format=JSON&start=2001&end=2020",
+    "quality_flags": [
+      "coastal_or_waterbody proximity in coarse 1:110m raster; actual NASA resolution may mix land and sea",
+      "named local motif point only; not country mean and not mapped W110 anchor"
+    ],
+    "seasonal": {
+      "MAM": {
+        "T2M": 28.889021739130435,
+        "RH2M": 37.43010869565217,
+        "precip_total_mm": 38.970000000000006,
+        "precip_daily_mean_mm_day": 0.4235869565217392,
+        "WS10M": 3.094239130434783,
+        "WD10M_circular_degree_day_weighted": 298.56934923130734,
+        "WD10M_month_direction_coherence": 0.9996072706495346,
+        "WD10M_aggregation_limit": "circular average of monthly direction averages; not daily vector mean",
+        "wind_toward_east_proxy_m_s": 2.7170804766443695,
+        "wind_toward_north_proxy_m_s": -1.477967676645735,
+        "wind_proxy_limit": "meteorological FROM clockwise north converted to toward components; speed*direction from separate monthly means, not mean instantaneous vector"
+      },
+      "JJA": {
+        "T2M": 34.44934782608696,
+        "RH2M": 37.95086956521739,
+        "precip_total_mm": 30.59,
+        "precip_daily_mean_mm_day": 0.3325,
+        "WS10M": 3.014891304347826,
+        "WD10M_circular_degree_day_weighted": 20.85741553562876,
+        "WD10M_month_direction_coherence": 0.880135168893837,
+        "WD10M_aggregation_limit": "circular average of monthly direction averages; not daily vector mean",
+        "wind_toward_east_proxy_m_s": -0.8880468599090707,
+        "wind_toward_north_proxy_m_s": -2.492748215619598,
+        "wind_proxy_limit": "meteorological FROM clockwise north converted to toward components; speed*direction from separate monthly means, not mean instantaneous vector"
+      },
+      "SON": {
+        "T2M": 28.365604395604397,
+        "RH2M": 43.841868131868125,
+        "precip_total_mm": 19.39,
+        "precip_daily_mean_mm_day": 0.21307692307692308,
+        "WS10M": 2.780549450549451,
+        "WD10M_circular_degree_day_weighted": 25.079625219133543,
+        "WD10M_month_direction_coherence": 0.9988297967215296,
+        "WD10M_aggregation_limit": "circular average of monthly direction averages; not daily vector mean",
+        "wind_toward_east_proxy_m_s": -1.1790592975417924,
+        "wind_toward_north_proxy_m_s": -2.5145117218357202,
+        "wind_proxy_limit": "meteorological FROM clockwise north converted to toward components; speed*direction from separate monthly means, not mean instantaneous vector"
+      },
+      "DJF": {
+        "T2M": 20.26706371191136,
+        "RH2M": 57.08506925207756,
+        "precip_total_mm": 41.15,
+        "precip_daily_mean_mm_day": 0.4559556786703601,
+        "WS10M": 2.8801662049861494,
+        "WD10M_circular_degree_day_weighted": 345.2030236854761,
+        "WD10M_month_direction_coherence": 0.9679561958801239,
+        "WD10M_aggregation_limit": "circular average of monthly direction averages; not daily vector mean",
+        "wind_toward_east_proxy_m_s": 0.7509215879621176,
+        "wind_toward_north_proxy_m_s": -2.683787044543783,
+        "wind_proxy_limit": "meteorological FROM clockwise north converted to toward components; speed*direction from separate monthly means, not mean instantaneous vector"
+      }
+    },
+    "annual": {
+      "T2M": 28.02875427789186,
+      "RH2M": 44.0152977412731,
+      "precip_total_mm": 130.10000000000002,
+      "precip_daily_mean_mm_day": 0.35619438740588644,
+      "WS10M": 2.9432032854209447,
+      "WD10M_circular_degree_day_weighted": 352.8915651704594,
+      "WD10M_month_direction_coherence": 0.7902780656917731,
+      "WD10M_aggregation_limit": "circular average of monthly direction averages; not daily vector mean",
+      "wind_toward_east_proxy_m_s": 0.3524910882325134,
+      "wind_toward_north_proxy_m_s": -2.2897692253129027,
+      "wind_proxy_limit": "meteorological FROM clockwise north converted to toward components; speed*direction from separate monthly means, not mean instantaneous vector"
+    },
+    "source_metadata": {
+      "title": "NASA/POWER Source Native Resolution Climatology Climatologies",
+      "api": {
+        "version": "v2.10.2",
+        "name": "POWER Climatology API"
+      },
+      "sources": [
+        "MERRA2",
+        "POWER"
+      ],
+      "fill_value": -999.0,
+      "time_standard": "LST",
+      "range": "20-year Meteorological and Solar Monthly & Annual Climatologies (January 2001 - December 2020)"
+    },
+    "parameter_metadata": {
+      "PRECTOTCORR": {
+        "units": "mm/day",
+        "longname": "Precipitation Corrected"
+      },
+      "RH2M": {
+        "units": "%",
+        "longname": "Relative Humidity at 2 Meters"
+      },
+      "T2M": {
+        "units": "C",
+        "longname": "Temperature at 2 Meters"
+      },
+      "WD10M": {
+        "units": "Degrees",
+        "longname": "Wind Direction at 10 Meters"
+      },
+      "WS10M": {
+        "units": "m/s",
+        "longname": "Wind Speed at 10 Meters"
+      }
+    },
+    "source_elevation_m_reported": 370.52,
+    "api_annual_values": {
+      "T2M": 28.03,
+      "RH2M": 44.02,
+      "PRECTOTCORR": 0.36,
+      "WS10M": 2.94,
+      "WD10M": 350.47
+    },
+    "raw_path": "raw/IGRA-MUM00041256.json",
+    "raw_sha256": "0cf918677c4ff3314caf2a8bfbdb67442699332dd73c0103ee55876d92f0d6b0"
+  },
+  {
+    "id": "IGRA-MUM00041316",
+    "kind": "IGRA_station_surface_reference",
+    "station_id": "MUM00041316",
+    "label": "Salalah",
+    "earth_lon_lat": [
+      54.0737,
+      17.0346
+    ],
+    "livs_lon_lat": null,
+    "station_elevation_m": 20.0,
+    "source": "NOAA NCEI IGRA2 station list; coordinates latest, not necessarily constant throughout 2001–2020",
+    "coastline_QA": {
+      "R03_source_land_at_nearest_grid_point": true,
+      "opposite_raster_sample_distance_km": 8.014050946377258,
+      "shoreline_caution": true,
+      "nearest_source_raster_row_col": [
+        530,
+        1951
+      ]
+    },
+    "status": "received",
+    "request_url": "https://power.larc.nasa.gov/api/temporal/climatology/point?parameters=T2M%2CRH2M%2CPRECTOTCORR%2CWS10M%2CWD10M&community=AG&longitude=54.073700&latitude=17.034600&format=JSON&start=2001&end=2020",
+    "quality_flags": [
+      "coastal_or_waterbody proximity in coarse 1:110m raster; actual NASA resolution may mix land and sea",
+      "named local motif point only; not country mean and not mapped W110 anchor"
+    ],
+    "seasonal": {
+      "MAM": {
+        "T2M": 26.359021739130434,
+        "RH2M": 67.14717391304347,
+        "precip_total_mm": 92.82000000000001,
+        "precip_daily_mean_mm_day": 1.008913043478261,
+        "WS10M": 3.9060869565217393,
+        "WD10M_circular_degree_day_weighted": 193.1093905462764,
+        "WD10M_month_direction_coherence": 0.9447744171168434,
+        "WD10M_aggregation_limit": "circular average of monthly direction averages; not daily vector mean",
+        "wind_toward_east_proxy_m_s": 0.915934748390328,
+        "wind_toward_north_proxy_m_s": 3.578049716438858,
+        "wind_proxy_limit": "meteorological FROM clockwise north converted to toward components; speed*direction from separate monthly means, not mean instantaneous vector"
+      },
+      "JJA": {
+        "T2M": 25.885434782608694,
+        "RH2M": 84.98923913043478,
+        "precip_total_mm": 151.22,
+        "precip_daily_mean_mm_day": 1.643695652173913,
+        "WS10M": 6.207717391304348,
+        "WD10M_circular_degree_day_weighted": 215.95485739852842,
+        "WD10M_month_direction_coherence": 0.999852631201249,
+        "WD10M_aggregation_limit": "circular average of monthly direction averages; not daily vector mean",
+        "wind_toward_east_proxy_m_s": 3.6370000585701026,
+        "wind_toward_north_proxy_m_s": 5.029641259254549,
+        "wind_proxy_limit": "meteorological FROM clockwise north converted to toward components; speed*direction from separate monthly means, not mean instantaneous vector"
+      },
+      "SON": {
+        "T2M": 25.526153846153846,
+        "RH2M": 69.30747252747253,
+        "precip_total_mm": 107.47999999999999,
+        "precip_daily_mean_mm_day": 1.181098901098901,
+        "WS10M": 3.802747252747253,
+        "WD10M_circular_degree_day_weighted": 143.728334771321,
+        "WD10M_month_direction_coherence": 0.5803042479250066,
+        "WD10M_aggregation_limit": "circular average of monthly direction averages; not daily vector mean",
+        "wind_toward_east_proxy_m_s": -1.1871652077691426,
+        "wind_toward_north_proxy_m_s": 1.6980914890523653,
+        "wind_proxy_limit": "meteorological FROM clockwise north converted to toward components; speed*direction from separate monthly means, not mean instantaneous vector"
+      },
+      "DJF": {
+        "T2M": 22.002825484764543,
+        "RH2M": 58.792770083102496,
+        "precip_total_mm": 12.3325,
+        "precip_daily_mean_mm_day": 0.1366481994459834,
+        "WS10M": 4.6347091412742385,
+        "WD10M_circular_degree_day_weighted": 56.12159990341027,
+        "WD10M_month_direction_coherence": 0.9652217983461936,
+        "WD10M_aggregation_limit": "circular average of monthly direction averages; not daily vector mean",
+        "wind_toward_east_proxy_m_s": -3.6758354277354277,
+        "wind_toward_north_proxy_m_s": -2.559307376675244,
+        "wind_proxy_limit": "meteorological FROM clockwise north converted to toward components; speed*direction from separate monthly means, not mean instantaneous vector"
+      }
+    },
+    "annual": {
+      "T2M": 24.95585215605749,
+      "RH2M": 70.11520191649556,
+      "precip_total_mm": 363.8525000000001,
+      "precip_daily_mean_mm_day": 0.9961738535249831,
+      "WS10M": 4.640116358658454,
+      "WD10M_circular_degree_day_weighted": 168.97333276092454,
+      "WD10M_month_direction_coherence": 0.4271361586508206,
+      "WD10M_aggregation_limit": "circular average of monthly direction averages; not daily vector mean",
+      "wind_toward_east_proxy_m_s": -0.05723799868516015,
+      "wind_toward_north_proxy_m_s": 1.9588128802809526,
+      "wind_proxy_limit": "meteorological FROM clockwise north converted to toward components; speed*direction from separate monthly means, not mean instantaneous vector"
+    },
+    "source_metadata": {
+      "title": "NASA/POWER Source Native Resolution Climatology Climatologies",
+      "api": {
+        "version": "v2.10.2",
+        "name": "POWER Climatology API"
+      },
+      "sources": [
+        "MERRA2",
+        "POWER"
+      ],
+      "fill_value": -999.0,
+      "time_standard": "LST",
+      "range": "20-year Meteorological and Solar Monthly & Annual Climatologies (January 2001 - December 2020)"
+    },
+    "parameter_metadata": {
+      "PRECTOTCORR": {
+        "units": "mm/day",
+        "longname": "Precipitation Corrected"
+      },
+      "RH2M": {
+        "units": "%",
+        "longname": "Relative Humidity at 2 Meters"
+      },
+      "T2M": {
+        "units": "C",
+        "longname": "Temperature at 2 Meters"
+      },
+      "WD10M": {
+        "units": "Degrees",
+        "longname": "Wind Direction at 10 Meters"
+      },
+      "WS10M": {
+        "units": "m/s",
+        "longname": "Wind Speed at 10 Meters"
+      }
+    },
+    "source_elevation_m_reported": 336.84,
+    "api_annual_values": {
+      "T2M": 24.96,
+      "RH2M": 70.11,
+      "PRECTOTCORR": 1.0,
+      "WS10M": 4.64,
+      "WD10M": 194.72
+    },
+    "raw_path": "raw/IGRA-MUM00041316.json",
+    "raw_sha256": "b478d926872076690fecc08aa1830abcadab40b25bc17aa9ee3276b3034d9e1c"
+  },
+  {
+    "id": "IGRA-KUM00040582",
+    "kind": "IGRA_station_surface_reference",
+    "station_id": "KUM00040582",
+    "label": "Kuwait",
+    "earth_lon_lat": [
+      47.9661,
+      29.2217
+    ],
+    "livs_lon_lat": null,
+    "station_elevation_m": 46.2,
+    "source": "NOAA NCEI IGRA2 station list; coordinates latest, not necessarily constant throughout 2001–2020",
+    "coastline_QA": {
+      "R03_source_land_at_nearest_grid_point": true,
+      "opposite_raster_sample_distance_km": 17.104884514175563,
+      "shoreline_caution": true,
+      "nearest_source_raster_row_col": [
+        384,
+        1900
+      ]
+    },
+    "status": "received",
+    "request_url": "https://power.larc.nasa.gov/api/temporal/climatology/point?parameters=T2M%2CRH2M%2CPRECTOTCORR%2CWS10M%2CWD10M&community=AG&longitude=47.966100&latitude=29.221700&format=JSON&start=2001&end=2020",
+    "quality_flags": [
+      "coastal_or_waterbody proximity in coarse 1:110m raster; actual NASA resolution may mix land and sea",
+      "named local motif point only; not country mean and not mapped W110 anchor"
+    ],
+    "seasonal": {
+      "MAM": {
+        "T2M": 25.491304347826084,
+        "RH2M": 41.538260869565214,
+        "precip_total_mm": 11.839999999999998,
+        "precip_daily_mean_mm_day": 0.12869565217391302,
+        "WS10M": 4.350869565217391,
+        "WD10M_circular_degree_day_weighted": 343.0519675067792,
+        "WD10M_month_direction_coherence": 0.9927890885651695,
+        "WD10M_aggregation_limit": "circular average of monthly direction averages; not daily vector mean",
+        "wind_toward_east_proxy_m_s": 1.2657940455264112,
+        "wind_toward_north_proxy_m_s": -4.129999246613156,
+        "wind_proxy_limit": "meteorological FROM clockwise north converted to toward components; speed*direction from separate monthly means, not mean instantaneous vector"
+      },
+      "JJA": {
+        "T2M": 36.7125,
+        "RH2M": 27.46597826086957,
+        "precip_total_mm": 0.0,
+        "precip_daily_mean_mm_day": 0.0,
+        "WS10M": 5.541739130434783,
+        "WD10M_circular_degree_day_weighted": 325.1546539353505,
+        "WD10M_month_direction_coherence": 0.9993170790849741,
+        "WD10M_aggregation_limit": "circular average of monthly direction averages; not daily vector mean",
+        "wind_toward_east_proxy_m_s": 3.169999616352137,
+        "wind_toward_north_proxy_m_s": -4.540929920884885,
+        "wind_proxy_limit": "meteorological FROM clockwise north converted to toward components; speed*direction from separate monthly means, not mean instantaneous vector"
+      },
+      "SON": {
+        "T2M": 28.35923076923077,
+        "RH2M": 42.237582417582416,
+        "precip_total_mm": 3.61,
+        "precip_daily_mean_mm_day": 0.03967032967032967,
+        "WS10M": 4.349890109890111,
+        "WD10M_circular_degree_day_weighted": 333.54977204002614,
+        "WD10M_month_direction_coherence": 0.9996213886976785,
+        "WD10M_aggregation_limit": "circular average of monthly direction averages; not daily vector mean",
+        "wind_toward_east_proxy_m_s": 1.9401251597894824,
+        "wind_toward_north_proxy_m_s": -3.8913484240688465,
+        "wind_proxy_limit": "meteorological FROM clockwise north converted to toward components; speed*direction from separate monthly means, not mean instantaneous vector"
+      },
+      "DJF": {
+        "T2M": 15.167202216066483,
+        "RH2M": 57.66620498614959,
+        "precip_total_mm": 32.6975,
+        "precip_daily_mean_mm_day": 0.36229916897506925,
+        "WS10M": 4.559390581717452,
+        "WD10M_circular_degree_day_weighted": 327.07350189585776,
+        "WD10M_month_direction_coherence": 0.9993641446723797,
+        "WD10M_aggregation_limit": "circular average of monthly direction averages; not daily vector mean",
+        "wind_toward_east_proxy_m_s": 2.4763509535393773,
+        "wind_toward_north_proxy_m_s": -3.8248172742656137,
+        "wind_proxy_limit": "meteorological FROM clockwise north converted to toward components; speed*direction from separate monthly means, not mean instantaneous vector"
+      }
+    },
+    "annual": {
+      "T2M": 26.481259411362082,
+      "RH2M": 42.15300479123887,
+      "precip_total_mm": 48.147499999999994,
+      "precip_daily_mean_mm_day": 0.13182067077344284,
+      "WS10M": 4.7021081451060915,
+      "WD10M_circular_degree_day_weighted": 332.2005084824588,
+      "WD10M_month_direction_coherence": 0.9903308384004275,
+      "WD10M_aggregation_limit": "circular average of monthly direction averages; not daily vector mean",
+      "wind_toward_east_proxy_m_s": 2.212553264861323,
+      "wind_toward_north_proxy_m_s": -4.098639148535405,
+      "wind_proxy_limit": "meteorological FROM clockwise north converted to toward components; speed*direction from separate monthly means, not mean instantaneous vector"
+    },
+    "source_metadata": {
+      "title": "NASA/POWER Source Native Resolution Climatology Climatologies",
+      "api": {
+        "version": "v2.10.2",
+        "name": "POWER Climatology API"
+      },
+      "sources": [
+        "MERRA2",
+        "POWER"
+      ],
+      "fill_value": -999.0,
+      "time_standard": "LST",
+      "range": "20-year Meteorological and Solar Monthly & Annual Climatologies (January 2001 - December 2020)"
+    },
+    "parameter_metadata": {
+      "PRECTOTCORR": {
+        "units": "mm/day",
+        "longname": "Precipitation Corrected"
+      },
+      "RH2M": {
+        "units": "%",
+        "longname": "Relative Humidity at 2 Meters"
+      },
+      "T2M": {
+        "units": "C",
+        "longname": "Temperature at 2 Meters"
+      },
+      "WD10M": {
+        "units": "Degrees",
+        "longname": "Wind Direction at 10 Meters"
+      },
+      "WS10M": {
+        "units": "m/s",
+        "longname": "Wind Speed at 10 Meters"
+      }
+    },
+    "source_elevation_m_reported": 43.99,
+    "api_annual_values": {
+      "T2M": 26.48,
+      "RH2M": 42.15,
+      "PRECTOTCORR": 0.13,
+      "WS10M": 4.7,
+      "WD10M": 329.65
+    },
+    "raw_path": "raw/IGRA-KUM00040582.json",
+    "raw_sha256": "02ad06b77f51c47392a0bab25203bf74bc15e49c329a2f9cb78dd06a51be603f"
+  },
+  {
+    "id": "IGRA-QAM00041169",
+    "kind": "IGRA_station_surface_reference",
+    "station_id": "QAM00041169",
+    "label": "Doha",
+    "earth_lon_lat": [
+      51.6081,
+      25.2731
+    ],
+    "livs_lon_lat": null,
+    "station_elevation_m": null,
+    "source": "NOAA NCEI IGRA2 station list; coordinates latest, not necessarily constant throughout 2001–2020",
+    "coastline_QA": {
+      "R03_source_land_at_nearest_grid_point": true,
+      "opposite_raster_sample_distance_km": 11.408285679157405,
+      "shoreline_caution": true,
+      "nearest_source_raster_row_col": [
+        430,
+        1930
+      ]
+    },
+    "status": "received",
+    "request_url": "https://power.larc.nasa.gov/api/temporal/climatology/point?parameters=T2M%2CRH2M%2CPRECTOTCORR%2CWS10M%2CWD10M&community=AG&longitude=51.608100&latitude=25.273100&format=JSON&start=2001&end=2020",
+    "quality_flags": [
+      "coastal_or_waterbody proximity in coarse 1:110m raster; actual NASA resolution may mix land and sea",
+      "named local motif point only; not country mean and not mapped W110 anchor"
+    ],
+    "seasonal": {
+      "MAM": {
+        "T2M": 25.399891304347825,
+        "RH2M": 65.42086956521739,
+        "precip_total_mm": 14.65,
+        "precip_daily_mean_mm_day": 0.1592391304347826,
+        "WS10M": 4.641413043478261,
+        "WD10M_circular_degree_day_weighted": 343.7825377541262,
+        "WD10M_month_direction_coherence": 0.9948024656181853,
+        "WD10M_aggregation_limit": "circular average of monthly direction averages; not daily vector mean",
+        "wind_toward_east_proxy_m_s": 1.2681076994451508,
+        "wind_toward_north_proxy_m_s": -4.440271202882663,
+        "wind_proxy_limit": "meteorological FROM clockwise north converted to toward components; speed*direction from separate monthly means, not mean instantaneous vector"
+      },
+      "JJA": {
+        "T2M": 33.401413043478264,
+        "RH2M": 64.46695652173914,
+        "precip_total_mm": 0.61,
+        "precip_daily_mean_mm_day": 0.006630434782608696,
+        "WS10M": 4.17804347826087,
+        "WD10M_circular_degree_day_weighted": 346.8998136291778,
+        "WD10M_month_direction_coherence": 0.9492845998460929,
+        "WD10M_aggregation_limit": "circular average of monthly direction averages; not daily vector mean",
+        "wind_toward_east_proxy_m_s": 1.0907638112235092,
+        "wind_toward_north_proxy_m_s": -3.8313022084669623,
+        "wind_proxy_limit": "meteorological FROM clockwise north converted to toward components; speed*direction from separate monthly means, not mean instantaneous vector"
+      },
+      "SON": {
+        "T2M": 30.233186813186812,
+        "RH2M": 60.925714285714285,
+        "precip_total_mm": 13.27,
+        "precip_daily_mean_mm_day": 0.1458241758241758,
+        "WS10M": 3.949010989010989,
+        "WD10M_circular_degree_day_weighted": 350.7336000226947,
+        "WD10M_month_direction_coherence": 0.9890236821376033,
+        "WD10M_aggregation_limit": "circular average of monthly direction averages; not daily vector mean",
+        "wind_toward_east_proxy_m_s": 0.7171944905528745,
+        "wind_toward_north_proxy_m_s": -3.835429818844528,
+        "wind_proxy_limit": "meteorological FROM clockwise north converted to toward components; speed*direction from separate monthly means, not mean instantaneous vector"
+      },
+      "DJF": {
+        "T2M": 20.178725761772853,
+        "RH2M": 68.61523545706372,
+        "precip_total_mm": 28.535,
+        "precip_daily_mean_mm_day": 0.31617728531855954,
+        "WS10M": 5.303518005540166,
+        "WD10M_circular_degree_day_weighted": 330.12157080571785,
+        "WD10M_month_direction_coherence": 0.9951452451583829,
+        "WD10M_aggregation_limit": "circular average of monthly direction averages; not daily vector mean",
+        "wind_toward_east_proxy_m_s": 2.6238186026642336,
+        "wind_toward_north_proxy_m_s": -4.578984294250534,
+        "wind_proxy_limit": "meteorological FROM clockwise north converted to toward components; speed*direction from separate monthly means, not mean instantaneous vector"
+      }
+    },
+    "annual": {
+      "T2M": 27.329418206707732,
+      "RH2M": 64.84995208761123,
+      "precip_total_mm": 57.06499999999999,
+      "precip_daily_mean_mm_day": 0.15623545516769333,
+      "WS10M": 4.515790554414784,
+      "WD10M_circular_degree_day_weighted": 342.8844664852204,
+      "WD10M_month_direction_coherence": 0.9729806340548408,
+      "WD10M_aggregation_limit": "circular average of monthly direction averages; not daily vector mean",
+      "wind_toward_east_proxy_m_s": 1.421164973339563,
+      "wind_toward_north_proxy_m_s": -4.17046461304621,
+      "wind_proxy_limit": "meteorological FROM clockwise north converted to toward components; speed*direction from separate monthly means, not mean instantaneous vector"
+    },
+    "source_metadata": {
+      "title": "NASA/POWER Source Native Resolution Climatology Climatologies",
+      "api": {
+        "version": "v2.10.2",
+        "name": "POWER Climatology API"
+      },
+      "sources": [
+        "MERRA2",
+        "POWER"
+      ],
+      "fill_value": -999.0,
+      "time_standard": "LST",
+      "range": "20-year Meteorological and Solar Monthly & Annual Climatologies (January 2001 - December 2020)"
+    },
+    "parameter_metadata": {
+      "PRECTOTCORR": {
+        "units": "mm/day",
+        "longname": "Precipitation Corrected"
+      },
+      "RH2M": {
+        "units": "%",
+        "longname": "Relative Humidity at 2 Meters"
+      },
+      "T2M": {
+        "units": "C",
+        "longname": "Temperature at 2 Meters"
+      },
+      "WD10M": {
+        "units": "Degrees",
+        "longname": "Wind Direction at 10 Meters"
+      },
+      "WS10M": {
+        "units": "m/s",
+        "longname": "Wind Speed at 10 Meters"
+      }
+    },
+    "source_elevation_m_reported": 3.0,
+    "api_annual_values": {
+      "T2M": 27.33,
+      "RH2M": 64.85,
+      "PRECTOTCORR": 0.16,
+      "WS10M": 4.52,
+      "WD10M": 339.84
+    },
+    "raw_path": "raw/IGRA-QAM00041169.json",
+    "raw_sha256": "ca915a8fbee1043aab494c52815daa85a02be69bbac4168b1688adbfdb9c614b"
+  },
+  {
+    "id": "IGRA-AEM00041217",
+    "kind": "IGRA_station_surface_reference",
+    "station_id": "AEM00041217",
+    "label": "Abu Dhabi",
+    "earth_lon_lat": [
+      54.65,
+      24.4333
+    ],
+    "livs_lon_lat": null,
+    "station_elevation_m": 16.0,
+    "source": "NOAA NCEI IGRA2 station list; coordinates latest, not necessarily constant throughout 2001–2020",
+    "coastline_QA": {
+      "R03_source_land_at_nearest_grid_point": true,
+      "opposite_raster_sample_distance_km": 39.1386038608547,
+      "shoreline_caution": true,
+      "nearest_source_raster_row_col": [
+        440,
+        1955
+      ]
+    },
+    "status": "received",
+    "request_url": "https://power.larc.nasa.gov/api/temporal/climatology/point?parameters=T2M%2CRH2M%2CPRECTOTCORR%2CWS10M%2CWD10M&community=AG&longitude=54.650000&latitude=24.433300&format=JSON&start=2001&end=2020",
+    "quality_flags": [
+      "coastal_or_waterbody proximity in coarse 1:110m raster; actual NASA resolution may mix land and sea",
+      "named local motif point only; not country mean and not mapped W110 anchor"
+    ],
+    "seasonal": {
+      "MAM": {
+        "T2M": 26.920760869565218,
+        "RH2M": 59.427282608695656,
+        "precip_total_mm": 21.82,
+        "precip_daily_mean_mm_day": 0.23717391304347826,
+        "WS10M": 4.093804347826087,
+        "WD10M_circular_degree_day_weighted": 312.5151478157959,
+        "WD10M_month_direction_coherence": 0.9937795984623902,
+        "WD10M_aggregation_limit": "circular average of monthly direction averages; not daily vector mean",
+        "wind_toward_east_proxy_m_s": 2.9872210815254134,
+        "wind_toward_north_proxy_m_s": -2.7627878504218177,
+        "wind_proxy_limit": "meteorological FROM clockwise north converted to toward components; speed*direction from separate monthly means, not mean instantaneous vector"
+      },
+      "JJA": {
+        "T2M": 34.28554347826087,
+        "RH2M": 59.3783695652174,
+        "precip_total_mm": 4.55,
+        "precip_daily_mean_mm_day": 0.049456521739130434,
+        "WS10M": 3.717608695652174,
+        "WD10M_circular_degree_day_weighted": 325.57442489435175,
+        "WD10M_month_direction_coherence": 0.9302601908009379,
+        "WD10M_aggregation_limit": "circular average of monthly direction averages; not daily vector mean",
+        "wind_toward_east_proxy_m_s": 2.0066574312502383,
+        "wind_toward_north_proxy_m_s": -2.823893823964826,
+        "wind_proxy_limit": "meteorological FROM clockwise north converted to toward components; speed*direction from separate monthly means, not mean instantaneous vector"
+      },
+      "SON": {
+        "T2M": 30.328461538461536,
+        "RH2M": 57.91186813186814,
+        "precip_total_mm": 11.129999999999999,
+        "precip_daily_mean_mm_day": 0.1223076923076923,
+        "WS10M": 3.491648351648352,
+        "WD10M_circular_degree_day_weighted": 342.6748624046789,
+        "WD10M_month_direction_coherence": 0.9991850049024168,
+        "WD10M_aggregation_limit": "circular average of monthly direction averages; not daily vector mean",
+        "wind_toward_east_proxy_m_s": 1.0468015268626902,
+        "wind_toward_north_proxy_m_s": -3.3279497103146634,
+        "wind_proxy_limit": "meteorological FROM clockwise north converted to toward components; speed*direction from separate monthly means, not mean instantaneous vector"
+      },
+      "DJF": {
+        "T2M": 21.01531855955679,
+        "RH2M": 64.35315789473685,
+        "precip_total_mm": 26.1375,
+        "precip_daily_mean_mm_day": 0.28961218836565095,
+        "WS10M": 4.184210526315789,
+        "WD10M_circular_degree_day_weighted": 320.3079343651521,
+        "WD10M_month_direction_coherence": 0.9943860673528578,
+        "WD10M_aggregation_limit": "circular average of monthly direction averages; not daily vector mean",
+        "wind_toward_east_proxy_m_s": 2.6673418200670116,
+        "wind_toward_north_proxy_m_s": -3.193947257499755,
+        "wind_proxy_limit": "meteorological FROM clockwise north converted to toward components; speed*direction from separate monthly means, not mean instantaneous vector"
+      }
+    },
+    "annual": {
+      "T2M": 28.16564681724846,
+      "RH2M": 60.25454483230664,
+      "precip_total_mm": 63.637499999999996,
+      "precip_daily_mean_mm_day": 0.1742299794661191,
+      "WS10M": 3.871362080766598,
+      "WD10M_circular_degree_day_weighted": 325.2217942832897,
+      "WD10M_month_direction_coherence": 0.960778273671029,
+      "WD10M_aggregation_limit": "circular average of monthly direction averages; not daily vector mean",
+      "wind_toward_east_proxy_m_s": 2.177750476059993,
+      "wind_toward_north_proxy_m_s": -3.0255219101206254,
+      "wind_proxy_limit": "meteorological FROM clockwise north converted to toward components; speed*direction from separate monthly means, not mean instantaneous vector"
+    },
+    "source_metadata": {
+      "title": "NASA/POWER Source Native Resolution Climatology Climatologies",
+      "api": {
+        "version": "v2.10.2",
+        "name": "POWER Climatology API"
+      },
+      "sources": [
+        "MERRA2",
+        "POWER"
+      ],
+      "fill_value": -999.0,
+      "time_standard": "LST",
+      "range": "20-year Meteorological and Solar Monthly & Annual Climatologies (January 2001 - December 2020)"
+    },
+    "parameter_metadata": {
+      "PRECTOTCORR": {
+        "units": "mm/day",
+        "longname": "Precipitation Corrected"
+      },
+      "RH2M": {
+        "units": "%",
+        "longname": "Relative Humidity at 2 Meters"
+      },
+      "T2M": {
+        "units": "C",
+        "longname": "Temperature at 2 Meters"
+      },
+      "WD10M": {
+        "units": "Degrees",
+        "longname": "Wind Direction at 10 Meters"
+      },
+      "WS10M": {
+        "units": "m/s",
+        "longname": "Wind Speed at 10 Meters"
+      }
+    },
+    "source_elevation_m_reported": 8.25,
+    "api_annual_values": {
+      "T2M": 28.17,
+      "RH2M": 60.25,
+      "PRECTOTCORR": 0.17,
+      "WS10M": 3.87,
+      "WD10M": 322.92
+    },
+    "raw_path": "raw/IGRA-AEM00041217.json",
+    "raw_sha256": "359bd93f8f1ae0f6050e055a0f035b9fe77f4e1966c76a61834d4350ab4c2195"
+  },
+  {
+    "id": "IGRA-BGM00041923",
+    "kind": "IGRA_station_surface_reference",
+    "station_id": "BGM00041923",
+    "label": "Dhaka",
+    "earth_lon_lat": [
+      90.3833,
+      23.7667
+    ],
+    "livs_lon_lat": null,
+    "station_elevation_m": 8.0,
+    "source": "NOAA NCEI IGRA2 station list; coordinates latest, not necessarily constant throughout 2001–2020",
+    "coastline_QA": {
+      "R03_source_land_at_nearest_grid_point": true,
+      "opposite_raster_sample_distance_km": 115.49926877980413,
+      "shoreline_caution": false,
+      "nearest_source_raster_row_col": [
+        448,
+        2253
+      ]
+    },
+    "status": "received",
+    "request_url": "https://power.larc.nasa.gov/api/temporal/climatology/point?parameters=T2M%2CRH2M%2CPRECTOTCORR%2CWS10M%2CWD10M&community=AG&longitude=90.383300&latitude=23.766700&format=JSON&start=2001&end=2020",
+    "quality_flags": [
+      "named local motif point only; not country mean and not mapped W110 anchor"
+    ],
+    "seasonal": {
+      "MAM": {
+        "T2M": 28.62336956521739,
+        "RH2M": 63.01054347826087,
+        "precip_total_mm": 539.75,
+        "precip_daily_mean_mm_day": 5.866847826086956,
+        "WS10M": 3.213913043478261,
+        "WD10M_circular_degree_day_weighted": 189.83343739520262,
+        "WD10M_month_direction_coherence": 0.9054459012567474,
+        "WD10M_aggregation_limit": "circular average of monthly direction averages; not daily vector mean",
+        "wind_toward_east_proxy_m_s": 0.3673085214064682,
+        "wind_toward_north_proxy_m_s": 2.9116912653340994,
+        "wind_proxy_limit": "meteorological FROM clockwise north converted to toward components; speed*direction from separate monthly means, not mean instantaneous vector"
+      },
+      "JJA": {
+        "T2M": 28.46336956521739,
+        "RH2M": 88.61391304347826,
+        "precip_total_mm": 1117.68,
+        "precip_daily_mean_mm_day": 12.148695652173913,
+        "WS10M": 3.8523913043478264,
+        "WD10M_circular_degree_day_weighted": 165.64068571781974,
+        "WD10M_month_direction_coherence": 0.9995105700684994,
+        "WD10M_aggregation_limit": "circular average of monthly direction averages; not daily vector mean",
+        "wind_toward_east_proxy_m_s": -0.9478137238064103,
+        "wind_toward_north_proxy_m_s": 3.7321315551499517,
+        "wind_proxy_limit": "meteorological FROM clockwise north converted to toward components; speed*direction from separate monthly means, not mean instantaneous vector"
+      },
+      "SON": {
+        "T2M": 25.497142857142855,
+        "RH2M": 83.56461538461538,
+        "precip_total_mm": 476.96999999999997,
+        "precip_daily_mean_mm_day": 5.241428571428571,
+        "WS10M": 2.234945054945055,
+        "WD10M_circular_degree_day_weighted": 350.0183044094965,
+        "WD10M_month_direction_coherence": 0.34122860059394633,
+        "WD10M_aggregation_limit": "circular average of monthly direction averages; not daily vector mean",
+        "wind_toward_east_proxy_m_s": 0.05614516936820036,
+        "wind_toward_north_proxy_m_s": -0.43373878501771423,
+        "wind_proxy_limit": "meteorological FROM clockwise north converted to toward components; speed*direction from separate monthly means, not mean instantaneous vector"
+      },
+      "DJF": {
+        "T2M": 19.330526315789474,
+        "RH2M": 64.13080332409973,
+        "precip_total_mm": 46.945,
+        "precip_daily_mean_mm_day": 0.5201662049861496,
+        "WS10M": 2.287645429362881,
+        "WD10M_circular_degree_day_weighted": 328.96285926851897,
+        "WD10M_month_direction_coherence": 0.982632724048781,
+        "WD10M_aggregation_limit": "circular average of monthly direction averages; not daily vector mean",
+        "wind_toward_east_proxy_m_s": 1.1877028760680985,
+        "wind_toward_north_proxy_m_s": -1.9089396417164657,
+        "wind_proxy_limit": "meteorological FROM clockwise north converted to toward components; speed*direction from separate monthly means, not mean instantaneous vector"
+      }
+    },
+    "annual": {
+      "T2M": 25.50800821355236,
+      "RH2M": 74.8573169062286,
+      "precip_total_mm": 2181.345,
+      "precip_daily_mean_mm_day": 5.972197125256673,
+      "WS10M": 2.9019575633127994,
+      "WD10M_circular_degree_day_weighted": 213.3615169621574,
+      "WD10M_month_direction_coherence": 0.21173146857836134,
+      "WD10M_aggregation_limit": "circular average of monthly direction averages; not daily vector mean",
+      "wind_toward_east_proxy_m_s": 0.16124001740412722,
+      "wind_toward_north_proxy_m_s": 1.093715721787843,
+      "wind_proxy_limit": "meteorological FROM clockwise north converted to toward components; speed*direction from separate monthly means, not mean instantaneous vector"
+    },
+    "source_metadata": {
+      "title": "NASA/POWER Source Native Resolution Climatology Climatologies",
+      "api": {
+        "version": "v2.10.2",
+        "name": "POWER Climatology API"
+      },
+      "sources": [
+        "MERRA2",
+        "POWER"
+      ],
+      "fill_value": -999.0,
+      "time_standard": "LST",
+      "range": "20-year Meteorological and Solar Monthly & Annual Climatologies (January 2001 - December 2020)"
+    },
+    "parameter_metadata": {
+      "PRECTOTCORR": {
+        "units": "mm/day",
+        "longname": "Precipitation Corrected"
+      },
+      "RH2M": {
+        "units": "%",
+        "longname": "Relative Humidity at 2 Meters"
+      },
+      "T2M": {
+        "units": "C",
+        "longname": "Temperature at 2 Meters"
+      },
+      "WD10M": {
+        "units": "Degrees",
+        "longname": "Wind Direction at 10 Meters"
+      },
+      "WS10M": {
+        "units": "m/s",
+        "longname": "Wind Speed at 10 Meters"
+      }
+    },
+    "source_elevation_m_reported": 10.06,
+    "api_annual_values": {
+      "T2M": 25.51,
+      "RH2M": 74.86,
+      "PRECTOTCORR": 5.97,
+      "WS10M": 2.9,
+      "WD10M": 177.53
+    },
+    "raw_path": "raw/IGRA-BGM00041923.json",
+    "raw_sha256": "25101a3102f7bd01f3c9656b7047619f8275eac605676f21d0c7519ab63f55eb"
+  },
+  {
+    "id": "IGRA-GRM00016716",
+    "kind": "IGRA_station_surface_reference",
+    "station_id": "GRM00016716",
+    "label": "Athens",
+    "earth_lon_lat": [
+      23.7417,
+      37.8897
+    ],
+    "livs_lon_lat": null,
+    "station_elevation_m": 43.1,
+    "source": "NOAA NCEI IGRA2 station list; coordinates latest, not necessarily constant throughout 2001–2020",
+    "coastline_QA": {
+      "R03_source_land_at_nearest_grid_point": true,
+      "opposite_raster_sample_distance_km": 17.359083003513838,
+      "shoreline_caution": true,
+      "nearest_source_raster_row_col": [
+        289,
+        1698
+      ]
+    },
+    "status": "received",
+    "request_url": "https://power.larc.nasa.gov/api/temporal/climatology/point?parameters=T2M%2CRH2M%2CPRECTOTCORR%2CWS10M%2CWD10M&community=AG&longitude=23.741700&latitude=37.889700&format=JSON&start=2001&end=2020",
+    "quality_flags": [
+      "coastal_or_waterbody proximity in coarse 1:110m raster; actual NASA resolution may mix land and sea",
+      "named local motif point only; not country mean and not mapped W110 anchor"
+    ],
+    "seasonal": {
+      "MAM": {
+        "T2M": 15.494673913043478,
+        "RH2M": 70.31478260869565,
+        "precip_total_mm": 103.77,
+        "precip_daily_mean_mm_day": 1.1279347826086956,
+        "WS10M": 4.059782608695652,
+        "WD10M_circular_degree_day_weighted": 352.2182961874966,
+        "WD10M_month_direction_coherence": 0.9988323045913416,
+        "WD10M_aggregation_limit": "circular average of monthly direction averages; not daily vector mean",
+        "wind_toward_east_proxy_m_s": 0.5373417019984041,
+        "wind_toward_north_proxy_m_s": -4.019561838741601,
+        "wind_proxy_limit": "meteorological FROM clockwise north converted to toward components; speed*direction from separate monthly means, not mean instantaneous vector"
+      },
+      "JJA": {
+        "T2M": 26.618804347826085,
+        "RH2M": 53.28228260869565,
+        "precip_total_mm": 39.03,
+        "precip_daily_mean_mm_day": 0.4242391304347826,
+        "WS10M": 4.446304347826087,
+        "WD10M_circular_degree_day_weighted": 6.899255857013839,
+        "WD10M_month_direction_coherence": 0.9978760216845973,
+        "WD10M_aggregation_limit": "circular average of monthly direction averages; not daily vector mean",
+        "wind_toward_east_proxy_m_s": -0.5603582954823153,
+        "wind_toward_north_proxy_m_s": -4.402001396841993,
+        "wind_proxy_limit": "meteorological FROM clockwise north converted to toward components; speed*direction from separate monthly means, not mean instantaneous vector"
+      },
+      "SON": {
+        "T2M": 19.215274725274725,
+        "RH2M": 69.8232967032967,
+        "precip_total_mm": 147.38,
+        "precip_daily_mean_mm_day": 1.6195604395604395,
+        "WS10M": 4.397142857142857,
+        "WD10M_circular_degree_day_weighted": 10.765477135896205,
+        "WD10M_month_direction_coherence": 0.9997234409372708,
+        "WD10M_aggregation_limit": "circular average of monthly direction averages; not daily vector mean",
+        "wind_toward_east_proxy_m_s": -0.8207490838089719,
+        "wind_toward_north_proxy_m_s": -4.318607982891288,
+        "wind_proxy_limit": "meteorological FROM clockwise north converted to toward components; speed*direction from separate monthly means, not mean instantaneous vector"
+      },
+      "DJF": {
+        "T2M": 9.910747922437672,
+        "RH2M": 80.94739612188366,
+        "precip_total_mm": 210.40499999999997,
+        "precip_daily_mean_mm_day": 2.3313573407202215,
+        "WS10M": 4.903130193905817,
+        "WD10M_circular_degree_day_weighted": 357.71048648362313,
+        "WD10M_month_direction_coherence": 0.9967062586599867,
+        "WD10M_aggregation_limit": "circular average of monthly direction averages; not daily vector mean",
+        "wind_toward_east_proxy_m_s": 0.1959727554346485,
+        "wind_toward_north_proxy_m_s": -4.883067368068997,
+        "wind_proxy_limit": "meteorological FROM clockwise north converted to toward components; speed*direction from separate monthly means, not mean instantaneous vector"
+      }
+    },
+    "annual": {
+      "T2M": 17.843874058863793,
+      "RH2M": 68.52937029431894,
+      "precip_total_mm": 500.5850000000001,
+      "precip_daily_mean_mm_day": 1.3705270362765232,
+      "WS10M": 4.449575633127995,
+      "WD10M_circular_degree_day_weighted": 1.8992313884086875,
+      "WD10M_month_direction_coherence": 0.990114832118846,
+      "WD10M_aggregation_limit": "circular average of monthly direction averages; not daily vector mean",
+      "wind_toward_east_proxy_m_s": -0.16185941697237308,
+      "wind_toward_north_proxy_m_s": -4.403761736030185,
+      "wind_proxy_limit": "meteorological FROM clockwise north converted to toward components; speed*direction from separate monthly means, not mean instantaneous vector"
+    },
+    "source_metadata": {
+      "title": "NASA/POWER Source Native Resolution Climatology Climatologies",
+      "api": {
+        "version": "v2.10.2",
+        "name": "POWER Climatology API"
+      },
+      "sources": [
+        "MERRA2",
+        "POWER"
+      ],
+      "fill_value": -999.0,
+      "time_standard": "LST",
+      "range": "20-year Meteorological and Solar Monthly & Annual Climatologies (January 2001 - December 2020)"
+    },
+    "parameter_metadata": {
+      "PRECTOTCORR": {
+        "units": "mm/day",
+        "longname": "Precipitation Corrected"
+      },
+      "RH2M": {
+        "units": "%",
+        "longname": "Relative Humidity at 2 Meters"
+      },
+      "T2M": {
+        "units": "C",
+        "longname": "Temperature at 2 Meters"
+      },
+      "WD10M": {
+        "units": "Degrees",
+        "longname": "Wind Direction at 10 Meters"
+      },
+      "WS10M": {
+        "units": "m/s",
+        "longname": "Wind Speed at 10 Meters"
+      }
+    },
+    "source_elevation_m_reported": 140.03,
+    "api_annual_values": {
+      "T2M": 17.85,
+      "RH2M": 68.53,
+      "PRECTOTCORR": 1.37,
+      "WS10M": 4.45,
+      "WD10M": 4.57
+    },
+    "raw_path": "raw/IGRA-GRM00016716.json",
+    "raw_sha256": "81cfa89d16d3b2e9a73d2e0309ec4a19e89f5c8a949bf4b584076f1a02ed3743"
+  },
+  {
+    "id": "IGRA-JAM00047646",
+    "kind": "IGRA_station_surface_reference",
+    "station_id": "JAM00047646",
+    "label": "Tateno",
+    "earth_lon_lat": [
+      140.1258,
+      36.0581
+    ],
+    "livs_lon_lat": null,
+    "station_elevation_m": 25.2,
+    "source": "NOAA NCEI IGRA2 station list; coordinates latest, not necessarily constant throughout 2001–2020",
+    "coastline_QA": {
+      "R03_source_land_at_nearest_grid_point": true,
+      "opposite_raster_sample_distance_km": 53.3655389129047,
+      "shoreline_caution": true,
+      "nearest_source_raster_row_col": [
+        309,
+        2668
+      ]
+    },
+    "status": "received",
+    "request_url": "https://power.larc.nasa.gov/api/temporal/climatology/point?parameters=T2M%2CRH2M%2CPRECTOTCORR%2CWS10M%2CWD10M&community=AG&longitude=140.125800&latitude=36.058100&format=JSON&start=2001&end=2020",
+    "quality_flags": [
+      "coastal_or_waterbody proximity in coarse 1:110m raster; actual NASA resolution may mix land and sea",
+      "named local motif point only; not country mean and not mapped W110 anchor"
+    ],
+    "seasonal": {
+      "MAM": {
+        "T2M": 12.839782608695652,
+        "RH2M": 74.73315217391306,
+        "precip_total_mm": 358.67999999999995,
+        "precip_daily_mean_mm_day": 3.8986956521739127,
+        "WS10M": 4.141630434782608,
+        "WD10M_circular_degree_day_weighted": 155.08558592899075,
+        "WD10M_month_direction_coherence": 0.32290908698547793,
+        "WD10M_aggregation_limit": "circular average of monthly direction averages; not daily vector mean",
+        "wind_toward_east_proxy_m_s": -0.5470295946502084,
+        "wind_toward_north_proxy_m_s": 1.207496111644193,
+        "wind_proxy_limit": "meteorological FROM clockwise north converted to toward components; speed*direction from separate monthly means, not mean instantaneous vector"
+      },
+      "JJA": {
+        "T2M": 24.932065217391305,
+        "RH2M": 79.74173913043478,
+        "precip_total_mm": 459.63,
+        "precip_daily_mean_mm_day": 4.995978260869565,
+        "WS10M": 3.547065217391304,
+        "WD10M_circular_degree_day_weighted": 141.70398752467105,
+        "WD10M_month_direction_coherence": 0.987248353245559,
+        "WD10M_aggregation_limit": "circular average of monthly direction averages; not daily vector mean",
+        "wind_toward_east_proxy_m_s": -2.159295283318637,
+        "wind_toward_north_proxy_m_s": 2.7558606243942743,
+        "wind_proxy_limit": "meteorological FROM clockwise north converted to toward components; speed*direction from separate monthly means, not mean instantaneous vector"
+      },
+      "SON": {
+        "T2M": 17.166703296703297,
+        "RH2M": 80.44846153846154,
+        "precip_total_mm": 512.27,
+        "precip_daily_mean_mm_day": 5.629340659340659,
+        "WS10M": 3.5078021978021976,
+        "WD10M_circular_degree_day_weighted": 39.43469263165774,
+        "WD10M_month_direction_coherence": 0.779572015392125,
+        "WD10M_aggregation_limit": "circular average of monthly direction averages; not daily vector mean",
+        "wind_toward_east_proxy_m_s": -1.8080073174916376,
+        "wind_toward_north_proxy_m_s": -2.0657721580505557,
+        "wind_proxy_limit": "meteorological FROM clockwise north converted to toward components; speed*direction from separate monthly means, not mean instantaneous vector"
+      },
+      "DJF": {
+        "T2M": 4.003961218836565,
+        "RH2M": 75.5015512465374,
+        "precip_total_mm": 188.42249999999999,
+        "precip_daily_mean_mm_day": 2.0877839335180055,
+        "WS10M": 3.7382548476454294,
+        "WD10M_circular_degree_day_weighted": 327.1872714642499,
+        "WD10M_month_direction_coherence": 0.9956871983897939,
+        "WD10M_aggregation_limit": "circular average of monthly direction averages; not daily vector mean",
+        "wind_toward_east_proxy_m_s": 2.00763878153208,
+        "wind_toward_north_proxy_m_s": -3.1338213833376893,
+        "wind_proxy_limit": "meteorological FROM clockwise north converted to toward components; speed*direction from separate monthly means, not mean instantaneous vector"
+      }
+    },
+    "annual": {
+      "T2M": 14.780390143737167,
+      "RH2M": 77.60852840520191,
+      "precip_total_mm": 1519.0024999999998,
+      "precip_daily_mean_mm_day": 4.158802190280629,
+      "WS10M": 3.7342847364818623,
+      "WD10M_circular_degree_day_weighted": 63.78467331996862,
+      "WD10M_month_direction_coherence": 0.19887945229252857,
+      "WD10M_aggregation_limit": "circular average of monthly direction averages; not daily vector mean",
+      "wind_toward_east_proxy_m_s": -0.636060656075572,
+      "wind_toward_north_proxy_m_s": -0.29071547300010414,
+      "wind_proxy_limit": "meteorological FROM clockwise north converted to toward components; speed*direction from separate monthly means, not mean instantaneous vector"
+    },
+    "source_metadata": {
+      "title": "NASA/POWER Source Native Resolution Climatology Climatologies",
+      "api": {
+        "version": "v2.10.2",
+        "name": "POWER Climatology API"
+      },
+      "sources": [
+        "MERRA2",
+        "POWER"
+      ],
+      "fill_value": -999.0,
+      "time_standard": "LST",
+      "range": "20-year Meteorological and Solar Monthly & Annual Climatologies (January 2001 - December 2020)"
+    },
+    "parameter_metadata": {
+      "PRECTOTCORR": {
+        "units": "mm/day",
+        "longname": "Precipitation Corrected"
+      },
+      "RH2M": {
+        "units": "%",
+        "longname": "Relative Humidity at 2 Meters"
+      },
+      "T2M": {
+        "units": "C",
+        "longname": "Temperature at 2 Meters"
+      },
+      "WD10M": {
+        "units": "Degrees",
+        "longname": "Wind Direction at 10 Meters"
+      },
+      "WS10M": {
+        "units": "m/s",
+        "longname": "Wind Speed at 10 Meters"
+      }
+    },
+    "source_elevation_m_reported": 33.24,
+    "api_annual_values": {
+      "T2M": 14.78,
+      "RH2M": 77.61,
+      "PRECTOTCORR": 4.16,
+      "WS10M": 3.73,
+      "WD10M": 26.81
+    },
+    "raw_path": "raw/IGRA-JAM00047646.json",
+    "raw_sha256": "dec3dac4ab174bb1775e73e1c68a9d954bae2495e0d7f8b95aeb1beb4400e190"
+  }
+]

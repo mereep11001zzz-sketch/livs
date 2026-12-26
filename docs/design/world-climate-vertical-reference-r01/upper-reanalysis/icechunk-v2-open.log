@@ -1,0 +1,107 @@
+2.6.0 3.5.0
+(*, bucket: str, prefix: str | None, region: str | None = None, endpoint_url: str | None = None, allow_http: bool = False, access_key_id: str | None = None, secret_access_key: str | None = None, session_token: str | None = None, expires_after: datetime.datetime | None = None, anonymous: bool | None = None, from_env: bool | None = None, get_credentials: collections.abc.Callable[[], S3StaticCredentials] | None = None, scatter_initial_credentials: bool = False, force_path_style: bool = False, network_stream_timeout_seconds: int = 60, requester_pays: bool = False, checksum_algorithm: ChecksumAlgorithm | None = None, legacy_rooted_keys: bool | None = None, read_headers: dict[str, str] | None = None, write_headers: dict[str, str] | None = None, headers: dict[str, str] | None = None) -> Storage
+storage done
+repo opened
+session 6YE1Z5DKSY64170PDQ6G
+/
+├── pressure
+│   └── 0p25latx0p25lon
+│       ├── lat (721,) float32
+│       ├── lon (1440,) float32
+│       ├── pressure_level (8,) float64
+│       ├── q (1040, 8, 721, 1440) float32
+│       ├── status
+│       │   ├── init_time (1040,) int64
+│       │   ├── q (1040,) uint8
+│       │   ├── t (1040,) uint8
+│       │   ├── u (1040,) uint8
+│       │   ├── v (1040,) uint8
+│       │   ├── w (1040,) uint8
+│       │   └── z (1040,) uint8
+│       ├── t (1040, 8, 721, 1440) float32
+│       ├── time (1040,) int64
+│       ├── u (1040, 8, 721, 1440) float32
+│       ├── v (1040, 8, 721, 1440) float32
+│       ├── w (1040, 8, 721, 1440) float32
+│       └── z (1040, 8, 721, 1440) float32
+└── single
+    └── 0p25latx0p25lon
+        ├── cape (1040, 721, 1440) float32
+        ├── cdd (1040, 721, 1440) float32
+        ├── hdd (1040, 721, 1440) float32
+        ├── lat (721,) float64
+        ├── lon (1440,) float64
+        ├── olr (1040, 721, 1440) float32
+        ├── pr (1040, 721, 1440) float32
+        ├── ps (1040, 721, 1440) float32
+        ├── sic (1040, 721, 1440) float32
+        ├── slp (1040, 721, 1440) float32
+        ├── snd (1040, 721, 1440) float32
+        ├── sst (1040, 721, 1440) float32
+        ├── status
+        │   ├── cape (1040,) uint8
+        │   ├── cdd (1040,) uint8
+        │   ├── hdd (1040,) uint8
+        │   ├── init_time (1040,) int64
+        │   ├── olr (1040,) uint8
+        │   ├── pr (1040,) uint8
+        │   ├── ps (1040,) uint8
+        │   ├── sic (1040,) uint8
+        │   ├── slp (1040,) uint8
+        │   ├── snd (1040,) uint8
+        │   ├── sst (1040,) uint8
+        │   ├── swv_1 (1040,) uint8
+        │   ├── swv_2 (1040,) uint8
+        │   ├── swv_3 (1040,) uint8
+        │   ├── swv_4 (1040,) uint8
+        │   ├── t2m (1040,) uint8
+        │   ├── t2m_max (1040,) uint8
+        │   ├── t2m_min (1040,) uint8
+        │   ├── tau_x (1040,) uint8
+        │   ├── tau_y (1040,) uint8
+        │   ├── tcwv (1040,) uint8
+        │   ├── td2m (1040,) uint8
+        │   ├── ts (1040,) uint8
+        │   ├── u100m (1040,) uint8
+        │   ├── u10m (1040,) uint8
+        │   ├── v100m (1040,) uint8
+        │   ├── v10m (1040,) uint8
+        │   └── ws10m (1040,) uint8
+        ├── swv_1 (1040, 721, 1440) float32
+        ├── swv_2 (1040, 721, 1440) float32
+        ├── swv_3 (1040, 721, 1440) float32
+        ├── swv_4 (1040, 721, 1440) float32
+        ├── t2m (1040, 721, 1440) float32
+        ├── t2m_max (1040, 721, 1440) float32
+        ├── t2m_min (1040, 721, 1440) float32
+        ├── tau_x (1040, 721, 1440) float32
+        ├── tau_y (1040, 721, 1440) float32
+        ├── tcwv (1040, 721, 1440) float32
+        ├── td2m (1040, 721, 1440) float32
+        ├── time (1040,) int64
+        ├── ts (1040, 721, 1440) float32
+        ├── u100m (1040, 721, 1440) float32
+        ├── u10m (1040, 721, 1440) float32
+        ├── v100m (1040, 721, 1440) float32
+        ├── v10m (1040, 721, 1440) float32
+        └── ws10m (1040, 721, 1440) float32
+
+time (1040,) (1029,) {'long_name': 'time', 'units': 'days since 1940-01-01', 'calendar': 'proleptic_gregorian'}
+q (1040, 8, 721, 1440) (30, 1, 721, 1440) {'units': 'kg kg**-1', 'long_name': 'Specific humidity', 'standard_name': 'specific_humidity', '_FillValue': 'AAAAAAAA+H8='}
+lon (1440,) (1440,) {'_FillValue': 'AAAAAAAA+H8='}
+t (1040, 8, 721, 1440) (30, 1, 721, 1440) {'units': 'K', 'long_name': 'Temperature', 'standard_name': 'air_temperature', '_FillValue': 'AAAAAAAA+H8='}
+u (1040, 8, 721, 1440) (30, 1, 721, 1440) {'units': 'm s**-1', 'long_name': 'U component of wind', 'standard_name': 'eastward_wind', '_FillValue': 'AAAAAAAA+H8='}
+lat (721,) (721,) {'units': 'degrees_north', 'long_name': 'latitude', '_FillValue': 'AAAAAAAA+H8='}
+pressure_level (8,) (8,) {'_FillValue': 'AAAAAAAA+H8='}
+v (1040, 8, 721, 1440) (30, 1, 721, 1440) {'units': 'm s**-1', 'long_name': 'V component of wind', 'standard_name': 'northward_wind', '_FillValue': 'AAAAAAAA+H8='}
+z (1040, 8, 721, 1440) (30, 1, 721, 1440) {'units': 'm**2 s**-2', 'long_name': 'Geopotential', 'standard_name': 'geopotential', '_FillValue': 'AAAAAAAA+H8='}
+w (1040, 8, 721, 1440) (30, 1, 721, 1440) {'units': 'Pa s**-1', 'long_name': 'Vertical velocity', 'standard_name': 'lagrangian_tendency_of_air_pressure', '_FillValue': 'AAAAAAAA+H8='}
+metadata done
+{'lat': array([90.  , 89.75, 89.5 , 89.25, 89.  , 88.75, 88.5 , 88.25, 88.  ,
+       87.75, 87.5 , 87.25, 87.  , 86.75, 86.5 , 86.25, 86.  , 85.75,
+       85.5 , 85.25], dtype=float32), 'pressure_level': array([ 10.,  50., 100., 200., 300., 500., 700., 850.]), 'lon': array([-179.75, -179.5 , -179.25, -179.  , -178.75, -178.5 , -178.25,
+       -178.  , -177.75, -177.5 , -177.25, -177.  , -176.75, -176.5 ,
+       -176.25, -176.  , -175.75, -175.5 , -175.25, -175.  ],
+      dtype=float32), 'time': array([ 91, 121, 152, 182, 213, 244, 274, 305, 335, 366, 397, 425, 456,
+       486, 517, 547, 578, 609, 639, 670])}
+numeric coordinate verified

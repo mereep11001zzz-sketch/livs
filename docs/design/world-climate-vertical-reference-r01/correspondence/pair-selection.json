@@ -1,0 +1,254 @@
+{
+  "status": "geometry-only pre-NASA selection; original correspondence exclusions permanent, no W110 gates changed",
+  "frozen_inputs_sha256": {
+    "/tmp/livs-w113-surface-src/ne_110m_land.geojson": "9e0729ee253ca7d7a5c4ae9395fb1902264c5377c52e224d13dd85010e2835d9",
+    "/tmp/livs-w110-regions/groups.json": "065ba9076d0c98f9101b6787ce8d17e4db403837fdbe068685c28a5e6e9146d5",
+    "/tmp/livs-w113-regions/regional-verification.json": "a6b1612aea7abc7d9a34da90550ed87a7f7ff205358e4c40876ca9d5b8a67072",
+    "/tmp/livs-w110-shared/combined-land-topology.npz": "8a46b0603b899697ac1f4e48b83f0a6be92f6c3e0047a31768e124e769d957c1",
+    "/tmp/livs-w110-shared/territorial-allocation-W108.npz": "78fe31a31de0c0e07c2c6e94f3bf26031cff090e6c1f3c80336e490c6b194a65",
+    "/tmp/livs-w113-reference-surface/seasonal-reference.json": "f51c312b7d9ddd345f250ab2cd0b74f55172b9a7aa01e03f19705cf9e9185cf7",
+    "/tmp/livs-w114-correspondence/selection-contract.md": "98e5c3d316623af0ae26e7101af9f18772bf049124ae3183a290013cdb335437"
+  },
+  "source_raster_decoded_sha256": "1232ac08bae2e2ae79ef0806576f49f6516068850b96f902562101d751d77792",
+  "native_height_decoded_sha256": "c190ef4dce6cdb4a780e3579ec3ee37e60656226a87c62f5df72ffd5205463ff",
+  "R03_integer_grid_path": "R03 original warp of native r,c not r+.5,c+.5; rint nearest source raster; both exact index and center-warp land required",
+  "R04_C6_shift_applies": false,
+  "rows": [
+    {
+      "original_id": "C5-S",
+      "original_W113": {
+        "earth_lon_lat": [
+          -60.78045546301412,
+          -39.851827849821674
+        ],
+        "livs_lon_lat": [
+          -63,
+          -38
+        ],
+        "coastline_QA": {
+          "R03_source_land_at_nearest_grid_point": false,
+          "opposite_raster_sample_distance_km": 115.27501133983345,
+          "shoreline_caution": false,
+          "nearest_source_raster_row_col": [
+            1231,
+            993
+          ]
+        },
+        "quality_flags": [
+          "R03 Earth source point ocean_or_inland_water: not a verified land-climate anchor; do not substitute or snap"
+        ],
+        "retained_excluded": true
+      },
+      "frozen_radius_livs_km": 45,
+      "frozen_coarse_count": 58,
+      "native_land_in_frozen_circle": 1378,
+      "strict_both_source_land_in_circle": 423,
+      "eligible_geometry_candidates": 423,
+      "nearest_eligible_pair": {
+        "id": "C5-S-PAIR-02",
+        "kind": "supplemental_same_frozen_circle_and_native_source_land",
+        "native_cell_id": 3603972,
+        "native_row_col": [
+          1201,
+          972
+        ],
+        "coarse_cell_id": 144194,
+        "territorial_index": 27,
+        "model_native_land": true,
+        "model_native_height_m": 324,
+        "livs_lon_lat": [
+          -63.3,
+          -37.013271783829765
+        ],
+        "livs_grid_node_lon_lat": [
+          -63.36,
+          -36.96545041385788
+        ],
+        "earth_lon_lat": [
+          -61.34438906963958,
+          -38.81449212895179
+        ],
+        "earth_center_warp_lon_lat": [
+          -61.27573683281023,
+          -38.86474117035974
+        ],
+        "earth_raster_row_col": [
+          1220,
+          989
+        ],
+        "earth_center_raster_row_col": [
+          1221,
+          989
+        ],
+        "earth_raster_land": true,
+        "earth_center_raster_land": true,
+        "source_distance_from_original_earth_km": 125.12808270911813,
+        "model_distance_from_original_livs_km": 22.14429948508339,
+        "source_dist_to_nearest_sea_raster_km": 12.836734773870287,
+        "model_dist_to_nearest_ocean_raster_km": 68.99942690308231,
+        "source_coastal_caution": true
+      },
+      "separate_alternative": null
+    },
+    {
+      "original_id": "C7-C",
+      "original_W113": {
+        "earth_lon_lat": [
+          63.50920419443767,
+          -62.59879294760179
+        ],
+        "livs_lon_lat": [
+          60,
+          -63
+        ],
+        "coastline_QA": {
+          "R03_source_land_at_nearest_grid_point": false,
+          "opposite_raster_sample_distance_km": 500.54267432342647,
+          "shoreline_caution": false,
+          "nearest_source_raster_row_col": [
+            1416,
+            2029
+          ]
+        },
+        "quality_flags": [
+          "R03 Earth source point ocean_or_inland_water: not a verified land-climate anchor; do not substitute or snap"
+        ],
+        "retained_excluded": true
+      },
+      "frozen_radius_livs_km": 30,
+      "frozen_coarse_count": 17,
+      "native_land_in_frozen_circle": 356,
+      "strict_both_source_land_in_circle": 0,
+      "eligible_geometry_candidates": 0,
+      "nearest_eligible_pair": null,
+      "separate_alternative": {
+        "id": "C7-C-ALT-02",
+        "kind": "separate_geographic_motif_pair_OUTSIDE_or_ineligible_frozen_circle",
+        "native_cell_id": 4465075,
+        "native_row_col": [
+          1488,
+          1075
+        ],
+        "coarse_cell_id": 178415,
+        "territorial_index": 173,
+        "model_native_land": true,
+        "model_native_height_m": 40,
+        "livs_lon_lat": [
+          -50.94,
+          -79.95355485768589
+        ],
+        "livs_grid_node_lon_lat": [
+          -51.0,
+          -79.73690410137745
+        ],
+        "earth_lon_lat": [
+          -45.014143316807235,
+          -80.1875373968045
+        ],
+        "earth_center_warp_lon_lat": [
+          -44.95368081839625,
+          -80.39463682314988
+        ],
+        "earth_raster_row_col": [
+          1489,
+          1125
+        ],
+        "earth_center_raster_row_col": [
+          1489,
+          1125
+        ],
+        "earth_raster_land": true,
+        "earth_center_raster_land": true,
+        "source_distance_from_original_earth_km": 3535.9025795179427,
+        "model_distance_from_original_livs_km": 695.7879770093585,
+        "source_dist_to_nearest_sea_raster_km": 2.90430368377397,
+        "model_dist_to_nearest_ocean_raster_km": 0.45669959445987673,
+        "source_coastal_caution": true
+      }
+    },
+    {
+      "original_id": "OMN-MUSCAT",
+      "original_W113": {
+        "earth_lon_lat": [
+          58.41,
+          23.61
+        ],
+        "original_livs_lon_lat": null,
+        "coastline_QA": {
+          "R03_source_land_at_nearest_grid_point": true,
+          "opposite_raster_sample_distance_km": 15.318041344062156,
+          "shoreline_caution": true,
+          "nearest_source_raster_row_col": [
+            450,
+            1987
+          ]
+        },
+        "quality_flags": [
+          "coastal_or_waterbody proximity in coarse 1:110m raster; actual NASA resolution may mix land and sea",
+          "named local motif point only; not country mean and not mapped W110 anchor"
+        ],
+        "retained_excluded_as_location_pair": true
+      },
+      "computed_inverse_livs_lon_lat": [
+        46.890880197379616,
+        22.511812234622774
+      ],
+      "inverse_residual_degree": 2.426503442620742e-12,
+      "inverse_native_containing_row_col": [
+        462,
+        1890
+      ],
+      "inverse_native_cell_id": 1387890,
+      "inverse_native_LIVS_land": false,
+      "inverse_native_Territorial_index": 0,
+      "frozen_country_cells": 2954,
+      "strict_both_land_lowland_coastal_candidates": 630,
+      "eligible_geometry_candidates": 17,
+      "nearest_eligible_pair": {
+        "id": "OMN-MUSCAT-PAIR-02",
+        "kind": "supplemental_same_OMN_territory_geo_motif_pair",
+        "native_cell_id": 1402890,
+        "native_row_col": [
+          467,
+          1890
+        ],
+        "coarse_cell_id": 56178,
+        "territorial_index": 175,
+        "model_native_land": true,
+        "model_native_height_m": 29,
+        "livs_lon_lat": [
+          46.860000000000014,
+          22.12736052924397
+        ],
+        "livs_grid_node_lon_lat": [
+          46.80000000000001,
+          22.168600694217645
+        ],
+        "earth_lon_lat": [
+          58.37956178715308,
+          23.280648762262736
+        ],
+        "earth_center_warp_lon_lat": [
+          58.44095892565788,
+          23.242508204354113
+        ],
+        "earth_raster_row_col": [
+          454,
+          1986
+        ],
+        "earth_center_raster_row_col": [
+          454,
+          1987
+        ],
+        "earth_raster_land": true,
+        "earth_center_raster_land": true,
+        "source_distance_from_original_earth_km": 36.7535908942683,
+        "model_distance_from_original_livs_km": 8.41055752844223,
+        "source_dist_to_nearest_sea_raster_km": 46.18070797699615,
+        "model_dist_to_nearest_ocean_raster_km": 1.7997056005790335,
+        "source_coastal_caution": true
+      },
+      "separate_alternative": null
+    }
+  ]
+}
