@@ -1,0 +1,125 @@
+{
+  "schema": "WORLD107-eastmed-central-design-comparison-v1",
+  "candidate_only": true,
+  "basis_commit": "d5083a59b7c8cc122fec9aa89a24b0095597b6e6",
+  "cell_area_km2": 4.363323129985824,
+  "psx": {
+    "reference": "パレスチナ地域",
+    "pending_token": "W106-PENDING-REF-PSX",
+    "pending_code": 255,
+    "new_cells": 47,
+    "area_km2": 205.07618710933374,
+    "new_reference_components": 1,
+    "min_cell_id": 1066717,
+    "adjacent_old_ids": [],
+    "name_candidate": "セラヴィーン",
+    "recommended": "独立小国候補（条件付き）",
+    "country_count_delta": 1,
+    "autonomy_candidate": "共同市場と自治州、所属先未定",
+    "capital_proposal": "ミルダラ（立地未確定）",
+    "geography": "石灰岩丘陵・湧水段々畑・市場の生活圏候補。標高気候は再検証",
+    "fictional_history": "湧水共同管理の集落→交易市場同盟→議会と水利組合。独立案は共同体の連合から成立、自治案は広域連合に加入。",
+    "industries": [
+      "乾地果樹・食加工",
+      "石材・修復工房",
+      "市場商業・教育・IT・観光"
+    ],
+    "population": {
+      "current_allocated": 0,
+      "reference_2024_approx": 5490000,
+      "comparison_denominator_assumption": 8100000000,
+      "scaled_reference_only": 338888.8888888889,
+      "natural_density_assumptions_per_km2": [
+        150,
+        600
+      ],
+      "natural_sensitivity_population": [
+        30761.42806640006,
+        123045.71226560025
+      ],
+      "mix_75_25_before_global_normalization": [
+        261857.02368326669,
+        284928.09473306674
+      ],
+      "final": null,
+      "notes": "実在人口実績を複製せず比較入力のみ。W105全人口5億は変更せず、地域人口・商業・輸入・上下水・住宅を再照合後に全世界5億に正規化する。密度は仮定、成立能力ではない。"
+    },
+    "dependencies": [
+      "標高・水収支・農地・居住適地",
+      "地形・新規陸接続・隣接国の権限",
+      "代替道路・港・物流",
+      "学校・医療・水・電力・自治体財源",
+      "共通人口台帳と組織ID"
+    ],
+    "sources": [
+      "https://whc.unesco.org/en/list/1492/",
+      "https://www.pcbs.gov.ps/portals/_pcbs/PressRelease/Press_En_PPEnd2024E.pdf",
+      "https://www.pcbs.gov.ps/media/duelruxt/book2709.pdf",
+      "https://documents1.worldbank.org/curated/en/472671640152521943/pdf/Palestinian-Digital-Economy-Assessment.pdf",
+      "https://pcbs.gov.ps/Portals/_Rainbow/Documents/LUS5E.html"
+    ]
+  },
+  "pan": {
+    "reference": "パナマ",
+    "stable_id": "P023",
+    "name": "イスタリア",
+    "existing_island_cells": 118,
+    "existing_hub": {
+      "id": "P023-U01",
+      "cell": 1902805,
+      "longitude": -83.34,
+      "latitude": 8.858804
+    },
+    "pending_token": "W106-PENDING-REF-PAN",
+    "pending_code": 209,
+    "components": [
+      {
+        "min_cell": 1863802,
+        "cells": 543
+      },
+      {
+        "min_cell": 1917778,
+        "cells": 2
+      }
+    ],
+    "new_cells": 545,
+    "area_km2": 2378.011105842274,
+    "old_ref_overlap": 21,
+    "post_ref_overlap": 566,
+    "total_ref_cells": 692,
+    "old_missing_sea_links": [
+      "SEA-0092",
+      "SEA-0093"
+    ],
+    "recommended": "既存P023の多地域国候補として保留して比較、国数増加0、島・両岸の独立した交通支線。",
+    "alternatives": [
+      "A P023島＋復元陸域の一国候補、復元側に行政支所、フェリー接続",
+      "B P023は島のまま、復元部分は独立した国域候補または隣接地域の自治領（国数増加候補、既存ID変更禁止）",
+      "C 旧島・新陸が一国となりながら地域ごとの自治と海峡共同管理。推奨"
+    ],
+    "marine_constraints": {
+      "old_islands_cells": [
+        107,
+        118,
+        54
+      ],
+      "C4_C5_separate": true,
+      "old_hub_positions_preserved": 397,
+      "clearance_erosion_radius_cells": 3,
+      "local_path_edges": 100,
+      "actual_navigation_verified": false
+    },
+    "sources": [
+      "https://pancanal.com/en/history-of-the-panama-canal/",
+      "https://pancanal.com/en/the-land-at-panama/"
+    ],
+    "country_count_delta_recommended": 0
+  },
+  "validation": {
+    "new_land_already_populated": false,
+    "formal_adoption": false,
+    "existing_country_id_modified": false,
+    "real_world_sovereignty_assertion": false,
+    "implementation": false
+  }
+}
