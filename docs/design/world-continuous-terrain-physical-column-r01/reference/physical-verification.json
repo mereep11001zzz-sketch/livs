@@ -1,0 +1,510 @@
+{
+  "P": {
+    "checks": {
+      "SHA_climate": true,
+      "SHA_physical_column": true,
+      "all_array_hashes": true,
+      "all_finite": true,
+      "pressure_positive_descending": true,
+      "height_ascending": true,
+      "mass_capacity_positive": true,
+      "qsat_between_0_and_1": true,
+      "temp_K_positive": true,
+      "year3_vapour_nonnegative": true,
+      "year3_end_saturation_cap": true,
+      "year3_vapour_boundary_exact": true,
+      "year3_virga_condensation_bound": true,
+      "year3_positive_transfers": true,
+      "actual_clock": true,
+      "active_column_mass_relation": true,
+      "layer_mass_pressure_relation": true,
+      "cell_rain_origin": true,
+      "all_12_ledger_rows": true
+    },
+    "all_numerical_checks_pass": true,
+    "mass_interface_residual_kg_m2": 1.2278178473934531e-11,
+    "mass_active_column_residual_kg_m2": 8.185452315956354e-12,
+    "rain_origin_residual_mm": 1.0913936421275139e-11,
+    "rows": [
+      {
+        "year": 1,
+        "season": 0,
+        "total_column_mass_residual": 0.0,
+        "land_residual": -6.984919309616089e-10,
+        "partition_residual": -1.153239281848073e-09,
+        "rain_residual": 0.0,
+        "year3_exact_layer_residuals": null,
+        "tests": {
+          "column_land_partition_and_rain": true,
+          "season_continuity": true,
+          "producer_step_numerical_limits": true
+        }
+      },
+      {
+        "year": 1,
+        "season": 1,
+        "total_column_mass_residual": 0.0,
+        "land_residual": -4.656612873077393e-10,
+        "partition_residual": -3.2014213502407074e-10,
+        "rain_residual": 1.862645149230957e-09,
+        "year3_exact_layer_residuals": null,
+        "tests": {
+          "column_land_partition_and_rain": true,
+          "season_continuity": true,
+          "producer_step_numerical_limits": true
+        }
+      },
+      {
+        "year": 1,
+        "season": 2,
+        "total_column_mass_residual": 9.313225746154785e-10,
+        "land_residual": -1.3969838619232178e-09,
+        "partition_residual": 4.5292836148291826e-10,
+        "rain_residual": 0.0,
+        "year3_exact_layer_residuals": null,
+        "tests": {
+          "column_land_partition_and_rain": true,
+          "season_continuity": true,
+          "producer_step_numerical_limits": true
+        }
+      },
+      {
+        "year": 1,
+        "season": 3,
+        "total_column_mass_residual": -2.3283064365386963e-09,
+        "land_residual": -9.313225746154785e-10,
+        "partition_residual": 9.104041964747012e-10,
+        "rain_residual": 0.0,
+        "year3_exact_layer_residuals": null,
+        "tests": {
+          "column_land_partition_and_rain": true,
+          "season_continuity": true,
+          "producer_step_numerical_limits": true
+        }
+      },
+      {
+        "year": 2,
+        "season": 0,
+        "total_column_mass_residual": -4.656612873077393e-10,
+        "land_residual": -9.313225746154785e-10,
+        "partition_residual": 1.964508555829525e-10,
+        "rain_residual": 1.862645149230957e-09,
+        "year3_exact_layer_residuals": null,
+        "tests": {
+          "column_land_partition_and_rain": true,
+          "season_continuity": true,
+          "producer_step_numerical_limits": true
+        }
+      },
+      {
+        "year": 2,
+        "season": 1,
+        "total_column_mass_residual": 9.313225746154785e-10,
+        "land_residual": -3.725290298461914e-09,
+        "partition_residual": -4.147295840084553e-10,
+        "rain_residual": 0.0,
+        "year3_exact_layer_residuals": null,
+        "tests": {
+          "column_land_partition_and_rain": true,
+          "season_continuity": true,
+          "producer_step_numerical_limits": true
+        }
+      },
+      {
+        "year": 2,
+        "season": 2,
+        "total_column_mass_residual": 0.0,
+        "land_residual": 0.0,
+        "partition_residual": 4.94765117764473e-10,
+        "rain_residual": 0.0,
+        "year3_exact_layer_residuals": null,
+        "tests": {
+          "column_land_partition_and_rain": true,
+          "season_continuity": true,
+          "producer_step_numerical_limits": true
+        }
+      },
+      {
+        "year": 2,
+        "season": 3,
+        "total_column_mass_residual": -4.656612873077393e-10,
+        "land_residual": 0.0,
+        "partition_residual": 5.866240826435387e-10,
+        "rain_residual": 0.0,
+        "year3_exact_layer_residuals": null,
+        "tests": {
+          "column_land_partition_and_rain": true,
+          "season_continuity": true,
+          "producer_step_numerical_limits": true
+        }
+      },
+      {
+        "year": 3,
+        "season": 0,
+        "total_column_mass_residual": 9.313225746154785e-10,
+        "land_residual": 0.0,
+        "partition_residual": -5.493347998708487e-10,
+        "rain_residual": 0.0,
+        "year3_exact_layer_residuals": {
+          "lower_layer_mass_residual_mm_cell": 2.3283064365386963e-09,
+          "upper_layer_mass_residual_mm_cell": -6.984919309616089e-10,
+          "array_ledger_max_abs": 0.0
+        },
+        "tests": {
+          "column_land_partition_and_rain": true,
+          "season_continuity": true,
+          "producer_step_numerical_limits": true,
+          "all_year3_arrays_match_ledger": true,
+          "year3_independent_layer_column": true
+        }
+      },
+      {
+        "year": 3,
+        "season": 1,
+        "total_column_mass_residual": 1.862645149230957e-09,
+        "land_residual": 0.0,
+        "partition_residual": -2.9831426218152046e-10,
+        "rain_residual": -1.862645149230957e-09,
+        "year3_exact_layer_residuals": {
+          "lower_layer_mass_residual_mm_cell": 3.4924596548080444e-09,
+          "upper_layer_mass_residual_mm_cell": -1.3969838619232178e-09,
+          "array_ledger_max_abs": 0.0
+        },
+        "tests": {
+          "column_land_partition_and_rain": true,
+          "season_continuity": true,
+          "producer_step_numerical_limits": true,
+          "all_year3_arrays_match_ledger": true,
+          "year3_independent_layer_column": true
+        }
+      },
+      {
+        "year": 3,
+        "season": 2,
+        "total_column_mass_residual": 0.0,
+        "land_residual": -1.862645149230957e-09,
+        "partition_residual": -8.458300726488233e-10,
+        "rain_residual": 0.0,
+        "year3_exact_layer_residuals": {
+          "lower_layer_mass_residual_mm_cell": -2.0954757928848267e-09,
+          "upper_layer_mass_residual_mm_cell": 2.0954757928848267e-09,
+          "array_ledger_max_abs": 0.0
+        },
+        "tests": {
+          "column_land_partition_and_rain": true,
+          "season_continuity": true,
+          "producer_step_numerical_limits": true,
+          "all_year3_arrays_match_ledger": true,
+          "year3_independent_layer_column": true
+        }
+      },
+      {
+        "year": 3,
+        "season": 3,
+        "total_column_mass_residual": -1.862645149230957e-09,
+        "land_residual": 0.0,
+        "partition_residual": 1.8935679690912366e-09,
+        "rain_residual": 3.725290298461914e-09,
+        "year3_exact_layer_residuals": {
+          "lower_layer_mass_residual_mm_cell": -2.3283064365386963e-09,
+          "upper_layer_mass_residual_mm_cell": -6.984919309616089e-10,
+          "array_ledger_max_abs": 0.0
+        },
+        "tests": {
+          "column_land_partition_and_rain": true,
+          "season_continuity": true,
+          "producer_step_numerical_limits": true,
+          "all_year3_arrays_match_ledger": true,
+          "year3_independent_layer_column": true
+        }
+      }
+    ],
+    "prescribed_dry_air_local_relative_mass_residual": [
+      [
+        0.06743529250037479,
+        0.38095694127738794,
+        0.7580520106867518,
+        5.896108321917624
+      ],
+      [
+        0.07354722133441866,
+        0.4330722614154118,
+        1.0640664061740697,
+        9.535252815619149
+      ],
+      [
+        0.06702124598421652,
+        0.3858535522370366,
+        0.7733167064277848,
+        5.966056510536633
+      ],
+      [
+        0.07327751739539641,
+        0.4189555633422311,
+        0.8740042089042306,
+        7.978859426710151
+      ]
+    ],
+    "deliberately_not_acceptance": [
+      "local dry-air continuity not solved; nonzero dry-air residual recorded",
+      "latent heating diagnostic only, energy closure not solved",
+      "stepwise donor arrays and individual layer starts/ends first two model years not saved",
+      "inland water evaporation omitted",
+      "legacy 128 step W110 gate values not comparable to physical56-day amounts; frozen raw count only"
+    ]
+  },
+  "PF": {
+    "checks": {
+      "SHA_climate": true,
+      "SHA_physical_column": true,
+      "all_array_hashes": true,
+      "all_finite": true,
+      "pressure_positive_descending": true,
+      "height_ascending": true,
+      "mass_capacity_positive": true,
+      "qsat_between_0_and_1": true,
+      "temp_K_positive": true,
+      "year3_vapour_nonnegative": true,
+      "year3_end_saturation_cap": true,
+      "year3_vapour_boundary_exact": true,
+      "year3_virga_condensation_bound": true,
+      "year3_positive_transfers": true,
+      "actual_clock": true,
+      "active_column_mass_relation": true,
+      "layer_mass_pressure_relation": true,
+      "cell_rain_origin": true,
+      "all_12_ledger_rows": true
+    },
+    "all_numerical_checks_pass": true,
+    "mass_interface_residual_kg_m2": 1.1368683772161603e-11,
+    "mass_active_column_residual_kg_m2": 8.185452315956354e-12,
+    "rain_origin_residual_mm": 9.094947017729282e-12,
+    "rows": [
+      {
+        "year": 1,
+        "season": 0,
+        "total_column_mass_residual": -4.656612873077393e-10,
+        "land_residual": -1.3969838619232178e-09,
+        "partition_residual": -1.8349055608268827e-10,
+        "rain_residual": -1.862645149230957e-09,
+        "year3_exact_layer_residuals": null,
+        "tests": {
+          "column_land_partition_and_rain": true,
+          "season_continuity": true,
+          "producer_step_numerical_limits": true
+        }
+      },
+      {
+        "year": 1,
+        "season": 1,
+        "total_column_mass_residual": 4.656612873077393e-10,
+        "land_residual": -1.1641532182693481e-09,
+        "partition_residual": -5.820766091346741e-11,
+        "rain_residual": 1.862645149230957e-09,
+        "year3_exact_layer_residuals": null,
+        "tests": {
+          "column_land_partition_and_rain": true,
+          "season_continuity": true,
+          "producer_step_numerical_limits": true
+        }
+      },
+      {
+        "year": 1,
+        "season": 2,
+        "total_column_mass_residual": -4.656612873077393e-10,
+        "land_residual": -9.313225746154785e-10,
+        "partition_residual": -2.1009327610954642e-10,
+        "rain_residual": 0.0,
+        "year3_exact_layer_residuals": null,
+        "tests": {
+          "column_land_partition_and_rain": true,
+          "season_continuity": true,
+          "producer_step_numerical_limits": true
+        }
+      },
+      {
+        "year": 1,
+        "season": 3,
+        "total_column_mass_residual": 1.862645149230957e-09,
+        "land_residual": -4.656612873077393e-10,
+        "partition_residual": -1.4179022400639951e-09,
+        "rain_residual": -3.725290298461914e-09,
+        "year3_exact_layer_residuals": null,
+        "tests": {
+          "column_land_partition_and_rain": true,
+          "season_continuity": true,
+          "producer_step_numerical_limits": true
+        }
+      },
+      {
+        "year": 2,
+        "season": 0,
+        "total_column_mass_residual": 0.0,
+        "land_residual": -1.3969838619232178e-09,
+        "partition_residual": 1.0486473911441863e-09,
+        "rain_residual": 0.0,
+        "year3_exact_layer_residuals": null,
+        "tests": {
+          "column_land_partition_and_rain": true,
+          "season_continuity": true,
+          "producer_step_numerical_limits": true
+        }
+      },
+      {
+        "year": 2,
+        "season": 1,
+        "total_column_mass_residual": 0.0,
+        "land_residual": -4.656612873077393e-10,
+        "partition_residual": 7.275957614183426e-10,
+        "rain_residual": 0.0,
+        "year3_exact_layer_residuals": null,
+        "tests": {
+          "column_land_partition_and_rain": true,
+          "season_continuity": true,
+          "producer_step_numerical_limits": true
+        }
+      },
+      {
+        "year": 2,
+        "season": 2,
+        "total_column_mass_residual": -9.313225746154785e-10,
+        "land_residual": -1.3969838619232178e-09,
+        "partition_residual": -5.347828846424818e-10,
+        "rain_residual": -1.862645149230957e-09,
+        "year3_exact_layer_residuals": null,
+        "tests": {
+          "column_land_partition_and_rain": true,
+          "season_continuity": true,
+          "producer_step_numerical_limits": true
+        }
+      },
+      {
+        "year": 2,
+        "season": 3,
+        "total_column_mass_residual": 1.862645149230957e-09,
+        "land_residual": -9.313225746154785e-10,
+        "partition_residual": -1.5934347175061703e-09,
+        "rain_residual": -1.862645149230957e-09,
+        "year3_exact_layer_residuals": null,
+        "tests": {
+          "column_land_partition_and_rain": true,
+          "season_continuity": true,
+          "producer_step_numerical_limits": true
+        }
+      },
+      {
+        "year": 3,
+        "season": 0,
+        "total_column_mass_residual": 9.313225746154785e-10,
+        "land_residual": -4.656612873077393e-10,
+        "partition_residual": -5.743459041696042e-10,
+        "rain_residual": 0.0,
+        "year3_exact_layer_residuals": {
+          "lower_layer_mass_residual_mm_cell": 6.05359673500061e-09,
+          "upper_layer_mass_residual_mm_cell": -3.958120942115784e-09,
+          "array_ledger_max_abs": 0.0
+        },
+        "tests": {
+          "column_land_partition_and_rain": true,
+          "season_continuity": true,
+          "producer_step_numerical_limits": true,
+          "all_year3_arrays_match_ledger": true,
+          "year3_independent_layer_column": true
+        }
+      },
+      {
+        "year": 3,
+        "season": 1,
+        "total_column_mass_residual": 0.0,
+        "land_residual": -1.862645149230957e-09,
+        "partition_residual": -1.0113581083714962e-09,
+        "rain_residual": -1.862645149230957e-09,
+        "year3_exact_layer_residuals": {
+          "lower_layer_mass_residual_mm_cell": 3.259629011154175e-09,
+          "upper_layer_mass_residual_mm_cell": -5.122274160385132e-09,
+          "array_ledger_max_abs": 0.0
+        },
+        "tests": {
+          "column_land_partition_and_rain": true,
+          "season_continuity": true,
+          "producer_step_numerical_limits": true,
+          "all_year3_arrays_match_ledger": true,
+          "year3_independent_layer_column": true
+        }
+      },
+      {
+        "year": 3,
+        "season": 2,
+        "total_column_mass_residual": 0.0,
+        "land_residual": -1.3969838619232178e-09,
+        "partition_residual": 8.62200977280736e-10,
+        "rain_residual": 0.0,
+        "year3_exact_layer_residuals": {
+          "lower_layer_mass_residual_mm_cell": -9.313225746154785e-10,
+          "upper_layer_mass_residual_mm_cell": 0.0,
+          "array_ledger_max_abs": 0.0
+        },
+        "tests": {
+          "column_land_partition_and_rain": true,
+          "season_continuity": true,
+          "producer_step_numerical_limits": true,
+          "all_year3_arrays_match_ledger": true,
+          "year3_independent_layer_column": true
+        }
+      },
+      {
+        "year": 3,
+        "season": 3,
+        "total_column_mass_residual": 0.0,
+        "land_residual": -1.862645149230957e-09,
+        "partition_residual": 9.522409527562559e-10,
+        "rain_residual": 0.0,
+        "year3_exact_layer_residuals": {
+          "lower_layer_mass_residual_mm_cell": -9.313225746154785e-10,
+          "upper_layer_mass_residual_mm_cell": 1.1641532182693481e-09,
+          "array_ledger_max_abs": 0.0
+        },
+        "tests": {
+          "column_land_partition_and_rain": true,
+          "season_continuity": true,
+          "producer_step_numerical_limits": true,
+          "all_year3_arrays_match_ledger": true,
+          "year3_independent_layer_column": true
+        }
+      }
+    ],
+    "prescribed_dry_air_local_relative_mass_residual": [
+      [
+        0.06797585424878393,
+        0.34770156334157803,
+        0.6408132259305682,
+        3.261595450647262
+      ],
+      [
+        0.07375950893944098,
+        0.40395172674429486,
+        0.9010132869586464,
+        6.200144118969844
+      ],
+      [
+        0.06743529249936836,
+        0.34987939128934004,
+        0.6544966657883846,
+        3.7386199206498003
+      ],
+      [
+        0.07284672767958963,
+        0.39442604246049295,
+        0.8251765934680972,
+        6.2970953167765495
+      ]
+    ],
+    "deliberately_not_acceptance": [
+      "local dry-air continuity not solved; nonzero dry-air residual recorded",
+      "latent heating diagnostic only, energy closure not solved",
+      "stepwise donor arrays and individual layer starts/ends first two model years not saved",
+      "inland water evaporation omitted",
+      "legacy 128 step W110 gate values not comparable to physical56-day amounts; frozen raw count only"
+    ]
+  }
+}

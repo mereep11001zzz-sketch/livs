@@ -1,0 +1,645 @@
+{
+  "status": "conditional dynamic biome/soil/resource screen; W61 lake and W63 ice not recalculated, no final resource overlay",
+  "source_SHA256": {
+    "zones.json": "d6ff6dbb501d9dc25b71d0634bfd7bd2fa61c6d287e84506476b75b0dc2f55db",
+    "biome-review.json": "337547de9d7bae15949628f2152d329dcadbcd6967294505f94dd59e80d241cf",
+    "territorial-allocation-candidate.npz": "78fe31a31de0c0e07c2c6e94f3bf26031cff090e6c1f3c80336e490c6b194a65",
+    "combined-land-topology.npz": "8a46b0603b899697ac1f4e48b83f0a6be92f6c3e0047a31768e124e769d957c1",
+    "terrain-C-patch.npz": "33e35f29566617e1c72c52fe651e5d97ae5142a6907aae771477ede96371257b",
+    "island-patch.npz": "aa4b2c3e8a6967e06139e740ae23f5d5af2e9193a887d7a5964f47d79f85dbd7",
+    "elevation-candidate.npz": "d913d8003a2491993a097bf7131c7914bba59c059687cb978cafbe974f6ca216"
+  },
+  "height_SHA256": "c190ef4dce6cdb4a780e3579ec3ee37e60656226a87c62f5df72ffd5205463ff",
+  "land_SHA256": "f20a768d0e5eef894f078fe83c87062798f8afa6e2dfda9ff6ac1ce5ca0bad7e",
+  "source_W62_W64_W65": "8b298edab8733e044cf81ce68df84f2ab5e67f0c",
+  "area_per_cell_km2": 4.363323129985823,
+  "regional": {
+    "sample_union": {
+      "cells": 55653,
+      "area_km2": 242832.02215310102,
+      "slope_percent_p50_p95_max": [
+        0.20333541929721832,
+        7.3730402946472,
+        40.14723587036133
+      ],
+      "conditional_geometry_area_km2": {
+        "slope_3p5pct_geometry": 219985.66224449527,
+        "slope_4p5pct_geometry": 223192.70474503483,
+        "coast_context_7x7": 24604.779129990056,
+        "unresolved_inland_water_context_7x7": 488.6921905584122,
+        "prospect_proximity_prior_only": 6366.088446649316,
+        "drainage_near": 51111.967144653936,
+        "positive_spill_fill": 5667.956745851585,
+        "deposition_geometry_proxy": 25459.99046346728
+      },
+      "material_geography_only_counts": {
+        "1": 47325,
+        "2": 1034,
+        "3": 1459,
+        "4": 0,
+        "5": 5835
+      }
+    },
+    "restored_land": {
+      "cells": 31755,
+      "area_km2": 138557.32599269983,
+      "slope_percent_p50_p95_max": [
+        0.16778092086315155,
+        11.281925392150875,
+        40.14723587036133
+      ],
+      "conditional_geometry_area_km2": {
+        "slope_3p5pct_geometry": 119563.78040787153,
+        "slope_4p5pct_geometry": 121806.52849668424,
+        "coast_context_7x7": 23348.14206855414,
+        "unresolved_inland_water_context_7x7": 318.5225884889651,
+        "prospect_proximity_prior_only": 0.0,
+        "drainage_near": 29443.704481144334,
+        "positive_spill_fill": 2866.7032964006858,
+        "deposition_geometry_proxy": 12038.408515630887
+      },
+      "material_geography_only_counts": {
+        "1": 28996,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 2759
+      }
+    },
+    "P143": {
+      "cells": 2954,
+      "area_km2": 12889.256525978122,
+      "slope_percent_p50_p95_max": [
+        0.16598013043403625,
+        17.019432067871094,
+        40.14723587036133
+      ],
+      "conditional_geometry_area_km2": {
+        "slope_3p5pct_geometry": 8966.629032120867,
+        "slope_4p5pct_geometry": 9917.833474457777,
+        "coast_context_7x7": 2447.824275922047,
+        "unresolved_inland_water_context_7x7": 0.0,
+        "prospect_proximity_prior_only": 0.0,
+        "drainage_near": 1256.637061435917,
+        "positive_spill_fill": 0.0,
+        "deposition_geometry_proxy": 449.42228238853977
+      },
+      "material_geography_only_counts": {
+        "1": 2851,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 103
+      }
+    },
+    "P144": {
+      "cells": 780,
+      "area_km2": 3403.3920413889423,
+      "slope_percent_p50_p95_max": [
+        0.13824758678674698,
+        16.84962482452392,
+        34.11968231201172
+      ],
+      "conditional_geometry_area_km2": {
+        "slope_3p5pct_geometry": 2761.983541281026,
+        "slope_4p5pct_geometry": 2801.2534494508986,
+        "coast_context_7x7": 999.2009967667535,
+        "unresolved_inland_water_context_7x7": 0.0,
+        "prospect_proximity_prior_only": 0.0,
+        "drainage_near": 1269.7270308258746,
+        "positive_spill_fill": 0.0,
+        "deposition_geometry_proxy": 506.1454830783555
+      },
+      "material_geography_only_counts": {
+        "1": 664,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 116
+      }
+    },
+    "P145": {
+      "cells": 137,
+      "area_km2": 597.7752688080578,
+      "slope_percent_p50_p95_max": [
+        0.14052920043468475,
+        0.27907853722572296,
+        0.404477059841156
+      ],
+      "conditional_geometry_area_km2": {
+        "slope_3p5pct_geometry": 597.7752688080578,
+        "slope_4p5pct_geometry": 597.7752688080578,
+        "coast_context_7x7": 235.61944901923445,
+        "unresolved_inland_water_context_7x7": 0.0,
+        "prospect_proximity_prior_only": 0.0,
+        "drainage_near": 21.816615649929116,
+        "positive_spill_fill": 0.0,
+        "deposition_geometry_proxy": 0.0
+      },
+      "material_geography_only_counts": {
+        "1": 137,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 0
+      }
+    },
+    "P146": {
+      "cells": 125,
+      "area_km2": 545.4153912482279,
+      "slope_percent_p50_p95_max": [
+        0.20006923377513885,
+        0.26640492081642153,
+        0.3440667688846588
+      ],
+      "conditional_geometry_area_km2": {
+        "slope_3p5pct_geometry": 545.4153912482279,
+        "slope_4p5pct_geometry": 545.4153912482279,
+        "coast_context_7x7": 462.5122517784973,
+        "unresolved_inland_water_context_7x7": 117.80972450961723,
+        "prospect_proximity_prior_only": 0.0,
+        "drainage_near": 17.453292519943293,
+        "positive_spill_fill": 0.0,
+        "deposition_geometry_proxy": 0.0
+      },
+      "material_geography_only_counts": {
+        "1": 125,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 0
+      }
+    },
+    "P147": {
+      "cells": 47,
+      "area_km2": 205.0761871093337,
+      "slope_percent_p50_p95_max": [
+        0.11219774931669235,
+        0.17806292623281478,
+        0.20403596758842468
+      ],
+      "conditional_geometry_area_km2": {
+        "slope_3p5pct_geometry": 205.0761871093337,
+        "slope_4p5pct_geometry": 205.0761871093337,
+        "coast_context_7x7": 87.26646259971646,
+        "unresolved_inland_water_context_7x7": 0.0,
+        "prospect_proximity_prior_only": 0.0,
+        "drainage_near": 0.0,
+        "positive_spill_fill": 0.0,
+        "deposition_geometry_proxy": 0.0
+      },
+      "material_geography_only_counts": {
+        "1": 47,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 0
+      }
+    }
+  },
+  "physical_reserves": null,
+  "potable_supply": null,
+  "harvest_yield": null,
+  "dynamic": {
+    "climate_sha256": "e09544da0d6d272f3bafb3406b34a4743361902786c1cbcc59455e2b937e156d",
+    "water_sha256": "e09544da0d6d272f3bafb3406b34a4743361902786c1cbcc59455e2b937e156d",
+    "root_bucket_residual_mm": 0.0,
+    "regional": {
+      "sample_union": {
+        "biome_potential_counts": {
+          "1": 0,
+          "2": 227,
+          "3": 1040,
+          "4": 0,
+          "5": 621,
+          "6": 1205,
+          "7": 1476,
+          "8": 46312,
+          "9": 772,
+          "10": 2849,
+          "11": 1151
+        },
+        "sensitive_cells": 459,
+        "conditional_rainfed_screen_km2": 990.4743505067819,
+        "conditional_needswater_screen_km2": 186126.27475580527,
+        "conditional_forest_screen_km2": 6627.887834448466,
+        "root_capacity_mm_mean": 87.02682495117188,
+        "water_satisfaction_mean": 0.10227324068546295
+      },
+      "restored_land": {
+        "biome_potential_counts": {
+          "1": 0,
+          "2": 227,
+          "3": 1040,
+          "4": 0,
+          "5": 589,
+          "6": 987,
+          "7": 788,
+          "8": 28124,
+          "9": 0,
+          "10": 0,
+          "11": 0
+        },
+        "sensitive_cells": 435,
+        "conditional_rainfed_screen_km2": 693.7683776677459,
+        "conditional_needswater_screen_km2": 114698.67511793734,
+        "conditional_forest_screen_km2": 2962.696405260374,
+        "root_capacity_mm_mean": 88.63992309570312,
+        "water_satisfaction_mean": 0.08590960502624512
+      },
+      "P143": {
+        "biome_potential_counts": {
+          "1": 0,
+          "2": 0,
+          "3": 69,
+          "4": 0,
+          "5": 0,
+          "6": 0,
+          "7": 30,
+          "8": 2855,
+          "9": 0,
+          "10": 0,
+          "11": 0
+        },
+        "sensitive_cells": 0,
+        "conditional_rainfed_screen_km2": 0.0,
+        "conditional_needswater_screen_km2": 8966.629032120867,
+        "conditional_forest_screen_km2": 0.0,
+        "root_capacity_mm_mean": 75.55152130126953,
+        "water_satisfaction_mean": 0.019016528502106667
+      },
+      "P144": {
+        "biome_potential_counts": {
+          "1": 0,
+          "2": 0,
+          "3": 174,
+          "4": 0,
+          "5": 0,
+          "6": 11,
+          "7": 51,
+          "8": 544,
+          "9": 0,
+          "10": 0,
+          "11": 0
+        },
+        "sensitive_cells": 0,
+        "conditional_rainfed_screen_km2": 0.0,
+        "conditional_needswater_screen_km2": 2761.983541281026,
+        "conditional_forest_screen_km2": 0.0,
+        "root_capacity_mm_mean": 92.41764831542969,
+        "water_satisfaction_mean": 0.1445562094449997
+      },
+      "P145": {
+        "biome_potential_counts": {
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0,
+          "5": 0,
+          "6": 0,
+          "7": 0,
+          "8": 137,
+          "9": 0,
+          "10": 0,
+          "11": 0
+        },
+        "sensitive_cells": 0,
+        "conditional_rainfed_screen_km2": 0.0,
+        "conditional_needswater_screen_km2": 597.7752688080578,
+        "conditional_forest_screen_km2": 0.0,
+        "root_capacity_mm_mean": 87.04048919677734,
+        "water_satisfaction_mean": 0.0
+      },
+      "P146": {
+        "biome_potential_counts": {
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0,
+          "5": 0,
+          "6": 0,
+          "7": 0,
+          "8": 125,
+          "9": 0,
+          "10": 0,
+          "11": 0
+        },
+        "sensitive_cells": 0,
+        "conditional_rainfed_screen_km2": 0.0,
+        "conditional_needswater_screen_km2": 427.6056667386107,
+        "conditional_forest_screen_km2": 0.0,
+        "root_capacity_mm_mean": 86.70437622070312,
+        "water_satisfaction_mean": 0.011729649268090725
+      },
+      "P147": {
+        "biome_potential_counts": {
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0,
+          "5": 0,
+          "6": 0,
+          "7": 0,
+          "8": 47,
+          "9": 0,
+          "10": 0,
+          "11": 0
+        },
+        "sensitive_cells": 0,
+        "conditional_rainfed_screen_km2": 0.0,
+        "conditional_needswater_screen_km2": 205.0761871093337,
+        "conditional_forest_screen_km2": 0.0,
+        "root_capacity_mm_mean": 87.33714294433594,
+        "water_satisfaction_mean": 0.0019749989733099937
+      }
+    },
+    "W62_17_sites_raw_thermal_water_revisit": [
+      {
+        "id": "C1-S",
+        "cells": 1460,
+        "prior_W62_expected_share": 1.0,
+        "new_uncorrected_expected_share": 0.0,
+        "expected_code": [
+          2,
+          3,
+          6
+        ],
+        "sensitivity_share": 0.0,
+        "ice_override_recomputed": false,
+        "formal_pass": null
+      },
+      {
+        "id": "C1-P",
+        "cells": 1151,
+        "prior_W62_expected_share": 1.0,
+        "new_uncorrected_expected_share": 1.0,
+        "expected_code": [
+          10,
+          11
+        ],
+        "sensitivity_share": 0.0,
+        "ice_override_recomputed": false,
+        "formal_pass": null
+      },
+      {
+        "id": "C1-I",
+        "cells": 722,
+        "prior_W62_expected_share": 0.9889196675900277,
+        "new_uncorrected_expected_share": 0.0,
+        "expected_code": [
+          3,
+          4,
+          5
+        ],
+        "sensitivity_share": 0.0,
+        "ice_override_recomputed": false,
+        "formal_pass": null
+      },
+      {
+        "id": "C1-N",
+        "cells": 1460,
+        "prior_W62_expected_share": 1.0,
+        "new_uncorrected_expected_share": 0.0,
+        "expected_code": [
+          9,
+          10
+        ],
+        "sensitivity_share": 0.0,
+        "ice_override_recomputed": false,
+        "formal_pass": null
+      },
+      {
+        "id": "C2-M",
+        "cells": 1456,
+        "prior_W62_expected_share": 1.0,
+        "new_uncorrected_expected_share": 0.4766483516483517,
+        "expected_code": [
+          5,
+          9,
+          6
+        ],
+        "sensitivity_share": 0.0,
+        "ice_override_recomputed": false,
+        "formal_pass": null
+      },
+      {
+        "id": "C2-S",
+        "cells": 740,
+        "prior_W62_expected_share": 0.9743243243243244,
+        "new_uncorrected_expected_share": 0.1918918918918919,
+        "expected_code": [
+          4,
+          5,
+          6
+        ],
+        "sensitivity_share": 0.0,
+        "ice_override_recomputed": false,
+        "formal_pass": null
+      },
+      {
+        "id": "C3-T",
+        "cells": 2176,
+        "prior_W62_expected_share": 1.0,
+        "new_uncorrected_expected_share": 0.0,
+        "expected_code": [
+          1
+        ],
+        "sensitivity_share": 0.0,
+        "ice_override_recomputed": false,
+        "formal_pass": null
+      },
+      {
+        "id": "C3-D",
+        "cells": 1797,
+        "prior_W62_expected_share": 0.8369504730105731,
+        "new_uncorrected_expected_share": 1.0,
+        "expected_code": [
+          7,
+          8
+        ],
+        "sensitivity_share": 0.0,
+        "ice_override_recomputed": false,
+        "formal_pass": null
+      },
+      {
+        "id": "C3-S",
+        "cells": 1454,
+        "prior_W62_expected_share": 0.5832187070151307,
+        "new_uncorrected_expected_share": 0.1953232462173315,
+        "expected_code": [
+          6,
+          7,
+          3,
+          2
+        ],
+        "sensitivity_share": 0.0,
+        "ice_override_recomputed": false,
+        "formal_pass": null
+      },
+      {
+        "id": "C4-P",
+        "cells": 2586,
+        "prior_W62_expected_share": 0.697215777262181,
+        "new_uncorrected_expected_share": 0.12064965197215777,
+        "expected_code": [
+          6,
+          7
+        ],
+        "sensitivity_share": 0.009280742459396751,
+        "ice_override_recomputed": false,
+        "formal_pass": null
+      },
+      {
+        "id": "C4-W",
+        "cells": 1459,
+        "prior_W62_expected_share": 0.9465387251542152,
+        "new_uncorrected_expected_share": 0.9465387251542152,
+        "expected_code": [
+          10,
+          11
+        ],
+        "sensitivity_share": 0.0,
+        "ice_override_recomputed": false,
+        "formal_pass": null
+      },
+      {
+        "id": "C5-T",
+        "cells": 2166,
+        "prior_W62_expected_share": 1.0,
+        "new_uncorrected_expected_share": 0.0,
+        "expected_code": [
+          1,
+          2
+        ],
+        "sensitivity_share": 0.0,
+        "ice_override_recomputed": false,
+        "formal_pass": null
+      },
+      {
+        "id": "C5-S",
+        "cells": 1462,
+        "prior_W62_expected_share": 0.9979480164158687,
+        "new_uncorrected_expected_share": 0.0,
+        "expected_code": [
+          6,
+          7
+        ],
+        "sensitivity_share": 0.0,
+        "ice_override_recomputed": false,
+        "formal_pass": null
+      },
+      {
+        "id": "C6-D",
+        "cells": 1457,
+        "prior_W62_expected_share": 1.0,
+        "new_uncorrected_expected_share": 1.0,
+        "expected_code": [
+          7,
+          8
+        ],
+        "sensitivity_share": 0.0,
+        "ice_override_recomputed": false,
+        "formal_pass": null
+      },
+      {
+        "id": "C6-E",
+        "cells": 884,
+        "prior_W62_expected_share": 1.0,
+        "new_uncorrected_expected_share": 0.0,
+        "expected_code": [
+          3,
+          4,
+          5,
+          6
+        ],
+        "sensitivity_share": 0.0,
+        "ice_override_recomputed": false,
+        "formal_pass": null
+      },
+      {
+        "id": "C7-I",
+        "cells": 1062,
+        "prior_W62_expected_share": 1.0,
+        "new_uncorrected_expected_share": 1.0,
+        "expected_code": [
+          11
+        ],
+        "sensitivity_share": 0.0,
+        "ice_override_recomputed": false,
+        "formal_pass": null
+      },
+      {
+        "id": "C7-C",
+        "cells": 406,
+        "prior_W62_expected_share": 1.0,
+        "new_uncorrected_expected_share": 1.0,
+        "expected_code": [
+          10,
+          11
+        ],
+        "sensitivity_share": 0.0,
+        "ice_override_recomputed": false,
+        "formal_pass": null
+      }
+    ],
+    "computed_global_hashes_not_saved": {
+      "land_order": "row-major selected native lands, all new plus 17 original W62 circles",
+      "land_cells": 55653,
+      "resource_bits": "1 rainfed conditional, 2 needswater conditional, 4 forest conditional",
+      "hashes": {
+        "material_motif": "9052d6848127d883e326e02fd8e4c2958e29f7c556298c4bc6b2ba891e85880f",
+        "raw_biome_code": "544cfe16bb10a8fa6508f30d21ea9608e25875ffbf82a3a5c74153a56b557dd7",
+        "soil_sensitive": "1b54b99f95cba02bff1b36e337ba30615779029d278194a27fb00c9a0c504476",
+        "conditional_resource_bits": "e0de41e2f5c1b3877d333530e3e1191658a613f993bc0bb5f99647e50374ced1",
+        "capacity_mm": "7d58f65257be11cd7df66d1541b38bdc326c37d3867bfe1ac158dc8d5aa9e7ae",
+        "satisfaction": "a7efe0904d64a0c01c7876e7112cdbd12eccd050806988b3aed66019b3fc46ff"
+      }
+    }
+  },
+  "W110_conditional": {
+    "sample_only": true,
+    "formal_ecology_adoption": false,
+    "W59_columns_from_same_matched_atmosphere_only": true,
+    "no_new_lake_or_ice_or_geology": true
+  },
+  "terrain_patch_sha256": "244bff064470f2f0d7720135a13ec785f167676b5be8534f9481fef4850bd9e2",
+  "accum_sha256": "924595904ad06de3ff0dbed710be48920db0617c70b2f18f18ab6f63cead1683",
+  "spill_sha256": "299942e537ccaf277b9695a72eb8288508e06cdd11f33bca178ce8a98af8c2e1",
+  "W116_case": "P",
+  "W116_terrain": "D",
+  "W116_matched_checks": {
+    "climate_hash": true,
+    "climate_native_height_exact": true,
+    "land_fraction_exact": true,
+    "land_P_valid": true,
+    "land_P_zero_outside_land": true,
+    "land_E_valid": true,
+    "land_E_zero_outside_land": true,
+    "runoff_valid": true,
+    "runoff_zero_outside_land": true,
+    "snowfall_valid": true,
+    "snowfall_zero_outside_land": true,
+    "melt_valid": true,
+    "melt_zero_outside_land": true,
+    "maximum_atmosphere_residual_mm_cell": true,
+    "maximum_land_residual_mm_cell": true,
+    "maximum_precip_partition_residual_mm_cell": true,
+    "exactly_12_mass_checks": true,
+    "physical_56_steps_6h": true,
+    "physical_combined_rain_origin": true,
+    "physical_step_ledger": true,
+    "physical_storage_and_saturation": true,
+    "routing_exact_z": true,
+    "routing_exact_land": true,
+    "routing_exact_sea": true,
+    "routing_exact_acc": true,
+    "routing_exact_spill": true,
+    "ecology_exact_z": true,
+    "ecology_exact_land": true,
+    "ecology_exact_acc": true,
+    "ecology_exact_spill": true,
+    "root_bucket_conservation": true
+  },
+  "atmosphere_review_sha256": "ecad7c22eda755fbc93cd75319c4bf89d7d3de566a7d48a3fa5459f7b43cb04a",
+  "W116_temporal_comparability": "raw frozen legacy W62 thresholds on physical 56-day model year; not physically comparable ecological acceptance"
+}

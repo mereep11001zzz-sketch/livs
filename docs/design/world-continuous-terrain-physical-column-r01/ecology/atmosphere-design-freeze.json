@@ -1,0 +1,11 @@
+{
+ "base": "WORLD115 4d823bc7bbd3ecb8b6771edbea879c754f594249",
+ "baseline": "G old illustrative two-layer column, D terrain, preserved. E/H/EH/D/U are external comparisons.",
+ "factorial": {"F":"new continuous F terrain only; unchanged G column and forcing formulas", "P":"D terrain, new mass/pressure/saturation column, G lower/upper winds as prescribed transport fields", "PF":"F terrain, same P column and forcing equations"},
+ "time": "Physical P/PF actual world 56-day model year (4x14d, 6h/step, 56 steps/season), 3 years. Legacy G/F 128 old design steps/season; old units cannot be presumed physical. Fixed W110 gates computed raw for traceability; 365.25/56 annualized precipitation shape only as separate reference-series diagnostic, not a new acceptance criterion.",
+ "physical_scope": "Hydrostatic pressure/mass capacity, prescribed source temperature/wind, conservative vapor remap, explicit humidity-deficit evaporation, equal-mass mixing between two prescribed layers, saturation condensation/virga and water ledger; not prognostic momentum, air-mass/pressure continuity or energy closure. Remap dry-layer mass as independent continuity diagnostic; no insertion of observations as precipitation.",
+ "predeclared_constants": {"dt_s":21600,"g_m_s2":9.80665,"radius_m":1250000,"CE":0.0012,"mixing_tau_s":86400,"soil_capacity_mm_land":100,"soil_drain_tau_days":7,"degree_day_melt_mm_K_day":3,"initial_water_RH":0.5,"latent_heat_J_kg":2500000},
+ "fixed": "177 IDs, 397 hubs, masks, W109 L ocean, W110 regional criteria and source-point membership, 12 W115 groups. No rain-target optimization or location changes.",
+ "source": ["https://www.aoml.noaa.gov/phod/docs/2019ENCYC.pdf","https://repository.library.noaa.gov/view/noaa/39512/noaa_39512_DS1.pdf","https://egitlab.gfdl.noaa.gov/NOAA-GFDL/FMScoupler/-/blob/2021.01/shared/surface_flux.F90","https://impacts.ucar.edu/en/publications/a-forward-trajectory-global-semi-lagrangian-transport-scheme/"],
+ "status":"design experiment, no final adoption"
+}

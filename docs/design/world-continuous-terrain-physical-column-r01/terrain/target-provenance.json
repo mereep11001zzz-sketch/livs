@@ -1,0 +1,74 @@
+{
+  "status": "global target generated; not projected/accepted",
+  "source_original_sha256": "d14721201a98cc407363d85e0488be30840844277a055701ac7b8a0757e7c17d",
+  "source_global_attrs": {
+    "title": "SRTM15 Earth Relief at 06 arc minutes",
+    "history": "grdfilter SRTM15_V2.4.nc -Fg11.2 -D1 -I06m -rp -Gearth/earth_relief/earth_relief_06m_p.grd=ns+s0.5+o0 --IO_NC4_DEFLATION_LEVEL=9 --IO_NC4_CHUNK_SIZE=4096 --PROJ_ELLIPSOID=Sphere",
+    "Conventions": "CF-1.7",
+    "description": "Reduced by Gaussian Cartesian filtering (11.2 km fullwidth) from SRTM15_V2.4.nc [Tozer et al., 2019; https://doi.org/10.1029/2019EA000658]"
+  },
+  "source_metadata": {
+    "lon": {
+      "shape": [
+        3600
+      ],
+      "scale_factor": 1.0,
+      "offset": 0.0,
+      "fillvalue": null,
+      "min": -179.95,
+      "max": 179.95
+    },
+    "lat": {
+      "shape": [
+        1800
+      ],
+      "scale_factor": 1.0,
+      "offset": 0.0,
+      "fillvalue": null,
+      "min": -89.95,
+      "max": 89.95
+    },
+    "z": {
+      "shape": [
+        1800,
+        3600
+      ],
+      "scale_factor": 0.5,
+      "offset": 0.0,
+      "fillvalue": -32768.0,
+      "min": -10675.0,
+      "max": 6635.5
+    }
+  },
+  "inputs": {
+    "D-height_m.bin": "c190ef4dce6cdb4a780e3579ec3ee37e60656226a87c62f5df72ffd5205463ff",
+    "ne_110m_land.geojson": "9e0729ee253ca7d7a5c4ae9395fb1902264c5377c52e224d13dd85010e2835d9",
+    "hubs.json": "0d1590bd2e3d829a8c9ea5d434146e3b32796e5a6af762d28028b3affbf12e3f",
+    "D-from-L-height-patch.npz": "1914b248dd7b077306137dc04e663cce27d0fd2848c00f93ddfa7eba63a594c1",
+    "R03-landmask-rle.json": "45a7723efdf2f1badb7a3d6dd5d5592a0743e725285aeb3bb2808dbc41b032c0",
+    "R04-meta.json": "eca4bc77a7299354f41bf77f099eab0e41d031ec339ae6411792acc24c8e7c14",
+    "L-from-C-height-patch.npz": "e1505c78f8ddc7c87516798ef6b3975a48a5ef5dd72c3b0b64393ca5cd20065c",
+    "combined-land-topology.npz": "8a46b0603b899697ac1f4e48b83f0a6be92f6c3e0047a31768e124e769d957c1",
+    "territorial-allocation-W108.npz": "78fe31a31de0c0e07c2c6e94f3bf26031cff090e6c1f3c80336e490c6b194a65"
+  },
+  "D_native_sha256": "c190ef4dce6cdb4a780e3579ec3ee37e60656226a87c62f5df72ffd5205463ff",
+  "target_native_sha256": "ea1e498ee3f03a57d459d731976f00cbc95326382cace9b16b7351e4657cd8b6",
+  "land_sha256": "f20a768d0e5eef894f078fe83c87062798f8afa6e2dfda9ff6ac1ce5ca0bad7e",
+  "sea_sha256": "86244ce9bb496b2fb5339364981a02cfa394588e92c3ff557b855ff874eefdc4",
+  "owner_sha256": "3712c0a0ebba6b81ccef1e1d07aeefae4696c92d906d1bb5939a504480cb8f76",
+  "C6_original_moved_cells": 97360,
+  "C6_current_shift_cells": 97360,
+  "source_land_on_world_land": 1280539,
+  "strong_positive_reference_additional": 1531,
+  "source_confidence_positive": 1583409,
+  "full_reference_valid_world_land": 1282070,
+  "world_coastal_land_within30km": 346495,
+  "protected_cells_total": 255557,
+  "polar_protected": 253576,
+  "peak_protected": 1,
+  "target_delta_cells": 1254653,
+  "source_relief_minmax_m": [
+    -8172.409141583527,
+    6240.02061276038
+  ]
+}
