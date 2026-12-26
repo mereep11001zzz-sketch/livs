@@ -1,0 +1,197 @@
+{
+  "status": "synthetic design fixtures only",
+  "count": 31,
+  "passed": 31,
+  "tests": [
+    {
+      "test": "共同持分100%",
+      "passed": true
+    },
+    {
+      "test": "持分超過拒否",
+      "passed": true
+    },
+    {
+      "test": "持分不足拒否",
+      "passed": true
+    },
+    {
+      "test": "負持分拒否",
+      "passed": true
+    },
+    {
+      "test": "1000m²分筆→600+400",
+      "passed": true
+    },
+    {
+      "test": "同面積でも重複分筆拒否",
+      "passed": true
+    },
+    {
+      "test": "外部境界越え拒否",
+      "passed": true
+    },
+    {
+      "test": "欠損面積拒否",
+      "passed": true
+    },
+    {
+      "test": "無権利者売却拒否",
+      "passed": true
+    },
+    {
+      "test": "条件不成立・変更なし",
+      "passed": true
+    },
+    {
+      "test": "資金不足・変更なし",
+      "passed": true
+    },
+    {
+      "test": "同意なし拒否",
+      "passed": true
+    },
+    {
+      "test": "担保未処理拒否",
+      "passed": true
+    },
+    {
+      "test": "所有権と資金同時移転",
+      "passed": true
+    },
+    {
+      "test": "現利用者・賃借権維持",
+      "passed": true
+    },
+    {
+      "test": "保護・通行権維持",
+      "passed": true
+    },
+    {
+      "test": "資金総額保存",
+      "passed": true
+    },
+    {
+      "test": "再送で二重支払なし",
+      "passed": true
+    },
+    {
+      "test": "同一ID内容変更拒否",
+      "passed": true
+    },
+    {
+      "test": "旧版による競合売買拒否",
+      "passed": true
+    },
+    {
+      "test": "物理的通過と権利は別",
+      "passed": true
+    },
+    {
+      "test": "権利があっても閉鎖時は不可",
+      "passed": true
+    },
+    {
+      "test": "許可・物理・時間成立",
+      "passed": true
+    },
+    {
+      "test": "所有のみで建設不可",
+      "passed": true
+    },
+    {
+      "test": "許可のみでも保護に抵触不可",
+      "passed": true
+    },
+    {
+      "test": "建築許可と構造成立は別",
+      "passed": true
+    },
+    {
+      "test": "全部成立なら施工候補",
+      "passed": true
+    },
+    {
+      "test": "WORLD76 H02家計維持",
+      "passed": true
+    },
+    {
+      "test": "敷金は支出と別の返還請求残高",
+      "passed": true
+    },
+    {
+      "test": "賃貸期間の満了",
+      "passed": true
+    },
+    {
+      "test": "賃借終了は所有権変更ではない",
+      "passed": true
+    }
+  ],
+  "fixture_parcel": {
+    "area_m2": 1000,
+    "split_m2": [
+      600,
+      400
+    ]
+  },
+  "sale_before": {
+    "parcel_id": "FIX-P01",
+    "title": "LIV-A",
+    "operator": "LIV-T",
+    "lease": {
+      "tenant": "LIV-T",
+      "from_day": 1,
+      "to_day": 14,
+      "rent": 39200
+    },
+    "restriction": "conservation-v1",
+    "easement": "public-path-v1",
+    "lien": null,
+    "revision": 1,
+    "wallet": {
+      "LIV-A": 50000,
+      "LIV-B": 900000,
+      "LIV-T": 104960
+    },
+    "events": {}
+  },
+  "sale_after": {
+    "parcel_id": "FIX-P01",
+    "title": "LIV-B",
+    "operator": "LIV-T",
+    "lease": {
+      "tenant": "LIV-T",
+      "from_day": 1,
+      "to_day": 14,
+      "rent": 39200
+    },
+    "restriction": "conservation-v1",
+    "easement": "public-path-v1",
+    "lien": null,
+    "revision": 2,
+    "wallet": {
+      "LIV-A": 450000,
+      "LIV-B": 500000,
+      "LIV-T": 104960
+    },
+    "events": {
+      "E1": [
+        "LIV-A",
+        "LIV-B",
+        400000,
+        1
+      ]
+    }
+  },
+  "household_comparison": {
+    "gross": 128000,
+    "deductions": 23040,
+    "net": 104960,
+    "rent_14d": 39200,
+    "other_costs": 38860,
+    "remaining": 26900,
+    "hypothetical_refundable_deposit": 20000,
+    "cash_remaining_with_new_deposit": 6900
+  }
+}
