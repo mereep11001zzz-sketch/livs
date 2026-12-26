@@ -1,0 +1,220 @@
+{
+  "status": "fictional supply chain arithmetic, not crop yield or dietary advice",
+  "passed": 26,
+  "failed": 0,
+  "tests": [
+    {
+      "name": "no harvest before maturity",
+      "passed": true
+    },
+    {
+      "name": "no harvest if water condition not met",
+      "passed": true
+    },
+    {
+      "name": "actual synthetic harvest lot",
+      "passed": true
+    },
+    {
+      "name": "replay no duplicate harvest",
+      "passed": true
+    },
+    {
+      "name": "changed intent conflict",
+      "passed": true
+    },
+    {
+      "name": "same crop cannot harvest twice",
+      "passed": true
+    },
+    {
+      "name": "raw grain balance",
+      "passed": true
+    },
+    {
+      "name": "process mass balance",
+      "passed": true
+    },
+    {
+      "name": "combined mass no raw and processed double counting",
+      "passed": true,
+      "harvest_kg": 1000,
+      "seed_kg": 80,
+      "feed_kg": 100,
+      "storage_loss_kg": 20,
+      "flour_kg": 480,
+      "bran_kg": 100,
+      "process_loss_kg": 20,
+      "raw_closing_kg": 200
+    },
+    {
+      "name": "permit distinct",
+      "passed": true
+    },
+    {
+      "name": "no unconfirmed transport",
+      "passed": true
+    },
+    {
+      "name": "unverified lot quality",
+      "passed": true
+    },
+    {
+      "name": "finite stock",
+      "passed": true
+    },
+    {
+      "name": "dispatch not yet destination stock",
+      "passed": true
+    },
+    {
+      "name": "dispatch replay",
+      "passed": true
+    },
+    {
+      "name": "delayed arrival",
+      "passed": true
+    },
+    {
+      "name": "actual receipt quantity",
+      "passed": true
+    },
+    {
+      "name": "arrival replay",
+      "passed": true
+    },
+    {
+      "name": "second lot fails quality",
+      "passed": true
+    },
+    {
+      "name": "food stock across locations conserved",
+      "passed": true,
+      "origin": 80,
+      "in_transit": 0,
+      "destination": 300,
+      "discarded": 100
+    },
+    {
+      "name": "topology candidate not assumed fulfilled",
+      "passed": true
+    },
+    {
+      "name": "island lack of supply third day",
+      "passed": true
+    },
+    {
+      "name": "substitute supply needs actual receipt",
+      "passed": true
+    },
+    {
+      "name": "quality hold at receipt not sold",
+      "passed": true
+    },
+    {
+      "name": "meal demand not stock",
+      "passed": true
+    },
+    {
+      "name": "recipe not body suitability",
+      "passed": true
+    }
+  ],
+  "daily_cases": [
+    {
+      "name": "N08-U03・代替輸送成立仮例",
+      "days": [
+        {
+          "day": 1,
+          "opening_kg": 300,
+          "received_kg": 0,
+          "quality_hold_kg": 0,
+          "served_kg": 150,
+          "unmet_kg": 0,
+          "closing_kg": 150
+        },
+        {
+          "day": 2,
+          "opening_kg": 150,
+          "received_kg": 150,
+          "quality_hold_kg": 0,
+          "served_kg": 150,
+          "unmet_kg": 0,
+          "closing_kg": 150
+        },
+        {
+          "day": 3,
+          "opening_kg": 150,
+          "received_kg": 150,
+          "quality_hold_kg": 0,
+          "served_kg": 150,
+          "unmet_kg": 0,
+          "closing_kg": 150
+        },
+        {
+          "day": 4,
+          "opening_kg": 150,
+          "received_kg": 150,
+          "quality_hold_kg": 0,
+          "served_kg": 150,
+          "unmet_kg": 0,
+          "closing_kg": 150
+        }
+      ],
+      "actual_service": false
+    },
+    {
+      "name": "N08-U02・船遅延仮例",
+      "days": [
+        {
+          "day": 1,
+          "opening_kg": 300,
+          "received_kg": 0,
+          "quality_hold_kg": 0,
+          "served_kg": 150,
+          "unmet_kg": 0,
+          "closing_kg": 150
+        },
+        {
+          "day": 2,
+          "opening_kg": 150,
+          "received_kg": 0,
+          "quality_hold_kg": 0,
+          "served_kg": 150,
+          "unmet_kg": 0,
+          "closing_kg": 0
+        },
+        {
+          "day": 3,
+          "opening_kg": 0,
+          "received_kg": 0,
+          "quality_hold_kg": 0,
+          "served_kg": 0,
+          "unmet_kg": 150,
+          "closing_kg": 0
+        },
+        {
+          "day": 4,
+          "opening_kg": 0,
+          "received_kg": 450,
+          "quality_hold_kg": 50,
+          "served_kg": 150,
+          "unmet_kg": 0,
+          "closing_kg": 250
+        }
+      ],
+      "actual_service": false
+    }
+  ],
+  "processing_mass_fixture": {
+    "harvest_kg": 1000,
+    "seed_kg": 80,
+    "feed_kg": 100,
+    "storage_loss_kg": 20,
+    "flour_kg": 480,
+    "bran_kg": 100,
+    "process_loss_kg": 20,
+    "raw_closing_kg": 200
+  },
+  "actual_food_supply_verified": false
+}
