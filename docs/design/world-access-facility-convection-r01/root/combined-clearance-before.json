@@ -1,0 +1,101 @@
+{
+  "scope": "Independent Hstrict 2D plan collision screen of selected ramp/stair corridors vs accepted additional facility footprint. Conservative rectangular +/-1.2m buffer; not final physical clearance nor actual ownership. Approach overlap may be intended connection; review elevations/turning geometry separately.",
+  "source_sha256": {
+    "w124-access/network-candidate.json": "365d5ae0537059401a4d453c45610eb0bd3dc3ee050fa484813501b09e56a258",
+    "w124-facilities/facility-candidates.json": "3f8880ee375eb23158933246e5fde83967d06619dcccb4253a114cc9307c80e7"
+  },
+  "passed_facility_count": 12,
+  "path_facility_pair_checks": 359,
+  "candidate_footprint_crossings": [
+    {
+      "hub_id": "N21-U05",
+      "facility_id": "SCHOOL@G_+400_+000",
+      "edge_id": "A124_Hstrict_E00172_ramp",
+      "kind": "ramp",
+      "reason": "2D conservative corridor vs footprint; exact 3D clearance/design unresolved"
+    },
+    {
+      "hub_id": "N21-U05",
+      "facility_id": "CLINIC@G_+400_+100",
+      "edge_id": "A124_Hstrict_E00197_ramp",
+      "kind": "ramp",
+      "reason": "2D conservative corridor vs footprint; exact 3D clearance/design unresolved"
+    }
+  ],
+  "facility_pair_overlap": [],
+  "approach_crossings": [
+    {
+      "hub_id": "N18-U04",
+      "facility_id": "SCHOOL@G_-400_-500",
+      "edge_id": "A124_Hstrict_E00028_stairs",
+      "endpoint_shared": true
+    },
+    {
+      "hub_id": "N18-U04",
+      "facility_id": "SCHOOL@G_-400_-500",
+      "edge_id": "A124_Hstrict_E00030_stairs",
+      "endpoint_shared": true
+    },
+    {
+      "hub_id": "N21-U05",
+      "facility_id": "WORK@G_-400_+000",
+      "edge_id": "A124_Hstrict_E00131_ramp",
+      "endpoint_shared": true
+    },
+    {
+      "hub_id": "N21-U05",
+      "facility_id": "WORK@G_-400_+000",
+      "edge_id": "A124_Hstrict_E00156_ramp",
+      "endpoint_shared": true
+    },
+    {
+      "hub_id": "N21-U05",
+      "facility_id": "SCHOOL@G_+400_+000",
+      "edge_id": "A124_Hstrict_E00147_ramp",
+      "endpoint_shared": true
+    },
+    {
+      "hub_id": "N21-U05",
+      "facility_id": "SCHOOL@G_+400_+000",
+      "edge_id": "A124_Hstrict_E00172_ramp",
+      "endpoint_shared": true
+    },
+    {
+      "hub_id": "N21-U05",
+      "facility_id": "SHOP@G_+400_-100",
+      "edge_id": "A124_Hstrict_E00147_ramp",
+      "endpoint_shared": true
+    },
+    {
+      "hub_id": "N21-U05",
+      "facility_id": "SHOP@G_+400_-100",
+      "edge_id": "A124_Hstrict_E00122_ramp",
+      "endpoint_shared": true
+    },
+    {
+      "hub_id": "N21-U05",
+      "facility_id": "SHOP@G_-400_+100",
+      "edge_id": "A124_Hstrict_E00156_ramp",
+      "endpoint_shared": true
+    },
+    {
+      "hub_id": "N21-U05",
+      "facility_id": "SHOP@G_-400_+100",
+      "edge_id": "A124_Hstrict_E00181_ramp",
+      "endpoint_shared": true
+    },
+    {
+      "hub_id": "N21-U05",
+      "facility_id": "CLINIC@G_+400_+100",
+      "edge_id": "A124_Hstrict_E00172_ramp",
+      "endpoint_shared": true
+    },
+    {
+      "hub_id": "N21-U05",
+      "facility_id": "CLINIC@G_+400_+100",
+      "edge_id": "A124_Hstrict_E00197_ramp",
+      "endpoint_shared": true
+    }
+  ],
+  "disposition": "If crossing exists, combined layout needs reroute/exclusion before conditional result may be interpreted as physical. If zero, only this 2D screen passed."
+}

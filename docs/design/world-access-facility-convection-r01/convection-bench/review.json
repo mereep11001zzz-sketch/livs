@@ -1,0 +1,280 @@
+{
+  "status": "linear dry local Boussinesq benchmark only; not compressible or global atmosphere",
+  "passed": 14,
+  "total": 14,
+  "checks": [
+    {
+      "name": "stable same wavelength, matched fields, analytical trajectory",
+      "passed": true,
+      "lapse_K_km": 6.5,
+      "N2_s2": 0.00010981413156409274,
+      "frequency_or_growth_s1": 0.007409930214384368,
+      "RMS_w_0": 0.2999999999999999,
+      "RMS_w_54": 0.27630238031553367,
+      "RMS_w_54_exact": 0.276302380314376,
+      "signed_w_amp_360_ratio": -0.8897415011523606,
+      "signed_w_amp_360_exact": -0.8897415011833201,
+      "max_modal_error": 4.5856207719907616e-11,
+      "energy_relative_drift": 8.271161533457423e-13,
+      "divergence_max_s1": 7.521652571618187e-18,
+      "parity_max": 7.771561172376096e-16,
+      "KE_0": 0.08999999999999993,
+      "KE_360": 0.07124759449855704,
+      "signed_APE_360": 0.018752405501368447,
+      "total_360": 0.08999999999992549,
+      "RMS_b_54": 0.001731895496433922
+    },
+    {
+      "name": "stable sign and mechanism",
+      "passed": true,
+      "ratio54": 0.9210079343851125,
+      "signed_APE_54": 0.01365699463195897
+    },
+    {
+      "name": "neutral same wavelength, matched fields, analytical trajectory",
+      "passed": true,
+      "lapse_K_km": 9.770916334661354,
+      "N2_s2": 0.0,
+      "frequency_or_growth_s1": 0.0,
+      "RMS_w_0": 0.2999999999999999,
+      "RMS_w_54": 0.2999999999999999,
+      "RMS_w_54_exact": 0.2999999999999999,
+      "signed_w_amp_360_ratio": 1.0,
+      "signed_w_amp_360_exact": 1.0,
+      "max_modal_error": 0.0,
+      "energy_relative_drift": 0.0,
+      "divergence_max_s1": 1.8431436932253575e-18,
+      "parity_max": 6.938893903907228e-16,
+      "KE_0": 0.08999999999999993,
+      "KE_360": 0.08999999999999993,
+      "signed_APE_360": 0.0,
+      "total_360": 0.08999999999999993,
+      "RMS_b_54": 0.0
+    },
+    {
+      "name": "neutral sign and mechanism",
+      "passed": true,
+      "ratio54": 1.0,
+      "signed_APE_54": 0.0
+    },
+    {
+      "name": "unstable same wavelength, matched fields, analytical trajectory",
+      "passed": true,
+      "lapse_K_km": 13.0,
+      "N2_s2": -0.00011138294921579502,
+      "frequency_or_growth_s1": 0.007462672082297166,
+      "RMS_w_0": 0.2999999999999999,
+      "RMS_w_54": 0.32469089782067456,
+      "RMS_w_54_exact": 0.32469089782194704,
+      "signed_w_amp_360_ratio": 7.374614680279174,
+      "signed_w_amp_360_exact": 7.374614680783348,
+      "max_modal_error": 5.041744799427761e-10,
+      "energy_relative_drift": 8.578014841652432e-13,
+      "divergence_max_s1": 2.970713952610282e-17,
+      "parity_max": 8.43769498715119e-15,
+      "KE_0": 0.08999999999999993,
+      "KE_360": 4.894644751433017,
+      "signed_APE_360": -4.8046447514329405,
+      "total_360": 0.09000000000007624,
+      "RMS_b_54": 0.0018536399652915494
+    },
+    {
+      "name": "unstable sign and mechanism",
+      "passed": true,
+      "ratio54": 1.0823029927355823,
+      "signed_APE_54": -0.015424179127584127
+    },
+    {
+      "name": "second order centered spatial convergence, unequal horizontal/vertical wavelengths",
+      "passed": true,
+      "rows": [
+        {
+          "nz": 12,
+          "nx": 24,
+          "modal_max_error": 0.011911142892027424
+        },
+        {
+          "nz": 24,
+          "nx": 48,
+          "modal_max_error": 0.002897382638060428
+        },
+        {
+          "nz": 48,
+          "nx": 96,
+          "modal_max_error": 0.0007194472212459085
+        },
+        {
+          "nz": 96,
+          "nx": 192,
+          "modal_max_error": 0.00017955759899591917
+        }
+      ],
+      "orders": [
+        2.0394897191524004,
+        2.0097894646924153,
+        2.002442144427382
+      ]
+    },
+    {
+      "name": "fourth order RK4 time convergence, spectral projection",
+      "passed": true,
+      "rows": [
+        {
+          "dt": 20.0,
+          "modal_max_error": 0.0004591838946286231
+        },
+        {
+          "dt": 10.0,
+          "modal_max_error": 3.104673931986213e-05
+        },
+        {
+          "dt": 5.0,
+          "modal_max_error": 2.0183293685249737e-06
+        },
+        {
+          "dt": 2.5,
+          "modal_max_error": 1.2865478282719778e-07
+        }
+      ],
+      "orders": [
+        3.88655837931722,
+        3.9432082272429985,
+        3.9715846288397034
+      ]
+    },
+    {
+      "name": "unforced rest exact every stratification",
+      "passed": true
+    },
+    {
+      "name": "force reversal and pressure projection magnitude",
+      "passed": true,
+      "projection_factor": 0.49999999999999983
+    },
+    {
+      "name": "small initial perturbation gives same normalized growth",
+      "passed": true,
+      "ratio54": 1.0823029927395567
+    },
+    {
+      "name": "neutral no-buoyancy comparator keeps actual velocity unchanged",
+      "passed": true
+    },
+    {
+      "name": "stable independent field energy transfer identity",
+      "passed": true,
+      "buoyancy_work_W_kg": 0.0005416985952503774,
+      "KE_derivative_W_kg": 0.0005416985952503774,
+      "signed_APE_derivative_W_kg": -0.0005416985952503774
+    },
+    {
+      "name": "unstable independent field energy transfer identity",
+      "passed": true,
+      "buoyancy_work_W_kg": 0.07237950083790315,
+      "KE_derivative_W_kg": 0.07237950083790312,
+      "signed_APE_derivative_W_kg": -0.07237950083790315
+    }
+  ],
+  "summary": {
+    "stable": {
+      "lapse_K_km": 6.5,
+      "N2_s2": 0.00010981413156409274,
+      "frequency_or_growth_s1": 0.007409930214384368,
+      "RMS_w_0": 0.2999999999999999,
+      "RMS_w_54": 0.27630238031553367,
+      "RMS_w_54_exact": 0.276302380314376,
+      "signed_w_amp_360_ratio": -0.8897415011523606,
+      "signed_w_amp_360_exact": -0.8897415011833201,
+      "max_modal_error": 4.5856207719907616e-11,
+      "energy_relative_drift": 8.271161533457423e-13,
+      "divergence_max_s1": 7.521652571618187e-18,
+      "parity_max": 7.771561172376096e-16,
+      "KE_0": 0.08999999999999993,
+      "KE_360": 0.07124759449855704,
+      "signed_APE_360": 0.018752405501368447,
+      "total_360": 0.08999999999992549,
+      "RMS_b_54": 0.001731895496433922
+    },
+    "neutral": {
+      "lapse_K_km": 9.770916334661354,
+      "N2_s2": 0.0,
+      "frequency_or_growth_s1": 0.0,
+      "RMS_w_0": 0.2999999999999999,
+      "RMS_w_54": 0.2999999999999999,
+      "RMS_w_54_exact": 0.2999999999999999,
+      "signed_w_amp_360_ratio": 1.0,
+      "signed_w_amp_360_exact": 1.0,
+      "max_modal_error": 0.0,
+      "energy_relative_drift": 0.0,
+      "divergence_max_s1": 1.8431436932253575e-18,
+      "parity_max": 6.938893903907228e-16,
+      "KE_0": 0.08999999999999993,
+      "KE_360": 0.08999999999999993,
+      "signed_APE_360": 0.0,
+      "total_360": 0.08999999999999993,
+      "RMS_b_54": 0.0
+    },
+    "unstable": {
+      "lapse_K_km": 13.0,
+      "N2_s2": -0.00011138294921579502,
+      "frequency_or_growth_s1": 0.007462672082297166,
+      "RMS_w_0": 0.2999999999999999,
+      "RMS_w_54": 0.32469089782067456,
+      "RMS_w_54_exact": 0.32469089782194704,
+      "signed_w_amp_360_ratio": 7.374614680279174,
+      "signed_w_amp_360_exact": 7.374614680783348,
+      "max_modal_error": 5.041744799427761e-10,
+      "energy_relative_drift": 8.578014841652432e-13,
+      "divergence_max_s1": 2.970713952610282e-17,
+      "parity_max": 8.43769498715119e-15,
+      "KE_0": 0.08999999999999993,
+      "KE_360": 4.894644751433017,
+      "signed_APE_360": -4.8046447514329405,
+      "total_360": 0.09000000000007624,
+      "RMS_b_54": 0.0018536399652915494
+    }
+  },
+  "spatial": [
+    {
+      "nz": 12,
+      "nx": 24,
+      "modal_max_error": 0.011911142892027424
+    },
+    {
+      "nz": 24,
+      "nx": 48,
+      "modal_max_error": 0.002897382638060428
+    },
+    {
+      "nz": 48,
+      "nx": 96,
+      "modal_max_error": 0.0007194472212459085
+    },
+    {
+      "nz": 96,
+      "nx": 192,
+      "modal_max_error": 0.00017955759899591917
+    }
+  ],
+  "temporal": [
+    {
+      "dt": 20.0,
+      "modal_max_error": 0.0004591838946286231
+    },
+    {
+      "dt": 10.0,
+      "modal_max_error": 3.104673931986213e-05
+    },
+    {
+      "dt": 5.0,
+      "modal_max_error": 2.0183293685249737e-06
+    },
+    {
+      "dt": 2.5,
+      "modal_max_error": 1.2865478282719778e-07
+    }
+  ],
+  "trace_sha256": "d829f0fbea7cf14d1df8fe03f842fb0a96e5c55f1e381c4bd73f75b51d58dd50",
+  "source_sha256": "5de38a2d9652ffdf3492066b1be67d6ab50abce3328ad13ab458400200dc242e",
+  "numpy": "2.3.5"
+}

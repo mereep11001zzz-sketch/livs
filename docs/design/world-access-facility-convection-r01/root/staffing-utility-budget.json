@@ -1,0 +1,422 @@
+{
+  "status": "Candidate additional-site resource budget only. Fixed-site shifts \u22648h, no staff moving between facilities, no break relief; peak assumes all design loads simultaneously, not modeled consumption. Other facilities/jobs and qualifications not budgeted; workforce fractions sensitivity, not observed availability. All actual operation gates unverified.",
+  "source_sha256": {
+    "w124-facilities/facility-candidates.json": "635d0418e6b8a264697c315883e623953e76abb1bdc26617bb889086e434bf91",
+    "w123-demand/pilot-demand.json": "d5176211de4bb90c78edfb650e2f52a7228efc07050ba882370d372e85362b62",
+    "w123-transport/additional-Hstrict-summary.json": "2fe795f83d82760ebfedfc904edd57a512af9f7f41cb0ef8e14fdc7a61ae3f95"
+  },
+  "rows": [
+    {
+      "hub_id": "N18-U04",
+      "original_role_staff_slots_8h_known": 50,
+      "original_role_staff_detail": [
+        {
+          "facility_id": "WORK",
+          "staff_slots": 14,
+          "simultaneous": 7,
+          "opening_hours": 13.0
+        },
+        {
+          "facility_id": "SCHOOL",
+          "staff_slots": 12,
+          "simultaneous": 6,
+          "opening_hours": 10.0
+        },
+        {
+          "facility_id": "SHOP",
+          "staff_slots": 16,
+          "simultaneous": 8,
+          "opening_hours": 12.0
+        },
+        {
+          "facility_id": "CLINIC",
+          "staff_slots": 8,
+          "simultaneous": 4,
+          "opening_hours": 9.0
+        },
+        {
+          "facility_id": "TRANSIT",
+          "staff_slots": null,
+          "reason": "external transit staffing unknown"
+        }
+      ],
+      "combined_known_roster_slots_8h_design": 162,
+      "combined_known_staff_peak_simultaneous": 81,
+      "combined_worker_budget_sensitivity": {
+        "0": {
+          "assumed_worker_budget": 0,
+          "roster_slot_shortfall": 162,
+          "integer_budget_enough": false,
+          "actual_staff_certified": false
+        },
+        "0.1": {
+          "assumed_worker_budget": 25,
+          "roster_slot_shortfall": 137,
+          "integer_budget_enough": false,
+          "actual_staff_certified": false
+        },
+        "0.25": {
+          "assumed_worker_budget": 64,
+          "roster_slot_shortfall": 98,
+          "integer_budget_enough": false,
+          "actual_staff_certified": false
+        },
+        "0.5": {
+          "assumed_worker_budget": 128,
+          "roster_slot_shortfall": 34,
+          "integer_budget_enough": false,
+          "actual_staff_certified": false
+        },
+        "1": {
+          "assumed_worker_budget": 256,
+          "roster_slot_shortfall": 0,
+          "integer_budget_enough": true,
+          "actual_staff_certified": false
+        }
+      },
+      "local_worker_population_ceiling": 256,
+      "outside_job_workers_excluded": 84,
+      "passing_additional_sites": 10,
+      "fixed_site_peak_staff_simultaneous": 56,
+      "fixed_site_roster_slots_8h_design": 112,
+      "roster_staff_slots_by_role": {
+        "WORK": 28,
+        "SCHOOL": 36,
+        "SHOP": 24,
+        "CLINIC": 24
+      },
+      "staff_person_hours": 614.0,
+      "connected_power_kw_peak_conservative": 216.70999999999998,
+      "water_l_design_day": 10045,
+      "worker_budget_sensitivity": {
+        "0": {
+          "assumed_worker_budget": 0,
+          "roster_slot_shortfall": 112,
+          "integer_budget_enough": false,
+          "actual_staff_certified": false
+        },
+        "0.1": {
+          "assumed_worker_budget": 25,
+          "roster_slot_shortfall": 87,
+          "integer_budget_enough": false,
+          "actual_staff_certified": false
+        },
+        "0.25": {
+          "assumed_worker_budget": 64,
+          "roster_slot_shortfall": 48,
+          "integer_budget_enough": false,
+          "actual_staff_certified": false
+        },
+        "0.5": {
+          "assumed_worker_budget": 128,
+          "roster_slot_shortfall": 0,
+          "integer_budget_enough": true,
+          "actual_staff_certified": false
+        },
+        "1": {
+          "assumed_worker_budget": 256,
+          "roster_slot_shortfall": 0,
+          "integer_budget_enough": true,
+          "actual_staff_certified": false
+        }
+      },
+      "actual_qualified_staff": null,
+      "actual_electric_capacity_kw": null,
+      "actual_water_l_day": null,
+      "other_local_jobs_not_removed": true,
+      "entries": [
+        {
+          "facility_id": "WORK@G_+400_-300",
+          "role": "WORK",
+          "simultaneous_staff_design": 7,
+          "open_hours": 13.0,
+          "staff_person_hours": 91.0,
+          "fixed_site_8h_rostered_staff_slots": 14,
+          "assumed_qualified": false,
+          "water_l_design_day": 2175,
+          "power_kw_connected_design": 35.07
+        },
+        {
+          "facility_id": "WORK@G_-400_-300",
+          "role": "WORK",
+          "simultaneous_staff_design": 7,
+          "open_hours": 13.0,
+          "staff_person_hours": 91.0,
+          "fixed_site_8h_rostered_staff_slots": 14,
+          "assumed_qualified": false,
+          "water_l_design_day": 2175,
+          "power_kw_connected_design": 35.07
+        },
+        {
+          "facility_id": "SCHOOL@G_+400_-500",
+          "role": "SCHOOL",
+          "simultaneous_staff_design": 6,
+          "open_hours": 10.0,
+          "staff_person_hours": 60.0,
+          "fixed_site_8h_rostered_staff_slots": 12,
+          "assumed_qualified": false,
+          "water_l_design_day": 1200,
+          "power_kw_connected_design": 20.76
+        },
+        {
+          "facility_id": "SCHOOL@G_+500_+400",
+          "role": "SCHOOL",
+          "simultaneous_staff_design": 6,
+          "open_hours": 10.0,
+          "staff_person_hours": 60.0,
+          "fixed_site_8h_rostered_staff_slots": 12,
+          "assumed_qualified": false,
+          "water_l_design_day": 1200,
+          "power_kw_connected_design": 23.5
+        },
+        {
+          "facility_id": "SCHOOL@G_-400_-500",
+          "role": "SCHOOL",
+          "simultaneous_staff_design": 6,
+          "open_hours": 10.0,
+          "staff_person_hours": 60.0,
+          "fixed_site_8h_rostered_staff_slots": 12,
+          "assumed_qualified": false,
+          "water_l_design_day": 1200,
+          "power_kw_connected_design": 20.76
+        },
+        {
+          "facility_id": "SHOP@G_-400_-200",
+          "role": "SHOP",
+          "simultaneous_staff_design": 6,
+          "open_hours": 12.0,
+          "staff_person_hours": 72.0,
+          "fixed_site_8h_rostered_staff_slots": 12,
+          "assumed_qualified": false,
+          "water_l_design_day": 775,
+          "power_kw_connected_design": 17.18
+        },
+        {
+          "facility_id": "SHOP@G_+200_+400",
+          "role": "SHOP",
+          "simultaneous_staff_design": 6,
+          "open_hours": 12.0,
+          "staff_person_hours": 72.0,
+          "fixed_site_8h_rostered_staff_slots": 12,
+          "assumed_qualified": false,
+          "water_l_design_day": 750,
+          "power_kw_connected_design": 19.87
+        },
+        {
+          "facility_id": "CLINIC@G_+100_+400",
+          "role": "CLINIC",
+          "simultaneous_staff_design": 4,
+          "open_hours": 9.0,
+          "staff_person_hours": 36.0,
+          "fixed_site_8h_rostered_staff_slots": 8,
+          "assumed_qualified": false,
+          "water_l_design_day": 190,
+          "power_kw_connected_design": 16.04
+        },
+        {
+          "facility_id": "CLINIC@G_+500_-400",
+          "role": "CLINIC",
+          "simultaneous_staff_design": 4,
+          "open_hours": 9.0,
+          "staff_person_hours": 36.0,
+          "fixed_site_8h_rostered_staff_slots": 8,
+          "assumed_qualified": false,
+          "water_l_design_day": 190,
+          "power_kw_connected_design": 14.23
+        },
+        {
+          "facility_id": "CLINIC@G_-400_-100",
+          "role": "CLINIC",
+          "simultaneous_staff_design": 4,
+          "open_hours": 9.0,
+          "staff_person_hours": 36.0,
+          "fixed_site_8h_rostered_staff_slots": 8,
+          "assumed_qualified": false,
+          "water_l_design_day": 190,
+          "power_kw_connected_design": 14.23
+        }
+      ]
+    },
+    {
+      "hub_id": "N21-U05",
+      "original_role_staff_slots_8h_known": 32,
+      "original_role_staff_detail": [
+        {
+          "facility_id": "WORK",
+          "staff_slots": 0,
+          "simultaneous": 0,
+          "opening_hours": 13.0
+        },
+        {
+          "facility_id": "SCHOOL",
+          "staff_slots": 20,
+          "simultaneous": 10,
+          "opening_hours": 10.0
+        },
+        {
+          "facility_id": "TRANSIT",
+          "staff_slots": null,
+          "reason": "external transit staffing unknown"
+        },
+        {
+          "facility_id": "SHOP",
+          "staff_slots": 0,
+          "simultaneous": 0,
+          "opening_hours": 12.0
+        },
+        {
+          "facility_id": "CLINIC",
+          "staff_slots": 12,
+          "simultaneous": 6,
+          "opening_hours": 9.0
+        }
+      ],
+      "combined_known_roster_slots_8h_design": 130,
+      "combined_known_staff_peak_simultaneous": 65,
+      "combined_worker_budget_sensitivity": {
+        "0": {
+          "assumed_worker_budget": 0,
+          "roster_slot_shortfall": 130,
+          "integer_budget_enough": false,
+          "actual_staff_certified": false
+        },
+        "0.1": {
+          "assumed_worker_budget": 34,
+          "roster_slot_shortfall": 96,
+          "integer_budget_enough": false,
+          "actual_staff_certified": false
+        },
+        "0.25": {
+          "assumed_worker_budget": 86,
+          "roster_slot_shortfall": 44,
+          "integer_budget_enough": false,
+          "actual_staff_certified": false
+        },
+        "0.5": {
+          "assumed_worker_budget": 173,
+          "roster_slot_shortfall": 0,
+          "integer_budget_enough": true,
+          "actual_staff_certified": false
+        },
+        "1": {
+          "assumed_worker_budget": 347,
+          "roster_slot_shortfall": 0,
+          "integer_budget_enough": true,
+          "actual_staff_certified": false
+        }
+      },
+      "local_worker_population_ceiling": 347,
+      "outside_job_workers_excluded": 116,
+      "passing_additional_sites": 5,
+      "fixed_site_peak_staff_simultaneous": 49,
+      "fixed_site_roster_slots_8h_design": 98,
+      "roster_staff_slots_by_role": {
+        "WORK": 26,
+        "SCHOOL": 20,
+        "SHOP": 40,
+        "CLINIC": 12
+      },
+      "staff_person_hours": 563.0,
+      "connected_power_kw_peak_conservative": 170.38000000000002,
+      "water_l_design_day": 12875,
+      "worker_budget_sensitivity": {
+        "0": {
+          "assumed_worker_budget": 0,
+          "roster_slot_shortfall": 98,
+          "integer_budget_enough": false,
+          "actual_staff_certified": false
+        },
+        "0.1": {
+          "assumed_worker_budget": 34,
+          "roster_slot_shortfall": 64,
+          "integer_budget_enough": false,
+          "actual_staff_certified": false
+        },
+        "0.25": {
+          "assumed_worker_budget": 86,
+          "roster_slot_shortfall": 12,
+          "integer_budget_enough": false,
+          "actual_staff_certified": false
+        },
+        "0.5": {
+          "assumed_worker_budget": 173,
+          "roster_slot_shortfall": 0,
+          "integer_budget_enough": true,
+          "actual_staff_certified": false
+        },
+        "1": {
+          "assumed_worker_budget": 347,
+          "roster_slot_shortfall": 0,
+          "integer_budget_enough": true,
+          "actual_staff_certified": false
+        }
+      },
+      "actual_qualified_staff": null,
+      "actual_electric_capacity_kw": null,
+      "actual_water_l_day": null,
+      "other_local_jobs_not_removed": true,
+      "entries": [
+        {
+          "facility_id": "WORK@G_-400_+000",
+          "role": "WORK",
+          "simultaneous_staff_design": 13,
+          "open_hours": 13.0,
+          "staff_person_hours": 169.0,
+          "fixed_site_8h_rostered_staff_slots": 26,
+          "assumed_qualified": false,
+          "water_l_design_day": 5775,
+          "power_kw_connected_design": 69.12
+        },
+        {
+          "facility_id": "SCHOOL@G_+400_+000",
+          "role": "SCHOOL",
+          "simultaneous_staff_design": 10,
+          "open_hours": 10.0,
+          "staff_person_hours": 100.0,
+          "fixed_site_8h_rostered_staff_slots": 20,
+          "assumed_qualified": false,
+          "water_l_design_day": 3050,
+          "power_kw_connected_design": 32.91
+        },
+        {
+          "facility_id": "SHOP@G_+400_-100",
+          "role": "SHOP",
+          "simultaneous_staff_design": 10,
+          "open_hours": 12.0,
+          "staff_person_hours": 120.0,
+          "fixed_site_8h_rostered_staff_slots": 20,
+          "assumed_qualified": false,
+          "water_l_design_day": 1875,
+          "power_kw_connected_design": 26.02
+        },
+        {
+          "facility_id": "SHOP@G_-400_+100",
+          "role": "SHOP",
+          "simultaneous_staff_design": 10,
+          "open_hours": 12.0,
+          "staff_person_hours": 120.0,
+          "fixed_site_8h_rostered_staff_slots": 20,
+          "assumed_qualified": false,
+          "water_l_design_day": 1875,
+          "power_kw_connected_design": 26.02
+        },
+        {
+          "facility_id": "CLINIC@G_+400_+100",
+          "role": "CLINIC",
+          "simultaneous_staff_design": 6,
+          "open_hours": 9.0,
+          "staff_person_hours": 54.0,
+          "fixed_site_8h_rostered_staff_slots": 12,
+          "assumed_qualified": false,
+          "water_l_design_day": 300,
+          "power_kw_connected_design": 16.31
+        }
+      ]
+    }
+  ],
+  "negative_controls": {
+    "unknown_staff_rejected": true,
+    "power_outage_rejected": true,
+    "water_outage_rejected": true
+  }
+}

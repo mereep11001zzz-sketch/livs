@@ -1,0 +1,536 @@
+{
+  "scope": "Local dry 2D exact gas dynamics, not globe or climate; no heating/forcing during growth; Boussinesq approximation only indicative",
+  "checks": [
+    {
+      "name": "stable exact tagged hydrostatic rest",
+      "passed": true,
+      "max_abs": 0.0
+    },
+    {
+      "name": "neutral exact tagged hydrostatic rest",
+      "passed": true,
+      "max_abs": 0.0
+    },
+    {
+      "name": "unstable exact tagged hydrostatic rest",
+      "passed": true,
+      "max_abs": 0.0
+    },
+    {
+      "name": "horizontal physical pressure force and reversal",
+      "passed": true,
+      "analytic_correlation": 1.0,
+      "reversal_absolute_or_relative": 1.1826341572707122e-09
+    },
+    {
+      "name": "light rises heavy falls, density perturbation only",
+      "passed": true,
+      "m_s2": [
+        0.04929648241206016,
+        -0.04880597014925307
+      ],
+      "error": [
+        1.455224829527424e-13,
+        1.455224829527424e-13
+      ]
+    },
+    {
+      "name": "periodic seam",
+      "passed": true
+    },
+    {
+      "name": "120 steps independent gas and tracer transport ledger",
+      "passed": false,
+      "ledger": [
+        6.810360513383949e-15,
+        2.207341799842349e-16,
+        1.2518521758225977e-16,
+        9.234807740801916e-16,
+        2.0177104431695625e-08
+      ],
+      "gross_advective_kg": 34064.809770265274,
+      "gross_noncentral_mass_kg": 91.61799412620665,
+      "net_tag_up_kg": 17082.334361784146,
+      "net_mass_up_kg": 8.26182829812141,
+      "tag_balance_kg": -1.4551915228366852e-11,
+      "mass_balance_kg": 1.3035705848096768e-09
+    },
+    {
+      "name": "120 stress steps positivity and budgets",
+      "passed": false,
+      "ledger": [
+        5.995204332975845e-15,
+        2.122647179979411e-16,
+        1.8845729679164709e-16,
+        2.5208952438540755e-12,
+        1.9169875645208556e-08
+      ],
+      "min_rho_T_p": [
+        1.0411763820592927,
+        284.5198815363555,
+        87296.19849761139
+      ],
+      "max_tag": 0.9498520894781439
+    },
+    {
+      "name": "split heating and mechanical work energy accounting",
+      "passed": true,
+      "relative": 0.0
+    },
+    {
+      "name": "CFL rejected",
+      "passed": true
+    },
+    {
+      "name": "nonpositive density rejected",
+      "passed": true
+    },
+    {
+      "name": "invalid tag rejected",
+      "passed": true
+    },
+    {
+      "name": "negative time rejected",
+      "passed": true
+    },
+    {
+      "name": "actual matched 54s instability growth / stable restoration / neutral retention",
+      "passed": true,
+      "mode": [
+        0.9145498826974742,
+        0.9932520148856441,
+        1.0749414679468858
+      ],
+      "rms": [
+        0.27439806041682957,
+        0.298028867311977,
+        0.3225529702549279
+      ]
+    },
+    {
+      "name": "actual 180s growth separated from stable and neutral modes",
+      "passed": true,
+      "mode": [
+        0.22435811171080308,
+        0.975965232303213,
+        2.0018109985771995
+      ],
+      "rms": [
+        0.06741117128630637,
+        0.29282690153402274,
+        0.600696543388085
+      ]
+    },
+    {
+      "name": "spatial convergence of projected unstable amplitude",
+      "passed": true,
+      "projection": [
+        1.021447968450555,
+        1.0749414679468858,
+        1.0814828255352484
+      ]
+    },
+    {
+      "name": "half timestep retains measured unstable growth",
+      "passed": true,
+      "projection": [
+        1.0749414679468858,
+        1.074937718537587
+      ]
+    },
+    {
+      "name": "all trajectory budgets",
+      "passed": false,
+      "max_error": 1.845558372792766e-08
+    }
+  ],
+  "passed": 15,
+  "total": 18,
+  "trials": [
+    {
+      "key": "w123_1_euler_stable_24x48_0p045_54",
+      "label": "stable",
+      "method": "w123",
+      "order": 1,
+      "integrator": "euler",
+      "nz": 24,
+      "nx": 48,
+      "dt": 0.045,
+      "duration": 54,
+      "rms_w_start": 0.3,
+      "rms_w_end": 0.01107636644684618,
+      "mode_end": 0.036912125958867364,
+      "Boussinesq_midpoint_approx_mode": 0.9210079343812537,
+      "N2_mid_s2": 0.00010981413156409274,
+      "kinetic_change_J_per_m": -1076503.4403619072,
+      "gravity_change_J_per_m": 3295.8489532470703,
+      "internal_change_J_per_m": 1073207.5913085938,
+      "relative_total_conservation": 3.1101719689722077e-16,
+      "worst_ledger": [
+        2.220446049250313e-16,
+        4.665257953458314e-16,
+        1.7703761113384965e-16,
+        8.881784197001252e-16,
+        0.0
+      ]
+    },
+    {
+      "key": "w123_1_euler_neutral_24x48_0p045_54",
+      "label": "neutral",
+      "method": "w123",
+      "order": 1,
+      "integrator": "euler",
+      "nz": 24,
+      "nx": 48,
+      "dt": 0.045,
+      "duration": 54,
+      "rms_w_start": 0.3,
+      "rms_w_end": 0.012905300952771785,
+      "mode_end": 0.04300551639729278,
+      "Boussinesq_midpoint_approx_mode": 1.0,
+      "N2_mid_s2": 0.0,
+      "kinetic_change_J_per_m": -1088962.4684890232,
+      "gravity_change_J_per_m": -404.1627502441406,
+      "internal_change_J_per_m": 1089366.6318359375,
+      "relative_total_conservation": 1.5365762793404586e-16,
+      "worst_ledger": [
+        2.220446049250313e-16,
+        2.9247320012614607e-16,
+        1.2323117717969335e-16,
+        5.71815812884502e-15,
+        0.0
+      ]
+    },
+    {
+      "key": "w123_1_euler_unstable_24x48_0p045_54",
+      "label": "unstable",
+      "method": "w123",
+      "order": 1,
+      "integrator": "euler",
+      "nz": 24,
+      "nx": 48,
+      "dt": 0.045,
+      "duration": 54,
+      "rms_w_start": 0.3,
+      "rms_w_end": 0.0148488927608795,
+      "mode_end": 0.04948059456415569,
+      "Boussinesq_midpoint_approx_mode": 1.082302992739824,
+      "N2_mid_s2": -0.00011138294921579502,
+      "kinetic_change_J_per_m": -1101548.880891917,
+      "gravity_change_J_per_m": -4616.760589599609,
+      "internal_change_J_per_m": 1106165.6416015625,
+      "relative_total_conservation": 1.4532472984196552e-16,
+      "worst_ledger": [
+        2.220446049250313e-16,
+        1.8453904732481402e-16,
+        1.0220493565991023e-16,
+        8.881784197001252e-16,
+        0.0
+      ]
+    },
+    {
+      "key": "hllc_2_rk2_stable_24x48_0p045_54",
+      "label": "stable",
+      "method": "hllc",
+      "order": 2,
+      "integrator": "rk2",
+      "nz": 24,
+      "nx": 48,
+      "dt": 0.045,
+      "duration": 54,
+      "rms_w_start": 0.3,
+      "rms_w_end": 0.27439806041682957,
+      "mode_end": 0.9145498826974742,
+      "Boussinesq_midpoint_approx_mode": 0.9210079343812537,
+      "N2_mid_s2": 0.00010981413156409274,
+      "kinetic_change_J_per_m": -177565.44471920433,
+      "gravity_change_J_per_m": 162358.91079711914,
+      "internal_change_J_per_m": 15206.53369140625,
+      "relative_total_conservation": 2.943122399789798e-16,
+      "worst_ledger": [
+        6.772360450213455e-15,
+        4.665257953458312e-16,
+        9.785260781089393e-17,
+        3.2207651015935334e-16,
+        1.845558372792766e-08
+      ]
+    },
+    {
+      "key": "hllc_2_rk2_neutral_24x48_0p045_54",
+      "label": "neutral",
+      "method": "hllc",
+      "order": 2,
+      "integrator": "rk2",
+      "nz": 24,
+      "nx": 48,
+      "dt": 0.045,
+      "duration": 54,
+      "rms_w_start": 0.3,
+      "rms_w_end": 0.298028867311977,
+      "mode_end": 0.9932520148856441,
+      "Boussinesq_midpoint_approx_mode": 1.0,
+      "N2_mid_s2": 0.0,
+      "kinetic_change_J_per_m": -16717.834568617167,
+      "gravity_change_J_per_m": 1138.1634521484375,
+      "internal_change_J_per_m": 15579.67138671875,
+      "relative_total_conservation": 1.46236600063073e-16,
+      "worst_ledger": [
+        6.772360450213455e-15,
+        3.0731525586809173e-16,
+        1.0141952864584136e-16,
+        3.251141689218585e-16,
+        1.769895519032616e-08
+      ]
+    },
+    {
+      "key": "hllc_2_rk2_unstable_24x48_0p045_54",
+      "label": "unstable",
+      "method": "hllc",
+      "order": 2,
+      "integrator": "rk2",
+      "nz": 24,
+      "nx": 48,
+      "dt": 0.045,
+      "duration": 54,
+      "rms_w_start": 0.3,
+      "rms_w_end": 0.3225529702549279,
+      "mode_end": 1.0749414679468858,
+      "Boussinesq_midpoint_approx_mode": 1.082302992739824,
+      "N2_mid_s2": -0.00011138294921579502,
+      "kinetic_change_J_per_m": 169473.67432161327,
+      "gravity_change_J_per_m": -185241.9673461914,
+      "internal_change_J_per_m": 15768.29296875,
+      "relative_total_conservation": 0.0,
+      "worst_ledger": [
+        6.772360450213455e-15,
+        1.8453904732481402e-16,
+        1.178037075050359e-16,
+        3.2605322652441903e-16,
+        1.6334892993796757e-08
+      ]
+    },
+    {
+      "key": "rusanov_2_rk2_unstable_24x48_0p045_54",
+      "label": "unstable",
+      "method": "rusanov",
+      "order": 2,
+      "integrator": "rk2",
+      "nz": 24,
+      "nx": 48,
+      "dt": 0.045,
+      "duration": 54,
+      "rms_w_start": 0.3,
+      "rms_w_end": 0.3199512160047599,
+      "mode_end": 1.0662617996255965,
+      "Boussinesq_midpoint_approx_mode": 1.082302992739824,
+      "N2_mid_s2": -0.00011138294921579502,
+      "kinetic_change_J_per_m": 148885.6039550132,
+      "gravity_change_J_per_m": -170546.4945678711,
+      "internal_change_J_per_m": 21660.890625,
+      "relative_total_conservation": 0.0,
+      "worst_ledger": [
+        6.772360450213455e-15,
+        1.5181317845874944e-16,
+        1.3605717609753045e-16,
+        3.2358020436686077e-16,
+        0.0
+      ]
+    },
+    {
+      "key": "hllc_1_rk2_unstable_24x48_0p045_54",
+      "label": "unstable",
+      "method": "hllc",
+      "order": 1,
+      "integrator": "rk2",
+      "nz": 24,
+      "nx": 48,
+      "dt": 0.045,
+      "duration": 54,
+      "rms_w_start": 0.3,
+      "rms_w_end": 0.07234458969232346,
+      "mode_end": 0.2410753609269392,
+      "Boussinesq_midpoint_approx_mode": 1.082302992739824,
+      "N2_mid_s2": -0.00011138294921579502,
+      "kinetic_change_J_per_m": -1040303.0596504639,
+      "gravity_change_J_per_m": -48268.90466308594,
+      "internal_change_J_per_m": 1088571.9643554688,
+      "relative_total_conservation": 2.9064945968393104e-16,
+      "worst_ledger": [
+        6.772360450213455e-15,
+        1.8453904732481402e-16,
+        1.0362516247602296e-16,
+        1.687538997430238e-14,
+        1.7286538422922604e-08
+      ]
+    },
+    {
+      "key": "hllc_2_rk2_stable_24x48_0p045_180",
+      "label": "stable",
+      "method": "hllc",
+      "order": 2,
+      "integrator": "rk2",
+      "nz": 24,
+      "nx": 48,
+      "dt": 0.045,
+      "duration": 180,
+      "rms_w_start": 0.3,
+      "rms_w_end": 0.06741117128630637,
+      "mode_end": 0.22435811171080308,
+      "Boussinesq_midpoint_approx_mode": 0.2347961869544307,
+      "N2_mid_s2": 0.00010981413156409274,
+      "kinetic_change_J_per_m": -1022752.4749948067,
+      "gravity_change_J_per_m": 992767.6168518066,
+      "internal_change_J_per_m": 29984.85791015625,
+      "relative_total_conservation": 4.665257953458312e-16,
+      "worst_ledger": [
+        6.772360450213455e-15,
+        4.665257953458312e-16,
+        9.889618857667673e-17,
+        3.885780586188048e-15,
+        1.845558372792766e-08
+      ]
+    },
+    {
+      "key": "hllc_2_rk2_neutral_24x48_0p045_180",
+      "label": "neutral",
+      "method": "hllc",
+      "order": 2,
+      "integrator": "rk2",
+      "nz": 24,
+      "nx": 48,
+      "dt": 0.045,
+      "duration": 180,
+      "rms_w_start": 0.3,
+      "rms_w_end": 0.29282690153402274,
+      "mode_end": 0.975965232303213,
+      "Boussinesq_midpoint_approx_mode": 1.0,
+      "N2_mid_s2": 0.0,
+      "kinetic_change_J_per_m": -51831.25387866062,
+      "gravity_change_J_per_m": 2230.191680908203,
+      "internal_change_J_per_m": 49601.06201171875,
+      "relative_total_conservation": 1.8448688868621898e-16,
+      "worst_ledger": [
+        6.772360450213455e-15,
+        4.609728838021374e-16,
+        1.7272691453962594e-16,
+        3.4185481906267157e-16,
+        1.769895519032616e-08
+      ]
+    },
+    {
+      "key": "hllc_2_rk2_unstable_24x48_0p045_180",
+      "label": "unstable",
+      "method": "hllc",
+      "order": 2,
+      "integrator": "rk2",
+      "nz": 24,
+      "nx": 48,
+      "dt": 0.045,
+      "duration": 180,
+      "rms_w_start": 0.3,
+      "rms_w_end": 0.600696543388085,
+      "mode_end": 2.0018109985771995,
+      "Boussinesq_midpoint_approx_mode": 2.046291118192051,
+      "N2_mid_s2": -0.00011138294921579502,
+      "kinetic_change_J_per_m": 3326648.9583404046,
+      "gravity_change_J_per_m": -3416267.5349731445,
+      "internal_change_J_per_m": 89618.5771484375,
+      "relative_total_conservation": 2.9064945968393104e-16,
+      "worst_ledger": [
+        6.8833827526759706e-15,
+        1.8453904732481405e-16,
+        1.4094196728776276e-16,
+        3.6382733931353607e-16,
+        1.7764435256140132e-08
+      ]
+    },
+    {
+      "key": "hllc_2_rk2_unstable_12x24_0p09_54",
+      "label": "unstable",
+      "method": "hllc",
+      "order": 2,
+      "integrator": "rk2",
+      "nz": 12,
+      "nx": 24,
+      "dt": 0.09,
+      "duration": 54,
+      "rms_w_start": 0.30000000000000004,
+      "rms_w_end": 0.30648352418279806,
+      "mode_end": 1.021447968450555,
+      "Boussinesq_midpoint_approx_mode": 1.082302992739824,
+      "N2_mid_s2": -0.00011138294921579502,
+      "kinetic_change_J_per_m": 47913.35846534534,
+      "gravity_change_J_per_m": -180204.01635742188,
+      "internal_change_J_per_m": 132290.658203125,
+      "relative_total_conservation": 1.8453748576964215e-16,
+      "worst_ledger": [
+        6.871124491863306e-15,
+        1.8453748576964215e-16,
+        1.0355182218440804e-16,
+        3.749813407608613e-16,
+        1.8031576676236227e-08
+      ]
+    },
+    {
+      "key": "hllc_2_rk2_unstable_48x96_0p0225_54",
+      "label": "unstable",
+      "method": "hllc",
+      "order": 2,
+      "integrator": "rk2",
+      "nz": 48,
+      "nx": 96,
+      "dt": 0.0225,
+      "duration": 54,
+      "rms_w_start": 0.3,
+      "rms_w_end": 0.3245250937639729,
+      "mode_end": 1.0814828255352484,
+      "Boussinesq_midpoint_approx_mode": 1.082302992739824,
+      "N2_mid_s2": -0.00011138294921579502,
+      "kinetic_change_J_per_m": 184830.23573515052,
+      "gravity_change_J_per_m": -185919.82202148438,
+      "internal_change_J_per_m": 1089.58642578125,
+      "relative_total_conservation": 0.0,
+      "worst_ledger": [
+        6.772360450213455e-15,
+        2.906494596839311e-16,
+        1.2834906599242782e-16,
+        3.269450389984523e-16,
+        1.8454697991998614e-08
+      ]
+    },
+    {
+      "key": "hllc_2_rk2_unstable_24x48_0p0225_54",
+      "label": "unstable",
+      "method": "hllc",
+      "order": 2,
+      "integrator": "rk2",
+      "nz": 24,
+      "nx": 48,
+      "dt": 0.0225,
+      "duration": 54,
+      "rms_w_start": 0.3,
+      "rms_w_end": 0.3225520151520693,
+      "mode_end": 1.074937718537587,
+      "Boussinesq_midpoint_approx_mode": 1.082302992739824,
+      "N2_mid_s2": -0.00011138294921579502,
+      "kinetic_change_J_per_m": 169472.377383817,
+      "gravity_change_J_per_m": -185244.42422485352,
+      "internal_change_J_per_m": 15772.046875,
+      "relative_total_conservation": 0.0,
+      "worst_ledger": [
+        3.4416913763379853e-15,
+        2.9064945968393114e-16,
+        1.2513325184159337e-16,
+        3.2578473050039683e-16,
+        1.6930019164362875e-08
+      ]
+    }
+  ],
+  "trace_sha256": "bd77c899701c3ed46f303bd1e169fe4d565860007e0ea908d15cd74060c9eb2b",
+  "source_sha256": {
+    "air124.py": "02ef970d76b85f8206604538b80fa4abec3421f331212b25ca22a0e8f067f88e",
+    "w123_air.py": "c1d0f2057d2941ed0927d3babe17df3de7b3d3e42250e29ccbb7164abcc21d2c",
+    "tests.py": "503fd330a29dfe59f3cdeb23d46cc6affcfadb58d5abf6e868d81ba7ec2ed359"
+  },
+  "numpy": "2.3.5"
+}
