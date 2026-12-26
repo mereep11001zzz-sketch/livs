@@ -1,0 +1,70 @@
+{
+  "status": "hypothetical design fixtures only",
+  "fictional_quote": "7/10 AVR minor units per MNR; NOT a calibrated exchange rate",
+  "initial_currency_totals": {
+    "MNR": 12000,
+    "AVR": 10000
+  },
+  "final_currency_totals": {
+    "MNR": 12000,
+    "AVR": 10000
+  },
+  "test_count": 11,
+  "tests": [
+    {
+      "test": "local_purchase",
+      "result": "committed",
+      "currency_totals_preserved": true
+    },
+    {
+      "test": "fx_two_currency_purchase_with_fee",
+      "result": "committed",
+      "currency_totals_preserved": true
+    },
+    {
+      "test": "duplicate_request_same_payload",
+      "result": "idempotent",
+      "currency_totals_preserved": true
+    },
+    {
+      "test": "duplicate_request_changed_payload",
+      "result": "conflict",
+      "currency_totals_preserved": true
+    },
+    {
+      "test": "expired_quote",
+      "result": "expired",
+      "currency_totals_preserved": true
+    },
+    {
+      "test": "insufficient_buyer_balance",
+      "result": "insufficient",
+      "currency_totals_preserved": true
+    },
+    {
+      "test": "insufficient_fx_reserve",
+      "result": "insufficient",
+      "currency_totals_preserved": true
+    },
+    {
+      "test": "invalid_unbalanced_currency",
+      "result": "unbalanced",
+      "currency_totals_preserved": true
+    },
+    {
+      "test": "foreign_purchase",
+      "result": "committed",
+      "currency_totals_preserved": true
+    },
+    {
+      "test": "refund_same_currency",
+      "result": "committed",
+      "currency_totals_preserved": true
+    },
+    {
+      "test": "fractional_minor_rounding",
+      "result": "committed",
+      "currency_totals_preserved": true
+    }
+  ]
+}
