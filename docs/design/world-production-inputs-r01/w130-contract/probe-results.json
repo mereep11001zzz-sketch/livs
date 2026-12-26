@@ -1,0 +1,771 @@
+{
+  "tests": 33,
+  "passed": 33,
+  "results": [
+    {
+      "test": "P01 baseline and unknown reserve",
+      "result": "pass"
+    },
+    {
+      "test": "P01 zero substituted for unknown",
+      "result": "pass",
+      "expected": "unknown-not-zero",
+      "observed": "unknown-not-zero"
+    },
+    {
+      "test": "P01 global overcount",
+      "result": "pass",
+      "expected": "global-population-balance",
+      "observed": "global-population-balance"
+    },
+    {
+      "test": "P01 duplicate country",
+      "result": "pass",
+      "expected": "duplicate-country-key",
+      "observed": "duplicate-country-key"
+    },
+    {
+      "test": "P01 unknown country mapping",
+      "result": "pass",
+      "expected": "region-country-dangling",
+      "observed": "region-country-dangling"
+    },
+    {
+      "test": "P02 172/177 projection scope mismatch",
+      "result": "pass",
+      "expected": "world-design requires pinned catalog_adapter.py",
+      "observed": "world-design requires pinned catalog_adapter.py; synthetic probe has no authority"
+    },
+    {
+      "test": "P03 duplicate identity",
+      "result": "pass",
+      "expected": "duplicate-live-id",
+      "observed": "duplicate-live-id"
+    },
+    {
+      "test": "P03 stale body shape",
+      "result": "pass",
+      "expected": "stale-body-derived",
+      "observed": "stale-body-derived"
+    },
+    {
+      "test": "P03 double-count cohort",
+      "result": "pass",
+      "expected": "cohort-double-count",
+      "observed": "cohort-double-count"
+    },
+    {
+      "test": "P04 dangling owner",
+      "result": "pass",
+      "expected": "dangling-owner",
+      "observed": "dangling-owner"
+    },
+    {
+      "test": "P06 UI not knowledge",
+      "result": "pass",
+      "expected": "knowledge-leak",
+      "observed": "knowledge-leak"
+    },
+    {
+      "test": "P07 wrong clock conversion",
+      "result": "pass",
+      "expected": "clock-inconsistent",
+      "observed": "clock-inconsistent"
+    },
+    {
+      "test": "P04 transfer and balanced currency",
+      "result": "pass"
+    },
+    {
+      "test": "P05 idempotent resend",
+      "result": "pass"
+    },
+    {
+      "test": "P05 different payload reuse",
+      "result": "pass",
+      "expected": "command-id-reused",
+      "observed": "command-id-reused"
+    },
+    {
+      "test": "P04 stale object revision",
+      "result": "pass",
+      "expected": "stale-object-revision",
+      "observed": "stale-object-revision"
+    },
+    {
+      "test": "P02 bundle version mismatch",
+      "result": "pass",
+      "expected": "world-branch-or-bundle-mismatch",
+      "observed": "world-branch-or-bundle-mismatch"
+    },
+    {
+      "test": "P04 duplicate sale",
+      "result": "pass",
+      "expected": "not-owner",
+      "observed": "not-owner"
+    },
+    {
+      "test": "P04 double spend",
+      "result": "pass",
+      "expected": "insufficient-funds",
+      "observed": "insufficient-funds"
+    },
+    {
+      "test": "P04 failed transaction no partial visibility",
+      "result": "pass"
+    },
+    {
+      "test": "P03 materialization retains total",
+      "result": "pass"
+    },
+    {
+      "test": "P03 duplicate materialize",
+      "result": "pass",
+      "expected": "duplicate-live-id",
+      "observed": "duplicate-live-id"
+    },
+    {
+      "test": "P05 double-book resource",
+      "result": "pass",
+      "expected": "claim-overlap",
+      "observed": "claim-overlap"
+    },
+    {
+      "test": "P05 stale region authority",
+      "result": "pass",
+      "expected": "authority-fence",
+      "observed": "authority-fence"
+    },
+    {
+      "test": "P05 transfer preserved individual and cohort partition",
+      "result": "pass"
+    },
+    {
+      "test": "P07 personal rest not world time skip",
+      "result": "pass"
+    },
+    {
+      "test": "P08 exact replay snapshot and receipts",
+      "result": "pass"
+    },
+    {
+      "test": "P08 corrupt save rejected",
+      "result": "pass",
+      "expected": "corrupt-snapshot",
+      "observed": "corrupt-snapshot"
+    },
+    {
+      "test": "P08 other-branch command rejected",
+      "result": "pass",
+      "expected": "world-branch-or-bundle-mismatch",
+      "observed": "world-branch-or-bundle-mismatch"
+    },
+    {
+      "test": "P08 isolated branch preserves prior world",
+      "result": "pass"
+    },
+    {
+      "test": "P02 glTF once",
+      "result": "pass"
+    },
+    {
+      "test": "P02 periodic longitude",
+      "result": "pass"
+    },
+    {
+      "test": "P06 physical and legal distinct",
+      "result": "pass"
+    }
+  ],
+  "scope": "synthetic, not game/177 country execution",
+  "initial_hash": "d33e08eb4999bc6b5d1ad5e8d346a2ef8db8f1147dccd68bc59a281eaffade81",
+  "final_hash": "8e2ac4233cc0c39c225845a56abfb79fa2e5bdb9dfad8529340366b40c7a88d0",
+  "initial": {
+    "world_id": "world:fixture",
+    "branch_id": "branch:main",
+    "schema_version": "1.0.0",
+    "bundle_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "rule_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "world_time_us": "0",
+    "world_min": 0,
+    "tick_id": 0,
+    "commit_seq": 0,
+    "action_seconds": 0,
+    "bio_time_us": "0",
+    "regions": [
+      {
+        "region_id": "region:r1",
+        "country_key": "candidate:1",
+        "frame_version": "fixture-1",
+        "terrain_version": "fixture-terrain",
+        "water_version": "fixture-water",
+        "climate_version": "fixture-climate",
+        "social_version": "fixture-social"
+      },
+      {
+        "region_id": "region:r2",
+        "country_key": "candidate:2",
+        "frame_version": "fixture-1",
+        "terrain_version": "fixture-terrain",
+        "water_version": "fixture-water",
+        "climate_version": "fixture-climate",
+        "social_version": null
+      }
+    ],
+    "entities": [
+      {
+        "id": "place:p1",
+        "kind": "place",
+        "authority_region": "region:r1",
+        "epoch": 0,
+        "revision": 0,
+        "payload_ref": "fixture:place:p1",
+        "lod": "near",
+        "location_id": null,
+        "owner_id": null,
+        "design_key": null,
+        "balance_minor": 0,
+        "body_revision": null,
+        "derived_body_revision": null,
+        "mass_kg": 0
+      },
+      {
+        "id": "liv:a",
+        "kind": "liv",
+        "authority_region": "region:r1",
+        "epoch": 0,
+        "revision": 0,
+        "payload_ref": "fixture:liv:a",
+        "lod": "near",
+        "location_id": "place:p1",
+        "owner_id": null,
+        "design_key": null,
+        "balance_minor": 100,
+        "body_revision": 1,
+        "derived_body_revision": 1,
+        "mass_kg": 0
+      },
+      {
+        "id": "liv:b",
+        "kind": "liv",
+        "authority_region": "region:r1",
+        "epoch": 0,
+        "revision": 0,
+        "payload_ref": "fixture:liv:b",
+        "lod": "near",
+        "location_id": "place:p1",
+        "owner_id": null,
+        "design_key": null,
+        "balance_minor": 100,
+        "body_revision": 2,
+        "derived_body_revision": 2,
+        "mass_kg": 0
+      },
+      {
+        "id": "obj:o1",
+        "kind": "obj",
+        "authority_region": "region:r1",
+        "epoch": 0,
+        "revision": 0,
+        "payload_ref": "fixture:obj:o1",
+        "lod": "near",
+        "location_id": "place:p1",
+        "owner_id": "liv:a",
+        "design_key": null,
+        "balance_minor": 0,
+        "body_revision": null,
+        "derived_body_revision": null,
+        "mass_kg": 0
+      },
+      {
+        "id": "obj:o2",
+        "kind": "obj",
+        "authority_region": "region:r1",
+        "epoch": 0,
+        "revision": 0,
+        "payload_ref": "fixture:obj:o2",
+        "lod": "near",
+        "location_id": "place:p1",
+        "owner_id": "liv:a",
+        "design_key": null,
+        "balance_minor": 0,
+        "body_revision": null,
+        "derived_body_revision": null,
+        "mass_kg": 0
+      },
+      {
+        "id": "org:shop",
+        "kind": "org",
+        "authority_region": "region:r1",
+        "epoch": 0,
+        "revision": 0,
+        "payload_ref": "fixture:org:shop",
+        "lod": "near",
+        "location_id": "place:p1",
+        "owner_id": null,
+        "design_key": null,
+        "balance_minor": 0,
+        "body_revision": null,
+        "derived_body_revision": null,
+        "mass_kg": 0
+      }
+    ],
+    "projection": {
+      "catalog_version": "fixture-177-interface-1",
+      "scope": "synthetic",
+      "period": "fixture-epoch",
+      "target_population": 10,
+      "target_urban": 7,
+      "target_rural": 3,
+      "unallocated_population": 4,
+      "unallocated_urban": 3,
+      "unallocated_rural": 1,
+      "countries": [
+        {
+          "country_key": "candidate:1",
+          "territory": {
+            "commit": "e55d3f06fa900557832c38ad6b18a3dc0f57f37a",
+            "path": "WORLD130 synthetic fixture (not repository population data)",
+            "key": "1",
+            "version": "fixture-1"
+          },
+          "population_source": {
+            "commit": "e55d3f06fa900557832c38ad6b18a3dc0f57f37a",
+            "path": "WORLD130 synthetic fixture (not repository population data)",
+            "key": "1",
+            "version": "fixture-1"
+          },
+          "population": 6,
+          "urban": 4,
+          "rural": 2,
+          "status": "candidate",
+          "unknown_reason": null
+        },
+        {
+          "country_key": "candidate:2",
+          "territory": {
+            "commit": "e55d3f06fa900557832c38ad6b18a3dc0f57f37a",
+            "path": "WORLD130 synthetic fixture (not repository population data)",
+            "key": "2",
+            "version": "fixture-1"
+          },
+          "population_source": null,
+          "population": null,
+          "urban": null,
+          "rural": null,
+          "status": "unknown",
+          "unknown_reason": "No demographic crosswalk"
+        }
+      ]
+    },
+    "cohorts": [
+      {
+        "cohort_id": "cohort:c1",
+        "region_id": "region:r1",
+        "total": 6,
+        "materialized_ids": [
+          "liv:a",
+          "liv:b"
+        ],
+        "abstract_count": 4,
+        "source": {
+          "commit": "e55d3f06fa900557832c38ad6b18a3dc0f57f37a",
+          "path": "WORLD130 synthetic fixture (not repository population data)",
+          "key": "1",
+          "version": "fixture-1"
+        }
+      }
+    ],
+    "claims": [],
+    "access": [
+      {
+        "actor_id": "liv:a",
+        "place_id": "place:p1",
+        "physical_connected": true,
+        "legal_permission": false,
+        "opened": true,
+        "fact_id": "fact:f1",
+        "observed": false,
+        "visible_ui": true,
+        "liv_knows": false
+      }
+    ]
+  },
+  "final": {
+    "world_id": "world:fixture",
+    "branch_id": "branch:main",
+    "schema_version": "1.0.0",
+    "bundle_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "rule_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "world_time_us": "0",
+    "world_min": 0,
+    "tick_id": 0,
+    "commit_seq": 5,
+    "action_seconds": 60,
+    "bio_time_us": "0",
+    "regions": [
+      {
+        "region_id": "region:r1",
+        "country_key": "candidate:1",
+        "frame_version": "fixture-1",
+        "terrain_version": "fixture-terrain",
+        "water_version": "fixture-water",
+        "climate_version": "fixture-climate",
+        "social_version": "fixture-social"
+      },
+      {
+        "region_id": "region:r2",
+        "country_key": "candidate:2",
+        "frame_version": "fixture-1",
+        "terrain_version": "fixture-terrain",
+        "water_version": "fixture-water",
+        "climate_version": "fixture-climate",
+        "social_version": null
+      }
+    ],
+    "entities": [
+      {
+        "id": "place:p1",
+        "kind": "place",
+        "authority_region": "region:r1",
+        "epoch": 0,
+        "revision": 0,
+        "payload_ref": "fixture:place:p1",
+        "lod": "near",
+        "location_id": null,
+        "owner_id": null,
+        "design_key": null,
+        "balance_minor": 0,
+        "body_revision": null,
+        "derived_body_revision": null,
+        "mass_kg": 0
+      },
+      {
+        "id": "liv:a",
+        "kind": "liv",
+        "authority_region": "region:r2",
+        "epoch": 1,
+        "revision": 5,
+        "payload_ref": "fixture:liv:a",
+        "lod": "near",
+        "location_id": "place:p1",
+        "owner_id": null,
+        "design_key": null,
+        "balance_minor": 160,
+        "body_revision": 1,
+        "derived_body_revision": 1,
+        "mass_kg": 0
+      },
+      {
+        "id": "liv:b",
+        "kind": "liv",
+        "authority_region": "region:r1",
+        "epoch": 0,
+        "revision": 1,
+        "payload_ref": "fixture:liv:b",
+        "lod": "near",
+        "location_id": "place:p1",
+        "owner_id": null,
+        "design_key": null,
+        "balance_minor": 40,
+        "body_revision": 2,
+        "derived_body_revision": 2,
+        "mass_kg": 0
+      },
+      {
+        "id": "obj:o1",
+        "kind": "obj",
+        "authority_region": "region:r1",
+        "epoch": 0,
+        "revision": 1,
+        "payload_ref": "fixture:obj:o1",
+        "lod": "near",
+        "location_id": "place:p1",
+        "owner_id": "liv:b",
+        "design_key": null,
+        "balance_minor": 0,
+        "body_revision": null,
+        "derived_body_revision": null,
+        "mass_kg": 0
+      },
+      {
+        "id": "obj:o2",
+        "kind": "obj",
+        "authority_region": "region:r1",
+        "epoch": 0,
+        "revision": 0,
+        "payload_ref": "fixture:obj:o2",
+        "lod": "near",
+        "location_id": "place:p1",
+        "owner_id": "liv:a",
+        "design_key": null,
+        "balance_minor": 0,
+        "body_revision": null,
+        "derived_body_revision": null,
+        "mass_kg": 0
+      },
+      {
+        "id": "org:shop",
+        "kind": "org",
+        "authority_region": "region:r1",
+        "epoch": 0,
+        "revision": 0,
+        "payload_ref": "fixture:org:shop",
+        "lod": "near",
+        "location_id": "place:p1",
+        "owner_id": null,
+        "design_key": null,
+        "balance_minor": 0,
+        "body_revision": null,
+        "derived_body_revision": null,
+        "mass_kg": 0
+      },
+      {
+        "id": "liv:c",
+        "kind": "liv",
+        "authority_region": "region:r1",
+        "epoch": 0,
+        "revision": 0,
+        "payload_ref": "fixture:liv:c",
+        "lod": "near",
+        "location_id": "place:p1",
+        "owner_id": null,
+        "design_key": null,
+        "balance_minor": 0,
+        "body_revision": 1,
+        "derived_body_revision": 1,
+        "mass_kg": 0
+      }
+    ],
+    "projection": {
+      "catalog_version": "fixture-177-interface-1",
+      "scope": "synthetic",
+      "period": "fixture-epoch",
+      "target_population": 10,
+      "target_urban": 7,
+      "target_rural": 3,
+      "unallocated_population": 4,
+      "unallocated_urban": 3,
+      "unallocated_rural": 1,
+      "countries": [
+        {
+          "country_key": "candidate:1",
+          "territory": {
+            "commit": "e55d3f06fa900557832c38ad6b18a3dc0f57f37a",
+            "path": "WORLD130 synthetic fixture (not repository population data)",
+            "key": "1",
+            "version": "fixture-1"
+          },
+          "population_source": {
+            "commit": "e55d3f06fa900557832c38ad6b18a3dc0f57f37a",
+            "path": "WORLD130 synthetic fixture (not repository population data)",
+            "key": "1",
+            "version": "fixture-1"
+          },
+          "population": 6,
+          "urban": 4,
+          "rural": 2,
+          "status": "candidate",
+          "unknown_reason": null
+        },
+        {
+          "country_key": "candidate:2",
+          "territory": {
+            "commit": "e55d3f06fa900557832c38ad6b18a3dc0f57f37a",
+            "path": "WORLD130 synthetic fixture (not repository population data)",
+            "key": "2",
+            "version": "fixture-1"
+          },
+          "population_source": null,
+          "population": null,
+          "urban": null,
+          "rural": null,
+          "status": "unknown",
+          "unknown_reason": "No demographic crosswalk"
+        }
+      ]
+    },
+    "cohorts": [
+      {
+        "cohort_id": "cohort:c1",
+        "region_id": "region:r1",
+        "total": 5,
+        "materialized_ids": [
+          "liv:b",
+          "liv:c"
+        ],
+        "abstract_count": 3,
+        "source": {
+          "commit": "e55d3f06fa900557832c38ad6b18a3dc0f57f37a",
+          "path": "WORLD130 synthetic fixture (not repository population data)",
+          "key": "1",
+          "version": "fixture-1"
+        }
+      },
+      {
+        "cohort_id": "cohort:dest-region:r2",
+        "region_id": "region:r2",
+        "total": 1,
+        "materialized_ids": [
+          "liv:a"
+        ],
+        "abstract_count": 0,
+        "source": {
+          "commit": "e55d3f06fa900557832c38ad6b18a3dc0f57f37a",
+          "path": "WORLD130 synthetic fixture (not repository population data)",
+          "key": "1",
+          "version": "fixture-1"
+        }
+      }
+    ],
+    "claims": [
+      {
+        "actor_id": "liv:a",
+        "resource_id": "obj:o2",
+        "start_us": "0",
+        "end_us": "10",
+        "quantity": 1
+      }
+    ],
+    "access": [
+      {
+        "actor_id": "liv:a",
+        "place_id": "place:p1",
+        "physical_connected": true,
+        "legal_permission": false,
+        "opened": true,
+        "fact_id": "fact:f1",
+        "observed": false,
+        "visible_ui": true,
+        "liv_knows": false
+      }
+    ]
+  },
+  "journal": [
+    [
+      {
+        "id": "cmd:buy",
+        "world_id": "world:fixture",
+        "branch_id": "branch:main",
+        "schema_version": "1.0.0",
+        "bundle_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "expected_object_revision": 0,
+        "actor_id": "liv:a",
+        "region": "region:r1",
+        "epoch": 0,
+        "expected_revision": 0,
+        "type": "transfer-ownership",
+        "object_id": "obj:o1",
+        "destination": "liv:b",
+        "value": 60,
+        "submitted_us": "0"
+      },
+      {
+        "command_id": "cmd:buy",
+        "payload_hash": "5fcda116e7159efd52d692b034ef7edb9431036cd42bf9eec22024aaffe970b3",
+        "commit_seq": 1,
+        "state_hash": "07b26b290244e8bb6e52742901a98eb1b839d2b032eb8929770b5366b8cc79a1"
+      }
+    ],
+    [
+      {
+        "id": "cmd:materialize",
+        "world_id": "world:fixture",
+        "branch_id": "branch:main",
+        "schema_version": "1.0.0",
+        "bundle_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "expected_object_revision": null,
+        "actor_id": "liv:a",
+        "region": "region:r1",
+        "epoch": 0,
+        "expected_revision": 1,
+        "type": "materialize",
+        "object_id": "cohort:c1",
+        "destination": "liv:c",
+        "value": 0,
+        "submitted_us": "0"
+      },
+      {
+        "command_id": "cmd:materialize",
+        "payload_hash": "abe62def504e412bb28ddef1250d18f6aa3603abe71885ec004f223a7f8658c6",
+        "commit_seq": 2,
+        "state_hash": "86ee1fa4ebb41bca31b5d5a39830da06509399c9e6965f2c5f6cdd03230508c1"
+      }
+    ],
+    [
+      {
+        "id": "cmd:reserve",
+        "world_id": "world:fixture",
+        "branch_id": "branch:main",
+        "schema_version": "1.0.0",
+        "bundle_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "expected_object_revision": 0,
+        "actor_id": "liv:a",
+        "region": "region:r1",
+        "epoch": 0,
+        "expected_revision": 2,
+        "type": "reserve",
+        "object_id": "obj:o2",
+        "destination": "fixture:unused",
+        "value": 10,
+        "submitted_us": "0"
+      },
+      {
+        "command_id": "cmd:reserve",
+        "payload_hash": "ed06a110ae0936c4c1d3f1f9896e34df0882c5660b01a91ed5c0c96c971ed14a",
+        "commit_seq": 3,
+        "state_hash": "d2c9086316cda70db049952cf7f8c02d99d69833b1d3e3b076ed43fd4f487e98"
+      }
+    ],
+    [
+      {
+        "id": "cmd:move",
+        "world_id": "world:fixture",
+        "branch_id": "branch:main",
+        "schema_version": "1.0.0",
+        "bundle_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "expected_object_revision": 3,
+        "actor_id": "liv:a",
+        "region": "region:r1",
+        "epoch": 0,
+        "expected_revision": 3,
+        "type": "region-transfer",
+        "object_id": "liv:a",
+        "destination": "region:r2",
+        "value": 0,
+        "submitted_us": "0"
+      },
+      {
+        "command_id": "cmd:move",
+        "payload_hash": "1295b61d7f8840a8e7c6672129462461f08f2798ba3eb53e91da5af78bc0c438",
+        "commit_seq": 4,
+        "state_hash": "f2f54c7760d16ffc89474119cf54d82e94a5a8b71e42abef99f78d3d71d31679"
+      }
+    ],
+    [
+      {
+        "id": "cmd:rest",
+        "world_id": "world:fixture",
+        "branch_id": "branch:main",
+        "schema_version": "1.0.0",
+        "bundle_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "expected_object_revision": 4,
+        "actor_id": "liv:a",
+        "region": "region:r2",
+        "epoch": 1,
+        "expected_revision": 4,
+        "type": "rest",
+        "object_id": "liv:a",
+        "destination": "fixture:unused",
+        "value": 60,
+        "submitted_us": "0"
+      },
+      {
+        "command_id": "cmd:rest",
+        "payload_hash": "990f552c73903e1eeaa643ca05ba48ca182f2e757f9723ebca489ebe21887343",
+        "commit_seq": 5,
+        "state_hash": "8e2ac4233cc0c39c225845a56abfb79fa2e5bdb9dfad8529340366b40c7a88d0"
+      }
+    ]
+  ]
+}

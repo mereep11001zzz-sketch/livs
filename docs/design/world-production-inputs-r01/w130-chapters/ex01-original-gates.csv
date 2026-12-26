@@ -1,0 +1,12 @@
+id,source_group,input,expected,status,source_path,source_blob,source_line
+ADAPT-01,ADAPT-01,同じ物理データのオブジェクトID・見た目上の名前のみ変更,可否・選択・接触結果・経路が同じ。未知の形も共通データ契約から読む,UNTESTED,docs/design/first-experience-r01/README.md,accabbe92ae34c5fad1de8e48ab743bd3b8e7869,61
+ADAPT-02,ADAPT-02/03,到達点、質量、形状を一変数ずつ境界内外へ変更,近づき方、身体姿勢、把持・停止が変わる。指標と動画の両方で確認,UNTESTED,docs/design/first-experience-r01/README.md,accabbe92ae34c5fad1de8e48ab743bd3b8e7869,62
+ADAPT-03,ADAPT-02/03,到達点、質量、形状を一変数ずつ境界内外へ変更,近づき方、身体姿勢、把持・停止が変わる。指標と動画の両方で確認,UNTESTED,docs/design/first-experience-r01/README.md,accabbe92ae34c5fad1de8e48ab743bd3b8e7869,62
+TRAIT-01,TRAIT-01,同一身体・経験・情報・世界・目的で、労力回避と時間優先の重みだけ変更,例：短いが箱を動かす道／長いが障害を避ける道（両方可能な条件）。比較前に評価値・重み・コスト算出を固定。同点は固定の規則。選択肢が一つなら差を強制しない,UNTESTED,docs/design/first-experience-r01/README.md,accabbe92ae34c5fad1de8e48ab743bd3b8e7869,63
+EXP-01,EXP-01/02,同一個体のコピーに異なる成功経験を与える。学習OFFと経験だけ交換する試験用対照を作る,未見同等の課題で初回選択差が経験を交換すると追従。新カテゴリへの転用は根拠に基づく。初回判断前に成否フィードバックを与えない。保存後に同じ差を確認,UNTESTED,docs/design/first-experience-r01/README.md,accabbe92ae34c5fad1de8e48ab743bd3b8e7869,64
+EXP-02,EXP-01/02,同一個体のコピーに異なる成功経験を与える。学習OFFと経験だけ交換する試験用対照を作る,未見同等の課題で初回選択差が経験を交換すると追従。新カテゴリへの転用は根拠に基づく。初回判断前に成否フィードバックを与えない。保存後に同じ差を確認,UNTESTED,docs/design/first-experience-r01/README.md,accabbe92ae34c5fad1de8e48ab743bd3b8e7869,64
+DEV-01,DEV-01,箱の初期／正常位置／誤配置／初期へ復元,G1/G2の実測幅、経路、足接触を図と照合。初期は狭い個体のみ迂回可能、正常では両方直行可能、誤配置では狭い個体のみ迂回可能。切替中の同一個体や運搬時の幅も別検査,UNTESTED,docs/design/first-experience-r01/README.md,accabbe92ae34c5fad1de8e48ab743bd3b8e7869,65
+HAND-01,HAND-01,A操作→B操作、Aは中断可能な自律目標を持つ,各tick制御源は1つ。Aが待機固定でなく安全に目的へ戻る／再計画。Bも同じ世界にいる,UNTESTED,docs/design/first-experience-r01/README.md,accabbe92ae34c5fad1de8e48ab743bd3b8e7869,66
+HAND-02,HAND-02,Aのみ箱の移動を見る→Bに切替,Bは観測前に正確な移動先を知ってはいけない。観測後に個体記憶更新。実際の世界接触は常に最新状態に従う,UNTESTED,docs/design/first-experience-r01/README.md,accabbe92ae34c5fad1de8e48ab743bd3b8e7869,67
+SAVE-01,SAVE-01,状態変化後、EXEを終了して新プロセスで再起動、同一テストセーブをロード,個体ID・知識・経験・物体の位置・制御権・目的が復元。正常・古版・破損・中断保存を検証,UNTESTED,docs/design/first-experience-r01/README.md,accabbe92ae34c5fad1de8e48ab743bd3b8e7869,68
+PERF-01,PERF-01,同一シーン/設定で人数2→8→32→128。実物・表示距離を固定した通常比較とLOD比較を別に行う,FPS平均ではなくフレーム時間中央値/p95、RAM/VRAM、CPU/GPU、描画/物理/生活処理を計測。目標候補は1080pで120FPS(p95≤8.33ms)の本人相当機、環境未実測。負荷限界を明記し無限人数は保証しない。遠距離省略でも世界の状態の辻褄を保つ,UNTESTED,docs/design/first-experience-r01/README.md,accabbe92ae34c5fad1de8e48ab743bd3b8e7869,69

@@ -1,0 +1,9 @@
+probe_id,既存元契約,入力境界,生産側の必要列/意味,試験限定/未検証
+P01,W101 DesignRef DesignAggregate DesignMap; WCF43/44/56/59,source/country/projection,world/period/denominator/catalog/metric/unit/blob_sha/status/derivation_refs; unknown reason,2国10人の閉じた例のみ 実177国原本は別
+P02,W01 C-W01 C-W02; TimeRef FrameRef; TR01; WCF17-19/26/32,region/frame_version/terrain_version/bundle_sha,world_id/branch_id/region/frame basis/parent/origin/provenance; m mm SI rad/時計変換,座標の解析例のみ 地理接続は未実行
+P03,Individual BodyState DerivedBody EntityState; WCF01/05/08/22/59/60/61/66 CT01 CT02,entity/cohort,stable id seed version body_revision/derived payload immutable full ref; population partition ledger,個体化の抽象カウントだけ 実人体Lod未確認
+P04,Inventory LedgerPosting Rights Affordance; WCF02-13/23-25/27/35/36/39/40/57,obj owner/balance/revisions,material/quantity/unit/account currency id/right kind/holder/fact scope and validity/reserved/stage,単一通貨の代金所有移転のみ 多通貨/素材/部品物理未検証
+P05,Command Reservation Claim Receipt Transfer; Intent Action Constraint Outcome MC01-14; WCF27/31/37/38/49/50/54/55/58/60/62,command/claim/authority,expected revision all affected streams; eligibility; consent; time range/capacity; authoritative epoch,単一容量 fixture; 実到着/勤務/物理/失敗実費未検証
+P06,Observation Belief Experience KnowledgeRef FactRef Rights UI; WCF11/15/29-34/45-48/53/69/70,access/world fact vs knowledge,source evidence received and effective time; controller privilege; visibility; role; legal response,観測1種しかない fixture 法律/通信/実際の知覚未検証
+P07,Time BioClock; CONT02-04; WCF26/28/61 MC14 CT06-07,world_time_us world_min action_seconds bio_time_us,canonical decimal strings tick/logical seq independent; rule version/offline settings,個人休息が世界時刻を飛ばさない試験のみ 回復と倍率は未検証
+P08,Snapshot Migration Branch CommitEvent Receipt; CONT01 CONT05; WCF63/64/65/66/67/68; CT08-10,world/branch/hash/event journal,authoritative persisted event/snapshot/replay version fences; old snapshot preserved; render separate,メモリ内再生のみ ディスク/クラッシュ/移行/Win64/FPS未確認

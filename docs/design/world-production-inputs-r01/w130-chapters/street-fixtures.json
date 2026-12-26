@@ -1,0 +1,286 @@
+{
+  "status": "DESIGN_CANDIDATE_UNTESTED",
+  "scope": "独立検証街区の代替配置候補・未採用。正式都市・国・初回発売範囲ではない。rootの200×160m D-配置案と競合する本番正本ではない。EX01 6m室を同じ寸法で保持し、ST01〜12はroot案へ写像可能なシナリオ。追加寸法/数量は試験用仮入力のみ。",
+  "coordinate": {
+    "room": "EX01: x east, y up, z north, m",
+    "street": "EX01と同じローカル表記。共通W01への変換を契約側で固定。",
+    "world": "別の地域ID・版で広域座標参照。二重変換禁止"
+  },
+  "room": {
+    "size_m": [
+      6,
+      2.7,
+      5
+    ],
+    "wall_m": 0.15,
+    "G1_width_m": 0.86,
+    "G2_width_m": 0.9,
+    "D1_D2_width_m": 0.58,
+    "A": [
+      0.8,
+      0,
+      1.2
+    ],
+    "B": [
+      0.8,
+      0,
+      3.49
+    ],
+    "goal": [
+      5.2,
+      0,
+      1.2
+    ],
+    "goal_radius_m": 0.15,
+    "box_size_xyz_m": [
+      0.4,
+      0.48,
+      0.48
+    ],
+    "box_mass_kg": 4,
+    "G1_initial_clear_m": 0.38,
+    "G2_bad_clear_m": 0.42,
+    "body_clearance_m": [
+      0.44,
+      0.66
+    ],
+    "bench_height_m": 0.75
+  },
+  "street_candidate": {
+    "extent_m": [
+      120,
+      100
+    ],
+    "seed": 130,
+    "fixed_layout": [
+      {
+        "id": "HOME-A",
+        "bounds_xz_m": [
+          5,
+          5,
+          17,
+          15
+        ],
+        "note": "内部にEX01室を保持"
+      },
+      {
+        "id": "HOME-B",
+        "bounds_xz_m": [
+          5,
+          25,
+          17,
+          35
+        ]
+      },
+      {
+        "id": "SHOP",
+        "bounds_xz_m": [
+          40,
+          5,
+          58,
+          17
+        ]
+      },
+      {
+        "id": "WORK",
+        "bounds_xz_m": [
+          75,
+          5,
+          95,
+          20
+        ]
+      },
+      {
+        "id": "SCHOOL",
+        "bounds_xz_m": [
+          75,
+          30,
+          105,
+          50
+        ]
+      },
+      {
+        "id": "CLINIC",
+        "bounds_xz_m": [
+          40,
+          35,
+          55,
+          50
+        ]
+      },
+      {
+        "id": "PARK",
+        "bounds_xz_m": [
+          5,
+          60,
+          30,
+          90
+        ]
+      },
+      {
+        "id": "TRANSIT",
+        "bounds_xz_m": [
+          40,
+          65,
+          60,
+          80
+        ]
+      },
+      {
+        "id": "WATER-GARDEN",
+        "bounds_xz_m": [
+          85,
+          65,
+          110,
+          90
+        ]
+      }
+    ],
+    "footway_clear_width_m": 2.4,
+    "roads": "住宅・店舗・勤務・学校・診療・停留所の入口まで物理的連続を確認する未設計路線。配置のみで経路成立扱いにしない。",
+    "ramp_grade_candidate": [
+      0.03,
+      0.06
+    ],
+    "negative_grade_candidate": 0.12,
+    "interfaces": "実体ID・物性・供給容量・権利・営業時間・勤務表・サービス予約・世界時刻",
+    "fixture_pop": "成人A/B + 代表自律リヴ2/8/32/128負荷、別100接続試験。子ども/高齢・歩行補助の組合せを別入力。国別人口とは別の合成テスト。",
+    "variant": "ALT-120x100, unadopted; root D scenario mapping does not imply shared coordinates."
+  },
+  "scenario": [
+    {
+      "id": "ST01",
+      "scope": "P1",
+      "input": "EX01寸法、初期箱→正常置場→誤配置→初期復元。幅0.44/0.66m、名のみ変える対照",
+      "expected": "既存ADAPT/DEV/TRAIT/EXP/HAND/SAVE全条件。実体幅・姿勢・衝突と経路が一致。",
+      "gates": "E14 LC01 OBJ07 LIFE01 WCF04 WCF10",
+      "root_scene_ids": [
+        "D-HOME"
+      ]
+    },
+    {
+      "id": "ST02",
+      "scope": "P1",
+      "input": "AとBで食材3個、予算1000リン、食事1回、道具と清掃を同一初期セーブで直接/委任/途中介入比較",
+      "expected": "食事と体調・材料在庫・廃棄・資金・調理履歴一致。金額は試験用、栄養値は別校正。",
+      "gates": "LIFE01 LIFE02 LIFE03 LIFE04 WCF24 WCF25 WCF36",
+      "root_scene_ids": [
+        "D-HOME",
+        "D-STORE"
+      ]
+    },
+    {
+      "id": "ST03",
+      "scope": "P1",
+      "input": "8時勤務、9時授業、昼食と診療予約、停留所経路。通常/運休/停電/断水/職員不足を一つずつ比較",
+      "expected": "同じ個体の時間・場所・勤務・報酬・予約・到達/未達を記録。中断理由、他者の予定、優先度を隠さない。",
+      "gates": "LIFE05 LIFE06 LIFE11 LIFE14 WCF13 WCF37 WCF38 WCF55 WCF58",
+      "root_scene_ids": [
+        "D-WORK",
+        "D-SCHOOL",
+        "D-CLINIC",
+        "D-SERVICE"
+      ]
+    },
+    {
+      "id": "ST04",
+      "scope": "P1",
+      "input": "運動・入浴/整髪・通常休息・軽い遊びによる休息を比較、2プレイヤーの合意なし時間省略要求",
+      "expected": "局所疲労/全身疲労と回復を同じ身体状態で記録。休息は時刻ジャンプではない。世界進行の合意制、夜間生活継続、短時間反復の乱用防止。",
+      "gates": "E39 LIFE09 LIFE13 WCF26",
+      "root_scene_ids": [
+        "D-HOME",
+        "D-SPORT"
+      ]
+    },
+    {
+      "id": "ST05",
+      "scope": "P1",
+      "input": "鍵付き空間、所有者/訪問許可/第三者、部屋の収納物。譲渡・修理・設計版変更",
+      "expected": "物理的成立と権限/知識分離、同一実物IDが移転し二重所有なし。設計プレビューは実物変化なし。",
+      "gates": "WCF01 WCF02 WCF06 WCF09 WCF11 OBJ03 OBJ08",
+      "root_scene_ids": [
+        "D-HOME",
+        "D-STORE"
+      ]
+    },
+    {
+      "id": "ST06",
+      "scope": "P1",
+      "input": "店の最後の1個、同時購入2要求、一人再送、取引中切断、旧版保存",
+      "expected": "成立1件のみ、在庫0・金銭移転1回、他方の明示理由。確定履歴再読込、破損/旧版の拒否または検証済み移行。",
+      "gates": "WCF27 WCF63 WCF64 SOC07 CONT01",
+      "root_scene_ids": [
+        "D-STORE",
+        "D-FINAL"
+      ]
+    },
+    {
+      "id": "ST07",
+      "scope": "P1",
+      "input": "自由な発話/話題/音声と本人の言語理解差、相互の誘いと拒否、家族共同予定、契約保留/委任",
+      "expected": "本人認識だけが反応を変える。翻訳はプレイヤー補助。重大選択保留も他者・世界時計を停止しない。",
+      "gates": "SOC01 SOC02 SOC03 SOC04 SOC16 LIFE10 CONT02 CONT04",
+      "root_scene_ids": [
+        "D-HOME",
+        "D-WORK",
+        "D-SCHOOL",
+        "D-FINAL"
+      ]
+    },
+    {
+      "id": "ST08",
+      "scope": "P2",
+      "input": "水路/土壌の降雨、3気象条件、樹木/動物/菌類の個体/群集切替、採取と再生",
+      "expected": "水量・材質/接触・生育・採取・廃棄・再生履歴の整合。局所の地形/接触と広域水収支一致。",
+      "gates": "LAND04 LAND06 LAND08 LAND09 LC11 LC12 LC15 LC16 WCF22",
+      "root_scene_ids": [
+        "D-NATURE"
+      ]
+    },
+    {
+      "id": "ST09",
+      "scope": "P2",
+      "input": "施設の用途変更、手動/自動配管、容量不足、段階工事、路線/車種/勾配の比較",
+      "expected": "工事中に既存居住者の代替経路・供給条件が変化、設計と実物版を分離。無断建設/失敗を成功にしない。",
+      "gates": "OBJ15 OBJ16 OBJ17 OBJ18 WCF39 WCF40 WCF41 WCF42",
+      "root_scene_ids": [
+        "D-SERVICE",
+        "D-HOME",
+        "D-FINAL"
+      ]
+    },
+    {
+      "id": "ST10",
+      "scope": "P2",
+      "input": "地域境界・別地域の市場/物流・制度版、2地域の移動中切断と再参加、遠方LOD往復",
+      "expected": "同一ID/持物/履歴/時刻と収支維持。地域正本と生産地/到着地を照合。承認済み所管移管のみ。",
+      "gates": "WCF35 WCF57 WCF59 WCF60 WCF61 WCF62 SOC13",
+      "root_scene_ids": [
+        "D-SCALE",
+        "D-FINAL"
+      ]
+    },
+    {
+      "id": "ST11",
+      "scope": "P1",
+      "input": "全シナリオをキーボード/ゲームパッド、60/120設定、字幕/倍率/揺れ/色覚、描画LODで比較",
+      "expected": "世界判定を変えず同じAction/Outcome。120FPS目標は実機で別評価、本人の外観採用必要。",
+      "gates": "WCF66 WCF67 WCF68 WCF69 WCF70",
+      "root_scene_ids": [
+        "D-FINAL"
+      ]
+    },
+    {
+      "id": "ST12",
+      "scope": "P2",
+      "input": "2→8→32→128自律個体と別100接続、再送/遅延/障害、縮約→復元。全世界5億個体の別集約負荷設計",
+      "expected": "実測負荷限界・フレーム時間・ネットワーク/永続化費用、個体/収支/イベント保存。5億詳細同時計算の合格を推定しない。",
+      "gates": "E26 WCF59 WCF60 WCF62 WCF63 WCF68",
+      "root_scene_ids": [
+        "D-SCALE",
+        "D-FINAL"
+      ]
+    }
+  ]
+}
