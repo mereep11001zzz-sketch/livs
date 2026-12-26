@@ -1,0 +1,71 @@
+{
+  "status": "C2 local hybrid comparison only, no territory assignment or adoption",
+  "patch": "east-C2-hybrid.npz",
+  "patch_sha256": "1e48b19c50a8b4db61f222f60bf79d2a0be29f266c8e91dc585296ba2a55eba2",
+  "original_effective_land_decoded_sha": "0a14fa40da75828416592a1c593a9859f3bb003083916b87c0585e002f6efcb6",
+  "original_effective_ocean_decoded_sha": "ca7e3535f312b0866187a4da7016559075558b4258c7c645fa89b68ce1dc8eb6",
+  "additional_egy_reference_cells": 212,
+  "additional_delta_connected_components": 1,
+  "added_land_cells": 943,
+  "removed_land_cells": 0,
+  "land_area_delta_km2": 4114.613711576632,
+  "additional_area_km2": 925.0245035569948,
+  "EGY_original_warped_reference_cells": 8510,
+  "EGY_original_land_overlap_cells": 6089,
+  "C_overlap_cells": 6171,
+  "C2_overlap_cells": 6383,
+  "C2_overlap_pct": 75.00587544065804,
+  "new_land_reference_code_counts": {
+    "ISR": 184,
+    "LBN": 24,
+    "PSX": 47,
+    "JOR": 352,
+    "SYR": 4,
+    "SAU": 38,
+    "EGY": 294
+  },
+  "marine_4neighbor_5x5_clearance_pass": true,
+  "existing_mainland_separation_preserved": true,
+  "existing_ID_cells_changed": 0,
+  "hub_positions_changed": 0,
+  "existing_hubs_preserved": 397,
+  "old_sea_routes_impact_unchanged_from_C": true,
+  "old_port_impact_unchanged_from_C": true,
+  "old_sea_routes_affected": [
+    {
+      "id": "SEA-0131",
+      "new_land_path_cells": 7
+    },
+    {
+      "id": "SEA-0132",
+      "new_land_path_cells": 29
+    },
+    {
+      "id": "SEA-0133",
+      "new_land_path_cells": 4
+    },
+    {
+      "id": "SEA-0134",
+      "new_land_path_cells": 33
+    },
+    {
+      "id": "SEA-0141",
+      "new_land_path_cells": 24
+    }
+  ],
+  "old_port_ocean_cells_affected": [
+    {
+      "hub_id": "P063-U01",
+      "port_ocean_cell": 1042723
+    },
+    {
+      "hub_id": "P069-U01",
+      "port_ocean_cell": 1123722
+    },
+    {
+      "hub_id": "P125-U02",
+      "port_ocean_cell": 1186711
+    }
+  ],
+  "warning": "75% is a diagnostic screening threshold, not a geography adoption criterion; this restores only minimal adjacent source geometry without additional known route/port interference. Existing land remains unchanged, new land unassigned; unknown height/depth/resources require recalculation."
+}

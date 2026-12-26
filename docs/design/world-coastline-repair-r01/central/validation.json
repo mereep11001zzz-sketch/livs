@@ -1,0 +1,1049 @@
+{
+  "status": "candidate_not_adopted",
+  "fixed_commit": "c11911dcc15f64ff192bb79a0d021e8840790541",
+  "compare_area": [
+    501,
+    783,
+    680,
+    922
+  ],
+  "patch_form": "sparse paired global row,col,land values; crop companion provided",
+  "preferred_variant": "C",
+  "preferred_reason": "priority-aware 3-cell moat and 3-cell corridor radius, PAN≥75%, minimal regional footprint vs A; retain existing islands and sea/land separation; reference reanchor proposals only",
+  "old_C_historical_only": true,
+  "checks": 67,
+  "passed": 67,
+  "failed": 0,
+  "check_rows": [
+    {
+      "check": "base C4/C5 remain separate",
+      "pass": true
+    },
+    {
+      "check": "base exact-cut 4-neighbor local ocean path",
+      "pass": true
+    },
+    {
+      "check": "base all old cut islands exact cell set",
+      "pass": true
+    },
+    {
+      "check": "base all397 hub land states unchanged",
+      "pass": true
+    },
+    {
+      "check": "base no old land removal",
+      "pass": true
+    },
+    {
+      "check": "base additions only within authored central_cut",
+      "pass": true
+    },
+    {
+      "check": "base new land not pre-owned in old atlas",
+      "pass": true
+    },
+    {
+      "check": "A C4/C5 remain separate",
+      "pass": true
+    },
+    {
+      "check": "A exact-cut 4-neighbor local ocean path",
+      "pass": true
+    },
+    {
+      "check": "A all old cut islands exact cell set",
+      "pass": true
+    },
+    {
+      "check": "A all397 hub land states unchanged",
+      "pass": true
+    },
+    {
+      "check": "A no old land removal",
+      "pass": true
+    },
+    {
+      "check": "A additions only within authored central_cut",
+      "pass": true
+    },
+    {
+      "check": "A new land not pre-owned in old atlas",
+      "pass": true
+    },
+    {
+      "check": "B C4/C5 remain separate",
+      "pass": true
+    },
+    {
+      "check": "B exact-cut 4-neighbor local ocean path",
+      "pass": true
+    },
+    {
+      "check": "B all old cut islands exact cell set",
+      "pass": true
+    },
+    {
+      "check": "B all397 hub land states unchanged",
+      "pass": true
+    },
+    {
+      "check": "B no old land removal",
+      "pass": true
+    },
+    {
+      "check": "B additions only within authored central_cut",
+      "pass": true
+    },
+    {
+      "check": "B new land not pre-owned in old atlas",
+      "pass": true
+    },
+    {
+      "check": "A_initial C4/C5 remain separate",
+      "pass": true
+    },
+    {
+      "check": "A_initial exact-cut 4-neighbor local ocean path",
+      "pass": true
+    },
+    {
+      "check": "A_initial all old cut islands exact cell set",
+      "pass": true
+    },
+    {
+      "check": "A_initial all397 hub land states unchanged",
+      "pass": true
+    },
+    {
+      "check": "A_initial no old land removal",
+      "pass": true
+    },
+    {
+      "check": "A_initial additions only within authored central_cut",
+      "pass": true
+    },
+    {
+      "check": "A_initial new land not pre-owned in old atlas",
+      "pass": true
+    },
+    {
+      "check": "C_initial C4/C5 remain separate",
+      "pass": true
+    },
+    {
+      "check": "C_initial exact-cut 4-neighbor local ocean path",
+      "pass": true
+    },
+    {
+      "check": "C_initial all old cut islands exact cell set",
+      "pass": true
+    },
+    {
+      "check": "C_initial all397 hub land states unchanged",
+      "pass": true
+    },
+    {
+      "check": "C_initial no old land removal",
+      "pass": true
+    },
+    {
+      "check": "C_initial additions only within authored central_cut",
+      "pass": true
+    },
+    {
+      "check": "C_initial new land not pre-owned in old atlas",
+      "pass": true
+    },
+    {
+      "check": "C C4/C5 remain separate",
+      "pass": true
+    },
+    {
+      "check": "C exact-cut 4-neighbor local ocean path",
+      "pass": true
+    },
+    {
+      "check": "C all old cut islands exact cell set",
+      "pass": true
+    },
+    {
+      "check": "C all397 hub land states unchanged",
+      "pass": true
+    },
+    {
+      "check": "C no old land removal",
+      "pass": true
+    },
+    {
+      "check": "C additions only within authored central_cut",
+      "pass": true
+    },
+    {
+      "check": "C new land not pre-owned in old atlas",
+      "pass": true
+    },
+    {
+      "check": "preferred C PAN exact 566",
+      "pass": true
+    },
+    {
+      "check": "preferred C CRI exact 469",
+      "pass": true
+    },
+    {
+      "check": "preferred C path survives 3-cell erosion",
+      "pass": true
+    },
+    {
+      "check": "preferred final C equals independent sensitivity build",
+      "pass": true
+    },
+    {
+      "check": "sparse patch exact readback no external change",
+      "pass": true
+    },
+    {
+      "check": "B_joint_translation PAN exact translated mask count",
+      "pass": true
+    },
+    {
+      "check": "B_joint_translation PAN excludes other actual hub points",
+      "pass": true
+    },
+    {
+      "check": "B_joint_translation CRI exact translated mask count",
+      "pass": true
+    },
+    {
+      "check": "B_joint_translation CRI excludes other actual hub points",
+      "pass": true
+    },
+    {
+      "check": "B_joint_translation two translated land reference masks disjoint",
+      "pass": true
+    },
+    {
+      "check": "C_local_joint_translation PAN exact translated mask count",
+      "pass": true
+    },
+    {
+      "check": "C_local_joint_translation PAN excludes other actual hub points",
+      "pass": true
+    },
+    {
+      "check": "C_local_joint_translation CRI exact translated mask count",
+      "pass": true
+    },
+    {
+      "check": "C_local_joint_translation CRI excludes other actual hub points",
+      "pass": true
+    },
+    {
+      "check": "C_local_joint_translation two translated land reference masks disjoint",
+      "pass": true
+    },
+    {
+      "check": "B_joint_translation_own_hub_in_shape PAN exact translated mask count",
+      "pass": true
+    },
+    {
+      "check": "B_joint_translation_own_hub_in_shape PAN excludes other actual hub points",
+      "pass": true
+    },
+    {
+      "check": "B_joint_translation_own_hub_in_shape CRI exact translated mask count",
+      "pass": true
+    },
+    {
+      "check": "B_joint_translation_own_hub_in_shape CRI excludes other actual hub points",
+      "pass": true
+    },
+    {
+      "check": "B_joint_translation_own_hub_in_shape two translated land reference masks disjoint",
+      "pass": true
+    },
+    {
+      "check": "C_joint_translation_own_hub_in_shape PAN exact translated mask count",
+      "pass": true
+    },
+    {
+      "check": "C_joint_translation_own_hub_in_shape PAN excludes other actual hub points",
+      "pass": true
+    },
+    {
+      "check": "C_joint_translation_own_hub_in_shape CRI exact translated mask count",
+      "pass": true
+    },
+    {
+      "check": "C_joint_translation_own_hub_in_shape CRI excludes other actual hub points",
+      "pass": true
+    },
+    {
+      "check": "C_joint_translation_own_hub_in_shape two translated land reference masks disjoint",
+      "pass": true
+    }
+  ],
+  "variants": {
+    "base": {
+      "physical_added_cells": 0,
+      "physical_removed_cells": 0,
+      "physical_added_area_km2": 0.0,
+      "topology": {
+        "north_south_land_separate_8": true,
+        "C4_component": 11,
+        "C5_component": 67,
+        "island_preservation": [
+          {
+            "old_id": 68,
+            "old_area": 107,
+            "new_component_size": 107,
+            "same_component_only": true
+          },
+          {
+            "old_id": 72,
+            "old_area": 118,
+            "new_component_size": 118,
+            "same_component_only": true
+          },
+          {
+            "old_id": 75,
+            "old_area": 54,
+            "new_component_size": 54,
+            "same_component_only": true
+          }
+        ],
+        "ocean_path_4_within_exact_cut": true,
+        "ocean_path_length_edges": 100,
+        "max_chebyshev_erosion_radius_cells": 7,
+        "hubs_total": 397,
+        "hubs_in_crop": [
+          "N25-U02",
+          "P011-U01",
+          "P012-U01",
+          "P022-U01",
+          "P022-U02",
+          "P022-W105-C01",
+          "P023-U01",
+          "P024-U01",
+          "P025-U01",
+          "P026-U01",
+          "P027-U01",
+          "P028-U01",
+          "P028-W105-C01",
+          "P029-U01",
+          "P030-U02",
+          "P030-U03",
+          "P033-U01",
+          "P033-W105-C01",
+          "P034-U01",
+          "P035-U01",
+          "P141-U01"
+        ],
+        "changed_hubs": []
+      },
+      "local_reference_overlap": {
+        "PAN": {
+          "local_reference_cells": 692,
+          "local_land_overlap": 21,
+          "local_percent": 3.0347,
+          "new_land_cells_of_ref": 0
+        },
+        "CRI": {
+          "local_reference_cells": 469,
+          "local_land_overlap": 134,
+          "local_percent": 28.5714,
+          "new_land_cells_of_ref": 0
+        },
+        "COL": {
+          "local_reference_cells": 9485,
+          "local_land_overlap": 8850,
+          "local_percent": 93.3052,
+          "new_land_cells_of_ref": 0
+        },
+        "NIC": {
+          "local_reference_cells": 1111,
+          "local_land_overlap": 933,
+          "local_percent": 83.9784,
+          "new_land_cells_of_ref": 0
+        },
+        "HND": {
+          "local_reference_cells": 990,
+          "local_land_overlap": 990,
+          "local_percent": 100.0,
+          "new_land_cells_of_ref": 0
+        }
+      },
+      "new_cells_by_raw_reference": {}
+    },
+    "A": {
+      "physical_added_cells": 1360,
+      "physical_removed_cells": 0,
+      "physical_added_area_km2": 5934.119456780721,
+      "topology": {
+        "north_south_land_separate_8": true,
+        "C4_component": 11,
+        "C5_component": 67,
+        "island_preservation": [
+          {
+            "old_id": 68,
+            "old_area": 107,
+            "new_component_size": 107,
+            "same_component_only": true
+          },
+          {
+            "old_id": 72,
+            "old_area": 118,
+            "new_component_size": 118,
+            "same_component_only": true
+          },
+          {
+            "old_id": 75,
+            "old_area": 54,
+            "new_component_size": 54,
+            "same_component_only": true
+          }
+        ],
+        "ocean_path_4_within_exact_cut": true,
+        "ocean_path_length_edges": 150,
+        "max_chebyshev_erosion_radius_cells": 3,
+        "hubs_total": 397,
+        "hubs_in_crop": [
+          "N25-U02",
+          "P011-U01",
+          "P012-U01",
+          "P022-U01",
+          "P022-U02",
+          "P022-W105-C01",
+          "P023-U01",
+          "P024-U01",
+          "P025-U01",
+          "P026-U01",
+          "P027-U01",
+          "P028-U01",
+          "P028-W105-C01",
+          "P029-U01",
+          "P030-U02",
+          "P030-U03",
+          "P033-U01",
+          "P033-W105-C01",
+          "P034-U01",
+          "P035-U01",
+          "P141-U01"
+        ],
+        "changed_hubs": []
+      },
+      "local_reference_overlap": {
+        "PAN": {
+          "local_reference_cells": 692,
+          "local_land_overlap": 566,
+          "local_percent": 81.7919,
+          "new_land_cells_of_ref": 545
+        },
+        "CRI": {
+          "local_reference_cells": 469,
+          "local_land_overlap": 469,
+          "local_percent": 100.0,
+          "new_land_cells_of_ref": 335
+        },
+        "COL": {
+          "local_reference_cells": 9485,
+          "local_land_overlap": 9152,
+          "local_percent": 96.4892,
+          "new_land_cells_of_ref": 302
+        },
+        "NIC": {
+          "local_reference_cells": 1111,
+          "local_land_overlap": 1111,
+          "local_percent": 100.0,
+          "new_land_cells_of_ref": 178
+        },
+        "HND": {
+          "local_reference_cells": 990,
+          "local_land_overlap": 990,
+          "local_percent": 100.0,
+          "new_land_cells_of_ref": 0
+        }
+      },
+      "new_cells_by_raw_reference": {
+        "COL": 302,
+        "PAN": 545,
+        "CRI": 335,
+        "NIC": 178
+      }
+    },
+    "B": {
+      "physical_added_cells": 0,
+      "physical_removed_cells": 0,
+      "physical_added_area_km2": 0.0,
+      "topology": {
+        "north_south_land_separate_8": true,
+        "C4_component": 11,
+        "C5_component": 67,
+        "island_preservation": [
+          {
+            "old_id": 68,
+            "old_area": 107,
+            "new_component_size": 107,
+            "same_component_only": true
+          },
+          {
+            "old_id": 72,
+            "old_area": 118,
+            "new_component_size": 118,
+            "same_component_only": true
+          },
+          {
+            "old_id": 75,
+            "old_area": 54,
+            "new_component_size": 54,
+            "same_component_only": true
+          }
+        ],
+        "ocean_path_4_within_exact_cut": true,
+        "ocean_path_length_edges": 100,
+        "max_chebyshev_erosion_radius_cells": 7,
+        "hubs_total": 397,
+        "hubs_in_crop": [
+          "N25-U02",
+          "P011-U01",
+          "P012-U01",
+          "P022-U01",
+          "P022-U02",
+          "P022-W105-C01",
+          "P023-U01",
+          "P024-U01",
+          "P025-U01",
+          "P026-U01",
+          "P027-U01",
+          "P028-U01",
+          "P028-W105-C01",
+          "P029-U01",
+          "P030-U02",
+          "P030-U03",
+          "P033-U01",
+          "P033-W105-C01",
+          "P034-U01",
+          "P035-U01",
+          "P141-U01"
+        ],
+        "changed_hubs": []
+      },
+      "local_reference_overlap": {
+        "PAN": {
+          "local_reference_cells": 692,
+          "local_land_overlap": 21,
+          "local_percent": 3.0347,
+          "new_land_cells_of_ref": 0
+        },
+        "CRI": {
+          "local_reference_cells": 469,
+          "local_land_overlap": 134,
+          "local_percent": 28.5714,
+          "new_land_cells_of_ref": 0
+        },
+        "COL": {
+          "local_reference_cells": 9485,
+          "local_land_overlap": 8850,
+          "local_percent": 93.3052,
+          "new_land_cells_of_ref": 0
+        },
+        "NIC": {
+          "local_reference_cells": 1111,
+          "local_land_overlap": 933,
+          "local_percent": 83.9784,
+          "new_land_cells_of_ref": 0
+        },
+        "HND": {
+          "local_reference_cells": 990,
+          "local_land_overlap": 990,
+          "local_percent": 100.0,
+          "new_land_cells_of_ref": 0
+        }
+      },
+      "new_cells_by_raw_reference": {}
+    },
+    "A_initial": {
+      "physical_added_cells": 1482,
+      "physical_removed_cells": 0,
+      "physical_added_area_km2": 6466.444878638991,
+      "topology": {
+        "north_south_land_separate_8": true,
+        "C4_component": 11,
+        "C5_component": 67,
+        "island_preservation": [
+          {
+            "old_id": 68,
+            "old_area": 107,
+            "new_component_size": 107,
+            "same_component_only": true
+          },
+          {
+            "old_id": 72,
+            "old_area": 118,
+            "new_component_size": 118,
+            "same_component_only": true
+          },
+          {
+            "old_id": 75,
+            "old_area": 54,
+            "new_component_size": 54,
+            "same_component_only": true
+          }
+        ],
+        "ocean_path_4_within_exact_cut": true,
+        "ocean_path_length_edges": 100,
+        "max_chebyshev_erosion_radius_cells": 3,
+        "hubs_total": 397,
+        "hubs_in_crop": [
+          "N25-U02",
+          "P011-U01",
+          "P012-U01",
+          "P022-U01",
+          "P022-U02",
+          "P022-W105-C01",
+          "P023-U01",
+          "P024-U01",
+          "P025-U01",
+          "P026-U01",
+          "P027-U01",
+          "P028-U01",
+          "P028-W105-C01",
+          "P029-U01",
+          "P030-U02",
+          "P030-U03",
+          "P033-U01",
+          "P033-W105-C01",
+          "P034-U01",
+          "P035-U01",
+          "P141-U01"
+        ],
+        "changed_hubs": []
+      },
+      "local_reference_overlap": {
+        "PAN": {
+          "local_reference_cells": 692,
+          "local_land_overlap": 436,
+          "local_percent": 63.0058,
+          "new_land_cells_of_ref": 415
+        },
+        "CRI": {
+          "local_reference_cells": 469,
+          "local_land_overlap": 469,
+          "local_percent": 100.0,
+          "new_land_cells_of_ref": 335
+        },
+        "COL": {
+          "local_reference_cells": 9485,
+          "local_land_overlap": 9404,
+          "local_percent": 99.146,
+          "new_land_cells_of_ref": 554
+        },
+        "NIC": {
+          "local_reference_cells": 1111,
+          "local_land_overlap": 1111,
+          "local_percent": 100.0,
+          "new_land_cells_of_ref": 178
+        },
+        "HND": {
+          "local_reference_cells": 990,
+          "local_land_overlap": 990,
+          "local_percent": 100.0,
+          "new_land_cells_of_ref": 0
+        }
+      },
+      "new_cells_by_raw_reference": {
+        "COL": 554,
+        "PAN": 415,
+        "CRI": 335,
+        "NIC": 178
+      }
+    },
+    "C_initial": {
+      "physical_added_cells": 813,
+      "physical_removed_cells": 0,
+      "physical_added_area_km2": 3547.3817046784743,
+      "topology": {
+        "north_south_land_separate_8": true,
+        "C4_component": 11,
+        "C5_component": 67,
+        "island_preservation": [
+          {
+            "old_id": 68,
+            "old_area": 107,
+            "new_component_size": 107,
+            "same_component_only": true
+          },
+          {
+            "old_id": 72,
+            "old_area": 118,
+            "new_component_size": 118,
+            "same_component_only": true
+          },
+          {
+            "old_id": 75,
+            "old_area": 54,
+            "new_component_size": 54,
+            "same_component_only": true
+          }
+        ],
+        "ocean_path_4_within_exact_cut": true,
+        "ocean_path_length_edges": 100,
+        "max_chebyshev_erosion_radius_cells": 3,
+        "hubs_total": 397,
+        "hubs_in_crop": [
+          "N25-U02",
+          "P011-U01",
+          "P012-U01",
+          "P022-U01",
+          "P022-U02",
+          "P022-W105-C01",
+          "P023-U01",
+          "P024-U01",
+          "P025-U01",
+          "P026-U01",
+          "P027-U01",
+          "P028-U01",
+          "P028-W105-C01",
+          "P029-U01",
+          "P030-U02",
+          "P030-U03",
+          "P033-U01",
+          "P033-W105-C01",
+          "P034-U01",
+          "P035-U01",
+          "P141-U01"
+        ],
+        "changed_hubs": []
+      },
+      "local_reference_overlap": {
+        "PAN": {
+          "local_reference_cells": 692,
+          "local_land_overlap": 436,
+          "local_percent": 63.0058,
+          "new_land_cells_of_ref": 415
+        },
+        "CRI": {
+          "local_reference_cells": 469,
+          "local_land_overlap": 469,
+          "local_percent": 100.0,
+          "new_land_cells_of_ref": 335
+        },
+        "COL": {
+          "local_reference_cells": 9485,
+          "local_land_overlap": 8887,
+          "local_percent": 93.6953,
+          "new_land_cells_of_ref": 37
+        },
+        "NIC": {
+          "local_reference_cells": 1111,
+          "local_land_overlap": 959,
+          "local_percent": 86.3186,
+          "new_land_cells_of_ref": 26
+        },
+        "HND": {
+          "local_reference_cells": 990,
+          "local_land_overlap": 990,
+          "local_percent": 100.0,
+          "new_land_cells_of_ref": 0
+        }
+      },
+      "new_cells_by_raw_reference": {
+        "COL": 37,
+        "PAN": 415,
+        "CRI": 335,
+        "NIC": 26
+      }
+    },
+    "C": {
+      "physical_added_cells": 942,
+      "physical_removed_cells": 0,
+      "physical_added_area_km2": 4110.250388446646,
+      "topology": {
+        "north_south_land_separate_8": true,
+        "C4_component": 11,
+        "C5_component": 67,
+        "island_preservation": [
+          {
+            "old_id": 68,
+            "old_area": 107,
+            "new_component_size": 107,
+            "same_component_only": true
+          },
+          {
+            "old_id": 72,
+            "old_area": 118,
+            "new_component_size": 118,
+            "same_component_only": true
+          },
+          {
+            "old_id": 75,
+            "old_area": 54,
+            "new_component_size": 54,
+            "same_component_only": true
+          }
+        ],
+        "ocean_path_4_within_exact_cut": true,
+        "ocean_path_length_edges": 150,
+        "max_chebyshev_erosion_radius_cells": 3,
+        "hubs_total": 397,
+        "hubs_in_crop": [
+          "N25-U02",
+          "P011-U01",
+          "P012-U01",
+          "P022-U01",
+          "P022-U02",
+          "P022-W105-C01",
+          "P023-U01",
+          "P024-U01",
+          "P025-U01",
+          "P026-U01",
+          "P027-U01",
+          "P028-U01",
+          "P028-W105-C01",
+          "P029-U01",
+          "P030-U02",
+          "P030-U03",
+          "P033-U01",
+          "P033-W105-C01",
+          "P034-U01",
+          "P035-U01",
+          "P141-U01"
+        ],
+        "changed_hubs": []
+      },
+      "local_reference_overlap": {
+        "PAN": {
+          "local_reference_cells": 692,
+          "local_land_overlap": 566,
+          "local_percent": 81.7919,
+          "new_land_cells_of_ref": 545
+        },
+        "CRI": {
+          "local_reference_cells": 469,
+          "local_land_overlap": 469,
+          "local_percent": 100.0,
+          "new_land_cells_of_ref": 335
+        },
+        "COL": {
+          "local_reference_cells": 9485,
+          "local_land_overlap": 8886,
+          "local_percent": 93.6848,
+          "new_land_cells_of_ref": 36
+        },
+        "NIC": {
+          "local_reference_cells": 1111,
+          "local_land_overlap": 959,
+          "local_percent": 86.3186,
+          "new_land_cells_of_ref": 26
+        },
+        "HND": {
+          "local_reference_cells": 990,
+          "local_land_overlap": 990,
+          "local_percent": 100.0,
+          "new_land_cells_of_ref": 0
+        }
+      },
+      "new_cells_by_raw_reference": {
+        "COL": 36,
+        "PAN": 545,
+        "CRI": 335,
+        "NIC": 26
+      }
+    }
+  },
+  "reanchors": {
+    "B_joint_translation": {
+      "PAN": {
+        "shift": [
+          -14,
+          52
+        ],
+        "overlap": 692,
+        "conflict": 692,
+        "own_hub_in_shape": false,
+        "total": 692,
+        "other_hubs_in_shape": [],
+        "displacement": 2900,
+        "existing_territory_overlap": {
+          "P022": 428,
+          "P030": 264
+        },
+        "target_land_delta_from_existing": 0,
+        "proposal_mask_npz_key": "B_joint_translation_PAN",
+        "semantics": "translated reference land overlap only; not ownership or hub relocation"
+      },
+      "CRI": {
+        "shift": [
+          -29,
+          -19
+        ],
+        "overlap": 469,
+        "conflict": 430,
+        "own_hub_in_shape": false,
+        "total": 469,
+        "other_hubs_in_shape": [],
+        "displacement": 1202,
+        "existing_territory_overlap": {
+          "P024": 39,
+          "P025": 405,
+          "P026": 8,
+          "P027": 17
+        },
+        "target_land_delta_from_existing": 0,
+        "proposal_mask_npz_key": "B_joint_translation_CRI",
+        "semantics": "translated reference land overlap only; not ownership or hub relocation"
+      }
+    },
+    "C_local_joint_translation": {
+      "PAN": {
+        "shift": [
+          0,
+          0
+        ],
+        "overlap": 566,
+        "conflict": 0,
+        "own_hub_in_shape": false,
+        "total": 692,
+        "other_hubs_in_shape": [],
+        "displacement": 0,
+        "existing_territory_overlap": {
+          "OCEAN": 545,
+          "P023": 21
+        },
+        "target_land_delta_from_existing": 545,
+        "proposal_mask_npz_key": "C_local_joint_translation_PAN",
+        "semantics": "translated reference land overlap only; not ownership or hub relocation"
+      },
+      "CRI": {
+        "shift": [
+          0,
+          0
+        ],
+        "overlap": 469,
+        "conflict": 0,
+        "own_hub_in_shape": false,
+        "total": 469,
+        "other_hubs_in_shape": [],
+        "displacement": 0,
+        "existing_territory_overlap": {
+          "OCEAN": 335,
+          "P024": 134
+        },
+        "target_land_delta_from_existing": 335,
+        "proposal_mask_npz_key": "C_local_joint_translation_CRI",
+        "semantics": "translated reference land overlap only; not ownership or hub relocation"
+      }
+    },
+    "B_joint_translation_own_hub_in_shape": {
+      "PAN": {
+        "shift": [
+          12,
+          29
+        ],
+        "overlap": 318,
+        "conflict": 287,
+        "own_hub_in_shape": true,
+        "total": 692,
+        "other_hubs_in_shape": [],
+        "displacement": 985,
+        "existing_territory_overlap": {
+          "P022": 287,
+          "P023": 31
+        },
+        "target_land_delta_from_existing": 0,
+        "proposal_mask_npz_key": "B_joint_translation_own_hub_in_shape_PAN",
+        "semantics": "translated reference land overlap only; not ownership or hub relocation"
+      },
+      "CRI": {
+        "shift": [
+          -16,
+          -15
+        ],
+        "overlap": 399,
+        "conflict": 252,
+        "own_hub_in_shape": true,
+        "total": 469,
+        "other_hubs_in_shape": [],
+        "displacement": 481,
+        "existing_territory_overlap": {
+          "P024": 147,
+          "P025": 252
+        },
+        "target_land_delta_from_existing": 0,
+        "proposal_mask_npz_key": "B_joint_translation_own_hub_in_shape_CRI",
+        "semantics": "translated reference land overlap only; not ownership or hub relocation"
+      }
+    },
+    "C_joint_translation_own_hub_in_shape": {
+      "PAN": {
+        "shift": [
+          2,
+          3
+        ],
+        "overlap": 496,
+        "conflict": 7,
+        "own_hub_in_shape": true,
+        "total": 692,
+        "other_hubs_in_shape": [],
+        "displacement": 13,
+        "existing_territory_overlap": {
+          "OCEAN": 428,
+          "P022": 7,
+          "P023": 61
+        },
+        "target_land_delta_from_existing": 428,
+        "proposal_mask_npz_key": "C_joint_translation_own_hub_in_shape_PAN",
+        "semantics": "translated reference land overlap only; not ownership or hub relocation"
+      },
+      "CRI": {
+        "shift": [
+          -12,
+          -10
+        ],
+        "overlap": 443,
+        "conflict": 189,
+        "own_hub_in_shape": true,
+        "total": 469,
+        "other_hubs_in_shape": [],
+        "displacement": 244,
+        "existing_territory_overlap": {
+          "OCEAN": 128,
+          "P024": 126,
+          "P025": 189
+        },
+        "target_land_delta_from_existing": 128,
+        "proposal_mask_npz_key": "C_joint_translation_own_hub_in_shape_CRI",
+        "semantics": "translated reference land overlap only; not ownership or hub relocation"
+      }
+    }
+  },
+  "W105_grid_values_on_new_land_not_reassigned": {
+    "urban_population": 0,
+    "rural_population": 0
+  },
+  "source_files": {
+    "effective-physical.npz": "781c68e7f46f32ca1e1a6971206fefba1ba976f122879bd00f8861f9e00b368c",
+    "reference-raster.npz": "96b1f8c74ee2d3cc446d760feb1924fc8d85dea288b269b2fe02867f7259ab30",
+    "world-map-draft-04.json": "eca4bc77a7299354f41bf77f099eab0e41d031ec339ae6411792acc24c8e7c14",
+    "W105-hubs.json": "0d1590bd2e3d829a8c9ea5d434146e3b32796e5a6af762d28028b3affbf12e3f",
+    "W105-population.npz": "03077c0aa46a85593eac6bcd6e66a81c34e904bebfca46d7d0134be40b9122e6",
+    "effective-atlas.npz": "134571ea5d79cf7259fb2b5c1a1996041de2f9ac5fcc1aef2b576e67c60a6c74",
+    "atlas-review.json": "669ac20c9530f7022f41ec8ace46204d62f849737e8c7a65a46b205060da5d2e",
+    "reference-summary.json": "8d8ecabd0fb0f60319f23b668f764f7dc08584f35e622163c857c26375d1a868",
+    "earth-land.geojson": "9e0729ee253ca7d7a5c4ae9395fb1902264c5377c52e224d13dd85010e2835d9"
+  },
+  "patch_sha256": "589aafd71ba04e3b5719bada1336e0f88cb3a16e1f7c92d7f7d1e78a871f1fde",
+  "crop_patch_sha256": "f69d3386f52e84a9e2ecd2c87746926bcb2385a540cd64decd03769c85de24d9",
+  "source_ref_raw_cut": "R03 central_cut author polygon transformed with source warp",
+  "not_verified": [
+    "geology",
+    "depth/navigation",
+    "climate/water/soil",
+    "population redistribution",
+    "territorial ownership/rights",
+    "routes/transport",
+    "legal or formal adoption",
+    "runtime"
+  ]
+}

@@ -1,0 +1,564 @@
+{
+  "status": "WORLD106 East comparison only; no territory assignment or coastline adoption",
+  "fixed_commit": "c11911dcc15f64ff192bb79a0d021e8840790541",
+  "source_sha256": {
+    "/tmp/livs-w106-source/effective-physical.npz": "781c68e7f46f32ca1e1a6971206fefba1ba976f122879bd00f8861f9e00b368c",
+    "/tmp/livs-w106-source/reference-raster.npz": "96b1f8c74ee2d3cc446d760feb1924fc8d85dea288b269b2fe02867f7259ab30",
+    "/tmp/livs-w106-source/earth-hybrid.py": "f07390c5274a46474169f05d89adcff7c155bfcf02357fdb2a9e2c376fd1ab15",
+    "/tmp/livs-w106-east/hubs-fixed.json": "0d1590bd2e3d829a8c9ea5d434146e3b32796e5a6af762d28028b3affbf12e3f",
+    "/tmp/livs-w106-east/landgeo-fixed.json": "9e0729ee253ca7d7a5c4ae9395fb1902264c5377c52e224d13dd85010e2835d9",
+    "/workspace/scratch/b46886e90ef6/livs-geo-cache/docs/design/world-minashiro-r01/effective-atlas-candidate.npz": "134571ea5d79cf7259fb2b5c1a1996041de2f9ac5fcc1aef2b576e67c60a6c74",
+    "/workspace/scratch/b46886e90ef6/livs-geo-cache/docs/design/world-transport-r01/sea-corridors.json": "5facb641a59c88ff31d6b82131546139375acf233a3d88c2f036ac09890dbac9",
+    "/workspace/scratch/b46886e90ef6/livs-geo-cache/docs/design/world-transport-r01/transport-terminals.json": "f024b5119443e1744b563fb49d38bc3ab0b87cbdfc66733b9a0ad3cc75e2e48f"
+  },
+  "rows_inclusive": [
+    312,
+    460
+  ],
+  "cols_inclusive": [
+    1634,
+    1741
+  ],
+  "cell_area_km2": 4.363323129985824,
+  "baseline_cut_cells": 5288,
+  "original_source_land_restorable_cells_before_corridor": 3221,
+  "source_core_decoded_sha": "f0c608c9e7f1b59b7fa93fd3b08ba8c5056fa6c527bce05b7ff4a85b92555f4d",
+  "source_filled_decoded_sha": "52daa7d471a73197e29d7192f8be6665820c889528819b78a3572efadc901263",
+  "source_effective_land_decoded_sha": "0a14fa40da75828416592a1c593a9859f3bb003083916b87c0585e002f6efcb6",
+  "source_effective_ocean_decoded_sha": "ca7e3535f312b0866187a4da7016559075558b4258c7c645fa89b68ce1dc8eb6",
+  "baseline_separate_mainlands_4_neighbor": true,
+  "variants": [
+    {
+      "variant": "A",
+      "description": "原地形局地回復＋3セル航路",
+      "patch": "east-A-coast.npz",
+      "patch_sha256": "a8dc42e10885fce24ab65e0a247180fa84b2e7364b8ec266e3d6bc40960f9ce8",
+      "local_shape": [
+        149,
+        108
+      ],
+      "added_land_cells": 3128,
+      "removed_land_cells": 0,
+      "land_area_delta_km2": 13648.474750595658,
+      "unassigned_added_land_cells": 3128,
+      "existing_ID_cells_changed": 0,
+      "old_ID_values_at_changed_cells": {
+        "OCEAN": 3128
+      },
+      "adjacent_existing_territories": {
+        "P063": 1,
+        "P064": 6,
+        "P069": 37,
+        "P082": 6,
+        "P125": 24,
+        "P126": 8,
+        "P128": 94
+      },
+      "new_land_reference_code_counts": {
+        "ISR": 184,
+        "LBN": 24,
+        "PSX": 47,
+        "JOR": 352,
+        "SYR": 4,
+        "SAU": 180,
+        "CYP": 9,
+        "EGY": 2328
+      },
+      "existing_hubs_protected_count": 397,
+      "local_existing_hub_count": 10,
+      "local_hubs": [
+        "P063-U01",
+        "P064-U01",
+        "P069-U01",
+        "P069-W105-C01",
+        "P082-U01",
+        "P096-U01",
+        "P125-U02",
+        "P126-U01",
+        "P128-U01",
+        "P128-U02"
+      ],
+      "hub_positions_changed": 0,
+      "old_sea_route_candidates_intersecting_added_land": [
+        {
+          "id": "SEA-0078",
+          "new_land_path_cells": 37
+        },
+        {
+          "id": "SEA-0131",
+          "new_land_path_cells": 7
+        },
+        {
+          "id": "SEA-0132",
+          "new_land_path_cells": 29
+        },
+        {
+          "id": "SEA-0133",
+          "new_land_path_cells": 70
+        },
+        {
+          "id": "SEA-0134",
+          "new_land_path_cells": 33
+        },
+        {
+          "id": "SEA-0141",
+          "new_land_path_cells": 111
+        }
+      ],
+      "old_selected_port_ocean_cells_new_land": [
+        {
+          "hub_id": "P063-U01",
+          "port_ocean_cell": 1042723
+        },
+        {
+          "hub_id": "P069-U01",
+          "port_ocean_cell": 1123722
+        },
+        {
+          "hub_id": "P125-U02",
+          "port_ocean_cell": 1186711
+        },
+        {
+          "hub_id": "P128-U01",
+          "port_ocean_cell": 1324679
+        },
+        {
+          "hub_id": "P128-U02",
+          "port_ocean_cell": 1261652
+        }
+      ],
+      "marine_basin_connection_local_4_neighbor": true,
+      "route_3x3_clearance_pass": true,
+      "route_5x5_clearance_pass": false,
+      "endpoint_north": {
+        "cell_id": 1072692,
+        "row": 357,
+        "col": 1692,
+        "lon": 23.099999999999994,
+        "lat": 31.556111692227372,
+        "source_frame_lon": 32.28,
+        "source_frame_lat": 32.41175439366974
+      },
+      "endpoint_south": {
+        "cell_id": 1246690,
+        "row": 415,
+        "col": 1690,
+        "lon": 22.860000000000014,
+        "lat": 26.487336242243458,
+        "source_frame_lon": 34.19999999999999,
+        "source_frame_lat": 27.301103355487186
+      },
+      "route_4_neighbor_count": 71,
+      "route_3_clearance_count": 73,
+      "route_5_clearance_count": null,
+      "existing_separate_mainland_4_neighbor_preserved": true,
+      "comparison_ref_coverage": {
+        "ISR": {
+          "reference_warped_global_cells": 185,
+          "original_alignment_before_global_overlap": 1,
+          "original_alignment_after_global_overlap": 185,
+          "new_land_with_original_reference_cells": 184,
+          "comparison_outline_local_cells": 185,
+          "comparison_outline_local_land_overlap": 185,
+          "occupied_or_ocean_ID_overlap_not_assignment": {
+            "OCEAN": 184,
+            "P063": 1
+          }
+        },
+        "PSX": {
+          "reference_warped_global_cells": 47,
+          "original_alignment_before_global_overlap": 0,
+          "original_alignment_after_global_overlap": 47,
+          "new_land_with_original_reference_cells": 47,
+          "comparison_outline_local_cells": 47,
+          "comparison_outline_local_land_overlap": 47,
+          "occupied_or_ocean_ID_overlap_not_assignment": {
+            "OCEAN": 47
+          }
+        },
+        "LBN": {
+          "reference_warped_global_cells": 105,
+          "original_alignment_before_global_overlap": 81,
+          "original_alignment_after_global_overlap": 105,
+          "new_land_with_original_reference_cells": 24,
+          "comparison_outline_local_cells": 105,
+          "comparison_outline_local_land_overlap": 105,
+          "occupied_or_ocean_ID_overlap_not_assignment": {
+            "OCEAN": 24,
+            "P064": 81
+          }
+        },
+        "JOR": {
+          "reference_warped_global_cells": 776,
+          "original_alignment_before_global_overlap": 424,
+          "original_alignment_after_global_overlap": 776,
+          "new_land_with_original_reference_cells": 352,
+          "comparison_outline_local_cells": 684,
+          "comparison_outline_local_land_overlap": 684,
+          "occupied_or_ocean_ID_overlap_not_assignment": {
+            "OCEAN": 352,
+            "P069": 332
+          }
+        },
+        "SYR": {
+          "reference_warped_global_cells": 1735,
+          "original_alignment_before_global_overlap": 1731,
+          "original_alignment_after_global_overlap": 1735,
+          "new_land_with_original_reference_cells": 4,
+          "comparison_outline_local_cells": 418,
+          "comparison_outline_local_land_overlap": 418,
+          "occupied_or_ocean_ID_overlap_not_assignment": {
+            "OCEAN": 4,
+            "P082": 414
+          }
+        },
+        "EGY": {
+          "reference_warped_global_cells": 8510,
+          "original_alignment_before_global_overlap": 6089,
+          "original_alignment_after_global_overlap": 8417,
+          "new_land_with_original_reference_cells": 2328,
+          "comparison_outline_local_cells": 5405,
+          "comparison_outline_local_land_overlap": 5312,
+          "occupied_or_ocean_ID_overlap_not_assignment": {
+            "OCEAN": 2328,
+            "P128": 2984
+          }
+        }
+      },
+      "source_code_reanchor_not_assignment": false,
+      "candidate_new_elevation_or_depth_known": false,
+      "source_effective_land_decoded_sha": "0a14fa40da75828416592a1c593a9859f3bb003083916b87c0585e002f6efcb6",
+      "source_effective_ocean_decoded_sha": "ca7e3535f312b0866187a4da7016559075558b4258c7c645fa89b68ce1dc8eb6"
+    },
+    {
+      "variant": "B",
+      "description": "陸海不変・領域再配置比較（未配分）",
+      "patch": "east-B-reanchor.npz",
+      "patch_sha256": "76e127805da301d1b3b5166270e30f1637cda594271811aa733730671e8c1603",
+      "local_shape": [
+        149,
+        108
+      ],
+      "added_land_cells": 0,
+      "removed_land_cells": 0,
+      "land_area_delta_km2": 0.0,
+      "unassigned_added_land_cells": 0,
+      "existing_ID_cells_changed": 0,
+      "old_ID_values_at_changed_cells": {},
+      "adjacent_existing_territories": {},
+      "new_land_reference_code_counts": {},
+      "existing_hubs_protected_count": 397,
+      "local_existing_hub_count": 10,
+      "local_hubs": [
+        "P063-U01",
+        "P064-U01",
+        "P069-U01",
+        "P069-W105-C01",
+        "P082-U01",
+        "P096-U01",
+        "P125-U02",
+        "P126-U01",
+        "P128-U01",
+        "P128-U02"
+      ],
+      "hub_positions_changed": 0,
+      "old_sea_route_candidates_intersecting_added_land": [],
+      "old_selected_port_ocean_cells_new_land": [],
+      "marine_basin_connection_local_4_neighbor": true,
+      "route_3x3_clearance_pass": true,
+      "route_5x5_clearance_pass": true,
+      "endpoint_north": {
+        "cell_id": 1072692,
+        "row": 357,
+        "col": 1692,
+        "lon": 23.099999999999994,
+        "lat": 31.556111692227372,
+        "source_frame_lon": 32.28,
+        "source_frame_lat": 32.41175439366974
+      },
+      "endpoint_south": {
+        "cell_id": 1246690,
+        "row": 415,
+        "col": 1690,
+        "lon": 22.860000000000014,
+        "lat": 26.487336242243458,
+        "source_frame_lon": 34.19999999999999,
+        "source_frame_lat": 27.301103355487186
+      },
+      "route_4_neighbor_count": 61,
+      "route_3_clearance_count": 61,
+      "route_5_clearance_count": 61,
+      "existing_separate_mainland_4_neighbor_preserved": true,
+      "comparison_ref_coverage": {
+        "ISR": {
+          "reference_warped_global_cells": 185,
+          "original_alignment_before_global_overlap": 1,
+          "original_alignment_after_global_overlap": 1,
+          "new_land_with_original_reference_cells": 0,
+          "comparison_outline_local_cells": 178,
+          "comparison_outline_local_land_overlap": 178,
+          "occupied_or_ocean_ID_overlap_not_assignment": {
+            "P069": 123,
+            "P082": 21,
+            "P125": 34
+          }
+        },
+        "PSX": {
+          "reference_warped_global_cells": 47,
+          "original_alignment_before_global_overlap": 0,
+          "original_alignment_after_global_overlap": 0,
+          "new_land_with_original_reference_cells": 0,
+          "comparison_outline_local_cells": 47,
+          "comparison_outline_local_land_overlap": 47,
+          "occupied_or_ocean_ID_overlap_not_assignment": {
+            "P069": 38,
+            "P125": 9
+          }
+        },
+        "LBN": {
+          "reference_warped_global_cells": 105,
+          "original_alignment_before_global_overlap": 81,
+          "original_alignment_after_global_overlap": 81,
+          "new_land_with_original_reference_cells": 0,
+          "comparison_outline_local_cells": 14,
+          "comparison_outline_local_land_overlap": 14,
+          "occupied_or_ocean_ID_overlap_not_assignment": {
+            "P082": 14
+          }
+        },
+        "JOR": {
+          "reference_warped_global_cells": 776,
+          "original_alignment_before_global_overlap": 424,
+          "original_alignment_after_global_overlap": 424,
+          "new_land_with_original_reference_cells": 0,
+          "comparison_outline_local_cells": 358,
+          "comparison_outline_local_land_overlap": 358,
+          "occupied_or_ocean_ID_overlap_not_assignment": {
+            "P069": 43,
+            "P125": 315
+          }
+        },
+        "SYR": {
+          "reference_warped_global_cells": 1735,
+          "original_alignment_before_global_overlap": 1731,
+          "original_alignment_after_global_overlap": 1731,
+          "new_land_with_original_reference_cells": 0,
+          "comparison_outline_local_cells": 1,
+          "comparison_outline_local_land_overlap": 1,
+          "occupied_or_ocean_ID_overlap_not_assignment": {
+            "P069": 1
+          }
+        },
+        "EGY": {
+          "reference_warped_global_cells": 8510,
+          "original_alignment_before_global_overlap": 6089,
+          "original_alignment_after_global_overlap": 6089,
+          "new_land_with_original_reference_cells": 0,
+          "comparison_outline_local_cells": 5405,
+          "comparison_outline_local_land_overlap": 2984,
+          "occupied_or_ocean_ID_overlap_not_assignment": {
+            "P128": 2984
+          }
+        }
+      },
+      "source_code_reanchor_not_assignment": true,
+      "candidate_new_elevation_or_depth_known": false,
+      "source_effective_land_decoded_sha": "0a14fa40da75828416592a1c593a9859f3bb003083916b87c0585e002f6efcb6",
+      "source_effective_ocean_decoded_sha": "ca7e3535f312b0866187a4da7016559075558b4258c7c645fa89b68ce1dc8eb6"
+    },
+    {
+      "variant": "C",
+      "description": "東側優先の部分回復＋5セル航路",
+      "patch": "east-C-hybrid.npz",
+      "patch_sha256": "08659d03b28ddf4339d5e621577da2990d0ef472d03a2cc959f284f9b9eb8130",
+      "local_shape": [
+        149,
+        108
+      ],
+      "added_land_cells": 731,
+      "removed_land_cells": 0,
+      "land_area_delta_km2": 3189.5892080196377,
+      "unassigned_added_land_cells": 731,
+      "existing_ID_cells_changed": 0,
+      "old_ID_values_at_changed_cells": {
+        "OCEAN": 731
+      },
+      "adjacent_existing_territories": {
+        "P063": 1,
+        "P064": 6,
+        "P069": 37,
+        "P082": 6,
+        "P125": 6
+      },
+      "new_land_reference_code_counts": {
+        "ISR": 184,
+        "LBN": 24,
+        "PSX": 47,
+        "JOR": 352,
+        "SYR": 4,
+        "SAU": 38,
+        "EGY": 82
+      },
+      "existing_hubs_protected_count": 397,
+      "local_existing_hub_count": 10,
+      "local_hubs": [
+        "P063-U01",
+        "P064-U01",
+        "P069-U01",
+        "P069-W105-C01",
+        "P082-U01",
+        "P096-U01",
+        "P125-U02",
+        "P126-U01",
+        "P128-U01",
+        "P128-U02"
+      ],
+      "hub_positions_changed": 0,
+      "old_sea_route_candidates_intersecting_added_land": [
+        {
+          "id": "SEA-0131",
+          "new_land_path_cells": 7
+        },
+        {
+          "id": "SEA-0132",
+          "new_land_path_cells": 29
+        },
+        {
+          "id": "SEA-0133",
+          "new_land_path_cells": 4
+        },
+        {
+          "id": "SEA-0134",
+          "new_land_path_cells": 33
+        },
+        {
+          "id": "SEA-0141",
+          "new_land_path_cells": 24
+        }
+      ],
+      "old_selected_port_ocean_cells_new_land": [
+        {
+          "hub_id": "P063-U01",
+          "port_ocean_cell": 1042723
+        },
+        {
+          "hub_id": "P069-U01",
+          "port_ocean_cell": 1123722
+        },
+        {
+          "hub_id": "P125-U02",
+          "port_ocean_cell": 1186711
+        }
+      ],
+      "marine_basin_connection_local_4_neighbor": true,
+      "route_3x3_clearance_pass": true,
+      "route_5x5_clearance_pass": true,
+      "endpoint_north": {
+        "cell_id": 1072692,
+        "row": 357,
+        "col": 1692,
+        "lon": 23.099999999999994,
+        "lat": 31.556111692227372,
+        "source_frame_lon": 32.28,
+        "source_frame_lat": 32.41175439366974
+      },
+      "endpoint_south": {
+        "cell_id": 1246690,
+        "row": 415,
+        "col": 1690,
+        "lon": 22.860000000000014,
+        "lat": 26.487336242243458,
+        "source_frame_lon": 34.19999999999999,
+        "source_frame_lat": 27.301103355487186
+      },
+      "route_4_neighbor_count": 61,
+      "route_3_clearance_count": 61,
+      "route_5_clearance_count": 61,
+      "existing_separate_mainland_4_neighbor_preserved": true,
+      "comparison_ref_coverage": {
+        "ISR": {
+          "reference_warped_global_cells": 185,
+          "original_alignment_before_global_overlap": 1,
+          "original_alignment_after_global_overlap": 185,
+          "new_land_with_original_reference_cells": 184,
+          "comparison_outline_local_cells": 185,
+          "comparison_outline_local_land_overlap": 185,
+          "occupied_or_ocean_ID_overlap_not_assignment": {
+            "OCEAN": 184,
+            "P063": 1
+          }
+        },
+        "PSX": {
+          "reference_warped_global_cells": 47,
+          "original_alignment_before_global_overlap": 0,
+          "original_alignment_after_global_overlap": 47,
+          "new_land_with_original_reference_cells": 47,
+          "comparison_outline_local_cells": 47,
+          "comparison_outline_local_land_overlap": 47,
+          "occupied_or_ocean_ID_overlap_not_assignment": {
+            "OCEAN": 47
+          }
+        },
+        "LBN": {
+          "reference_warped_global_cells": 105,
+          "original_alignment_before_global_overlap": 81,
+          "original_alignment_after_global_overlap": 105,
+          "new_land_with_original_reference_cells": 24,
+          "comparison_outline_local_cells": 105,
+          "comparison_outline_local_land_overlap": 105,
+          "occupied_or_ocean_ID_overlap_not_assignment": {
+            "OCEAN": 24,
+            "P064": 81
+          }
+        },
+        "JOR": {
+          "reference_warped_global_cells": 776,
+          "original_alignment_before_global_overlap": 424,
+          "original_alignment_after_global_overlap": 776,
+          "new_land_with_original_reference_cells": 352,
+          "comparison_outline_local_cells": 684,
+          "comparison_outline_local_land_overlap": 684,
+          "occupied_or_ocean_ID_overlap_not_assignment": {
+            "OCEAN": 352,
+            "P069": 332
+          }
+        },
+        "SYR": {
+          "reference_warped_global_cells": 1735,
+          "original_alignment_before_global_overlap": 1731,
+          "original_alignment_after_global_overlap": 1735,
+          "new_land_with_original_reference_cells": 4,
+          "comparison_outline_local_cells": 418,
+          "comparison_outline_local_land_overlap": 418,
+          "occupied_or_ocean_ID_overlap_not_assignment": {
+            "OCEAN": 4,
+            "P082": 414
+          }
+        },
+        "EGY": {
+          "reference_warped_global_cells": 8510,
+          "original_alignment_before_global_overlap": 6089,
+          "original_alignment_after_global_overlap": 6171,
+          "new_land_with_original_reference_cells": 82,
+          "comparison_outline_local_cells": 5405,
+          "comparison_outline_local_land_overlap": 3066,
+          "occupied_or_ocean_ID_overlap_not_assignment": {
+            "OCEAN": 82,
+            "P128": 2984
+          }
+        }
+      },
+      "source_code_reanchor_not_assignment": false,
+      "candidate_new_elevation_or_depth_known": false,
+      "source_effective_land_decoded_sha": "0a14fa40da75828416592a1c593a9859f3bb003083916b87c0585e002f6efcb6",
+      "source_effective_ocean_decoded_sha": "ca7e3535f312b0866187a4da7016559075558b4258c7c645fa89b68ce1dc8eb6"
+    }
+  ],
+  "limits": [
+    "No political territory assigned or new country count changed; newly restored land remains unassigned",
+    "Maritime route 4-neighbour and corridor clearance 3×3 / 5×5 are grid connectivity only; depth, currents, vessel width and actual infrastructure unverified",
+    "New land has no authoritative elevation, soil, climate, hydrology, habitat or settlement state; downstream recompute required",
+    "B translation overlaps existing territory, no assignment; preserving old IDs mandatory",
+    "Reference shapes are geometry analogies only, not political boundaries"
+  ]
+}

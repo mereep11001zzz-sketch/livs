@@ -1,0 +1,92 @@
+{
+  "scope": "fixed source replay + candidate diagnostics + synthetic negative/positive tests, not global climate or actual transportation",
+  "baseline_route_checks": 4044,
+  "check_count": 19,
+  "passed": 19,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "no-op no physical or route impact",
+      "passed": true
+    },
+    {
+      "name": "removed hub detected",
+      "passed": true
+    },
+    {
+      "name": "removed land population retained as diagnostic",
+      "passed": true
+    },
+    {
+      "name": "road invalid medium detected",
+      "passed": true
+    },
+    {
+      "name": "sea invalid when new land",
+      "passed": true
+    },
+    {
+      "name": "new land never automatically assigned",
+      "passed": true
+    },
+    {
+      "name": "existing cell owner change separate from coast",
+      "passed": true
+    },
+    {
+      "name": "same land jurisdiction route dirty",
+      "passed": true
+    },
+    {
+      "name": "pending token no new sovereign ID",
+      "passed": true
+    },
+    {
+      "name": "global exact land added",
+      "passed": true
+    },
+    {
+      "name": "global exact ocean-only change",
+      "passed": true
+    },
+    {
+      "name": "no removed urban or rural population",
+      "passed": true
+    },
+    {
+      "name": "all three retained hub positions adjacent only",
+      "passed": true
+    },
+    {
+      "name": "22 sea routes direct invalidity",
+      "passed": true
+    },
+    {
+      "name": "22 sea direct invalidity same territory variant",
+      "passed": true
+    },
+    {
+      "name": "mapped 27,015 plus pending 4,740",
+      "passed": true
+    },
+    {
+      "name": "old country IDs preserved",
+      "passed": true
+    },
+    {
+      "name": "territory preview not adoption",
+      "passed": true
+    },
+    {
+      "name": "all required baseline exact comparisons",
+      "passed": true
+    }
+  ],
+  "final_input_hashes": {
+    "/tmp/livs-w106-global/combined-impact-patch.npz": "f4a3b8390edd182fd5fdf58fd386094b5e83f1ac48630b8daf9620620e19cf11",
+    "/tmp/livs-w106-ledger/final/territorial-allocation-candidate.npz": "7b9df712d46b3011a01306b5b686c1f2bfabd318afa4ff07875cea9253ca25bb",
+    "/tmp/livs-w106-source/W105-population.npz": "03077c0aa46a85593eac6bcd6e66a81c34e904bebfca46d7d0134be40b9122e6",
+    "/tmp/livs-w106-source/W105-hubs.json": "0d1590bd2e3d829a8c9ea5d434146e3b32796e5a6af762d28028b3affbf12e3f",
+    "/tmp/livs-w106-source/effective-physical.npz": "781c68e7f46f32ca1e1a6971206fefba1ba976f122879bd00f8861f9e00b368c"
+  }
+}
