@@ -1,0 +1,185 @@
+{
+  "scope": "Independent arithmetic recomputation of conditional supply tree load, branch limits, enabled facility windows and tank conservation from source design coefficients. No actual hydraulic/electrical network certification. Source water pumping/extraction, physical electrical losses, pressure and storage hardware unverified; design proxy only.",
+  "source_sha256": {
+    "w126-utilities/utility-scenarios.json": "3de8e906e6180decfed1200ccfb53da88d6b2098b6685c810888e6fcd3a1c5c4"
+  },
+  "checked_comparisons": 126996,
+  "max_abs_residuals": {
+    "equipment_power_kw": 1.1368683772161603e-13,
+    "power_loss_kw": 4.440892098500626e-16,
+    "pumping_kw": 5.551115123125783e-17,
+    "power_source_draw_kw": 1.1368683772161603e-13,
+    "water_delivered_l": 1.0913936421275139e-11,
+    "water_loss_l": 4.263256414560601e-14,
+    "tank_water": 2.4556356947869062e-11,
+    "branch_power": 5.684341886080802e-14,
+    "branch_water": 1.1368683772161603e-13,
+    "power_source_kwh": 3.637978807091713e-12,
+    "water_source_l": 1.4551915228366852e-11,
+    "tank_final": 2.1827872842550278e-11
+  },
+  "negative_controls": [
+    {
+      "case": "source_over_capacity",
+      "rejected": true
+    },
+    {
+      "case": "water_appears",
+      "rejected": true
+    },
+    {
+      "case": "unverified_supply_flag",
+      "rejected": true
+    },
+    {
+      "case": "gate_window_mismatch",
+      "rejected": true
+    }
+  ],
+  "rows": [
+    {
+      "hub_id": "N18-U04",
+      "scenario": "normal",
+      "power_source_kwh": 6667.187042998888,
+      "water_delivered_l": 17075.000000000004,
+      "water_loss_l": 109.15281089903624,
+      "slots": 96
+    },
+    {
+      "hub_id": "N21-U05",
+      "scenario": "normal",
+      "power_source_kwh": 6677.74335753323,
+      "water_delivered_l": 21999.999999999996,
+      "water_loss_l": 112.3129339481677,
+      "slots": 96
+    },
+    {
+      "hub_id": "N25-U02",
+      "scenario": "normal",
+      "power_source_kwh": 92.59570455544197,
+      "water_delivered_l": 0.0,
+      "water_loss_l": 0.0,
+      "slots": 96
+    },
+    {
+      "hub_id": "N18-U04",
+      "scenario": "power-source-outage",
+      "power_source_kwh": 5135.622387686676,
+      "water_delivered_l": 12679.455128205129,
+      "water_loss_l": 80.69062534457915,
+      "slots": 96
+    },
+    {
+      "hub_id": "N21-U05",
+      "scenario": "power-source-outage",
+      "power_source_kwh": 5217.031976850539,
+      "water_delivered_l": 16365.384615384606,
+      "water_loss_l": 83.92032297113063,
+      "slots": 96
+    },
+    {
+      "hub_id": "N25-U02",
+      "scenario": "power-source-outage",
+      "power_source_kwh": 77.16308712953499,
+      "water_delivered_l": 0.0,
+      "water_loss_l": 0.0,
+      "slots": 96
+    },
+    {
+      "hub_id": "N18-U04",
+      "scenario": "water-source-outage",
+      "power_source_kwh": 5485.479669973831,
+      "water_delivered_l": 12799.826388888889,
+      "water_loss_l": 82.2303544253206,
+      "slots": 96
+    },
+    {
+      "hub_id": "N21-U05",
+      "scenario": "water-source-outage",
+      "power_source_kwh": 5661.994415888596,
+      "water_delivered_l": 16589.062499999993,
+      "water_loss_l": 84.64049944116688,
+      "slots": 96
+    },
+    {
+      "hub_id": "N25-U02",
+      "scenario": "water-source-outage",
+      "power_source_kwh": 92.59570455544197,
+      "water_delivered_l": 0.0,
+      "water_loss_l": 0.0,
+      "slots": 96
+    },
+    {
+      "hub_id": "N18-U04",
+      "scenario": "constrained",
+      "power_source_kwh": 4008.2050533260654,
+      "water_delivered_l": 7647.596153846147,
+      "water_loss_l": 52.17632351927341,
+      "slots": 96
+    },
+    {
+      "hub_id": "N21-U05",
+      "scenario": "constrained",
+      "power_source_kwh": 3838.7921610220483,
+      "water_delivered_l": 8287.500000000004,
+      "water_loss_l": 37.48922555376549,
+      "slots": 96
+    },
+    {
+      "hub_id": "N25-U02",
+      "scenario": "constrained",
+      "power_source_kwh": 18.049557712126102,
+      "water_delivered_l": 0.0,
+      "water_loss_l": 0.0,
+      "slots": 96
+    },
+    {
+      "hub_id": "N18-U04",
+      "scenario": "trunk-isolation",
+      "power_source_kwh": 4904.516286329668,
+      "water_delivered_l": 12003.589743589746,
+      "water_loss_l": 78.81845475654923,
+      "slots": 96
+    },
+    {
+      "hub_id": "N21-U05",
+      "scenario": "trunk-isolation",
+      "power_source_kwh": 5299.456139566454,
+      "water_delivered_l": 18408.653846153855,
+      "water_loss_l": 88.87800819844836,
+      "slots": 96
+    },
+    {
+      "hub_id": "N25-U02",
+      "scenario": "trunk-isolation",
+      "power_source_kwh": 61.730469703628,
+      "water_delivered_l": 0.0,
+      "water_loss_l": 0.0,
+      "slots": 96
+    },
+    {
+      "hub_id": "N18-U04",
+      "scenario": "unknown",
+      "power_source_kwh": 0.0,
+      "water_delivered_l": 0.0,
+      "water_loss_l": 0.0,
+      "slots": 96
+    },
+    {
+      "hub_id": "N21-U05",
+      "scenario": "unknown",
+      "power_source_kwh": 0.0,
+      "water_delivered_l": 0.0,
+      "water_loss_l": 0.0,
+      "slots": 96
+    },
+    {
+      "hub_id": "N25-U02",
+      "scenario": "unknown",
+      "power_source_kwh": 0.0,
+      "water_delivered_l": 0.0,
+      "water_loss_l": 0.0,
+      "slots": 96
+    }
+  ]
+}

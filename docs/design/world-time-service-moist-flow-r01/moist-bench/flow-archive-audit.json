@@ -1,0 +1,159 @@
+{
+  "cases": {
+    "moist_16x32_end": {
+      "condensate_kg_per_unit_depth": 16867.17074394378,
+      "mass_water_energy": [
+        5522951.164946988,
+        82844.26747420481,
+        1347845487858.2031
+      ],
+      "rms_w_mps": 1.1850880299679676,
+      "tag_total": 2865117.516135403,
+      "temperature_K": [
+        287.67795502079326,
+        299.1526552743985
+      ]
+    },
+    "moist_16x32_initial": {
+      "condensate_kg_per_unit_depth": 16826.17193266736,
+      "mass_water_energy": [
+        5522951.164946987,
+        82844.26747420481,
+        1347845487858.2031
+      ],
+      "rms_w_mps": 1.2,
+      "tag_total": 2865117.516135403,
+      "temperature_K": [
+        287.7900258890577,
+        299.1301257289315
+      ]
+    },
+    "moist_8x16_end": {
+      "condensate_kg_per_unit_depth": 16844.195700762935,
+      "mass_water_energy": [
+        5522951.164946987,
+        82844.26747420481,
+        1347813011511.0554
+      ],
+      "rms_w_mps": 1.096497068927515,
+      "tag_total": 2865117.5161354025,
+      "temperature_K": [
+        287.58233402302744,
+        298.83388054073697
+      ]
+    },
+    "moist_8x16_initial": {
+      "condensate_kg_per_unit_depth": 16849.186391441093,
+      "mass_water_energy": [
+        5522951.164946987,
+        82844.26747420483,
+        1347813011511.0554
+      ],
+      "rms_w_mps": 1.2,
+      "tag_total": 2865117.5161354025,
+      "temperature_K": [
+        288.42771113040277,
+        298.80721731521123
+      ]
+    }
+  },
+  "checks": {
+    "dry_W125_original_archive": {
+      "pass": true,
+      "value": [
+        true,
+        true,
+        0.0
+      ]
+    },
+    "dry_archived_B_exact": {
+      "pass": true,
+      "value": [
+        true,
+        0.0
+      ]
+    },
+    "moist_16x32_conservation": {
+      "pass": true,
+      "value": [
+        1.68627704066331e-16,
+        3.62267970919949e-16,
+        1.4992451724538114e-12,
+        0.0
+      ]
+    },
+    "moist_16x32_end_state": {
+      "pass": true,
+      "value": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.1850880299679676
+      ]
+    },
+    "moist_16x32_initial_state": {
+      "pass": true,
+      "value": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.2
+      ]
+    },
+    "moist_16x32_phase_ledger": {
+      "pass": true,
+      "value": [
+        87.7826152835081,
+        46.783804007080754,
+        -40.99881127642584
+      ]
+    },
+    "moist_8x16_conservation": {
+      "pass": true,
+      "value": [
+        1.7565385840242808e-16,
+        1.8113834998987724e-16,
+        1.0160761121369433e-11,
+        0.0
+      ]
+    },
+    "moist_8x16_end_state": {
+      "pass": true,
+      "value": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.096497068927515
+      ]
+    },
+    "moist_8x16_initial_state": {
+      "pass": true,
+      "value": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.2
+      ]
+    },
+    "moist_8x16_phase_ledger": {
+      "pass": true,
+      "value": [
+        85.8525212751864,
+        90.84321195335092,
+        4.990690678154351
+      ]
+    },
+    "trace_hash": {
+      "pass": true,
+      "value": "2b253bed3d54c27440bee007add09398d55a076606957b7e14e099749b71d167"
+    }
+  },
+  "limitations": "Gross phase conversion is aggregate residual from numerical advected phase ledger, not observed microphysics. No precipitation. Independent EOS uses previously independent W125 moist module, not flow.py.",
+  "passed": 11,
+  "source_trace_sha256": "2b253bed3d54c27440bee007add09398d55a076606957b7e14e099749b71d167",
+  "total": 11
+}

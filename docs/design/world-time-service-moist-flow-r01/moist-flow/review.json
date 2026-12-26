@@ -1,0 +1,250 @@
+{
+  "scope": "local moist equilibrium compressible 2D candidate; co-moving retained condensate, no rain/ice fall or atmospheric climate; approximate frozen-composition wave speeds",
+  "checks": [
+    {
+      "name": "fast path versus copied W125 saturation adjustment, 256 mixed states",
+      "passed": true,
+      "error": 0.0
+    },
+    {
+      "name": "pressure inversion and W125 EOS round trip 256",
+      "passed": true,
+      "relative_p": 2.9112818875579755e-13,
+      "relative_temperature": 2.849446698942653e-13
+    },
+    {
+      "name": "dry hydrostatic rest lapse 0.0065",
+      "passed": true,
+      "max_abs": 0.0
+    },
+    {
+      "name": "dry hydrostatic rest lapse 0.009770916334661355",
+      "passed": true,
+      "max_abs": 0.0
+    },
+    {
+      "name": "dry hydrostatic rest lapse 0.013",
+      "passed": true,
+      "max_abs": 0.0
+    },
+    {
+      "name": "moist M and p matched hydrostatic rest",
+      "passed": true,
+      "velocity_max": 1.3854775700776097e-11,
+      "state_error": 1.4246064528045107e-11
+    },
+    {
+      "name": "negative water rejected without mutation",
+      "passed": true
+    },
+    {
+      "name": "water >= total mass rejected without mutation",
+      "passed": true
+    },
+    {
+      "name": "CFL rejected without mutation",
+      "passed": true
+    },
+    {
+      "name": "out-of-range internal energy rejected without mutation",
+      "passed": true
+    },
+    {
+      "name": "moist_8x16 positive, closed mass/water/E/phase transport & strict walls",
+      "passed": true
+    },
+    {
+      "name": "moist_8x16 actual condensation and evaporation and transport",
+      "passed": true
+    },
+    {
+      "name": "moist_16x32 positive, closed mass/water/E/phase transport & strict walls",
+      "passed": true
+    },
+    {
+      "name": "moist_16x32 actual condensation and evaporation and transport",
+      "passed": true
+    },
+    {
+      "name": "54s W125 B exact dry limit numerical regression",
+      "passed": true,
+      "max_relative_or_absolute_vs_B": 0.0,
+      "exact_final_state": true,
+      "rms_w_end": 0.3225529702549253,
+      "steps": 1200,
+      "duration": 54,
+      "max_ledger": [
+        6.8833827526759706e-15,
+        2.9064945968393114e-16,
+        2.0385470545515513e-16,
+        4.440892098500626e-16,
+        0.0,
+        0.0,
+        2.220446049250313e-16
+      ],
+      "zero_water": true
+    }
+  ],
+  "total": 15,
+  "passed": 15,
+  "moist_runs": [
+    {
+      "key": "moist_8x16",
+      "nz": 8,
+      "nx": 16,
+      "dt": 0.06,
+      "duration": 14.4,
+      "steps": 240,
+      "amplitude": 4.0,
+      "rms_w_start": 1.2,
+      "rms_w_end": 1.096497068927515,
+      "condensation_kg_per_m": 85.8525212751864,
+      "evaporation_kg_per_m": 90.84321195335092,
+      "net_v_change_kg_per_m": 4.990690678154351,
+      "phase_conversion_global_closure_kg_per_m": 1.0165202013467933e-11,
+      "initial": {
+        "M": 5522951.164946987,
+        "d": 5440106.897472783,
+        "W": 82844.26747420483,
+        "v": 65995.08108276373,
+        "l": 16849.186391441093,
+        "i": 0.0,
+        "E": 1347813011511.0554,
+        "tag": 2865117.5161354025,
+        "mx": -1.4151237853726297e-11,
+        "mz": 4.155948949968305e-10,
+        "Iabs": 1305528539622.076,
+        "K": 7953049.677523659,
+        "PE": 42276518839.30195
+      },
+      "final": {
+        "M": 5522951.164946987,
+        "d": 5440106.897472783,
+        "W": 82844.26747420481,
+        "v": 66000.07177344189,
+        "l": 16844.195700762935,
+        "i": 0.0,
+        "E": 1347813011511.0554,
+        "tag": 2865117.5161354025,
+        "mx": 1.7763568394002505e-10,
+        "mz": 14956.591279834858,
+        "Iabs": 1305528551017.3413,
+        "K": 6702107.46261878,
+        "PE": 42277758386.25146
+      },
+      "max_ledger": [
+        4.6629367034256575e-15,
+        3.5130771680485626e-16,
+        1.4515722322971402e-16,
+        3.3283255009030475e-14,
+        0.0,
+        4.424434012471602e-16,
+        4.440892098500626e-16
+      ],
+      "min_d_W_v_l_T_p": [
+        0.9814460594433531,
+        0.003026587509482556,
+        0.003026587509482556,
+        0.0,
+        287.58233402302744,
+        84030.8186130767
+      ],
+      "maxRH": 1.0,
+      "relative_total": 1.7565385840242808e-16,
+      "pressure_RMS_change_Pa": 2.422234152804273,
+      "water_density_RMS_change": 0.00036748238262097497
+    },
+    {
+      "key": "moist_16x32",
+      "nz": 16,
+      "nx": 32,
+      "dt": 0.03,
+      "duration": 14.4,
+      "steps": 480,
+      "amplitude": 4.0,
+      "rms_w_start": 1.2,
+      "rms_w_end": 1.1850880299679676,
+      "condensation_kg_per_m": 87.7826152835081,
+      "evaporation_kg_per_m": 46.783804007080754,
+      "net_v_change_kg_per_m": -40.99881127642584,
+      "phase_conversion_global_closure_kg_per_m": 1.4992451724538114e-12,
+      "initial": {
+        "M": 5522951.164946987,
+        "d": 5440106.897472783,
+        "W": 82844.26747420481,
+        "v": 66018.09554153745,
+        "l": 16826.17193266736,
+        "i": 0.0,
+        "E": 1347845487858.2031,
+        "tag": 2865117.516135403,
+        "mx": 4.1494585545365226e-11,
+        "mz": 3.7315504813156873e-10,
+        "Iabs": 1305573727446.6882,
+        "K": 7953049.677523659,
+        "PE": 42263807361.8373
+      },
+      "final": {
+        "M": 5522951.164946988,
+        "d": 5440106.897472783,
+        "W": 82844.26747420481,
+        "v": 65977.09673026102,
+        "l": 16867.17074394378,
+        "i": 0.0,
+        "E": 1347845487858.2031,
+        "tag": 2865117.516135403,
+        "mx": 8.840150833577809e-11,
+        "mz": 6326.404837494476,
+        "Iabs": 1305573489220.3533,
+        "K": 7770551.812929137,
+        "PE": 42264228086.03676
+      },
+      "max_ledger": [
+        4.6629367034256575e-15,
+        3.622679709199491e-16,
+        1.8080495399570145e-16,
+        6.387853016203999e-15,
+        0.0,
+        6.391514132755356e-16,
+        4.440892098500626e-16
+      ],
+      "min_d_W_v_l_T_p": [
+        0.9767754686164244,
+        0.0030121584320975336,
+        0.0030121584320975336,
+        0.0,
+        287.67795502079326,
+        83535.82405861157
+      ],
+      "maxRH": 1.0,
+      "relative_total": 1.68627704066331e-16,
+      "pressure_RMS_change_Pa": 7.4458295892468005,
+      "water_density_RMS_change": 0.0003783001555502355
+    }
+  ],
+  "dry_regression": {
+    "max_relative_or_absolute_vs_B": 0.0,
+    "exact_final_state": true,
+    "rms_w_end": 0.3225529702549253,
+    "steps": 1200,
+    "duration": 54,
+    "max_ledger": [
+      6.8833827526759706e-15,
+      2.9064945968393114e-16,
+      2.0385470545515513e-16,
+      4.440892098500626e-16,
+      0.0,
+      0.0,
+      2.220446049250313e-16
+    ],
+    "zero_water": true
+  },
+  "trace_sha256": "2b253bed3d54c27440bee007add09398d55a076606957b7e14e099749b71d167",
+  "source_sha256": {
+    "flow.py": "140bef907058952a8ac2128d5a191f8764964fc4255f85bcf41a9e59f70e04a9",
+    "moist125.py": "8e62de0aa2b73a42ce6116b4021a6276d748296cea91ee69a76e65bf303cbd9b",
+    "air124_wall.py": "9fa355ca69a84016c686882a98e45acc0f899bd1ebe1cc13cfbbf1ac6a3a6dea",
+    "w123_air.py": "c1d0f2057d2941ed0927d3babe17df3de7b3d3e42250e29ccbb7164abcc21d2c",
+    "tests.py": "150951b49092fedccda084c1d50cf7c0a09d31f6ff012e9019752b5c2f1fb3eb"
+  },
+  "numpy": "2.3.5"
+}

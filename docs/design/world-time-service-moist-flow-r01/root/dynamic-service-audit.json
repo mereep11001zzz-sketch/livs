@@ -1,0 +1,409 @@
+{
+  "status": "Independent actual event-to-staff-gate/utility-gate and dock queue reconstruction. Only target N18/N21 with staff plans, 5s ticks; no actual physical upstream queue/wheelchair space/qualifications/safe evacuation certification. Other districts regression in primary report.",
+  "source_sha256": {
+    "w126-operation/staff-duty-plan.json": "8cfaa38488686515acd2f45f69e7d2fc3b2af30a02915eb6a1ca21a12ea5a692",
+    "w126-utilities/utility-scenarios.json": "3de8e906e6180decfed1200ccfb53da88d6b2098b6685c810888e6fcd3a1c5c4",
+    "w123-transport/additional-Hstrict-summary.json": "2fe795f83d82760ebfedfc904edd57a512af9f7f41cb0ef8e14fdc7a61ae3f95",
+    "w126-daily/terrace75-normal.json.gz": "3910cf6630e54f4dcb697b0f85aa68fbb3d7317708c551e40d12fdacd1269ca8",
+    "w126-daily/terrace100-normal.json.gz": "16559dfbcfd76a365242c21ae2935666540502b6794d9b90c38002e4923a7aff",
+    "w126-daily/terrace75-power.json.gz": "791afa2714cc70f903e833ea8028c2f86256d7efd511c50ca83b74ec9bea8ead",
+    "w126-daily/terrace75-water.json.gz": "4a2941a6d1ea594fc91f7fdb5e4bcf7022e14223e53c596b2314368bd9e6d235",
+    "w126-daily/strict75.json.gz": "827d94115dc76dcf97d991fd1dda2989ded54ecbbb117de0e2508dcc0ff1b14d",
+    "w126-daily/pruned75-staff.json.gz": "70649c6a5d5458c2f9aea9621d28e4581206a42aba753e1c10a0b718dc376b97",
+    "w126-daily/pruned100-staff.json.gz": "a1a542386750f515f5b0ce3ad091c2e322d3fc1ec27ab68efa87c8eca5be3346",
+    "w126-daily/compact-staff.json.gz": "d0b65ca493217796a553429ad4101080643e9f3e814e1de96c75a1e120d82237",
+    "w126-daily/compact-targeted.json.gz": "1cfaabd17a0b85556143faafc3466f93aac41292dba88fae22a8babbcb4ca08a"
+  },
+  "rows": [
+    {
+      "file": "w126-daily/terrace75-normal.json.gz",
+      "parameters": {
+        "speed": 1,
+        "edge_capacity": 1,
+        "facility_capacity": 1,
+        "all_walk": true,
+        "stairs": true,
+        "ramps": true,
+        "paths": true,
+        "lifts": true,
+        "stepfree_pct": 10,
+        "scenario": "candidate_75pct",
+        "network": "station",
+        "utility": "normal",
+        "actual_staff": true
+      },
+      "facility_tick_series_exact": 25,
+      "staff_events_checked": 690,
+      "dock_events_checked": 5728,
+      "hubs": [
+        {
+          "hub_id": "N18-U04",
+          "staff_arrived": 130,
+          "staff_departed": 130,
+          "staff_returned": 118,
+          "actual_gate_ticks_sum": 41015,
+          "staff_gate_ticks_sum": 28055,
+          "station_dock_events": 3500,
+          "reserved_at_end": 6
+        },
+        {
+          "hub_id": "N21-U05",
+          "staff_arrived": 215,
+          "staff_departed": 215,
+          "staff_returned": 215,
+          "actual_gate_ticks_sum": 48079,
+          "staff_gate_ticks_sum": 35119,
+          "station_dock_events": 2228,
+          "reserved_at_end": 0
+        }
+      ]
+    },
+    {
+      "file": "w126-daily/terrace100-normal.json.gz",
+      "parameters": {
+        "speed": 1,
+        "edge_capacity": 1,
+        "facility_capacity": 1,
+        "all_walk": true,
+        "stairs": true,
+        "ramps": true,
+        "paths": true,
+        "lifts": true,
+        "stepfree_pct": 10,
+        "scenario": "targeted_100pct_upper",
+        "network": "station",
+        "utility": "normal",
+        "actual_staff": true
+      },
+      "facility_tick_series_exact": 25,
+      "staff_events_checked": 880,
+      "dock_events_checked": 6640,
+      "hubs": [
+        {
+          "hub_id": "N18-U04",
+          "staff_arrived": 224,
+          "staff_departed": 224,
+          "staff_returned": 197,
+          "actual_gate_ticks_sum": 74121,
+          "staff_gate_ticks_sum": 61161,
+          "station_dock_events": 4608,
+          "reserved_at_end": 6
+        },
+        {
+          "hub_id": "N21-U05",
+          "staff_arrived": 216,
+          "staff_departed": 216,
+          "staff_returned": 216,
+          "actual_gate_ticks_sum": 48226,
+          "staff_gate_ticks_sum": 35266,
+          "station_dock_events": 2032,
+          "reserved_at_end": 0
+        }
+      ]
+    },
+    {
+      "file": "w126-daily/terrace75-power.json.gz",
+      "parameters": {
+        "speed": 1,
+        "edge_capacity": 1,
+        "facility_capacity": 1,
+        "all_walk": true,
+        "stairs": true,
+        "ramps": true,
+        "paths": true,
+        "lifts": true,
+        "stepfree_pct": 10,
+        "scenario": "candidate_75pct",
+        "network": "station",
+        "utility": "power-source-outage",
+        "actual_staff": true
+      },
+      "facility_tick_series_exact": 25,
+      "staff_events_checked": 690,
+      "dock_events_checked": 5363,
+      "hubs": [
+        {
+          "hub_id": "N18-U04",
+          "staff_arrived": 130,
+          "staff_departed": 130,
+          "staff_returned": 120,
+          "actual_gate_ticks_sum": 22443,
+          "staff_gate_ticks_sum": 14523,
+          "station_dock_events": 3155,
+          "reserved_at_end": 5
+        },
+        {
+          "hub_id": "N21-U05",
+          "staff_arrived": 215,
+          "staff_departed": 215,
+          "staff_returned": 215,
+          "actual_gate_ticks_sum": 28260,
+          "staff_gate_ticks_sum": 18900,
+          "station_dock_events": 2208,
+          "reserved_at_end": 0
+        }
+      ]
+    },
+    {
+      "file": "w126-daily/terrace75-water.json.gz",
+      "parameters": {
+        "speed": 1,
+        "edge_capacity": 1,
+        "facility_capacity": 1,
+        "all_walk": true,
+        "stairs": true,
+        "ramps": true,
+        "paths": true,
+        "lifts": true,
+        "stepfree_pct": 10,
+        "scenario": "candidate_75pct",
+        "network": "station",
+        "utility": "water-source-outage",
+        "actual_staff": true
+      },
+      "facility_tick_series_exact": 25,
+      "staff_events_checked": 690,
+      "dock_events_checked": 5618,
+      "hubs": [
+        {
+          "hub_id": "N18-U04",
+          "staff_arrived": 130,
+          "staff_departed": 130,
+          "staff_returned": 110,
+          "actual_gate_ticks_sum": 35551,
+          "staff_gate_ticks_sum": 28055,
+          "station_dock_events": 3390,
+          "reserved_at_end": 6
+        },
+        {
+          "hub_id": "N21-U05",
+          "staff_arrived": 215,
+          "staff_departed": 215,
+          "staff_returned": 215,
+          "actual_gate_ticks_sum": 37003,
+          "staff_gate_ticks_sum": 35119,
+          "station_dock_events": 2228,
+          "reserved_at_end": 0
+        }
+      ]
+    },
+    {
+      "file": "w126-daily/strict75.json.gz",
+      "parameters": {
+        "speed": 1,
+        "edge_capacity": 1,
+        "facility_capacity": 1,
+        "all_walk": true,
+        "stairs": true,
+        "ramps": true,
+        "paths": true,
+        "lifts": true,
+        "stepfree_pct": 10,
+        "scenario": "candidate_75pct",
+        "network": "station",
+        "utility": null,
+        "actual_staff": true
+      },
+      "facility_tick_series_exact": 25,
+      "staff_events_checked": 198,
+      "dock_events_checked": 0,
+      "hubs": [
+        {
+          "hub_id": "N18-U04",
+          "staff_arrived": 16,
+          "staff_departed": 16,
+          "staff_returned": 16,
+          "actual_gate_ticks_sum": 12960,
+          "staff_gate_ticks_sum": 0,
+          "station_dock_events": 0,
+          "reserved_at_end": 0
+        },
+        {
+          "hub_id": "N21-U05",
+          "staff_arrived": 83,
+          "staff_departed": 83,
+          "staff_returned": 83,
+          "actual_gate_ticks_sum": 12960,
+          "staff_gate_ticks_sum": 0,
+          "station_dock_events": 0,
+          "reserved_at_end": 0
+        }
+      ]
+    },
+    {
+      "file": "w126-daily/pruned75-staff.json.gz",
+      "parameters": {
+        "speed": 1,
+        "edge_capacity": 1,
+        "facility_capacity": 1,
+        "all_walk": true,
+        "stairs": true,
+        "ramps": true,
+        "paths": true,
+        "lifts": true,
+        "stepfree_pct": 10,
+        "scenario": "candidate_75pct",
+        "network": "conflict_pruned",
+        "utility": null,
+        "actual_staff": true
+      },
+      "facility_tick_series_exact": 25,
+      "staff_events_checked": 690,
+      "dock_events_checked": 0,
+      "hubs": [
+        {
+          "hub_id": "N18-U04",
+          "staff_arrived": 130,
+          "staff_departed": 130,
+          "staff_returned": 130,
+          "actual_gate_ticks_sum": 69120,
+          "staff_gate_ticks_sum": 56160,
+          "station_dock_events": 0,
+          "reserved_at_end": 0
+        },
+        {
+          "hub_id": "N21-U05",
+          "staff_arrived": 215,
+          "staff_departed": 215,
+          "staff_returned": 215,
+          "actual_gate_ticks_sum": 56880,
+          "staff_gate_ticks_sum": 43920,
+          "station_dock_events": 0,
+          "reserved_at_end": 0
+        }
+      ]
+    },
+    {
+      "file": "w126-daily/pruned100-staff.json.gz",
+      "parameters": {
+        "speed": 1,
+        "edge_capacity": 1,
+        "facility_capacity": 1,
+        "all_walk": true,
+        "stairs": true,
+        "ramps": true,
+        "paths": true,
+        "lifts": true,
+        "stepfree_pct": 10,
+        "scenario": "targeted_100pct_upper",
+        "network": "conflict_pruned",
+        "utility": null,
+        "actual_staff": true
+      },
+      "facility_tick_series_exact": 25,
+      "staff_events_checked": 880,
+      "dock_events_checked": 0,
+      "hubs": [
+        {
+          "hub_id": "N18-U04",
+          "staff_arrived": 224,
+          "staff_departed": 224,
+          "staff_returned": 224,
+          "actual_gate_ticks_sum": 106560,
+          "staff_gate_ticks_sum": 93600,
+          "station_dock_events": 0,
+          "reserved_at_end": 0
+        },
+        {
+          "hub_id": "N21-U05",
+          "staff_arrived": 216,
+          "staff_departed": 216,
+          "staff_returned": 216,
+          "actual_gate_ticks_sum": 50953,
+          "staff_gate_ticks_sum": 37993,
+          "station_dock_events": 0,
+          "reserved_at_end": 0
+        }
+      ]
+    },
+    {
+      "file": "w126-daily/compact-staff.json.gz",
+      "parameters": {
+        "speed": 1,
+        "edge_capacity": 1,
+        "facility_capacity": 1,
+        "all_walk": true,
+        "stairs": true,
+        "ramps": true,
+        "paths": true,
+        "lifts": true,
+        "stepfree_pct": 10,
+        "scenario": "candidate_75pct",
+        "network": "compact",
+        "utility": null,
+        "actual_staff": true
+      },
+      "facility_tick_series_exact": 25,
+      "staff_events_checked": 734,
+      "dock_events_checked": 0,
+      "hubs": [
+        {
+          "hub_id": "N18-U04",
+          "staff_arrived": 148,
+          "staff_departed": 148,
+          "staff_returned": 148,
+          "actual_gate_ticks_sum": 76320,
+          "staff_gate_ticks_sum": 63360,
+          "station_dock_events": 0,
+          "reserved_at_end": 0
+        },
+        {
+          "hub_id": "N21-U05",
+          "staff_arrived": 219,
+          "staff_departed": 219,
+          "staff_returned": 219,
+          "actual_gate_ticks_sum": 63472,
+          "staff_gate_ticks_sum": 50512,
+          "station_dock_events": 0,
+          "reserved_at_end": 0
+        }
+      ]
+    },
+    {
+      "file": "w126-daily/compact-targeted.json.gz",
+      "parameters": {
+        "speed": 1,
+        "edge_capacity": 1,
+        "facility_capacity": 1,
+        "all_walk": true,
+        "stairs": true,
+        "ramps": true,
+        "paths": true,
+        "lifts": true,
+        "stepfree_pct": 10,
+        "scenario": "targeted_100pct_upper",
+        "network": "compact",
+        "utility": null,
+        "actual_staff": true
+      },
+      "facility_tick_series_exact": 25,
+      "staff_events_checked": 924,
+      "dock_events_checked": 0,
+      "hubs": [
+        {
+          "hub_id": "N18-U04",
+          "staff_arrived": 242,
+          "staff_departed": 242,
+          "staff_returned": 242,
+          "actual_gate_ticks_sum": 113612,
+          "staff_gate_ticks_sum": 100652,
+          "station_dock_events": 0,
+          "reserved_at_end": 0
+        },
+        {
+          "hub_id": "N21-U05",
+          "staff_arrived": 220,
+          "staff_departed": 220,
+          "staff_returned": 220,
+          "actual_gate_ticks_sum": 57793,
+          "staff_gate_ticks_sum": 44833,
+          "station_dock_events": 0,
+          "reserved_at_end": 0
+        }
+      ]
+    }
+  ],
+  "total_facility_tick_series_exact": 225,
+  "total_staff_events_checked": 6376,
+  "total_dock_events_checked": 23349
+}

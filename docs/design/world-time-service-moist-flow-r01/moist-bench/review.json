@@ -1,0 +1,303 @@
+{
+  "cases": {
+    "dry_conditional": {
+      "W125_max_phase_error_kg_m3": 0.0,
+      "W125_max_pressure_error_Pa": 4.3655745685100555e-11,
+      "W125_max_temp_error_K": 5.684341886080802e-14,
+      "duration_s": 407.4606613814831,
+      "final_cond_g_per_kg": 0.0,
+      "final_temperature_K": 294.9999999997332,
+      "final_w_mps": -7.999999999995334,
+      "fine_end_w_mps": -7.999999999999848,
+      "fine_peak_z_m": 1038.641650267348,
+      "initial_temperature_K": 295.0,
+      "max_abs_total_enthalpy_kinetic_gravity_drift_J_kg": 2.495653461664915e-09,
+      "max_ice_g_per_kg": 0.0,
+      "max_liquid_g_per_kg": 0.0,
+      "max_relative_drift": 1.1364873391869881e-13,
+      "peak_z_m": 1038.6394133847277,
+      "q_total": 0.0,
+      "reason": "return"
+    },
+    "ice_stable": {
+      "W125_max_phase_error_kg_m3": 1.196959198423997e-16,
+      "W125_max_pressure_error_Pa": 5.675246939063072e-10,
+      "W125_max_temp_error_K": 1.4210854715202004e-12,
+      "duration_s": 232.0133738219738,
+      "final_cond_g_per_kg": 0.0,
+      "final_temperature_K": 254.88490009009365,
+      "final_w_mps": -7.999999906198125,
+      "fine_end_w_mps": -8.000000108430594,
+      "fine_peak_z_m": 590.3604790427258,
+      "initial_temperature_K": 254.88490008750767,
+      "max_abs_total_enthalpy_kinetic_gravity_drift_J_kg": 2.3195752874016762e-08,
+      "max_ice_g_per_kg": 0.23956657776223472,
+      "max_liquid_g_per_kg": 0.0,
+      "max_relative_drift": 1.4084090670503481e-12,
+      "peak_z_m": 590.3608172792675,
+      "q_total": 0.0007430490155761526,
+      "reason": "return"
+    },
+    "moist_conditional": {
+      "W125_max_phase_error_kg_m3": 1.2260158166466084e-15,
+      "W125_max_pressure_error_Pa": 5.966285243630409e-10,
+      "W125_max_temp_error_K": 1.3642420526593924e-12,
+      "duration_s": 261.95021191239357,
+      "final_cond_g_per_kg": 8.220845421319966,
+      "final_temperature_K": 271.19868244062957,
+      "final_w_mps": 41.69411074811197,
+      "fine_end_w_mps": 41.69406148457483,
+      "fine_peak_z_m": 4500.000000264064,
+      "initial_temperature_K": 292.5408926482378,
+      "max_abs_total_enthalpy_kinetic_gravity_drift_J_kg": 1.3457611203193665e-07,
+      "max_ice_g_per_kg": 8.220845421319966,
+      "max_liquid_g_per_kg": 7.669835662761187,
+      "max_relative_drift": 2.4780312491092032e-12,
+      "peak_z_m": 4499.999999792,
+      "q_total": 0.013831761230087796,
+      "reason": "upper_bound"
+    },
+    "moist_stable": {
+      "W125_max_phase_error_kg_m3": 1.3020861515736226e-15,
+      "W125_max_pressure_error_Pa": 6.257323548197746e-10,
+      "W125_max_temp_error_K": 1.3642420526593924e-12,
+      "duration_s": 329.62551060318947,
+      "final_cond_g_per_kg": 0.0,
+      "final_temperature_K": 292.5408923734032,
+      "final_w_mps": -8.000034610613728,
+      "fine_end_w_mps": -8.000001014325406,
+      "fine_peak_z_m": 818.6237414380842,
+      "initial_temperature_K": 292.5408926482378,
+      "max_abs_total_enthalpy_kinetic_gravity_drift_J_kg": 5.566107574850321e-09,
+      "max_ice_g_per_kg": 0.0,
+      "max_liquid_g_per_kg": 1.669298693853778,
+      "max_relative_drift": 1.0249210129587698e-13,
+      "peak_z_m": 818.6241066409633,
+      "q_total": 0.013831761230087796,
+      "reason": "return"
+    }
+  },
+  "fields": [
+    "t_s",
+    "z_m",
+    "w_mps",
+    "H_J_kg",
+    "environment_T_K",
+    "p_Pa",
+    "environment_density_kg_m3",
+    "T_K",
+    "qv",
+    "ql",
+    "qi",
+    "alpha_m3_kg",
+    "RH",
+    "buoyancy_m_s2",
+    "H_K_PE_total_J_kg",
+    "H_roundoff"
+  ],
+  "gates": {
+    "conditional_instability": {
+      "pass": true,
+      "value": [
+        41.69411074811197,
+        1038.6394133847277
+      ]
+    },
+    "dry_analytic_temperature": {
+      "pass": true,
+      "value": 2.3874235921539366e-12
+    },
+    "dry_conditional_W125_eos": {
+      "pass": true,
+      "value": [
+        5.684341886080802e-14,
+        0.0
+      ]
+    },
+    "dry_conditional_conservation": {
+      "pass": true,
+      "value": [
+        2.495653461664915e-09,
+        0.0,
+        0.0
+      ]
+    },
+    "dry_conditional_initial_match": {
+      "pass": true,
+      "value": [
+        1.1809198775386087,
+        1.1809198775386087
+      ]
+    },
+    "dry_conditional_time_refinement": {
+      "pass": true,
+      "value": [
+        0.0022368826203091885,
+        4.5137227289160364e-12
+      ]
+    },
+    "dry_conditional_work_rate": {
+      "pass": true,
+      "value": [
+        3.8793828746608305e-08,
+        4.814922759521778e-05
+      ]
+    },
+    "ice_stable_W125_eos": {
+      "pass": true,
+      "value": [
+        1.4210854715202004e-12,
+        1.196959198423997e-16
+      ]
+    },
+    "ice_stable_conservation": {
+      "pass": true,
+      "value": [
+        2.3195752874016762e-08,
+        0.0,
+        1.0000000000000004
+      ]
+    },
+    "ice_stable_initial_match": {
+      "pass": true,
+      "value": [
+        1.3661622112701552,
+        1.3661622112701552
+      ]
+    },
+    "ice_stable_returns_reversible": {
+      "pass": true,
+      "value": [
+        -7.999999906198125,
+        0.0,
+        0.00023956657776223473
+      ]
+    },
+    "ice_stable_time_refinement": {
+      "pass": true,
+      "value": [
+        0.0003382365416655375,
+        2.0223246899320202e-07
+      ]
+    },
+    "ice_stable_work_rate": {
+      "pass": true,
+      "value": [
+        1.412409428492526e-05,
+        0.000181395193209255
+      ]
+    },
+    "liquid_freeze_path": {
+      "pass": true,
+      "value": [
+        0.007669835662761187,
+        0.008220845421319966,
+        6
+      ]
+    },
+    "moist_conditional_W125_eos": {
+      "pass": true,
+      "value": [
+        1.3642420526593924e-12,
+        1.2260158166466084e-15
+      ]
+    },
+    "moist_conditional_conservation": {
+      "pass": true,
+      "value": [
+        1.3457611203193665e-07,
+        1.734723475976807e-18,
+        1.0000000000000004
+      ]
+    },
+    "moist_conditional_initial_match": {
+      "pass": true,
+      "value": [
+        1.180919877538609,
+        1.1809198775386087
+      ]
+    },
+    "moist_conditional_time_refinement": {
+      "pass": true,
+      "value": [
+        4.720632205135189e-07,
+        4.9263537135857405e-05
+      ]
+    },
+    "moist_conditional_work_rate": {
+      "pass": true,
+      "value": [
+        0.00047169735434643423,
+        0.017852717276582553
+      ]
+    },
+    "moist_stable_W125_eos": {
+      "pass": true,
+      "value": [
+        1.3642420526593924e-12,
+        1.3020861515736226e-15
+      ]
+    },
+    "moist_stable_conservation": {
+      "pass": true,
+      "value": [
+        5.566107574850321e-09,
+        0.0,
+        1.0000000000000004
+      ]
+    },
+    "moist_stable_initial_match": {
+      "pass": true,
+      "value": [
+        1.180919877538609,
+        1.1809198775386087
+      ]
+    },
+    "moist_stable_returns_reversible": {
+      "pass": true,
+      "value": [
+        -8.000034610613728,
+        0.0,
+        0.0016692986938537779
+      ]
+    },
+    "moist_stable_time_refinement": {
+      "pass": true,
+      "value": [
+        0.0003652028791520934,
+        3.359628832200201e-05
+      ]
+    },
+    "moist_stable_work_rate": {
+      "pass": true,
+      "value": [
+        5.219341125740906e-05,
+        0.00031162465431577857
+      ]
+    },
+    "prescribed_expansion_work_sign": {
+      "pass": true,
+      "value": [
+        -44982.193818148466,
+        0.5040563545781629
+      ]
+    },
+    "prescribed_path_reversibility": {
+      "pass": true,
+      "value": [
+        -1.4779288903810084e-11,
+        -1.499574864283204e-08
+      ]
+    },
+    "prescribed_refinement": {
+      "pass": true,
+      "value": [
+        271.1986848214443,
+        271.1986832704931
+      ]
+    }
+  },
+  "passed": 28,
+  "source_W125_sha256": "8e62de0aa2b73a42ce6116b4021a6276d748296cea91ee69a76e65bf303cbd9b",
+  "total": 28
+}
