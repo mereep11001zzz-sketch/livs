@@ -1,0 +1,4420 @@
+{
+  "version": "WORLD103-Europe-r01",
+  "source_commit": "a66101ec4055a737f440addcd0ae17aaad8fd29a",
+  "ledger_git_blob": "16460b750709e3ff9d8f12e8819c4d607f425fcb",
+  "known_definition": "verified against fixed prior design candidate originals, not factual runtime world state",
+  "proposal_definition": "new unadopted candidate only",
+  "country_profiles": [
+    {
+      "country_id": "N10",
+      "source_commit": "a66101ec4055a737f440addcd0ae17aaad8fd29a",
+      "status": "draft_not_adopted",
+      "formal_adoption": false,
+      "runtime_ids": null,
+      "identity": {
+        "known": {
+          "display_ja": "エルヴァン",
+          "display_en": "Ervan",
+          "prototype_status": "W69_prototype_name",
+          "formal_ja": null,
+          "formal_en": null,
+          "formal_adoption": false
+        },
+        "proposal": {
+          "working_name": "エルヴァン（Ervan）",
+          "formal_name_candidate": "エルヴァン連邦共和国 / Federal Republic of Ervan（国号草案）",
+          "flag_concept": "深い葡萄色の地に白と淡金の小さい接続弧を二つずつ。地域自治・河川の交わり・職人の伝統を象徴。実在国旗と一致しない独自構成。"
+        },
+        "unknown": [
+          "official name",
+          "flag shape, proportions, adoption",
+          "citizenship rules"
+        ],
+        "sources": [
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-nations-r01/nation-prototypes.tsv",
+            "blob_sha": "cd4b7cd30ad41bab2950ac6bc1bf463e3f28f0a4",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "id=N10"
+          }
+        ],
+        "status": "draft_not_adopted"
+      },
+      "geography": {
+        "known": {
+          "atlas_grid_index": 10,
+          "land_cells": 3612,
+          "land_km2": 15760.323,
+          "mainland_overlap_counts_C1_C6": [
+            0,
+            3612,
+            0,
+            0,
+            0,
+            0
+          ],
+          "continental_survey": {
+            "region": "C2",
+            "basis": "W69_prototype"
+          },
+          "geographic_forum": "RF02",
+          "forum_basis": "largest established mainland-grid overlap (geographical invitation only)",
+          "formal_border": false,
+          "full_natural_replay": false,
+          "local_patch": null
+        },
+        "proposal": {
+          "motif_from_W69": "西・中央ヨーロッパの河川平野",
+          "geography_only_reference": true
+        },
+        "unknown": [
+          "district boundaries, local elevation, water availability",
+          "history of natural changes, formal international borders",
+          "detailed geo QA in separate WORLD103 geography track"
+        ],
+        "sources": [
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-borders-r01/atlas-review.json",
+            "blob_sha": "df24dd2259ce5fafea38cd0cf113e2a28cf21372",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "territories[id=N10]"
+          },
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-nations-r01/nation-prototypes.tsv",
+            "blob_sha": "cd4b7cd30ad41bab2950ac6bc1bf463e3f28f0a4",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "id=N10"
+          },
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-land-use-r01/country-land-use-candidates.json",
+            "blob_sha": "2525ce91bae6e39c163c432f6aee40e39e897576",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "country_id=N10"
+          },
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-food-r01/country-food-candidates.json",
+            "blob_sha": "469ccb353a048d87e2f07562b65f11bb4dccaa29",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "country_id=N10"
+          }
+        ],
+        "status": "draft_not_adopted"
+      },
+      "history": {
+        "known": {
+          "prototype_context": {
+            "history_context_ids": [
+              "CV06"
+            ],
+            "relation": "direct",
+            "language_id": "L10",
+            "language_family_id": "F08",
+            "standard_candidate": "エルヴァ語",
+            "contact_language_ids": [
+              "L11",
+              "L12",
+              "L13",
+              "L17"
+            ],
+            "political_direction": "自治都市と地域議会を統合した連邦",
+            "economic_direction": "機械・研究・金融・鉄道・食品",
+            "cultural_direction": "多地方の市・芸術・工房・公共文化"
+          },
+          "nearest_context_survey": "CV06",
+          "event_candidates": [
+            {
+              "event_id": "CV06-E1",
+              "region_id": "CV06",
+              "time_relative_world_year": -7200,
+              "category": "生活圏",
+              "description": "河川・山地・近海を使う生活",
+              "parents": [],
+              "status": "draft",
+              "evidence": "fictional historical hypothesis; geographic reference only",
+              "physical_and_social_prerequisites_verified": false
+            },
+            {
+              "event_id": "CV06-E2",
+              "region_id": "CV06",
+              "time_relative_world_year": -4800,
+              "category": "都市・地域制度",
+              "description": "小規模都市と自治的な市場",
+              "parents": [
+                "CV06-E1"
+              ],
+              "status": "draft",
+              "evidence": "fictional historical hypothesis; geographic reference only",
+              "physical_and_social_prerequisites_verified": false
+            },
+            {
+              "event_id": "CV06-E3",
+              "region_id": "CV06",
+              "time_relative_world_year": -3350,
+              "category": "広域連携",
+              "description": "内海交易・都市連合と独立制度",
+              "parents": [
+                "CV06-E2"
+              ],
+              "status": "draft",
+              "evidence": "fictional historical hypothesis; geographic reference only",
+              "physical_and_social_prerequisites_verified": false
+            },
+            {
+              "event_id": "CV06-E4",
+              "region_id": "CV06",
+              "time_relative_world_year": -440,
+              "category": "工業・技術",
+              "description": "港湾工業と製造技術の普及",
+              "parents": [
+                "CV06-E3"
+              ],
+              "status": "draft",
+              "evidence": "fictional historical hypothesis; geographic reference only",
+              "physical_and_social_prerequisites_verified": false
+            }
+          ]
+        },
+        "proposal": "CV06の河川・山地・近海の生活と自治的市場という旧候補から、異なる自治都市と工芸・市場が取引寸法と教育を共同化し、地域代表の協議で連邦制度を形成する仮説。技術や産業の交流を他国にも開く。一都市のみで連邦の全部を代表させず、自治地域の数と統合時期は未決。",
+        "unknown": [
+          "local event chronology and dates",
+          "calculated causal and material conditions",
+          "national calendar adoption, founding date, migration and border history"
+        ],
+        "sources": [
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-history-r01/history-review.json",
+            "blob_sha": "c484f611fcb07ae8a4f396f492245e113395023e",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "regions[region_id in CV06]"
+          },
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-calendar-r01/calendar-review.json",
+            "blob_sha": "166a70090a88a9c493c1c8d6bf0c4a3a61137350",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "CAL-COMMON-R01"
+          },
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-nations-r01/nation-prototypes.tsv",
+            "blob_sha": "cd4b7cd30ad41bab2950ac6bc1bf463e3f28f0a4",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "id=N10"
+          }
+        ],
+        "status": "draft_not_adopted"
+      },
+      "culture": {
+        "known": {
+          "leisure_demand_14d": 25131,
+          "language_id": "L10",
+          "language_family_id": "F08",
+          "contact_language_ids": [
+            "L11",
+            "L12",
+            "L13",
+            "L17"
+          ]
+        },
+        "proposal": [
+          "エルヴァ語 L10/F08。屈折・複合語・語順と地方表記の差の候補。移住者・近隣国家言語 L11/L12/L13/L17 の接触と本人の言語習得を分離。",
+          "地域の工房と研究成果を比較・公開する「継手の市」（仮名）。学校・近隣の共同作業、図書館、現代芸術展示。宗教・非宗教の地域生活と参加は別の設計。",
+          "石・木・煉瓦の建物、現代の公共建築・工業建物、河川沿いの住居や小さな広場を併存。食料は穀物・乳加工品・野菜等の参照から、作物・輸入成立を確認。"
+        ],
+        "unknown": [
+          "religions, rites, official/local languages, group distribution, clothing, food and heritage adoption",
+          "all specific arts, copyrighted music/works are not reproduced"
+        ],
+        "sources": [
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-nations-r01/nation-prototypes.tsv",
+            "blob_sha": "cd4b7cd30ad41bab2950ac6bc1bf463e3f28f0a4",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "id=N10"
+          },
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-nations-r01/language-families.tsv",
+            "blob_sha": "07a22fbbef9beb7b74db7aefa6bbd020b4b7030b",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "id=F08"
+          },
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-culture-r01/country-culture-surveys.json",
+            "blob_sha": "bd0a905e59bcefcb95168c280ca5ce7ae5f7dd1f",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "id=N10"
+          }
+        ],
+        "status": "draft_not_adopted"
+      },
+      "institutions": {
+        "known": {
+          "constitutional_form_candidate": "PR",
+          "territorial_form_candidate": "F",
+          "primary_economic_hub_candidate": "N10-U01",
+          "primary_city_display_ja": "ベルクレア",
+          "government_seat_candidate": "N10-U01",
+          "government_seat_display_ja": "ベルクレア",
+          "capital_adopted": false,
+          "service_policy_candidate": {
+            "health": "M",
+            "education": "V",
+            "pension": "I",
+            "unemployment": "M"
+          },
+          "fiscal_candidate": {
+            "tax": "L",
+            "local": "B"
+          },
+          "justice_candidate": {
+            "public_safety": "F",
+            "court": "M"
+          },
+          "land_rights_candidate": "M",
+          "currency_candidate": {
+            "id": "CU01",
+            "code": "ELC",
+            "name": "エルセラ",
+            "shared": true
+          },
+          "international_interest_candidate": {
+            "IO01": "participation_candidate",
+            "IO02": "participation_candidate",
+            "IO03": "participation_candidate",
+            "IO04": "observer_candidate",
+            "IO05": "participation_candidate",
+            "IO06": "observer_candidate",
+            "IO07": "observer_candidate"
+          },
+          "regional_interest_candidate": "participation_candidate",
+          "ratified_organization_ids": [],
+          "actual_institution_ids": null
+        },
+        "proposal": "PR/F。議会信任の内閣、構成地域の固有権限をもつ連邦候補。国政・地方担当者と地域代表の権限を区分し、共同の規格・通貨・公共交通・学校・税と地方交付の合意を世界内の手続に結び付ける。",
+        "unknown": [
+          "formal laws, tax thresholds, actual budgets, elections, institutions and eligibility",
+          "legal enforcement evidence and permissions, staff and entities"
+        ],
+        "sources": [
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-governance-r01/country-governance-candidates.json",
+            "blob_sha": "37055b89116145879958454ed22c7cbdacd51d4c",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "country_id=N10"
+          },
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-public-services-r01/country-service-candidates.json",
+            "blob_sha": "1128926a311d444c4294eea433075f0b74c87506",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "country_id=N10"
+          },
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-fiscal-r01/country-fiscal-candidates.json",
+            "blob_sha": "1223909b8d6364167dfc6f8f9e4b98fc6c878abe",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "country_id=N10"
+          },
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-justice-r01/country-justice-candidates.json",
+            "blob_sha": "f00ce91967ee754b871d577ea25e131860538ffa",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "country_id=N10"
+          },
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-land-rights-r01/country-land-rights-candidates.json",
+            "blob_sha": "5e3da19bb46fb1e25709d6069b8b76c4dd74800b",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "country_id=N10"
+          },
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-international-r01/country-international-candidates.json",
+            "blob_sha": "a2df6ad7332f5b4527e49bcae1af0a89ca44da6a",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "country_id=N10"
+          },
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-currencies-r01/country-currencies.tsv",
+            "blob_sha": "9cac3f6f420b5c280e8ee62d417fd7396a5a0ea1",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "country_id=N10"
+          }
+        ],
+        "status": "draft_not_adopted"
+      },
+      "economy_brands": {
+        "known": {
+          "economy": {
+            "wage_80h_index": 1.267485,
+            "common_basket_price_index": 1.189461,
+            "priority_tech_ids": [
+              "T01",
+              "T08",
+              "T11",
+              "T12",
+              "T13",
+              "T14",
+              "T15",
+              "T16",
+              "T18",
+              "T19",
+              "T21"
+            ],
+            "industry_direction": "機械・研究・金融・鉄道・食品",
+            "sector_survey_ids": [
+              "B02",
+              "B03",
+              "B05",
+              "R01"
+            ],
+            "organization_ids": [
+              "D-N10",
+              "G04",
+              "G13"
+            ],
+            "brand_ids": [
+              "BR-D-N10",
+              "BR-G04",
+              "BR-G13"
+            ],
+            "jobs": {
+              "available_people_candidate": 81870,
+              "planned_slots_candidate": 68530,
+              "group_match_ceiling": 66208
+            },
+            "landuse_candidate_km2": {
+              "urban_footprint": 11.314097,
+              "rural_footprint": 16.999507,
+              "nonforest_crop": 0,
+              "nonforest_pasture": 0,
+              "forest_history_conditional": 64.577182,
+              "restoration_candidate": 3.796091,
+              "protection_reservation": 16.144296,
+              "unassigned": 15647.491973
+            },
+            "food_candidate": {
+              "allocated_area_km2": 0,
+              "actual_crop_yield": null,
+              "actual_import_supply": null
+            },
+            "demand_14d": {
+              "grocery": 5857500,
+              "diner": 958260,
+              "transit": 1146828,
+              "clinic": 16228,
+              "repair": 6491,
+              "clothes": 14188,
+              "leisure": 25131
+            },
+            "actual_market_exchange_rate": null,
+            "actual_company_ids": null
+          },
+          "organization_candidates": [
+            {
+              "id": "G04",
+              "country_id": "N10",
+              "org_ja": "カヴレン・モビリティ",
+              "org_en": "Kavren Mobility",
+              "brand_id": "BR-G04",
+              "brand_ja": "カヴレン",
+              "brand_en": "KAVREN",
+              "scope": "international candidate",
+              "chain_id": "B02",
+              "tech_ids": [
+                "T07",
+                "T15"
+              ],
+              "sector": "乗用車・部品",
+              "product_example": "Kavren Vale：コンパクトカー",
+              "required": "素材・車両工場・検査・修理網",
+              "market_investigation_country_ids": [
+                "N13",
+                "N28",
+                "N08"
+              ],
+              "origin_period": "H5〜H6の業種別成立史候補; 設立年・法人化・成長史は未確定",
+              "registered": false,
+              "actual_facility_verified": false,
+              "market_available": false,
+              "brand_design_approved": false,
+              "city_id": "N10-U01",
+              "city_name_ja": "ベルクレア",
+              "reference_only": [
+                "Volkswagen（コンパクトカーの系列）",
+                "https://www.volkswagen-newsroom.com/en/polo-7427",
+                "日常用小型車の製品分類・歴史的変化を比較。Polo形状・設計値・固有外装はコピーしない。"
+              ]
+            },
+            {
+              "id": "G13",
+              "country_id": "N10",
+              "org_ja": "オルヴェン・ホームワークス",
+              "org_en": "Orven Homeworks",
+              "brand_id": "BR-G13",
+              "brand_ja": "オルヴェン",
+              "brand_en": "ORVEN",
+              "scope": "international candidate",
+              "chain_id": "B05",
+              "tech_ids": [
+                "T05",
+                "T06",
+                "T15"
+              ],
+              "sector": "家具・住宅設備",
+              "product_example": "Orven Frame：組立家具",
+              "required": "木材/金属・接合・工場・配送",
+              "market_investigation_country_ids": [
+                "N11",
+                "N13",
+                "N28"
+              ],
+              "origin_period": "H5〜H6の業種別成立史候補; 設立年・法人化・成長史は未確定",
+              "registered": false,
+              "actual_facility_verified": false,
+              "market_available": false,
+              "brand_design_approved": false,
+              "city_id": "N10-U01",
+              "city_name_ja": "ベルクレア",
+              "reference_only": [
+                "IKEA（北欧の機能比較資料）",
+                "https://www.ikea.com/global/en/our-business/sustainability/circular-design/",
+                "組立・部品の適合・交換・修理・再使用を機能参考にする。"
+              ]
+            },
+            {
+              "id": "D-N10",
+              "country_id": "N10",
+              "city_id": "N10-U01",
+              "city_name_ja": "ベルクレア",
+              "org_ja": "ベルクレア機工",
+              "org_en": "Belclair Works",
+              "brand_id": "BR-D-N10",
+              "brand_ja": "ベルクレア機工",
+              "brand_en": "Belclair Works",
+              "scope": "domestic or regional enterprise seed candidate",
+              "chain_id": "B02",
+              "sector": "加工・修理・機械製造",
+              "product_example": "工具・交換部品",
+              "required": "原料・設備・人材・電力・物流",
+              "industry_basis": "機械・研究・金融・鉄道・食品",
+              "origin_period": "地域の産業・家族事業・組織の沿革候補; 法人格や設立年は未決",
+              "registered": false,
+              "actual_facility_verified": false,
+              "market_available": false,
+              "brand_design_approved": false,
+              "reference_only": [
+                "Bosch Professional（工具部品・補修）",
+                "https://www.bosch-professional.com/gb/en/service/after-sales-service/online-spare-parts-service/",
+                "工具、交換部品、製品適合・寿命の機能を参照。原製品外観や分解図の複製なし。"
+              ]
+            }
+          ]
+        },
+        "proposal": {
+          "focus": [
+            "D-N10：工具/交換部品・加工修理の候補。G04：コンパクトカーKavren Vale。G13：組立家具 Orven Frame。いずれも個別の設計図、材料・加工能力・工具・組立・部品寿命・販売・修理・廃材の収支が前提。",
+            "B02/B03/B05/R01。機械製造、食品加工、住宅設備と研究・修理、職業教育の連動。W87調査割当0km²は農業不可能を意味しない。"
+          ],
+          "new_brand_direction_candidates": [
+            {
+              "org_id": "G04",
+              "identity": "小型車の実用性と長寿命",
+              "visual_direction": "銀灰・深緑、車体上の独立した細い線の記号",
+              "target_case": "都市の家族・単身者・小規模事業",
+              "offer_design": "コンパクトカー、点検・交換部材、実際の重量配分・性能は別検証。",
+              "actual_logo": null,
+              "actual_price": null,
+              "formal_adoption": false
+            },
+            {
+              "org_id": "G13",
+              "identity": "組立と修理のしやすさ",
+              "visual_direction": "木色・青灰、組み合う二面の独自マーク",
+              "target_case": "一般家庭・工房・賃貸家具利用者",
+              "offer_design": "交換可能な棚・椅子・収納、材質と耐荷重の実測を基礎に。",
+              "actual_logo": null,
+              "actual_price": null,
+              "formal_adoption": false
+            },
+            {
+              "org_id": "D-N10",
+              "identity": "日常工具を長く使う",
+              "visual_direction": "鋼色・深い葡萄色、読みやすい部品番号と小さな角形の結合記号",
+              "target_case": "個人工房・地域修理者・学校",
+              "offer_design": "工具、交換部材、適合確認・貸与と修理履歴。",
+              "actual_logo": null,
+              "actual_price": null,
+              "formal_adoption": false
+            }
+          ]
+        },
+        "unknown": [
+          "actual firm/product model/design/logo, registered company, facilities, prices, trades, inventories, tariffs, production/yield",
+          "new local stores after detailed people/land/capacity generation"
+        ],
+        "sources": [
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-economy-r01/country-economic-candidates.json",
+            "blob_sha": "155a16c01290c8899660e85cc09ac1caefac9706",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "country_id=N10"
+          },
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-brands-r01/organization-candidates.json",
+            "blob_sha": "dc80c4897d5fdf9adfbd2595bd0b34861708b6d5",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "country_id=N10"
+          },
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-industry-r01/country-industry-review-candidates.json",
+            "blob_sha": "d1377a130b1ec51583ac6cc974736e562fd3b2ab",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "country_id=N10"
+          },
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-employment-r01/country-employment-envelopes.json",
+            "blob_sha": "c5051524569dc08d0d5d631a46b2f2b4d2419ac7",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "country_id=N10"
+          },
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-technology-r01/country-industry-candidates.json",
+            "blob_sha": "3badc941ff3fc4e357e0f9f712f558bc53f863f0",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "id=N10"
+          },
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-food-r01/country-food-candidates.json",
+            "blob_sha": "469ccb353a048d87e2f07562b65f11bb4dccaa29",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "country_id=N10"
+          },
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-land-use-r01/country-land-use-candidates.json",
+            "blob_sha": "2525ce91bae6e39c163c432f6aee40e39e897576",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "country_id=N10"
+          }
+        ],
+        "status": "draft_not_adopted"
+      },
+      "settlements": {
+        "known": {
+          "people": {
+            "population_candidate": 162280,
+            "urban_candidate": 94284,
+            "rural_candidate": 67996,
+            "age_cohorts_candidate": {
+              "0_17": 34079,
+              "18_29": 27588,
+              "30_64": 73026,
+              "65_plus": 27587
+            },
+            "household_count_candidate": 75327,
+            "non_private_group_setting_people_candidate": 1283,
+            "zone_ids": [
+              "U-N10-U01",
+              "R-N10"
+            ],
+            "urban_hub_ids": [
+              "N10-U01"
+            ],
+            "actual_person_ids": null,
+            "actual_household_ids": null,
+            "actual_employed_people": null
+          },
+          "urban_centers": [
+            {
+              "country_id": "N10",
+              "hub_id": "N10-U01",
+              "name_ja": "ベルクレア",
+              "name_en": "Belclair",
+              "cell_id": "412560",
+              "longitude": "7.26",
+              "latitude": "54.752493",
+              "center_population": "61285",
+              "other_urban_in_catchment": "32999",
+              "catchment_urban_total": "94284",
+              "river_or_lake_context": "True",
+              "coastal_context": "False",
+              "rainfed_context": "False",
+              "primary": "True",
+              "capital_adopted": "False",
+              "water_supply_verified": "False",
+              "road_or_port_verified": "False"
+            }
+          ]
+        },
+        "proposal": [
+          {
+            "raw_id": "N10-U01",
+            "display_ja": "ベルクレア",
+            "label_status": "retained_W73",
+            "role_proposal": "河川・湖の文脈を持つ唯一の都市拠点／行政と経済の中心",
+            "design_proposal": "河川広場、国・地域議会の公共建築、職業教育・研究、工房、小規模な機械産業と住居・買物を近接させる。海岸都市・港湾と決めない。",
+            "raw_W73": {
+              "country_id": "N10",
+              "hub_id": "N10-U01",
+              "name_ja": "ベルクレア",
+              "name_en": "Belclair",
+              "cell_id": "412560",
+              "longitude": "7.26",
+              "latitude": "54.752493",
+              "center_population": "61285",
+              "other_urban_in_catchment": "32999",
+              "catchment_urban_total": "94284",
+              "river_or_lake_context": "True",
+              "coastal_context": "False",
+              "rainfed_context": "False",
+              "primary": "True",
+              "capital_adopted": "False",
+              "water_supply_verified": "False",
+              "road_or_port_verified": "False"
+            },
+            "formal_name": null,
+            "actual_facility_ids": null
+          },
+          {
+            "raw_id": "R-N10",
+            "display_ja": "河川平野・地域自治生活域（集落名・境界未定）",
+            "label_status": "new_W103_proposal",
+            "role_proposal": "非都市集約",
+            "design_proposal": "農産物の加工・地域工房、交通拠点、学習、診療の生活域。小都市・集落の数は未生成。",
+            "raw_W73": null,
+            "formal_name": null,
+            "actual_facility_ids": null
+          }
+        ],
+        "unknown": [
+          "formal administrative region names and bounds",
+          "actual housing, building placement and actual population",
+          "actual household, settlement, rural individual identities and facilities"
+        ],
+        "sources": [
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-cities-r01/countries.tsv",
+            "blob_sha": "b09ea672dcc83f7cf078210c465e89ef348eb23f",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "id=N10"
+          },
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-cities-r01/urban-centers.tsv",
+            "blob_sha": "a0a08faba08d68f23f350e474c7bded4ab30f9a2",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "country_id=N10"
+          },
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-employment-r01/zone-employment-envelopes.json",
+            "blob_sha": "66b201d952125a657c51173394ddfdd8d369b8c5",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "country_id=N10"
+          },
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-demography-r01/household-zone-candidates.json",
+            "blob_sha": "8a9ac824427e3177c987a0f3c309f7d1284061fd",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "country_id=N10"
+          },
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-population-r01/country-populations.tsv",
+            "blob_sha": "64cd9cea88739176e26c9b4b47a687241296d266",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "id=N10"
+          },
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-demography-r01/present-age-country-candidates.json",
+            "blob_sha": "1805293f73514462861f1ad0b7c6f2f3ec5d3ed3",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "country_id=N10"
+          }
+        ],
+        "status": "draft_not_adopted"
+      },
+      "networks_services": {
+        "known": {
+          "service_envelopes": {
+            "housing": {
+              "stock_units_candidate": 79094,
+              "usable_units_candidate": 71553,
+              "matched_ceiling": 66873,
+              "unmatched_households_at_ceiling": 8454
+            },
+            "utility": {
+              "water_L_14d": 234552640,
+              "electricity_Wh_14d": 6523804000,
+              "possible_simultaneous_connections": 41884
+            },
+            "education": {
+              "course_seats_candidate": 35402,
+              "course_service_ceiling": 16478
+            },
+            "health": {
+              "W79_clinic_combined": 16228,
+              "W95_clinic_components": 16228,
+              "clinic_rounding_delta_W79_minus_W95": 0,
+              "request_envelope": {
+                "primary": 12982,
+                "specialist": 3246,
+                "emergency": 325,
+                "inpatient": 1623,
+                "pharmacy": 9737,
+                "care": 49658
+              },
+              "service_ceiling": {
+                "primary": 7149,
+                "specialist": 1788,
+                "emergency": 178,
+                "inpatient": 893,
+                "pharmacy": 5362,
+                "care": 27346
+              },
+              "units": {
+                "primary": "clinic requests",
+                "specialist": "clinic requests",
+                "emergency": "calls",
+                "inpatient": "bed_day_equivalent",
+                "pharmacy": "fulfillment",
+                "care": "care_hours_equivalent"
+              }
+            },
+            "safety": {
+              "local_context_hubs": 0,
+              "medical_request_14d": 325,
+              "medical_service_ceiling_W95": 178,
+              "semantic": "same_W95_emergency_not_additional"
+            },
+            "digital": {
+              "connection_envelope": 41884,
+              "semantic": "same_W86_utility_possible_connections_not_additional"
+            },
+            "culture": {
+              "leisure_demand": 25131,
+              "semantic": "same_W79_W96_leisure_demand_not_additional"
+            },
+            "actual_facility_ids": null,
+            "actual_capacities": null
+          },
+          "transport": {
+            "modes": {
+              "road": {
+                "endpoint_refs": [
+                  "ROAD-0083",
+                  "ROAD-0084",
+                  "ROAD-0085",
+                  "ROAD-0086"
+                ],
+                "domestic_endpoint_refs": []
+              },
+              "sea": {
+                "endpoint_refs": [],
+                "domestic_endpoint_refs": []
+              },
+              "rail": {
+                "endpoint_refs": [],
+                "domestic_endpoint_refs": []
+              },
+              "air": {
+                "endpoint_refs": [
+                  "AIR-0026",
+                  "AIR-0027",
+                  "AIR-0028",
+                  "AIR-0029"
+                ],
+                "domestic_endpoint_refs": []
+              }
+            },
+            "road_transit_refs": [
+              "ROAD-0442"
+            ],
+            "domestic_road_without_third_country_refs": [],
+            "actual_services": null
+          }
+        },
+        "proposal": [
+          "Use exact W101 envelopes and candidate route IDs. Compare actual facility requirements and capacity, avoid summing duplicated same-semantic service numbers.",
+          "Cross-check W85 verified route-cell design, authorize real roads/ports at gameplay time only."
+        ],
+        "unknown": [
+          "route geometry/port/road/rail/air realization and service schedules",
+          "actually delivered service capacity, verified networks, facility inventory, land rights, staffing"
+        ],
+        "sources": [
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-transport-r01/road-corridors.json",
+            "blob_sha": "580dfac55fb9a58d6d49f68c8c2db534e306b940",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "endpoint hub country=N10; transit refs separate"
+          },
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-transport-r01/sea-corridors.json",
+            "blob_sha": "c4c29d93a319d6155c7d388d6f656c4122f036f9",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "endpoint hub country=N10"
+          },
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-transport-r01/rail-corridor-candidates.json",
+            "blob_sha": "f6eb60be2c95cb69be4bc19b92fe62b6f96cdbc8",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "endpoint hub country=N10"
+          },
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-transport-r01/air-link-candidates.json",
+            "blob_sha": "00c1f370cbbfacc04b7d648424bcaf4c25802174",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "endpoint hub country=N10"
+          },
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-utilities-r01/utility-zone-candidates.json",
+            "blob_sha": "44928470862bc4dce641db1e838d21efad97dd18",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "country_id=N10"
+          },
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-housing-r01/country-housing-comparison.json",
+            "blob_sha": "06a62b5d66c37286ba897c446648d4707e5f9f65",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "country_id=N10"
+          },
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-education-r01/country-education-envelopes.json",
+            "blob_sha": "3d3ffe9b556f19a17e8a366aab2a1ee91297978b",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "country_id=N10"
+          },
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-health-r01/country-health-envelopes.json",
+            "blob_sha": "6176f36fe533727af0ab9545446eb751a6fba533",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "country_id=N10"
+          },
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-safety-network-r01/country-safety-surveys.json",
+            "blob_sha": "97d0f796a367557238f1cfc55377fbd4fec4d65a",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "country_id=N10"
+          },
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-digital-r01/country-digital-surveys.json",
+            "blob_sha": "eede152fc3dcbc162a64b9c400c1f4f443b04458",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "id=N10"
+          },
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-commerce-r01/commerce-input.json",
+            "blob_sha": "87820188b8b68902214c1b7842210370cd537d7c",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "countries[id=N10]"
+          },
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-business-generation-r01/national-demand-envelopes.tsv",
+            "blob_sha": "66bdd6257c70684231072136d9c20725d76ba49e",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "country_id=N10"
+          }
+        ],
+        "status": "draft_not_adopted"
+      },
+      "daily_life": {
+        "known": {
+          "demography": {
+            "population_candidate": 162280,
+            "urban_candidate": 94284,
+            "rural_candidate": 67996,
+            "age_cohorts_candidate": {
+              "0_17": 34079,
+              "18_29": 27588,
+              "30_64": 73026,
+              "65_plus": 27587
+            },
+            "household_count_candidate": 75327,
+            "non_private_group_setting_people_candidate": 1283,
+            "zone_ids": [
+              "U-N10-U01",
+              "R-N10"
+            ],
+            "urban_hub_ids": [
+              "N10-U01"
+            ],
+            "actual_person_ids": null,
+            "actual_household_ids": null,
+            "actual_employed_people": null
+          },
+          "economy_demand_14d": {
+            "grocery": 5857500,
+            "diner": 958260,
+            "transit": 1146828,
+            "clinic": 16228,
+            "repair": 6491,
+            "clothes": 14188,
+            "leisure": 25131
+          }
+        },
+        "proposal": [
+          "町の職業訓練生：午前の実習と授業、修理記録・工具の貸与、午後の通勤と生活費。本人ができる作業と監督が必要な作業を分ける。",
+          "家具工房の技能者：材料到着、組立、保守部品、顧客の依頼・納品・店舗在庫。",
+          "河川近くの自治機関で働く担当者：地域予算、相談・申請の担当範囲、公共交通、友人との余暇・家族時間。"
+        ],
+        "unknown": [
+          "personal names, character parameters, relationships, actual income, residence, individual IDs, acceptance evidence"
+        ],
+        "sources": [
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-demography-r01/present-age-country-candidates.json",
+            "blob_sha": "1805293f73514462861f1ad0b7c6f2f3ec5d3ed3",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "country_id=N10"
+          },
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-demography-r01/household-zone-candidates.json",
+            "blob_sha": "8a9ac824427e3177c987a0f3c309f7d1284061fd",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "country_id=N10"
+          },
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-housing-r01/country-housing-comparison.json",
+            "blob_sha": "06a62b5d66c37286ba897c446648d4707e5f9f65",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "country_id=N10"
+          },
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-employment-r01/country-employment-envelopes.json",
+            "blob_sha": "c5051524569dc08d0d5d631a46b2f2b4d2419ac7",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "country_id=N10"
+          },
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-business-generation-r01/national-demand-envelopes.tsv",
+            "blob_sha": "66bdd6257c70684231072136d9c20725d76ba49e",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "country_id=N10"
+          }
+        ],
+        "status": "draft_not_adopted"
+      },
+      "cross_border": {
+        "known": {
+          "geographic_forum": "RF02",
+          "international_interest_candidate": {
+            "IO01": "participation_candidate",
+            "IO02": "participation_candidate",
+            "IO03": "participation_candidate",
+            "IO04": "observer_candidate",
+            "IO05": "participation_candidate",
+            "IO06": "observer_candidate",
+            "IO07": "observer_candidate"
+          },
+          "ratified_organization_ids": []
+        },
+        "proposal": "ELC共通通貨グループCU01の候補であり、現実EURの使用や成立済み加盟を意味しない。国境を越える通勤・部品調達はW85陸路の候補から許可・容量・決済条件を照合。国内鉄道参照0件を鉄道なしとは扱わない。",
+        "unknown": [
+          "actual treaty ratification, migration, tariff, trade, transit, exchange rates"
+        ],
+        "sources": [
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-international-r01/country-international-candidates.json",
+            "blob_sha": "a2df6ad7332f5b4527e49bcae1af0a89ca44da6a",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "country_id=N10"
+          },
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-international-r01/organization-candidates.json",
+            "blob_sha": "75d45913d700df9c7bc7c42cb50c8d9d4ee11a37",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "candidate organization IDs from W84, no ratification"
+          },
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-currencies-r01/country-currencies.tsv",
+            "blob_sha": "9cac3f6f420b5c280e8ee62d417fd7396a5a0ea1",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "country_id=N10"
+          },
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-transport-r01/sea-corridors.json",
+            "blob_sha": "c4c29d93a319d6155c7d388d6f656c4122f036f9",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "endpoint hub country=N10"
+          },
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-transport-r01/road-corridors.json",
+            "blob_sha": "580dfac55fb9a58d6d49f68c8c2db534e306b940",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "endpoint hub country=N10; transit refs separate"
+          }
+        ],
+        "status": "draft_not_adopted"
+      },
+      "evaluation": {
+        "test_name": "職業訓練から部品修理・家具納品まで",
+        "expected_design_gate": "同一リヴの訓練・技能・労働時間・報酬・部材消費・品質・修理販売を一つの時刻・物体ID・会計記録に結び付ける。技能不足・部品の不適合・不足時は失敗/代替/延期、権限と指導記録を保存再開しても一貫。",
+        "status": "not_implemented_not_tested"
+      },
+      "real_world_reference": {
+        "prior_motif": "西・中央ヨーロッパの河川平野",
+        "new_research_only": true,
+        "geography_and_city": [
+          {
+            "place": "ドイツ・ベルリン",
+            "reference_characteristics": "河畔の行政公共建築、旧建物と現代建物・乗換の関係",
+            "LIVS_use_proposal": "ベルクレアの議会・公共広場・住居や駅の配置候補へ。実在議事堂と地図は模写しない。",
+            "source_url": "https://www.visitberlin.de/en/government-district"
+          },
+          {
+            "place": "スイス・バーゼル",
+            "reference_characteristics": "ライン川沿いの生活・建築・越境の公共交通",
+            "LIVS_use_proposal": "河畔の日常動線、公共交通と地域移動の機能を比較。LIVSの海路・港湾・トラムの実在判定は別工程。",
+            "source_url": "https://www.basel.com/en/visit-basel/experience-basel/rhine"
+          },
+          {
+            "place": "スイス・バーゼル",
+            "reference_characteristics": "越境トラム・バスと鉄道の接続",
+            "LIVS_use_proposal": "国境移動と運行/権限を分離する手法の比較。",
+            "source_url": "https://www.basel.com/en/visit-basel/plan-your-trip/public-transport"
+          }
+        ],
+        "institutions_and_education": [
+          {
+            "model": "ドイツ連邦参議院・地域の代表",
+            "source_url": "https://bundesrat.de/EN/organisation-en/laender-en/wahltermine-en/wahltermine-en-node.html",
+            "LIVS_use_proposal": "連邦・地域代表・議決の役割を比較。LIVS独自のPR/F制度に合わせる。"
+          },
+          {
+            "model": "Goethe-Institut・職業訓練",
+            "source_url": "https://www.goethe.de/de/m/spr/ueb/daa/brf/dik/ww0/ww5.html",
+            "LIVS_use_proposal": "企業と学校の実習・学習・報酬を生活経験へ組み込む参考。"
+          }
+        ],
+        "enterprise_references": [
+          {
+            "org_id": "G04",
+            "reference": "Volkswagen（コンパクトカーの系列）",
+            "source_url": "https://www.volkswagen-newsroom.com/en/polo-7427",
+            "LIVS_use_proposal": "日常用小型車の製品分類・歴史的変化を比較。Polo形状・設計値・固有外装はコピーしない。"
+          },
+          {
+            "org_id": "G13",
+            "reference": "IKEA（北欧の機能比較資料）",
+            "source_url": "https://www.ikea.com/global/en/our-business/sustainability/circular-design/",
+            "LIVS_use_proposal": "組立・部品の適合・交換・修理・再使用を機能参考にする。"
+          },
+          {
+            "org_id": "D-N10",
+            "reference": "Bosch Professional（工具部品・補修）",
+            "source_url": "https://www.bosch-professional.com/gb/en/service/after-sales-service/online-spare-parts-service/",
+            "LIVS_use_proposal": "工具、交換部品、製品適合・寿命の機能を参照。原製品外観や分解図の複製なし。"
+          }
+        ]
+      }
+    },
+    {
+      "country_id": "N11",
+      "source_commit": "a66101ec4055a737f440addcd0ae17aaad8fd29a",
+      "status": "draft_not_adopted",
+      "formal_adoption": false,
+      "runtime_ids": null,
+      "identity": {
+        "known": {
+          "display_ja": "ブレイノル",
+          "display_en": "Breynor",
+          "prototype_status": "W69_prototype_name",
+          "formal_ja": null,
+          "formal_en": null,
+          "formal_adoption": false
+        },
+        "proposal": {
+          "working_name": "ブレイノル（Breynor）",
+          "formal_name_candidate": "ブレイノル立憲王国 / Constitutional Kingdom of Breynor（国号草案）",
+          "flag_concept": "海の濃紺と青灰の二つの面に白銀の細い分岐の線。歴史の記録、島内地域の航路・語りの交差を表す。現実英国旗を模写しない。"
+        },
+        "unknown": [
+          "official name",
+          "flag shape, proportions, adoption",
+          "citizenship rules"
+        ],
+        "sources": [
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-nations-r01/nation-prototypes.tsv",
+            "blob_sha": "cd4b7cd30ad41bab2950ac6bc1bf463e3f28f0a4",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "id=N11"
+          }
+        ],
+        "status": "draft_not_adopted"
+      },
+      "geography": {
+        "known": {
+          "atlas_grid_index": 11,
+          "land_cells": 756,
+          "land_km2": 3298.672,
+          "mainland_overlap_counts_C1_C6": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "continental_survey": {
+            "region": "C2島嶼",
+            "basis": "W69_prototype"
+          },
+          "geographic_forum": "RF02",
+          "forum_basis": "island proximity to P101; geographic invitation only",
+          "formal_border": false,
+          "full_natural_replay": false,
+          "local_patch": null
+        },
+        "proposal": {
+          "motif_from_W69": "北西ヨーロッパの島国・港湾",
+          "geography_only_reference": true
+        },
+        "unknown": [
+          "district boundaries, local elevation, water availability",
+          "history of natural changes, formal international borders",
+          "detailed geo QA in separate WORLD103 geography track"
+        ],
+        "sources": [
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-borders-r01/atlas-review.json",
+            "blob_sha": "df24dd2259ce5fafea38cd0cf113e2a28cf21372",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "territories[id=N11]"
+          },
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-nations-r01/nation-prototypes.tsv",
+            "blob_sha": "cd4b7cd30ad41bab2950ac6bc1bf463e3f28f0a4",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "id=N11"
+          },
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-land-use-r01/country-land-use-candidates.json",
+            "blob_sha": "2525ce91bae6e39c163c432f6aee40e39e897576",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "country_id=N11"
+          },
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-food-r01/country-food-candidates.json",
+            "blob_sha": "469ccb353a048d87e2f07562b65f11bb4dccaa29",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "country_id=N11"
+          }
+        ],
+        "status": "draft_not_adopted"
+      },
+      "history": {
+        "known": {
+          "prototype_context": {
+            "history_context_ids": [
+              "CV06",
+              "CV12"
+            ],
+            "relation": "context",
+            "language_id": "L17",
+            "language_family_id": "F08",
+            "standard_candidate": "ブレイン語",
+            "contact_language_ids": [
+              "L12",
+              "L13",
+              "L22"
+            ],
+            "political_direction": "島内諸地域を持つ議会制国家",
+            "economic_direction": "海運・金融・研究・メディア",
+            "cultural_direction": "独自の島嶼方言・港湾文学・越境交流"
+          },
+          "nearest_context_survey": "CV06",
+          "event_candidates": [
+            {
+              "event_id": "CV06-E1",
+              "region_id": "CV06",
+              "time_relative_world_year": -7200,
+              "category": "生活圏",
+              "description": "河川・山地・近海を使う生活",
+              "parents": [],
+              "status": "draft",
+              "evidence": "fictional historical hypothesis; geographic reference only",
+              "physical_and_social_prerequisites_verified": false
+            },
+            {
+              "event_id": "CV06-E2",
+              "region_id": "CV06",
+              "time_relative_world_year": -4800,
+              "category": "都市・地域制度",
+              "description": "小規模都市と自治的な市場",
+              "parents": [
+                "CV06-E1"
+              ],
+              "status": "draft",
+              "evidence": "fictional historical hypothesis; geographic reference only",
+              "physical_and_social_prerequisites_verified": false
+            },
+            {
+              "event_id": "CV06-E3",
+              "region_id": "CV06",
+              "time_relative_world_year": -3350,
+              "category": "広域連携",
+              "description": "内海交易・都市連合と独立制度",
+              "parents": [
+                "CV06-E2"
+              ],
+              "status": "draft",
+              "evidence": "fictional historical hypothesis; geographic reference only",
+              "physical_and_social_prerequisites_verified": false
+            },
+            {
+              "event_id": "CV06-E4",
+              "region_id": "CV06",
+              "time_relative_world_year": -440,
+              "category": "工業・技術",
+              "description": "港湾工業と製造技術の普及",
+              "parents": [
+                "CV06-E3"
+              ],
+              "status": "draft",
+              "evidence": "fictional historical hypothesis; geographic reference only",
+              "physical_and_social_prerequisites_verified": false
+            },
+            {
+              "event_id": "CV12-E1",
+              "region_id": "CV12",
+              "time_relative_world_year": -6500,
+              "category": "生活圏",
+              "description": "東部河川・沿岸の共同体",
+              "parents": [],
+              "status": "draft",
+              "evidence": "fictional historical hypothesis; geographic reference only",
+              "physical_and_social_prerequisites_verified": false
+            },
+            {
+              "event_id": "CV12-E2",
+              "region_id": "CV12",
+              "time_relative_world_year": -3900,
+              "category": "都市・地域制度",
+              "description": "沿岸の市と内陸の交換拠点",
+              "parents": [
+                "CV12-E1"
+              ],
+              "status": "draft",
+              "evidence": "fictional historical hypothesis; geographic reference only",
+              "physical_and_social_prerequisites_verified": false
+            },
+            {
+              "event_id": "CV12-E3",
+              "region_id": "CV12",
+              "time_relative_world_year": -2450,
+              "category": "広域連携",
+              "description": "複数港市と地域の協定",
+              "parents": [
+                "CV12-E2"
+              ],
+              "status": "draft",
+              "evidence": "fictional historical hypothesis; geographic reference only",
+              "physical_and_social_prerequisites_verified": false
+            },
+            {
+              "event_id": "CV12-E4",
+              "region_id": "CV12",
+              "time_relative_world_year": -290,
+              "category": "工業・技術",
+              "description": "港湾・商業・工業化",
+              "parents": [
+                "CV12-E3"
+              ],
+              "status": "draft",
+              "evidence": "fictional historical hypothesis; geographic reference only",
+              "physical_and_social_prerequisites_verified": false
+            }
+          ]
+        },
+        "proposal": "CV06とCV12は交流の文脈で祖先を確定しない。沿岸生活圏と複数地域の港市が協定や航路を発展させ、各地域の議会・記録制度・印刷出版と研究施設が育つ仮説。立憲君主制への変化の過程と自治範囲を世界固有の出来事で設計する。移住・身分差・不公正な歴史も単純化せず、成立根拠を別検討。",
+        "unknown": [
+          "local event chronology and dates",
+          "calculated causal and material conditions",
+          "national calendar adoption, founding date, migration and border history"
+        ],
+        "sources": [
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-history-r01/history-review.json",
+            "blob_sha": "c484f611fcb07ae8a4f396f492245e113395023e",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "regions[region_id in CV06,CV12]"
+          },
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-calendar-r01/calendar-review.json",
+            "blob_sha": "166a70090a88a9c493c1c8d6bf0c4a3a61137350",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "CAL-COMMON-R01"
+          },
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-nations-r01/nation-prototypes.tsv",
+            "blob_sha": "cd4b7cd30ad41bab2950ac6bc1bf463e3f28f0a4",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "id=N11"
+          }
+        ],
+        "status": "draft_not_adopted"
+      },
+      "culture": {
+        "known": {
+          "leisure_demand_14d": 15148,
+          "language_id": "L17",
+          "language_family_id": "F08",
+          "contact_language_ids": [
+            "L12",
+            "L13",
+            "L22"
+          ]
+        },
+        "proposal": [
+          "ブレイン語L17/F08は独自島嶼方言史の候補。複数地域の語り・発音、学習言語、L12/L13/L22との交流を設定し、一律の発音にしない。",
+          "「潮文祭」（仮名）：朗読、創作本、地域の記録、独立出版、舞台・展示を地域主体が企画。著作物・演奏はLIVSオリジナル。",
+          "石積・煉瓦の街並み、船の倉庫改装、現代の港湾周辺住宅、図書館やコミュニティの拠点。温かな食事・魚介等は海洋の資源と気象・物流成立後に候補化。"
+        ],
+        "unknown": [
+          "religions, rites, official/local languages, group distribution, clothing, food and heritage adoption",
+          "all specific arts, copyrighted music/works are not reproduced"
+        ],
+        "sources": [
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-nations-r01/nation-prototypes.tsv",
+            "blob_sha": "cd4b7cd30ad41bab2950ac6bc1bf463e3f28f0a4",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "id=N11"
+          },
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-nations-r01/language-families.tsv",
+            "blob_sha": "07a22fbbef9beb7b74db7aefa6bbd020b4b7030b",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "id=F08"
+          },
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-culture-r01/country-culture-surveys.json",
+            "blob_sha": "bd0a905e59bcefcb95168c280ca5ce7ae5f7dd1f",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "id=N11"
+          }
+        ],
+        "status": "draft_not_adopted"
+      },
+      "institutions": {
+        "known": {
+          "constitutional_form_candidate": "CM",
+          "territorial_form_candidate": "D",
+          "primary_economic_hub_candidate": "N11-U01",
+          "primary_city_display_ja": "ヘイズフォード",
+          "government_seat_candidate": "N11-U01",
+          "government_seat_display_ja": "ヘイズフォード",
+          "capital_adopted": false,
+          "service_policy_candidate": {
+            "health": "C",
+            "education": "M",
+            "pension": "C",
+            "unemployment": "M"
+          },
+          "fiscal_candidate": {
+            "tax": "L",
+            "local": "C"
+          },
+          "justice_candidate": {
+            "public_safety": "N",
+            "court": "P"
+          },
+          "land_rights_candidate": "S",
+          "currency_candidate": {
+            "id": "CUR-N11",
+            "code": "BRN",
+            "name": "ブレイノル・ブレイ",
+            "shared": false
+          },
+          "international_interest_candidate": {
+            "IO01": "participation_candidate",
+            "IO02": "participation_candidate",
+            "IO03": "observer_candidate",
+            "IO04": "participation_candidate",
+            "IO05": "participation_candidate",
+            "IO06": "participation_candidate",
+            "IO07": "participation_candidate"
+          },
+          "regional_interest_candidate": "participation_candidate",
+          "ratified_organization_ids": [],
+          "actual_institution_ids": null
+        },
+        "proposal": "CM/D。世襲による象徴職の権限は憲章で限定し、議会信任の首相・内閣と地域自治を別にする。地域への移譲の範囲、共通の裁判と判例・法、徴税と予算は個別法で設計。",
+        "unknown": [
+          "formal laws, tax thresholds, actual budgets, elections, institutions and eligibility",
+          "legal enforcement evidence and permissions, staff and entities"
+        ],
+        "sources": [
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-governance-r01/country-governance-candidates.json",
+            "blob_sha": "37055b89116145879958454ed22c7cbdacd51d4c",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "country_id=N11"
+          },
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-public-services-r01/country-service-candidates.json",
+            "blob_sha": "1128926a311d444c4294eea433075f0b74c87506",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "country_id=N11"
+          },
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-fiscal-r01/country-fiscal-candidates.json",
+            "blob_sha": "1223909b8d6364167dfc6f8f9e4b98fc6c878abe",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "country_id=N11"
+          },
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-justice-r01/country-justice-candidates.json",
+            "blob_sha": "f00ce91967ee754b871d577ea25e131860538ffa",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "country_id=N11"
+          },
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-land-rights-r01/country-land-rights-candidates.json",
+            "blob_sha": "5e3da19bb46fb1e25709d6069b8b76c4dd74800b",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "country_id=N11"
+          },
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-international-r01/country-international-candidates.json",
+            "blob_sha": "a2df6ad7332f5b4527e49bcae1af0a89ca44da6a",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "country_id=N11"
+          },
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-currencies-r01/country-currencies.tsv",
+            "blob_sha": "9cac3f6f420b5c280e8ee62d417fd7396a5a0ea1",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "country_id=N11"
+          }
+        ],
+        "status": "draft_not_adopted"
+      },
+      "economy_brands": {
+        "known": {
+          "economy": {
+            "wage_80h_index": 1.066832,
+            "common_basket_price_index": 1.051778,
+            "priority_tech_ids": [
+              "T01",
+              "T03",
+              "T09",
+              "T11",
+              "T12",
+              "T13",
+              "T16",
+              "T18",
+              "T19",
+              "T21",
+              "T24"
+            ],
+            "industry_direction": "海運・金融・研究・メディア",
+            "sector_survey_ids": [
+              "B08",
+              "R01"
+            ],
+            "organization_ids": [
+              "D-N11"
+            ],
+            "brand_ids": [
+              "BR-D-N11"
+            ],
+            "jobs": {
+              "available_people_candidate": 46618,
+              "planned_slots_candidate": 40280,
+              "group_match_ceiling": 39362
+            },
+            "landuse_candidate_km2": {
+              "urban_footprint": 8.120144,
+              "rural_footprint": 6.187192,
+              "nonforest_crop": 0,
+              "nonforest_pasture": 0,
+              "forest_history_conditional": 0,
+              "restoration_candidate": 0,
+              "protection_reservation": 56.723201,
+              "unassigned": 3227.641749
+            },
+            "food_candidate": {
+              "allocated_area_km2": 0,
+              "actual_crop_yield": null,
+              "actual_import_supply": null
+            },
+            "demand_14d": {
+              "grocery": 3265495,
+              "diner": 615515,
+              "transit": 750835,
+              "clinic": 9241,
+              "repair": 3696,
+              "clothes": 8498,
+              "leisure": 15148
+            },
+            "actual_market_exchange_rate": null,
+            "actual_company_ids": null
+          },
+          "organization_candidates": [
+            {
+              "id": "D-N11",
+              "country_id": "N11",
+              "city_id": "N11-U01",
+              "city_name_ja": "ヘイズフォード",
+              "org_ja": "ヘイズフォード情報制作",
+              "org_en": "Haysford Media Works",
+              "brand_id": "BR-D-N11",
+              "brand_ja": "ヘイズフォード情報制作",
+              "brand_en": "Haysford Media Works",
+              "scope": "local/cooperative or individual seed candidate",
+              "chain_id": "B08",
+              "sector": "創作・出版・サービス",
+              "product_example": "作品・情報サービス",
+              "required": "制作者・端末・権利・通信",
+              "industry_basis": "海運・金融・研究・メディア",
+              "origin_period": "地域の産業・家族事業・組織の沿革候補; 法人格や設立年は未決",
+              "registered": false,
+              "actual_facility_verified": false,
+              "market_available": false,
+              "brand_design_approved": false,
+              "reference_only": [
+                "Penguin Random House UK（出版社）",
+                "https://www.penguin.co.uk/about/our-publishing",
+                "紙/電子/音声の媒体・編集・小売流通の役割を参照。作品本文やロゴ、表紙は転載しない。"
+              ]
+            }
+          ]
+        },
+        "proposal": {
+          "focus": [
+            "D-N11：ヘイズフォード情報制作。編集・出版・作品データ・受発注・刊行・小売・デジタルサービスを結ぶ。出版権・翻訳権・作者の許諾は別記録。",
+            "B08/R01。創作・サービスの市場に、海運・金融・研究の候補を接続する一方、実際の会社数・輸出産業・港湾便・資金量は未生成。"
+          ],
+          "new_brand_direction_candidates": [
+            {
+              "org_id": "D-N11",
+              "identity": "地域から世界へ作品と情報を届ける",
+              "visual_direction": "黒藍・淡橙、書物の余白を記号化する独自の線",
+              "target_case": "作者・読者・学校・地域メディア",
+              "offer_design": "紙・電子・音声の作品、編集・販売と許諾。",
+              "actual_logo": null,
+              "actual_price": null,
+              "formal_adoption": false
+            }
+          ]
+        },
+        "unknown": [
+          "actual firm/product model/design/logo, registered company, facilities, prices, trades, inventories, tariffs, production/yield",
+          "new local stores after detailed people/land/capacity generation"
+        ],
+        "sources": [
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-economy-r01/country-economic-candidates.json",
+            "blob_sha": "155a16c01290c8899660e85cc09ac1caefac9706",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "country_id=N11"
+          },
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-brands-r01/organization-candidates.json",
+            "blob_sha": "dc80c4897d5fdf9adfbd2595bd0b34861708b6d5",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "country_id=N11"
+          },
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-industry-r01/country-industry-review-candidates.json",
+            "blob_sha": "d1377a130b1ec51583ac6cc974736e562fd3b2ab",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "country_id=N11"
+          },
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-employment-r01/country-employment-envelopes.json",
+            "blob_sha": "c5051524569dc08d0d5d631a46b2f2b4d2419ac7",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "country_id=N11"
+          },
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-technology-r01/country-industry-candidates.json",
+            "blob_sha": "3badc941ff3fc4e357e0f9f712f558bc53f863f0",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "id=N11"
+          },
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-food-r01/country-food-candidates.json",
+            "blob_sha": "469ccb353a048d87e2f07562b65f11bb4dccaa29",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "country_id=N11"
+          },
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-land-use-r01/country-land-use-candidates.json",
+            "blob_sha": "2525ce91bae6e39c163c432f6aee40e39e897576",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "country_id=N11"
+          }
+        ],
+        "status": "draft_not_adopted"
+      },
+      "settlements": {
+        "known": {
+          "people": {
+            "population_candidate": 92405,
+            "urban_candidate": 67660,
+            "rural_candidate": 24745,
+            "age_cohorts_candidate": {
+              "0_17": 19405,
+              "18_29": 15709,
+              "30_64": 41582,
+              "65_plus": 15709
+            },
+            "household_count_candidate": 43836,
+            "non_private_group_setting_people_candidate": 801,
+            "zone_ids": [
+              "U-N11-U01",
+              "R-N11"
+            ],
+            "urban_hub_ids": [
+              "N11-U01"
+            ],
+            "actual_person_ids": null,
+            "actual_household_ids": null,
+            "actual_employed_people": null
+          },
+          "urban_centers": [
+            {
+              "country_id": "N11",
+              "hub_id": "N11-U01",
+              "name_ja": "ヘイズフォード",
+              "name_en": "Haysford",
+              "cell_id": "514449",
+              "longitude": "-6.06",
+              "latitude": "50.473772",
+              "center_population": "43979",
+              "other_urban_in_catchment": "23681",
+              "catchment_urban_total": "67660",
+              "river_or_lake_context": "False",
+              "coastal_context": "True",
+              "rainfed_context": "True",
+              "primary": "True",
+              "capital_adopted": "False",
+              "water_supply_verified": "False",
+              "road_or_port_verified": "False"
+            }
+          ]
+        },
+        "proposal": [
+          {
+            "raw_id": "N11-U01",
+            "display_ja": "ヘイズフォード",
+            "label_status": "retained_W73",
+            "role_proposal": "沿岸文脈を持つ唯一の都市拠点／行政・経済中心",
+            "design_proposal": "港湾候補から倉庫・工房・沿岸生活・文化施設・編集出版や研究・商業を接続する。歴史的港湾地区と現代住宅・公共交通を併存。実港位置は未確定。",
+            "raw_W73": {
+              "country_id": "N11",
+              "hub_id": "N11-U01",
+              "name_ja": "ヘイズフォード",
+              "name_en": "Haysford",
+              "cell_id": "514449",
+              "longitude": "-6.06",
+              "latitude": "50.473772",
+              "center_population": "43979",
+              "other_urban_in_catchment": "23681",
+              "catchment_urban_total": "67660",
+              "river_or_lake_context": "False",
+              "coastal_context": "True",
+              "rainfed_context": "True",
+              "primary": "True",
+              "capital_adopted": "False",
+              "water_supply_verified": "False",
+              "road_or_port_verified": "False"
+            },
+            "formal_name": null,
+            "actual_facility_ids": null
+          },
+          {
+            "raw_id": "R-N11",
+            "display_ja": "島内地域・集落生活域（島名・土地境界未定）",
+            "label_status": "new_W103_proposal",
+            "role_proposal": "非都市集約",
+            "design_proposal": "群島・海岸・内陸生活の違いを確認し、地域の交通、食料・観光・文化活動、配送と学校。島の数・位置は自然班に従う。",
+            "raw_W73": null,
+            "formal_name": null,
+            "actual_facility_ids": null
+          }
+        ],
+        "unknown": [
+          "formal administrative region names and bounds",
+          "actual housing, building placement and actual population",
+          "actual household, settlement, rural individual identities and facilities"
+        ],
+        "sources": [
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-cities-r01/countries.tsv",
+            "blob_sha": "b09ea672dcc83f7cf078210c465e89ef348eb23f",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "id=N11"
+          },
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-cities-r01/urban-centers.tsv",
+            "blob_sha": "a0a08faba08d68f23f350e474c7bded4ab30f9a2",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "country_id=N11"
+          },
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-employment-r01/zone-employment-envelopes.json",
+            "blob_sha": "66b201d952125a657c51173394ddfdd8d369b8c5",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "country_id=N11"
+          },
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-demography-r01/household-zone-candidates.json",
+            "blob_sha": "8a9ac824427e3177c987a0f3c309f7d1284061fd",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "country_id=N11"
+          },
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-population-r01/country-populations.tsv",
+            "blob_sha": "64cd9cea88739176e26c9b4b47a687241296d266",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "id=N11"
+          },
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-demography-r01/present-age-country-candidates.json",
+            "blob_sha": "1805293f73514462861f1ad0b7c6f2f3ec5d3ed3",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "country_id=N11"
+          }
+        ],
+        "status": "draft_not_adopted"
+      },
+      "networks_services": {
+        "known": {
+          "service_envelopes": {
+            "housing": {
+              "stock_units_candidate": 46028,
+              "usable_units_candidate": 41902,
+              "matched_ceiling": 39192,
+              "unmatched_households_at_ceiling": 4644
+            },
+            "utility": {
+              "water_L_14d": 141383200,
+              "electricity_Wh_14d": 4008200000,
+              "possible_simultaneous_connections": 25247
+            },
+            "education": {
+              "course_seats_candidate": 20487,
+              "course_service_ceiling": 8992
+            },
+            "health": {
+              "W79_clinic_combined": 9241,
+              "W95_clinic_components": 9240,
+              "clinic_rounding_delta_W79_minus_W95": 1,
+              "request_envelope": {
+                "primary": 7392,
+                "specialist": 1848,
+                "emergency": 184,
+                "inpatient": 924,
+                "pharmacy": 5544,
+                "care": 28276
+              },
+              "service_ceiling": {
+                "primary": 3874,
+                "specialist": 968,
+                "emergency": 96,
+                "inpatient": 484,
+                "pharmacy": 2905,
+                "care": 14817
+              },
+              "units": {
+                "primary": "clinic requests",
+                "specialist": "clinic requests",
+                "emergency": "calls",
+                "inpatient": "bed_day_equivalent",
+                "pharmacy": "fulfillment",
+                "care": "care_hours_equivalent"
+              }
+            },
+            "safety": {
+              "local_context_hubs": 0,
+              "medical_request_14d": 184,
+              "medical_service_ceiling_W95": 96,
+              "semantic": "same_W95_emergency_not_additional"
+            },
+            "digital": {
+              "connection_envelope": 25247,
+              "semantic": "same_W86_utility_possible_connections_not_additional"
+            },
+            "culture": {
+              "leisure_demand": 15148,
+              "semantic": "same_W79_W96_leisure_demand_not_additional"
+            },
+            "actual_facility_ids": null,
+            "actual_capacities": null
+          },
+          "transport": {
+            "modes": {
+              "road": {
+                "endpoint_refs": [],
+                "domestic_endpoint_refs": []
+              },
+              "sea": {
+                "endpoint_refs": [
+                  "SEA-0028",
+                  "SEA-0029",
+                  "SEA-0030"
+                ],
+                "domestic_endpoint_refs": []
+              },
+              "rail": {
+                "endpoint_refs": [],
+                "domestic_endpoint_refs": []
+              },
+              "air": {
+                "endpoint_refs": [
+                  "AIR-0030",
+                  "AIR-0031",
+                  "AIR-0032",
+                  "AIR-0033"
+                ],
+                "domestic_endpoint_refs": []
+              }
+            },
+            "road_transit_refs": [],
+            "domestic_road_without_third_country_refs": [],
+            "actual_services": null
+          }
+        },
+        "proposal": [
+          "Use exact W101 envelopes and candidate route IDs. Compare actual facility requirements and capacity, avoid summing duplicated same-semantic service numbers.",
+          "Cross-check W85 verified route-cell design, authorize real roads/ports at gameplay time only."
+        ],
+        "unknown": [
+          "route geometry/port/road/rail/air realization and service schedules",
+          "actually delivered service capacity, verified networks, facility inventory, land rights, staffing"
+        ],
+        "sources": [
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-transport-r01/road-corridors.json",
+            "blob_sha": "580dfac55fb9a58d6d49f68c8c2db534e306b940",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "endpoint hub country=N11; transit refs separate"
+          },
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-transport-r01/sea-corridors.json",
+            "blob_sha": "c4c29d93a319d6155c7d388d6f656c4122f036f9",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "endpoint hub country=N11"
+          },
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-transport-r01/rail-corridor-candidates.json",
+            "blob_sha": "f6eb60be2c95cb69be4bc19b92fe62b6f96cdbc8",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "endpoint hub country=N11"
+          },
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-transport-r01/air-link-candidates.json",
+            "blob_sha": "00c1f370cbbfacc04b7d648424bcaf4c25802174",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "endpoint hub country=N11"
+          },
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-utilities-r01/utility-zone-candidates.json",
+            "blob_sha": "44928470862bc4dce641db1e838d21efad97dd18",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "country_id=N11"
+          },
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-housing-r01/country-housing-comparison.json",
+            "blob_sha": "06a62b5d66c37286ba897c446648d4707e5f9f65",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "country_id=N11"
+          },
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-education-r01/country-education-envelopes.json",
+            "blob_sha": "3d3ffe9b556f19a17e8a366aab2a1ee91297978b",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "country_id=N11"
+          },
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-health-r01/country-health-envelopes.json",
+            "blob_sha": "6176f36fe533727af0ab9545446eb751a6fba533",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "country_id=N11"
+          },
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-safety-network-r01/country-safety-surveys.json",
+            "blob_sha": "97d0f796a367557238f1cfc55377fbd4fec4d65a",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "country_id=N11"
+          },
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-digital-r01/country-digital-surveys.json",
+            "blob_sha": "eede152fc3dcbc162a64b9c400c1f4f443b04458",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "id=N11"
+          },
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-commerce-r01/commerce-input.json",
+            "blob_sha": "87820188b8b68902214c1b7842210370cd537d7c",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "countries[id=N11]"
+          },
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-business-generation-r01/national-demand-envelopes.tsv",
+            "blob_sha": "66bdd6257c70684231072136d9c20725d76ba49e",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "country_id=N11"
+          }
+        ],
+        "status": "draft_not_adopted"
+      },
+      "daily_life": {
+        "known": {
+          "demography": {
+            "population_candidate": 92405,
+            "urban_candidate": 67660,
+            "rural_candidate": 24745,
+            "age_cohorts_candidate": {
+              "0_17": 19405,
+              "18_29": 15709,
+              "30_64": 41582,
+              "65_plus": 15709
+            },
+            "household_count_candidate": 43836,
+            "non_private_group_setting_people_candidate": 801,
+            "zone_ids": [
+              "U-N11-U01",
+              "R-N11"
+            ],
+            "urban_hub_ids": [
+              "N11-U01"
+            ],
+            "actual_person_ids": null,
+            "actual_household_ids": null,
+            "actual_employed_people": null
+          },
+          "economy_demand_14d": {
+            "grocery": 3265495,
+            "diner": 615515,
+            "transit": 750835,
+            "clinic": 9241,
+            "repair": 3696,
+            "clothes": 8498,
+            "leisure": 15148
+          }
+        },
+        "proposal": [
+          "地域編集者：作者から原稿の許諾、校正・版管理、仕事と創作、刊行の契約・収入・書店在庫。",
+          "沿岸の若手整備担当：航路・設備の管理と通勤、天候や運休、家族との約束を維持。",
+          "島内の学生：公共交通で図書館・学校、地域の言語を学び、独自出版会に参加。本人の興味を反映し参加を強制しない。"
+        ],
+        "unknown": [
+          "personal names, character parameters, relationships, actual income, residence, individual IDs, acceptance evidence"
+        ],
+        "sources": [
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-demography-r01/present-age-country-candidates.json",
+            "blob_sha": "1805293f73514462861f1ad0b7c6f2f3ec5d3ed3",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "country_id=N11"
+          },
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-demography-r01/household-zone-candidates.json",
+            "blob_sha": "8a9ac824427e3177c987a0f3c309f7d1284061fd",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "country_id=N11"
+          },
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-housing-r01/country-housing-comparison.json",
+            "blob_sha": "06a62b5d66c37286ba897c446648d4707e5f9f65",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "country_id=N11"
+          },
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-employment-r01/country-employment-envelopes.json",
+            "blob_sha": "c5051524569dc08d0d5d631a46b2f2b4d2419ac7",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "country_id=N11"
+          },
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-business-generation-r01/national-demand-envelopes.tsv",
+            "blob_sha": "66bdd6257c70684231072136d9c20725d76ba49e",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "country_id=N11"
+          }
+        ],
+        "status": "draft_not_adopted"
+      },
+      "cross_border": {
+        "known": {
+          "geographic_forum": "RF02",
+          "international_interest_candidate": {
+            "IO01": "participation_candidate",
+            "IO02": "participation_candidate",
+            "IO03": "observer_candidate",
+            "IO04": "participation_candidate",
+            "IO05": "participation_candidate",
+            "IO06": "participation_candidate",
+            "IO07": "participation_candidate"
+          },
+          "ratified_organization_ids": []
+        },
+        "proposal": "SEA-0028/29/30等は既存の海路候補で、運行・貿易成立・入国権ではない。独自通貨BRNの為替未決。港湾便が欠航した場合は振替・予約・在庫・契約・本人の行動を連動。文学や作品の越境流通は翻訳・作者の権利を確かめる。",
+        "unknown": [
+          "actual treaty ratification, migration, tariff, trade, transit, exchange rates"
+        ],
+        "sources": [
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-international-r01/country-international-candidates.json",
+            "blob_sha": "a2df6ad7332f5b4527e49bcae1af0a89ca44da6a",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "country_id=N11"
+          },
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-international-r01/organization-candidates.json",
+            "blob_sha": "75d45913d700df9c7bc7c42cb50c8d9d4ee11a37",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "candidate organization IDs from W84, no ratification"
+          },
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-currencies-r01/country-currencies.tsv",
+            "blob_sha": "9cac3f6f420b5c280e8ee62d417fd7396a5a0ea1",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "country_id=N11"
+          },
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-transport-r01/sea-corridors.json",
+            "blob_sha": "c4c29d93a319d6155c7d388d6f656c4122f036f9",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "endpoint hub country=N11"
+          },
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-transport-r01/road-corridors.json",
+            "blob_sha": "580dfac55fb9a58d6d49f68c8c2db534e306b940",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "endpoint hub country=N11; transit refs separate"
+          }
+        ],
+        "status": "draft_not_adopted"
+      },
+      "evaluation": {
+        "test_name": "出版から島嶼物流・作品販売まで",
+        "expected_design_gate": "同一の作品ID、作者/出版契約、書籍在庫・配送、欠航、購入予約、電子版の許諾、売上と印税・印刷費、再開後の版を追跡。物理版の欠品で電子版を出す場合は権利と本人選択が必要。",
+        "status": "not_implemented_not_tested"
+      },
+      "real_world_reference": {
+        "prior_motif": "北西ヨーロッパの島国・港湾",
+        "new_research_only": true,
+        "geography_and_city": [
+          {
+            "place": "英国・ブリストル",
+            "reference_characteristics": "歴史的港湾施設と水辺の生活・文化施設の混在",
+            "LIVS_use_proposal": "ヘイズフォードの港湾倉庫を生活文化施設に更新する候補。航路や歴史的建造物は直接移植しない。",
+            "source_url": "https://visitbristol.co.uk/discover/areas/harbourside/"
+          },
+          {
+            "place": "英国・スコットランド／エディンバラ",
+            "reference_characteristics": "地域文学、書店や語り・創作の催し",
+            "LIVS_use_proposal": "島内独自の文学・地域出版・読者活動の制度を参考。実在作品や祭りの複製なし。",
+            "source_url": "https://edinburgh.org/inspire/edinburgh-city-guides/literature/"
+          },
+          {
+            "place": "英国・スコットランド／エディンバラ",
+            "reference_characteristics": "旧市街と新市街・歩行空間",
+            "LIVS_use_proposal": "石畳街区、改修建物とアクセス性の共存を参考。街路・建築意匠は独自に設計。",
+            "source_url": "https://edinburgh.org/planning/getting-around/public-transport/"
+          }
+        ],
+        "institutions_and_education": [
+          {
+            "model": "英国政府・分権行政",
+            "source_url": "https://www.gov.uk/government/publications/devolution-guidance-for-civil-servants/devolution-guidance-for-civil-servants",
+            "LIVS_use_proposal": "国・地域の行政と役割の境界を比較。英国法や英国君主の制度を転載しない。"
+          },
+          {
+            "model": "エディンバラ・語りと文化活動",
+            "source_url": "https://edinburgh.org/corporate-and-media/business-spotlights/scottish-storytelling-centre-business-spotlight/",
+            "LIVS_use_proposal": "地域の文化施設・教育・創作イベント開催の運営関係を参考。"
+          }
+        ],
+        "enterprise_references": [
+          {
+            "org_id": "D-N11",
+            "reference": "Penguin Random House UK（出版社）",
+            "source_url": "https://www.penguin.co.uk/about/our-publishing",
+            "LIVS_use_proposal": "紙/電子/音声の媒体・編集・小売流通の役割を参照。作品本文やロゴ、表紙は転載しない。"
+          }
+        ]
+      }
+    },
+    {
+      "country_id": "N13",
+      "source_commit": "a66101ec4055a737f440addcd0ae17aaad8fd29a",
+      "status": "draft_not_adopted",
+      "formal_adoption": false,
+      "runtime_ids": null,
+      "identity": {
+        "known": {
+          "display_ja": "ヴェルシア",
+          "display_en": "Velsia",
+          "prototype_status": "W69_prototype_name",
+          "formal_ja": null,
+          "formal_en": null,
+          "formal_adoption": false
+        },
+        "proposal": {
+          "working_name": "ヴェルシア（Velsia）",
+          "formal_name_candidate": "ヴェルシア共和国 / Republic of Velsia（国号草案）",
+          "flag_concept": "温かい赤褐色の地に淡いクリーム色の橋型と水色の細帯。歴史都市の広場、交易と自治協約を象徴。既存の三色旗を直接コピーしない。"
+        },
+        "unknown": [
+          "official name",
+          "flag shape, proportions, adoption",
+          "citizenship rules"
+        ],
+        "sources": [
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-nations-r01/nation-prototypes.tsv",
+            "blob_sha": "cd4b7cd30ad41bab2950ac6bc1bf463e3f28f0a4",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "id=N13"
+          }
+        ],
+        "status": "draft_not_adopted"
+      },
+      "geography": {
+        "known": {
+          "atlas_grid_index": 13,
+          "land_cells": 708,
+          "land_km2": 3089.233,
+          "mainland_overlap_counts_C1_C6": [
+            0,
+            708,
+            0,
+            0,
+            0,
+            0
+          ],
+          "continental_survey": {
+            "region": "C2",
+            "basis": "W69_prototype"
+          },
+          "geographic_forum": "RF02",
+          "forum_basis": "largest established mainland-grid overlap (geographical invitation only)",
+          "formal_border": false,
+          "full_natural_replay": false,
+          "local_patch": null
+        },
+        "proposal": {
+          "motif_from_W69": "南ヨーロッパの内海・半島",
+          "geography_only_reference": true
+        },
+        "unknown": [
+          "district boundaries, local elevation, water availability",
+          "history of natural changes, formal international borders",
+          "detailed geo QA in separate WORLD103 geography track"
+        ],
+        "sources": [
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-borders-r01/atlas-review.json",
+            "blob_sha": "df24dd2259ce5fafea38cd0cf113e2a28cf21372",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "territories[id=N13]"
+          },
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-nations-r01/nation-prototypes.tsv",
+            "blob_sha": "cd4b7cd30ad41bab2950ac6bc1bf463e3f28f0a4",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "id=N13"
+          },
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-land-use-r01/country-land-use-candidates.json",
+            "blob_sha": "2525ce91bae6e39c163c432f6aee40e39e897576",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "country_id=N13"
+          },
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-food-r01/country-food-candidates.json",
+            "blob_sha": "469ccb353a048d87e2f07562b65f11bb4dccaa29",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "country_id=N13"
+          }
+        ],
+        "status": "draft_not_adopted"
+      },
+      "history": {
+        "known": {
+          "prototype_context": {
+            "history_context_ids": [
+              "CV07"
+            ],
+            "relation": "direct",
+            "language_id": "L12",
+            "language_family_id": "F08",
+            "standard_candidate": "ヴェル語",
+            "contact_language_ids": [
+              "L10",
+              "L13",
+              "L14"
+            ],
+            "political_direction": "歴史都市・地域の協約から共和国",
+            "economic_direction": "港湾・食品・建築・創作・工業",
+            "cultural_direction": "歴史ある港市・広場・多様な食と美術"
+          },
+          "nearest_context_survey": "CV06",
+          "event_candidates": [
+            {
+              "event_id": "CV07-E1",
+              "region_id": "CV07",
+              "time_relative_world_year": -7400,
+              "category": "生活圏",
+              "description": "内海沿岸と季節水の利用",
+              "parents": [],
+              "status": "draft",
+              "evidence": "fictional historical hypothesis; geographic reference only",
+              "physical_and_social_prerequisites_verified": false
+            },
+            {
+              "event_id": "CV07-E2",
+              "region_id": "CV07",
+              "time_relative_world_year": -5950,
+              "category": "都市・地域制度",
+              "description": "交易港と内陸集落の制度",
+              "parents": [
+                "CV07-E1"
+              ],
+              "status": "draft",
+              "evidence": "fictional historical hypothesis; geographic reference only",
+              "physical_and_social_prerequisites_verified": false
+            },
+            {
+              "event_id": "CV07-E3",
+              "region_id": "CV07",
+              "time_relative_world_year": -3900,
+              "category": "広域連携",
+              "description": "海上・陸上交易の協定・都市国家",
+              "parents": [
+                "CV07-E2"
+              ],
+              "status": "draft",
+              "evidence": "fictional historical hypothesis; geographic reference only",
+              "physical_and_social_prerequisites_verified": false
+            },
+            {
+              "event_id": "CV07-E4",
+              "region_id": "CV07",
+              "time_relative_world_year": -350,
+              "category": "工業・技術",
+              "description": "港湾交通・産業の再編",
+              "parents": [
+                "CV07-E3"
+              ],
+              "status": "draft",
+              "evidence": "fictional historical hypothesis; geographic reference only",
+              "physical_and_social_prerequisites_verified": false
+            }
+          ]
+        },
+        "proposal": "CV07の内海沿岸の季節水→交易港と内陸集落→海陸交易の協定・都市国家→工業と交通再編の旧候補を踏まえ、個別都市の協約と工芸・商店の歴史から共和国制度が形成された仮説。史跡・建物の建造や変化は実際の歴史イベントに結び付け、祭事・宗教・都市自治の由来を分ける。",
+        "unknown": [
+          "local event chronology and dates",
+          "calculated causal and material conditions",
+          "national calendar adoption, founding date, migration and border history"
+        ],
+        "sources": [
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-history-r01/history-review.json",
+            "blob_sha": "c484f611fcb07ae8a4f396f492245e113395023e",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "regions[region_id in CV07]"
+          },
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-calendar-r01/calendar-review.json",
+            "blob_sha": "166a70090a88a9c493c1c8d6bf0c4a3a61137350",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "CAL-COMMON-R01"
+          },
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-nations-r01/nation-prototypes.tsv",
+            "blob_sha": "cd4b7cd30ad41bab2950ac6bc1bf463e3f28f0a4",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "id=N13"
+          }
+        ],
+        "status": "draft_not_adopted"
+      },
+      "culture": {
+        "known": {
+          "leisure_demand_14d": 56049,
+          "language_id": "L12",
+          "language_family_id": "F08",
+          "contact_language_ids": [
+            "L10",
+            "L13",
+            "L14"
+          ]
+        },
+        "proposal": [
+          "ヴェル語 L12/F08。屈折・語順・地域文字の候補。L10/L13/L14との接触、島や内陸の地域方言を一律にしない。",
+          "修復職人と新しい作品を地域が同時公開する「彩広場週間」（仮名）。街区の食・美術・舞台・展示。信仰・世俗イベントの主体と季節を分離。",
+          "石・漆喰・地域材による広場と小路、交通と現代の住区・服飾店舗、地域の工芸を混在。小麦・野菜・果樹等は気候・水・供給成立後に料理候補として評価。"
+        ],
+        "unknown": [
+          "religions, rites, official/local languages, group distribution, clothing, food and heritage adoption",
+          "all specific arts, copyrighted music/works are not reproduced"
+        ],
+        "sources": [
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-nations-r01/nation-prototypes.tsv",
+            "blob_sha": "cd4b7cd30ad41bab2950ac6bc1bf463e3f28f0a4",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "id=N13"
+          },
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-nations-r01/language-families.tsv",
+            "blob_sha": "07a22fbbef9beb7b74db7aefa6bbd020b4b7030b",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "id=F08"
+          },
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-culture-r01/country-culture-surveys.json",
+            "blob_sha": "bd0a905e59bcefcb95168c280ca5ce7ae5f7dd1f",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "id=N13"
+          }
+        ],
+        "status": "draft_not_adopted"
+      },
+      "institutions": {
+        "known": {
+          "constitutional_form_candidate": "PR",
+          "territorial_form_candidate": "D",
+          "primary_economic_hub_candidate": "N13-U01",
+          "primary_city_display_ja": "カレストラ",
+          "government_seat_candidate": "N13-U01",
+          "government_seat_display_ja": "カレストラ",
+          "capital_adopted": false,
+          "service_policy_candidate": {
+            "health": "M",
+            "education": "P",
+            "pension": "I",
+            "unemployment": "M"
+          },
+          "fiscal_candidate": {
+            "tax": "C",
+            "local": "C"
+          },
+          "justice_candidate": {
+            "public_safety": "R",
+            "court": "P"
+          },
+          "land_rights_candidate": "C",
+          "currency_candidate": {
+            "id": "CUR-N13",
+            "code": "VLS",
+            "name": "ヴェルシア・セラ",
+            "shared": false
+          },
+          "international_interest_candidate": {
+            "IO01": "participation_candidate",
+            "IO02": "participation_candidate",
+            "IO03": "observer_candidate",
+            "IO04": "participation_candidate",
+            "IO05": "observer_candidate",
+            "IO06": "observer_candidate",
+            "IO07": "participation_candidate"
+          },
+          "regional_interest_candidate": "participation_candidate",
+          "ratified_organization_ids": [],
+          "actual_institution_ids": null
+        },
+        "proposal": "PR/D。議会内閣制＋地方自治の候補。歴史街区・現代地区・周辺集落が土地用途や保全、住居/観光の条件を議会手続で変更できる。歴史文化を保全しながら、居住リヴの生活や事業と両立させる。",
+        "unknown": [
+          "formal laws, tax thresholds, actual budgets, elections, institutions and eligibility",
+          "legal enforcement evidence and permissions, staff and entities"
+        ],
+        "sources": [
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-governance-r01/country-governance-candidates.json",
+            "blob_sha": "37055b89116145879958454ed22c7cbdacd51d4c",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "country_id=N13"
+          },
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-public-services-r01/country-service-candidates.json",
+            "blob_sha": "1128926a311d444c4294eea433075f0b74c87506",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "country_id=N13"
+          },
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-fiscal-r01/country-fiscal-candidates.json",
+            "blob_sha": "1223909b8d6364167dfc6f8f9e4b98fc6c878abe",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "country_id=N13"
+          },
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-justice-r01/country-justice-candidates.json",
+            "blob_sha": "f00ce91967ee754b871d577ea25e131860538ffa",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "country_id=N13"
+          },
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-land-rights-r01/country-land-rights-candidates.json",
+            "blob_sha": "5e3da19bb46fb1e25709d6069b8b76c4dd74800b",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "country_id=N13"
+          },
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-international-r01/country-international-candidates.json",
+            "blob_sha": "a2df6ad7332f5b4527e49bcae1af0a89ca44da6a",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "country_id=N13"
+          },
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-currencies-r01/country-currencies.tsv",
+            "blob_sha": "9cac3f6f420b5c280e8ee62d417fd7396a5a0ea1",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "country_id=N13"
+          }
+        ],
+        "status": "draft_not_adopted"
+      },
+      "economy_brands": {
+        "known": {
+          "economy": {
+            "wage_80h_index": 0.585114,
+            "common_basket_price_index": 0.786627,
+            "priority_tech_ids": [
+              "T01",
+              "T03",
+              "T09",
+              "T12",
+              "T13",
+              "T14",
+              "T15",
+              "T16",
+              "T18",
+              "T19"
+            ],
+            "industry_direction": "港湾・食品・建築・創作・工業",
+            "sector_survey_ids": [
+              "B03",
+              "B04",
+              "B05",
+              "B08",
+              "R01"
+            ],
+            "organization_ids": [
+              "D-N13",
+              "G10"
+            ],
+            "brand_ids": [
+              "BR-D-N13",
+              "BR-G10"
+            ],
+            "jobs": {
+              "available_people_candidate": 183094,
+              "planned_slots_candidate": 153029,
+              "group_match_ceiling": 148381
+            },
+            "landuse_candidate_km2": {
+              "urban_footprint": 24.997478,
+              "rural_footprint": 38.65468,
+              "nonforest_crop": 0,
+              "nonforest_pasture": 0,
+              "forest_history_conditional": 362.923765,
+              "restoration_candidate": 73.303829,
+              "protection_reservation": 306.741616,
+              "unassigned": 2282.611409
+            },
+            "food_candidate": {
+              "allocated_area_km2": 0,
+              "actual_crop_yield": null,
+              "actual_import_supply": null
+            },
+            "demand_14d": {
+              "grocery": 13112418,
+              "diner": 2130306,
+              "transit": 2546922,
+              "clinic": 36292,
+              "repair": 14517,
+              "clothes": 31654,
+              "leisure": 56049
+            },
+            "actual_market_exchange_rate": null,
+            "actual_company_ids": null
+          },
+          "organization_candidates": [
+            {
+              "id": "G10",
+              "country_id": "N13",
+              "org_ja": "アヴェネル服飾",
+              "org_en": "Avenelle Atelier",
+              "brand_id": "BR-G10",
+              "brand_ja": "アヴェネル",
+              "brand_en": "AVENELLE",
+              "scope": "international candidate",
+              "chain_id": "B04",
+              "tech_ids": [
+                "T15",
+                "T03"
+              ],
+              "sector": "衣料・靴・デザイン",
+              "product_example": "Avenelle Form：通勤服シリーズ",
+              "required": "生地・裁断縫製・サイズ・販売",
+              "market_investigation_country_ids": [
+                "N10",
+                "N23",
+                "N08"
+              ],
+              "origin_period": "H5〜H6の業種別成立史候補; 設立年・法人化・成長史は未確定",
+              "registered": false,
+              "actual_facility_verified": false,
+              "market_available": false,
+              "brand_design_approved": false,
+              "city_id": "N13-U01",
+              "city_name_ja": "カレストラ",
+              "reference_only": [
+                "OVS Work Uniform（衣料・通勤服・仕事着）",
+                "https://uniform.ovs.it/en_GB/what-we-do",
+                "用途・対象・仕事着の調達・個別化を比較。生地や外観・ロゴは別設計。"
+              ]
+            },
+            {
+              "id": "D-N13",
+              "country_id": "N13",
+              "city_id": "N13-U01",
+              "city_name_ja": "カレストラ",
+              "org_ja": "カレストラ観光商会",
+              "org_en": "Calestra Travel Services",
+              "brand_id": "BR-D-N13",
+              "brand_ja": "カレストラ旅商",
+              "brand_en": "Calestra Travel Services",
+              "scope": "domestic or regional enterprise seed candidate",
+              "chain_id": "S04",
+              "sector": "宿泊・飲食・地域体験",
+              "product_example": "宿泊・旅程手配",
+              "required": "施設・交通・予約・人材",
+              "industry_basis": "港湾・食品・建築・創作・工業",
+              "origin_period": "地域の産業・家族事業・組織の沿革候補; 法人格や設立年は未決",
+              "registered": false,
+              "actual_facility_verified": false,
+              "market_available": false,
+              "brand_design_approved": false,
+              "reference_only": [
+                "UNA Italian Hospitality（宿泊と地域体験）",
+                "https://www.gruppouna.it/en/about-us/territory-presence",
+                "複数の宿泊タイプ、地域体験・業務旅行の用途の違いを比較。ホテルデザインと価格は新規。"
+              ]
+            }
+          ]
+        },
+        "proposal": {
+          "focus": [
+            "D-N13：カレストラ観光商会、宿泊・飲食・地域体験と旅程手配の候補。G10：アヴェネル服飾、Avenelle Form通勤服シリーズ。宿泊設備や担当者、客室の予約と清掃、服の素材・寸法・縫製・修理を実際の設備・物体へ接続。",
+            "B03/B04/B05/B08/R01。加工食品、衣料、家具・内装、創作・サービスの連動。観光や伝統だけでなく、医療、住宅、学校、製造・技術を地域の需要に応じて整える。"
+          ],
+          "new_brand_direction_candidates": [
+            {
+              "org_id": "G10",
+              "identity": "毎日の身体と生活に合う服",
+              "visual_direction": "淡砂色・紫灰、サイズ/素材表示を重視したラベル",
+              "target_case": "仕事や学校・日常に服を使うリヴ",
+              "offer_design": "通勤服・仕事着と必要なサイズ調整・修理。",
+              "actual_logo": null,
+              "actual_price": null,
+              "formal_adoption": false
+            },
+            {
+              "org_id": "D-N13",
+              "identity": "住む人と訪れる人の両方に寄り添う",
+              "visual_direction": "赤土・クリーム色、丸い窓と道を抽象化",
+              "target_case": "家族旅行者・一人・業務旅行者・地域のリヴ",
+              "offer_design": "宿泊・予約・地域の食・文化体験。",
+              "actual_logo": null,
+              "actual_price": null,
+              "formal_adoption": false
+            }
+          ]
+        },
+        "unknown": [
+          "actual firm/product model/design/logo, registered company, facilities, prices, trades, inventories, tariffs, production/yield",
+          "new local stores after detailed people/land/capacity generation"
+        ],
+        "sources": [
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-economy-r01/country-economic-candidates.json",
+            "blob_sha": "155a16c01290c8899660e85cc09ac1caefac9706",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "country_id=N13"
+          },
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-brands-r01/organization-candidates.json",
+            "blob_sha": "dc80c4897d5fdf9adfbd2595bd0b34861708b6d5",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "country_id=N13"
+          },
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-industry-r01/country-industry-review-candidates.json",
+            "blob_sha": "d1377a130b1ec51583ac6cc974736e562fd3b2ab",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "country_id=N13"
+          },
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-employment-r01/country-employment-envelopes.json",
+            "blob_sha": "c5051524569dc08d0d5d631a46b2f2b4d2419ac7",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "country_id=N13"
+          },
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-technology-r01/country-industry-candidates.json",
+            "blob_sha": "3badc941ff3fc4e357e0f9f712f558bc53f863f0",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "id=N13"
+          },
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-food-r01/country-food-candidates.json",
+            "blob_sha": "469ccb353a048d87e2f07562b65f11bb4dccaa29",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "country_id=N13"
+          },
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-land-use-r01/country-land-use-candidates.json",
+            "blob_sha": "2525ce91bae6e39c163c432f6aee40e39e897576",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "country_id=N13"
+          }
+        ],
+        "status": "draft_not_adopted"
+      },
+      "settlements": {
+        "known": {
+          "people": {
+            "population_candidate": 362922,
+            "urban_candidate": 208308,
+            "rural_candidate": 154614,
+            "age_cohorts_candidate": {
+              "0_17": 76214,
+              "18_29": 61697,
+              "30_64": 163315,
+              "65_plus": 61696
+            },
+            "household_count_candidate": 168259,
+            "non_private_group_setting_people_candidate": 2856,
+            "zone_ids": [
+              "U-N13-U01",
+              "R-N13"
+            ],
+            "urban_hub_ids": [
+              "N13-U01"
+            ],
+            "actual_person_ids": null,
+            "actual_household_ids": null,
+            "actual_employed_people": null
+          },
+          "urban_centers": [
+            {
+              "country_id": "N13",
+              "hub_id": "N13-U01",
+              "name_ja": "カレストラ",
+              "name_en": "Calestra",
+              "cell_id": "760654",
+              "longitude": "18.54",
+              "latitude": "41.452583",
+              "center_population": "135400",
+              "other_urban_in_catchment": "72908",
+              "catchment_urban_total": "208308",
+              "river_or_lake_context": "True",
+              "coastal_context": "False",
+              "rainfed_context": "True",
+              "primary": "True",
+              "capital_adopted": "False",
+              "water_supply_verified": "False",
+              "road_or_port_verified": "False"
+            }
+          ]
+        },
+        "proposal": [
+          {
+            "raw_id": "N13-U01",
+            "display_ja": "カレストラ",
+            "label_status": "retained_W73",
+            "role_proposal": "河川・湖文脈の唯一の都市拠点／行政・経済中心",
+            "design_proposal": "歴史街区の歩行路と広場、服飾工房、店舗・文化施設・大学、住宅、現代インフラを接続する。W73の沿岸判定Falseを保持し、実港を中心都市に置かない。",
+            "raw_W73": {
+              "country_id": "N13",
+              "hub_id": "N13-U01",
+              "name_ja": "カレストラ",
+              "name_en": "Calestra",
+              "cell_id": "760654",
+              "longitude": "18.54",
+              "latitude": "41.452583",
+              "center_population": "135400",
+              "other_urban_in_catchment": "72908",
+              "catchment_urban_total": "208308",
+              "river_or_lake_context": "True",
+              "coastal_context": "False",
+              "rainfed_context": "True",
+              "primary": "True",
+              "capital_adopted": "False",
+              "water_supply_verified": "False",
+              "road_or_port_verified": "False"
+            },
+            "formal_name": null,
+            "actual_facility_ids": null
+          },
+          {
+            "raw_id": "R-N13",
+            "display_ja": "内海・半島の地域生活域（名称・境界未定）",
+            "label_status": "new_W103_proposal",
+            "role_proposal": "非都市集約",
+            "design_proposal": "海岸・丘陵・内陸の地域差を検証後、小規模集落・食料加工・宿泊・輸送・保全を候補とする。沿岸の港候補は自然照合と道路・利用条件の設計後。",
+            "raw_W73": null,
+            "formal_name": null,
+            "actual_facility_ids": null
+          }
+        ],
+        "unknown": [
+          "formal administrative region names and bounds",
+          "actual housing, building placement and actual population",
+          "actual household, settlement, rural individual identities and facilities"
+        ],
+        "sources": [
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-cities-r01/countries.tsv",
+            "blob_sha": "b09ea672dcc83f7cf078210c465e89ef348eb23f",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "id=N13"
+          },
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-cities-r01/urban-centers.tsv",
+            "blob_sha": "a0a08faba08d68f23f350e474c7bded4ab30f9a2",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "country_id=N13"
+          },
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-employment-r01/zone-employment-envelopes.json",
+            "blob_sha": "66b201d952125a657c51173394ddfdd8d369b8c5",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "country_id=N13"
+          },
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-demography-r01/household-zone-candidates.json",
+            "blob_sha": "8a9ac824427e3177c987a0f3c309f7d1284061fd",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "country_id=N13"
+          },
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-population-r01/country-populations.tsv",
+            "blob_sha": "64cd9cea88739176e26c9b4b47a687241296d266",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "id=N13"
+          },
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-demography-r01/present-age-country-candidates.json",
+            "blob_sha": "1805293f73514462861f1ad0b7c6f2f3ec5d3ed3",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "country_id=N13"
+          }
+        ],
+        "status": "draft_not_adopted"
+      },
+      "networks_services": {
+        "known": {
+          "service_envelopes": {
+            "housing": {
+              "stock_units_candidate": 176672,
+              "usable_units_candidate": 159778,
+              "matched_ceiling": 89574,
+              "unmatched_households_at_ceiling": 78685
+            },
+            "utility": {
+              "water_L_14d": 523125120,
+              "electricity_Wh_14d": 14536284000,
+              "possible_simultaneous_connections": 93415
+            },
+            "education": {
+              "course_seats_candidate": 78995,
+              "course_service_ceiling": 30920
+            },
+            "health": {
+              "W79_clinic_combined": 36292,
+              "W95_clinic_components": 36292,
+              "clinic_rounding_delta_W79_minus_W95": 0,
+              "request_envelope": {
+                "primary": 29034,
+                "specialist": 7258,
+                "emergency": 726,
+                "inpatient": 3629,
+                "pharmacy": 21776,
+                "care": 111054
+              },
+              "service_ceiling": {
+                "primary": 13230,
+                "specialist": 3307,
+                "emergency": 330,
+                "inpatient": 1653,
+                "pharmacy": 9922,
+                "care": 50603
+              },
+              "units": {
+                "primary": "clinic requests",
+                "specialist": "clinic requests",
+                "emergency": "calls",
+                "inpatient": "bed_day_equivalent",
+                "pharmacy": "fulfillment",
+                "care": "care_hours_equivalent"
+              }
+            },
+            "safety": {
+              "local_context_hubs": 0,
+              "medical_request_14d": 726,
+              "medical_service_ceiling_W95": 330,
+              "semantic": "same_W95_emergency_not_additional"
+            },
+            "digital": {
+              "connection_envelope": 93415,
+              "semantic": "same_W86_utility_possible_connections_not_additional"
+            },
+            "culture": {
+              "leisure_demand": 56049,
+              "semantic": "same_W79_W96_leisure_demand_not_additional"
+            },
+            "actual_facility_ids": null,
+            "actual_capacities": null
+          },
+          "transport": {
+            "modes": {
+              "road": {
+                "endpoint_refs": [
+                  "ROAD-0089",
+                  "ROAD-0090"
+                ],
+                "domestic_endpoint_refs": []
+              },
+              "sea": {
+                "endpoint_refs": [],
+                "domestic_endpoint_refs": []
+              },
+              "rail": {
+                "endpoint_refs": [],
+                "domestic_endpoint_refs": []
+              },
+              "air": {
+                "endpoint_refs": [
+                  "AIR-0036",
+                  "AIR-0037"
+                ],
+                "domestic_endpoint_refs": []
+              }
+            },
+            "road_transit_refs": [
+              "ROAD-0505",
+              "ROAD-0506"
+            ],
+            "domestic_road_without_third_country_refs": [],
+            "actual_services": null
+          }
+        },
+        "proposal": [
+          "Use exact W101 envelopes and candidate route IDs. Compare actual facility requirements and capacity, avoid summing duplicated same-semantic service numbers.",
+          "Cross-check W85 verified route-cell design, authorize real roads/ports at gameplay time only."
+        ],
+        "unknown": [
+          "route geometry/port/road/rail/air realization and service schedules",
+          "actually delivered service capacity, verified networks, facility inventory, land rights, staffing"
+        ],
+        "sources": [
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-transport-r01/road-corridors.json",
+            "blob_sha": "580dfac55fb9a58d6d49f68c8c2db534e306b940",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "endpoint hub country=N13; transit refs separate"
+          },
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-transport-r01/sea-corridors.json",
+            "blob_sha": "c4c29d93a319d6155c7d388d6f656c4122f036f9",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "endpoint hub country=N13"
+          },
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-transport-r01/rail-corridor-candidates.json",
+            "blob_sha": "f6eb60be2c95cb69be4bc19b92fe62b6f96cdbc8",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "endpoint hub country=N13"
+          },
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-transport-r01/air-link-candidates.json",
+            "blob_sha": "00c1f370cbbfacc04b7d648424bcaf4c25802174",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "endpoint hub country=N13"
+          },
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-utilities-r01/utility-zone-candidates.json",
+            "blob_sha": "44928470862bc4dce641db1e838d21efad97dd18",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "country_id=N13"
+          },
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-housing-r01/country-housing-comparison.json",
+            "blob_sha": "06a62b5d66c37286ba897c446648d4707e5f9f65",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "country_id=N13"
+          },
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-education-r01/country-education-envelopes.json",
+            "blob_sha": "3d3ffe9b556f19a17e8a366aab2a1ee91297978b",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "country_id=N13"
+          },
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-health-r01/country-health-envelopes.json",
+            "blob_sha": "6176f36fe533727af0ab9545446eb751a6fba533",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "country_id=N13"
+          },
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-safety-network-r01/country-safety-surveys.json",
+            "blob_sha": "97d0f796a367557238f1cfc55377fbd4fec4d65a",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "country_id=N13"
+          },
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-digital-r01/country-digital-surveys.json",
+            "blob_sha": "eede152fc3dcbc162a64b9c400c1f4f443b04458",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "id=N13"
+          },
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-commerce-r01/commerce-input.json",
+            "blob_sha": "87820188b8b68902214c1b7842210370cd537d7c",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "countries[id=N13]"
+          },
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-business-generation-r01/national-demand-envelopes.tsv",
+            "blob_sha": "66bdd6257c70684231072136d9c20725d76ba49e",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "country_id=N13"
+          }
+        ],
+        "status": "draft_not_adopted"
+      },
+      "daily_life": {
+        "known": {
+          "demography": {
+            "population_candidate": 362922,
+            "urban_candidate": 208308,
+            "rural_candidate": 154614,
+            "age_cohorts_candidate": {
+              "0_17": 76214,
+              "18_29": 61697,
+              "30_64": 163315,
+              "65_plus": 61696
+            },
+            "household_count_candidate": 168259,
+            "non_private_group_setting_people_candidate": 2856,
+            "zone_ids": [
+              "U-N13-U01",
+              "R-N13"
+            ],
+            "urban_hub_ids": [
+              "N13-U01"
+            ],
+            "actual_person_ids": null,
+            "actual_household_ids": null,
+            "actual_employed_people": null
+          },
+          "economy_demand_14d": {
+            "grocery": 13112418,
+            "diner": 2130306,
+            "transit": 2546922,
+            "clinic": 36292,
+            "repair": 14517,
+            "clothes": 31654,
+            "leisure": 56049
+          }
+        },
+        "proposal": [
+          "服飾を学ぶ店員・職人：布地、サイズ、リヴごとの体型、店頭寸法調整、勤務・休憩・月の収入、作品の販売。",
+          "家族経営の小宿で働くリヴ：予約変更、稼働客室、清掃・飲食の品揃え、歴史街区の規制・休息。",
+          "地元の文化施設の技術者：展示準備、備品の移動、立体形状と作業者の技能、文化活動への参加。"
+        ],
+        "unknown": [
+          "personal names, character parameters, relationships, actual income, residence, individual IDs, acceptance evidence"
+        ],
+        "sources": [
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-demography-r01/present-age-country-candidates.json",
+            "blob_sha": "1805293f73514462861f1ad0b7c6f2f3ec5d3ed3",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "country_id=N13"
+          },
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-demography-r01/household-zone-candidates.json",
+            "blob_sha": "8a9ac824427e3177c987a0f3c309f7d1284061fd",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "country_id=N13"
+          },
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-housing-r01/country-housing-comparison.json",
+            "blob_sha": "06a62b5d66c37286ba897c446648d4707e5f9f65",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "country_id=N13"
+          },
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-employment-r01/country-employment-envelopes.json",
+            "blob_sha": "c5051524569dc08d0d5d631a46b2f2b4d2419ac7",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "country_id=N13"
+          },
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-business-generation-r01/national-demand-envelopes.tsv",
+            "blob_sha": "66bdd6257c70684231072136d9c20725d76ba49e",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "country_id=N13"
+          }
+        ],
+        "status": "draft_not_adopted"
+      },
+      "cross_border": {
+        "known": {
+          "geographic_forum": "RF02",
+          "international_interest_candidate": {
+            "IO01": "participation_candidate",
+            "IO02": "participation_candidate",
+            "IO03": "observer_candidate",
+            "IO04": "participation_candidate",
+            "IO05": "observer_candidate",
+            "IO06": "observer_candidate",
+            "IO07": "participation_candidate"
+          },
+          "ratified_organization_ids": []
+        },
+        "proposal": "VLS独自通貨候補・RF02参加候補は正式加盟ではない。観光の越境旅程には実際の通行・乗継・営業状態・宿泊予約・在庫・滞在権を必要条件とする。U01海路候補0を理由に海外観光や地域港湾を禁止しないが、未作成の港を利用可能とはしない。",
+        "unknown": [
+          "actual treaty ratification, migration, tariff, trade, transit, exchange rates"
+        ],
+        "sources": [
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-international-r01/country-international-candidates.json",
+            "blob_sha": "a2df6ad7332f5b4527e49bcae1af0a89ca44da6a",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "country_id=N13"
+          },
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-international-r01/organization-candidates.json",
+            "blob_sha": "75d45913d700df9c7bc7c42cb50c8d9d4ee11a37",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "candidate organization IDs from W84, no ratification"
+          },
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-currencies-r01/country-currencies.tsv",
+            "blob_sha": "9cac3f6f420b5c280e8ee62d417fd7396a5a0ea1",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "country_id=N13"
+          },
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-transport-r01/sea-corridors.json",
+            "blob_sha": "c4c29d93a319d6155c7d388d6f656c4122f036f9",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "endpoint hub country=N13"
+          },
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-transport-r01/road-corridors.json",
+            "blob_sha": "580dfac55fb9a58d6d49f68c8c2db534e306b940",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "endpoint hub country=N13; transit refs separate"
+          }
+        ],
+        "status": "draft_not_adopted"
+      },
+      "evaluation": {
+        "test_name": "歴史地区の宿・服飾・生活アクセス",
+        "expected_design_gate": "客室予約・清掃・食材/衣類在庫・利用者の移動・文化施設容量を同一の世界状態で照合。人気日・休業・身体能力差のある利用者、地元リヴの住居費/生活動線と観光需要を同じ条件で比較。架空の無限収容・在庫は不合格。",
+        "status": "not_implemented_not_tested"
+      },
+      "real_world_reference": {
+        "prior_motif": "南ヨーロッパの内海・半島",
+        "new_research_only": true,
+        "geography_and_city": [
+          {
+            "place": "イタリア・フィレンツェ",
+            "reference_characteristics": "歴史街区の建築材料・広場・街路の保全",
+            "LIVS_use_proposal": "カレストラの旧街区の形と生活/保全制度の参考。ルネサンス作品や実在建築は模写しない。",
+            "source_url": "https://whc.unesco.org/en/list/174"
+          },
+          {
+            "place": "イタリア・ローマ／ナヴォーナ広場・カンポ・デ・フィオーリ周辺",
+            "reference_characteristics": "広場近くの商店・工芸・飲食と実生活",
+            "LIVS_use_proposal": "住居・歩行・店舗・文化の関係を抽象化。具体的な地図・建築・ブランドを転載しない。",
+            "source_url": "https://www.turismoroma.it/en/node/31551"
+          },
+          {
+            "place": "イタリア・フィレンツェ",
+            "reference_characteristics": "観光・居住者・交通の共存と調査",
+            "LIVS_use_proposal": "観光容量と街区の暮らしの比較、アクセス改善の検証設計へ。",
+            "source_url": "https://whc.unesco.org/en/canopy/florence-monitoring/"
+          }
+        ],
+        "institutions_and_education": [
+          {
+            "model": "UNESCO・フィレンツェ文化財管理",
+            "source_url": "https://whc.unesco.org/en/canopy/florence-monitoring/",
+            "LIVS_use_proposal": "文化財の保全、住環境、観光の需要との調整を参考。法そのものを転載しない。"
+          }
+        ],
+        "enterprise_references": [
+          {
+            "org_id": "G10",
+            "reference": "OVS Work Uniform（衣料・通勤服・仕事着）",
+            "source_url": "https://uniform.ovs.it/en_GB/what-we-do",
+            "LIVS_use_proposal": "用途・対象・仕事着の調達・個別化を比較。生地や外観・ロゴは別設計。"
+          },
+          {
+            "org_id": "D-N13",
+            "reference": "UNA Italian Hospitality（宿泊と地域体験）",
+            "source_url": "https://www.gruppouna.it/en/about-us/territory-presence",
+            "LIVS_use_proposal": "複数の宿泊タイプ、地域体験・業務旅行の用途の違いを比較。ホテルデザインと価格は新規。"
+          }
+        ]
+      }
+    },
+    {
+      "country_id": "N14",
+      "source_commit": "a66101ec4055a737f440addcd0ae17aaad8fd29a",
+      "status": "draft_not_adopted",
+      "formal_adoption": false,
+      "runtime_ids": null,
+      "identity": {
+        "known": {
+          "display_ja": "ドレヴァニ",
+          "display_en": "Drevani",
+          "prototype_status": "W69_prototype_name",
+          "formal_ja": null,
+          "formal_en": null,
+          "formal_adoption": false
+        },
+        "proposal": {
+          "working_name": "ドレヴァニ（Drevani）",
+          "formal_name_candidate": "ドレヴァニ地域共和国 / Republic of Drevani（国号草案）",
+          "flag_concept": "暗い青の地に淡緑の斜め帯と銀の二本の並行線。平原・水系・地域を結ぶ移動と記録の象徴。実在国旗と異なる新規配色と構成。"
+        },
+        "unknown": [
+          "official name",
+          "flag shape, proportions, adoption",
+          "citizenship rules"
+        ],
+        "sources": [
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-nations-r01/nation-prototypes.tsv",
+            "blob_sha": "cd4b7cd30ad41bab2950ac6bc1bf463e3f28f0a4",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "id=N14"
+          }
+        ],
+        "status": "draft_not_adopted"
+      },
+      "geography": {
+        "known": {
+          "atlas_grid_index": 14,
+          "land_cells": 5542,
+          "land_km2": 24181.537,
+          "mainland_overlap_counts_C1_C6": [
+            0,
+            5542,
+            0,
+            0,
+            0,
+            0
+          ],
+          "continental_survey": {
+            "region": "C2",
+            "basis": "W69_prototype"
+          },
+          "geographic_forum": "RF02",
+          "forum_basis": "largest established mainland-grid overlap (geographical invitation only)",
+          "formal_border": false,
+          "full_natural_replay": false,
+          "local_patch": null
+        },
+        "proposal": {
+          "motif_from_W69": "東ヨーロッパの平原と河川",
+          "geography_only_reference": true
+        },
+        "unknown": [
+          "district boundaries, local elevation, water availability",
+          "history of natural changes, formal international borders",
+          "detailed geo QA in separate WORLD103 geography track"
+        ],
+        "sources": [
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-borders-r01/atlas-review.json",
+            "blob_sha": "df24dd2259ce5fafea38cd0cf113e2a28cf21372",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "territories[id=N14]"
+          },
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-nations-r01/nation-prototypes.tsv",
+            "blob_sha": "cd4b7cd30ad41bab2950ac6bc1bf463e3f28f0a4",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "id=N14"
+          },
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-land-use-r01/country-land-use-candidates.json",
+            "blob_sha": "2525ce91bae6e39c163c432f6aee40e39e897576",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "country_id=N14"
+          },
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-food-r01/country-food-candidates.json",
+            "blob_sha": "469ccb353a048d87e2f07562b65f11bb4dccaa29",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "country_id=N14"
+          }
+        ],
+        "status": "draft_not_adopted"
+      },
+      "history": {
+        "known": {
+          "prototype_context": {
+            "history_context_ids": [
+              "CV06",
+              "CV07"
+            ],
+            "relation": "context",
+            "language_id": "L13",
+            "language_family_id": "F08",
+            "standard_candidate": "ドレヴ語",
+            "contact_language_ids": [
+              "L01",
+              "L10",
+              "L12"
+            ],
+            "political_direction": "平原各地域の制度統合と自治",
+            "economic_direction": "農業・鉄道・素材産業・研究",
+            "cultural_direction": "広域交流・出版・地域ごとの建築や音楽"
+          },
+          "nearest_context_survey": "CV07",
+          "event_candidates": [
+            {
+              "event_id": "CV06-E1",
+              "region_id": "CV06",
+              "time_relative_world_year": -7200,
+              "category": "生活圏",
+              "description": "河川・山地・近海を使う生活",
+              "parents": [],
+              "status": "draft",
+              "evidence": "fictional historical hypothesis; geographic reference only",
+              "physical_and_social_prerequisites_verified": false
+            },
+            {
+              "event_id": "CV06-E2",
+              "region_id": "CV06",
+              "time_relative_world_year": -4800,
+              "category": "都市・地域制度",
+              "description": "小規模都市と自治的な市場",
+              "parents": [
+                "CV06-E1"
+              ],
+              "status": "draft",
+              "evidence": "fictional historical hypothesis; geographic reference only",
+              "physical_and_social_prerequisites_verified": false
+            },
+            {
+              "event_id": "CV06-E3",
+              "region_id": "CV06",
+              "time_relative_world_year": -3350,
+              "category": "広域連携",
+              "description": "内海交易・都市連合と独立制度",
+              "parents": [
+                "CV06-E2"
+              ],
+              "status": "draft",
+              "evidence": "fictional historical hypothesis; geographic reference only",
+              "physical_and_social_prerequisites_verified": false
+            },
+            {
+              "event_id": "CV06-E4",
+              "region_id": "CV06",
+              "time_relative_world_year": -440,
+              "category": "工業・技術",
+              "description": "港湾工業と製造技術の普及",
+              "parents": [
+                "CV06-E3"
+              ],
+              "status": "draft",
+              "evidence": "fictional historical hypothesis; geographic reference only",
+              "physical_and_social_prerequisites_verified": false
+            },
+            {
+              "event_id": "CV07-E1",
+              "region_id": "CV07",
+              "time_relative_world_year": -7400,
+              "category": "生活圏",
+              "description": "内海沿岸と季節水の利用",
+              "parents": [],
+              "status": "draft",
+              "evidence": "fictional historical hypothesis; geographic reference only",
+              "physical_and_social_prerequisites_verified": false
+            },
+            {
+              "event_id": "CV07-E2",
+              "region_id": "CV07",
+              "time_relative_world_year": -5950,
+              "category": "都市・地域制度",
+              "description": "交易港と内陸集落の制度",
+              "parents": [
+                "CV07-E1"
+              ],
+              "status": "draft",
+              "evidence": "fictional historical hypothesis; geographic reference only",
+              "physical_and_social_prerequisites_verified": false
+            },
+            {
+              "event_id": "CV07-E3",
+              "region_id": "CV07",
+              "time_relative_world_year": -3900,
+              "category": "広域連携",
+              "description": "海上・陸上交易の協定・都市国家",
+              "parents": [
+                "CV07-E2"
+              ],
+              "status": "draft",
+              "evidence": "fictional historical hypothesis; geographic reference only",
+              "physical_and_social_prerequisites_verified": false
+            },
+            {
+              "event_id": "CV07-E4",
+              "region_id": "CV07",
+              "time_relative_world_year": -350,
+              "category": "工業・技術",
+              "description": "港湾交通・産業の再編",
+              "parents": [
+                "CV07-E3"
+              ],
+              "status": "draft",
+              "evidence": "fictional historical hypothesis; geographic reference only",
+              "physical_and_social_prerequisites_verified": false
+            }
+          ]
+        },
+        "proposal": "CV06/CV07は交流の文脈で祖先を確定しない。平原諸地域の市場・自治・記録が発展し、農産物流・交通網・出版や研究の共有を背景に、行政と地域自治の制度を再編した仮説。地域ごとの連合・分岐・移住史や街区の建築更新は独自の時系列で具体化。",
+        "unknown": [
+          "local event chronology and dates",
+          "calculated causal and material conditions",
+          "national calendar adoption, founding date, migration and border history"
+        ],
+        "sources": [
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-history-r01/history-review.json",
+            "blob_sha": "c484f611fcb07ae8a4f396f492245e113395023e",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "regions[region_id in CV06,CV07]"
+          },
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-calendar-r01/calendar-review.json",
+            "blob_sha": "166a70090a88a9c493c1c8d6bf0c4a3a61137350",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "CAL-COMMON-R01"
+          },
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-nations-r01/nation-prototypes.tsv",
+            "blob_sha": "cd4b7cd30ad41bab2950ac6bc1bf463e3f28f0a4",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "id=N14"
+          }
+        ],
+        "status": "draft_not_adopted"
+      },
+      "culture": {
+        "known": {
+          "leisure_demand_14d": 55854,
+          "language_id": "L13",
+          "language_family_id": "F08",
+          "contact_language_ids": [
+            "L01",
+            "L10",
+            "L12"
+          ]
+        },
+        "proposal": [
+          "ドレヴ語L13/F08。地方ごとの音・屈折と文字差、L01/L10/L12との生活言語の接触を検証。共通語以外の家庭言語・地域文化を維持。",
+          "「綴りと収穫の市」（仮名）：季節に応じた農産物・地域の出版・工芸・作品展示、本人が選べる地域文化行事。宗教行事と世俗行事は別主体で設計。",
+          "平原集落と都市の古い街区、近代の集合住宅・広場・学校の併存。穀物・根菜・保存食品は産地、水と土質・加工設備の成立後に具体化。"
+        ],
+        "unknown": [
+          "religions, rites, official/local languages, group distribution, clothing, food and heritage adoption",
+          "all specific arts, copyrighted music/works are not reproduced"
+        ],
+        "sources": [
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-nations-r01/nation-prototypes.tsv",
+            "blob_sha": "cd4b7cd30ad41bab2950ac6bc1bf463e3f28f0a4",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "id=N14"
+          },
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-nations-r01/language-families.tsv",
+            "blob_sha": "07a22fbbef9beb7b74db7aefa6bbd020b4b7030b",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "id=F08"
+          },
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-culture-r01/country-culture-surveys.json",
+            "blob_sha": "bd0a905e59bcefcb95168c280ca5ce7ae5f7dd1f",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "id=N14"
+          }
+        ],
+        "status": "draft_not_adopted"
+      },
+      "institutions": {
+        "known": {
+          "constitutional_form_candidate": "SP",
+          "territorial_form_candidate": "D",
+          "primary_economic_hub_candidate": "N14-U01",
+          "primary_city_display_ja": "ノヴェラド",
+          "government_seat_candidate": "N14-U01",
+          "government_seat_display_ja": "ノヴェラド",
+          "capital_adopted": false,
+          "service_policy_candidate": {
+            "health": "T",
+            "education": "M",
+            "pension": "B",
+            "unemployment": "C"
+          },
+          "fiscal_candidate": {
+            "tax": "D",
+            "local": "B"
+          },
+          "justice_candidate": {
+            "public_safety": "N",
+            "court": "H"
+          },
+          "land_rights_candidate": "P",
+          "currency_candidate": {
+            "id": "CUR-N14",
+            "code": "DRV",
+            "name": "ドレヴァニ・ドラヴ",
+            "shared": false
+          },
+          "international_interest_candidate": {
+            "IO01": "participation_candidate",
+            "IO02": "participation_candidate",
+            "IO03": "participation_candidate",
+            "IO04": "participation_candidate",
+            "IO05": "participation_candidate",
+            "IO06": "open_invitation",
+            "IO07": "participation_candidate"
+          },
+          "regional_interest_candidate": "participation_candidate",
+          "ratified_organization_ids": [],
+          "actual_institution_ids": null
+        },
+        "proposal": "SP/D。直接選挙の大統領と議会に責任を持つ内閣の役割を分ける半大統領制候補。自治体の教育・農業支援・地域交通の権限を地域ごとに設計。複数地域法と上級審の適用関係、権限争いと異議申立ての手続を明記。",
+        "unknown": [
+          "formal laws, tax thresholds, actual budgets, elections, institutions and eligibility",
+          "legal enforcement evidence and permissions, staff and entities"
+        ],
+        "sources": [
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-governance-r01/country-governance-candidates.json",
+            "blob_sha": "37055b89116145879958454ed22c7cbdacd51d4c",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "country_id=N14"
+          },
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-public-services-r01/country-service-candidates.json",
+            "blob_sha": "1128926a311d444c4294eea433075f0b74c87506",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "country_id=N14"
+          },
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-fiscal-r01/country-fiscal-candidates.json",
+            "blob_sha": "1223909b8d6364167dfc6f8f9e4b98fc6c878abe",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "country_id=N14"
+          },
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-justice-r01/country-justice-candidates.json",
+            "blob_sha": "f00ce91967ee754b871d577ea25e131860538ffa",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "country_id=N14"
+          },
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-land-rights-r01/country-land-rights-candidates.json",
+            "blob_sha": "5e3da19bb46fb1e25709d6069b8b76c4dd74800b",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "country_id=N14"
+          },
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-international-r01/country-international-candidates.json",
+            "blob_sha": "a2df6ad7332f5b4527e49bcae1af0a89ca44da6a",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "country_id=N14"
+          },
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-currencies-r01/country-currencies.tsv",
+            "blob_sha": "9cac3f6f420b5c280e8ee62d417fd7396a5a0ea1",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "country_id=N14"
+          }
+        ],
+        "status": "draft_not_adopted"
+      },
+      "economy_brands": {
+        "known": {
+          "economy": {
+            "wage_80h_index": 0.277512,
+            "common_basket_price_index": 0.613914,
+            "priority_tech_ids": [
+              "T01",
+              "T08",
+              "T11",
+              "T12",
+              "T13",
+              "T14",
+              "T15",
+              "T16",
+              "T18",
+              "T19",
+              "T21"
+            ],
+            "industry_direction": "農業・鉄道・素材産業・研究",
+            "sector_survey_ids": [
+              "B02",
+              "B03",
+              "M01",
+              "R01"
+            ],
+            "organization_ids": [
+              "D-N14"
+            ],
+            "brand_ids": [
+              "BR-D-N14"
+            ],
+            "jobs": {
+              "available_people_candidate": 181213,
+              "planned_slots_candidate": 152028,
+              "group_match_ceiling": 148724
+            },
+            "landuse_candidate_km2": {
+              "urban_footprint": 25.49926,
+              "rural_footprint": 36.669368,
+              "nonforest_crop": 353.957136,
+              "nonforest_pasture": 5.235988,
+              "forest_history_conditional": 0,
+              "restoration_candidate": 0,
+              "protection_reservation": 128.2817,
+              "unassigned": 23631.893335
+            },
+            "food_candidate": {
+              "allocated_area_km2": 82.903,
+              "actual_crop_yield": null,
+              "actual_import_supply": null
+            },
+            "demand_14d": {
+              "grocery": 12946026,
+              "diner": 2140122,
+              "transit": 2565138,
+              "clinic": 35919,
+              "repair": 14368,
+              "clothes": 31519,
+              "leisure": 55854
+            },
+            "actual_market_exchange_rate": null,
+            "actual_company_ids": null
+          },
+          "organization_candidates": [
+            {
+              "id": "D-N14",
+              "country_id": "N14",
+              "city_id": "N14-U01",
+              "city_name_ja": "ノヴェラド",
+              "org_ja": "ノヴェラド移動サービス",
+              "org_en": "Noverad Transit Services",
+              "brand_id": "BR-D-N14",
+              "brand_ja": "ノヴェラド交通",
+              "brand_en": "Noverad Transit Services",
+              "scope": "domestic or regional enterprise seed candidate",
+              "chain_id": "B02",
+              "sector": "輸送・生活移動",
+              "product_example": "車両・運行・整備",
+              "required": "道路/線路・車両・資格・需要",
+              "industry_basis": "農業・鉄道・素材産業・研究",
+              "origin_period": "地域の産業・家族事業・組織の沿革候補; 法人格や設立年は未決",
+              "registered": false,
+              "actual_facility_verified": false,
+              "market_available": false,
+              "brand_design_approved": false,
+              "reference_only": [
+                "PKP Intercity（ポーランド・交通運行、機能比較）",
+                "https://regulamin-eic.intercity.pl/files/Tekst_ujednolicony_Regulamin_e-IC_zmiany_1-32_FK.pdf#page=13",
+                "乗継・予約と乗車権の考え方を参考。LIVSの運行経路と料金・法は独自。"
+              ]
+            }
+          ]
+        },
+        "proposal": {
+          "focus": [
+            "D-N14：ノヴェラド移動サービス／車両・運行・整備。地域の旅客・配送・移動を扱い、予約・定員・遅れ・燃料/充電・整備部品・担当者の資格と勤怠を状態に結ぶ。",
+            "B02/B03/M01/R01。農業・素材・交通・食品加工・研究の連動。資源採取は資源分布/権利の検証前には実生産や税収を計上しない。"
+          ],
+          "new_brand_direction_candidates": [
+            {
+              "org_id": "D-N14",
+              "identity": "地域の日常移動と物資を繋ぐ",
+              "visual_direction": "墨青・淡緑、車両や時刻表で認識しやすい独自の曲線記号",
+              "target_case": "地域通勤者・学生・事業者・物流",
+              "offer_design": "車両運行・予約・整備・配送。",
+              "actual_logo": null,
+              "actual_price": null,
+              "formal_adoption": false
+            }
+          ]
+        },
+        "unknown": [
+          "actual firm/product model/design/logo, registered company, facilities, prices, trades, inventories, tariffs, production/yield",
+          "new local stores after detailed people/land/capacity generation"
+        ],
+        "sources": [
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-economy-r01/country-economic-candidates.json",
+            "blob_sha": "155a16c01290c8899660e85cc09ac1caefac9706",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "country_id=N14"
+          },
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-brands-r01/organization-candidates.json",
+            "blob_sha": "dc80c4897d5fdf9adfbd2595bd0b34861708b6d5",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "country_id=N14"
+          },
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-industry-r01/country-industry-review-candidates.json",
+            "blob_sha": "d1377a130b1ec51583ac6cc974736e562fd3b2ab",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "country_id=N14"
+          },
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-employment-r01/country-employment-envelopes.json",
+            "blob_sha": "c5051524569dc08d0d5d631a46b2f2b4d2419ac7",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "country_id=N14"
+          },
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-technology-r01/country-industry-candidates.json",
+            "blob_sha": "3badc941ff3fc4e357e0f9f712f558bc53f863f0",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "id=N14"
+          },
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-food-r01/country-food-candidates.json",
+            "blob_sha": "469ccb353a048d87e2f07562b65f11bb4dccaa29",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "country_id=N14"
+          },
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-land-use-r01/country-land-use-candidates.json",
+            "blob_sha": "2525ce91bae6e39c163c432f6aee40e39e897576",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "country_id=N14"
+          }
+        ],
+        "status": "draft_not_adopted"
+      },
+      "settlements": {
+        "known": {
+          "people": {
+            "population_candidate": 359194,
+            "urban_candidate": 212508,
+            "rural_candidate": 146686,
+            "age_cohorts_candidate": {
+              "0_17": 75431,
+              "18_29": 61063,
+              "30_64": 161638,
+              "65_plus": 61062
+            },
+            "household_count_candidate": 166960,
+            "non_private_group_setting_people_candidate": 2858,
+            "zone_ids": [
+              "U-N14-U01",
+              "R-N14"
+            ],
+            "urban_hub_ids": [
+              "N14-U01"
+            ],
+            "actual_person_ids": null,
+            "actual_household_ids": null,
+            "actual_employed_people": null
+          },
+          "urban_centers": [
+            {
+              "country_id": "N14",
+              "hub_id": "N14-U01",
+              "name_ja": "ノヴェラド",
+              "name_en": "Noverad",
+              "cell_id": "661738",
+              "longitude": "28.62",
+              "latitude": "44.910389",
+              "center_population": "138130",
+              "other_urban_in_catchment": "74378",
+              "catchment_urban_total": "212508",
+              "river_or_lake_context": "True",
+              "coastal_context": "False",
+              "rainfed_context": "True",
+              "primary": "True",
+              "capital_adopted": "False",
+              "water_supply_verified": "False",
+              "road_or_port_verified": "False"
+            }
+          ]
+        },
+        "proposal": [
+          {
+            "raw_id": "N14-U01",
+            "display_ja": "ノヴェラド",
+            "label_status": "retained_W73",
+            "role_proposal": "河川・湖の文脈を持つ唯一の都市拠点／行政と経済の中心",
+            "design_proposal": "河川平野の地域機関、輸送・整備、農産集荷、学校と研究室、現代の多様な集合住宅・修復した古い街区・商店。鉄道参照0件なので線路敷設・乗換は条件つき。",
+            "raw_W73": {
+              "country_id": "N14",
+              "hub_id": "N14-U01",
+              "name_ja": "ノヴェラド",
+              "name_en": "Noverad",
+              "cell_id": "661738",
+              "longitude": "28.62",
+              "latitude": "44.910389",
+              "center_population": "138130",
+              "other_urban_in_catchment": "74378",
+              "catchment_urban_total": "212508",
+              "river_or_lake_context": "True",
+              "coastal_context": "False",
+              "rainfed_context": "True",
+              "primary": "True",
+              "capital_adopted": "False",
+              "water_supply_verified": "False",
+              "road_or_port_verified": "False"
+            },
+            "formal_name": null,
+            "actual_facility_ids": null
+          },
+          {
+            "raw_id": "R-N14",
+            "display_ja": "広域平原・河川生活域（地域名・境界未定）",
+            "label_status": "new_W103_proposal",
+            "role_proposal": "非都市集約",
+            "design_proposal": "農地・自然保全、農産物の収穫・保管・運搬、地域の学校・医療・小規模工房。水源や河川の位置は別途照合。",
+            "raw_W73": null,
+            "formal_name": null,
+            "actual_facility_ids": null
+          }
+        ],
+        "unknown": [
+          "formal administrative region names and bounds",
+          "actual housing, building placement and actual population",
+          "actual household, settlement, rural individual identities and facilities"
+        ],
+        "sources": [
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-cities-r01/countries.tsv",
+            "blob_sha": "b09ea672dcc83f7cf078210c465e89ef348eb23f",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "id=N14"
+          },
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-cities-r01/urban-centers.tsv",
+            "blob_sha": "a0a08faba08d68f23f350e474c7bded4ab30f9a2",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "country_id=N14"
+          },
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-employment-r01/zone-employment-envelopes.json",
+            "blob_sha": "66b201d952125a657c51173394ddfdd8d369b8c5",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "country_id=N14"
+          },
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-demography-r01/household-zone-candidates.json",
+            "blob_sha": "8a9ac824427e3177c987a0f3c309f7d1284061fd",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "country_id=N14"
+          },
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-population-r01/country-populations.tsv",
+            "blob_sha": "64cd9cea88739176e26c9b4b47a687241296d266",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "id=N14"
+          },
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-demography-r01/present-age-country-candidates.json",
+            "blob_sha": "1805293f73514462861f1ad0b7c6f2f3ec5d3ed3",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "country_id=N14"
+          }
+        ],
+        "status": "draft_not_adopted"
+      },
+      "networks_services": {
+        "known": {
+          "service_envelopes": {
+            "housing": {
+              "stock_units_candidate": 175308,
+              "usable_units_candidate": 158666,
+              "matched_ceiling": 55531,
+              "unmatched_households_at_ceiling": 111429
+            },
+            "utility": {
+              "water_L_14d": 521301760,
+              "electricity_Wh_14d": 14520100000,
+              "possible_simultaneous_connections": 93089
+            },
+            "education": {
+              "course_seats_candidate": 78108,
+              "course_service_ceiling": 30632
+            },
+            "health": {
+              "W79_clinic_combined": 35919,
+              "W95_clinic_components": 35920,
+              "clinic_rounding_delta_W79_minus_W95": -1,
+              "request_envelope": {
+                "primary": 28736,
+                "specialist": 7184,
+                "emergency": 718,
+                "inpatient": 3592,
+                "pharmacy": 21552,
+                "care": 109912
+              },
+              "service_ceiling": {
+                "primary": 13154,
+                "specialist": 3288,
+                "emergency": 328,
+                "inpatient": 1644,
+                "pharmacy": 9865,
+                "care": 50312
+              },
+              "units": {
+                "primary": "clinic requests",
+                "specialist": "clinic requests",
+                "emergency": "calls",
+                "inpatient": "bed_day_equivalent",
+                "pharmacy": "fulfillment",
+                "care": "care_hours_equivalent"
+              }
+            },
+            "safety": {
+              "local_context_hubs": 0,
+              "medical_request_14d": 718,
+              "medical_service_ceiling_W95": 328,
+              "semantic": "same_W95_emergency_not_additional"
+            },
+            "digital": {
+              "connection_envelope": 93089,
+              "semantic": "same_W86_utility_possible_connections_not_additional"
+            },
+            "culture": {
+              "leisure_demand": 55854,
+              "semantic": "same_W79_W96_leisure_demand_not_additional"
+            },
+            "actual_facility_ids": null,
+            "actual_capacities": null
+          },
+          "transport": {
+            "modes": {
+              "road": {
+                "endpoint_refs": [
+                  "ROAD-0013",
+                  "ROAD-0091",
+                  "ROAD-0092"
+                ],
+                "domestic_endpoint_refs": []
+              },
+              "sea": {
+                "endpoint_refs": [],
+                "domestic_endpoint_refs": []
+              },
+              "rail": {
+                "endpoint_refs": [],
+                "domestic_endpoint_refs": []
+              },
+              "air": {
+                "endpoint_refs": [
+                  "AIR-0038",
+                  "AIR-0039",
+                  "AIR-0040"
+                ],
+                "domestic_endpoint_refs": []
+              }
+            },
+            "road_transit_refs": [],
+            "domestic_road_without_third_country_refs": [],
+            "actual_services": null
+          }
+        },
+        "proposal": [
+          "Use exact W101 envelopes and candidate route IDs. Compare actual facility requirements and capacity, avoid summing duplicated same-semantic service numbers.",
+          "Cross-check W85 verified route-cell design, authorize real roads/ports at gameplay time only."
+        ],
+        "unknown": [
+          "route geometry/port/road/rail/air realization and service schedules",
+          "actually delivered service capacity, verified networks, facility inventory, land rights, staffing"
+        ],
+        "sources": [
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-transport-r01/road-corridors.json",
+            "blob_sha": "580dfac55fb9a58d6d49f68c8c2db534e306b940",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "endpoint hub country=N14; transit refs separate"
+          },
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-transport-r01/sea-corridors.json",
+            "blob_sha": "c4c29d93a319d6155c7d388d6f656c4122f036f9",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "endpoint hub country=N14"
+          },
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-transport-r01/rail-corridor-candidates.json",
+            "blob_sha": "f6eb60be2c95cb69be4bc19b92fe62b6f96cdbc8",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "endpoint hub country=N14"
+          },
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-transport-r01/air-link-candidates.json",
+            "blob_sha": "00c1f370cbbfacc04b7d648424bcaf4c25802174",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "endpoint hub country=N14"
+          },
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-utilities-r01/utility-zone-candidates.json",
+            "blob_sha": "44928470862bc4dce641db1e838d21efad97dd18",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "country_id=N14"
+          },
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-housing-r01/country-housing-comparison.json",
+            "blob_sha": "06a62b5d66c37286ba897c446648d4707e5f9f65",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "country_id=N14"
+          },
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-education-r01/country-education-envelopes.json",
+            "blob_sha": "3d3ffe9b556f19a17e8a366aab2a1ee91297978b",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "country_id=N14"
+          },
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-health-r01/country-health-envelopes.json",
+            "blob_sha": "6176f36fe533727af0ab9545446eb751a6fba533",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "country_id=N14"
+          },
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-safety-network-r01/country-safety-surveys.json",
+            "blob_sha": "97d0f796a367557238f1cfc55377fbd4fec4d65a",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "country_id=N14"
+          },
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-digital-r01/country-digital-surveys.json",
+            "blob_sha": "eede152fc3dcbc162a64b9c400c1f4f443b04458",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "id=N14"
+          },
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-commerce-r01/commerce-input.json",
+            "blob_sha": "87820188b8b68902214c1b7842210370cd537d7c",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "countries[id=N14]"
+          },
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-business-generation-r01/national-demand-envelopes.tsv",
+            "blob_sha": "66bdd6257c70684231072136d9c20725d76ba49e",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "country_id=N14"
+          }
+        ],
+        "status": "draft_not_adopted"
+      },
+      "daily_life": {
+        "known": {
+          "demography": {
+            "population_candidate": 359194,
+            "urban_candidate": 212508,
+            "rural_candidate": 146686,
+            "age_cohorts_candidate": {
+              "0_17": 75431,
+              "18_29": 61063,
+              "30_64": 161638,
+              "65_plus": 61062
+            },
+            "household_count_candidate": 166960,
+            "non_private_group_setting_people_candidate": 2858,
+            "zone_ids": [
+              "U-N14-U01",
+              "R-N14"
+            ],
+            "urban_hub_ids": [
+              "N14-U01"
+            ],
+            "actual_person_ids": null,
+            "actual_household_ids": null,
+            "actual_employed_people": null
+          },
+          "economy_demand_14d": {
+            "grocery": 12946026,
+            "diner": 2140122,
+            "transit": 2565138,
+            "clinic": 35919,
+            "repair": 14368,
+            "clothes": 31519,
+            "leisure": 55854
+          }
+        },
+        "proposal": [
+          "農産集荷担当：作物の成長・収穫・格付け、出荷予約、車両積載、運行の遅れ、農家の精算。",
+          "地域公共交通の整備士：部品、点検、運行状態、代替車の手配と時刻・勤務・疲労。",
+          "出版社・研究を志す学生：地域学校、実際の学習・職場見学、図書館、交通の接続、将来の就業応募。"
+        ],
+        "unknown": [
+          "personal names, character parameters, relationships, actual income, residence, individual IDs, acceptance evidence"
+        ],
+        "sources": [
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-demography-r01/present-age-country-candidates.json",
+            "blob_sha": "1805293f73514462861f1ad0b7c6f2f3ec5d3ed3",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "country_id=N14"
+          },
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-demography-r01/household-zone-candidates.json",
+            "blob_sha": "8a9ac824427e3177c987a0f3c309f7d1284061fd",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "country_id=N14"
+          },
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-housing-r01/country-housing-comparison.json",
+            "blob_sha": "06a62b5d66c37286ba897c446648d4707e5f9f65",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "country_id=N14"
+          },
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-employment-r01/country-employment-envelopes.json",
+            "blob_sha": "c5051524569dc08d0d5d631a46b2f2b4d2419ac7",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "country_id=N14"
+          },
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-business-generation-r01/national-demand-envelopes.tsv",
+            "blob_sha": "66bdd6257c70684231072136d9c20725d76ba49e",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "country_id=N14"
+          }
+        ],
+        "status": "draft_not_adopted"
+      },
+      "cross_border": {
+        "known": {
+          "geographic_forum": "RF02",
+          "international_interest_candidate": {
+            "IO01": "participation_candidate",
+            "IO02": "participation_candidate",
+            "IO03": "participation_candidate",
+            "IO04": "participation_candidate",
+            "IO05": "participation_candidate",
+            "IO06": "open_invitation",
+            "IO07": "participation_candidate"
+          },
+          "ratified_organization_ids": []
+        },
+        "proposal": "DRV独自通貨・RF02参加候補と実締結は別。道路参照3件は許可・通行可能性の保証ではない。輸送の越境検討は候補の国境通過・車両容量・通貨・申請と天候の整合が必要。河川の共有水域は流域照合が前提。",
+        "unknown": [
+          "actual treaty ratification, migration, tariff, trade, transit, exchange rates"
+        ],
+        "sources": [
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-international-r01/country-international-candidates.json",
+            "blob_sha": "a2df6ad7332f5b4527e49bcae1af0a89ca44da6a",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "country_id=N14"
+          },
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-international-r01/organization-candidates.json",
+            "blob_sha": "75d45913d700df9c7bc7c42cb50c8d9d4ee11a37",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "candidate organization IDs from W84, no ratification"
+          },
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-currencies-r01/country-currencies.tsv",
+            "blob_sha": "9cac3f6f420b5c280e8ee62d417fd7396a5a0ea1",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "country_id=N14"
+          },
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-transport-r01/sea-corridors.json",
+            "blob_sha": "c4c29d93a319d6155c7d388d6f656c4122f036f9",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "endpoint hub country=N14"
+          },
+          {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "docs/design/world-transport-r01/road-corridors.json",
+            "blob_sha": "580dfac55fb9a58d6d49f68c8c2db534e306b940",
+            "semantic_status": "candidate_only_not_actual",
+            "row_key": "endpoint hub country=N14; transit refs separate"
+          }
+        ],
+        "status": "draft_not_adopted"
+      },
+      "evaluation": {
+        "test_name": "平原の農産出荷・移動サービス",
+        "expected_design_gate": "同一の作物ロットと車両・積載量・予約・運行状態・人の技能・道路条件・売買を一つの契約で追跡。故障や通行条件で納品が遅れた場合に劣化・代替・修理・利用者の再計画を反映し、同じ品物と支払いを重複させない。",
+        "status": "not_implemented_not_tested"
+      },
+      "real_world_reference": {
+        "prior_motif": "東ヨーロッパの平原と河川",
+        "new_research_only": true,
+        "geography_and_city": [
+          {
+            "place": "ポーランド・ワルシャワ",
+            "reference_characteristics": "都市の歴史的中心の記録と復元・再建",
+            "LIVS_use_proposal": "ノヴェラドで古い街区の履歴を保存しつつ生活動線や建築を更新するモデル。現実の歴史事件をLIVSに直接転記しない。",
+            "source_url": "https://whc.unesco.org/en/list/30"
+          },
+          {
+            "place": "ルーマニア・ドナウデルタ／トゥルチャ地方",
+            "reference_characteristics": "広域河川系下流の湿地と生態系",
+            "LIVS_use_proposal": "河川平野・水辺の居住、輸送と保全の成立条件を比較。N14の実デルタの位置・存在は確定しない。",
+            "source_url": "https://whc.unesco.org/en/list/588/"
+          },
+          {
+            "place": "チェコ・プラハ（隣接中央欧州の比較資料）",
+            "reference_characteristics": "複数時代の都市建築・広場・橋",
+            "LIVS_use_proposal": "旧街区と新しい生活建築の違いを調べる。N14の直接モデル都市という意味ではない。",
+            "source_url": "https://whc.unesco.org/en/list/616"
+          }
+        ],
+        "institutions_and_education": [
+          {
+            "model": "ポーランド農業・農村開発省・農業職業教育",
+            "source_url": "https://www.gov.pl/web/rolnictwo/edukacja-rolnicza",
+            "LIVS_use_proposal": "農業、加工、技術・職業教育と実習の仕組みを比較。"
+          },
+          {
+            "model": "UNESCO・ワルシャワ歴史的中心",
+            "source_url": "https://whc.unesco.org/en/list/30",
+            "LIVS_use_proposal": "記録を利用した建物や街区の履歴管理。LIVS固有の歴史は別設計。"
+          }
+        ],
+        "enterprise_references": [
+          {
+            "org_id": "D-N14",
+            "reference": "PKP Intercity（ポーランド・交通運行、機能比較）",
+            "source_url": "https://regulamin-eic.intercity.pl/files/Tekst_ujednolicony_Regulamin_e-IC_zmiany_1-32_FK.pdf#page=13",
+            "LIVS_use_proposal": "乗継・予約と乗車権の考え方を参考。LIVSの運行経路と料金・法は独自。"
+          }
+        ]
+      }
+    }
+  ]
+}

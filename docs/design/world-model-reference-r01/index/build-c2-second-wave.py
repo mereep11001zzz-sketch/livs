@@ -1,0 +1,38 @@
+import json,gzip,csv,pathlib,sys
+base=pathlib.Path(sys.argv[1]) if len(sys.argv)>1 else pathlib.Path('/tmp/livs-w101-integration/country-source/docs/design')
+ledger=pathlib.Path(sys.argv[2]) if len(sys.argv)>2 else pathlib.Path('/tmp/livs-w101-country/country-ledger.json.gz')
+out=pathlib.Path(sys.argv[3]) if len(sys.argv)>3 else pathlib.Path('/tmp/livs-w103-index')
+L={r['country_id']:r for r in json.load(gzip.open(ledger))['rows']}
+H=list(csv.DictReader(open(base/'world-cities-r01/urban-centers.tsv'),delimiter='\t'))
+B=json.load(open(base/'world-brands-r01/organization-candidates.json'))
+P={
+'P032':('フランス','パリ（公園・公共施設・住宅の混在）','https://www.paris.fr/pages/clichy-batignolles-17e-2379/','商住・公園・公共交通がつながる中密度の都市と地方生産地','ヴァルドール立憲国','生成り・深緑・銅色、交差した二本の曲線と小円','河口の交易、地方の定期市、技術教育と交通会社の広域展開','都市庭園・地域市場・造形/展示と農食の催し。地域の言葉、宗教、生活は個別に発展','エルサン','リュヴァン','RATP','https://www.ratp.fr/en/titres-et-tarifs','乗換・券・発券/改札・運行と整備の分離','駅/停留所、路線、乗車券、車両、保守職と乗客の予約、欠便時の代替','集合住宅の学生が通学と交通費を調整','地方の農食加工職が都市の市場に供給する'),
+'P111':('イギリス','ロンドン（ハイストリートと近隣中心）','https://www.london.gov.uk/programmes-strategies/planning/london-plan/the-london-plan-2021-online/chapter-2-spatial-development-patterns','島の生活圏、近隣商店、港の来訪者と地域の自立','アルブレイン評議国','濃紺・琥珀・白の交錯する短い帯、島間の対話','島内の港ごとの生活慣行、往来協定、地域会議から共通制度','地域劇場、図書館、雨天の屋内活動と港の祭り。本人の選択と交流で変化',None,None,'Premier Inn','https://www.premierinn.com/gb/en/sleep/our-rooms.html','宿泊室とアクセシビリティ、予約の用途','客室ID、身体寸法/移動補助、清掃、空室、受付、食事、予約と料金','港の宿泊事業の若手従業者が受付から客室清掃を担当','郊外のリヴが地域店と港を移動し旅程を組む'),
+'P104':('スペイン','バルセロナ（歩行空間・市街区）','https://ajuntament.barcelona.cat/usosdeltemps/en/actuacio/barcelona-superblock-programme','沿岸都市の歩行中心地区、農産物・衣料工房・地域市場','イベラス共和国','赤土・藍・薄黄の斜めの織目と円','農産市場、海岸都市の工房、流通と地域自治を経た制度変化','広場の食や服の市場、工房の公開日、夏季の暮らしと休息。特定文化に固定しない','モルテラ',None,'Mango','https://mangofashiongroup.com/en/our-model','服飾企画・素材・製造・複数販路','型紙・縫製・生地・サイズ・物流・販売/修理、独自ブランドのデザイン','衣料工房の新人が服の設計と個体サイズを学ぶ','地方のリヴが季節農産物を加工、港の店へ輸送'),
+'P109':('イタリア','ボローニャ（連続する屋根付き歩道・広場）','https://whc.unesco.org/en/list/1650/','歴史地区の回廊と現代商業、工芸・食品の地域差','タレシア地域国','青灰・白・赤土色、三本の曲線が広場の形を囲む','市場と職人街、街の協約と道路更新、地域ごとの制度を統合','回廊の小売、広場の作品展示、工房・食文化。現実の宗教や政体は移植しない','ベルティオ','ルチェーヴァ','Coop Italia','https://www.coop.it/prodotti-coop/catalogo-prodotti','小売の商品群・材料表示・仕入と棚','店舗棚、材料履歴、商品ID、在庫、レジ、修理受付、返品条件','店の担当者が需給と納品を調整','内陸工房から商品を都市へ運び、広場イベント参加'),
+'P102':('オランダ','アムステルダム（運河物流・自転車と公共空間）','https://www.amsterdam.nl/english/en/more-social-living-space-and-greener-public-spaces','小規模な水辺の街・歩行自転車・地域で共有するサービス','ネーデルヴァ共和国','水色と砂色、短い平行線と橋の抽象マーク','水辺の共同管理、商人と修理店、物流協定から公共サービス','水辺公共空間、地域の季節市、自転車での移動を選べる暮らし',None,None,'Albert Heijn','https://www.ah.nl/informatie/eigen-merken','自社商品・材料表示・店舗別品揃え/返品','個々の店の在庫、包装・鮮度、購入者の受取りと修理取次','水辺で暮らすリヴが自転車で通勤、買い物する','農村で共同サービスを使い、供給が止まると代替を探す'),
+'P099':('スイス','ベルン（河川沿いの歴史地区・山景観）','https://www.bern.ch/themen/planen-und-bauen/stadtentwicklung/quartierplanungen/stadtteil-1/','谷の町と地方の食品、山地アクセスと部門供給','ヘルナス地域国','緑灰・銀・温かい橙、段状の谷と一つの丸','谷ごとの農産共同組織、交易、教育と地域サービスの発達','地域の食材、歩く町と工芸、季節の山間生活。多言語の可能性は未決',None,None,'Coop Schweiz','https://www.coop.ch/en/brands-inspiration/own-brands/my-region/my-region.html','地域産品、由来表示、品質、供給','農産物の採取部位・産地・集荷・加工・保存・店の在庫、独自品質ラベル','町で加工食品を取り扱う職人が仕入れを管理','谷の農家が季節と輸送の条件に合わせ生産を調整')}
+records=[];checks=[]
+for cid,s in P.items():
+ r=L[cid];h=[x for x in H if x['country_id']==cid];b=[x for x in B if x['country_id']==cid]
+ (model,city,city_url,theme,name,flag,history,culture,n2,n3,company,company_url,borrow,items,life1,life2)=s
+ cities=[]
+ for j,x in enumerate(h):
+  cities.append({'source_hub':x,'name_proposal': x['name_ja'] or [None,n2,n3][j],'state':'W73_retained' if x['name_ja'] else 'new_proposal','actual_facility_ids':None,'role_proposal':theme if j==0 else ('地域の住宅・商業と地方生産を連携、元の沿岸フラグと地理を後段照合' if x['coastal_context']=='True' else '内陸の住居・工房・地域物流、道路・地形の成立を検証')})
+ assert sorted(x['hub_id'] for x in h)==sorted(r['people']['urban_hub_ids'])
+ assert sorted(x['id'] for x in b)==sorted(r['economy']['organization_ids'])
+ assert all(c['name_proposal'] for c in cities)
+ assert r['name']['formal_adoption'] is False
+ checks.extend([f'{cid} fixed hubs',f'{cid} org refs',f'{cid} candidate names',f'{cid} no adoption'])
+ records.append({'id':cid,'status':'second_wave_detailed_design_proposal_not_adopted','geographic_real_model':model,'exact_W101_input':r,'identity':{'name_proposal':name,'flag_text_proposal':flag,'formal_adoption':False},'geography':{'known_W101':r['geography'],'theme_proposal':theme,'unknown':'actual finer topography, rivers, hazard, supply'},'history':{'survey_context_is_not_ancestry':r['history_culture'],'new_causal_proposal':history,'actual_dates_events':None},'culture':{'proposal':culture,'actual_language_religion_distribution':None},'institutions':{'preserve_W101_codes':r['institutions'],'proposal':'既存憲法/領域候補コードを保ち、地方公共サービスと国の基準を明確に分離。法・制度・予算・国籍の具体値は未決'},'economy_brands':{'existing_orgs':b,'real_research_comparison':{'model':company,'official_url':company_url,'borrow':borrow,'LIVS_original':items,'actual_product':None}},'settlements':{'hubs':cities,'rural':r['people']['zone_ids'][-1],'rural_role':theme+'の非都市生活圏、実集落・住宅未生成'},'networks_services':{'fixed_envelopes':r['service_envelopes'],'fixed_transport':r['transport'],'actual_service':None},'daily_life':{'scenarios':[life1,life2],'tests':'同一人物の予定・体調・保有物・価格・予約・実際に存在する在庫/交通が結び付くこと。失敗時、理由と代替を出す。実機未試験'},'cross_border':{'source':r['institutions']['international_interest_candidate'],'actual_treaty':None,'test':'交易・移動は相互の権限と経路・財の保存を照合。署名・批准・開通なし'},'real_reference': {'city':city,'official_url':city_url,'reference_only':'現実市街の画像・構造・制度・ブランドをそのままコピーしない。リンクで機能/構造を調べる。個別の街路や気候はLIVS自身の原本で決める。'}})
+(out/'C2-second-wave-profiles.json').write_text(json.dumps(records,ensure_ascii=False,indent=2)+'\n')
+m='# WORLD103｜C2の次列6国 原案（現実モデル名を先に表示）\n\nW101実台帳とW70地理モデルを区別し、既存国名・国域・都市・人口・企業ID・政治コード・経済集計は変更しない。六国は原型の追加候補（正式採用なし）。P国の言語・国史・文化にW69の具体的原型は存在しないため、今回新規仮説として扱う。\n'
+for x in records:
+ r=x['exact_W101_input'];p=r['people'];i=r['institutions'];b=x['economy_brands']['existing_orgs'][0];bref=x['economy_brands']['real_research_comparison']
+ m+=f"\n## {x['geographic_real_model']} → {r['name']['display_ja']}（{x['id']}）\n\n人口候補 {p['population_candidate']:,}、面積 {r['geography']['land_km2']:,}km²、都市 {p['urban_candidate']:,}／非都市 {p['rural_candidate']:,}。政府所在地候補 {i['government_seat_display_ja']}／経済拠点 {i['primary_city_display_ja']}。制度コード {i['constitutional_form_candidate']}/{i['territorial_form_candidate']}、通貨 {i['currency_candidate']['code']}は旧候補を維持。\n\n- 国号案：{x['identity']['name_proposal']}。旗案：{x['identity']['flag_text_proposal']}。\n- 地域：{x['geography']['theme_proposal']}。\n- 歴史の新案：{x['history']['new_causal_proposal']}。年代・史実未決。\n- 文化の新案：{x['culture']['proposal']}。\n- 街の参考：[ {x['real_reference']['city']} ]({x['real_reference']['official_url']})。\n"
+ for c in x['settlements']['hubs']:
+  z=c['source_hub'];m+=f"  - {z['hub_id']} {c['name_proposal']}：都市圏人口候補 {int(z['catchment_urban_total']):,}、{c['role_proposal']}。\n"
+ m+=f"- ブランド：{b['brand_ja']} / {b['sector']}。実在参考 [{bref['model']}]({bref['official_url']})。比較するのは{bref['borrow']}。LIVSでは{bref['LIVS_original']}を独自仕様にする。\n- 人生開始の例：{x['daily_life']['scenarios'][0]}／{x['daily_life']['scenarios'][1]}。\n- 合格条件：同一リヴが移動・就業・購入・予約・生活を行い、物体・設備・在庫・身体・資金が一貫して変化する。自然・施設・法・実機・正式採用は未達。\n"
+(out/'C2-second-wave-profiles.md').write_text(m)
+(out/'C2-second-wave-validation.json').write_text(json.dumps({'status':'candidate_input_checks_pass','country_count':len(records),'hubs':sum(len(x['settlements']['hubs']) for x in records),'known_orgs':sum(len(x['economy_brands']['existing_orgs']) for x in records),'life_start_proposals':sum(len(x['daily_life']['scenarios']) for x in records),'passed':len(checks),'failed':0,'checks':checks,'formal_adoption':False},ensure_ascii=False,indent=2)+'\n')
+print(len(records),len(checks))

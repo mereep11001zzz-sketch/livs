@@ -1,0 +1,728 @@
+{
+  "record_version": "WORLD103-east-reference-v1",
+  "scope": "N08 and N06 country/city/services/brand reference candidate design only",
+  "collected_at_JST": "2026-12-26",
+  "basis": "WORLD102 country profiles and W78 exact organization IDs; W101 fixed ledger; sources retrieved through public web search; source pages only, no media acquired",
+  "status": "comparison source found; actual design, measurements, technical parameter validity, copyright/mark clearance and visual review not passed",
+  "places": [
+    {
+      "id": "N08-GEO",
+      "country_id": "N08",
+      "reference": "国土地理院 GSI Maps",
+      "url": "https://www.gsi.go.jp/ENGLISH/kihonjyoho-e31002.html",
+      "evidence": "地形図・地形の表現方法",
+      "compare": "海岸線、標高、島/地形境界・河川識別",
+      "design": "W71三主成分＋小島の粗格子を優先、実地形を転写しない",
+      "status": "primary-reference located; visual dimensions and applicability unverified"
+    },
+    {
+      "id": "N08-U01",
+      "country_id": "N08",
+      "reference": "横浜市 みなとみらい都市環境計画",
+      "url": "https://www.city.yokohama.lg.jp/kurashi/machizukuri-kankyo/toshiseibi/mm21/mm21.files/20250404ea4.pdf#page=11",
+      "evidence": "水辺と公共空間の都市計画例",
+      "compare": "街路・公開空地・広場/沿岸、業務と住居の移動、人の滞在",
+      "design": "千凪の人口候補と実地形から独自街路・建築。都市区画コピーなし",
+      "status": "primary-reference located; visual dimensions and applicability unverified"
+    },
+    {
+      "id": "N08-U02",
+      "country_id": "N08",
+      "reference": "札幌市 UNESCO創造都市モニタリング報告",
+      "url": "https://www.city.sapporo.jp/documents/134029/monitoring_report_sapporo_en_20pp.pdf#page=3",
+      "evidence": "北方都市の季節と文化生活",
+      "compare": "雪期の外出/屋内、文化施設・季節適応、住宅・都市の関係",
+      "design": "北凪のW71粗気候から詳細化。札幌の積雪量や街路を転用しない",
+      "status": "primary-reference located; visual dimensions and applicability unverified"
+    },
+    {
+      "id": "N08-U03",
+      "country_id": "N08",
+      "reference": "福岡市 博多港公共埠頭",
+      "url": "https://www.city.fukuoka.lg.jp/kowan/somu/hakata-port/portmap.html",
+      "evidence": "公共埠頭の配置と物流機能",
+      "compare": "港湾/背後物流・倉庫道路/鉄道・移動者/貨物の動線",
+      "design": "汐里独自港湾、SEA候補と深度/容量/接続を別検証",
+      "status": "primary-reference located; visual dimensions and applicability unverified"
+    },
+    {
+      "id": "N08-R",
+      "country_id": "N08",
+      "reference": "国交省 離島の概要",
+      "url": "https://www.mlit.go.jp/kokudoseisaku/chirit/kokudoseisaku_chirit_tk_000083.html",
+      "evidence": "離島政策と島嶼生活の概要",
+      "compare": "島ごとの生活圏・移動条件・連携の必要性",
+      "design": "R-N08を一島とみなさず、実集落・教育/通院/物流を配置",
+      "status": "primary-reference located; visual dimensions and applicability unverified"
+    },
+    {
+      "id": "N08-HOME",
+      "country_id": "N08",
+      "reference": "UR 団地間取り・改装解説",
+      "url": "https://www.ur-net.go.jp/chintai/college/202502/001250.html",
+      "evidence": "集合住宅の間取り比較",
+      "compare": "玄関・居室・水回り・窓/建具・共有廊下、住居の経年/改修",
+      "design": "独自住宅モデル・寸法、地権/家賃/設置、体格と動線検証",
+      "status": "primary-reference located; visual dimensions and applicability unverified"
+    },
+    {
+      "id": "N08-SCHOOL",
+      "country_id": "N08",
+      "reference": "文科省 小学校施設整備指針",
+      "url": "https://www.mext.go.jp/content/20220624-mxt_kouhou01-000023406_02.pdf#page=27",
+      "evidence": "施設整備の行政資料",
+      "compare": "教室と廊下・専門室・トイレ・個別支援・通学/避難動線",
+      "design": "固有学校・授業・施設容量。担当者/生徒/時間・技能の実データ接続",
+      "status": "primary-reference located; visual dimensions and applicability unverified"
+    },
+    {
+      "id": "N08-CLINIC",
+      "country_id": "N08",
+      "reference": "横浜市 急病時の相談／医療機関案内",
+      "url": "https://www.city.yokohama.lg.jp/kenko-iryo-fukushi/kenko-iryo/iryo/kyubyo/14248.html",
+      "evidence": "受診の案内・時期別の提供条件",
+      "compare": "受付・営業時間・紹介・救急時の別ルート、プライバシー・担当者",
+      "design": "L11と独立医療網・地域資格条件。実診療手順の転用なし",
+      "status": "primary-reference located; visual dimensions and applicability unverified",
+      "additional_reference": [
+        {
+          "name": "横浜市夜間急病センター（医師会）",
+          "url": "https://ward.yokohama.kanagawa.med.or.jp/yakan_kyujitsu/sakuragichou.html",
+          "reason": "実施設の受付と診療提供時間・所在地"
+        }
+      ]
+    },
+    {
+      "id": "N08-STREET",
+      "country_id": "N08",
+      "reference": "国交省 自転車利用環境創出ガイドライン",
+      "url": "https://www.mlit.go.jp/road/road/bicycle/pdf/guideline.pdf#page=84",
+      "evidence": "自転車道路・交差の計画資料",
+      "compare": "歩道/自転車道・交差点/縁石、視界・案内・接続",
+      "design": "寸法/交通容量/優先規則はLIVS独自、身体・自転車・路面の相互作用",
+      "status": "primary-reference located; visual dimensions and applicability unverified"
+    },
+    {
+      "id": "N08-WORK",
+      "country_id": "N08",
+      "reference": "近畿経済産業局 キユーピー神戸工場見学情報",
+      "url": "https://www.kansai.meti.go.jp/2kokuji/tvlist/kohyo/887.html",
+      "evidence": "見学可能な実生産施設例",
+      "compare": "製造区、見学/来訪、入退場・安全区分、材料/製品の流れ",
+      "design": "独自食品工房/工場の設計、実製造・品質/技能・エネルギー検証",
+      "status": "primary-reference located; visual dimensions and applicability unverified"
+    },
+    {
+      "id": "N08-PUBLIC",
+      "country_id": "N08",
+      "reference": "横浜市 市役所案内",
+      "url": "https://www.city.yokohama.lg.jp/shichosha/iten.html?lang=zh",
+      "evidence": "庁舎利用案内",
+      "compare": "階ごとの機能・窓口・公共/職員動線・案内表示、アクセシビリティ",
+      "design": "千凪自治施設と国家行政を別に設計、権限/確定申請・記録の実行",
+      "status": "primary-reference located; visual dimensions and applicability unverified"
+    },
+    {
+      "id": "N08-TRANSIT",
+      "country_id": "N08",
+      "reference": "JR東日本 東京駅構内図・バリアフリー",
+      "url": "https://www.jreast.co.jp/estation/stations/1039.html",
+      "evidence": "複数経路の駅構内例",
+      "compare": "ホーム、改札・地上出口、階差/階段、車いす/徒歩乗換、乗客流",
+      "design": "N08候補駅は駅名/平面/時刻/運賃を独自設計、道路と鉄道参照を重ねない",
+      "status": "primary-reference located; visual dimensions and applicability unverified"
+    },
+    {
+      "id": "N08-FOOD",
+      "country_id": "N08",
+      "reference": "農林水産省 都市農業・農村振興",
+      "url": "https://www.maff.go.jp/j/wpaper/w_maff/r7/r7_h/trend/part1/chap7/c7_7_00.html",
+      "evidence": "都市近郊農地と農村の関係の資料",
+      "compare": "生産地・直売/集荷・農地/住宅・季節と生活、交通",
+      "design": "水・土壌・作物生育、実収穫と取引。潜在農地は耕作済みにしない",
+      "status": "primary-reference located; visual dimensions and applicability unverified",
+      "additional_reference": [
+        {
+          "name": "近畿農政局 農産物直売所の実例",
+          "url": "https://www.maff.go.jp/kinki/tiiki/kyoto/kyoutosaekinosato230703.html",
+          "reason": "農業者・地域直売の運営文脈"
+        }
+      ]
+    },
+    {
+      "id": "N08-CULTURE",
+      "country_id": "N08",
+      "reference": "横浜市中央図書館 バリアフリー施設案内",
+      "url": "https://www.city.yokohama.lg.jp/kenko-iryo-fukushi/fukushi-kaigo/fuku-machi/barrierfree/shisetsu/shisetsu/l00.html",
+      "evidence": "公共図書館の施設例",
+      "compare": "出入口・閲覧/展示、移動設備、利用者・予約・資料権限",
+      "design": "独自地域図書館・作品/貸出・イベントと本人の余暇を関連",
+      "status": "primary-reference located; visual dimensions and applicability unverified",
+      "additional_reference": [
+        {
+          "name": "札幌市中央図書館の概要",
+          "url": "https://www.city.sapporo.jp/toshokan/s340/29508.html",
+          "reason": "施設区分・地域文化の北方比較"
+        }
+      ]
+    },
+    {
+      "id": "N08-NATURE",
+      "country_id": "N08",
+      "reference": "環境省 瀬戸内海国立公園の特徴",
+      "url": "https://www.env.go.jp/nature/nationalparks/list/setonaikai/feature/",
+      "evidence": "多島海景観・自然文化の説明",
+      "compare": "沿岸景観、植生、海上/山道の視覚、保護・利用",
+      "design": "W71標高15–267mは粗候補のみ。山地詳細は自然原本に従う",
+      "status": "primary-reference located; visual dimensions and applicability unverified"
+    },
+    {
+      "id": "N06-GEO",
+      "country_id": "N06",
+      "reference": "中国商務部 Geography",
+      "url": "https://us.mofcom.gov.cn/AboutChina/art/2020/art_94836791fc4448cf9f0221c1bd054314.html",
+      "evidence": "国土の地理概要",
+      "compare": "山地/平原・広域水系・沿岸/内陸差",
+      "design": "W69東アジアモチーフとW102 409,485km²・標高候補を維持、現実地形を転写しない",
+      "status": "primary-reference located; visual dimensions and applicability unverified"
+    },
+    {
+      "id": "N06-U01",
+      "country_id": "N06",
+      "reference": "上海市 The Bund",
+      "url": "https://english.shanghai.gov.cn/en-ScenicSpots/20231205/584672cc6d044eabb5f7f6fc9049a19f.html",
+      "evidence": "水辺都市景観の公的案内",
+      "compare": "川沿い公共空間、歴史建築/近代建築の併存、街路・歩行",
+      "design": "リンファン独自沿岸経済圏、既存建物・景観複製なし",
+      "status": "primary-reference located; visual dimensions and applicability unverified"
+    },
+    {
+      "id": "N06-U02",
+      "country_id": "N06",
+      "reference": "広州市 江南果物野菜卸売市場",
+      "url": "https://en.by.gov.cn/2026-03/16/c_1168261.htm",
+      "evidence": "実卸売市場の公的案内",
+      "compare": "受入・選別・西/東の物流・販売区・歩行/積載動線",
+      "design": "フウリン独自河口商業、集荷・加工・倉庫の条件付き配置",
+      "status": "primary-reference located; visual dimensions and applicability unverified"
+    },
+    {
+      "id": "N06-U03",
+      "country_id": "N06",
+      "reference": "北京市 Government Service Center",
+      "url": "https://english.beijing.gov.cn/latest/news/202601/t20260105_4400017.html",
+      "evidence": "行政窓口の開設案内",
+      "compare": "受付手続・営業時間・窓口権限、申請→承認の別状態",
+      "design": "ヨウレン独自行政拠点W80、職権/本人認識/制度と更新履歴",
+      "status": "primary-reference located; visual dimensions and applicability unverified"
+    },
+    {
+      "id": "N06-U04",
+      "country_id": "N06",
+      "reference": "中国商務部 四川商務情報",
+      "url": "https://cif.mofcom.gov.cn/newsite/html/sichuan/html/282519/2024/2/5/1707123179319.html",
+      "evidence": "地域農業市場情報の比較資料",
+      "compare": "農産市場・需給・集荷/受入、倉庫・整備の連携",
+      "design": "セイタンの農産卸売・職業教育は独自農地/交通網に接続",
+      "status": "primary-reference located; visual dimensions and applicability unverified"
+    },
+    {
+      "id": "N06-U05",
+      "country_id": "N06",
+      "reference": "招商局港口 港湾事業寧波",
+      "url": "https://www.cmport.com.hk/enTouch/business/Infor.aspx?id=10005365",
+      "evidence": "港湾事業者の運営拠点情報",
+      "compare": "港湾・物流の区分、仕分/保管・道路・船への接続",
+      "design": "ハイチェンの工房/倉庫/海辺住居は独自形状/容量、実海路検証後",
+      "status": "primary-reference located; visual dimensions and applicability unverified"
+    },
+    {
+      "id": "N06-U06",
+      "country_id": "N06",
+      "reference": "中国国務院 哈爾浜の冬季生活・イベント",
+      "url": "https://english.www.gov.cn/english.www.gov.cn/news/202502/06/content_WS67a4a6acc6d0868f4e8ef69b.html",
+      "evidence": "冬の市街・余暇機会に関する公的記事",
+      "compare": "寒冷期の外出・公共空間・地域文化、学術/素材拠点の住民生活",
+      "design": "キタオウの自然候補に沿って季節差を設計。具体気象/競技大会は独自",
+      "status": "primary-reference located; visual dimensions and applicability unverified"
+    },
+    {
+      "id": "N06-U07",
+      "country_id": "N06",
+      "reference": "中国国務院 武漢国土空間計画",
+      "url": "https://english.www.gov.cn/policies/latestreleases/202502/13/content_WS67adf556c6d0868f4e8ef9de.html",
+      "evidence": "都市の計画公表例",
+      "compare": "居住/産業/広域交通・公共空間の計画関係",
+      "design": "ホウレン独自軽工業・周辺農村の生産供給と住宅街",
+      "status": "primary-reference located; visual dimensions and applicability unverified"
+    },
+    {
+      "id": "N06-R",
+      "country_id": "N06",
+      "reference": "中国国務院 農村の郵便・配送拡充",
+      "url": "https://english.www.gov.cn/news/202502/20/content_WS67b68633c6d0868f4e8efd05.html",
+      "evidence": "農村物流の公的施策例",
+      "compare": "集落・配送拠点・共同サービス、遠方の供給/受取",
+      "design": "R-N06を個別集落へ詳細化、実道路・容量・運行の存在は未確認",
+      "status": "primary-reference located; visual dimensions and applicability unverified"
+    },
+    {
+      "id": "N06-HOME",
+      "country_id": "N06",
+      "reference": "北京市 House Rental",
+      "url": "https://english.beijing.gov.cn/livinginbeijing/housing/houserental/index.html",
+      "evidence": "賃貸住居の住民向け手続案内",
+      "compare": "探す/契約/居住、用途・住戸設備/権利、地域サービス",
+      "design": "高密度独自住居と地方住宅、N06土地権候補を維持",
+      "status": "primary-reference located; visual dimensions and applicability unverified",
+      "additional_reference": [
+        {
+          "name": "上海市 公的賃貸住宅利用資格",
+          "url": "https://english.shanghai.gov.cn/en-ServicesandGuides-FAQs-TaxesBenefits/20261010/c5a30ff24a19433bb18377f2fb299aa0.html",
+          "reason": "契約対象/資格の別条件を明示する例"
+        }
+      ]
+    },
+    {
+      "id": "N06-SCHOOL",
+      "country_id": "N06",
+      "reference": "中国教育部 職業学校プログラム一覧",
+      "url": "https://en.moe.gov.cn/news/press_releases/202209/t20220913_660550.html",
+      "evidence": "職業教育の分類資料",
+      "compare": "学習分野、実習・専門技能と雇用の接続、訓練設備",
+      "design": "学校の実施設/担当者・学習履歴・設備、技能の本人差が必要",
+      "status": "primary-reference located; visual dimensions and applicability unverified",
+      "additional_reference": [
+        {
+          "name": "中国教育部 職業学校の技能向上事例",
+          "url": "https://en.moe.gov.cn/features/VocationalEdc/stories/201905/t20190531_383820.html",
+          "reason": "技能訓練の文脈、学校と仕事の接続"
+        }
+      ]
+    },
+    {
+      "id": "N06-CLINIC",
+      "country_id": "N06",
+      "reference": "上海市社区衛生サービス施設機能・整備指針",
+      "url": "https://www.shanghai.gov.cn/nw49248/20200920/15f042adfcdc48e29124235a8e6f7dc2_65597.html",
+      "evidence": "地域医療機関整備の公的基準",
+      "compare": "受付、利用者動線・地域提供/紹介・設備要件",
+      "design": "架空医療制度・資格者・予約・権限・実設備で成立。医療技術再現なし",
+      "status": "primary-reference located; visual dimensions and applicability unverified",
+      "additional_reference": [
+        {
+          "name": "上海市 留学生の受診案内",
+          "url": "https://english.shanghai.gov.cn/en-CampusUpdates/20261127/726a29a20da4497db27dbb0604e8da37.html",
+          "reason": "利用者向け受診・言語・情報条件の参考"
+        }
+      ]
+    },
+    {
+      "id": "N06-SHOPS",
+      "country_id": "N06",
+      "reference": "上海市 近所の飲食・公園・水辺散歩",
+      "url": "https://english.shanghai.gov.cn/en-Latest-WhatsNew/20261221/da09bce8d67c4937896d3154f2b31054.html",
+      "evidence": "生活圏の公的地域紹介",
+      "compare": "近隣小店・飲食・歩行・滞在、住宅との位置関係",
+      "design": "N06家族経営店/EC/市場を共存。実店舗固有名・間取りをコピーしない",
+      "status": "primary-reference located; visual dimensions and applicability unverified"
+    },
+    {
+      "id": "N06-STREET",
+      "country_id": "N06",
+      "reference": "上海市 街路・自転車散策案内",
+      "url": "https://english.shanghai.gov.cn/en-CityTour/20260612/ca43cf39db4f4750a0d87192441e262c.html",
+      "evidence": "地域の移動・景観紹介",
+      "compare": "歩行/自転車、交差・河辺公共空間・緑地・生活動線",
+      "design": "独自街路の寸法・道路規則・移動制約、実交通と保存を検証",
+      "status": "primary-reference located; visual dimensions and applicability unverified"
+    },
+    {
+      "id": "N06-WORK",
+      "country_id": "N06",
+      "reference": "Lenovo LCFC製造業インフラ事例",
+      "url": "https://www.lenovo.com/in/en/case-studies-customer-success-stories/lcfc/",
+      "evidence": "製造企業の設備・情報基盤事例",
+      "compare": "生産と情報管理、部材・稼働・設備/品質記録・在庫",
+      "design": "独自電子機器工場/小工房、材料/能力/品質・契約の条件で実生成",
+      "status": "primary-reference located; visual dimensions and applicability unverified"
+    },
+    {
+      "id": "N06-PUBLIC",
+      "country_id": "N06",
+      "reference": "上海市 黄浦区コミュニティサービスセンター",
+      "url": "https://english.shanghai.gov.cn/en-Latest-WhatsNew/20260407/603db7dca7f94f76843b956183d31778.html",
+      "evidence": "地域公共施設の紹介",
+      "compare": "住民手続・担当者・地域窓口、公共サービスの接続",
+      "design": "独自行政・公共施設・権限/利用条件、実担当職と受付履歴",
+      "status": "primary-reference located; visual dimensions and applicability unverified"
+    },
+    {
+      "id": "N06-TRANSIT",
+      "country_id": "N06",
+      "reference": "北京市 地下鉄基本情報",
+      "url": "https://english.beijing.gov.cn/travellinginbeijing/transportation/beijingsubway/202512/t20251229_4374803.html",
+      "evidence": "都市鉄道の利用案内",
+      "compare": "駅・路線・車両と乗換、運賃・利用者条件・混雑の検証",
+      "design": "N06 21道路/20鉄道参照は候補、駅や運行は実線検証後",
+      "status": "primary-reference located; visual dimensions and applicability unverified"
+    },
+    {
+      "id": "N06-CULTURE",
+      "country_id": "N06",
+      "reference": "上海市 浦東図書館",
+      "url": "https://english.shanghai.gov.cn/en-BookstoresLibraries/20240524/0a763c524dfd40f982720d4f186b7024.html",
+      "evidence": "都市文化施設の公的案内",
+      "compare": "閲覧・教育・展示、利用時間/会員、公共空間・アクセス",
+      "design": "独自図書館・文化行事・作品/権利、本人の余暇と学習を接続",
+      "status": "primary-reference located; visual dimensions and applicability unverified"
+    },
+    {
+      "id": "N08-GOV",
+      "country_id": "N08",
+      "reference": "衆議院 国会の構成",
+      "url": "https://www.shugiin.go.jp/internet/itdb_english.nsf/%20html/statics/guide/structure.htm",
+      "evidence": "二院の構成、政府/議会の権限の資料",
+      "compare": "選出・議院構成・手続・監督の分離",
+      "design": "CM/DというW80候補を維持、役職と政策・地方権限を固有制定",
+      "status": "primary-reference located; visual dimensions and applicability unverified"
+    },
+    {
+      "id": "N06-UTIL",
+      "country_id": "N06",
+      "reference": "上海市 Paying utility bills",
+      "url": "https://english.shanghai.gov.cn/en-Individuals-DailyLife-Homeliving/20260813/cd956c1c2a464ebabdab29e8ca6f8bcb.html",
+      "evidence": "住まいの公共料金支払案内",
+      "compare": "供給地点・契約/請求・支払、供給停止と再開",
+      "design": "独自供給網、契約・容量/実需要と資金の連動",
+      "status": "primary-reference located; visual dimensions and applicability unverified"
+    },
+    {
+      "id": "N06-GOV",
+      "country_id": "N06",
+      "reference": "中国国務院 憲法英訳",
+      "url": "https://english.www.gov.cn/archive/lawsregulations/201911/20/content_WS5ed8856ec6d0b3f0e9499913.html",
+      "evidence": "実政府の公開制度資料",
+      "compare": "行政・権限・代表・組織の制度比較のみ",
+      "design": "CA/Uの固有制度を維持、現実の憲法/政治史/定員を移植しない",
+      "status": "primary-reference located; visual dimensions and applicability unverified"
+    },
+    {
+      "id": "N06-NATURE",
+      "country_id": "N06",
+      "reference": "中国国務院 国立湿地公園紹介",
+      "url": "https://english.www.gov.cn/archive/statistics/202504/30/content_WS68120881c6d0868f4e8f238b.html",
+      "evidence": "湿地保全と公園管理に関する公的資料",
+      "compare": "水辺・保全区域/利用・観察/景観、地域生活との接続",
+      "design": "W102水系・土壌・生態が成立した地点のみ独自保全設計",
+      "status": "primary-reference located; visual dimensions and applicability unverified"
+    }
+  ],
+  "brands": [
+    {
+      "id": "G01",
+      "reference": "Apple iPhone 17 技術仕様",
+      "url": "https://www.apple.com/jp/iphone-17/specs/",
+      "evidence": "端末仕様と筐体素材の資料",
+      "compare": "外形寸法・画面/ボタン/接続部・電力/通信・修理区分",
+      "design": "Veyora Lira 1は別筐体・UI・性能・機能部品、実通信契約と故障検査",
+      "status": "official page discovered; comparison candidate; no assets or exact values copied"
+    },
+    {
+      "id": "G06",
+      "reference": "日立レール Tokyo Metro 10000",
+      "url": "https://www.hitachirail.com/products-and-solutions/rolling-stock/metro-trains/tokyo-metro-10000/",
+      "evidence": "都市鉄道車両の製品例",
+      "compare": "車体、ドア/乗降、座席/通路、連結・保守の用途別構造",
+      "design": "白路K1独自車体・乗員空間・駆動・寸法。路線・駅・安全判定は別",
+      "status": "official page discovered; comparison candidate; no assets or exact values copied"
+    },
+    {
+      "id": "G11",
+      "reference": "ユニクロ エアリズムコットンクルーネックTシャツ",
+      "url": "https://www.uniqlo.com/jp/ja/products/E465193-000/00?colorDisplayCode=76",
+      "evidence": "シャツ商品とサイズ選択",
+      "compare": "襟/袖/裾、サイズ区分、素材表示、洗濯案内",
+      "design": "絹凪 Everyday独自型紙・織り・色・寸法。個体体格に合う/合わない検査",
+      "status": "official page discovered; comparison candidate; no assets or exact values copied"
+    },
+    {
+      "id": "G14",
+      "reference": "Panasonic 冷蔵庫の幅と容量選択",
+      "url": "https://panasonic.jp/reizo/choose.html",
+      "evidence": "幅/容量による機種選択",
+      "compare": "外形、扉の開閉余地、棚/収納、電力、設置/修理条件",
+      "design": "Kisora Chill独自構造・扉・電装・サイズ。電源欠けと食品状態を連動",
+      "status": "official page discovered; comparison candidate; no assets or exact values copied"
+    },
+    {
+      "id": "G22",
+      "reference": "CLIP STUDIO PAINT 主な機能",
+      "url": "https://www.clipstudio.net/ja/functions/index.html",
+      "evidence": "描画・創作機能の資料",
+      "compare": "キャンバス、レイヤー、筆/編集操作、保存/出力、利用権",
+      "design": "Moiren Canvas独自UI・作画機能・保存形式。作者・作品・利用権を保存",
+      "status": "official page discovered; comparison candidate; no assets or exact values copied"
+    },
+    {
+      "id": "D-N08",
+      "reference": "ミスミ meviy 角物加工サービス",
+      "url": "https://jp.meviy.misumi-ec.com/info/ja/fa-machining-service/",
+      "evidence": "形状データによる加工条件・見積サービス",
+      "compare": "寸法/材質/幾何条件、見積・受注・加工・検査・出荷",
+      "design": "千凪機工の独自部品。技能・設備・材料・時間による成立、設備なしで生成禁止",
+      "status": "official page discovered; comparison candidate; no assets or exact values copied"
+    },
+    {
+      "id": "L01",
+      "reference": "伊藤園 お～いお茶 緑茶PET 600ml",
+      "url": "https://www.itoen.jp/products/45534/",
+      "evidence": "茶飲料の容量/原材料の例",
+      "compare": "容器容量、原料・ラベル情報、キャップ・ロット・保管",
+      "design": "澄波500mL独自容器・原料・ラベル・水源/加工/流通。W96 150リンは仮定",
+      "status": "official page discovered; comparison candidate; no assets or exact values copied"
+    },
+    {
+      "id": "L02",
+      "reference": "やよい軒 東京都の定食メニュー",
+      "url": "https://www.yayoiken.com/menu_list/index/13",
+      "evidence": "料理と価格表示のメニュー",
+      "compare": "献立の構成、配膳容器、注文・厨房・提供・価格表示",
+      "design": "環路食堂の独自料理/食材/器/内装。席・食材・調理・提供が成立すること",
+      "status": "official page discovered; comparison candidate; no assets or exact values copied"
+    },
+    {
+      "id": "L03",
+      "reference": "イオンネットスーパーFAQ",
+      "url": "https://shop.aeon.com/netsuper/faq_top",
+      "evidence": "注文期限・予約商品の受取案内",
+      "compare": "受取枠、食品/日用品、注文/変更、在庫・配送・会計",
+      "design": "しおそらマートは実棚/冷蔵/在庫/配送枠の独自構造。取り置きと受取別",
+      "status": "official page discovered; comparison candidate; no assets or exact values copied",
+      "additional_reference": [
+        {
+          "name": "イオンスタイル横浜高田 営業時間",
+          "url": "https://www.aeon.com/store/%E3%82%A4%E3%82%AA%E3%83%B3/%E3%82%A4%E3%82%AA%E3%83%B3%E3%82%B9%E3%82%BF%E3%82%A4%E3%83%AB%E6%A8%AA%E6%B5%9C%E9%AB%98%E7%94%B0/shop_info/hours/",
+          "reason": "現地店営業時間の情報区分"
+        }
+      ]
+    },
+    {
+      "id": "L04",
+      "reference": "ホクレン 農産事業本部の仕事",
+      "url": "https://www.hokuren.or.jp/saiyou/people/nousan/index.html",
+      "evidence": "農産流通の実業務例",
+      "compare": "集荷・共同組織・受入/検査、倉庫/加工/出荷、契約",
+      "design": "北凪農産連合の作物・規則を自然・取引・農地と接続",
+      "status": "official page discovered; comparison candidate; no assets or exact values copied"
+    },
+    {
+      "id": "L05",
+      "reference": "JR東日本 川崎駅の構内図・バリアフリー",
+      "url": "https://www.jreast.co.jp/estation/stations/526.html",
+      "evidence": "駅構内の動線情報",
+      "compare": "出入口・ホーム・階段/エレベーター・改札、乗換、運行情報",
+      "design": "凪浜交通の独自駅/バス/車両・時刻・運賃。実線成立後に使用",
+      "status": "official page discovered; comparison candidate; no assets or exact values copied"
+    },
+    {
+      "id": "L06",
+      "reference": "URの借り方",
+      "url": "https://www.ur-net.go.jp/chintai/rent/",
+      "evidence": "部屋探し・内覧・書類・契約・入居の手順",
+      "compare": "空き住戸、間取/家賃・資格、契約、鍵/入居、保守",
+      "design": "水縁住居の独自物件・地権・契約・敷金/費用。空きなしなら別案",
+      "status": "official page discovered; comparison candidate; no assets or exact values copied"
+    },
+    {
+      "id": "L07",
+      "reference": "iCracked バッテリー交換修理サービス",
+      "url": "https://www.icracked.jp/service/iphone/batteryrepair/",
+      "evidence": "端末の部位別修理サービス例",
+      "compare": "故障部位の受付、適合部品/工具、作業枠、交換後検査・保証",
+      "design": "栞谷工房は独自端末/自転車・家電。対応資格と部品がない場合拒否",
+      "status": "official page discovered; comparison candidate; no assets or exact values copied"
+    },
+    {
+      "id": "L08",
+      "reference": "伊東屋 横浜店案内",
+      "url": "https://www.ito-ya.co.jp/ext/store/itoya/yokohama/index.html",
+      "evidence": "文具店の店舗・取扱案内",
+      "compare": "商品分類、棚/展示、レジ・取扱品、営業時間",
+      "design": "小灯文具店独自品・書籍権利・店舗配置・補充。在庫確認",
+      "status": "official page discovered; comparison candidate; no assets or exact values copied"
+    },
+    {
+      "id": "L09",
+      "reference": "しまむら SEASON REASON レディースプルオーバー",
+      "url": "https://www.shimamura.gr.jp/shimamura/sp/seasonreason-new/?c=ladies&id=5",
+      "evidence": "衣料商品・サイズ表示",
+      "compare": "身体サイズ/試着、素材・衣類分類、商品タグ・店頭在庫",
+      "design": "青帆衣料の型紙・色・ロゴと小売契約。着衣時の体格差検証",
+      "status": "official page discovered; comparison candidate; no assets or exact values copied"
+    },
+    {
+      "id": "L10",
+      "reference": "飛騨産業 Contract Collectionチェア",
+      "url": "https://hidasangyo.com/products/detail/contract-kc202/",
+      "evidence": "椅子の製品資料",
+      "compare": "座面/背/脚・支持、接合、材質・寸法表示、メンテ",
+      "design": "暮森木工のオリジナル椅子。荷重・接地・体格/姿勢との適合",
+      "status": "official page discovered; comparison candidate; no assets or exact values copied"
+    },
+    {
+      "id": "L11",
+      "reference": "横浜市 医療機関のかかり方",
+      "url": "https://www.city.yokohama.lg.jp/lang/residents/living-guide/emergency/hospital.html",
+      "evidence": "住民向け受診案内",
+      "compare": "受付・受診・診療科/紹介・支払い・資格/情報アクセス",
+      "design": "葉灯診療所の独自受付・実担当者・設備・W81制度。現実診療の手順は転用しない",
+      "status": "official page discovered; comparison candidate; no assets or exact values copied"
+    },
+    {
+      "id": "L12",
+      "reference": "NTTドコモ データプランFAQ",
+      "url": "https://www.docomo.ne.jp/faq/detail?categoryId=194&faqId=240309",
+      "evidence": "通信料金プランの説明",
+      "compare": "回線契約、データ・端末条件、料金区分、解約/障害の状態",
+      "design": "千凪通信独自契約・容量・端末互換。具体料金と権限はLIVSで設計",
+      "status": "official page discovered; comparison candidate; no assets or exact values copied"
+    },
+    {
+      "id": "L13",
+      "reference": "札幌市水道局 水道使用開始",
+      "url": "https://www.city.sapporo.jp/suido/s119/200230.html",
+      "evidence": "給水契約・手続きの資料",
+      "compare": "供給地点、契約、開始/停止、検針、保守",
+      "design": "北凪設備管理独自の水源/配管、電力別系統と状態。候補需要=容量にしない",
+      "status": "official page discovered; comparison candidate; no assets or exact values copied",
+      "additional_reference": [
+        {
+          "name": "北海道電力 電気契約の引越し・変更",
+          "url": "https://www.hepco.co.jp/home/move/move01.html",
+          "reason": "水道と電力を別契約/設備として扱う参考"
+        }
+      ]
+    },
+    {
+      "id": "L14",
+      "reference": "サイクルベースあさひ 自転車修理工賃",
+      "url": "https://www.cb-asahi.co.jp/lp/service/maintenance/price/",
+      "evidence": "部品交換・修理工賃区分",
+      "compare": "車輪/ブレーキ/かご等の部品適合・修理依頼、工賃/部品費",
+      "design": "風間サイクル独自車体・部品・技能・在庫・修理記録",
+      "status": "official page discovered; comparison candidate; no assets or exact values copied"
+    },
+    {
+      "id": "L15",
+      "reference": "TOHOシネマズ vitチケット利用方法",
+      "url": "https://www.tohotheater.jp/vit/vit_buy.html",
+      "evidence": "事前座席指定/購入のサービス例",
+      "compare": "上映枠、座席、予約・決済・入場・取消、作品利用権",
+      "design": "宵灯映画館独自座席/映写設備/UI/作品。実予約と実鑑賞を区別",
+      "status": "official page discovered; comparison candidate; no assets or exact values copied"
+    },
+    {
+      "id": "L16",
+      "reference": "花王 アタック衣料用洗剤の選び方",
+      "url": "https://www.kao.com/jp/qa/detail/34792/",
+      "evidence": "洗剤の用途別製品区分",
+      "compare": "容器・容量・用途表示、洗濯物/汚れ・使用量/消耗",
+      "design": "澄葉日用品の独自容器・ゲーム内洗浄属性。化学配合や実物意匠を再現しない",
+      "status": "official page discovered; comparison candidate; no assets or exact values copied"
+    },
+    {
+      "id": "L17",
+      "reference": "ENEOS EV充電サービス",
+      "url": "https://www.eneos.co.jp/consumer/ev/",
+      "evidence": "充電サービスの案内",
+      "compare": "設備・利用資格、エネルギー供給・使用中/停止・支払い",
+      "design": "凪原フューエルの独自電源/燃料設備、実供給・寿命・在庫",
+      "status": "official page discovered; comparison candidate; no assets or exact values copied"
+    },
+    {
+      "id": "L18",
+      "reference": "日本交通 タクシー料金",
+      "url": "https://www.nihon-kotsu-taxi.jp/reserve/fee/",
+      "evidence": "配車・予約・料金区分",
+      "compare": "乗降・車両/運転者、迎車・予約・到着・利用/決済",
+      "design": "夕波タクシー独自車両・地元料金/運行。予約だけで乗車扱いしない",
+      "status": "official page discovered; comparison candidate; no assets or exact values copied"
+    },
+    {
+      "id": "L19",
+      "reference": "アンデルセン 長時間発酵食パン",
+      "url": "https://www.andersen.co.jp/item/bread/item-2362.html",
+      "evidence": "発酵・食感を記した食品例",
+      "compare": "パンの形状/原材料・工程・鮮度・販売単位",
+      "design": "北凪パン工房独自製品・レシピ・仕込み・材料・焼成・期限",
+      "status": "official page discovered; comparison candidate; no assets or exact values copied"
+    },
+    {
+      "id": "L20",
+      "reference": "オークハウス プレミア町屋",
+      "url": "https://www.oakhouse.jp/house/900",
+      "evidence": "個室鍵・共有キッチン等の物件例",
+      "compare": "個室/共用のアクセス、家具/設備・家賃/契約・共用管理",
+      "design": "灯丘共同住居独自建築/平面・管理権・居住者。個室と共用区別",
+      "status": "official page discovered; comparison candidate; no assets or exact values copied"
+    },
+    {
+      "id": "G03",
+      "reference": "Huawei WiFi Mesh 3",
+      "url": "https://consumer.huawei.com/en/routers/wifi-mesh3/",
+      "evidence": "家庭用ルーター製品",
+      "compare": "筐体・ポート/電源、カバレッジの考え方・接続/設定、保守",
+      "design": "Linvara Link独自筐体・規格・表示・通信容量。実機能/通信契約を分離",
+      "status": "official page discovered; comparison candidate; no assets or exact values copied"
+    },
+    {
+      "id": "G29",
+      "reference": "Lenovo PC/サービス部品の検索",
+      "url": "https://support.lenovo.com/jp/ja/parts-lookup",
+      "evidence": "製品識別から部品情報を参照するサービス",
+      "compare": "型式/シリアル・部品ID・別版の適合、在庫・修理受付",
+      "design": "Luen Partsの独自互換台帳、再製造/状態履歴・供給。Lenovoが再製造サービス提供とは断定しない",
+      "status": "official page discovered; comparison candidate; no assets or exact values copied"
+    },
+    {
+      "id": "G32",
+      "reference": "Alibaba Taobao事業紹介",
+      "url": "https://home.alibabagroup.com/en-US/about-alibaba-businesses-1744508703945523200",
+      "evidence": "EC商店/利用者向け機能の事業例",
+      "compare": "出品者・商品・店舗、注文・在庫・支払・配送・レビュー",
+      "design": "Yunva Trade独自発注/予約・権限/UI・取引記録。実アプリの模写なし",
+      "status": "official page discovered; comparison candidate; no assets or exact values copied",
+      "additional_reference": [
+        {
+          "name": "Alibaba annual report 20-F",
+          "url": "https://data.alibabagroup.com/ir_filings/SEC/BABA/000119312526231755/baba-20260331.htm",
+          "reason": "店舗・出品・商取引の機能的区分（公開報告）"
+        }
+      ]
+    },
+    {
+      "id": "D-N06",
+      "reference": "Lenovo中国公式商城",
+      "url": "https://shop.lenovo.com.cn/lenovoindex.html",
+      "evidence": "PC/携帯・周辺機器の製品分類",
+      "compare": "端末カテゴリ・付属品/互換・仕様選択、販売/相談/サポート区分",
+      "design": "リンファン情報機器の独自端末・利用支援・修理契約、実店舗/スタッフ成立",
+      "status": "official page discovered; comparison candidate; no assets or exact values copied"
+    }
+  ],
+  "review_workflow": [
+    "Before creating visuals, separate official public planning documents and product reference pages from adopted art direction. Source image viewing does not authorize reuse.",
+    "Open sources in later design/review, capture only factual parameters necessary for functional understanding (units, dimensions, source/version); do not copy images, logos, product geometry, plans, text or real-world facility maps.",
+    "Construct multiple independent LIVS shape studies with style guide, candidate identity, material/physics/space and operation conditions; ensure no close copy of model reference.",
+    "Validate the object or facility with actual geometry and data contracts, actor capability, access, resource constraints, transaction/storage, failure/alternative and save/reload. Compare scenes in both countries and rural/urban variation.",
+    "Official source availability verified through indexed result URL; not a completed source-page measurement or visual inspection. Recheck before production. W102 natural candidate status remains; no geography, population, prices, or institutional rules are changed."
+  ],
+  "open_gaps": [
+    "Detailed multi-view image reference boards/actual 3D prototypes not made; no image copying.",
+    "Real product dimensions and working details are unextracted; actual dimensions/materials, layouts, model variation, field tests, trademark similarity and rights review remain pending.",
+    "Specific community clinic operation may have generic public-system source rather than unique company analogue. N06 G29 parts lookup not evidence of actual remanufacturing service.",
+    "China Sichuan Ministry of Commerce portal is government-published reprint credited to 四川观察; used solely as contextual market example, not independently verified production statistics.",
+    "All names/brands are role comparison references; no claim that W69/78 originally used them. W69 motifs Japan archipelago and East Asian mainland remain only prior motif-level source."
+  ]
+}

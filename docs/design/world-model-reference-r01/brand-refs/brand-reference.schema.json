@@ -1,0 +1,275 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:livs:world103:brand-functional-reference:0.1.0",
+  "$defs": {
+    "Rights": {
+      "type": "object",
+      "required": [
+        "source_license",
+        "license_url",
+        "media_license",
+        "allow_asset_reuse",
+        "note"
+      ],
+      "properties": {
+        "source_license": {
+          "type": "string",
+          "minLength": 1
+        },
+        "license_url": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "media_license": {
+          "type": "string",
+          "minLength": 1
+        },
+        "allow_asset_reuse": {
+          "const": false
+        },
+        "note": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "ReferenceSource": {
+      "type": "object",
+      "required": [
+        "source_id",
+        "scope_id",
+        "referent_name",
+        "origin",
+        "source_url",
+        "retrieved_date",
+        "access_evidence",
+        "status",
+        "observed_fact",
+        "design_fields",
+        "remaining_gap",
+        "rights",
+        "original_boundary"
+      ],
+      "properties": {
+        "source_id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^F-[GL][0-9]{2}$"
+        },
+        "scope_id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[GL][0-9]{2}$"
+        },
+        "referent_name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "origin": {
+          "const": "new_real_reference_proposal"
+        },
+        "source_url": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^https://"
+        },
+        "retrieved_date": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^20[0-9]{2}-[0-9]{2}-[0-9]{2}$"
+        },
+        "access_evidence": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "enum": [
+            "partial_functional_reference",
+            "initial_functional_reference"
+          ]
+        },
+        "observed_fact": {
+          "type": "string",
+          "minLength": 1
+        },
+        "design_fields": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "remaining_gap": {
+          "type": "string",
+          "minLength": 1
+        },
+        "rights": {
+          "$ref": "#/$defs/Rights"
+        },
+        "original_boundary": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "W78Ref": {
+      "type": "object",
+      "required": [
+        "commit",
+        "path",
+        "raw_key",
+        "status"
+      ],
+      "properties": {
+        "commit": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "path": {
+          "const": "docs/design/world-brands-r01/organization-candidates.json"
+        },
+        "raw_key": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "const": "candidate_only_not_actual"
+        }
+      },
+      "additionalProperties": false
+    },
+    "BrandRefLink": {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "org_id",
+        "brand_id",
+        "country_id",
+        "sector",
+        "original_product_example",
+        "original_required",
+        "W78_source",
+        "W102_proposed_referents",
+        "W102_original_status",
+        "source_ids",
+        "reference_granularity",
+        "official_source_status",
+        "design_fields",
+        "remaining_gap",
+        "original_content_rule",
+        "brand_design_approved",
+        "actual_facility_verified",
+        "market_available",
+        "product_artifact_verified"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "0.1.0"
+        },
+        "org_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "brand_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "country_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sector": {
+          "type": "string",
+          "minLength": 1
+        },
+        "original_product_example": {
+          "type": "string",
+          "minLength": 1
+        },
+        "original_required": {
+          "type": "string",
+          "minLength": 1
+        },
+        "W78_source": {
+          "$ref": "#/$defs/W78Ref"
+        },
+        "W102_proposed_referents": {
+          "type": "string",
+          "minLength": 1
+        },
+        "W102_original_status": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^F-[GL][0-9]{2}$"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "reference_granularity": {
+          "enum": [
+            "shared_sector",
+            "individual_candidate"
+          ]
+        },
+        "official_source_status": {
+          "enum": [
+            "shared_sector_initial",
+            "individual_initial",
+            "individual_partial"
+          ]
+        },
+        "design_fields": {
+          "type": "string",
+          "minLength": 1
+        },
+        "remaining_gap": {
+          "type": "string",
+          "minLength": 1
+        },
+        "original_content_rule": {
+          "type": "string",
+          "minLength": 1
+        },
+        "brand_design_approved": {
+          "const": false
+        },
+        "actual_facility_verified": {
+          "const": false
+        },
+        "market_available": {
+          "const": false
+        },
+        "product_artifact_verified": {
+          "const": false
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "oneOf": [
+    {
+      "$ref": "#/$defs/ReferenceSource"
+    },
+    {
+      "$ref": "#/$defs/BrandRefLink"
+    }
+  ]
+}

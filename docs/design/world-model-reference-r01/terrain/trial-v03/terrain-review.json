@@ -1,0 +1,475 @@
+{
+  "revision": "dfdb08593ba1fd0f22d278876f67952019c9668c",
+  "status": "separate local terrain detail candidate; no change to global coarse terrain, geography, borders, or original world files",
+  "reference_urls": {
+    "Japan GSI Fuji 3776m as real-world scale only": "https://www.gsi.go.jp/WNEW/PRESS-RELEASE/keikaku61003.html",
+    "GSI mountain inventory morphology": "https://maps.gsi.go.jp/3d/mountain/mountain.html",
+    "Norway NVE survey and Galdhopiggen 2469 as scale only": "https://publikasjoner.nve.no/rapport/2021/rapport2021_31.pdf#page=85",
+    "SSB mapping authority geography": "https://www.ssb.no/en/befolkning/artikler-og-publikasjoner/_attachment/225814?_ts=14d005aeb20#page=8"
+  },
+  "source_hashes_before_after_equal": true,
+  "sources": {
+    "/workspace/scratch/b46886e90ef6/livs-geo-cache/docs/design/world-minashiro-r01/effective-atlas-candidate.npz": "134571ea5d79cf7259fb2b5c1a1996041de2f9ac5fcc1aef2b576e67c60a6c74",
+    "/workspace/scratch/b46886e90ef6/livs-geo-cache/docs/design/world-minashiro-r01/island-patch.npz": "aa4b2c3e8a6967e06139e740ae23f5d5af2e9193a887d7a5964f47d79f85dbd7",
+    "/workspace/scratch/b46886e90ef6/livs-geo-cache/docs/design/world-borders-r01/atlas-review.json": "669ac20c9530f7022f41ec8ace46204d62f849737e8c7a65a46b205060da5d2e",
+    "/workspace/scratch/b46886e90ef6/livs-geo-cache/docs/design/world-cities-r01/urban-centers.tsv": "3aefd242ceeff598e9b1fdf1b09d8b0ef19e02368bbb19ccece15d2071bd8eb2",
+    "/workspace/scratch/b46886e90ef6/livs-geo-cache/docs/design/world-cities-r01/countries.tsv": "cc7afe077ed313123122329ee702397fd0e59b01ecc8f9cb90e73893be9a2c47",
+    "/tmp/livs-w101-nature/docs/design/world-elevation-r01/elevation-candidate.npz": "d913d8003a2491993a097bf7131c7914bba59c059687cb978cafbe974f6ca216",
+    "/tmp/livs-w101-nature/docs/design/world-water-terrain-r01/elevation-candidate.npz": "5c5eb8c60fe57695d0b08b7633b2fd9b45461f263fc09723985d72538438363c",
+    "/tmp/livs-w101-nature/docs/design/world-geography-structure-r01/zones.json": "d6ff6dbb501d9dc25b71d0634bfd7bd2fa61c6d287e84506476b75b0dc2f55db",
+    "/tmp/livs-w101-nature/docs/design/world-elevation-r01/build-elevation.py": "b8fa0fe1cb76412edd3208743c08d5be74b262211549fc500a8a6b5118520f93"
+  },
+  "deficit_diagnosis": [
+    "W51 600x300 coarse interpolated to 3000x1500; G02 only strengthens ocean trench, not terrestrial arc",
+    "142E/37N 450m broad Gaussian is insufficient to form island ridges",
+    "G03 old European mountain guide is central/south, no dedicated northern Scandinavian ridge",
+    "coast-distance taper at 24km and land shoreline cap 40m suppress narrow islands/peninsulas",
+    "W71 changed island outline and routing locally; it did not solve mountain terrain"
+  ],
+  "candidate_records": [
+    {
+      "id": "N08",
+      "country_name": "ミナシロ",
+      "crop_native": [
+        217,
+        400,
+        2503,
+        2695
+      ],
+      "native_cells": 5345,
+      "fine_land_cells": 21380,
+      "fine_cell_area_km2": 1.090830782496456,
+      "native_area_km2": 23321.96212977423,
+      "candidate_area_km2": 23321.96212977423,
+      "W51_source_max_m": 267,
+      "before": {
+        "elevation_m": {
+          "min": 15.0,
+          "p50": 47.0,
+          "p90": 88.0,
+          "p99": 172.0,
+          "max": 267.0
+        },
+        "elevation_mean_m": 53.298,
+        "above_500m_pct": 0.0,
+        "above_1500m_pct": 0.0,
+        "slope_percent": {
+          "min": 0.0,
+          "p50": 0.0,
+          "p90": 0.6,
+          "p99": 1.07,
+          "max": 2.165
+        }
+      },
+      "candidate": {
+        "elevation_m": {
+          "min": 15.0,
+          "p50": 733.0,
+          "p90": 1705.0,
+          "p99": 2681.0,
+          "max": 2847.0
+        },
+        "elevation_mean_m": 841.453,
+        "above_500m_pct": 59.883,
+        "above_1500m_pct": 18.283,
+        "slope_percent": {
+          "min": 0.0,
+          "p50": 4.153,
+          "p90": 11.915,
+          "p99": 20.076,
+          "max": 30.5
+        }
+      },
+      "highest_candidate_lonlat": [
+        134.01,
+        35.944406858334204
+      ],
+      "modified_cells": 18696,
+      "slope_limit_pct_diagnostic": 55,
+      "slope_relaxation_affected_cells": 0,
+      "slope_relaxation_max_lowering_m": 0,
+      "locked_parent_boundary_cells": 2672,
+      "locked_detail_cells": 2684,
+      "max_uplift_m": 2767,
+      "route_baseline": {
+        "raw_uphill_edges": 3,
+        "fillmax": 1.0,
+        "fillcells": 12,
+        "seed_counts": {
+          "1": 1656,
+          "2": 0,
+          "3": 10
+        },
+        "catchment_counts": {
+          "1": 20903,
+          "2": 0,
+          "3": 477
+        }
+      },
+      "route_candidate": {
+        "raw_uphill_edges": 3,
+        "fillmax": 46.0,
+        "fillcells": 9,
+        "seed_counts": {
+          "1": 1656,
+          "2": 0,
+          "3": 10
+        },
+        "catchment_counts": {
+          "1": 20569,
+          "2": 0,
+          "3": 811
+        }
+      },
+      "route_all_cells_assigned_no_cycles_no_filled_uphill": true,
+      "route_method": "D8 geographic steepest descent of priority-filled diagnostic height; diagonal requires both intervening cells land, flat ties by flood rank",
+      "accumulation_conserved": true,
+      "route_terminal_kind_legend": {
+        "1": "ocean contact",
+        "2": "cross-border handoff unresolved, not sea",
+        "3": "existing inland water contact"
+      },
+      "preserved_hubs": [
+        {
+          "hub_id": "N08-U01",
+          "source_lon": 130.74,
+          "source_lat": 35.591335,
+          "native_height_unchanged_m": 22
+        },
+        {
+          "hub_id": "N08-U02",
+          "source_lon": 141.42,
+          "source_lat": 43.314302,
+          "native_height_unchanged_m": 39
+        },
+        {
+          "hub_id": "N08-U03",
+          "source_lon": 125.22,
+          "source_lat": 33.18426,
+          "native_height_unchanged_m": 31
+        }
+      ],
+      "ridge_parameters": [
+        {
+          "component": 2,
+          "fine_cells": 15568,
+          "design_uplift_scale_m": 3500,
+          "ridge_seed_count": 256,
+          "ridge_width_km": 13
+        },
+        {
+          "component": 1,
+          "fine_cells": 4492,
+          "design_uplift_scale_m": 2040,
+          "ridge_seed_count": 86,
+          "ridge_width_km": 13
+        },
+        {
+          "component": 3,
+          "fine_cells": 1172,
+          "design_uplift_scale_m": 1150,
+          "ridge_seed_count": 44,
+          "ridge_width_km": 12.895025272979886
+        },
+        {
+          "component": 4,
+          "fine_cells": 52,
+          "design_uplift_scale_m": 125,
+          "ridge_seed_count": 8,
+          "ridge_width_km": 5.440186115407371
+        },
+        {
+          "component": 6,
+          "fine_cells": 52,
+          "design_uplift_scale_m": 125,
+          "ridge_seed_count": 6,
+          "ridge_width_km": 5.985798032129153
+        },
+        {
+          "component": 5,
+          "fine_cells": 44,
+          "design_uplift_scale_m": 125,
+          "ridge_seed_count": 6,
+          "ridge_width_km": 5.464177497091398
+        }
+      ],
+      "container_sha256": "0d46a431e81ac797bb4c42ec80f6f0923ebdbce955d98118d375717b12ed83e0",
+      "detail_height_sha256": "4356cbafe339fded970497b50cfbf04e3d272938014c42422741035a2e012687",
+      "status": "design candidate; real erosion/river discharge, biome climate feedback and border-region continuity not solved"
+    },
+    {
+      "id": "N12",
+      "country_name": "スキェルナ",
+      "crop_native": [
+        5,
+        140,
+        1539,
+        1813
+      ],
+      "native_cells": 8379,
+      "fine_land_cells": 33516,
+      "fine_cell_area_km2": 1.090830782496456,
+      "native_area_km2": 36560.28450615122,
+      "candidate_area_km2": 36560.28450615122,
+      "W51_source_max_m": 223,
+      "before": {
+        "elevation_m": {
+          "min": 15.0,
+          "p50": 80.0,
+          "p90": 198.0,
+          "p99": 220.0,
+          "max": 223.0
+        },
+        "elevation_mean_m": 93.145,
+        "above_500m_pct": 0.0,
+        "above_1500m_pct": 0.0,
+        "slope_percent": {
+          "min": 0.0,
+          "p50": 0.0,
+          "p90": 0.429,
+          "p99": 0.787,
+          "max": 1.075
+        }
+      },
+      "candidate": {
+        "elevation_m": {
+          "min": 15.0,
+          "p50": 624.0,
+          "p90": 1614.0,
+          "p99": 2069.0,
+          "max": 2188.0
+        },
+        "elevation_mean_m": 716.177,
+        "above_500m_pct": 57.54,
+        "above_1500m_pct": 12.582,
+        "slope_percent": {
+          "min": 0.0,
+          "p50": 1.84,
+          "p90": 6.437,
+          "p99": 12.798,
+          "max": 54.98
+        }
+      },
+      "highest_candidate_lonlat": [
+        8.310000000000002,
+        58.61274455707286
+      ],
+      "modified_cells": 29651,
+      "slope_limit_pct_diagnostic": 55,
+      "slope_relaxation_affected_cells": 23,
+      "slope_relaxation_max_lowering_m": 210,
+      "locked_parent_boundary_cells": 3860,
+      "locked_detail_cells": 3864,
+      "max_uplift_m": 2053,
+      "route_baseline": {
+        "raw_uphill_edges": 0,
+        "fillmax": 0.0,
+        "fillcells": 0,
+        "seed_counts": {
+          "1": 1484,
+          "2": 721,
+          "3": 0
+        },
+        "catchment_counts": {
+          "1": 31926,
+          "2": 1590,
+          "3": 0
+        }
+      },
+      "route_candidate": {
+        "raw_uphill_edges": 11,
+        "fillmax": 8.0,
+        "fillcells": 22,
+        "seed_counts": {
+          "1": 1484,
+          "2": 721,
+          "3": 0
+        },
+        "catchment_counts": {
+          "1": 19528,
+          "2": 13988,
+          "3": 0
+        }
+      },
+      "route_all_cells_assigned_no_cycles_no_filled_uphill": true,
+      "route_method": "D8 geographic steepest descent of priority-filled diagnostic height; diagonal requires both intervening cells land, flat ties by flood rank",
+      "accumulation_conserved": true,
+      "route_terminal_kind_legend": {
+        "1": "ocean contact",
+        "2": "cross-border handoff unresolved, not sea",
+        "3": "existing inland water contact"
+      },
+      "preserved_hubs": [
+        {
+          "hub_id": "N12-U01",
+          "source_lon": 5.94,
+          "source_lat": 55.419879,
+          "native_height_unchanged_m": 26
+        }
+      ],
+      "ridge_parameters": [
+        {
+          "component": 3,
+          "fine_cells": 29628,
+          "design_uplift_scale_m": 2240,
+          "ridge_seed_count": 210,
+          "ridge_width_km": 18
+        },
+        {
+          "component": 1,
+          "fine_cells": 3632,
+          "design_uplift_scale_m": 1000,
+          "ridge_seed_count": 28,
+          "ridge_width_km": 18
+        },
+        {
+          "component": 2,
+          "fine_cells": 256,
+          "design_uplift_scale_m": 300,
+          "ridge_seed_count": 6,
+          "ridge_width_km": 13.006405020615995
+        }
+      ],
+      "container_sha256": "a874272af776df2a3cf1ab0b6db5658dc67873c327705561eaef18aa7fca1afa",
+      "detail_height_sha256": "aa5d7eebf65208210d33587bbc030f19b8f7b85682783ab56ccad802aeb26575",
+      "status": "design candidate; real erosion/river discharge, biome climate feedback and border-region continuity not solved"
+    }
+  ],
+  "additional_Europe_no_terrain_change": [
+    {
+      "id": "N10",
+      "name_ja": "エルヴァン",
+      "name_en": "Ervan",
+      "land_area_km2": 15760.323145508797,
+      "latitude_minmax": [
+        45.999466600647835,
+        54.75249300794739
+      ],
+      "longitude_minmax": [
+        5.939999999999998,
+        15.539999999999992
+      ],
+      "height_m": {
+        "min": 109.0,
+        "p50": 775.0,
+        "p90": 1262.9,
+        "p99": 1408.0,
+        "max": 1450.0
+      },
+      "population_candidate": 162280,
+      "hubs": [
+        {
+          "id": "N10-U01",
+          "name_ja": "ベルクレア",
+          "lon": 7.26,
+          "lat": 54.752493,
+          "capital_adopted": false
+        }
+      ]
+    },
+    {
+      "id": "N11",
+      "name_ja": "ブレイノル",
+      "name_en": "Breynor",
+      "land_area_km2": 3298.672286269283,
+      "latitude_minmax": [
+        49.640832123590705,
+        53.57807576696384
+      ],
+      "longitude_minmax": [
+        -9.180000000000007,
+        -4.259999999999991
+      ],
+      "height_m": {
+        "min": 15.0,
+        "p50": 36.0,
+        "p90": 77.0,
+        "p99": 90.0,
+        "max": 98.0
+      },
+      "population_candidate": 92405,
+      "hubs": [
+        {
+          "id": "N11-U01",
+          "name_ja": "ヘイズフォード",
+          "lon": -6.06,
+          "lat": 50.473772,
+          "capital_adopted": false
+        }
+      ]
+    },
+    {
+      "id": "N13",
+      "name_ja": "ヴェルシア",
+      "name_en": "Velsia",
+      "land_area_km2": 3089.2327760299636,
+      "latitude_minmax": [
+        41.249048803559255,
+        45.126534957384514
+      ],
+      "longitude_minmax": [
+        16.02000000000001,
+        19.860000000000014
+      ],
+      "height_m": {
+        "min": 332.0,
+        "p50": 657.0,
+        "p90": 1045.3,
+        "p99": 1182.93,
+        "max": 1218.0
+      },
+      "population_candidate": 362922,
+      "hubs": [
+        {
+          "id": "N13-U01",
+          "name_ja": "カレストラ",
+          "lon": 18.54,
+          "lat": 41.452583,
+          "capital_adopted": false
+        }
+      ]
+    },
+    {
+      "id": "N14",
+      "name_ja": "ドレヴァニ",
+      "name_en": "Drevani",
+      "land_area_km2": 24181.53678638144,
+      "latitude_minmax": [
+        44.16017823671044,
+        51.93700103173372
+      ],
+      "longitude_minmax": [
+        21.30000000000001,
+        39.78
+      ],
+      "height_m": {
+        "min": 40.0,
+        "p50": 1038.0,
+        "p90": 1273.0,
+        "p99": 1347.0,
+        "max": 1386.0
+      },
+      "population_candidate": 359194,
+      "hubs": [
+        {
+          "id": "N14-U01",
+          "name_ja": "ノヴェラド",
+          "lon": 28.62,
+          "lat": 44.910389,
+          "capital_adopted": false
+        }
+      ]
+    }
+  ],
+  "original_hubs_checked": 37,
+  "changed_hub_native_elevations": 0,
+  "limits": [
+    "Subcell subdivision 2x2 equal-area cells is local design only; no actual river data or erosion model",
+    "Source coast/political boundary/hub parent cells locked to preserve continuity; border handoffs unresolved",
+    "55 percent nearest-neighbour diagnostic grid slope cap is a provisional small-scale screening parameter, not a real cliff limit; trial-v01 revealed 140 percent steps on N12 narrow high-latitude subcells",
+    "Ridge amplitude and route paths are fictional test parameters, not real summit or river measurements",
+    "W58 climate, W64 soils, W65 resource conditions are stale for changed terrain; recalculate local climate/water/soil/resources, then transport/urban suitability before promotion",
+    "N12 border-crossing geology must be jointly verified across neighbouring countries; no border clipping accepted as final physical ridge",
+    "No marine/cross-border infrastructure verified and no species/biome acceptance"
+  ]
+}
