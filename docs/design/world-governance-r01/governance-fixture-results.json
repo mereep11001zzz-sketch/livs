@@ -1,0 +1,156 @@
+{
+  "status": "hypothetical procedure tests only",
+  "test_count": 27,
+  "tests": [
+    {
+      "test": "parliamentary_cabinet_confidence",
+      "expected": true,
+      "result": true
+    },
+    {
+      "test": "confidence_tie_not_adopted",
+      "expected": false,
+      "result": false
+    },
+    {
+      "test": "lack_of_quorum",
+      "expected": false,
+      "result": false
+    },
+    {
+      "test": "constitutional_amendment_threshold",
+      "expected": false,
+      "result": false
+    },
+    {
+      "test": "constitutional_amendment_supermajority",
+      "expected": true,
+      "result": true
+    },
+    {
+      "test": "president_from_verified_election",
+      "expected": true,
+      "result": true
+    },
+    {
+      "test": "president_not_appointed_by_player",
+      "expected": false,
+      "result": false
+    },
+    {
+      "test": "constitutional_monarch_cabinet_requires_confidence",
+      "expected": false,
+      "result": false
+    },
+    {
+      "test": "semi_president_dual_process",
+      "expected": true,
+      "result": true
+    },
+    {
+      "test": "collective_council_uses_resolution",
+      "expected": true,
+      "result": true
+    },
+    {
+      "test": "administration_requires_constitutional_selection",
+      "expected": true,
+      "result": true
+    },
+    {
+      "test": "monarch_cannot_spend_by_ceremonial_position",
+      "expected": false,
+      "result": false
+    },
+    {
+      "test": "server_admin_not_legislator",
+      "expected": false,
+      "result": false
+    },
+    {
+      "test": "federal_region_can_approve_regional_education",
+      "expected": true,
+      "result": true
+    },
+    {
+      "test": "regional_assembly_cannot_override_national_currency_law",
+      "expected": false,
+      "result": false
+    },
+    {
+      "test": "municipal_permit_in_assigned_scope",
+      "expected": true,
+      "result": true
+    },
+    {
+      "test": "federal_amendment_misses_region_approval",
+      "expected": false,
+      "result": false
+    },
+    {
+      "test": "federal_amendment_with_regional_approval",
+      "expected": true,
+      "result": true
+    },
+    {
+      "test": "budgeted_spend_within_cap",
+      "expected": true,
+      "result": true
+    },
+    {
+      "test": "budget_over_cap_rejected",
+      "expected": false,
+      "result": false
+    },
+    {
+      "test": "law_adopted_future_effective",
+      "expected": "enacted",
+      "result": "enacted"
+    },
+    {
+      "test": "law_before_effective_day_retains_old_version",
+      "expected": 1,
+      "result": 1
+    },
+    {
+      "test": "law_after_effective_day_has_new_version",
+      "expected": 2,
+      "result": 2
+    },
+    {
+      "test": "identical_session_retry_is_idempotent",
+      "expected": "idempotent",
+      "result": "idempotent"
+    },
+    {
+      "test": "changed_payload_same_event_id_rejected",
+      "expected": "conflict",
+      "result": "conflict"
+    },
+    {
+      "test": "appeal_requires_hearing_and_record",
+      "expected": false,
+      "result": false
+    },
+    {
+      "test": "eligible_appeal_ready_for_adjudication",
+      "expected": true,
+      "result": true
+    }
+  ],
+  "law_versions": {
+    "permit-law": [
+      {
+        "version": 1,
+        "effective_day": 0,
+        "application": "old-rule"
+      },
+      {
+        "version": 2,
+        "effective_day": 5,
+        "application": "new-rule"
+      }
+    ]
+  },
+  "actual_constitution_or_game_not_verified": true
+}
