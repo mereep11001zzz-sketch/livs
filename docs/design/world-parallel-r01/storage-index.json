@@ -1,0 +1,202 @@
+{
+  "source_commit": "2b774cf5120a12e9cce89d213bc2d88188a187cb",
+  "records": [
+    {
+      "path": "docs/design/world-elevation-r01/elevation-candidate.npz",
+      "storage": "raw_git_blob",
+      "sha256": "d913d8003a2491993a097bf7131c7914bba59c059687cb978cafbe974f6ca216",
+      "bytes": 5659747,
+      "git_blob_sha": "0590823b09cf84d532e2ab70f2f82b2f6b8e9ee1",
+      "baseline_evidence": "W51; recorded integer height hash"
+    },
+    {
+      "path": "docs/design/world-watersheds-r01/watershed-candidate.npz",
+      "storage": "raw_git_blob",
+      "sha256": "0446f22c33600481ade254aa1240394335a41b4f4ac9bde9e1932a7e9660663a",
+      "bytes": 6509238,
+      "git_blob_sha": "5af3ee7c9f54f215224c42be5f4978169d965b12",
+      "baseline_evidence": "W52; 4 recorded routing array hashes"
+    },
+    {
+      "path": "docs/design/world-climate-r01/climate-candidate.npz",
+      "storage": "lossless_git_parts",
+      "sha256": "9af17bad3e81082a9b0f1876413b9ffeccccf4a5e429721ee16d95eead5df7b9",
+      "bytes": 16125024,
+      "git_blob_sha": "7cab821dcf3c6a7512ed5a488f6290018168febf",
+      "part_count": 5,
+      "baseline_evidence": "W53; annual precipitation, annual runoff and seasonal temperature canonical little-endian float32 hashes"
+    },
+    {
+      "path": "docs/design/world-ocean-r01/ocean-current-candidate.npz",
+      "storage": "lossless_git_parts",
+      "sha256": "41f94c6cd664591712047967a83f05984640dc87378bb37b8f71fdf13e0bac0c",
+      "bytes": 29185701,
+      "git_blob_sha": "5915b144e2bfb8da6703b3baef23ba7517506313",
+      "part_count": 9,
+      "baseline_evidence": "W54; fx+fy combined recorded hash"
+    },
+    {
+      "path": "docs/design/world-ocean-r01/climate-candidate.npz",
+      "storage": "lossless_git_parts",
+      "sha256": "b8239a9e4f90e0ad326e872bfddc0338a2136a90db6cfc972d210e948f634f55",
+      "bytes": 19070740,
+      "git_blob_sha": "4dd8e706756b7c14579bda94dbd4e5b8d70080dd",
+      "part_count": 6,
+      "baseline_evidence": "W54; annual precipitation, annual runoff and seasonal temperature canonical little-endian float32 hashes"
+    },
+    {
+      "path": "docs/design/world-climate-calibration-r01/climate-candidate.npz",
+      "storage": "lossless_git_parts",
+      "sha256": "100d0a7602c2047ac57b07bd4398d7d1b47031e14ec25752dd7eb9dd4f5c9dd8",
+      "bytes": 19111051,
+      "git_blob_sha": "f35fb039e3bed3573d0754aab774db688371b879",
+      "part_count": 6,
+      "baseline_evidence": "W55; 3 prior canonical float32 hashes"
+    },
+    {
+      "path": "docs/design/world-climate-calibration-r01/ecosystem-potential.npz",
+      "storage": "raw_git_blob",
+      "sha256": "3b25a166a7deffe666716bcfd93a12789964d344a106d4547ddcbce109c181bb",
+      "bytes": 445799,
+      "git_blob_sha": "6654e9c4e50d86378c57ea7c88724adae9c4ab1f",
+      "baseline_evidence": "W55; prior green_proxy canonical float32 hash"
+    },
+    {
+      "path": "docs/design/world-climate-cause-r01/temperature-snowmix/climate-candidate.npz",
+      "storage": "lossless_git_parts",
+      "sha256": "a526044a80de137ac3181b8c51d0e2999d515623b4b8390e32b49cf1b1a908c1",
+      "bytes": 19113708,
+      "git_blob_sha": "1b38b20f3c57f7667a0a507663477d2a83393c09",
+      "part_count": 6,
+      "baseline_evidence": "W56; exact prior climate_stats entries; original annual precipitation/runoff SHA unavailable; temperature matches subsequent W57/W58"
+    },
+    {
+      "path": "docs/design/world-moisture-corridors-r01/moisture-flux-ledger.npz",
+      "storage": "lossless_git_parts",
+      "sha256": "69270b3da98de13ae5793f2f97db2b26b809a402f02ca5c78ca1a191e40b5a81",
+      "bytes": 47019716,
+      "git_blob_sha": "03dee7760cc145666ceba30861c715cc14296973",
+      "part_count": 14,
+      "baseline_evidence": "W57; exact instrumented W56 temperature/precip/runoff/mask replay and four-season pixelwise residual <=1e-8 (3.4924596548080444e-10); old container/array hash unavailable"
+    },
+    {
+      "path": "docs/design/world-moisture-corridors-r01/moisture-attribution.npz",
+      "storage": "lossless_git_parts",
+      "sha256": "035eb5140bca6caea98f52fc13a582459540653153a5161bb9d3cf618639b7b7",
+      "bytes": 18518755,
+      "git_blob_sha": "109297e893e246c22ecc36780c7c60e1341421c8",
+      "part_count": 6,
+      "baseline_evidence": "W57; exact fixed full corridor-review JSON, original array hash unavailable"
+    },
+    {
+      "path": "docs/design/world-moisture-corridors-r01/proposed-corridor-winds.npz",
+      "storage": "lossless_git_parts",
+      "sha256": "a7c6f26b49d36f8038b6d9d20f46b4e12dd94bcd5a9bce236e41fa06ecd71662",
+      "bytes": 10528457,
+      "git_blob_sha": "01cea7f564462bb46fbfb2d45999d60298117708",
+      "part_count": 3,
+      "baseline_evidence": "W57; exact fixed full corridor-plan JSON, original array hash unavailable"
+    },
+    {
+      "path": "docs/design/world-moisture-corridors-r01/adjusted/climate-candidate.npz",
+      "storage": "lossless_git_parts",
+      "sha256": "5c8808ba2763e3d38c1ea0460c87666be685e8670e24f5d6fc1aa2915372b643",
+      "bytes": 20397307,
+      "git_blob_sha": "c5a1d95906f447357d3353174be0ee3562b6db25",
+      "part_count": 6,
+      "baseline_evidence": "W57; 3 prior canonical float32 hashes exact, saved summary keys exact; independent validator 34 region comparisons and all water ledgers pass"
+    },
+    {
+      "path": "docs/design/world-climate-fronts-r01/balanced/climate-candidate.npz",
+      "storage": "lossless_git_parts",
+      "sha256": "6457524096a189e78ea503d9dd65500eca423f006d12a47140f326f5598a2a5a",
+      "bytes": 20406719,
+      "git_blob_sha": "29e1bddae42bf617d1a9b672093b7fce769b8a08",
+      "part_count": 6,
+      "baseline_evidence": "W58; 3 prior canonical float32 hashes exact"
+    },
+    {
+      "path": "docs/design/world-water-terrain-r01/elevation-candidate.npz",
+      "storage": "raw_git_blob",
+      "sha256": "5c5eb8c60fe57695d0b08b7633b2fd9b45461f263fc09723985d72538438363c",
+      "bytes": 5659792,
+      "git_blob_sha": "06015b3e3f86c7f0f2fb3b94f2b8f7841d0a7a96",
+      "baseline_evidence": "W60; corrected elevation recorded hash (distinct from W51)"
+    },
+    {
+      "path": "docs/design/world-water-terrain-r01/routed/watershed-candidate.npz",
+      "storage": "raw_git_blob",
+      "sha256": "98749731daa25227eb1422a95659d377e279c844a758c2710032a53e77bdbeae",
+      "bytes": 6509524,
+      "git_blob_sha": "93d09746f16c42672650a592a731f84d41e7fac8",
+      "baseline_evidence": "W60; 4 recorded routing array hashes"
+    },
+    {
+      "path": "docs/design/world-water-network-r01/seasonal-water.npz",
+      "storage": "lossless_git_parts",
+      "sha256": "52458950bc47c4c5993ba9718e74db4d8d6cc99c519e6479a99bf89aad9324a4",
+      "bytes": 9132784,
+      "git_blob_sha": "1fced301ee67415b46aec5bba482b23f27c3683e",
+      "part_count": 3,
+      "baseline_evidence": "W59; 6 prior canonical float64 hashes exact, all W58 climate arrays equal during replay, independent 51-route water ledger pass"
+    },
+    {
+      "path": "docs/design/world-biomes-r01/biome-candidate.npz",
+      "storage": "raw_git_blob",
+      "sha256": "e8b11e01a8b7914d137c7b9565a55c33031c80739adca8c3f3e60327ce767ab4",
+      "bytes": 2917085,
+      "git_blob_sha": "322654866640268d22377116fd84df1c0bbe704d",
+      "baseline_evidence": "W62; 4 exact recorded decoded hashes, independent mask and 17 ecological screens"
+    },
+    {
+      "path": "docs/design/world-c7-ice-r01/c7-ice-candidate.npz",
+      "storage": "lossless_git_parts",
+      "sha256": "951816418e42e870929810e9a725480a186dafcd3e089f9a3c9c3b1ef036f315",
+      "bytes": 14928933,
+      "git_blob_sha": "6043f05fa130a482dc8ef40bcafa80a3669cade0",
+      "part_count": 5,
+      "baseline_evidence": "W63; 3 exact recorded decoded hashes, independent geometry/flow/flotation validation full expected JSON exact"
+    },
+    {
+      "path": "docs/design/world-c7-ice-r01/conditioned-surface.npz",
+      "storage": "raw_git_blob",
+      "sha256": "d619c479fe92bd0ae4619ee547d030e764bf7ae85f472ed8eca32f0e38e3ea6a",
+      "bytes": 312662,
+      "git_blob_sha": "95c0eda2506f6c2c1940d2f0c70b93993fa2a749",
+      "baseline_evidence": "W63; drainage-comparison/conditioned-review/validation generated summary exact, old array hash unavailable"
+    },
+    {
+      "path": "docs/design/world-c7-ice-r01/conditional-routing.npz",
+      "storage": "raw_git_blob",
+      "sha256": "9e3b6893073a3bf056e811463442588a75f5f677a4c0888dd441422a40113427",
+      "bytes": 411937,
+      "git_blob_sha": "4993f327b94212ca58a386004a0724cc18884574",
+      "baseline_evidence": "W63; drainage-comparison/conditioned-review/validation generated summary exact, old array hash unavailable"
+    },
+    {
+      "path": "docs/design/world-soil-r01/soil-candidate.npz",
+      "storage": "lossless_git_parts",
+      "sha256": "3edd4144a801f854654014900319915926923529a5d354435c582c3e8b8f8451",
+      "bytes": 9022897,
+      "git_blob_sha": "05a7cd6189e82f5b352bf8779cbb7fc22a02b1a4",
+      "part_count": 3,
+      "baseline_evidence": "W64; 3 candidate and all source recorded hashes exact; independent validation entire saved JSON exact and original figure SHA exact"
+    },
+    {
+      "path": "docs/design/world-resources-r01/resources-candidate.npz",
+      "storage": "raw_git_blob",
+      "sha256": "4ed73f13ed4364cbbd3a615a97e0acab31326e0878ce9f06bcb1b431bd79ac79",
+      "bytes": 671792,
+      "git_blob_sha": "8b247d60ac85926695a0a80181dbb6d666f2d4f1",
+      "baseline_evidence": "W65; source water_overlay exact decoded hash, entire saved generated report and independent validation JSON exact; old remaining array hashes unavailable"
+    }
+  ],
+  "records_count": 22,
+  "total_bytes": 281659368,
+  "decoded_array_count": 163,
+  "baseline_recorded_hash_comparison_count": 16,
+  "baseline_summary_and_replay_only_count": 6,
+  "old_binary_container_identity_claimed": false,
+  "raw_verification": "local SHA256 and Git object ID compared",
+  "parts_verification": "per part local SHA256 and Git object ID verified; one full remote file reassembled from 5 parts under earlier fixed commit and SHA matched"
+}
