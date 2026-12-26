@@ -1,0 +1,120 @@
+{
+  "checks": [
+    {
+      "name": "64 hydrostatic columns independent U/P/H and height integral",
+      "passed": true,
+      "energy_relative": 6.140633503474854e-14,
+      "height_relative": 7.54739803731587e-16,
+      "hydrostatic_identity": 5.145794207281249e-16,
+      "min_mean_T_K": 124.99042219292183,
+      "min_thickness_m": 53.217335386649616,
+      "min_endpoint_density_kg_m3": 0.11286836772282335,
+      "pressure_mass_relative": 1.145382770808398e-14
+    },
+    {
+      "name": "W118 bridge mass, Q, tracer and layer mean T",
+      "passed": true,
+      "legacy_H": 1223178000.0,
+      "new_H": 1234279212.0,
+      "new_E": 1034240982.3725586
+    },
+    {
+      "name": "32 reversible piston cycles with independent pressure work",
+      "passed": true,
+      "energy_residual": 3.5875030395754024e-16,
+      "reverse": 1.2322296844516162e-17,
+      "mass": 0.0
+    },
+    {
+      "name": "independent piston endpoint work convergence",
+      "passed": true,
+      "relative_errors": [
+        0.0011520475119408085,
+        0.0002886012995390831,
+        7.218793723558097e-05,
+        1.8049347895410243e-05,
+        4.512484901502008e-06
+      ],
+      "orders": [
+        1.9970505153815155,
+        1.999248111312674,
+        1.9998110647625096,
+        1.9999527049975645
+      ],
+      "high_order_work_J_m2": -93810862.97049999
+    },
+    {
+      "name": "expansion work negative, internal cooling, gravitational rise",
+      "passed": true
+    },
+    {
+      "name": "64 forced fixed-pressure heating/cooling independent ledger",
+      "passed": true,
+      "energy_residual": 3.718626306924389e-16,
+      "layer_heat_relative": 7.775396104708129e-16,
+      "mass_relative": 0.0
+    },
+    {
+      "name": "48 closed rigid lid unstable column neutral mixing energy/mass & entropy",
+      "passed": true,
+      "energy_relative": 4.665285649527007e-15,
+      "height_abs_m": 3.637978807091713e-12,
+      "mass_relative": 3.516357595510036e-16,
+      "min_entropy_gain_J_m2K": 106.93735165051271
+    },
+    {
+      "name": "rigid lid stable parcel swap and reverse mechanical reservoir",
+      "passed": true,
+      "closed_energy_relative": 0.0,
+      "work_stable_J_m2": 6178907.174740076,
+      "work_reverse_J_m2": -6178907.174739838,
+      "height_error_m": 1.0913936421275139e-11
+    },
+    {
+      "name": "mechanical reservoir cannot implicitly borrow energy",
+      "passed": true
+    },
+    {
+      "name": "stable column closed convective adjustment refused",
+      "passed": true
+    },
+    {
+      "name": "varying moisture entropy-mix unsupported",
+      "passed": true
+    },
+    {
+      "name": "negative heating causing nonpositive theta refused",
+      "passed": true
+    },
+    {
+      "name": "nonpositive top pressure refused",
+      "passed": true
+    },
+    {
+      "name": "invalid nonfinite heat refused",
+      "passed": true
+    },
+    {
+      "name": "unphysical humidity refused",
+      "passed": true
+    },
+    {
+      "name": "nonpositive mass refused",
+      "passed": true
+    },
+    {
+      "name": "nonpositive theta refused",
+      "passed": true
+    },
+    {
+      "name": "zero heat/zero work and dry tracer exact",
+      "passed": true
+    }
+  ],
+  "passed": 18,
+  "total": 18,
+  "trace_sha256": "cdde01eec38b441a03695e345bcff49c70321f1e3409a5f94abcb8d47ec453b2",
+  "source_sha256": "9d110c11596a1dfe4130c8445d5a08095a673117e4296e7d38048b9107ca7206",
+  "contract_sha256": "9bff1b8450a59df8966840912eb8229d24cde4af8ff6da451c79133e93b0d32e",
+  "numpy": "2.3.5"
+}
