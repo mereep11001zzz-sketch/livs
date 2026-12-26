@@ -1,0 +1,1523 @@
+{
+  "sector_templates": {
+    "grocery": {
+      "name": "食料販売",
+      "unit": "自炊材料の食事換算",
+      "urban_num": 34,
+      "urban_den": 1,
+      "rural_num": 39,
+      "rural_den": 1,
+      "capacity": 6500,
+      "min": 3200,
+      "capital": 390000,
+      "hours": 140,
+      "slot": 1,
+      "license": null,
+      "priority": 3,
+      "role": "青果店"
+    },
+    "diner": {
+      "name": "飲食店",
+      "unit": "提供食事数",
+      "urban_num": 8,
+      "urban_den": 1,
+      "rural_num": 3,
+      "rural_den": 1,
+      "capacity": 1400,
+      "min": 600,
+      "capital": 210000,
+      "hours": 160,
+      "slot": 1,
+      "license": "food",
+      "priority": 2,
+      "role": "食堂"
+    },
+    "transit": {
+      "name": "地域交通",
+      "unit": "乗車回数",
+      "urban_num": 10,
+      "urban_den": 1,
+      "rural_num": 3,
+      "rural_den": 1,
+      "capacity": 3000,
+      "min": 1200,
+      "capital": 540000,
+      "hours": 195,
+      "slot": 1,
+      "license": "transit",
+      "priority": 2.6,
+      "role": "交通"
+    },
+    "clinic": {
+      "name": "診療サービス",
+      "unit": "予約枠",
+      "urban_num": 10,
+      "urban_den": 100,
+      "rural_num": 10,
+      "rural_den": 100,
+      "capacity": 72,
+      "min": 30,
+      "capital": 450000,
+      "hours": 150,
+      "slot": 1,
+      "license": "medical",
+      "priority": 3.2,
+      "role": "診療所"
+    },
+    "repair": {
+      "name": "修理",
+      "unit": "依頼件数",
+      "urban_num": 4,
+      "urban_den": 100,
+      "rural_num": 4,
+      "rural_den": 100,
+      "capacity": 24,
+      "min": 12,
+      "capital": 110000,
+      "hours": 96,
+      "slot": 1,
+      "license": null,
+      "priority": 1.4,
+      "role": "修理工房"
+    },
+    "clothes": {
+      "name": "衣料販売",
+      "unit": "購入点数",
+      "urban_num": 10,
+      "urban_den": 100,
+      "rural_num": 7,
+      "rural_den": 100,
+      "capacity": 80,
+      "min": 35,
+      "capital": 160000,
+      "hours": 90,
+      "slot": 1,
+      "license": null,
+      "priority": 1.2,
+      "role": "衣料店"
+    },
+    "leisure": {
+      "name": "余暇施設",
+      "unit": "利用回数",
+      "urban_num": 18,
+      "urban_den": 100,
+      "rural_num": 12,
+      "rural_den": 100,
+      "capacity": 100,
+      "min": 45,
+      "capital": 150000,
+      "hours": 115,
+      "slot": 1,
+      "license": null,
+      "priority": 0.8,
+      "role": "交流館"
+    }
+  },
+  "district_fixtures": [
+    {
+      "id": "FIX-CHINAGI",
+      "city": "N08-U01",
+      "label": "千凪・都市街区（比較用）",
+      "urban": 1200,
+      "rural": 0,
+      "existing": {
+        "grocery": 24000,
+        "diner": 4200,
+        "transit": 6500,
+        "clinic": 60,
+        "repair": 18,
+        "clothes": 70,
+        "leisure": 110
+      },
+      "anchors": {
+        "grocery": "L03",
+        "diner": "L02",
+        "transit": "L05",
+        "clinic": "L11",
+        "repair": "L07",
+        "clothes": "L09",
+        "leisure": "L15"
+      },
+      "resources": {
+        "capital": 2300000,
+        "labor_hours": 1400,
+        "slots": 8,
+        "owners": 8,
+        "licenses": {
+          "medical": 1,
+          "food": 3,
+          "transit": 1
+        },
+        "supply": {
+          "grocery": 14000,
+          "diner": 4200,
+          "transit": 4000,
+          "clinic": 72,
+          "repair": 48,
+          "clothes": 160,
+          "leisure": 200
+        }
+      },
+      "initial_result": {
+        "id": "FIX-CHINAGI",
+        "demand": {
+          "grocery": 40800,
+          "diner": 9600,
+          "transit": 12000,
+          "clinic": 120,
+          "repair": 48,
+          "clothes": 120,
+          "leisure": 216
+        },
+        "existing": {
+          "grocery": 24000,
+          "diner": 4200,
+          "transit": 6500,
+          "clinic": 60,
+          "repair": 18,
+          "clothes": 70,
+          "leisure": 110
+        },
+        "resources": {
+          "capital": 0,
+          "labor_hours": 359,
+          "slots": 1,
+          "owners": 1,
+          "licenses": {
+            "medical": 0,
+            "food": 1,
+            "transit": 0
+          },
+          "supply": {
+            "grocery": 1000,
+            "diner": 1400,
+            "transit": 1000,
+            "clinic": 12,
+            "repair": 24,
+            "clothes": 160,
+            "leisure": 200
+          }
+        },
+        "businesses": [
+          {
+            "id": "FIX-CHINAGI-ORG-001",
+            "brand_id": "FIX-CHINAGI-ORG-001-BR",
+            "name": "潮橋診療所",
+            "sector": "clinic",
+            "capacity": 60,
+            "resource_reservation": {
+              "capital": 450000,
+              "labor_hours": 150,
+              "slots": 1,
+              "owners": 1,
+              "input_units": 60,
+              "qualification": "medical"
+            },
+            "owner_candidate_slot": "FIX-CHINAGI-OWNER-001",
+            "state": "conditional_plan",
+            "editorial_class": "generated_candidate",
+            "actual_registered": false,
+            "actual_operational": false
+          },
+          {
+            "id": "FIX-CHINAGI-ORG-002",
+            "brand_id": "FIX-CHINAGI-ORG-002-BR",
+            "name": "七瀬青果店",
+            "sector": "grocery",
+            "capacity": 6500,
+            "resource_reservation": {
+              "capital": 390000,
+              "labor_hours": 140,
+              "slots": 1,
+              "owners": 1,
+              "input_units": 6500,
+              "qualification": null
+            },
+            "owner_candidate_slot": "FIX-CHINAGI-OWNER-002",
+            "state": "conditional_plan",
+            "editorial_class": "generated_candidate",
+            "actual_registered": false,
+            "actual_operational": false
+          },
+          {
+            "id": "FIX-CHINAGI-ORG-003",
+            "brand_id": "FIX-CHINAGI-ORG-003-BR",
+            "name": "灯丘交通",
+            "sector": "transit",
+            "capacity": 3000,
+            "resource_reservation": {
+              "capital": 540000,
+              "labor_hours": 195,
+              "slots": 1,
+              "owners": 1,
+              "input_units": 3000,
+              "qualification": "transit"
+            },
+            "owner_candidate_slot": "FIX-CHINAGI-OWNER-003",
+            "state": "conditional_plan",
+            "editorial_class": "generated_candidate",
+            "actual_registered": false,
+            "actual_operational": false
+          },
+          {
+            "id": "FIX-CHINAGI-ORG-004",
+            "brand_id": "FIX-CHINAGI-ORG-004-BR",
+            "name": "水枝食堂",
+            "sector": "diner",
+            "capacity": 1400,
+            "resource_reservation": {
+              "capital": 210000,
+              "labor_hours": 160,
+              "slots": 1,
+              "owners": 1,
+              "input_units": 1400,
+              "qualification": "food"
+            },
+            "owner_candidate_slot": "FIX-CHINAGI-OWNER-004",
+            "state": "conditional_plan",
+            "editorial_class": "generated_candidate",
+            "actual_registered": false,
+            "actual_operational": false
+          },
+          {
+            "id": "FIX-CHINAGI-ORG-005",
+            "brand_id": "FIX-CHINAGI-ORG-005-BR",
+            "name": "若帆修理工房",
+            "sector": "repair",
+            "capacity": 24,
+            "resource_reservation": {
+              "capital": 110000,
+              "labor_hours": 96,
+              "slots": 1,
+              "owners": 1,
+              "input_units": 24,
+              "qualification": null
+            },
+            "owner_candidate_slot": "FIX-CHINAGI-OWNER-005",
+            "state": "conditional_plan",
+            "editorial_class": "generated_candidate",
+            "actual_registered": false,
+            "actual_operational": false
+          },
+          {
+            "id": "FIX-CHINAGI-ORG-006",
+            "brand_id": "FIX-CHINAGI-ORG-006-BR",
+            "name": "桐原食堂",
+            "sector": "diner",
+            "capacity": 1400,
+            "resource_reservation": {
+              "capital": 210000,
+              "labor_hours": 160,
+              "slots": 1,
+              "owners": 1,
+              "input_units": 1400,
+              "qualification": "food"
+            },
+            "owner_candidate_slot": "FIX-CHINAGI-OWNER-006",
+            "state": "conditional_plan",
+            "editorial_class": "generated_candidate",
+            "actual_registered": false,
+            "actual_operational": false
+          },
+          {
+            "id": "FIX-CHINAGI-ORG-007",
+            "brand_id": "FIX-CHINAGI-ORG-007-BR",
+            "name": "青野青果店",
+            "sector": "grocery",
+            "capacity": 6500,
+            "resource_reservation": {
+              "capital": 390000,
+              "labor_hours": 140,
+              "slots": 1,
+              "owners": 1,
+              "input_units": 6500,
+              "qualification": null
+            },
+            "owner_candidate_slot": "FIX-CHINAGI-OWNER-007",
+            "state": "conditional_plan",
+            "editorial_class": "generated_candidate",
+            "actual_registered": false,
+            "actual_operational": false
+          }
+        ],
+        "events": [
+          {
+            "id": "FIX-CHINAGI-ORG-001-CREATE",
+            "type": "candidate_creation",
+            "sector": "clinic",
+            "organization_id": "FIX-CHINAGI-ORG-001",
+            "capacity": 60
+          },
+          {
+            "id": "FIX-CHINAGI-ORG-002-CREATE",
+            "type": "candidate_creation",
+            "sector": "grocery",
+            "organization_id": "FIX-CHINAGI-ORG-002",
+            "capacity": 6500
+          },
+          {
+            "id": "FIX-CHINAGI-ORG-003-CREATE",
+            "type": "candidate_creation",
+            "sector": "transit",
+            "organization_id": "FIX-CHINAGI-ORG-003",
+            "capacity": 3000
+          },
+          {
+            "id": "FIX-CHINAGI-ORG-004-CREATE",
+            "type": "candidate_creation",
+            "sector": "diner",
+            "organization_id": "FIX-CHINAGI-ORG-004",
+            "capacity": 1400
+          },
+          {
+            "id": "FIX-CHINAGI-ORG-005-CREATE",
+            "type": "candidate_creation",
+            "sector": "repair",
+            "organization_id": "FIX-CHINAGI-ORG-005",
+            "capacity": 24
+          },
+          {
+            "id": "FIX-CHINAGI-ORG-006-CREATE",
+            "type": "candidate_creation",
+            "sector": "diner",
+            "organization_id": "FIX-CHINAGI-ORG-006",
+            "capacity": 1400
+          },
+          {
+            "id": "FIX-CHINAGI-ORG-007-CREATE",
+            "type": "candidate_creation",
+            "sector": "grocery",
+            "organization_id": "FIX-CHINAGI-ORG-007",
+            "capacity": 6500
+          }
+        ],
+        "issued": 7,
+        "coverage": {
+          "grocery": {
+            "demand": 40800,
+            "prior_capacity": 24000,
+            "candidate_capacity": 37000,
+            "planned_served": 37000,
+            "unmet": 3800,
+            "blocked_by": [
+              "minimum_viable_capacity_or_input_supply",
+              "insufficient_capital"
+            ]
+          },
+          "diner": {
+            "demand": 9600,
+            "prior_capacity": 4200,
+            "candidate_capacity": 7000,
+            "planned_served": 7000,
+            "unmet": 2600,
+            "blocked_by": [
+              "insufficient_capital"
+            ]
+          },
+          "transit": {
+            "demand": 12000,
+            "prior_capacity": 6500,
+            "candidate_capacity": 9500,
+            "planned_served": 9500,
+            "unmet": 2500,
+            "blocked_by": [
+              "minimum_viable_capacity_or_input_supply",
+              "insufficient_capital",
+              "missing_qualification_or_permission"
+            ]
+          },
+          "clinic": {
+            "demand": 120,
+            "prior_capacity": 60,
+            "candidate_capacity": 120,
+            "planned_served": 120,
+            "unmet": 0,
+            "blocked_by": [
+              "no_unmet_demand"
+            ]
+          },
+          "repair": {
+            "demand": 48,
+            "prior_capacity": 18,
+            "candidate_capacity": 42,
+            "planned_served": 42,
+            "unmet": 6,
+            "blocked_by": [
+              "minimum_viable_capacity_or_input_supply",
+              "insufficient_capital"
+            ]
+          },
+          "clothes": {
+            "demand": 120,
+            "prior_capacity": 70,
+            "candidate_capacity": 70,
+            "planned_served": 70,
+            "unmet": 50,
+            "blocked_by": [
+              "insufficient_capital"
+            ]
+          },
+          "leisure": {
+            "demand": 216,
+            "prior_capacity": 110,
+            "candidate_capacity": 110,
+            "planned_served": 110,
+            "unmet": 106,
+            "blocked_by": [
+              "insufficient_capital"
+            ]
+          }
+        }
+      },
+      "after_resource_transfer": {
+        "id": "FIX-CHINAGI",
+        "demand": {
+          "grocery": 40800,
+          "diner": 9600,
+          "transit": 12000,
+          "clinic": 120,
+          "repair": 48,
+          "clothes": 120,
+          "leisure": 216
+        },
+        "existing": {
+          "grocery": 24000,
+          "diner": 4200,
+          "transit": 6500,
+          "clinic": 60,
+          "repair": 18,
+          "clothes": 70,
+          "leisure": 110
+        },
+        "resources": {
+          "capital": 0,
+          "labor_hours": 239,
+          "slots": 0,
+          "owners": 0,
+          "licenses": {
+            "medical": 1,
+            "food": 1,
+            "transit": 0
+          },
+          "supply": {
+            "grocery": 7500,
+            "diner": 1400,
+            "transit": 1500,
+            "clinic": 84,
+            "repair": 48,
+            "clothes": 240,
+            "leisure": 200
+          }
+        },
+        "businesses": [
+          {
+            "id": "FIX-CHINAGI-ORG-001",
+            "brand_id": "FIX-CHINAGI-ORG-001-BR",
+            "name": "潮橋診療所",
+            "sector": "clinic",
+            "capacity": 60,
+            "resource_reservation": {
+              "capital": 450000,
+              "labor_hours": 150,
+              "slots": 1,
+              "owners": 1,
+              "input_units": 60,
+              "qualification": "medical"
+            },
+            "owner_candidate_slot": "FIX-CHINAGI-OWNER-001",
+            "state": "conditional_plan",
+            "editorial_class": "generated_candidate",
+            "actual_registered": false,
+            "actual_operational": false
+          },
+          {
+            "id": "FIX-CHINAGI-ORG-002",
+            "brand_id": "FIX-CHINAGI-ORG-002-BR",
+            "name": "七瀬青果店",
+            "sector": "grocery",
+            "capacity": 6500,
+            "resource_reservation": {
+              "capital": 390000,
+              "labor_hours": 140,
+              "slots": 1,
+              "owners": 1,
+              "input_units": 6500,
+              "qualification": null
+            },
+            "owner_candidate_slot": "FIX-CHINAGI-OWNER-002",
+            "state": "conditional_plan",
+            "editorial_class": "generated_candidate",
+            "actual_registered": false,
+            "actual_operational": false
+          },
+          {
+            "id": "FIX-CHINAGI-ORG-003",
+            "brand_id": "FIX-CHINAGI-ORG-003-BR",
+            "name": "灯丘交通",
+            "sector": "transit",
+            "capacity": 3000,
+            "resource_reservation": {
+              "capital": 540000,
+              "labor_hours": 195,
+              "slots": 1,
+              "owners": 1,
+              "input_units": 3000,
+              "qualification": "transit"
+            },
+            "owner_candidate_slot": "FIX-CHINAGI-OWNER-003",
+            "state": "conditional_plan",
+            "editorial_class": "generated_candidate",
+            "actual_registered": false,
+            "actual_operational": false
+          },
+          {
+            "id": "FIX-CHINAGI-ORG-004",
+            "brand_id": "FIX-CHINAGI-ORG-004-BR",
+            "name": "水枝食堂",
+            "sector": "diner",
+            "capacity": 1400,
+            "resource_reservation": {
+              "capital": 210000,
+              "labor_hours": 160,
+              "slots": 1,
+              "owners": 1,
+              "input_units": 1400,
+              "qualification": "food"
+            },
+            "owner_candidate_slot": "FIX-CHINAGI-OWNER-004",
+            "state": "conditional_plan",
+            "editorial_class": "generated_candidate",
+            "actual_registered": false,
+            "actual_operational": false
+          },
+          {
+            "id": "FIX-CHINAGI-ORG-005",
+            "brand_id": "FIX-CHINAGI-ORG-005-BR",
+            "name": "若帆修理工房",
+            "sector": "repair",
+            "capacity": 24,
+            "resource_reservation": {
+              "capital": 110000,
+              "labor_hours": 96,
+              "slots": 1,
+              "owners": 1,
+              "input_units": 24,
+              "qualification": null
+            },
+            "owner_candidate_slot": "FIX-CHINAGI-OWNER-005",
+            "state": "conditional_plan",
+            "editorial_class": "generated_candidate",
+            "actual_registered": false,
+            "actual_operational": false
+          },
+          {
+            "id": "FIX-CHINAGI-ORG-006",
+            "brand_id": "FIX-CHINAGI-ORG-006-BR",
+            "name": "桐原食堂",
+            "sector": "diner",
+            "capacity": 1400,
+            "resource_reservation": {
+              "capital": 210000,
+              "labor_hours": 160,
+              "slots": 1,
+              "owners": 1,
+              "input_units": 1400,
+              "qualification": "food"
+            },
+            "owner_candidate_slot": "FIX-CHINAGI-OWNER-006",
+            "state": "conditional_plan",
+            "editorial_class": "generated_candidate",
+            "actual_registered": false,
+            "actual_operational": false
+          },
+          {
+            "id": "FIX-CHINAGI-ORG-007",
+            "brand_id": "FIX-CHINAGI-ORG-007-BR",
+            "name": "青野青果店",
+            "sector": "grocery",
+            "capacity": 6500,
+            "resource_reservation": {
+              "capital": 390000,
+              "labor_hours": 140,
+              "slots": 1,
+              "owners": 1,
+              "input_units": 6500,
+              "qualification": null
+            },
+            "owner_candidate_slot": "FIX-CHINAGI-OWNER-007",
+            "state": "conditional_plan",
+            "editorial_class": "generated_candidate",
+            "actual_registered": false,
+            "actual_operational": false
+          },
+          {
+            "id": "FIX-CHINAGI-ORG-008",
+            "brand_id": "FIX-CHINAGI-ORG-008-BR",
+            "name": "春瀬食堂",
+            "sector": "diner",
+            "capacity": 1400,
+            "resource_reservation": {
+              "capital": 210000,
+              "labor_hours": 160,
+              "slots": 1,
+              "owners": 1,
+              "input_units": 1400,
+              "qualification": "food"
+            },
+            "owner_candidate_slot": "FIX-CHINAGI-OWNER-008",
+            "state": "conditional_plan",
+            "editorial_class": "generated_candidate",
+            "actual_registered": false,
+            "actual_operational": false
+          },
+          {
+            "id": "FIX-CHINAGI-ORG-009",
+            "brand_id": "FIX-CHINAGI-ORG-009-BR",
+            "name": "白木交通",
+            "sector": "transit",
+            "capacity": 2500,
+            "resource_reservation": {
+              "capital": 540000,
+              "labor_hours": 195,
+              "slots": 1,
+              "owners": 1,
+              "input_units": 2500,
+              "qualification": "transit"
+            },
+            "owner_candidate_slot": "FIX-CHINAGI-OWNER-009",
+            "state": "conditional_plan",
+            "editorial_class": "generated_candidate",
+            "actual_registered": false,
+            "actual_operational": false
+          },
+          {
+            "id": "FIX-CHINAGI-ORG-010",
+            "brand_id": "FIX-CHINAGI-ORG-010-BR",
+            "name": "野凪交流館",
+            "sector": "leisure",
+            "capacity": 100,
+            "resource_reservation": {
+              "capital": 150000,
+              "labor_hours": 115,
+              "slots": 1,
+              "owners": 1,
+              "input_units": 100,
+              "qualification": null
+            },
+            "owner_candidate_slot": "FIX-CHINAGI-OWNER-010",
+            "state": "conditional_plan",
+            "editorial_class": "generated_candidate",
+            "actual_registered": false,
+            "actual_operational": false
+          }
+        ],
+        "events": [
+          {
+            "id": "FIX-CHINAGI-ORG-001-CREATE",
+            "type": "candidate_creation",
+            "sector": "clinic",
+            "organization_id": "FIX-CHINAGI-ORG-001",
+            "capacity": 60
+          },
+          {
+            "id": "FIX-CHINAGI-ORG-002-CREATE",
+            "type": "candidate_creation",
+            "sector": "grocery",
+            "organization_id": "FIX-CHINAGI-ORG-002",
+            "capacity": 6500
+          },
+          {
+            "id": "FIX-CHINAGI-ORG-003-CREATE",
+            "type": "candidate_creation",
+            "sector": "transit",
+            "organization_id": "FIX-CHINAGI-ORG-003",
+            "capacity": 3000
+          },
+          {
+            "id": "FIX-CHINAGI-ORG-004-CREATE",
+            "type": "candidate_creation",
+            "sector": "diner",
+            "organization_id": "FIX-CHINAGI-ORG-004",
+            "capacity": 1400
+          },
+          {
+            "id": "FIX-CHINAGI-ORG-005-CREATE",
+            "type": "candidate_creation",
+            "sector": "repair",
+            "organization_id": "FIX-CHINAGI-ORG-005",
+            "capacity": 24
+          },
+          {
+            "id": "FIX-CHINAGI-ORG-006-CREATE",
+            "type": "candidate_creation",
+            "sector": "diner",
+            "organization_id": "FIX-CHINAGI-ORG-006",
+            "capacity": 1400
+          },
+          {
+            "id": "FIX-CHINAGI-ORG-007-CREATE",
+            "type": "candidate_creation",
+            "sector": "grocery",
+            "organization_id": "FIX-CHINAGI-ORG-007",
+            "capacity": 6500
+          },
+          {
+            "id": "FIX-CHINAGI-RES-8",
+            "type": "fixture_resource_transfer",
+            "resources": {
+              "capital": 900000,
+              "labor_hours": 350,
+              "slots": 2,
+              "owners": 2,
+              "licenses": {
+                "medical": 1,
+                "food": 1,
+                "transit": 1
+              },
+              "supply": {
+                "grocery": 6500,
+                "diner": 1400,
+                "clinic": 72,
+                "transit": 3000,
+                "repair": 24,
+                "clothes": 80,
+                "leisure": 100
+              }
+            }
+          },
+          {
+            "id": "FIX-CHINAGI-ORG-008-CREATE",
+            "type": "candidate_creation",
+            "sector": "diner",
+            "organization_id": "FIX-CHINAGI-ORG-008",
+            "capacity": 1400
+          },
+          {
+            "id": "FIX-CHINAGI-ORG-009-CREATE",
+            "type": "candidate_creation",
+            "sector": "transit",
+            "organization_id": "FIX-CHINAGI-ORG-009",
+            "capacity": 2500
+          },
+          {
+            "id": "FIX-CHINAGI-ORG-010-CREATE",
+            "type": "candidate_creation",
+            "sector": "leisure",
+            "organization_id": "FIX-CHINAGI-ORG-010",
+            "capacity": 100
+          }
+        ],
+        "issued": 10,
+        "coverage": {
+          "grocery": {
+            "demand": 40800,
+            "prior_capacity": 24000,
+            "candidate_capacity": 37000,
+            "planned_served": 37000,
+            "unmet": 3800,
+            "blocked_by": [
+              "insufficient_capital",
+              "insufficient_slots",
+              "insufficient_owners"
+            ]
+          },
+          "diner": {
+            "demand": 9600,
+            "prior_capacity": 4200,
+            "candidate_capacity": 8400,
+            "planned_served": 8400,
+            "unmet": 1200,
+            "blocked_by": [
+              "insufficient_capital",
+              "insufficient_slots",
+              "insufficient_owners"
+            ]
+          },
+          "transit": {
+            "demand": 12000,
+            "prior_capacity": 6500,
+            "candidate_capacity": 12000,
+            "planned_served": 12000,
+            "unmet": 0,
+            "blocked_by": [
+              "no_unmet_demand"
+            ]
+          },
+          "clinic": {
+            "demand": 120,
+            "prior_capacity": 60,
+            "candidate_capacity": 120,
+            "planned_served": 120,
+            "unmet": 0,
+            "blocked_by": [
+              "no_unmet_demand"
+            ]
+          },
+          "repair": {
+            "demand": 48,
+            "prior_capacity": 18,
+            "candidate_capacity": 42,
+            "planned_served": 42,
+            "unmet": 6,
+            "blocked_by": [
+              "minimum_viable_capacity_or_input_supply",
+              "insufficient_capital",
+              "insufficient_slots",
+              "insufficient_owners"
+            ]
+          },
+          "clothes": {
+            "demand": 120,
+            "prior_capacity": 70,
+            "candidate_capacity": 70,
+            "planned_served": 70,
+            "unmet": 50,
+            "blocked_by": [
+              "insufficient_capital",
+              "insufficient_slots",
+              "insufficient_owners"
+            ]
+          },
+          "leisure": {
+            "demand": 216,
+            "prior_capacity": 110,
+            "candidate_capacity": 210,
+            "planned_served": 210,
+            "unmet": 6,
+            "blocked_by": [
+              "minimum_viable_capacity_or_input_supply",
+              "insufficient_capital",
+              "insufficient_slots",
+              "insufficient_owners"
+            ]
+          }
+        }
+      },
+      "promotion_example": {
+        "id": "FIX-CHINAGI-ORG-001-PROMOTE",
+        "type": "editorial_promotion_candidate",
+        "organization_id": "FIX-CHINAGI-ORG-001"
+      }
+    },
+    {
+      "id": "FIX-KITANAGI",
+      "city": "N08-U02",
+      "label": "第二拠点・地域生活圏（比較用）",
+      "urban": 0,
+      "rural": 1200,
+      "existing": {
+        "grocery": 23000,
+        "diner": 1500,
+        "transit": 1800,
+        "clinic": 18,
+        "repair": 12,
+        "clothes": 30,
+        "leisure": 40
+      },
+      "anchors": {
+        "grocery": "L04",
+        "diner": "L19",
+        "transit": "L05",
+        "clinic": null,
+        "repair": "L07",
+        "clothes": "L09",
+        "leisure": null
+      },
+      "resources": {
+        "capital": 1200000,
+        "labor_hours": 850,
+        "slots": 5,
+        "owners": 5,
+        "licenses": {
+          "medical": 0,
+          "food": 1,
+          "transit": 0
+        },
+        "supply": {
+          "grocery": 12000,
+          "diner": 1400,
+          "transit": 0,
+          "clinic": 0,
+          "repair": 30,
+          "clothes": 80,
+          "leisure": 100
+        }
+      },
+      "initial_result": {
+        "id": "FIX-KITANAGI",
+        "demand": {
+          "grocery": 46800,
+          "diner": 3600,
+          "transit": 3600,
+          "clinic": 120,
+          "repair": 48,
+          "clothes": 84,
+          "leisure": 144
+        },
+        "existing": {
+          "grocery": 23000,
+          "diner": 1500,
+          "transit": 1800,
+          "clinic": 18,
+          "repair": 12,
+          "clothes": 30,
+          "leisure": 40
+        },
+        "resources": {
+          "capital": 100000,
+          "labor_hours": 314,
+          "slots": 1,
+          "owners": 1,
+          "licenses": {
+            "medical": 0,
+            "food": 0,
+            "transit": 0
+          },
+          "supply": {
+            "grocery": 0,
+            "diner": 0,
+            "transit": 0,
+            "clinic": 0,
+            "repair": 6,
+            "clothes": 80,
+            "leisure": 100
+          }
+        },
+        "businesses": [
+          {
+            "id": "FIX-KITANAGI-ORG-001",
+            "brand_id": "FIX-KITANAGI-ORG-001-BR",
+            "name": "青野青果店",
+            "sector": "grocery",
+            "capacity": 6500,
+            "resource_reservation": {
+              "capital": 390000,
+              "labor_hours": 140,
+              "slots": 1,
+              "owners": 1,
+              "input_units": 6500,
+              "qualification": null
+            },
+            "owner_candidate_slot": "FIX-KITANAGI-OWNER-001",
+            "state": "conditional_plan",
+            "editorial_class": "generated_candidate",
+            "actual_registered": false,
+            "actual_operational": false
+          },
+          {
+            "id": "FIX-KITANAGI-ORG-002",
+            "brand_id": "FIX-KITANAGI-ORG-002-BR",
+            "name": "春瀬食堂",
+            "sector": "diner",
+            "capacity": 1400,
+            "resource_reservation": {
+              "capital": 210000,
+              "labor_hours": 160,
+              "slots": 1,
+              "owners": 1,
+              "input_units": 1400,
+              "qualification": "food"
+            },
+            "owner_candidate_slot": "FIX-KITANAGI-OWNER-002",
+            "state": "conditional_plan",
+            "editorial_class": "generated_candidate",
+            "actual_registered": false,
+            "actual_operational": false
+          },
+          {
+            "id": "FIX-KITANAGI-ORG-003",
+            "brand_id": "FIX-KITANAGI-ORG-003-BR",
+            "name": "白木青果店",
+            "sector": "grocery",
+            "capacity": 5500,
+            "resource_reservation": {
+              "capital": 390000,
+              "labor_hours": 140,
+              "slots": 1,
+              "owners": 1,
+              "input_units": 5500,
+              "qualification": null
+            },
+            "owner_candidate_slot": "FIX-KITANAGI-OWNER-003",
+            "state": "conditional_plan",
+            "editorial_class": "generated_candidate",
+            "actual_registered": false,
+            "actual_operational": false
+          },
+          {
+            "id": "FIX-KITANAGI-ORG-004",
+            "brand_id": "FIX-KITANAGI-ORG-004-BR",
+            "name": "野凪修理工房",
+            "sector": "repair",
+            "capacity": 24,
+            "resource_reservation": {
+              "capital": 110000,
+              "labor_hours": 96,
+              "slots": 1,
+              "owners": 1,
+              "input_units": 24,
+              "qualification": null
+            },
+            "owner_candidate_slot": "FIX-KITANAGI-OWNER-004",
+            "state": "conditional_plan",
+            "editorial_class": "generated_candidate",
+            "actual_registered": false,
+            "actual_operational": false
+          }
+        ],
+        "events": [
+          {
+            "id": "FIX-KITANAGI-ORG-001-CREATE",
+            "type": "candidate_creation",
+            "sector": "grocery",
+            "organization_id": "FIX-KITANAGI-ORG-001",
+            "capacity": 6500
+          },
+          {
+            "id": "FIX-KITANAGI-ORG-002-CREATE",
+            "type": "candidate_creation",
+            "sector": "diner",
+            "organization_id": "FIX-KITANAGI-ORG-002",
+            "capacity": 1400
+          },
+          {
+            "id": "FIX-KITANAGI-ORG-003-CREATE",
+            "type": "candidate_creation",
+            "sector": "grocery",
+            "organization_id": "FIX-KITANAGI-ORG-003",
+            "capacity": 5500
+          },
+          {
+            "id": "FIX-KITANAGI-ORG-004-CREATE",
+            "type": "candidate_creation",
+            "sector": "repair",
+            "organization_id": "FIX-KITANAGI-ORG-004",
+            "capacity": 24
+          }
+        ],
+        "issued": 4,
+        "coverage": {
+          "grocery": {
+            "demand": 46800,
+            "prior_capacity": 23000,
+            "candidate_capacity": 35000,
+            "planned_served": 35000,
+            "unmet": 11800,
+            "blocked_by": [
+              "minimum_viable_capacity_or_input_supply",
+              "insufficient_capital"
+            ]
+          },
+          "diner": {
+            "demand": 3600,
+            "prior_capacity": 1500,
+            "candidate_capacity": 2900,
+            "planned_served": 2900,
+            "unmet": 700,
+            "blocked_by": [
+              "minimum_viable_capacity_or_input_supply",
+              "insufficient_capital",
+              "missing_qualification_or_permission"
+            ]
+          },
+          "transit": {
+            "demand": 3600,
+            "prior_capacity": 1800,
+            "candidate_capacity": 1800,
+            "planned_served": 1800,
+            "unmet": 1800,
+            "blocked_by": [
+              "minimum_viable_capacity_or_input_supply",
+              "insufficient_capital",
+              "missing_qualification_or_permission"
+            ]
+          },
+          "clinic": {
+            "demand": 120,
+            "prior_capacity": 18,
+            "candidate_capacity": 18,
+            "planned_served": 18,
+            "unmet": 102,
+            "blocked_by": [
+              "minimum_viable_capacity_or_input_supply",
+              "insufficient_capital",
+              "missing_qualification_or_permission"
+            ]
+          },
+          "repair": {
+            "demand": 48,
+            "prior_capacity": 12,
+            "candidate_capacity": 36,
+            "planned_served": 36,
+            "unmet": 12,
+            "blocked_by": [
+              "minimum_viable_capacity_or_input_supply",
+              "insufficient_capital"
+            ]
+          },
+          "clothes": {
+            "demand": 84,
+            "prior_capacity": 30,
+            "candidate_capacity": 30,
+            "planned_served": 30,
+            "unmet": 54,
+            "blocked_by": [
+              "insufficient_capital"
+            ]
+          },
+          "leisure": {
+            "demand": 144,
+            "prior_capacity": 40,
+            "candidate_capacity": 40,
+            "planned_served": 40,
+            "unmet": 104,
+            "blocked_by": [
+              "insufficient_capital"
+            ]
+          }
+        }
+      },
+      "after_resource_transfer": {
+        "id": "FIX-KITANAGI",
+        "demand": {
+          "grocery": 46800,
+          "diner": 3600,
+          "transit": 3600,
+          "clinic": 120,
+          "repair": 48,
+          "clothes": 84,
+          "leisure": 144
+        },
+        "existing": {
+          "grocery": 23000,
+          "diner": 1500,
+          "transit": 1800,
+          "clinic": 18,
+          "repair": 12,
+          "clothes": 30,
+          "leisure": 40
+        },
+        "resources": {
+          "capital": 10000,
+          "labor_hours": 319,
+          "slots": 1,
+          "owners": 1,
+          "licenses": {
+            "medical": 0,
+            "food": 1,
+            "transit": 0
+          },
+          "supply": {
+            "grocery": 6500,
+            "diner": 1400,
+            "transit": 1200,
+            "clinic": 0,
+            "repair": 30,
+            "clothes": 160,
+            "leisure": 200
+          }
+        },
+        "businesses": [
+          {
+            "id": "FIX-KITANAGI-ORG-001",
+            "brand_id": "FIX-KITANAGI-ORG-001-BR",
+            "name": "青野青果店",
+            "sector": "grocery",
+            "capacity": 6500,
+            "resource_reservation": {
+              "capital": 390000,
+              "labor_hours": 140,
+              "slots": 1,
+              "owners": 1,
+              "input_units": 6500,
+              "qualification": null
+            },
+            "owner_candidate_slot": "FIX-KITANAGI-OWNER-001",
+            "state": "conditional_plan",
+            "editorial_class": "generated_candidate",
+            "actual_registered": false,
+            "actual_operational": false
+          },
+          {
+            "id": "FIX-KITANAGI-ORG-002",
+            "brand_id": "FIX-KITANAGI-ORG-002-BR",
+            "name": "春瀬食堂",
+            "sector": "diner",
+            "capacity": 1400,
+            "resource_reservation": {
+              "capital": 210000,
+              "labor_hours": 160,
+              "slots": 1,
+              "owners": 1,
+              "input_units": 1400,
+              "qualification": "food"
+            },
+            "owner_candidate_slot": "FIX-KITANAGI-OWNER-002",
+            "state": "conditional_plan",
+            "editorial_class": "generated_candidate",
+            "actual_registered": false,
+            "actual_operational": false
+          },
+          {
+            "id": "FIX-KITANAGI-ORG-003",
+            "brand_id": "FIX-KITANAGI-ORG-003-BR",
+            "name": "白木青果店",
+            "sector": "grocery",
+            "capacity": 5500,
+            "resource_reservation": {
+              "capital": 390000,
+              "labor_hours": 140,
+              "slots": 1,
+              "owners": 1,
+              "input_units": 5500,
+              "qualification": null
+            },
+            "owner_candidate_slot": "FIX-KITANAGI-OWNER-003",
+            "state": "conditional_plan",
+            "editorial_class": "generated_candidate",
+            "actual_registered": false,
+            "actual_operational": false
+          },
+          {
+            "id": "FIX-KITANAGI-ORG-004",
+            "brand_id": "FIX-KITANAGI-ORG-004-BR",
+            "name": "野凪修理工房",
+            "sector": "repair",
+            "capacity": 24,
+            "resource_reservation": {
+              "capital": 110000,
+              "labor_hours": 96,
+              "slots": 1,
+              "owners": 1,
+              "input_units": 24,
+              "qualification": null
+            },
+            "owner_candidate_slot": "FIX-KITANAGI-OWNER-004",
+            "state": "conditional_plan",
+            "editorial_class": "generated_candidate",
+            "actual_registered": false,
+            "actual_operational": false
+          },
+          {
+            "id": "FIX-KITANAGI-ORG-005",
+            "brand_id": "FIX-KITANAGI-ORG-005-BR",
+            "name": "港庭診療所",
+            "sector": "clinic",
+            "capacity": 72,
+            "resource_reservation": {
+              "capital": 450000,
+              "labor_hours": 150,
+              "slots": 1,
+              "owners": 1,
+              "input_units": 72,
+              "qualification": "medical"
+            },
+            "owner_candidate_slot": "FIX-KITANAGI-OWNER-005",
+            "state": "conditional_plan",
+            "editorial_class": "generated_candidate",
+            "actual_registered": false,
+            "actual_operational": false
+          },
+          {
+            "id": "FIX-KITANAGI-ORG-006",
+            "brand_id": "FIX-KITANAGI-ORG-006-BR",
+            "name": "朝葉交通",
+            "sector": "transit",
+            "capacity": 1800,
+            "resource_reservation": {
+              "capital": 540000,
+              "labor_hours": 195,
+              "slots": 1,
+              "owners": 1,
+              "input_units": 1800,
+              "qualification": "transit"
+            },
+            "owner_candidate_slot": "FIX-KITANAGI-OWNER-006",
+            "state": "conditional_plan",
+            "editorial_class": "generated_candidate",
+            "actual_registered": false,
+            "actual_operational": false
+          }
+        ],
+        "events": [
+          {
+            "id": "FIX-KITANAGI-ORG-001-CREATE",
+            "type": "candidate_creation",
+            "sector": "grocery",
+            "organization_id": "FIX-KITANAGI-ORG-001",
+            "capacity": 6500
+          },
+          {
+            "id": "FIX-KITANAGI-ORG-002-CREATE",
+            "type": "candidate_creation",
+            "sector": "diner",
+            "organization_id": "FIX-KITANAGI-ORG-002",
+            "capacity": 1400
+          },
+          {
+            "id": "FIX-KITANAGI-ORG-003-CREATE",
+            "type": "candidate_creation",
+            "sector": "grocery",
+            "organization_id": "FIX-KITANAGI-ORG-003",
+            "capacity": 5500
+          },
+          {
+            "id": "FIX-KITANAGI-ORG-004-CREATE",
+            "type": "candidate_creation",
+            "sector": "repair",
+            "organization_id": "FIX-KITANAGI-ORG-004",
+            "capacity": 24
+          },
+          {
+            "id": "FIX-KITANAGI-RES-5",
+            "type": "fixture_resource_transfer",
+            "resources": {
+              "capital": 900000,
+              "labor_hours": 350,
+              "slots": 2,
+              "owners": 2,
+              "licenses": {
+                "medical": 1,
+                "food": 1,
+                "transit": 1
+              },
+              "supply": {
+                "grocery": 6500,
+                "diner": 1400,
+                "clinic": 72,
+                "transit": 3000,
+                "repair": 24,
+                "clothes": 80,
+                "leisure": 100
+              }
+            }
+          },
+          {
+            "id": "FIX-KITANAGI-ORG-005-CREATE",
+            "type": "candidate_creation",
+            "sector": "clinic",
+            "organization_id": "FIX-KITANAGI-ORG-005",
+            "capacity": 72
+          },
+          {
+            "id": "FIX-KITANAGI-ORG-006-CREATE",
+            "type": "candidate_creation",
+            "sector": "transit",
+            "organization_id": "FIX-KITANAGI-ORG-006",
+            "capacity": 1800
+          }
+        ],
+        "issued": 6,
+        "coverage": {
+          "grocery": {
+            "demand": 46800,
+            "prior_capacity": 23000,
+            "candidate_capacity": 35000,
+            "planned_served": 35000,
+            "unmet": 11800,
+            "blocked_by": [
+              "insufficient_capital"
+            ]
+          },
+          "diner": {
+            "demand": 3600,
+            "prior_capacity": 1500,
+            "candidate_capacity": 2900,
+            "planned_served": 2900,
+            "unmet": 700,
+            "blocked_by": [
+              "insufficient_capital"
+            ]
+          },
+          "transit": {
+            "demand": 3600,
+            "prior_capacity": 1800,
+            "candidate_capacity": 3600,
+            "planned_served": 3600,
+            "unmet": 0,
+            "blocked_by": [
+              "no_unmet_demand"
+            ]
+          },
+          "clinic": {
+            "demand": 120,
+            "prior_capacity": 18,
+            "candidate_capacity": 90,
+            "planned_served": 90,
+            "unmet": 30,
+            "blocked_by": [
+              "minimum_viable_capacity_or_input_supply",
+              "insufficient_capital",
+              "missing_qualification_or_permission"
+            ]
+          },
+          "repair": {
+            "demand": 48,
+            "prior_capacity": 12,
+            "candidate_capacity": 36,
+            "planned_served": 36,
+            "unmet": 12,
+            "blocked_by": [
+              "insufficient_capital"
+            ]
+          },
+          "clothes": {
+            "demand": 84,
+            "prior_capacity": 30,
+            "candidate_capacity": 30,
+            "planned_served": 30,
+            "unmet": 54,
+            "blocked_by": [
+              "insufficient_capital"
+            ]
+          },
+          "leisure": {
+            "demand": 144,
+            "prior_capacity": 40,
+            "candidate_capacity": 40,
+            "planned_served": 40,
+            "unmet": 104,
+            "blocked_by": [
+              "insufficient_capital"
+            ]
+          }
+        }
+      },
+      "promotion_example": {
+        "id": "FIX-KITANAGI-ORG-001-PROMOTE",
+        "type": "editorial_promotion_candidate",
+        "organization_id": "FIX-KITANAGI-ORG-001"
+      }
+    }
+  ],
+  "validation": {
+    "status": "demand/capacity planning fixtures only, no game or real businesses",
+    "canonical_candidates_preserved": 224,
+    "canonical_sha256": "7adc561c146e49dd77757cb4ded6c2a2d26e78b4d0cfe7248bf95835a76d1830",
+    "countries": 172,
+    "population": 500000000,
+    "urban_population": 350000000,
+    "world_days": 14,
+    "national_service_demand": {
+      "grocery": 17750000000,
+      "diner": 3250000000,
+      "transit": 3950000000,
+      "clinic": 50000000,
+      "repair": 20000000,
+      "clothes": 45500000,
+      "leisure": 81000000
+    },
+    "sector_count": 7,
+    "district_fixtures": 2,
+    "initial_candidate_businesses": 11,
+    "after_resource_transfer_businesses": 16,
+    "deterministic_replay": true,
+    "no_duplicate_recheck": true,
+    "existing_identity_preserved_on_resource_transfer": true,
+    "editorial_promotion_preserves_identity": true,
+    "no_resource_creation_refused": true,
+    "actual_enterprises_created": false,
+    "actual_fulfilled_demand_verified": false,
+    "simulation_implemented": false
+  }
+}
