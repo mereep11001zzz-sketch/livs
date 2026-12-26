@@ -1,0 +1,196 @@
+{
+  "status": "synthetic garment comparison, no real industrial production or actual data",
+  "tests": [
+    {
+      "name": "権限未成立で発送不可",
+      "passed": true
+    },
+    {
+      "name": "数量不足で発送不可",
+      "passed": true
+    },
+    {
+      "name": "発送で12kgが輸送中へ移動",
+      "passed": true
+    },
+    {
+      "name": "発送時に入荷扱いしない",
+      "passed": true
+    },
+    {
+      "name": "重複発送は一度だけ",
+      "passed": true
+    },
+    {
+      "name": "同ID別数量拒否",
+      "passed": true
+    },
+    {
+      "name": "存在しない発送の受領拒否",
+      "passed": true
+    },
+    {
+      "name": "受領の数量超過拒否",
+      "passed": true
+    },
+    {
+      "name": "資材未入荷で60着上限",
+      "passed": true
+    },
+    {
+      "name": "遅延時不足40着",
+      "passed": true
+    },
+    {
+      "name": "遅延時物量保存",
+      "passed": true
+    },
+    {
+      "name": "入荷確定で12kg使用可能",
+      "passed": true
+    },
+    {
+      "name": "再受領は一度だけ",
+      "passed": true
+    },
+    {
+      "name": "受領品質変更の再送拒否",
+      "passed": true
+    },
+    {
+      "name": "追加40着製造",
+      "passed": true
+    },
+    {
+      "name": "オフカット5kg・製品25kg",
+      "passed": true
+    },
+    {
+      "name": "総量保存",
+      "passed": true
+    },
+    {
+      "name": "電力使用量200kWh・包装100",
+      "passed": true
+    },
+    {
+      "name": "製造の再送で重複なし",
+      "passed": true
+    },
+    {
+      "name": "変更要求を同じIDで重ねない",
+      "passed": true
+    },
+    {
+      "name": "許可なし",
+      "passed": true
+    },
+    {
+      "name": "技能不足",
+      "passed": true
+    },
+    {
+      "name": "電力不足",
+      "passed": true
+    },
+    {
+      "name": "設備稼働制約",
+      "passed": true
+    },
+    {
+      "name": "作業時間制約",
+      "passed": true
+    },
+    {
+      "name": "包装不足",
+      "passed": true
+    },
+    {
+      "name": "品質未確認原料は保留",
+      "passed": true
+    },
+    {
+      "name": "検品不合格製品は販売在庫外",
+      "passed": true
+    },
+    {
+      "name": "検品保留でも質量保存",
+      "passed": true
+    },
+    {
+      "name": "通常入荷で100着成立",
+      "passed": true
+    },
+    {
+      "name": "候補価格1800×100着は売れた場合のみ180000リン",
+      "passed": true
+    }
+  ],
+  "count": 31,
+  "passed": 31,
+  "normal": {
+    "planned": 100,
+    "finished": 100,
+    "unmet": 0
+  },
+  "delayed": {
+    "planned": 100,
+    "finished_on_original_day": 60,
+    "unmet": 40,
+    "completed_after_confirmed_receipt": 100
+  },
+  "inputs": {
+    "material_g": 30000,
+    "per_shirt_input_g": 300,
+    "per_shirt_output_g": 250,
+    "per_shirt_offcut_g": 50
+  },
+  "final": {
+    "supplier": 0,
+    "transit": {
+      "D1": 0
+    },
+    "fabric": 0,
+    "raw_hold": 0,
+    "offcuts": 5000,
+    "product": 100,
+    "product_hold": 0,
+    "sold": 0,
+    "energy_used": 200,
+    "packaging_used": 100,
+    "events": {
+      "D1": [
+        "dispatch",
+        12000
+      ],
+      "P1": [
+        "make",
+        100,
+        true,
+        true,
+        1000,
+        100,
+        100,
+        100,
+        true
+      ],
+      "R1": [
+        "receipt",
+        "D1",
+        12000,
+        true
+      ],
+      "P2": [
+        "make",
+        40,
+        true,
+        true,
+        1000,
+        100,
+        100,
+        100,
+        true
+      ]
+    }
+  }
+}
