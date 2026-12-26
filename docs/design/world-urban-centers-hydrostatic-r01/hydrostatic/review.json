@@ -1,0 +1,156 @@
+{
+  "checks": [
+    {
+      "name": "24 columns independent U/G/height integral, pressure mass, virtual work gradient and reversible path",
+      "passed": true,
+      "layer_integral_relative": 3.187995777313431e-14,
+      "pressure_mass_relative": 3.187995777313431e-14,
+      "virtual_work_derivative_relative": 4.876104166811175e-12,
+      "reversible_work_relative": 8.371138638653254e-13,
+      "min_T_K": 223.0935319221214,
+      "min_density_kg_m3": 0.39144186515597024,
+      "min_pressure_Pa": 26296.638529697026,
+      "min_depth_m": 2575.561003258197
+    },
+    {
+      "name": "hydrostatic piston equilibrium pressure jump supports actual weight",
+      "passed": true,
+      "force_residual_N": -7.421476766467094e-10,
+      "height_m": 3396.7285222338583,
+      "pressure_jump_Pa": 980.9999999992579,
+      "weight_N": 981.0
+    },
+    {
+      "name": "mechanical restoring pressure force reverses displaced interface",
+      "passed": true,
+      "upper_displaced_force_N": -552.4019958353747,
+      "lower_displaced_force_N": 553.4598586427746
+    },
+    {
+      "name": "64 closed/forced dynamic steps E+G+K, independent pressure work and gravity impulse, drag heat",
+      "passed": true,
+      "energy": 3.566684088795079e-15,
+      "pressure_only": 5.43743978386346e-16,
+      "mass": 0.0,
+      "work_scale": 1.1579288527043772e-11,
+      "pressure": 6.348683999478783e-16,
+      "impulse": 8.565328379612647e-15,
+      "drag_return": 5.119967338881449e-16,
+      "heat_local": 3.853956401617184e-15,
+      "height_error_m": 1.1232259566895664e-10,
+      "gravity_work": 8.565323296054973e-13
+    },
+    {
+      "name": "terrain datum lower-bound height changes absolute G not pressure/dynamics",
+      "passed": true,
+      "energy_offset_relative": 0.0,
+      "dynamic_absolute_or_rel": 0.0,
+      "total_mass_kg": 6100.0
+    },
+    {
+      "name": "lower heating raises pressure and accelerates interface upward",
+      "passed": true,
+      "pressure_before_Pa": 68413.27415668819,
+      "pressure_after_Pa": 68994.63367222688,
+      "next_force_N": 580.5534509556746
+    },
+    {
+      "name": "drag heat returned, nonnegative theta change",
+      "passed": true,
+      "heat_J": 31.196506967815917,
+      "K_loss_relative": 4.213625783528592e-15,
+      "gas_heat_relative": 1.1760715723138299e-08
+    },
+    {
+      "name": "dry common-pressure parcel stability sign stable/neutral/unstable",
+      "passed": true,
+      "stable": {
+        "lower_up_accel": -0.7546153846153841,
+        "upper_down_accel": 0.8174999999999993,
+        "density_lower": 0.9001330167937653,
+        "density_upper": 0.8308920155019373,
+        "theta_delta": 25
+      },
+      "neutral": {
+        "lower_up_accel": 0.0,
+        "upper_down_accel": 0.0,
+        "density_lower": 0.9001330167937653,
+        "density_upper": 0.9001330167937653,
+        "theta_delta": 0
+      },
+      "unstable": {
+        "lower_up_accel": 0.8174999999999993,
+        "upper_down_accel": -0.7546153846153841,
+        "density_lower": 0.8308920155019373,
+        "density_upper": 0.9001330167937653,
+        "theta_delta": -25
+      }
+    },
+    {
+      "name": "continuous W119 dry unstable closed adjustment separate from piston",
+      "passed": true,
+      "energy_relative": 2.425893688416408e-15,
+      "entropy_J_m2_K": 21960.83784110364,
+      "stable_rejected": true
+    },
+    {
+      "name": "massive vertical piston small-amplitude period and closed energy",
+      "passed": true,
+      "linear_period_s": 8.449809397572778,
+      "measured_period_s": 8.454131706937703,
+      "relative": 0.0005115274394433723,
+      "energy": 5.132535029341268e-16,
+      "stiffness_N_per_m": 55.292459864140255
+    },
+    {
+      "name": "vertical midpoint time refinement",
+      "passed": true,
+      "adjacent_errors": [
+        0.006511743032871753,
+        0.001632615439210415,
+        0.00040844726607649703
+      ],
+      "orders": [
+        1.9958587632656288,
+        1.998963274036461
+      ]
+    },
+    {
+      "name": "adiabatic state exact and forward/reverse recovery",
+      "passed": true,
+      "recovery_absolute": 6.087141901645055e-11
+    },
+    {
+      "name": "compartment over-compression rejected",
+      "passed": true
+    },
+    {
+      "name": "negative dt rejected",
+      "passed": true
+    },
+    {
+      "name": "negative drag rejected",
+      "passed": true
+    },
+    {
+      "name": "infeasible negative heat rejected",
+      "passed": true
+    },
+    {
+      "name": "nonfinite force rejected",
+      "passed": true
+    },
+    {
+      "name": "implicit non-convergence explicit rejection, unchanged state",
+      "passed": true
+    }
+  ],
+  "passed": 18,
+  "total": 18,
+  "trace_sha256": "822181189b8e7056ee6270f9e5e09f50f70e887e0966f672f0b5afd1991ab729",
+  "source_sha256": "9fe0703b356407e6d18b4b7fee8890662b200204d560bc898a7b3b717bfb6d5d",
+  "dependency_sha256": "9d110c11596a1dfe4130c8445d5a08095a673117e4296e7d38048b9107ca7206",
+  "contract_sha256": "1d938cee79cea26f8ea21fd85006964fe831b1d78f9a3c97d1c13e9b2363f73a",
+  "numpy": "2.3.5",
+  "scipy": "1.17.0"
+}
