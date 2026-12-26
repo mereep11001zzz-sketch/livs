@@ -1,0 +1,988 @@
+{
+  "status": "E terrain candidate only; no climate or water validation",
+  "D_native_sha256": "c190ef4dce6cdb4a780e3579ec3ee37e60656226a87c62f5df72ffd5205463ff",
+  "E_native_sha256": "04c3aa18fb1085990bf1905fdf9cee56dd96fe26527064abe0e49c4afdc94800",
+  "land_sha256": "f20a768d0e5eef894f078fe83c87062798f8afa6e2dfda9ff6ac1ce5ca0bad7e",
+  "ocean_sha256": "86244ce9bb496b2fb5339364981a02cfa394588e92c3ff557b855ff874eefdc4",
+  "territory_sha256": "3712c0a0ebba6b81ccef1e1d07aeefae4696c92d906d1bb5939a504480cb8f76",
+  "source_grid": "earth_relief_06m_p.grd",
+  "source_grid_sha256": "d14721201a98cc407363d85e0488be30840844277a055701ac7b8a0757e7c17d",
+  "source_metadata": {
+    "lon": {
+      "shape": [
+        3600
+      ],
+      "scale_factor": 1.0,
+      "offset": 0.0,
+      "fillvalue": null,
+      "min": -179.95,
+      "max": 179.95
+    },
+    "lat": {
+      "shape": [
+        1800
+      ],
+      "scale_factor": 1.0,
+      "offset": 0.0,
+      "fillvalue": null,
+      "min": -89.95,
+      "max": 89.95
+    },
+    "z": {
+      "shape": [
+        1800,
+        3600
+      ],
+      "scale_factor": 0.5,
+      "offset": 0.0,
+      "fillvalue": -32768.0,
+      "min": -10675.0,
+      "max": 6635.5
+    }
+  },
+  "source_global_attrs": {
+    "title": "SRTM15 Earth Relief at 06 arc minutes",
+    "history": "grdfilter SRTM15_V2.4.nc -Fg11.2 -D1 -I06m -rp -Gearth/earth_relief/earth_relief_06m_p.grd=ns+s0.5+o0 --IO_NC4_DEFLATION_LEVEL=9 --IO_NC4_CHUNK_SIZE=4096 --PROJ_ELLIPSOID=Sphere",
+    "Conventions": "CF-1.7",
+    "description": "Reduced by Gaussian Cartesian filtering (11.2 km fullwidth) from SRTM15_V2.4.nc [Tozer et al., 2019; https://doi.org/10.1029/2019EA000658]"
+  },
+  "E_from_D_sha256": "fe6499394917b4ce7cc05388206c77cfe467a0c0395ab1def496ddc47cf46a4c",
+  "E_from_C_sha256": "63e542d92052f58b5dc313b13808c76268399651eed68722bf1a78b82f2323a6",
+  "changed_native_cells": 17089,
+  "changed_coarse_cells": 905,
+  "changed_area_km2": 74564.82896832774,
+  "height_delta_m": {
+    "min": -4292,
+    "max": 2213
+  },
+  "hubs_fixed": 397,
+  "D_corrections_fixed": 706,
+  "L_corrections_fixed": 936,
+  "water_fixed": true,
+  "slope_touching_changed_edges": {
+    "D_percent": {
+      "p95": 5.476267875296924,
+      "p99": 8.658251962554601,
+      "maximum": 26.971043945366503
+    },
+    "E_percent": {
+      "p95": 15.889727642162764,
+      "p99": 26.91351990818221,
+      "maximum": 143.44113779683616
+    }
+  },
+  "sites": [
+    {
+      "id": "DH-MIRBAT",
+      "group": "DHOFAR",
+      "role": "coastal",
+      "earth_lon_lat": [
+        54.69,
+        16.99
+      ],
+      "livs_lon_lat": [
+        42.57381070631221,
+        15.72222435268241
+      ],
+      "native_cell_id": 1639854,
+      "coarse_cell_id": 65770,
+      "D_native_land": true,
+      "D_coastline_distance_km": 1.450205792910346,
+      "coarse_land_fraction": 0.4,
+      "Earth_MERRA2_grid_elevation_m": 294.9,
+      "point_usable": false,
+      "Earth_GMT_relief_m": -50.30000000004566,
+      "warped_native_center_relief_m": 66.64840414991845,
+      "D_height_m": 33,
+      "E_height_m": 33,
+      "terrain_blend_weight": 0.0
+    },
+    {
+      "id": "DH-QARA",
+      "group": "DHOFAR",
+      "role": "highland",
+      "earth_lon_lat": [
+        54.08,
+        17.24
+      ],
+      "livs_lon_lat": [
+        41.87225024363942,
+        16.004838234609874
+      ],
+      "native_cell_id": 1630848,
+      "coarse_cell_id": 65169,
+      "D_native_land": true,
+      "D_coastline_distance_km": 8.41041869921302,
+      "coarse_land_fraction": 1.0,
+      "Earth_MERRA2_grid_elevation_m": 336.84,
+      "point_usable": true,
+      "Earth_GMT_relief_m": 753.0350000000063,
+      "warped_native_center_relief_m": 728.7454574271385,
+      "D_height_m": 853,
+      "E_height_m": 853,
+      "terrain_blend_weight": 0.0
+    },
+    {
+      "id": "DH-THUMRAIT",
+      "group": "DHOFAR",
+      "role": "interior",
+      "earth_lon_lat": [
+        54.02,
+        17.67
+      ],
+      "livs_lon_lat": [
+        41.767689899095934,
+        16.453579977908927
+      ],
+      "native_cell_id": 1612848,
+      "coarse_cell_id": 64569,
+      "D_native_land": true,
+      "D_coastline_distance_km": 18.278111281343058,
+      "coarse_land_fraction": 1.0,
+      "Earth_MERRA2_grid_elevation_m": 567.61,
+      "point_usable": true,
+      "Earth_GMT_relief_m": 449.950000000001,
+      "warped_native_center_relief_m": 448.6700375915972,
+      "D_height_m": 691,
+      "E_height_m": 691,
+      "terrain_blend_weight": 0.0
+    },
+    {
+      "id": "HJ-SOHAR",
+      "group": "HAJAR",
+      "role": "coastal",
+      "earth_lon_lat": [
+        56.72,
+        24.34
+      ],
+      "livs_lon_lat": [
+        45.220378526026444,
+        23.307543676172944
+      ],
+      "native_cell_id": 1360876,
+      "coarse_cell_id": 54375,
+      "D_native_land": false,
+      "D_coastline_distance_km": 0.9274382943711891,
+      "coarse_land_fraction": 0.2,
+      "Earth_MERRA2_grid_elevation_m": 67.55,
+      "point_usable": false,
+      "Earth_GMT_relief_m": 7.350000000005097,
+      "warped_native_center_relief_m": 33.37425292068333,
+      "D_height_m": null,
+      "E_height_m": null,
+      "terrain_blend_weight": null
+    },
+    {
+      "id": "HJ-SHAMS",
+      "group": "HAJAR",
+      "role": "highland",
+      "earth_lon_lat": [
+        57.26,
+        23.24
+      ],
+      "livs_lon_lat": [
+        45.58344641068544,
+        22.151432450711194
+      ],
+      "native_cell_id": 1402879,
+      "coarse_cell_id": 56175,
+      "D_native_land": true,
+      "D_coastline_distance_km": 6.856409596686764,
+      "coarse_land_fraction": 1.0,
+      "Earth_MERRA2_grid_elevation_m": 713.73,
+      "point_usable": true,
+      "Earth_GMT_relief_m": 2017.9650000000331,
+      "warped_native_center_relief_m": 1762.9580539358053,
+      "D_height_m": 1022,
+      "E_height_m": 1022,
+      "terrain_blend_weight": 0.0
+    },
+    {
+      "id": "HJ-NIZWA",
+      "group": "HAJAR",
+      "role": "interior",
+      "earth_lon_lat": [
+        57.53,
+        22.93
+      ],
+      "livs_lon_lat": [
+        45.82378446880383,
+        21.822299287546667
+      ],
+      "native_cell_id": 1414881,
+      "coarse_cell_id": 56776,
+      "D_native_land": true,
+      "D_coastline_distance_km": 12.693281691167572,
+      "coarse_land_fraction": 1.0,
+      "Earth_MERRA2_grid_elevation_m": 713.73,
+      "point_usable": true,
+      "Earth_GMT_relief_m": 631.2000000000011,
+      "warped_native_center_relief_m": 613.4609934856312,
+      "D_height_m": 707,
+      "E_height_m": 707,
+      "terrain_blend_weight": 0.0
+    },
+    {
+      "id": "AE-FUJAIRAH",
+      "group": "UAE",
+      "role": "coastal",
+      "earth_lon_lat": [
+        56.33,
+        25.12
+      ],
+      "livs_lon_lat": [
+        44.98928894440985,
+        24.125579594918236
+      ],
+      "native_cell_id": 1330874,
+      "coarse_cell_id": 53174,
+      "D_native_land": true,
+      "D_coastline_distance_km": 2.3837245471101824,
+      "coarse_land_fraction": 1.0,
+      "Earth_MERRA2_grid_elevation_m": 212.48,
+      "point_usable": true,
+      "Earth_GMT_relief_m": 54.74000000004924,
+      "warped_native_center_relief_m": 167.57825758625216,
+      "D_height_m": 247,
+      "E_height_m": 172,
+      "terrain_blend_weight": 0.9475553658525908
+    },
+    {
+      "id": "AE-JAIS",
+      "group": "UAE",
+      "role": "highland",
+      "earth_lon_lat": [
+        56.14,
+        25.94
+      ],
+      "livs_lon_lat": [
+        45.009075393420126,
+        24.98069734966037
+      ],
+      "native_cell_id": 1300875,
+      "coarse_cell_id": 51975,
+      "D_native_land": true,
+      "D_coastline_distance_km": 3.407845016633692,
+      "coarse_land_fraction": 0.16,
+      "Earth_MERRA2_grid_elevation_m": 187.4,
+      "point_usable": false,
+      "Earth_GMT_relief_m": 923.6549999999384,
+      "warped_native_center_relief_m": 982.2279755548107,
+      "D_height_m": 30,
+      "E_height_m": 982,
+      "terrain_blend_weight": 1.0
+    },
+    {
+      "id": "AE-LIWA",
+      "group": "UAE",
+      "role": "interior",
+      "earth_lon_lat": [
+        53.78,
+        23.13
+      ],
+      "livs_lon_lat": [
+        41.82161003318377,
+        22.110600037121557
+      ],
+      "native_cell_id": 1402848,
+      "coarse_cell_id": 56169,
+      "D_native_land": true,
+      "D_coastline_distance_km": 23.846044815048,
+      "coarse_land_fraction": 1.0,
+      "Earth_MERRA2_grid_elevation_m": 132.01,
+      "point_usable": true,
+      "Earth_GMT_relief_m": 134.93999999999943,
+      "warped_native_center_relief_m": 135.9962472583236,
+      "D_height_m": 53,
+      "E_height_m": 128,
+      "terrain_blend_weight": 0.906641648388824
+    },
+    {
+      "id": "MED-ANTALYA",
+      "group": "MED",
+      "role": "coastal",
+      "earth_lon_lat": [
+        30.7,
+        36.9
+      ],
+      "livs_lon_lat": [
+        23.709395038165987,
+        36.043693768632785
+      ],
+      "native_cell_id": 925697,
+      "coarse_cell_id": 36939,
+      "D_native_land": true,
+      "D_coastline_distance_km": 22.124032734287322,
+      "coarse_land_fraction": 1.0,
+      "Earth_MERRA2_grid_elevation_m": 455.92,
+      "point_usable": true,
+      "Earth_GMT_relief_m": 19.624999999984517,
+      "warped_native_center_relief_m": 71.09421770891527,
+      "D_height_m": 74,
+      "E_height_m": 73,
+      "terrain_blend_weight": 0.47396145139276846
+    },
+    {
+      "id": "MED-TAURUS",
+      "group": "MED",
+      "role": "highland",
+      "earth_lon_lat": [
+        32.27,
+        36.8
+      ],
+      "livs_lon_lat": [
+        25.233668084859552,
+        35.974403616121094
+      ],
+      "native_cell_id": 928710,
+      "coarse_cell_id": 36942,
+      "D_native_land": true,
+      "D_coastline_distance_km": 17.198054066581776,
+      "coarse_land_fraction": 1.0,
+      "Earth_MERRA2_grid_elevation_m": 1589.74,
+      "point_usable": true,
+      "Earth_GMT_relief_m": 1724.7499999999386,
+      "warped_native_center_relief_m": 1809.9148341125435,
+      "D_height_m": 57,
+      "E_height_m": 1810,
+      "terrain_blend_weight": 1.0
+    },
+    {
+      "id": "MED-KONYA",
+      "group": "MED",
+      "role": "interior",
+      "earth_lon_lat": [
+        32.49,
+        37.87
+      ],
+      "livs_lon_lat": [
+        26.028204922316768,
+        37.061971792366286
+      ],
+      "native_cell_id": 892716,
+      "coarse_cell_id": 35743,
+      "D_native_land": true,
+      "D_coastline_distance_km": 36.85441296777245,
+      "coarse_land_fraction": 1.0,
+      "Earth_MERRA2_grid_elevation_m": 1215.57,
+      "point_usable": true,
+      "Earth_GMT_relief_m": 1044.1599999999999,
+      "warped_native_center_relief_m": 1243.2350038989825,
+      "D_height_m": 128,
+      "E_height_m": 1243,
+      "terrain_blend_weight": 1.0
+    },
+    {
+      "id": "LV-GAZA",
+      "group": "LEVANT",
+      "role": "coastal",
+      "earth_lon_lat": [
+        34.47,
+        31.5
+      ],
+      "livs_lon_lat": [
+        24.789131599901665,
+        30.680636172523975
+      ],
+      "native_cell_id": 1102706,
+      "coarse_cell_id": 44141,
+      "D_native_land": true,
+      "D_coastline_distance_km": 1.581127654641085,
+      "coarse_land_fraction": 0.8,
+      "Earth_MERRA2_grid_elevation_m": 38.53,
+      "point_usable": true,
+      "Earth_GMT_relief_m": 38.5999999999945,
+      "warped_native_center_relief_m": 46.1914375280212,
+      "D_height_m": 30,
+      "E_height_m": 35,
+      "terrain_blend_weight": 0.30794291685347464
+    },
+    {
+      "id": "LV-HEBRON",
+      "group": "LEVANT",
+      "role": "highland",
+      "earth_lon_lat": [
+        35.1,
+        31.53
+      ],
+      "livs_lon_lat": [
+        25.434651771254405,
+        30.716201800701608
+      ],
+      "native_cell_id": 1099711,
+      "coarse_cell_id": 44142,
+      "D_native_land": true,
+      "D_coastline_distance_km": 10.205198374916193,
+      "coarse_land_fraction": 1.0,
+      "Earth_MERRA2_grid_elevation_m": 342.96,
+      "point_usable": true,
+      "Earth_GMT_relief_m": 831.5999999999817,
+      "warped_native_center_relief_m": 668.2387029292456,
+      "D_height_m": 40,
+      "E_height_m": 668,
+      "terrain_blend_weight": 1.0
+    },
+    {
+      "id": "LV-JERICHO",
+      "group": "LEVANT",
+      "role": "interior",
+      "earth_lon_lat": [
+        35.45,
+        31.86
+      ],
+      "livs_lon_lat": [
+        25.9395680613557,
+        31.04998504229644
+      ],
+      "native_cell_id": 1090716,
+      "coarse_cell_id": 43543,
+      "D_native_land": true,
+      "D_coastline_distance_km": 12.238343250316202,
+      "coarse_land_fraction": 1.0,
+      "Earth_MERRA2_grid_elevation_m": 163.96,
+      "point_usable": true,
+      "Earth_GMT_relief_m": -215.9499999999356,
+      "warped_native_center_relief_m": -295.23918513520493,
+      "D_height_m": 41,
+      "E_height_m": 41,
+      "terrain_blend_weight": 0.0
+    },
+    {
+      "id": "MB-CHATTOGRAM",
+      "group": "MONSOON-BAY",
+      "role": "coastal",
+      "earth_lon_lat": [
+        91.83,
+        22.35
+      ],
+      "livs_lon_lat": [
+        82.87587691285961,
+        20.050822416502715
+      ],
+      "native_cell_id": 1478190,
+      "coarse_cell_id": 59238,
+      "D_native_land": true,
+      "D_coastline_distance_km": 79.55875337388444,
+      "coarse_land_fraction": 1.0,
+      "Earth_MERRA2_grid_elevation_m": 34.35,
+      "point_usable": true,
+      "Earth_GMT_relief_m": 6.799999999998423,
+      "warped_native_center_relief_m": 8.2617846460353,
+      "D_height_m": 98,
+      "E_height_m": 93,
+      "terrain_blend_weight": 0.055078564306902
+    },
+    {
+      "id": "MB-SHILLONG",
+      "group": "MONSOON-BAY",
+      "role": "highland",
+      "earth_lon_lat": [
+        91.89,
+        25.57
+      ],
+      "livs_lon_lat": [
+        82.71112795521056,
+        23.507721038417166
+      ],
+      "native_cell_id": 1352189,
+      "coarse_cell_id": 54437,
+      "D_native_land": true,
+      "D_coastline_distance_km": 150.12327925095207,
+      "coarse_land_fraction": 1.0,
+      "Earth_MERRA2_grid_elevation_m": 1224.61,
+      "point_usable": true,
+      "Earth_GMT_relief_m": 1508.9600000000669,
+      "warped_native_center_relief_m": 1331.9568251324954,
+      "D_height_m": 166,
+      "E_height_m": 1332,
+      "terrain_blend_weight": 1.0
+    },
+    {
+      "id": "MB-SYLHET",
+      "group": "MONSOON-BAY",
+      "role": "interior",
+      "earth_lon_lat": [
+        91.87,
+        24.89
+      ],
+      "livs_lon_lat": [
+        82.69637245500455,
+        22.778309982722636
+      ],
+      "native_cell_id": 1379189,
+      "coarse_cell_id": 55037,
+      "D_native_land": true,
+      "D_coastline_distance_km": 134.5493634239505,
+      "coarse_land_fraction": 1.0,
+      "Earth_MERRA2_grid_elevation_m": 103.47,
+      "point_usable": true,
+      "Earth_GMT_relief_m": 18.99999999999855,
+      "warped_native_center_relief_m": 24.503529906592235,
+      "D_height_m": 151,
+      "E_height_m": 130,
+      "terrain_blend_weight": 0.16335686604394822
+    },
+    {
+      "id": "MG-MUMBAI",
+      "group": "MONSOON-GHATS",
+      "role": "coastal",
+      "earth_lon_lat": [
+        72.88,
+        19.08
+      ],
+      "livs_lon_lat": [
+        62.759839537699314,
+        17.249937558589618
+      ],
+      "native_cell_id": 1583022,
+      "coarse_cell_id": 63404,
+      "D_native_land": true,
+      "D_coastline_distance_km": 77.22079013567071,
+      "coarse_land_fraction": 1.0,
+      "Earth_MERRA2_grid_elevation_m": 97.15,
+      "point_usable": true,
+      "Earth_GMT_relief_m": 9.999999999999886,
+      "warped_native_center_relief_m": 7.880190410278461,
+      "D_height_m": 160,
+      "E_height_m": 152,
+      "terrain_blend_weight": 0.052534602735189735
+    },
+    {
+      "id": "MG-MAHABALESHWAR",
+      "group": "MONSOON-GHATS",
+      "role": "highland",
+      "earth_lon_lat": [
+        73.65,
+        17.92
+      ],
+      "livs_lon_lat": [
+        63.85777229131433,
+        15.971710841589964
+      ],
+      "native_cell_id": 1631032,
+      "coarse_cell_id": 65206,
+      "D_native_land": true,
+      "D_coastline_distance_km": 84.20129562982079,
+      "coarse_land_fraction": 1.0,
+      "Earth_MERRA2_grid_elevation_m": 602.27,
+      "point_usable": true,
+      "Earth_GMT_relief_m": 1043.8499999999915,
+      "warped_native_center_relief_m": 1011.6890828416607,
+      "D_height_m": 169,
+      "E_height_m": 1012,
+      "terrain_blend_weight": 1.0
+    },
+    {
+      "id": "MG-PUNE",
+      "group": "MONSOON-GHATS",
+      "role": "interior",
+      "earth_lon_lat": [
+        73.86,
+        18.52
+      ],
+      "livs_lon_lat": [
+        63.964686271778945,
+        16.609332294010844
+      ],
+      "native_cell_id": 1607033,
+      "coarse_cell_id": 64606,
+      "D_native_land": true,
+      "D_coastline_distance_km": 93.47725096085628,
+      "coarse_land_fraction": 1.0,
+      "Earth_MERRA2_grid_elevation_m": 635.99,
+      "point_usable": true,
+      "Earth_GMT_relief_m": 589.4900000000124,
+      "warped_native_center_relief_m": 573.6666706159136,
+      "D_height_m": 177,
+      "E_height_m": 574,
+      "terrain_blend_weight": 1.0
+    },
+    {
+      "id": "CA-SEATTLE",
+      "group": "CASCADES",
+      "role": "coastal",
+      "earth_lon_lat": [
+        -122.33,
+        47.61
+      ],
+      "livs_lon_lat": [
+        -119.42814767235122,
+        49.2129660390526
+      ],
+      "native_cell_id": 546504,
+      "coarse_cell_id": 21700,
+      "D_native_land": true,
+      "D_coastline_distance_km": 87.6588864716758,
+      "coarse_land_fraction": 1.0,
+      "Earth_MERRA2_grid_elevation_m": 110.01,
+      "point_usable": true,
+      "Earth_GMT_relief_m": 36.68000000000188,
+      "warped_native_center_relief_m": 38.98925132637076,
+      "D_height_m": 2579,
+      "E_height_m": 1919,
+      "terrain_blend_weight": 0.25992834217580507
+    },
+    {
+      "id": "CA-SNOQUALMIE",
+      "group": "CASCADES",
+      "role": "highland",
+      "earth_lon_lat": [
+        -121.41,
+        47.42
+      ],
+      "livs_lon_lat": [
+        -118.53557005742691,
+        49.00111902713537
+      ],
+      "native_cell_id": 549512,
+      "coarse_cell_id": 21702,
+      "D_native_land": true,
+      "D_coastline_distance_km": 98.65775509464031,
+      "coarse_land_fraction": 1.0,
+      "Earth_MERRA2_grid_elevation_m": 1197.86,
+      "point_usable": true,
+      "Earth_GMT_relief_m": 1255.9699999999896,
+      "warped_native_center_relief_m": 1315.8046368565374,
+      "D_height_m": 3159,
+      "E_height_m": 1316,
+      "terrain_blend_weight": 1.0
+    },
+    {
+      "id": "CA-YAKIMA",
+      "group": "CASCADES",
+      "role": "interior",
+      "earth_lon_lat": [
+        -120.51,
+        46.6
+      ],
+      "livs_lon_lat": [
+        -117.79937904531695,
+        48.18320957601222
+      ],
+      "native_cell_id": 573518,
+      "coarse_cell_id": 22903,
+      "D_native_land": true,
+      "D_coastline_distance_km": 105.91548118566982,
+      "coarse_land_fraction": 1.0,
+      "Earth_MERRA2_grid_elevation_m": 738.85,
+      "point_usable": true,
+      "Earth_GMT_relief_m": 403.09999999999076,
+      "warped_native_center_relief_m": 333.79416124513995,
+      "D_height_m": 3390,
+      "E_height_m": 334,
+      "terrain_blend_weight": 1.0
+    },
+    {
+      "id": "AN-VALDIVIA",
+      "group": "ANDES",
+      "role": "coastal",
+      "earth_lon_lat": [
+        -73.25,
+        -39.81
+      ],
+      "livs_lon_lat": [
+        -75.52051106042228,
+        -38.592894165970186
+      ],
+      "native_cell_id": 3651870,
+      "coarse_cell_id": 145974,
+      "D_native_land": true,
+      "D_coastline_distance_km": 50.43452653230558,
+      "coarse_land_fraction": 1.0,
+      "Earth_MERRA2_grid_elevation_m": 164.17,
+      "point_usable": true,
+      "Earth_GMT_relief_m": 15.69999999999926,
+      "warped_native_center_relief_m": 80.72423396207857,
+      "D_height_m": 1323,
+      "E_height_m": 654,
+      "terrain_blend_weight": 0.5381615597471905
+    },
+    {
+      "id": "AN-VILLARRICA",
+      "group": "ANDES",
+      "role": "highland",
+      "earth_lon_lat": [
+        -71.94,
+        -39.42
+      ],
+      "livs_lon_lat": [
+        -74.1503993517852,
+        -38.13308989210964
+      ],
+      "native_cell_id": 3639882,
+      "coarse_cell_id": 145376,
+      "D_native_land": true,
+      "D_coastline_distance_km": 72.0833727859346,
+      "coarse_land_fraction": 1.0,
+      "Earth_MERRA2_grid_elevation_m": 874.57,
+      "point_usable": true,
+      "Earth_GMT_relief_m": 1476.6350000000803,
+      "warped_native_center_relief_m": 1475.625628211631,
+      "D_height_m": 2939,
+      "E_height_m": 1476,
+      "terrain_blend_weight": 1.0
+    },
+    {
+      "id": "AN-BARILOCHE",
+      "group": "ANDES",
+      "role": "interior",
+      "earth_lon_lat": [
+        -71.31,
+        -41.13
+      ],
+      "livs_lon_lat": [
+        -73.88430499961422,
+        -39.839753544749506
+      ],
+      "native_cell_id": 3690884,
+      "coarse_cell_id": 147776,
+      "D_native_land": true,
+      "D_coastline_distance_km": 85.07157936344846,
+      "coarse_land_fraction": 1.0,
+      "Earth_MERRA2_grid_elevation_m": 1130.73,
+      "point_usable": true,
+      "Earth_GMT_relief_m": 922.8200000000096,
+      "warped_native_center_relief_m": 904.4422607609873,
+      "D_height_m": 4340,
+      "E_height_m": 904,
+      "terrain_blend_weight": 1.0
+    },
+    {
+      "id": "AU-CAIRNS",
+      "group": "AUSTRALIA",
+      "role": "coastal",
+      "earth_lon_lat": [
+        145.77,
+        -16.92
+      ],
+      "livs_lon_lat": [
+        99.09912250252506,
+        -20.179525968612854
+      ],
+      "native_cell_id": 3026325,
+      "coarse_cell_id": 121065,
+      "D_native_land": true,
+      "D_coastline_distance_km": 52.3968210303507,
+      "coarse_land_fraction": 1.0,
+      "Earth_MERRA2_grid_elevation_m": 404.05,
+      "point_usable": true,
+      "Earth_GMT_relief_m": 62.910000000013596,
+      "warped_native_center_relief_m": 102.22682612064919,
+      "D_height_m": 263,
+      "E_height_m": 153,
+      "terrain_blend_weight": 0.6815121741376613
+    },
+    {
+      "id": "AU-ATHERTON",
+      "group": "AUSTRALIA",
+      "role": "highland",
+      "earth_lon_lat": [
+        145.48,
+        -17.27
+      ],
+      "livs_lon_lat": [
+        98.8329723214567,
+        -20.54771373979514
+      ],
+      "native_cell_id": 3041323,
+      "coarse_cell_id": 121664,
+      "D_native_land": true,
+      "D_coastline_distance_km": 60.68108480793853,
+      "coarse_land_fraction": 1.0,
+      "Earth_MERRA2_grid_elevation_m": 583.27,
+      "point_usable": true,
+      "Earth_GMT_relief_m": 830.6600000000744,
+      "warped_native_center_relief_m": 881.3487909747272,
+      "D_height_m": 333,
+      "E_height_m": 881,
+      "terrain_blend_weight": 1.0
+    },
+    {
+      "id": "AU-GEORGETOWN",
+      "group": "AUSTRALIA",
+      "role": "interior",
+      "earth_lon_lat": [
+        143.53,
+        -18.29
+      ],
+      "livs_lon_lat": [
+        96.98366568807829,
+        -21.64319660606808
+      ],
+      "native_cell_id": 3080308,
+      "coarse_cell_id": 123461,
+      "D_native_land": true,
+      "D_coastline_distance_km": 105.13562645847203,
+      "coarse_land_fraction": 1.0,
+      "Earth_MERRA2_grid_elevation_m": 453.2,
+      "point_usable": true,
+      "Earth_GMT_relief_m": 308.5000000000016,
+      "warped_native_center_relief_m": 311.73376304505126,
+      "D_height_m": 1023,
+      "E_height_m": 312,
+      "terrain_blend_weight": 1.0
+    },
+    {
+      "id": "NA-SWAKOPMUND",
+      "group": "NAMIB",
+      "role": "coastal",
+      "earth_lon_lat": [
+        14.53,
+        -22.68
+      ],
+      "livs_lon_lat": [
+        17.91140445237966,
+        -22.000867729115743
+      ],
+      "native_cell_id": 3091649,
+      "coarse_cell_id": 123929,
+      "D_native_land": true,
+      "D_coastline_distance_km": 58.43931792570106,
+      "coarse_land_fraction": 1.0,
+      "Earth_MERRA2_grid_elevation_m": 48.56,
+      "point_usable": true,
+      "Earth_GMT_relief_m": 20.899999999991014,
+      "warped_native_center_relief_m": 47.4852334533287,
+      "D_height_m": 722,
+      "E_height_m": 508,
+      "terrain_blend_weight": 0.31656822302219134
+    },
+    {
+      "id": "NA-WINDHOEK",
+      "group": "NAMIB",
+      "role": "highland",
+      "earth_lon_lat": [
+        17.08,
+        -22.56
+      ],
+      "livs_lon_lat": [
+        20.52497069296937,
+        -22.145356531289366
+      ],
+      "native_cell_id": 3097671,
+      "coarse_cell_id": 123934,
+      "D_native_land": true,
+      "D_coastline_distance_km": 108.88095242977154,
+      "coarse_land_fraction": 1.0,
+      "Earth_MERRA2_grid_elevation_m": 1689.94,
+      "point_usable": true,
+      "Earth_GMT_relief_m": 1712.2099999999828,
+      "warped_native_center_relief_m": 1802.0889327739342,
+      "D_height_m": 955,
+      "E_height_m": 1802,
+      "terrain_blend_weight": 1.0
+    },
+    {
+      "id": "NA-GOBABIS",
+      "group": "NAMIB",
+      "role": "interior",
+      "earth_lon_lat": [
+        18.97,
+        -22.45
+      ],
+      "livs_lon_lat": [
+        22.46609355894417,
+        -22.231355440700593
+      ],
+      "native_cell_id": 3100687,
+      "coarse_cell_id": 123937,
+      "D_native_land": true,
+      "D_coastline_distance_km": 145.6093858842372,
+      "coarse_land_fraction": 1.0,
+      "Earth_MERRA2_grid_elevation_m": 1463.9,
+      "point_usable": true,
+      "Earth_GMT_relief_m": 1454.6999999999966,
+      "warped_native_center_relief_m": 1469.5095612759428,
+      "D_height_m": 1342,
+      "E_height_m": 1470,
+      "terrain_blend_weight": 1.0
+    },
+    {
+      "id": "JP-TOKYO",
+      "group": "JAPAN",
+      "role": "coastal",
+      "earth_lon_lat": [
+        139.69,
+        35.69
+      ],
+      "livs_lon_lat": [
+        133.15873082509995,
+        34.25929200531963
+      ],
+      "native_cell_id": 983609,
+      "coarse_cell_id": 39521,
+      "D_native_land": true,
+      "D_coastline_distance_km": 18.50688680579707,
+      "coarse_land_fraction": 1.0,
+      "Earth_MERRA2_grid_elevation_m": 38.67,
+      "point_usable": true,
+      "Earth_GMT_relief_m": 29.76000000000611,
+      "warped_native_center_relief_m": 35.090696054996634,
+      "D_height_m": 67,
+      "E_height_m": 60,
+      "terrain_blend_weight": 0.23393797369997757
+    },
+    {
+      "id": "JP-NIKKO",
+      "group": "JAPAN",
+      "role": "highland",
+      "earth_lon_lat": [
+        139.6,
+        36.75
+      ],
+      "livs_lon_lat": [
+        133.40505041427213,
+        35.38414558377941
+      ],
+      "native_cell_id": 947611,
+      "coarse_cell_id": 38322,
+      "D_native_land": true,
+      "D_coastline_distance_km": 25.07729865163905,
+      "coarse_land_fraction": 1.0,
+      "Earth_MERRA2_grid_elevation_m": 924.93,
+      "point_usable": true,
+      "Earth_GMT_relief_m": 772.000000000146,
+      "warped_native_center_relief_m": 971.7116283694,
+      "D_height_m": 82,
+      "E_height_m": 972,
+      "terrain_blend_weight": 1.0
+    },
+    {
+      "id": "JP-NIIGATA",
+      "group": "JAPAN",
+      "role": "opposite_coastal",
+      "earth_lon_lat": [
+        139.04,
+        37.92
+      ],
+      "livs_lon_lat": [
+        133.1962355068032,
+        36.60049443064371
+      ],
+      "native_cell_id": 908609,
+      "coarse_cell_id": 36521,
+      "D_native_land": true,
+      "D_coastline_distance_km": 2.9258651089599335,
+      "coarse_land_fraction": 0.4,
+      "Earth_MERRA2_grid_elevation_m": 21.59,
+      "point_usable": false,
+      "Earth_GMT_relief_m": -10.710000000006705,
+      "warped_native_center_relief_m": -44.006764981045485,
+      "D_height_m": 21,
+      "E_height_m": 21,
+      "terrain_blend_weight": 0.0
+    }
+  ],
+  "groups_changed": {
+    "ANDES": 1915,
+    "AUSTRALIA": 1724,
+    "CASCADES": 1926,
+    "JAPAN": 992,
+    "LEVANT": 1007,
+    "MED": 1795,
+    "MONSOON-BAY": 2275,
+    "MONSOON-GHATS": 1307,
+    "NAMIB": 2574,
+    "UAE": 1574
+  }
+}

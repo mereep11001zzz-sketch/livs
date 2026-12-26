@@ -1,0 +1,13 @@
+{
+  "purpose":"E design candidate, local topographic correction from independent actual Earth relief, prior to any climate results",
+  "fixed_groups":["ANDES","AUSTRALIA","CASCADES","DHOFAR","HAJAR","JAPAN","LEVANT","MED","MONSOON-BAY","MONSOON-GHATS","NAMIB","UAE"],
+  "target_groups":["ANDES","AUSTRALIA","CASCADES","JAPAN","LEVANT","MED","MONSOON-BAY","MONSOON-GHATS","NAMIB","UAE"],
+  "protected_groups":["DHOFAR","HAJAR"],
+  "source_preference":["GMT earth_relief_06m_p if correct global grid downloaded; otherwise 10m_g"],
+  "comparison_points":"36 W114 fixed native IDs, all originally frozen; no relocation, no reclassification, no precipitation targets or country mask",
+  "regional_scope":"Union of distance to all 3 fixed points per target group; full local weight within 15 km, smooth cosine transition to 45 km; terrain shape is actual warped continuous Earth data, not a per-point forced target or precipitation adjustment.",
+  "land_source_rule":"sample source relief bilinearly using R03 continuous native-center warp and R04 Australia inverse shift; source elevation positive only, avoid negative bathymetry transferred to land; smoothly taper near source zero; no individual forced peak heights",
+  "blend_rule":"E = D + weight*(source_relief - D), nearest integer metres; blend at common 1:1 relief amplitude. Height positivity; no mask changes. Preserve 397 hubs and D-from-L and L-from-C correction points with 5–15 km hub taper and 2–8 km correction taper. Preserve elevations in non-target groups (within 20km) using same taper. Existing W60 channel points included in L patch. No direct routing claim.",
+  "geography_criteria":{"coastal":"native land, distance to world ocean <=20km, z<=300m","highland_coastal_relief":"highland minus coastal >=150m","highland_interior_ridge_proxy":"highland minus interior >=100m; separate proxy, not general mandatory condition","interior_distance":"world coast distance >= coastal distance+10km","opposite_coastal":"<=20km from ocean, <=300m"},
+  "guardrails":"Land and sea ID/masks fixed; all water unchanged; old exact D saved; no climate or water flow simulated; hub and corrected heights preserved; slopes and seams measured, do not certify local urban or river feasibility."
+}
