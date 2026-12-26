@@ -1,0 +1,208 @@
+{
+  "scope": "Local dry 2D exact gas dynamics, not globe or climate; no heating/forcing during growth; Boussinesq approximation only indicative",
+  "checks": [
+    {
+      "name": "stable exact tagged hydrostatic rest",
+      "passed": true,
+      "max_abs": 0.0
+    },
+    {
+      "name": "neutral exact tagged hydrostatic rest",
+      "passed": true,
+      "max_abs": 0.0
+    },
+    {
+      "name": "unstable exact tagged hydrostatic rest",
+      "passed": true,
+      "max_abs": 0.0
+    },
+    {
+      "name": "horizontal physical pressure force and reversal",
+      "passed": true,
+      "analytic_correlation": 1.0,
+      "reversal_absolute_or_relative": 1.1826341572707122e-09
+    },
+    {
+      "name": "light rises heavy falls, density perturbation only",
+      "passed": true,
+      "m_s2": [
+        0.04929648241206016,
+        -0.04880597014925307
+      ],
+      "error": [
+        1.455224829527424e-13,
+        1.455224829527424e-13
+      ]
+    },
+    {
+      "name": "periodic seam",
+      "passed": true
+    },
+    {
+      "name": "120 steps independent gas and tracer transport ledger",
+      "passed": true,
+      "ledger": [
+        6.8833827526759706e-15,
+        2.332628976729157e-16,
+        1.8181794647773203e-16,
+        2.162778061826849e-15,
+        0.0
+      ],
+      "gross_advective_kg": 34064.80977026526,
+      "gross_noncentral_mass_kg": 91.6179941262078,
+      "net_tag_up_kg": 17082.33436178418,
+      "net_mass_up_kg": 8.261828298197504,
+      "tag_balance_kg": 1.8189894035458565e-11,
+      "mass_balance_kg": 4.483418081235868e-10
+    },
+    {
+      "name": "120 stress steps positivity and budgets",
+      "passed": true,
+      "ledger": [
+        5.995204332975845e-15,
+        2.122647179979411e-16,
+        1.7177019047019467e-16,
+        2.520895243214953e-12,
+        0.0
+      ],
+      "min_rho_T_p": [
+        1.0411763820592932,
+        284.5198815363555,
+        87296.1984976114
+      ],
+      "max_tag": 0.9498520894781439
+    },
+    {
+      "name": "split heating and mechanical work energy accounting",
+      "passed": true,
+      "relative": 0.0
+    },
+    {
+      "name": "CFL rejected",
+      "passed": true
+    },
+    {
+      "name": "nonpositive density rejected",
+      "passed": true
+    },
+    {
+      "name": "invalid tag rejected",
+      "passed": true
+    },
+    {
+      "name": "negative time rejected",
+      "passed": true
+    },
+    {
+      "name": "actual matched 54s instability growth / stable restoration / neutral retention",
+      "passed": true,
+      "mode": [
+        0.9145498826973893,
+        0.9932520148856286,
+        1.0749414679468765
+      ],
+      "rms": [
+        0.274398060416804,
+        0.29802886731197237,
+        0.3225529702549253
+      ]
+    },
+    {
+      "name": "all strict-wall trajectory budgets",
+      "passed": true,
+      "max_error": 6.8833827526759706e-15
+    }
+  ],
+  "passed": 15,
+  "total": 15,
+  "trials": [
+    {
+      "key": "hllc_2_rk2_stable_24x48_0p045_54",
+      "label": "stable",
+      "method": "hllc",
+      "order": 2,
+      "integrator": "rk2",
+      "nz": 24,
+      "nx": 48,
+      "dt": 0.045,
+      "duration": 54,
+      "rms_w_start": 0.3,
+      "rms_w_end": 0.274398060416804,
+      "mode_end": 0.9145498826973893,
+      "Boussinesq_midpoint_approx_mode": 0.9210079343812537,
+      "N2_mid_s2": 0.00010981413156409274,
+      "kinetic_change_J_per_m": -177565.44471934508,
+      "gravity_change_J_per_m": 162358.91079711914,
+      "internal_change_J_per_m": 15206.53369140625,
+      "relative_total_conservation": 3.1101719689722077e-16,
+      "worst_ledger": [
+        6.772360450213455e-15,
+        4.665257953458312e-16,
+        1.0916115974646854e-16,
+        3.249364001052344e-16,
+        0.0
+      ]
+    },
+    {
+      "key": "hllc_2_rk2_neutral_24x48_0p045_54",
+      "label": "neutral",
+      "method": "hllc",
+      "order": 2,
+      "integrator": "rk2",
+      "nz": 24,
+      "nx": 48,
+      "dt": 0.045,
+      "duration": 54,
+      "rms_w_start": 0.3,
+      "rms_w_end": 0.29802886731197237,
+      "mode_end": 0.9932520148856286,
+      "Boussinesq_midpoint_approx_mode": 1.0,
+      "N2_mid_s2": 0.0,
+      "kinetic_change_J_per_m": -16717.834568721475,
+      "gravity_change_J_per_m": 1138.1634521484375,
+      "internal_change_J_per_m": 15579.67138671875,
+      "relative_total_conservation": 1.5365762793404586e-16,
+      "worst_ledger": [
+        6.8833827526759706e-15,
+        1.84486888686219e-16,
+        9.864392004811798e-17,
+        3.251479058281317e-16,
+        0.0
+      ]
+    },
+    {
+      "key": "hllc_2_rk2_unstable_24x48_0p045_54",
+      "label": "unstable",
+      "method": "hllc",
+      "order": 2,
+      "integrator": "rk2",
+      "nz": 24,
+      "nx": 48,
+      "dt": 0.045,
+      "duration": 54,
+      "rms_w_start": 0.3,
+      "rms_w_end": 0.3225529702549253,
+      "mode_end": 1.0749414679468765,
+      "Boussinesq_midpoint_approx_mode": 1.082302992739824,
+      "N2_mid_s2": -0.00011138294921579502,
+      "kinetic_change_J_per_m": 169473.67432161095,
+      "gravity_change_J_per_m": -185241.9673461914,
+      "internal_change_J_per_m": 15768.29345703125,
+      "relative_total_conservation": 0.0,
+      "worst_ledger": [
+        6.772360450213455e-15,
+        1.8453904732481402e-16,
+        1.1803682069714268e-16,
+        3.2426163810733925e-16,
+        0.0
+      ]
+    }
+  ],
+  "trace_sha256": "7f7be0a5a8798261411f63e4d811d380568d5aaa2f69bb73f7e02b3a0843d719",
+  "source_sha256": {
+    "air124_wall.py": "9fa355ca69a84016c686882a98e45acc0f899bd1ebe1cc13cfbbf1ac6a3a6dea",
+    "w123_air.py": "c1d0f2057d2941ed0927d3babe17df3de7b3d3e42250e29ccbb7164abcc21d2c",
+    "wall-replay.py": "5dc1fa02cba31189423a6dca8526ac3e30c6939cc17bd9c1ccf28392737e7c1d"
+  },
+  "numpy": "2.3.5"
+}
