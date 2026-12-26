@@ -1,0 +1,120 @@
+{
+  "all_six_valid": true,
+  "low_high_episode_records_independently_verified": [
+    {
+      "hub_id": "N08-U01",
+      "scenario": "low",
+      "trip_person_legs": 6018,
+      "unique_no_departure": 2056
+    },
+    {
+      "hub_id": "N08-U01",
+      "scenario": "high",
+      "trip_person_legs": 9490,
+      "unique_no_departure": 320
+    },
+    {
+      "hub_id": "N15-U01",
+      "scenario": "low",
+      "trip_person_legs": 1090,
+      "unique_no_departure": 372
+    },
+    {
+      "hub_id": "N15-U01",
+      "scenario": "high",
+      "trip_person_legs": 1728,
+      "unique_no_departure": 53
+    },
+    {
+      "hub_id": "N18-U04",
+      "scenario": "low",
+      "trip_person_legs": 1040,
+      "unique_no_departure": 349
+    },
+    {
+      "hub_id": "N18-U04",
+      "scenario": "high",
+      "trip_person_legs": 1624,
+      "unique_no_departure": 57
+    },
+    {
+      "hub_id": "N21-U05",
+      "scenario": "low",
+      "trip_person_legs": 1404,
+      "unique_no_departure": 481
+    },
+    {
+      "hub_id": "N21-U05",
+      "scenario": "high",
+      "trip_person_legs": 2222,
+      "unique_no_departure": 72
+    },
+    {
+      "hub_id": "N25-U02",
+      "scenario": "low",
+      "trip_person_legs": 1256,
+      "unique_no_departure": 428
+    },
+    {
+      "hub_id": "N25-U02",
+      "scenario": "high",
+      "trip_person_legs": 1984,
+      "unique_no_departure": 64
+    },
+    {
+      "hub_id": "N02-U05",
+      "scenario": "low",
+      "trip_person_legs": 816,
+      "unique_no_departure": 281
+    },
+    {
+      "hub_id": "N02-U05",
+      "scenario": "high",
+      "trip_person_legs": 1290,
+      "unique_no_departure": 44
+    }
+  ],
+  "mutation_controls": {
+    "missing_return_leg": "REJECTED_AS_EXPECTED",
+    "duplicate_trip_id": "REJECTED_AS_EXPECTED",
+    "nonmatching_return_person_count": "REJECTED_AS_EXPECTED",
+    "resident_double_count": "REJECTED_AS_EXPECTED",
+    "negative_hour": "REJECTED_AS_EXPECTED",
+    "incomplete_hour_conservation": "REJECTED_AS_EXPECTED",
+    "capacity_below_formula": "REJECTED_AS_EXPECTED",
+    "queue_illegal_service": "REJECTED_AS_EXPECTED",
+    "include_alt_residents": "REJECTED_AS_EXPECTED",
+    "claim_city_history": "REJECTED_AS_EXPECTED"
+  },
+  "source_counts_urban_rural": [
+    9779,
+    1878
+  ],
+  "unique_activity_episode_residents": 7414,
+  "out_and_return_person_legs": 14828,
+  "never_departed_residents": 2365,
+  "population_not_reassigned": true,
+  "queue_sensitivity": {
+    "low": {
+      "role_case_count": 30,
+      "cases_with_hourly_pending": 0,
+      "cases_with_day_end_pending": 0,
+      "total_movement_hours_pending": 0,
+      "concurrent_slots_shortfall_cases": 0
+    },
+    "base": {
+      "role_case_count": 30,
+      "cases_with_hourly_pending": 0,
+      "cases_with_day_end_pending": 0,
+      "total_movement_hours_pending": 0,
+      "concurrent_slots_shortfall_cases": 0
+    },
+    "high": {
+      "role_case_count": 30,
+      "cases_with_hourly_pending": 17,
+      "cases_with_day_end_pending": 0,
+      "total_movement_hours_pending": 1379,
+      "concurrent_slots_shortfall_cases": 11
+    }
+  }
+}

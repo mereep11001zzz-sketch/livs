@@ -1,0 +1,180 @@
+{
+  "totals": {
+    "requested_tours": 23,
+    "out_no_path": 3,
+    "out_admitted": 10,
+    "out_travel_person_ticks": 180,
+    "facility_wait_person_ticks": 2700,
+    "home_returned": 10,
+    "return_departed": 10,
+    "return_gate_wait_person_ticks": 0,
+    "returns_delayed_by_activity": 5,
+    "return_travel_person_ticks": 190,
+    "out_facility_queue": 10,
+    "out_edge_queue": 0,
+    "out_travel_end": 0,
+    "return_no_path": 0,
+    "return_edge_queue": 0,
+    "return_travel_end": 0,
+    "return_gate_queue": 0,
+    "activity_end": 0
+  },
+  "by_role": {
+    "SHOP": {
+      "requested_tours": 23,
+      "out_no_path": 3,
+      "out_admitted": 10,
+      "out_travel_person_ticks": 180,
+      "facility_wait_person_ticks": 2700,
+      "return_departed": 10,
+      "return_gate_wait_person_ticks": 0,
+      "returns_delayed_by_activity": 5,
+      "home_returned": 10,
+      "return_travel_person_ticks": 190,
+      "out_facility_queue": 10,
+      "out_edge_queue": 0,
+      "out_travel_end": 0,
+      "return_no_path": 0,
+      "return_edge_queue": 0,
+      "return_travel_end": 0,
+      "return_gate_queue": 0,
+      "activity_end": 0
+    }
+  },
+  "by_mode": {
+    "walk": {
+      "requested_tours": 23,
+      "out_no_path": 3,
+      "out_admitted": 10,
+      "out_travel_person_ticks": 180,
+      "facility_wait_person_ticks": 2700,
+      "return_departed": 10,
+      "return_gate_wait_person_ticks": 0,
+      "returns_delayed_by_activity": 5,
+      "home_returned": 10,
+      "return_travel_person_ticks": 190,
+      "out_facility_queue": 10,
+      "out_edge_queue": 0,
+      "out_travel_end": 0,
+      "return_no_path": 0,
+      "return_edge_queue": 0,
+      "return_travel_end": 0,
+      "return_gate_queue": 0,
+      "activity_end": 0
+    }
+  },
+  "by_cohort": {
+    "a": {
+      "requested_tours": 20,
+      "out_admitted": 10,
+      "out_travel_person_ticks": 180,
+      "facility_wait_person_ticks": 2700,
+      "return_departed": 10,
+      "return_gate_wait_person_ticks": 0,
+      "returns_delayed_by_activity": 5,
+      "home_returned": 10,
+      "return_travel_person_ticks": 190,
+      "out_facility_queue": 10,
+      "out_no_path": 0,
+      "out_edge_queue": 0,
+      "out_travel_end": 0,
+      "return_no_path": 0,
+      "return_edge_queue": 0,
+      "return_travel_end": 0,
+      "return_gate_queue": 0,
+      "activity_end": 0
+    },
+    "x": {
+      "requested_tours": 3,
+      "out_no_path": 3,
+      "out_admitted": 0,
+      "out_edge_queue": 0,
+      "out_travel_end": 0,
+      "out_facility_queue": 0,
+      "home_returned": 0,
+      "return_no_path": 0,
+      "return_edge_queue": 0,
+      "return_travel_end": 0,
+      "return_gate_queue": 0,
+      "activity_end": 0,
+      "return_departed": 0
+    }
+  },
+  "hourly": [
+    {
+      "hour": 1,
+      "admitted": 5,
+      "returned": 0,
+      "edge_queue": 0,
+      "facility_queue": 14,
+      "activity": 5,
+      "in_motion": 1
+    },
+    {
+      "hour": 2,
+      "admitted": 10,
+      "returned": 10,
+      "edge_queue": 0,
+      "facility_queue": 10,
+      "activity": 0,
+      "in_motion": 0
+    }
+  ],
+  "peak_edge_queue": 1,
+  "peak_facility_queue": 15,
+  "peak_concurrent": {
+    "SHOP": 5
+  },
+  "routes": [
+    {
+      "mode": "walk",
+      "origin": "A",
+      "destination": "B",
+      "edges": [
+        [
+          "ab",
+          18
+        ]
+      ],
+      "free_ticks": 18,
+      "free_min": 1.5
+    },
+    {
+      "mode": "walk",
+      "origin": "B",
+      "destination": "A",
+      "edges": [
+        [
+          "ab",
+          18
+        ]
+      ],
+      "free_ticks": 18,
+      "free_min": 1.5
+    },
+    {
+      "mode": "walk",
+      "origin": "X",
+      "destination": "B",
+      "edges": null,
+      "free_ticks": null,
+      "free_min": null
+    },
+    {
+      "mode": "walk",
+      "origin": "B",
+      "destination": "X",
+      "edges": null,
+      "free_ticks": null,
+      "free_min": null
+    }
+  ],
+  "edge_load": [
+    {
+      "edge": "ab",
+      "mode": "walk",
+      "person_trips": 30,
+      "wait_person_ticks": 10
+    }
+  ]
+}

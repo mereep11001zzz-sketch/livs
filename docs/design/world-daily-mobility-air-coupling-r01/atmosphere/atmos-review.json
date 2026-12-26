@@ -1,0 +1,658 @@
+{
+  "scope": "dry ideal-gas fixed-height two slabs with explicit vertical interface-pressure and instability exchange law, true g z M in total E, horizontal dynamics, no vertical prognostic momentum or continuum hydrostatic primitive equations",
+  "passed": 23,
+  "count": 23,
+  "checks": {
+    "stable_rest global M/Q/A/E": {
+      "pass": true,
+      "metric": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "stable_rest layer M/Q/A/E transfer": {
+      "pass": true,
+      "metric": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ]
+    },
+    "stable_rest positive": {
+      "pass": true,
+      "metric": [
+        940.1355963220732,
+        285.0,
+        76911.78803341155
+      ]
+    },
+    "stable no spontaneous flow": {
+      "pass": true,
+      "metric": {
+        "layer_mass_water_AM_E_rel_error": [
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "global_mass_water_AM_E_rel_error": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "min_mass": 940.1355963220732,
+        "min_T_K": 285.0,
+        "min_pressure_Pa": 76911.78803341155,
+        "max_speed_m_s": 0.0,
+        "q_range": [
+          0.01,
+          0.01
+        ],
+        "initial_superadiabatic_K": 0.0,
+        "final_superadiabatic_K": 0.0,
+        "initial_interface_pressure_mismatch_RMS_Pa": 0.0,
+        "final_interface_pressure_mismatch_RMS_Pa": 0.0,
+        "PE_change_J": 0.0,
+        "KE_change_J": 0.0,
+        "internal_change_J": 0.0,
+        "upward_pressure_mass": 0.0,
+        "downward_pressure_mass": 0.0,
+        "symmetric_convective_mass": 0.0,
+        "vertical_upward_extensive": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "column_residual": 0.0,
+        "steps": 187,
+        "rejected": 0
+      }
+    },
+    "unstable global M/Q/A/E": {
+      "pass": true,
+      "metric": [
+        0.0,
+        6.366197723675818e-16,
+        -1.8047418767874004e-16,
+        -1.945675235568702e-15
+      ]
+    },
+    "unstable layer M/Q/A/E transfer": {
+      "pass": true,
+      "metric": [
+        [
+          2.0682828050997842e-16,
+          -2.0859102153705224e-15,
+          -9.300274934178887e-16,
+          -5.704505675789978e-16
+        ],
+        [
+          -6.468028485393662e-18,
+          3.4462464273738097e-15,
+          7.764191053213315e-16,
+          -3.292448790288553e-15
+        ]
+      ]
+    },
+    "unstable positive": {
+      "pass": true,
+      "metric": [
+        967.0964871748864,
+        285.69335113246416,
+        79309.91606688012
+      ]
+    },
+    "unstable convection active and reduces lapse": {
+      "pass": true,
+      "metric": {
+        "layer_mass_water_AM_E_rel_error": [
+          [
+            2.0682828050997842e-16,
+            -2.0859102153705224e-15,
+            -9.300274934178887e-16,
+            -5.704505675789978e-16
+          ],
+          [
+            -6.468028485393662e-18,
+            3.4462464273738097e-15,
+            7.764191053213315e-16,
+            -3.292448790288553e-15
+          ]
+        ],
+        "global_mass_water_AM_E_rel_error": [
+          0.0,
+          6.366197723675818e-16,
+          -1.8047418767874004e-16,
+          -1.945675235568702e-15
+        ],
+        "min_mass": 967.0964871748864,
+        "min_T_K": 285.69335113246416,
+        "min_pressure_Pa": 79309.91606688012,
+        "max_speed_m_s": 3.2403491083858123e-13,
+        "q_range": [
+          0.00999999999999998,
+          0.010000000000000016
+        ],
+        "initial_superadiabatic_K": 15.232420318725156,
+        "final_superadiabatic_K": 4.020356037747457,
+        "initial_interface_pressure_mismatch_RMS_Pa": 0.0,
+        "final_interface_pressure_mismatch_RMS_Pa": 324.7758388395014,
+        "PE_change_J": -3.3041737052074803e+18,
+        "KE_change_J": 2.6291176639338407e-10,
+        "internal_change_J": 3.304173705207846e+18,
+        "upward_pressure_mass": 0.0,
+        "downward_pressure_mass": 336931949769539.9,
+        "symmetric_convective_mass": 1.3367784663799768e+16,
+        "vertical_upward_extensive": [
+          -336931949769539.9,
+          -0.429897583728631,
+          -3369319497695.541,
+          -2.552331544549811e+22,
+          4.915783620113805e+18
+        ],
+        "column_residual": 2.2044170347068415e-16,
+        "steps": 192,
+        "rejected": 0
+      }
+    },
+    "unstable_no_vertical global M/Q/A/E": {
+      "pass": true,
+      "metric": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "unstable_no_vertical layer M/Q/A/E transfer": {
+      "pass": true,
+      "metric": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ]
+    },
+    "unstable_no_vertical positive": {
+      "pass": true,
+      "metric": [
+        984.256290468139,
+        279.99999999999994,
+        79108.61509008618
+      ]
+    },
+    "no vertical control preserves unstable": {
+      "pass": true,
+      "metric": {
+        "layer_mass_water_AM_E_rel_error": [
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "global_mass_water_AM_E_rel_error": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "min_mass": 984.256290468139,
+        "min_T_K": 279.99999999999994,
+        "min_pressure_Pa": 79108.61509008618,
+        "max_speed_m_s": 0.0,
+        "q_range": [
+          0.01,
+          0.01
+        ],
+        "initial_superadiabatic_K": 15.232420318725156,
+        "final_superadiabatic_K": 15.232420318725156,
+        "initial_interface_pressure_mismatch_RMS_Pa": 0.0,
+        "final_interface_pressure_mismatch_RMS_Pa": 0.0,
+        "PE_change_J": 0.0,
+        "KE_change_J": 0.0,
+        "internal_change_J": 0.0,
+        "upward_pressure_mass": 0.0,
+        "downward_pressure_mass": 0.0,
+        "symmetric_convective_mass": 0.0,
+        "vertical_upward_extensive": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "column_residual": 0.0,
+        "steps": 193,
+        "rejected": 0
+      }
+    },
+    "same initial no-exchange": {
+      "pass": true,
+      "metric": true
+    },
+    "unstable_no_gravity global M/Q/A/E": {
+      "pass": true,
+      "metric": [
+        6.111549814728783e-16,
+        1.4323944878270591e-15,
+        -3.609483753574801e-16,
+        1.1451851267393658e-15
+      ]
+    },
+    "unstable_no_gravity layer M/Q/A/E transfer": {
+      "pass": true,
+      "metric": [
+        [
+          -8.89988358558089e-16,
+          2.8766954261271876e-15,
+          -7.606792035716463e-16,
+          2.216507529979375e-15
+        ],
+        [
+          2.3672984256540804e-15,
+          -5.811119342345867e-17,
+          2.349312422005505e-16,
+          -1.9426420333817786e-16
+        ]
+      ]
+    },
+    "unstable_no_gravity positive": {
+      "pass": true,
+      "metric": [
+        993.79077655164,
+        291.16960221351025,
+        83938.02812940934
+      ]
+    },
+    "no-G changes vertical physical response": {
+      "pass": true,
+      "metric": 1.2244028672868454e+16
+    },
+    "coupled_thermal global M/Q/A/E": {
+      "pass": true,
+      "metric": [
+        -4.0743665431525205e-16,
+        -2.799222856150545e-16,
+        0.0,
+        7.396464300936076e-16
+      ]
+    },
+    "coupled_thermal layer M/Q/A/E transfer": {
+      "pass": true,
+      "metric": [
+        [
+          -8.443212949591428e-17,
+          -3.837824067996103e-16,
+          -7.596093485754202e-17,
+          8.905872753584152e-16
+        ],
+        [
+          -5.435983439454234e-16,
+          -1.101516401105215e-16,
+          9.493103837148864e-17,
+          5.775477648212622e-16
+        ]
+      ]
+    },
+    "coupled_thermal positive": {
+      "pass": true,
+      "metric": [
+        946.1162501624075,
+        278.3728832384645,
+        75926.9639092175
+      ]
+    },
+    "gravity PE exchanges with E": {
+      "pass": true,
+      "metric": -1.046412130950185e+18
+    },
+    "coupled pressure and convection active": {
+      "pass": true,
+      "metric": {
+        "layer_mass_water_AM_E_rel_error": [
+          [
+            -8.443212949591428e-17,
+            -3.837824067996103e-16,
+            -7.596093485754202e-17,
+            8.905872753584152e-16
+          ],
+          [
+            -5.435983439454234e-16,
+            -1.101516401105215e-16,
+            9.493103837148864e-17,
+            5.775477648212622e-16
+          ]
+        ],
+        "global_mass_water_AM_E_rel_error": [
+          -4.0743665431525205e-16,
+          -2.799222856150545e-16,
+          0.0,
+          7.396464300936076e-16
+        ],
+        "min_mass": 946.1162501624075,
+        "min_T_K": 278.3728832384645,
+        "min_pressure_Pa": 75926.9639092175,
+        "max_speed_m_s": 10.636347939107223,
+        "q_range": [
+          0.00524293413485389,
+          0.01852798940871718
+        ],
+        "initial_superadiabatic_K": 8.607525087050421,
+        "final_superadiabatic_K": 2.0694064675891832,
+        "initial_interface_pressure_mismatch_RMS_Pa": 1.7578052517868522e-11,
+        "final_interface_pressure_mismatch_RMS_Pa": 368.5901433249699,
+        "PE_change_J": -1.046412130950185e+18,
+        "KE_change_J": -2.6276301416360307e+17,
+        "internal_change_J": 1.309175145114006e+18,
+        "upward_pressure_mass": 31654381904324.527,
+        "downward_pressure_mass": 138358723442990.1,
+        "symmetric_convective_mass": 5113782439460117.0,
+        "vertical_upward_extensive": [
+          -106704341538665.72,
+          -417538455502119.6,
+          -24015679239972.25,
+          3.443446000380257e+22,
+          1.3819898104053665e+18
+        ],
+        "column_residual": 3.1295249454461385e-16,
+        "steps": 196,
+        "rejected": 0
+      }
+    },
+    "thermal pressure downhill": {
+      "pass": true,
+      "metric": -6.84150092310315e-05
+    }
+  },
+  "results": {
+    "stable_rest": {
+      "layer_mass_water_AM_E_rel_error": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "global_mass_water_AM_E_rel_error": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "min_mass": 940.1355963220732,
+      "min_T_K": 285.0,
+      "min_pressure_Pa": 76911.78803341155,
+      "max_speed_m_s": 0.0,
+      "q_range": [
+        0.01,
+        0.01
+      ],
+      "initial_superadiabatic_K": 0.0,
+      "final_superadiabatic_K": 0.0,
+      "initial_interface_pressure_mismatch_RMS_Pa": 0.0,
+      "final_interface_pressure_mismatch_RMS_Pa": 0.0,
+      "PE_change_J": 0.0,
+      "KE_change_J": 0.0,
+      "internal_change_J": 0.0,
+      "upward_pressure_mass": 0.0,
+      "downward_pressure_mass": 0.0,
+      "symmetric_convective_mass": 0.0,
+      "vertical_upward_extensive": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "column_residual": 0.0,
+      "steps": 187,
+      "rejected": 0
+    },
+    "unstable": {
+      "layer_mass_water_AM_E_rel_error": [
+        [
+          2.0682828050997842e-16,
+          -2.0859102153705224e-15,
+          -9.300274934178887e-16,
+          -5.704505675789978e-16
+        ],
+        [
+          -6.468028485393662e-18,
+          3.4462464273738097e-15,
+          7.764191053213315e-16,
+          -3.292448790288553e-15
+        ]
+      ],
+      "global_mass_water_AM_E_rel_error": [
+        0.0,
+        6.366197723675818e-16,
+        -1.8047418767874004e-16,
+        -1.945675235568702e-15
+      ],
+      "min_mass": 967.0964871748864,
+      "min_T_K": 285.69335113246416,
+      "min_pressure_Pa": 79309.91606688012,
+      "max_speed_m_s": 3.2403491083858123e-13,
+      "q_range": [
+        0.00999999999999998,
+        0.010000000000000016
+      ],
+      "initial_superadiabatic_K": 15.232420318725156,
+      "final_superadiabatic_K": 4.020356037747457,
+      "initial_interface_pressure_mismatch_RMS_Pa": 0.0,
+      "final_interface_pressure_mismatch_RMS_Pa": 324.7758388395014,
+      "PE_change_J": -3.3041737052074803e+18,
+      "KE_change_J": 2.6291176639338407e-10,
+      "internal_change_J": 3.304173705207846e+18,
+      "upward_pressure_mass": 0.0,
+      "downward_pressure_mass": 336931949769539.9,
+      "symmetric_convective_mass": 1.3367784663799768e+16,
+      "vertical_upward_extensive": [
+        -336931949769539.9,
+        -0.429897583728631,
+        -3369319497695.541,
+        -2.552331544549811e+22,
+        4.915783620113805e+18
+      ],
+      "column_residual": 2.2044170347068415e-16,
+      "steps": 192,
+      "rejected": 0
+    },
+    "unstable_no_vertical": {
+      "layer_mass_water_AM_E_rel_error": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "global_mass_water_AM_E_rel_error": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "min_mass": 984.256290468139,
+      "min_T_K": 279.99999999999994,
+      "min_pressure_Pa": 79108.61509008618,
+      "max_speed_m_s": 0.0,
+      "q_range": [
+        0.01,
+        0.01
+      ],
+      "initial_superadiabatic_K": 15.232420318725156,
+      "final_superadiabatic_K": 15.232420318725156,
+      "initial_interface_pressure_mismatch_RMS_Pa": 0.0,
+      "final_interface_pressure_mismatch_RMS_Pa": 0.0,
+      "PE_change_J": 0.0,
+      "KE_change_J": 0.0,
+      "internal_change_J": 0.0,
+      "upward_pressure_mass": 0.0,
+      "downward_pressure_mass": 0.0,
+      "symmetric_convective_mass": 0.0,
+      "vertical_upward_extensive": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "column_residual": 0.0,
+      "steps": 193,
+      "rejected": 0
+    },
+    "unstable_no_gravity": {
+      "layer_mass_water_AM_E_rel_error": [
+        [
+          -8.89988358558089e-16,
+          2.8766954261271876e-15,
+          -7.606792035716463e-16,
+          2.216507529979375e-15
+        ],
+        [
+          2.3672984256540804e-15,
+          -5.811119342345867e-17,
+          2.349312422005505e-16,
+          -1.9426420333817786e-16
+        ]
+      ],
+      "global_mass_water_AM_E_rel_error": [
+        6.111549814728783e-16,
+        1.4323944878270591e-15,
+        -3.609483753574801e-16,
+        1.1451851267393658e-15
+      ],
+      "min_mass": 993.79077655164,
+      "min_T_K": 291.16960221351025,
+      "min_pressure_Pa": 83938.02812940934,
+      "max_speed_m_s": 2.5453802607644795e-13,
+      "q_range": [
+        0.00999999999999999,
+        0.01000000000000001
+      ],
+      "initial_superadiabatic_K": 25.000000000000053,
+      "final_superadiabatic_K": 3.0734721868464585,
+      "initial_interface_pressure_mismatch_RMS_Pa": 9820.000615355586,
+      "final_interface_pressure_mismatch_RMS_Pa": 161.17453670926625,
+      "PE_change_J": 0.0,
+      "KE_change_J": 9.553772100607002e-11,
+      "internal_change_J": 585167.231706864,
+      "upward_pressure_mass": 470114569298262.7,
+      "downward_pressure_mass": 39069738201948.07,
+      "symmetric_convective_mass": 1.2244028672868454e+16,
+      "vertical_upward_extensive": [
+        431044831096314.25,
+        -0.03134623984644468,
+        4310448310963.2925,
+        3.265256738860034e+22,
+        2.447444707374601e+20
+      ],
+      "column_residual": 2.204417034706843e-16,
+      "steps": 190,
+      "rejected": 0
+    },
+    "coupled_thermal": {
+      "layer_mass_water_AM_E_rel_error": [
+        [
+          -8.443212949591428e-17,
+          -3.837824067996103e-16,
+          -7.596093485754202e-17,
+          8.905872753584152e-16
+        ],
+        [
+          -5.435983439454234e-16,
+          -1.101516401105215e-16,
+          9.493103837148864e-17,
+          5.775477648212622e-16
+        ]
+      ],
+      "global_mass_water_AM_E_rel_error": [
+        -4.0743665431525205e-16,
+        -2.799222856150545e-16,
+        0.0,
+        7.396464300936076e-16
+      ],
+      "min_mass": 946.1162501624075,
+      "min_T_K": 278.3728832384645,
+      "min_pressure_Pa": 75926.9639092175,
+      "max_speed_m_s": 10.636347939107223,
+      "q_range": [
+        0.00524293413485389,
+        0.01852798940871718
+      ],
+      "initial_superadiabatic_K": 8.607525087050421,
+      "final_superadiabatic_K": 2.0694064675891832,
+      "initial_interface_pressure_mismatch_RMS_Pa": 1.7578052517868522e-11,
+      "final_interface_pressure_mismatch_RMS_Pa": 368.5901433249699,
+      "PE_change_J": -1.046412130950185e+18,
+      "KE_change_J": -2.6276301416360307e+17,
+      "internal_change_J": 1.309175145114006e+18,
+      "upward_pressure_mass": 31654381904324.527,
+      "downward_pressure_mass": 138358723442990.1,
+      "symmetric_convective_mass": 5113782439460117.0,
+      "vertical_upward_extensive": [
+        -106704341538665.72,
+        -417538455502119.6,
+        -24015679239972.25,
+        3.443446000380257e+22,
+        1.3819898104053665e+18
+      ],
+      "column_residual": 3.1295249454461385e-16,
+      "steps": 196,
+      "rejected": 0
+    }
+  },
+  "sha256": "471afa4fc0b07b2530c6ac0a5fafff810fe7bf6feee44c63ed1b630d7259c0dc"
+}

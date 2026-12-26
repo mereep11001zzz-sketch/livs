@@ -1,0 +1,13 @@
+import matplotlib;matplotlib.use('Agg')
+import matplotlib.pyplot as plt
+import numpy as np,json,pathlib
+P=pathlib.Path(__file__).resolve().parent;q=json.load(open(P/'pilot-demand.json'));v=json.load(open(P/'demand-verification.json'));d=q['pilots'];ids=[x['hub_id'] for x in d]
+fig,ax=plt.subplots(1,3,figsize=(13,5.3));fig.subplots_adjust(left=.07,right=.985,bottom=.19,top=.78,wspace=.35);fig.suptitle('LIVS WORLD123 | Hypothetical daily demand on six unchanged population cells',fontsize=15,fontweight='bold',y=.95)
+a=np.arange(6);urban=[x['native_urban_resident_count'] for x in d];never=[x['base_activity_ledger']['never_departed_residents'] for x in d]
+ax[0].bar(a,np.array(urban)-never,label='One daily out-and-return cohort',color='#1d8c8e');ax[0].bar(a,never,bottom=np.array(urban)-never,label='No departure',color='#9aa8ba');ax[0].set_xticks(a,ids,rotation=55,ha='right');ax[0].set_title('Frozen urban counts\nSynthetic activity allocation',loc='left',fontsize=11,fontweight='bold');ax[0].set_ylabel('Existing urban residents');ax[0].legend(fontsize=7,frameon=False)
+h=np.arange(24);out=[sum(t['persons'] for x in d for t in x['trips'] if t['hour']==i and t['direction']=='outbound') for i in h];ret=[sum(t['persons'] for x in d for t in x['trips'] if t['hour']==i and t['direction']=='return') for i in h];ax[1].bar(h-.19,out,width=.38,color='#1d8c8e',label='Outbound legs');ax[1].bar(h+.19,ret,width=.38,color='#283f66',label='Return legs');ax[1].set_xticks(np.arange(0,24,3));ax[1].set_title('14,828 daily person-legs\nIllustrative game-world clock',loc='left',fontsize=11,fontweight='bold');ax[1].set_ylabel('Requested movements / hour');ax[1].legend(fontsize=8,frameon=False)
+labels=['Low','Base','High'];pending=[v['queue_sensitivity'][n.lower()]['cases_with_hourly_pending'] for n in labels];short=[v['queue_sensitivity'][n.lower()]['concurrent_slots_shortfall_cases'] for n in labels];x=np.arange(3)
+b=ax[2].bar(x-.18,pending,.36,label='Entrance backlog',color='#bd744d');ax[2].bar_label(b,padding=2,fontsize=9);b=ax[2].bar(x+.18,short,.36,label='Concurrent slot shortfall',color='#725c94');ax[2].bar_label(b,padding=2,fontsize=9);ax[2].set_xticks(x,labels);ax[2].set_ylim(0,30);ax[2].set_ylabel('Role-pilot cases (out of 30)');ax[2].set_title('Sensitivity at fixed base capacity\nNot measured facility occupancy',loc='left',fontsize=11,fontweight='bold');ax[2].legend(frameon=False,fontsize=8)
+for a in ax:a.spines[['top','right']].set_visible(False);a.grid(axis='y',alpha=.22);a.set_axisbelow(True)
+fig.text(.5,.045,'All age, activity, scheduling and capacity parameters are illustrative. Rural/ALT/catchment population remains outside scope.',ha='center',fontsize=9.5,color='#566576')
+fig.savefig(P/'WORLD123-demand.png',dpi=160)

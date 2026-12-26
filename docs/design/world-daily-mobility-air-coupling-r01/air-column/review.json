@@ -1,0 +1,233 @@
+{
+  "checks": [
+    {
+      "name": "stable hydrostatic exact rest, tag and analytical theta gradient",
+      "passed": true,
+      "theta_difference_K": 5.373896198740226,
+      "rest_error": 0.0
+    },
+    {
+      "name": "neutral hydrostatic exact rest, tag and analytical theta gradient",
+      "passed": true,
+      "theta_difference_K": 0.0,
+      "rest_error": 0.0
+    },
+    {
+      "name": "unstable hydrostatic exact rest, tag and analytical theta gradient",
+      "passed": true,
+      "theta_difference_K": -5.306875699273689,
+      "rest_error": 0.0
+    },
+    {
+      "name": "horizontal true gas pressure gradient and reversed perturbation",
+      "passed": true,
+      "local_relative": 6.402864349830395e-15,
+      "reverse_relative": 8.73086325459127e-15,
+      "max_momentum_density": 0.011705419320971121
+    },
+    {
+      "name": "actual gas light/heavy same-pressure initial vertical acceleration",
+      "passed": true,
+      "local_relative": 4.365648467730132e-15,
+      "light_accel": 0.04929648347180876,
+      "heavy_accel": -0.04880596911574146
+    },
+    {
+      "name": "120 true-gas steps across two tagged regions, independent exchange and E ledger",
+      "passed": true,
+      "local": 4.103946416420514e-16,
+      "global_energy_mass_tracer": 2.332628976729157e-16,
+      "momentum": 1.8176675177475275e-16,
+      "energy_pressure_flux": 1.6563247300407532e-14,
+      "boundary": 0.0,
+      "gross_centered_advective_kg": 26620.281212515045,
+      "gross_numerical_diffusive_kg": 1.1456594189856402,
+      "net_mass_up_kg": 4.905504495172282,
+      "net_lower_tag_up_kg": 13312.695933126528,
+      "lower_mass_error_kg": 2.66810573634757e-10,
+      "lower_tag_error_kg": 6.148184183984995e-10
+    },
+    {
+      "name": "80 independent closed/forced gas steps mass, energy, physical momentum and pressure work",
+      "passed": true,
+      "local": 1.6653345369377348e-16,
+      "global_energy_mass_tracer": 4.244569615385811e-16,
+      "momentum": 1.8198761833782457e-16,
+      "energy_pressure_flux": 9.094947017729282e-13,
+      "boundary": 0.0,
+      "min_density": 1.0421496974775741,
+      "min_T": 284.6464763047673,
+      "min_pressure": 87341.45942558986
+    },
+    {
+      "name": "cell-centered gravitational potential converges to true height integral",
+      "passed": true,
+      "relative_errors": [
+        0.0002732283578746998,
+        6.830721367175059e-05,
+        1.707681118181875e-05,
+        4.269203281970485e-06
+      ],
+      "orders": [
+        1.9999973767437644,
+        1.9999993440862471,
+        1.9999998355913453
+      ]
+    },
+    {
+      "name": "fixed grid time refinement",
+      "passed": true,
+      "adjacent_L1": [
+        0.0003967090889087375,
+        0.00019248030960629226,
+        9.477483139844744e-05
+      ],
+      "orders": [
+        1.0433705828926723,
+        1.022134978216227
+      ]
+    },
+    {
+      "name": "actual three stratification trajectories numerical conservation (growth diagnostic only)",
+      "passed": true,
+      "trajectories": [
+        {
+          "name": "stable",
+          "lapse_K_m": 0.0065,
+          "theta_gradient_K": 8.170962260771432,
+          "rms_w_start": 0.3,
+          "rms_w_end": 0.01107636644684618,
+          "rms_w_min": 0.01107636644684618,
+          "kinetic_start": 1077998.677264036,
+          "kinetic_end": 1495.2369021287668,
+          "tag_plane_gross_centered_advective_kg": 30547.825941428637,
+          "conservation": 3.1101719689722077e-16,
+          "local": 2.220446049250313e-16,
+          "virtual_up_accel_m_s2": -0.043827746127132666
+        },
+        {
+          "name": "neutral",
+          "lapse_K_m": 0.009770916334661355,
+          "theta_gradient_K": 0.0,
+          "rms_w_start": 0.3,
+          "rms_w_end": 0.012905300952771785,
+          "rms_w_min": 0.012905300952771785,
+          "kinetic_start": 1090984.3245968958,
+          "kinetic_end": 2021.8561078725952,
+          "tag_plane_gross_centered_advective_kg": 31504.204459495762,
+          "conservation": 1.5365762793404586e-16,
+          "local": 2.220446049250313e-16,
+          "virtual_up_accel_m_s2": 0.0
+        },
+        {
+          "name": "unstable",
+          "lapse_K_m": 0.013,
+          "theta_gradient_K": -8.072511418764464,
+          "rms_w_start": 0.3,
+          "rms_w_end": 0.0148488927608795,
+          "rms_w_min": 0.0148488927608795,
+          "kinetic_start": 1104239.2046111904,
+          "kinetic_end": 2690.323719273393,
+          "tag_plane_gross_centered_advective_kg": 32501.74721025921,
+          "conservation": 1.4532472984196552e-16,
+          "local": 2.220446049250313e-16,
+          "virtual_up_accel_m_s2": 0.04465575149301278
+        }
+      ]
+    },
+    {
+      "name": "virtual dry parcel stable, neutral, unstable signs (not actual convective growth)",
+      "passed": true,
+      "upward_displacement_accel": [
+        -0.043827746127132666,
+        0.0,
+        0.04465575149301278
+      ]
+    },
+    {
+      "name": "stratified parcel contrast inserted into true gas gives initial buoyancy sign",
+      "passed": true,
+      "actual_accel_m_s2": [
+        -0.043827746127133166,
+        0.0,
+        0.04465575149301368
+      ],
+      "expected": [
+        -0.043827746127132666,
+        0.0,
+        0.04465575149301278
+      ],
+      "max_abs_error_m_s2": 9.020562075079397e-16
+    },
+    {
+      "name": "periodic seam index shift exact",
+      "passed": true
+    },
+    {
+      "name": "CFL exceeded",
+      "passed": true
+    },
+    {
+      "name": "nonpositive pressure after cooling",
+      "passed": true
+    },
+    {
+      "name": "nonfinite forcing rejected",
+      "passed": true
+    },
+    {
+      "name": "invalid tracer rejected",
+      "passed": true
+    }
+  ],
+  "passed": 17,
+  "total": 17,
+  "trace_sha256": "784154b5f67ed7d3abeeb5c16a543a2745f396c69e27510724be36625be9eb67",
+  "source_sha256": "c1d0f2057d2941ed0927d3babe17df3de7b3d3e42250e29ccbb7164abcc21d2c",
+  "contract_sha256": "2a92d767e27e2b844c14d6726443ba07130bd484b4ce6cff43930b9409ec7524",
+  "numpy": "2.3.5",
+  "diagnostic_trajectories": [
+    {
+      "name": "stable",
+      "lapse_K_m": 0.0065,
+      "theta_gradient_K": 8.170962260771432,
+      "rms_w_start": 0.3,
+      "rms_w_end": 0.01107636644684618,
+      "rms_w_min": 0.01107636644684618,
+      "kinetic_start": 1077998.677264036,
+      "kinetic_end": 1495.2369021287668,
+      "tag_plane_gross_centered_advective_kg": 30547.825941428637,
+      "conservation": 3.1101719689722077e-16,
+      "local": 2.220446049250313e-16,
+      "virtual_up_accel_m_s2": -0.043827746127132666
+    },
+    {
+      "name": "neutral",
+      "lapse_K_m": 0.009770916334661355,
+      "theta_gradient_K": 0.0,
+      "rms_w_start": 0.3,
+      "rms_w_end": 0.012905300952771785,
+      "rms_w_min": 0.012905300952771785,
+      "kinetic_start": 1090984.3245968958,
+      "kinetic_end": 2021.8561078725952,
+      "tag_plane_gross_centered_advective_kg": 31504.204459495762,
+      "conservation": 1.5365762793404586e-16,
+      "local": 2.220446049250313e-16,
+      "virtual_up_accel_m_s2": 0.0
+    },
+    {
+      "name": "unstable",
+      "lapse_K_m": 0.013,
+      "theta_gradient_K": -8.072511418764464,
+      "rms_w_start": 0.3,
+      "rms_w_end": 0.0148488927608795,
+      "rms_w_min": 0.0148488927608795,
+      "kinetic_start": 1104239.2046111904,
+      "kinetic_end": 2690.323719273393,
+      "tag_plane_gross_centered_advective_kg": 32501.74721025921,
+      "conservation": 1.4532472984196552e-16,
+      "local": 2.220446049250313e-16,
+      "virtual_up_accel_m_s2": 0.04465575149301278
+    }
+  ]
+}
