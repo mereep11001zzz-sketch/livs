@@ -1,0 +1,2298 @@
+{
+  "source_sha256": {
+    "w129-daily/route-normal.json.gz": "0d66c45b8051ba1d556167cdcd129e764d86f8105e1b226408d24258659db12e",
+    "w127-staff/exact-only/staff-duty-plan.json": "ed2c3770928f1fff780876e13705c5f40a23b996bae6234db27d8112f88beeb7",
+    "w128-facility/audit.json": "7127003aee42f39e645389c457e3fd78d870054f55708506b6e6c5643f9761b3"
+  },
+  "source_case": "W129 route-normal, every worker/episode unchanged. Conditional vacancies only, no actual persons. No assignment or operational forecast.",
+  "assumed_policy": "30min lattice, paid duty <=480min, max continuous paid duty 240min, minimum 30min unpaid break for split shifts, each vacancy stays one facility and skill, no overtime or transfers. Candidate headcount optimized on this restricted library; lower bound unconstrained.",
+  "totals": {
+    "vacancies": 64,
+    "paid_min": 19920,
+    "gap_min": 19710.0,
+    "lower_heads": 49,
+    "optimal_runs": 16,
+    "runs": 16
+  },
+  "strict": {
+    "workforce": 376,
+    "new_confirmed_candidates": 0,
+    "additional_verified_skill_coverage": 0,
+    "additional_claimed_home_returns": 0,
+    "confirmed_recruitment": false,
+    "normal_home_returns": 7201,
+    "waiting_facility": 188,
+    "no_path": 25,
+    "demand": 7414
+  },
+  "scope": [
+    {
+      "hub": "N18-U04",
+      "facility": "WORK@G_+300_+400",
+      "staff_gate_minutes": 0.0,
+      "nominal_minutes": 780.0
+    },
+    {
+      "hub": "N18-U04",
+      "facility": "WORK@G_+400_-300",
+      "staff_gate_minutes": 762.6666666666666,
+      "nominal_minutes": 780.0
+    },
+    {
+      "hub": "N18-U04",
+      "facility": "WORK@G_-400_-300",
+      "staff_gate_minutes": 0.0,
+      "nominal_minutes": 780.0
+    },
+    {
+      "hub": "N18-U04",
+      "facility": "SCHOOL@G_+400_-500",
+      "staff_gate_minutes": 593.5,
+      "nominal_minutes": 600.0
+    },
+    {
+      "hub": "N18-U04",
+      "facility": "SCHOOL@G_+500_+400",
+      "staff_gate_minutes": 0.0,
+      "nominal_minutes": 600.0
+    },
+    {
+      "hub": "N18-U04",
+      "facility": "SCHOOL@G_-400_-500",
+      "staff_gate_minutes": 0.0,
+      "nominal_minutes": 600.0
+    },
+    {
+      "hub": "N18-U04",
+      "facility": "SHOP@G_-400_-200",
+      "staff_gate_minutes": 0.0,
+      "nominal_minutes": 720.0
+    },
+    {
+      "hub": "N18-U04",
+      "facility": "SHOP@G_+200_+400",
+      "staff_gate_minutes": 695.9166666666666,
+      "nominal_minutes": 720.0
+    },
+    {
+      "hub": "N18-U04",
+      "facility": "CLINIC@G_+100_+400",
+      "staff_gate_minutes": 540.0,
+      "nominal_minutes": 540.0
+    },
+    {
+      "hub": "N18-U04",
+      "facility": "CLINIC@G_+500_-400",
+      "staff_gate_minutes": 0.0,
+      "nominal_minutes": 540.0
+    },
+    {
+      "hub": "N18-U04",
+      "facility": "CLINIC@G_-400_-100",
+      "staff_gate_minutes": 0.0,
+      "nominal_minutes": 540.0
+    },
+    {
+      "hub": "N18-U04",
+      "facility": "WORK",
+      "staff_gate_minutes": 768.0,
+      "nominal_minutes": 780.0
+    },
+    {
+      "hub": "N18-U04",
+      "facility": "SCHOOL",
+      "staff_gate_minutes": 589.5833333333334,
+      "nominal_minutes": 600.0
+    },
+    {
+      "hub": "N18-U04",
+      "facility": "SHOP",
+      "staff_gate_minutes": 688.25,
+      "nominal_minutes": 720.0
+    },
+    {
+      "hub": "N18-U04",
+      "facility": "CLINIC",
+      "staff_gate_minutes": 540.0,
+      "nominal_minutes": 540.0
+    },
+    {
+      "hub": "N21-U05",
+      "facility": "WORK@G_-400_+000",
+      "staff_gate_minutes": 780.0,
+      "nominal_minutes": 780.0
+    },
+    {
+      "hub": "N21-U05",
+      "facility": "WORK@G_+400_-300",
+      "staff_gate_minutes": 720.0,
+      "nominal_minutes": 780.0
+    },
+    {
+      "hub": "N21-U05",
+      "facility": "SCHOOL@G_+400_+000",
+      "staff_gate_minutes": 30.0,
+      "nominal_minutes": 600.0
+    },
+    {
+      "hub": "N21-U05",
+      "facility": "SHOP@G_+400_-100",
+      "staff_gate_minutes": 720.0,
+      "nominal_minutes": 720.0
+    },
+    {
+      "hub": "N21-U05",
+      "facility": "SHOP@G_-400_+100",
+      "staff_gate_minutes": 720.0,
+      "nominal_minutes": 720.0
+    },
+    {
+      "hub": "N21-U05",
+      "facility": "CLINIC@G_+400_+100",
+      "staff_gate_minutes": 540.0,
+      "nominal_minutes": 540.0
+    },
+    {
+      "hub": "N21-U05",
+      "facility": "SCHOOL",
+      "staff_gate_minutes": 599.0833333333334,
+      "nominal_minutes": 600.0
+    },
+    {
+      "hub": "N21-U05",
+      "facility": "CLINIC",
+      "staff_gate_minutes": 540.0,
+      "nominal_minutes": 540.0
+    }
+  ],
+  "rows": [
+    {
+      "hub": "N18-U04",
+      "facility": "WORK@G_+300_+400",
+      "skill": "gate_staff",
+      "required_simultaneous": 1,
+      "wait_facility": 64,
+      "target_gap_person_min": 780.0,
+      "grid_gap_person_min": 780,
+      "absolute_lower_bound_heads": 2,
+      "headcount_30min_grid": 3,
+      "paid_person_minutes": 810,
+      "solver_status": 0,
+      "mip_gap": 9.97307270329368e-05,
+      "gap_by_half_hour": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "missing_by_count": {
+        "1": [
+          [
+            4320,
+            13680
+          ]
+        ]
+      },
+      "vacancy_slots": [
+        {
+          "vacancy_slot_id": "V0007",
+          "paid_windows_min": [
+            [
+              360,
+              600
+            ]
+          ],
+          "paid_minutes": 240,
+          "multiplicity": 1
+        },
+        {
+          "vacancy_slot_id": "V0618",
+          "paid_windows_min": [
+            [
+              600,
+              810
+            ],
+            [
+              840,
+              900
+            ]
+          ],
+          "paid_minutes": 270,
+          "multiplicity": 1
+        },
+        {
+          "vacancy_slot_id": "V1089",
+          "paid_windows_min": [
+            [
+              810,
+              870
+            ],
+            [
+              900,
+              1140
+            ]
+          ],
+          "paid_minutes": 300,
+          "multiplicity": 1
+        }
+      ]
+    },
+    {
+      "hub": "N18-U04",
+      "facility": "WORK@G_+300_+400",
+      "skill": "work_support",
+      "required_simultaneous": 4,
+      "wait_facility": 64,
+      "target_gap_person_min": 3120.0,
+      "grid_gap_person_min": 3120,
+      "absolute_lower_bound_heads": 7,
+      "headcount_30min_grid": 9,
+      "paid_person_minutes": 3120,
+      "solver_status": 0,
+      "mip_gap": 0.0,
+      "gap_by_half_hour": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "missing_by_count": {
+        "4": [
+          [
+            4320,
+            13680
+          ]
+        ]
+      },
+      "vacancy_slots": [
+        {
+          "vacancy_slot_id": "V0034",
+          "paid_windows_min": [
+            [
+              360,
+              540
+            ],
+            [
+              570,
+              630
+            ]
+          ],
+          "paid_minutes": 240,
+          "multiplicity": 1
+        },
+        {
+          "vacancy_slot_id": "V0040",
+          "paid_windows_min": [
+            [
+              360,
+              510
+            ],
+            [
+              540,
+              660
+            ]
+          ],
+          "paid_minutes": 270,
+          "multiplicity": 1
+        },
+        {
+          "vacancy_slot_id": "V0061",
+          "paid_windows_min": [
+            [
+              360,
+              600
+            ],
+            [
+              630,
+              750
+            ]
+          ],
+          "paid_minutes": 360,
+          "multiplicity": 1
+        },
+        {
+          "vacancy_slot_id": "V0069",
+          "paid_windows_min": [
+            [
+              360,
+              570
+            ],
+            [
+              600,
+              840
+            ]
+          ],
+          "paid_minutes": 450,
+          "multiplicity": 1
+        },
+        {
+          "vacancy_slot_id": "V0429",
+          "paid_windows_min": [
+            [
+              510,
+              720
+            ],
+            [
+              750,
+              990
+            ]
+          ],
+          "paid_minutes": 450,
+          "multiplicity": 1
+        },
+        {
+          "vacancy_slot_id": "V0789",
+          "paid_windows_min": [
+            [
+              660,
+              870
+            ],
+            [
+              900,
+              1140
+            ]
+          ],
+          "paid_minutes": 450,
+          "multiplicity": 1
+        },
+        {
+          "vacancy_slot_id": "V0923",
+          "paid_windows_min": [
+            [
+              720,
+              900
+            ],
+            [
+              930,
+              1140
+            ]
+          ],
+          "paid_minutes": 390,
+          "multiplicity": 1
+        },
+        {
+          "vacancy_slot_id": "V1135",
+          "paid_windows_min": [
+            [
+              840,
+              960
+            ],
+            [
+              990,
+              1140
+            ]
+          ],
+          "paid_minutes": 270,
+          "multiplicity": 1
+        },
+        {
+          "vacancy_slot_id": "V1170",
+          "paid_windows_min": [
+            [
+              870,
+              930
+            ],
+            [
+              960,
+              1140
+            ]
+          ],
+          "paid_minutes": 240,
+          "multiplicity": 1
+        }
+      ]
+    },
+    {
+      "hub": "N18-U04",
+      "facility": "WORK@G_+300_+400",
+      "skill": "admin_supervisor",
+      "required_simultaneous": 2,
+      "wait_facility": 64,
+      "target_gap_person_min": 1560.0,
+      "grid_gap_person_min": 1560,
+      "absolute_lower_bound_heads": 4,
+      "headcount_30min_grid": 5,
+      "paid_person_minutes": 1560,
+      "solver_status": 0,
+      "mip_gap": 0.0,
+      "gap_by_half_hour": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "missing_by_count": {
+        "2": [
+          [
+            4320,
+            13680
+          ]
+        ]
+      },
+      "vacancy_slots": [
+        {
+          "vacancy_slot_id": "V0013",
+          "paid_windows_min": [
+            [
+              360,
+              450
+            ],
+            [
+              480,
+              510
+            ]
+          ],
+          "paid_minutes": 120,
+          "multiplicity": 1
+        },
+        {
+          "vacancy_slot_id": "V0046",
+          "paid_windows_min": [
+            [
+              360,
+              480
+            ],
+            [
+              510,
+              690
+            ]
+          ],
+          "paid_minutes": 300,
+          "multiplicity": 1
+        },
+        {
+          "vacancy_slot_id": "V0285",
+          "paid_windows_min": [
+            [
+              450,
+              660
+            ],
+            [
+              690,
+              930
+            ]
+          ],
+          "paid_minutes": 450,
+          "multiplicity": 1
+        },
+        {
+          "vacancy_slot_id": "V0790",
+          "paid_windows_min": [
+            [
+              660,
+              900
+            ],
+            [
+              930,
+              1140
+            ]
+          ],
+          "paid_minutes": 450,
+          "multiplicity": 1
+        },
+        {
+          "vacancy_slot_id": "V1183",
+          "paid_windows_min": [
+            [
+              900,
+              1140
+            ]
+          ],
+          "paid_minutes": 240,
+          "multiplicity": 1
+        }
+      ]
+    },
+    {
+      "hub": "N18-U04",
+      "facility": "WORK@G_+300_+400",
+      "skill": "vertical_facility_support",
+      "required_simultaneous": 1,
+      "wait_facility": 64,
+      "target_gap_person_min": 780.0,
+      "grid_gap_person_min": 780,
+      "absolute_lower_bound_heads": 2,
+      "headcount_30min_grid": 3,
+      "paid_person_minutes": 810,
+      "solver_status": 0,
+      "mip_gap": 9.97307270329368e-05,
+      "gap_by_half_hour": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "missing_by_count": {
+        "1": [
+          [
+            4320,
+            13680
+          ]
+        ]
+      },
+      "vacancy_slots": [
+        {
+          "vacancy_slot_id": "V0007",
+          "paid_windows_min": [
+            [
+              360,
+              600
+            ]
+          ],
+          "paid_minutes": 240,
+          "multiplicity": 1
+        },
+        {
+          "vacancy_slot_id": "V0618",
+          "paid_windows_min": [
+            [
+              600,
+              810
+            ],
+            [
+              840,
+              900
+            ]
+          ],
+          "paid_minutes": 270,
+          "multiplicity": 1
+        },
+        {
+          "vacancy_slot_id": "V1089",
+          "paid_windows_min": [
+            [
+              810,
+              870
+            ],
+            [
+              900,
+              1140
+            ]
+          ],
+          "paid_minutes": 300,
+          "multiplicity": 1
+        }
+      ]
+    },
+    {
+      "hub": "N18-U04",
+      "facility": "WORK@G_-400_-300",
+      "skill": "gate_staff",
+      "required_simultaneous": 1,
+      "wait_facility": 14,
+      "target_gap_person_min": 780.0,
+      "grid_gap_person_min": 780,
+      "absolute_lower_bound_heads": 2,
+      "headcount_30min_grid": 3,
+      "paid_person_minutes": 810,
+      "solver_status": 0,
+      "mip_gap": 9.97307270329368e-05,
+      "gap_by_half_hour": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "missing_by_count": {
+        "1": [
+          [
+            4320,
+            13680
+          ]
+        ]
+      },
+      "vacancy_slots": [
+        {
+          "vacancy_slot_id": "V0007",
+          "paid_windows_min": [
+            [
+              360,
+              600
+            ]
+          ],
+          "paid_minutes": 240,
+          "multiplicity": 1
+        },
+        {
+          "vacancy_slot_id": "V0618",
+          "paid_windows_min": [
+            [
+              600,
+              810
+            ],
+            [
+              840,
+              900
+            ]
+          ],
+          "paid_minutes": 270,
+          "multiplicity": 1
+        },
+        {
+          "vacancy_slot_id": "V1089",
+          "paid_windows_min": [
+            [
+              810,
+              870
+            ],
+            [
+              900,
+              1140
+            ]
+          ],
+          "paid_minutes": 300,
+          "multiplicity": 1
+        }
+      ]
+    },
+    {
+      "hub": "N18-U04",
+      "facility": "WORK@G_-400_-300",
+      "skill": "work_support",
+      "required_simultaneous": 4,
+      "wait_facility": 14,
+      "target_gap_person_min": 3120.0,
+      "grid_gap_person_min": 3120,
+      "absolute_lower_bound_heads": 7,
+      "headcount_30min_grid": 9,
+      "paid_person_minutes": 3120,
+      "solver_status": 0,
+      "mip_gap": 0.0,
+      "gap_by_half_hour": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "missing_by_count": {
+        "4": [
+          [
+            4320,
+            13680
+          ]
+        ]
+      },
+      "vacancy_slots": [
+        {
+          "vacancy_slot_id": "V0034",
+          "paid_windows_min": [
+            [
+              360,
+              540
+            ],
+            [
+              570,
+              630
+            ]
+          ],
+          "paid_minutes": 240,
+          "multiplicity": 1
+        },
+        {
+          "vacancy_slot_id": "V0040",
+          "paid_windows_min": [
+            [
+              360,
+              510
+            ],
+            [
+              540,
+              660
+            ]
+          ],
+          "paid_minutes": 270,
+          "multiplicity": 1
+        },
+        {
+          "vacancy_slot_id": "V0061",
+          "paid_windows_min": [
+            [
+              360,
+              600
+            ],
+            [
+              630,
+              750
+            ]
+          ],
+          "paid_minutes": 360,
+          "multiplicity": 1
+        },
+        {
+          "vacancy_slot_id": "V0069",
+          "paid_windows_min": [
+            [
+              360,
+              570
+            ],
+            [
+              600,
+              840
+            ]
+          ],
+          "paid_minutes": 450,
+          "multiplicity": 1
+        },
+        {
+          "vacancy_slot_id": "V0429",
+          "paid_windows_min": [
+            [
+              510,
+              720
+            ],
+            [
+              750,
+              990
+            ]
+          ],
+          "paid_minutes": 450,
+          "multiplicity": 1
+        },
+        {
+          "vacancy_slot_id": "V0789",
+          "paid_windows_min": [
+            [
+              660,
+              870
+            ],
+            [
+              900,
+              1140
+            ]
+          ],
+          "paid_minutes": 450,
+          "multiplicity": 1
+        },
+        {
+          "vacancy_slot_id": "V0923",
+          "paid_windows_min": [
+            [
+              720,
+              900
+            ],
+            [
+              930,
+              1140
+            ]
+          ],
+          "paid_minutes": 390,
+          "multiplicity": 1
+        },
+        {
+          "vacancy_slot_id": "V1135",
+          "paid_windows_min": [
+            [
+              840,
+              960
+            ],
+            [
+              990,
+              1140
+            ]
+          ],
+          "paid_minutes": 270,
+          "multiplicity": 1
+        },
+        {
+          "vacancy_slot_id": "V1170",
+          "paid_windows_min": [
+            [
+              870,
+              930
+            ],
+            [
+              960,
+              1140
+            ]
+          ],
+          "paid_minutes": 240,
+          "multiplicity": 1
+        }
+      ]
+    },
+    {
+      "hub": "N18-U04",
+      "facility": "WORK@G_-400_-300",
+      "skill": "admin_supervisor",
+      "required_simultaneous": 2,
+      "wait_facility": 14,
+      "target_gap_person_min": 1560.0,
+      "grid_gap_person_min": 1560,
+      "absolute_lower_bound_heads": 4,
+      "headcount_30min_grid": 5,
+      "paid_person_minutes": 1560,
+      "solver_status": 0,
+      "mip_gap": 0.0,
+      "gap_by_half_hour": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "missing_by_count": {
+        "2": [
+          [
+            4320,
+            13680
+          ]
+        ]
+      },
+      "vacancy_slots": [
+        {
+          "vacancy_slot_id": "V0013",
+          "paid_windows_min": [
+            [
+              360,
+              450
+            ],
+            [
+              480,
+              510
+            ]
+          ],
+          "paid_minutes": 120,
+          "multiplicity": 1
+        },
+        {
+          "vacancy_slot_id": "V0046",
+          "paid_windows_min": [
+            [
+              360,
+              480
+            ],
+            [
+              510,
+              690
+            ]
+          ],
+          "paid_minutes": 300,
+          "multiplicity": 1
+        },
+        {
+          "vacancy_slot_id": "V0285",
+          "paid_windows_min": [
+            [
+              450,
+              660
+            ],
+            [
+              690,
+              930
+            ]
+          ],
+          "paid_minutes": 450,
+          "multiplicity": 1
+        },
+        {
+          "vacancy_slot_id": "V0790",
+          "paid_windows_min": [
+            [
+              660,
+              900
+            ],
+            [
+              930,
+              1140
+            ]
+          ],
+          "paid_minutes": 450,
+          "multiplicity": 1
+        },
+        {
+          "vacancy_slot_id": "V1183",
+          "paid_windows_min": [
+            [
+              900,
+              1140
+            ]
+          ],
+          "paid_minutes": 240,
+          "multiplicity": 1
+        }
+      ]
+    },
+    {
+      "hub": "N18-U04",
+      "facility": "SCHOOL@G_+500_+400",
+      "skill": "teachers",
+      "required_simultaneous": 2,
+      "wait_facility": 33,
+      "target_gap_person_min": 1200.0,
+      "grid_gap_person_min": 1200,
+      "absolute_lower_bound_heads": 3,
+      "headcount_30min_grid": 4,
+      "paid_person_minutes": 1200,
+      "solver_status": 0,
+      "mip_gap": 0.0,
+      "gap_by_half_hour": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "missing_by_count": {
+        "2": [
+          [
+            4320,
+            11520
+          ]
+        ]
+      },
+      "vacancy_slots": [
+        {
+          "vacancy_slot_id": "V0022",
+          "paid_windows_min": [
+            [
+              360,
+              510
+            ],
+            [
+              540,
+              570
+            ]
+          ],
+          "paid_minutes": 180,
+          "multiplicity": 1
+        },
+        {
+          "vacancy_slot_id": "V0063",
+          "paid_windows_min": [
+            [
+              360,
+              540
+            ],
+            [
+              570,
+              780
+            ]
+          ],
+          "paid_minutes": 390,
+          "multiplicity": 1
+        },
+        {
+          "vacancy_slot_id": "V0426",
+          "paid_windows_min": [
+            [
+              510,
+              720
+            ],
+            [
+              750,
+              960
+            ]
+          ],
+          "paid_minutes": 420,
+          "multiplicity": 1
+        },
+        {
+          "vacancy_slot_id": "V0767",
+          "paid_windows_min": [
+            [
+              720,
+              750
+            ],
+            [
+              780,
+              960
+            ]
+          ],
+          "paid_minutes": 210,
+          "multiplicity": 1
+        }
+      ]
+    },
+    {
+      "hub": "N18-U04",
+      "facility": "SCHOOL@G_+500_+400",
+      "skill": "gate_staff",
+      "required_simultaneous": 1,
+      "wait_facility": 33,
+      "target_gap_person_min": 600.0,
+      "grid_gap_person_min": 600,
+      "absolute_lower_bound_heads": 2,
+      "headcount_30min_grid": 2,
+      "paid_person_minutes": 660,
+      "solver_status": 0,
+      "mip_gap": 4.9835542708915066e-05,
+      "gap_by_half_hour": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "missing_by_count": {
+        "1": [
+          [
+            4320,
+            11520
+          ]
+        ]
+      },
+      "vacancy_slots": [
+        {
+          "vacancy_slot_id": "V0056",
+          "paid_windows_min": [
+            [
+              360,
+              600
+            ],
+            [
+              630,
+              720
+            ]
+          ],
+          "paid_minutes": 330,
+          "multiplicity": 1
+        },
+        {
+          "vacancy_slot_id": "V0607",
+          "paid_windows_min": [
+            [
+              600,
+              690
+            ],
+            [
+              720,
+              960
+            ]
+          ],
+          "paid_minutes": 330,
+          "multiplicity": 1
+        }
+      ]
+    },
+    {
+      "hub": "N18-U04",
+      "facility": "SCHOOL@G_+500_+400",
+      "skill": "administration_cleaning",
+      "required_simultaneous": 3,
+      "wait_facility": 33,
+      "target_gap_person_min": 1800.0,
+      "grid_gap_person_min": 1800,
+      "absolute_lower_bound_heads": 4,
+      "headcount_30min_grid": 6,
+      "paid_person_minutes": 1800,
+      "solver_status": 0,
+      "mip_gap": 0.0,
+      "gap_by_half_hour": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "missing_by_count": {
+        "3": [
+          [
+            4320,
+            11520
+          ]
+        ]
+      },
+      "vacancy_slots": [
+        {
+          "vacancy_slot_id": "V0027",
+          "paid_windows_min": [
+            [
+              360,
+              510
+            ],
+            [
+              540,
+              600
+            ]
+          ],
+          "paid_minutes": 210,
+          "multiplicity": 1
+        },
+        {
+          "vacancy_slot_id": "V0048",
+          "paid_windows_min": [
+            [
+              360,
+              540
+            ],
+            [
+              570,
+              690
+            ]
+          ],
+          "paid_minutes": 300,
+          "multiplicity": 1
+        },
+        {
+          "vacancy_slot_id": "V0067",
+          "paid_windows_min": [
+            [
+              360,
+              570
+            ],
+            [
+              600,
+              810
+            ]
+          ],
+          "paid_minutes": 420,
+          "multiplicity": 1
+        },
+        {
+          "vacancy_slot_id": "V0426",
+          "paid_windows_min": [
+            [
+              510,
+              720
+            ],
+            [
+              750,
+              960
+            ]
+          ],
+          "paid_minutes": 420,
+          "multiplicity": 1
+        },
+        {
+          "vacancy_slot_id": "V0739",
+          "paid_windows_min": [
+            [
+              690,
+              780
+            ],
+            [
+              810,
+              960
+            ]
+          ],
+          "paid_minutes": 240,
+          "multiplicity": 1
+        },
+        {
+          "vacancy_slot_id": "V0767",
+          "paid_windows_min": [
+            [
+              720,
+              750
+            ],
+            [
+              780,
+              960
+            ]
+          ],
+          "paid_minutes": 210,
+          "multiplicity": 1
+        }
+      ]
+    },
+    {
+      "hub": "N18-U04",
+      "facility": "SCHOOL@G_-400_-500",
+      "skill": "teachers",
+      "required_simultaneous": 2,
+      "wait_facility": 33,
+      "target_gap_person_min": 1200.0,
+      "grid_gap_person_min": 1200,
+      "absolute_lower_bound_heads": 3,
+      "headcount_30min_grid": 4,
+      "paid_person_minutes": 1200,
+      "solver_status": 0,
+      "mip_gap": 0.0,
+      "gap_by_half_hour": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "missing_by_count": {
+        "2": [
+          [
+            4320,
+            11520
+          ]
+        ]
+      },
+      "vacancy_slots": [
+        {
+          "vacancy_slot_id": "V0022",
+          "paid_windows_min": [
+            [
+              360,
+              510
+            ],
+            [
+              540,
+              570
+            ]
+          ],
+          "paid_minutes": 180,
+          "multiplicity": 1
+        },
+        {
+          "vacancy_slot_id": "V0063",
+          "paid_windows_min": [
+            [
+              360,
+              540
+            ],
+            [
+              570,
+              780
+            ]
+          ],
+          "paid_minutes": 390,
+          "multiplicity": 1
+        },
+        {
+          "vacancy_slot_id": "V0426",
+          "paid_windows_min": [
+            [
+              510,
+              720
+            ],
+            [
+              750,
+              960
+            ]
+          ],
+          "paid_minutes": 420,
+          "multiplicity": 1
+        },
+        {
+          "vacancy_slot_id": "V0767",
+          "paid_windows_min": [
+            [
+              720,
+              750
+            ],
+            [
+              780,
+              960
+            ]
+          ],
+          "paid_minutes": 210,
+          "multiplicity": 1
+        }
+      ]
+    },
+    {
+      "hub": "N18-U04",
+      "facility": "SCHOOL@G_-400_-500",
+      "skill": "gate_staff",
+      "required_simultaneous": 1,
+      "wait_facility": 33,
+      "target_gap_person_min": 600.0,
+      "grid_gap_person_min": 600,
+      "absolute_lower_bound_heads": 2,
+      "headcount_30min_grid": 2,
+      "paid_person_minutes": 660,
+      "solver_status": 0,
+      "mip_gap": 4.9835542708915066e-05,
+      "gap_by_half_hour": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "missing_by_count": {
+        "1": [
+          [
+            4320,
+            11520
+          ]
+        ]
+      },
+      "vacancy_slots": [
+        {
+          "vacancy_slot_id": "V0056",
+          "paid_windows_min": [
+            [
+              360,
+              600
+            ],
+            [
+              630,
+              720
+            ]
+          ],
+          "paid_minutes": 330,
+          "multiplicity": 1
+        },
+        {
+          "vacancy_slot_id": "V0607",
+          "paid_windows_min": [
+            [
+              600,
+              690
+            ],
+            [
+              720,
+              960
+            ]
+          ],
+          "paid_minutes": 330,
+          "multiplicity": 1
+        }
+      ]
+    },
+    {
+      "hub": "N18-U04",
+      "facility": "SCHOOL@G_-400_-500",
+      "skill": "administration_cleaning",
+      "required_simultaneous": 3,
+      "wait_facility": 33,
+      "target_gap_person_min": 1800.0,
+      "grid_gap_person_min": 1800,
+      "absolute_lower_bound_heads": 4,
+      "headcount_30min_grid": 6,
+      "paid_person_minutes": 1800,
+      "solver_status": 0,
+      "mip_gap": 0.0,
+      "gap_by_half_hour": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "missing_by_count": {
+        "3": [
+          [
+            4320,
+            11520
+          ]
+        ]
+      },
+      "vacancy_slots": [
+        {
+          "vacancy_slot_id": "V0027",
+          "paid_windows_min": [
+            [
+              360,
+              510
+            ],
+            [
+              540,
+              600
+            ]
+          ],
+          "paid_minutes": 210,
+          "multiplicity": 1
+        },
+        {
+          "vacancy_slot_id": "V0048",
+          "paid_windows_min": [
+            [
+              360,
+              540
+            ],
+            [
+              570,
+              690
+            ]
+          ],
+          "paid_minutes": 300,
+          "multiplicity": 1
+        },
+        {
+          "vacancy_slot_id": "V0067",
+          "paid_windows_min": [
+            [
+              360,
+              570
+            ],
+            [
+              600,
+              810
+            ]
+          ],
+          "paid_minutes": 420,
+          "multiplicity": 1
+        },
+        {
+          "vacancy_slot_id": "V0426",
+          "paid_windows_min": [
+            [
+              510,
+              720
+            ],
+            [
+              750,
+              960
+            ]
+          ],
+          "paid_minutes": 420,
+          "multiplicity": 1
+        },
+        {
+          "vacancy_slot_id": "V0739",
+          "paid_windows_min": [
+            [
+              690,
+              780
+            ],
+            [
+              810,
+              960
+            ]
+          ],
+          "paid_minutes": 240,
+          "multiplicity": 1
+        },
+        {
+          "vacancy_slot_id": "V0767",
+          "paid_windows_min": [
+            [
+              720,
+              750
+            ],
+            [
+              780,
+              960
+            ]
+          ],
+          "paid_minutes": 210,
+          "multiplicity": 1
+        }
+      ]
+    },
+    {
+      "hub": "N21-U05",
+      "facility": "SCHOOL@G_+400_+000",
+      "skill": "teachers",
+      "required_simultaneous": 5,
+      "wait_facility": 44,
+      "target_gap_person_min": 540.0,
+      "grid_gap_person_min": 540,
+      "absolute_lower_bound_heads": 2,
+      "headcount_30min_grid": 2,
+      "paid_person_minutes": 540,
+      "solver_status": 0,
+      "mip_gap": 0.0,
+      "gap_by_half_hour": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "missing_by_count": {
+        "1": [
+          [
+            4320,
+            6120
+          ],
+          [
+            6480,
+            9720
+          ],
+          [
+            10080,
+            11520
+          ]
+        ]
+      },
+      "vacancy_slots": [
+        {
+          "vacancy_slot_id": "V0047",
+          "paid_windows_min": [
+            [
+              360,
+              510
+            ],
+            [
+              540,
+              690
+            ]
+          ],
+          "paid_minutes": 300,
+          "multiplicity": 1
+        },
+        {
+          "vacancy_slot_id": "V0740",
+          "paid_windows_min": [
+            [
+              690,
+              810
+            ],
+            [
+              840,
+              960
+            ]
+          ],
+          "paid_minutes": 240,
+          "multiplicity": 1
+        }
+      ]
+    },
+    {
+      "hub": "N21-U05",
+      "facility": "SCHOOL@G_+400_+000",
+      "skill": "gate_staff",
+      "required_simultaneous": 2,
+      "wait_facility": 44,
+      "target_gap_person_min": 0.0,
+      "grid_gap_person_min": 0,
+      "absolute_lower_bound_heads": 0,
+      "headcount_30min_grid": 0,
+      "paid_person_minutes": 0,
+      "solver_status": 0,
+      "mip_gap": 0.0,
+      "gap_by_half_hour": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "missing_by_count": {},
+      "vacancy_slots": []
+    },
+    {
+      "hub": "N21-U05",
+      "facility": "SCHOOL@G_+400_+000",
+      "skill": "administration_cleaning",
+      "required_simultaneous": 3,
+      "wait_facility": 44,
+      "target_gap_person_min": 270.0,
+      "grid_gap_person_min": 270,
+      "absolute_lower_bound_heads": 1,
+      "headcount_30min_grid": 1,
+      "paid_person_minutes": 270,
+      "solver_status": 0,
+      "mip_gap": 0.0,
+      "gap_by_half_hour": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "missing_by_count": {
+        "1": [
+          [
+            7920,
+            10080
+          ],
+          [
+            10440,
+            11520
+          ]
+        ]
+      },
+      "vacancy_slots": [
+        {
+          "vacancy_slot_id": "V0041",
+          "paid_windows_min": [
+            [
+              660,
+              840
+            ],
+            [
+              870,
+              960
+            ]
+          ],
+          "paid_minutes": 270,
+          "multiplicity": 1
+        }
+      ]
+    }
+  ]
+}

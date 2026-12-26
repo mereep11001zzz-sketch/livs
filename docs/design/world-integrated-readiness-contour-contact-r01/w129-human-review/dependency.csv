@@ -1,0 +1,15 @@
+ID,前提,範囲,判定,次の実物合格条件,証拠正本
+A0,なし,作風・原画,採用済み（2Dのみ）,原画保持補完不確実性の明示,docs/design/01-human-liv-style-guide.md
+A1,A0,18SA/18V・115HL-G・CT01–10及び世界全章,設計正本あり・統合未了,世界ID/時刻/物性/所有/知覚/因果/保存/通信/各試験を紐付け,docs/design/README.md
+G1,A1,局所・個体入力・参照照合,非人体限定合格の回収,再利用・不足技術の人工校正と独立対照,docs/design/livs-skill-architecture-r01/human-liv-skill-inventory-r01.md
+G2a-P0,G1,骨格/体節/組成/体表生成,5合格・1外観不合格・6未検証,同断面・閉体積で骨盤外周接線を修正し独立目視と技術合格,016a599d8882dd12ab385d0799194a40fc4fdd41
+G2a-P1-3,G2a-P0,個体差・局所編集・復帰・未見入力,停止,同じ生成器で別個体・左右・ロック・負例・再生成合格,docs/design/livs-skill-architecture-r01/executable-integration-design-r01.md
+G2b,G2a-P1-3,身体力学・関節・筋群,未実行停止,同じBodyStateから支持/力/接触/可動域・物理対照,docs/design/human-liv-motion-control-r01/README.md
+G3,G2b,歩行/姿勢/接触/物操作/生理/適応,未実行停止,平地坂段差椅子/把持/失敗/疲労/休息/保存で因果一致,docs/design/human-liv-integration-r01/README.md
+G4,G2a＋G3,採用外見・個体編集・年齢・顔・髪・服,初期視覚不合格・未実行停止,実4面＋上下＋原画角＋断面＋動作と同一性・視覚独立合格,docs/design/human-liv-integration-r01/completion-matrix.csv
+E0,A1,独自C++17・CPU・簡易世界,今回Linux合格（人工2個体・点接触のみ）,Win64実行・入力・描画の再取得別環境確認,engine/src/world.cpp
+E1,E0,GLB転送,非人体12/12形式合格・6受理6拒否,必要なPBR/テクスチャ/モーフ/動作・透明/肌/布髪実体と実ゲーム搬入,docs/design/human-liv-transfer-contract-r01/README.md
+E2,A1＋G2b＋G3＋E1,同一身体の制御/世界状態,接続未実装,動的接触/行為/個性・記憶/保存/入力UI同じrevision,docs/design/livs-skill-architecture-r01/executable-integration-design-r01.md
+G5,A1＋G3＋G4＋E2,115実ゲーム・24×14m→街区,0/115,全115単体対照＋同一ビルドの統合/家庭店仕事制度/権限/多視点,docs/design/human-liv-game-acceptance-r01/acceptance.csv
+WIN,G5,Windows Win64実機試遊,今ターン未実施,操作・映像・再起動・セーブ・独立再取得・本人確認,docs/implementation/livs-native-engine.md
+PERF,G5＋WIN,1080p 120FPS・60設定・人口LOD/サーバー,未測定,CPU/GPU/RAM/VRAM・p95・人数2/8/32/128及びスケール別同一状態再現,docs/design/first-experience-r01/README.md
