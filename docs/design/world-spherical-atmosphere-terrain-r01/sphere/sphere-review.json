@@ -1,0 +1,317 @@
+{
+  "scope": "isothermal horizontal column only; not climate or multilayer coupling",
+  "radius_m": 1250000.0,
+  "gravity": 9.80665,
+  "temperature_K": 285,
+  "omega": 7.27220521664304e-05,
+  "pass": 18,
+  "checks": 20,
+  "results": {
+    "flat_rest": {
+      "min_ps_Pa": 101100.0,
+      "max_ps_Pa": 101100.0,
+      "max_speed_m_s": 0.0,
+      "min_q": 0.01,
+      "max_q": 0.01,
+      "tangent_residual": 0.0,
+      "conservation_rel": 0.0,
+      "ps_change_Pa": 0.0,
+      "steps": 680
+    },
+    "mountain_rest": {
+      "min_ps_Pa": 37048.84608905468,
+      "max_ps_Pa": 101100.0,
+      "max_speed_m_s": 3.1166606535597675e-13,
+      "min_q": 0.009999999999999998,
+      "max_q": 0.01,
+      "tangent_residual": 2.0679515313825692e-25,
+      "conservation_rel": 0.0,
+      "ps_change_Pa": 0.0,
+      "steps": 680
+    },
+    "pressure_response": {
+      "min_ps_Pa": 99913.51245273692,
+      "max_ps_Pa": 102251.85730874026,
+      "max_speed_m_s": 2.6371121710648637,
+      "min_q": 0.0050229956788955385,
+      "max_q": 0.014977004321104478,
+      "tangent_residual": 5.4569682106375694e-12,
+      "conservation_rel": 3.1936286033755285e-16,
+      "ps_change_Pa": 1372.7441835368484,
+      "steps": 687
+    },
+    "acoustic_convergence": [
+      {
+        "level": 1,
+        "cells": 80,
+        "steps": 25,
+        "mass_error_normalized": 0.06270125558398686,
+        "velocity_error_normalized": 0.09509326100726734,
+        "conservation_rel": 2.47007212292326e-16
+      },
+      {
+        "level": 2,
+        "cells": 320,
+        "steps": 51,
+        "mass_error_normalized": 0.03711046732103531,
+        "velocity_error_normalized": 0.04842474566292446,
+        "conservation_rel": 3.1936286033755285e-16
+      },
+      {
+        "level": 3,
+        "cells": 1280,
+        "steps": 102,
+        "mass_error_normalized": 0.02018913831237527,
+        "velocity_error_normalized": 0.024385889144453127,
+        "conservation_rel": 1.5968143016877647e-16
+      },
+      {
+        "level": 4,
+        "cells": 5120,
+        "steps": 205,
+        "mass_error_normalized": 0.010528037892245597,
+        "velocity_error_normalized": 0.012238804966052041,
+        "conservation_rel": 7.984071508438822e-16
+      }
+    ],
+    "rotating_jet": [
+      {
+        "level": 2,
+        "cells": 320,
+        "steps": 357,
+        "velocity_rms_error_m_s": 6.1085543954461325,
+        "pressure_rms_error_Pa": 290.9524651948334,
+        "absolute_axial_angular_momentum_rel_change": -0.06861731294905019,
+        "mass_conservation_rel": 0.0
+      },
+      {
+        "level": 3,
+        "cells": 1280,
+        "steps": 723,
+        "velocity_rms_error_m_s": 3.430534400374384,
+        "pressure_rms_error_Pa": 165.49767420492438,
+        "absolute_axial_angular_momentum_rel_change": -0.03855169362639442,
+        "mass_conservation_rel": 6.439819619508752e-16
+      },
+      {
+        "level": 4,
+        "cells": 5120,
+        "steps": 1452,
+        "velocity_rms_error_m_s": 1.823891363588539,
+        "pressure_rms_error_Pa": 88.92819123124819,
+        "absolute_axial_angular_momentum_rel_change": -0.02047968952574363,
+        "mass_conservation_rel": 9.961595973938237e-16
+      }
+    ]
+  },
+  "tests": {
+    "sphere exact area": {
+      "pass": true,
+      "metric": 2.220446049250313e-16
+    },
+    "closed shared edges": {
+      "pass": true,
+      "metric": 1920
+    },
+    "unique faces": {
+      "pass": true,
+      "metric": 1280
+    },
+    "Euler sphere topology": {
+      "pass": true,
+      "metric": 2
+    },
+    "edge normals tangent": {
+      "pass": true,
+      "metric": 2.914335439641036e-16
+    },
+    "flat_rest rest": {
+      "pass": true,
+      "metric": {
+        "min_ps_Pa": 101100.0,
+        "max_ps_Pa": 101100.0,
+        "max_speed_m_s": 0.0,
+        "min_q": 0.01,
+        "max_q": 0.01,
+        "tangent_residual": 0.0,
+        "conservation_rel": 0.0,
+        "ps_change_Pa": 0.0,
+        "steps": 680
+      }
+    },
+    "flat_rest conservation": {
+      "pass": true,
+      "metric": 0.0
+    },
+    "mountain_rest rest": {
+      "pass": true,
+      "metric": {
+        "min_ps_Pa": 37048.84608905468,
+        "max_ps_Pa": 101100.0,
+        "max_speed_m_s": 3.1166606535597675e-13,
+        "min_q": 0.009999999999999998,
+        "max_q": 0.01,
+        "tangent_residual": 2.0679515313825692e-25,
+        "conservation_rel": 0.0,
+        "ps_change_Pa": 0.0,
+        "steps": 680
+      }
+    },
+    "mountain_rest conservation": {
+      "pass": true,
+      "metric": 0.0
+    },
+    "Coriolis norm and tangent": {
+      "pass": true,
+      "metric": 5.820766091346741e-11
+    },
+    "pressure drives momentum": {
+      "pass": true,
+      "metric": {
+        "min_ps_Pa": 99913.51245273692,
+        "max_ps_Pa": 102251.85730874026,
+        "max_speed_m_s": 2.6371121710648637,
+        "min_q": 0.0050229956788955385,
+        "max_q": 0.014977004321104478,
+        "tangent_residual": 5.4569682106375694e-12,
+        "conservation_rel": 3.1936286033755285e-16,
+        "ps_change_Pa": 1372.7441835368484,
+        "steps": 687
+      }
+    },
+    "response mass/vapor/dry conservation": {
+      "pass": true,
+      "metric": 3.1936286033755285e-16
+    },
+    "tracer bounds": {
+      "pass": true,
+      "metric": [
+        0.0050229956788955385,
+        0.014977004321104478
+      ]
+    },
+    "tangent constraint": {
+      "pass": true,
+      "metric": 5.4569682106375694e-12
+    },
+    "wave mass refinement": {
+      "pass": true,
+      "metric": [
+        {
+          "level": 1,
+          "cells": 80,
+          "steps": 25,
+          "mass_error_normalized": 0.06270125558398686,
+          "velocity_error_normalized": 0.09509326100726734,
+          "conservation_rel": 2.47007212292326e-16
+        },
+        {
+          "level": 2,
+          "cells": 320,
+          "steps": 51,
+          "mass_error_normalized": 0.03711046732103531,
+          "velocity_error_normalized": 0.04842474566292446,
+          "conservation_rel": 3.1936286033755285e-16
+        },
+        {
+          "level": 3,
+          "cells": 1280,
+          "steps": 102,
+          "mass_error_normalized": 0.02018913831237527,
+          "velocity_error_normalized": 0.024385889144453127,
+          "conservation_rel": 1.5968143016877647e-16
+        },
+        {
+          "level": 4,
+          "cells": 5120,
+          "steps": 205,
+          "mass_error_normalized": 0.010528037892245597,
+          "velocity_error_normalized": 0.012238804966052041,
+          "conservation_rel": 7.984071508438822e-16
+        }
+      ]
+    },
+    "wave velocity refinement": {
+      "pass": true,
+      "metric": [
+        {
+          "level": 1,
+          "cells": 80,
+          "steps": 25,
+          "mass_error_normalized": 0.06270125558398686,
+          "velocity_error_normalized": 0.09509326100726734,
+          "conservation_rel": 2.47007212292326e-16
+        },
+        {
+          "level": 2,
+          "cells": 320,
+          "steps": 51,
+          "mass_error_normalized": 0.03711046732103531,
+          "velocity_error_normalized": 0.04842474566292446,
+          "conservation_rel": 3.1936286033755285e-16
+        },
+        {
+          "level": 3,
+          "cells": 1280,
+          "steps": 102,
+          "mass_error_normalized": 0.02018913831237527,
+          "velocity_error_normalized": 0.024385889144453127,
+          "conservation_rel": 1.5968143016877647e-16
+        },
+        {
+          "level": 4,
+          "cells": 5120,
+          "steps": 205,
+          "mass_error_normalized": 0.010528037892245597,
+          "velocity_error_normalized": 0.012238804966052041,
+          "conservation_rel": 7.984071508438822e-16
+        }
+      ]
+    },
+    "wave global mass conservation": {
+      "pass": true,
+      "metric": 7.984071508438822e-16
+    },
+    "jet velocity refinement": {
+      "pass": true,
+      "metric": [
+        {
+          "level": 2,
+          "cells": 320,
+          "steps": 357,
+          "velocity_rms_error_m_s": 6.1085543954461325,
+          "pressure_rms_error_Pa": 290.9524651948334,
+          "absolute_axial_angular_momentum_rel_change": -0.06861731294905019,
+          "mass_conservation_rel": 0.0
+        },
+        {
+          "level": 3,
+          "cells": 1280,
+          "steps": 723,
+          "velocity_rms_error_m_s": 3.430534400374384,
+          "pressure_rms_error_Pa": 165.49767420492438,
+          "absolute_axial_angular_momentum_rel_change": -0.03855169362639442,
+          "mass_conservation_rel": 6.439819619508752e-16
+        },
+        {
+          "level": 4,
+          "cells": 5120,
+          "steps": 1452,
+          "velocity_rms_error_m_s": 1.823891363588539,
+          "pressure_rms_error_Pa": 88.92819123124819,
+          "absolute_axial_angular_momentum_rel_change": -0.02047968952574363,
+          "mass_conservation_rel": 9.961595973938237e-16
+        }
+      ]
+    },
+    "jet <=1m/s RMS after 6h": {
+      "pass": false,
+      "metric": 1.823891363588539
+    },
+    "jet axial absolute momentum <=0.1% drift": {
+      "pass": false,
+      "metric": -0.02047968952574363
+    }
+  },
+  "array_sha256": "4747d70cc4dbce3e7c8c47e911b69b92a31a1deced906f8adf712174ade46151"
+}

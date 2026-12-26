@@ -1,0 +1,228 @@
+[
+  {
+    "candidate": "w118-sphere",
+    "source_sha256": "4de31a963988e5f773cd8f7917d7b9d5f1001ba0ed64d2b764e2e0806128e91b",
+    "npz_sha_verified": true,
+    "pass": 18,
+    "checks": 20,
+    "false_checks": [
+      {
+        "test": "jet <=1m/s RMS after 6h",
+        "metric": 1.823891363588539
+      },
+      {
+        "test": "jet axial absolute momentum <=0.1% drift",
+        "metric": -0.02047968952574363
+      }
+    ],
+    "results": {
+      "flat_rest": {
+        "min_ps_Pa": 101100.0,
+        "max_ps_Pa": 101100.0,
+        "max_speed_m_s": 0.0,
+        "min_q": 0.01,
+        "max_q": 0.01,
+        "tangent_residual": 0.0,
+        "conservation_rel": 0.0,
+        "ps_change_Pa": 0.0,
+        "steps": 680
+      },
+      "mountain_rest": {
+        "min_ps_Pa": 37048.84608905468,
+        "max_ps_Pa": 101100.0,
+        "max_speed_m_s": 3.1166606535597675e-13,
+        "min_q": 0.009999999999999998,
+        "max_q": 0.01,
+        "tangent_residual": 2.0679515313825692e-25,
+        "conservation_rel": 0.0,
+        "ps_change_Pa": 0.0,
+        "steps": 680
+      },
+      "pressure_response": {
+        "min_ps_Pa": 99913.51245273692,
+        "max_ps_Pa": 102251.85730874026,
+        "max_speed_m_s": 2.6371121710648637,
+        "min_q": 0.0050229956788955385,
+        "max_q": 0.014977004321104478,
+        "tangent_residual": 5.4569682106375694e-12,
+        "conservation_rel": 3.1936286033755285e-16,
+        "ps_change_Pa": 1372.7441835368484,
+        "steps": 687
+      },
+      "acoustic_convergence": [
+        {
+          "level": 1,
+          "cells": 80,
+          "steps": 25,
+          "mass_error_normalized": 0.06270125558398686,
+          "velocity_error_normalized": 0.09509326100726734,
+          "conservation_rel": 2.47007212292326e-16
+        },
+        {
+          "level": 2,
+          "cells": 320,
+          "steps": 51,
+          "mass_error_normalized": 0.03711046732103531,
+          "velocity_error_normalized": 0.04842474566292446,
+          "conservation_rel": 3.1936286033755285e-16
+        },
+        {
+          "level": 3,
+          "cells": 1280,
+          "steps": 102,
+          "mass_error_normalized": 0.02018913831237527,
+          "velocity_error_normalized": 0.024385889144453127,
+          "conservation_rel": 1.5968143016877647e-16
+        },
+        {
+          "level": 4,
+          "cells": 5120,
+          "steps": 205,
+          "mass_error_normalized": 0.010528037892245597,
+          "velocity_error_normalized": 0.012238804966052041,
+          "conservation_rel": 7.984071508438822e-16
+        }
+      ],
+      "rotating_jet": [
+        {
+          "level": 2,
+          "cells": 320,
+          "steps": 357,
+          "velocity_rms_error_m_s": 6.1085543954461325,
+          "pressure_rms_error_Pa": 290.9524651948334,
+          "absolute_axial_angular_momentum_rel_change": -0.06861731294905019,
+          "mass_conservation_rel": 0.0
+        },
+        {
+          "level": 3,
+          "cells": 1280,
+          "steps": 723,
+          "velocity_rms_error_m_s": 3.430534400374384,
+          "pressure_rms_error_Pa": 165.49767420492438,
+          "absolute_axial_angular_momentum_rel_change": -0.03855169362639442,
+          "mass_conservation_rel": 6.439819619508752e-16
+        },
+        {
+          "level": 4,
+          "cells": 5120,
+          "steps": 1452,
+          "velocity_rms_error_m_s": 1.823891363588539,
+          "pressure_rms_error_Pa": 88.92819123124819,
+          "absolute_axial_angular_momentum_rel_change": -0.02047968952574363,
+          "mass_conservation_rel": 9.961595973938237e-16
+        }
+      ]
+    }
+  },
+  {
+    "candidate": "w118-sphere-flux",
+    "source_sha256": "ee5dec56863ddfece13f47b055f25eedf646af247d7ccec6ed29805a7463c68c",
+    "npz_sha_verified": true,
+    "pass": 19,
+    "checks": 20,
+    "false_checks": [
+      {
+        "test": "jet axial absolute momentum <=0.1% drift",
+        "metric": -0.0024476331674951357
+      }
+    ],
+    "results": {
+      "flat_rest": {
+        "min_ps_Pa": 101100.0,
+        "max_ps_Pa": 101100.0,
+        "max_speed_m_s": 0.0,
+        "min_q": 0.01,
+        "max_q": 0.01,
+        "tangent_residual": 0.0,
+        "conservation_rel": 0.0,
+        "ps_change_Pa": 0.0,
+        "steps": 680
+      },
+      "mountain_rest": {
+        "min_ps_Pa": 37048.84608905468,
+        "max_ps_Pa": 101100.0,
+        "max_speed_m_s": 2.314830657121525e-12,
+        "min_q": 0.009999999999999998,
+        "max_q": 0.010000000000000002,
+        "tangent_residual": 1.6543612251060553e-24,
+        "conservation_rel": 0.0,
+        "ps_change_Pa": 1.7838192434282972e-11,
+        "steps": 680
+      },
+      "pressure_response": {
+        "min_ps_Pa": 99808.48149901566,
+        "max_ps_Pa": 102350.128945692,
+        "max_speed_m_s": 2.7094050899433153,
+        "min_q": 0.00502310199782483,
+        "max_q": 0.01497689800217517,
+        "tangent_residual": 3.637978807091713e-12,
+        "conservation_rel": 8.645252430231413e-16,
+        "ps_change_Pa": 1271.4013566811432,
+        "steps": 687
+      },
+      "acoustic_convergence": [
+        {
+          "level": 1,
+          "cells": 80,
+          "steps": 25,
+          "mass_error_normalized": 0.06308273365437504,
+          "velocity_error_normalized": 0.09547997454490686,
+          "conservation_rel": 1.5968143016877645e-16
+        },
+        {
+          "level": 2,
+          "cells": 320,
+          "steps": 51,
+          "mass_error_normalized": 0.03723316427882823,
+          "velocity_error_normalized": 0.048405169917440746,
+          "conservation_rel": 4.940144245846519e-16
+        },
+        {
+          "level": 3,
+          "cells": 1280,
+          "steps": 102,
+          "mass_error_normalized": 0.0202170606378934,
+          "velocity_error_normalized": 0.02431070754113512,
+          "conservation_rel": 4.940144245846521e-16
+        },
+        {
+          "level": 4,
+          "cells": 5120,
+          "steps": 205,
+          "mass_error_normalized": 0.010533216724831346,
+          "velocity_error_normalized": 0.012178150649384226,
+          "conservation_rel": 9.880288491693038e-16
+        }
+      ],
+      "rotating_jet": [
+        {
+          "level": 2,
+          "cells": 320,
+          "steps": 361,
+          "velocity_rms_error_m_s": 1.137912151323305,
+          "pressure_rms_error_Pa": 73.05838593321121,
+          "absolute_axial_angular_momentum_rel_change": -0.009229300392011926,
+          "mass_conservation_rel": 0.0
+        },
+        {
+          "level": 3,
+          "cells": 1280,
+          "steps": 728,
+          "velocity_rms_error_m_s": 0.5943195362151599,
+          "pressure_rms_error_Pa": 35.81224632343613,
+          "absolute_axial_angular_momentum_rel_change": -0.004797516371343632,
+          "mass_conservation_rel": 7.4711969804457e-16
+        },
+        {
+          "level": 4,
+          "cells": 5120,
+          "steps": 1458,
+          "velocity_rms_error_m_s": 0.3042339042406974,
+          "pressure_rms_error_Pa": 17.34947850656109,
+          "absolute_axial_angular_momentum_rel_change": -0.0024476331674951357,
+          "mass_conservation_rel": 9.961595973938237e-16
+        }
+      ]
+    }
+  }
+]

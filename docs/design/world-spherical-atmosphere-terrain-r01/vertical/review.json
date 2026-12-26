@@ -1,0 +1,162 @@
+{
+  "checks": [
+    {
+      "name": "zero flux exact rest",
+      "passed": true
+    },
+    {
+      "name": "pressure monotonic and closure",
+      "passed": true
+    },
+    {
+      "name": "mix analytic refinement",
+      "passed": true,
+      "error": [
+        0.006868575184875013,
+        0.0033829654335543378,
+        0.0016789915667424677,
+        0.00083641397090651
+      ],
+      "order": [
+        1.0217224218180148,
+        1.0106934521373014,
+        1.0053059188419926
+      ]
+    },
+    {
+      "name": "heat analytic refinement",
+      "passed": true,
+      "error": [
+        0.0014291654086938832,
+        0.0007039315496275783,
+        0.000349373228966205,
+        0.00017404695940807482
+      ],
+      "order": [
+        1.0216658476937557,
+        1.010666083174958,
+        1.0052924542322599
+      ]
+    },
+    {
+      "name": "1280 closed layer and global ledgers",
+      "passed": true,
+      "local": 4.324356959847734e-16,
+      "global_": 4.883957969003288e-16,
+      "donor": 5.638003264479831e-16
+    },
+    {
+      "name": "independent sensible heat face reconstruction",
+      "passed": true,
+      "relative": 1.5424392743446097e-11
+    },
+    {
+      "name": "1280 uniform tracer and closed convex envelope",
+      "passed": true,
+      "q_error": 1.734723475976807e-17,
+      "r_error": 8.881784197001252e-16,
+      "bound_excess": 0.0,
+      "max_CFL": 0.13641894812539596
+    },
+    {
+      "name": "100 forced global/local/boundary ledgers",
+      "passed": true,
+      "local": 4.236199097270582e-16,
+      "global_": 4.042315831456625e-16,
+      "boundary": 3.889311129072329e-16
+    },
+    {
+      "name": "100 forced surface pressure closure",
+      "passed": true,
+      "max_Pa": 3.05107050735387e-11
+    },
+    {
+      "name": "mass exact 90% limiter",
+      "passed": true,
+      "CFL": [
+        0.9,
+        0.0
+      ]
+    },
+    {
+      "name": "heat exact 90% limiter",
+      "passed": true,
+      "CFL": [
+        0.9,
+        0.9
+      ]
+    },
+    {
+      "name": "mass CFL reject",
+      "passed": true,
+      "reject": true
+    },
+    {
+      "name": "combined dual-face outgoing mass CFL reject",
+      "passed": true,
+      "reject": true
+    },
+    {
+      "name": "heat CFL reject",
+      "passed": true,
+      "reject": true
+    },
+    {
+      "name": "negative heat reject",
+      "passed": true,
+      "reject": true
+    },
+    {
+      "name": "inflow no composition reject",
+      "passed": true,
+      "reject": true
+    },
+    {
+      "name": "invalid composition reject",
+      "passed": true,
+      "reject": true
+    },
+    {
+      "name": "negative flux reject",
+      "passed": true,
+      "reject": true
+    },
+    {
+      "name": "remap 5→16 incl 0.01Pa thin layer local integral",
+      "passed": true,
+      "local": 2.1930331350620372e-16,
+      "global_": 0.0,
+      "pressure": 0.0
+    },
+    {
+      "name": "remap uniform composition",
+      "passed": true
+    },
+    {
+      "name": "remap same grid exact",
+      "passed": true
+    },
+    {
+      "name": "remap split then aligned merge",
+      "passed": true,
+      "error": 0.0
+    },
+    {
+      "name": "remap wrong surface pressure reject",
+      "passed": true,
+      "reject": true
+    },
+    {
+      "name": "128 randomized conservative remaps",
+      "passed": true,
+      "global_": 5.520034753833782e-16,
+      "pressure": 3.4775921861887776e-16
+    }
+  ],
+  "passed": 24,
+  "total": 24,
+  "numpy": "2.3.5",
+  "trace_sha256": "1416af0aeca59a6dd2dcbea62363c6243212a617bc458f3a053dc722421193f1",
+  "source_sha256": "9b31f67d5f842ff517de84d0b60d9365d7ccd1a3de2f97dde22ba4130d0caff4",
+  "contract_sha256": "753cd4a93b41feff3493874595e49bf4ccdeb8ebfac853aba2347b30bf799020"
+}

@@ -1,0 +1,4676 @@
+{
+  "scope": "Warm analytic SST initialized, native dry atmosphere; new-start transient aquaplanet 2\u00d72 radius/year factorial, not equilibrium or real LIVS terrain/precipitation validation",
+  "design": {
+    "status": "predeclared 2x2 factorial, no precipitation target",
+    "factors": {
+      "radius_m": [
+        6371220,
+        1250000
+      ],
+      "year_days": [
+        365.25,
+        56
+      ]
+    },
+    "same": "T21 32x64 10 layers ncpu1 dt10min gravity9.80665 rotation1d obliquity23.4 eccentricity0 fixedorbit aquaplanet same warm SST boundary source; no modified GCM source or arbitrary rainfall target",
+    "SST": "276+24cos\u00b2(latitude) K, fixed identical 14 records; initial native atmosphere dry, physical evaporation spins moisture up; not equilibrated",
+    "SST_minmax_mean_K": [
+      276.1311549563774,
+      299.9439928664592,
+      292.0
+    ],
+    "SST_sha256": "c77dd255b56503af1880259da67d7d5ef3fba5090a9d04c6f89dae3142980fde",
+    "run_days": 14,
+    "regular": "original daily averaged output timestamps, no interpolation; snapshot actual daily output; elapsed step coords not diagnostic model date labels"
+  },
+  "cases": {
+    "EE": {
+      "runtime": {
+        "case": "EE",
+        "physical_days": 14,
+        "radius_Earth": 1.0,
+        "year_days": 365.25,
+        "common": {
+          "rotationperiod": 1.0,
+          "gravity": 9.80665,
+          "obliquity": 23.4,
+          "eccentricity": 0.0,
+          "fixedorbit": true,
+          "keplerian": true,
+          "meananomaly0": 0.0,
+          "aquaplanet": true,
+          "timestep": 10.0,
+          "writefrequency": 1,
+          "snapshots": 144,
+          "otherargs": {
+            "NSTPW@plasim_namelist": "144",
+            "NDIAG@plasim_namelist": "144",
+            "TGR@plasim_namelist": "288.0"
+          },
+          "seaice": true,
+          "runsteps": 2016,
+          "resources": [
+            "/workspace/scratch/b46886e90ef6/w118-reference-model/N032_surf_0169.sra"
+          ]
+        },
+        "seconds": 98.60689036599996,
+        "workdir": "/workspace/scratch/b46886e90ef6/w118-reference-model/EE-14d",
+        "sst_sha256": "c77dd255b56503af1880259da67d7d5ef3fba5090a9d04c6f89dae3142980fde",
+        "source_version": "3.4.2"
+      },
+      "summary": {
+        "P_total_mm": 30.446851456552913,
+        "E_total_mm": 52.69615056152892,
+        "P_first_positive_day": 1,
+        "q_path_final_kg_m2": 22.200756495979107,
+        "T2m_final_daily_C": 14.521119433884905,
+        "wind_max_final_m_s": 36.77454376220703,
+        "wind_massweighted_final_proxy_m_s": 6.121282847590823,
+        "omega_max_final_Pa_s": 0.0036549426149576902,
+        "warm_sst_first_day_C": 18.815864925289702,
+        "positive_precip_cells_final": 1935,
+        "E_minus_P_minus_final_vapour_proxy_mm": 0.048542608996896774
+      },
+      "daily": [
+        {
+          "step": 143,
+          "elapsed_day": 1,
+          "T2m_daily_mean_C": 12.602194834174156,
+          "surface_daily_mean_C": 18.830364555330334,
+          "surface_skin_snapshot_C": 18.815864925289702,
+          "water_path_snapshot_kg_m2": 3.8775046401011446,
+          "daily_precip_mm": 0.03663847097272503,
+          "daily_precip_max_cell_mm": 0.4846470355987549,
+          "daily_precip_positive_cells": 641,
+          "daily_evap_mm": 3.945483790886896,
+          "wind_speed_sigma_mass_weighted_proxy_m_s": 0.11623399895211246,
+          "max_wind_speed_m_s": 0.7095972895622253,
+          "mean_ps_hPa": 1011.0002290140769,
+          "max_abs_omega_Pa_s": 7.221286068670452e-05,
+          "solar_declination_snapshot_deg": -22.621374130249023,
+          "sea_ice_fraction_snapshot": 0.0
+        },
+        {
+          "step": 287,
+          "elapsed_day": 2,
+          "T2m_daily_mean_C": 11.828312746212134,
+          "surface_daily_mean_C": 18.804846590956572,
+          "surface_skin_snapshot_C": 18.796529172343412,
+          "water_path_snapshot_kg_m2": 7.098830206834832,
+          "daily_precip_mm": 0.2455289950722841,
+          "daily_precip_max_cell_mm": 3.416626214981079,
+          "daily_precip_positive_cells": 891,
+          "daily_evap_mm": 3.4703283489507664,
+          "wind_speed_sigma_mass_weighted_proxy_m_s": 0.25839280182983,
+          "max_wind_speed_m_s": 1.2033520936965942,
+          "mean_ps_hPa": 1011.0004304799788,
+          "max_abs_omega_Pa_s": 0.00018150577670894563,
+          "solar_declination_snapshot_deg": -22.512300491333008,
+          "sea_ice_fraction_snapshot": 0.0
+        },
+        {
+          "step": 431,
+          "elapsed_day": 3,
+          "T2m_daily_mean_C": 12.222047595487766,
+          "surface_daily_mean_C": 18.788046160574993,
+          "surface_skin_snapshot_C": 18.780745786299235,
+          "water_path_snapshot_kg_m2": 9.882482924486226,
+          "daily_precip_mm": 0.6144638005027252,
+          "daily_precip_max_cell_mm": 4.808478355407715,
+          "daily_precip_positive_cells": 1379,
+          "daily_evap_mm": 3.400955155571401,
+          "wind_speed_sigma_mass_weighted_proxy_m_s": 0.5581532725208032,
+          "max_wind_speed_m_s": 3.0665640830993652,
+          "mean_ps_hPa": 1011.0012172204856,
+          "max_abs_omega_Pa_s": 0.0014101186534389853,
+          "solar_declination_snapshot_deg": -22.396291732788086,
+          "sea_ice_fraction_snapshot": 0.0
+        },
+        {
+          "step": 575,
+          "elapsed_day": 4,
+          "T2m_daily_mean_C": 12.635268547889723,
+          "surface_daily_mean_C": 18.7716130667269,
+          "surface_skin_snapshot_C": 18.762132173283305,
+          "water_path_snapshot_kg_m2": 12.11104612849164,
+          "daily_precip_mm": 1.5706105183720296,
+          "daily_precip_max_cell_mm": 14.109585762023926,
+          "daily_precip_positive_cells": 1431,
+          "daily_evap_mm": 3.800287203996888,
+          "wind_speed_sigma_mass_weighted_proxy_m_s": 1.2349940453233785,
+          "max_wind_speed_m_s": 8.966277122497559,
+          "mean_ps_hPa": 1011.0035175526307,
+          "max_abs_omega_Pa_s": 0.0024611391127109528,
+          "solar_declination_snapshot_deg": -22.273399353027344,
+          "sea_ice_fraction_snapshot": 0.0
+        },
+        {
+          "step": 719,
+          "elapsed_day": 5,
+          "T2m_daily_mean_C": 12.931132768579175,
+          "surface_daily_mean_C": 18.750959138378448,
+          "surface_skin_snapshot_C": 18.740339058772747,
+          "water_path_snapshot_kg_m2": 13.979542176696087,
+          "daily_precip_mm": 2.1678281281370007,
+          "daily_precip_max_cell_mm": 18.470123291015625,
+          "daily_precip_positive_cells": 1799,
+          "daily_evap_mm": 4.038986957176366,
+          "wind_speed_sigma_mass_weighted_proxy_m_s": 1.7762520309341536,
+          "max_wind_speed_m_s": 11.073393821716309,
+          "mean_ps_hPa": 1011.00723246077,
+          "max_abs_omega_Pa_s": 0.00257477187551558,
+          "solar_declination_snapshot_deg": -22.143674850463867,
+          "sea_ice_fraction_snapshot": 0.0
+        },
+        {
+          "step": 863,
+          "elapsed_day": 6,
+          "T2m_daily_mean_C": 13.303276821712927,
+          "surface_daily_mean_C": 18.73108503271243,
+          "surface_skin_snapshot_C": 18.72250492051188,
+          "water_path_snapshot_kg_m2": 15.55573720806949,
+          "daily_precip_mm": 2.2890773159137745,
+          "daily_precip_max_cell_mm": 20.098308563232422,
+          "daily_precip_positive_cells": 1860,
+          "daily_evap_mm": 3.8675283289024356,
+          "wind_speed_sigma_mass_weighted_proxy_m_s": 2.110227635580513,
+          "max_wind_speed_m_s": 14.124320983886719,
+          "mean_ps_hPa": 1011.0118148267661,
+          "max_abs_omega_Pa_s": 0.004439087118953466,
+          "solar_declination_snapshot_deg": -22.007177352905273,
+          "sea_ice_fraction_snapshot": 0.0
+        },
+        {
+          "step": 1007,
+          "elapsed_day": 7,
+          "T2m_daily_mean_C": 13.545646839619508,
+          "surface_daily_mean_C": 18.712543652903037,
+          "surface_skin_snapshot_C": 18.7018544983315,
+          "water_path_snapshot_kg_m2": 16.943881586597833,
+          "daily_precip_mm": 2.6844373244119613,
+          "daily_precip_max_cell_mm": 23.278038024902344,
+          "daily_precip_positive_cells": 1914,
+          "daily_evap_mm": 4.071640218797069,
+          "wind_speed_sigma_mass_weighted_proxy_m_s": 2.9586188568452436,
+          "max_wind_speed_m_s": 20.630821228027344,
+          "mean_ps_hPa": 1011.0172006883914,
+          "max_abs_omega_Pa_s": 0.004917339887470007,
+          "solar_declination_snapshot_deg": -21.86396598815918,
+          "sea_ice_fraction_snapshot": 0.0
+        },
+        {
+          "step": 1151,
+          "elapsed_day": 8,
+          "T2m_daily_mean_C": 13.79437119588681,
+          "surface_daily_mean_C": 18.69116500688915,
+          "surface_skin_snapshot_C": 18.681550205848964,
+          "water_path_snapshot_kg_m2": 18.15745484617906,
+          "daily_precip_mm": 2.862093683191271,
+          "daily_precip_max_cell_mm": 27.57918930053711,
+          "daily_precip_positive_cells": 1923,
+          "daily_evap_mm": 4.081105645146671,
+          "wind_speed_sigma_mass_weighted_proxy_m_s": 3.282375379329221,
+          "max_wind_speed_m_s": 22.008359909057617,
+          "mean_ps_hPa": 1011.0233431196743,
+          "max_abs_omega_Pa_s": 0.004643771331757307,
+          "solar_declination_snapshot_deg": -21.714101791381836,
+          "sea_ice_fraction_snapshot": 0.0
+        },
+        {
+          "step": 1295,
+          "elapsed_day": 9,
+          "T2m_daily_mean_C": 13.966529338572855,
+          "surface_daily_mean_C": 18.671899025011157,
+          "surface_skin_snapshot_C": 18.66188407693005,
+          "water_path_snapshot_kg_m2": 19.3379237567427,
+          "daily_precip_mm": 2.76790218922163,
+          "daily_precip_max_cell_mm": 33.978763580322266,
+          "daily_precip_positive_cells": 2030,
+          "daily_evap_mm": 3.94688640268121,
+          "wind_speed_sigma_mass_weighted_proxy_m_s": 3.801105212041747,
+          "max_wind_speed_m_s": 21.148488998413086,
+          "mean_ps_hPa": 1011.0267661990549,
+          "max_abs_omega_Pa_s": 0.004462333396077156,
+          "solar_declination_snapshot_deg": -21.557647705078125,
+          "sea_ice_fraction_snapshot": 0.0
+        },
+        {
+          "step": 1439,
+          "elapsed_day": 10,
+          "T2m_daily_mean_C": 14.099823734872416,
+          "surface_daily_mean_C": 18.65275680684539,
+          "surface_skin_snapshot_C": 18.644832476053466,
+          "water_path_snapshot_kg_m2": 20.292133635167065,
+          "daily_precip_mm": 2.781681412183984,
+          "daily_precip_max_cell_mm": 25.18031883239746,
+          "daily_precip_positive_cells": 2021,
+          "daily_evap_mm": 3.7392213924720576,
+          "wind_speed_sigma_mass_weighted_proxy_m_s": 3.9327748238159104,
+          "max_wind_speed_m_s": 23.694400787353516,
+          "mean_ps_hPa": 1011.0309319982889,
+          "max_abs_omega_Pa_s": 0.00255039450712502,
+          "solar_declination_snapshot_deg": -21.394670486450195,
+          "sea_ice_fraction_snapshot": 0.0
+        },
+        {
+          "step": 1583,
+          "elapsed_day": 11,
+          "T2m_daily_mean_C": 14.193183229619763,
+          "surface_daily_mean_C": 18.63659124273545,
+          "surface_skin_snapshot_C": 18.628433615940594,
+          "water_path_snapshot_kg_m2": 21.09528384054611,
+          "daily_precip_mm": 2.7372022471341872,
+          "daily_precip_max_cell_mm": 24.55365753173828,
+          "daily_precip_positive_cells": 2042,
+          "daily_evap_mm": 3.5403315482418494,
+          "wind_speed_sigma_mass_weighted_proxy_m_s": 4.227686339183337,
+          "max_wind_speed_m_s": 24.966428756713867,
+          "mean_ps_hPa": 1011.0334864174549,
+          "max_abs_omega_Pa_s": 0.004176867660135031,
+          "solar_declination_snapshot_deg": -21.22524070739746,
+          "sea_ice_fraction_snapshot": 0.0
+        },
+        {
+          "step": 1727,
+          "elapsed_day": 12,
+          "T2m_daily_mean_C": 14.296457868454013,
+          "surface_daily_mean_C": 18.62013229149028,
+          "surface_skin_snapshot_C": 18.612547636340594,
+          "water_path_snapshot_kg_m2": 21.63477682689395,
+          "daily_precip_mm": 2.9324117919409947,
+          "daily_precip_max_cell_mm": 20.095230102539062,
+          "daily_precip_positive_cells": 2023,
+          "daily_evap_mm": 3.4710092454304853,
+          "wind_speed_sigma_mass_weighted_proxy_m_s": 4.546454378214918,
+          "max_wind_speed_m_s": 30.021963119506836,
+          "mean_ps_hPa": 1011.0362514842417,
+          "max_abs_omega_Pa_s": 0.002648116322234273,
+          "solar_declination_snapshot_deg": -21.049428939819336,
+          "sea_ice_fraction_snapshot": 0.0
+        },
+        {
+          "step": 1871,
+          "elapsed_day": 13,
+          "T2m_daily_mean_C": 14.400344886057383,
+          "surface_daily_mean_C": 18.604427088901673,
+          "surface_skin_snapshot_C": 18.596101102666523,
+          "water_path_snapshot_kg_m2": 21.955404889024937,
+          "daily_precip_mm": 3.2471496585587456,
+          "daily_precip_max_cell_mm": 25.678537368774414,
+          "daily_precip_positive_cells": 1998,
+          "daily_evap_mm": 3.566010098964105,
+          "wind_speed_sigma_mass_weighted_proxy_m_s": 5.317827904628785,
+          "max_wind_speed_m_s": 31.71402931213379,
+          "mean_ps_hPa": 1011.0391284360987,
+          "max_abs_omega_Pa_s": 0.003637057263404131,
+          "solar_declination_snapshot_deg": -20.867305755615234,
+          "sea_ice_fraction_snapshot": 0.0
+        },
+        {
+          "step": 2015,
+          "elapsed_day": 14,
+          "T2m_daily_mean_C": 14.521119433884905,
+          "surface_daily_mean_C": 18.58709115072776,
+          "surface_skin_snapshot_C": 18.577683963900085,
+          "water_path_snapshot_kg_m2": 22.200756495979107,
+          "daily_precip_mm": 3.5098259209396008,
+          "daily_precip_max_cell_mm": 26.10272789001465,
+          "daily_precip_positive_cells": 1935,
+          "daily_evap_mm": 3.756376224310718,
+          "wind_speed_sigma_mass_weighted_proxy_m_s": 6.121282847590823,
+          "max_wind_speed_m_s": 36.77454376220703,
+          "mean_ps_hPa": 1011.0432012604056,
+          "max_abs_omega_Pa_s": 0.0036549426149576902,
+          "solar_declination_snapshot_deg": -20.67894744873047,
+          "sea_ice_fraction_snapshot": 0.0
+        }
+      ],
+      "binary_sha256": "3eba66cb364fec1b14148d287082f9c7ed7061d735b7534596457160a7bf65ce",
+      "full_source_sha": {
+        "snapshot": "ee82345d12c24ea2b475ad35ece84d5e3f7c5887950d49e13e5dc6ccd8f13722",
+        "regular": "99e8316cf4a2cffc7d2bb4fc8e2db3821cb733e1f718b5efdec502685bd846c2",
+        "snapshot_raw": null,
+        "regular_raw": "e8a768f45380e9dbacfc566e08673e9f2ae159d635d4157d83202b947c45a22a",
+        "restart": "69abcae9a939fa1654c0287ac4480d96cae18e55d0d36d697f2ea4dc8fbb3698"
+      },
+      "decoded_snapshot": {
+        "lat": {
+          "shape": [
+            32
+          ],
+          "dtype": "float64",
+          "sha256": "a4ee0577664a99f22c748ff2142a90f38d53426dde994fb7995c297912d33c8f",
+          "finite_count": 32,
+          "n": 32
+        },
+        "lon": {
+          "shape": [
+            64
+          ],
+          "dtype": "float64",
+          "sha256": "2269c9d310117b48c4a1e91269a91076c22a1ff2cc04ce56e690a3efd9298ef8",
+          "finite_count": 64,
+          "n": 64
+        },
+        "lev": {
+          "shape": [
+            10
+          ],
+          "dtype": "float64",
+          "sha256": "d847ced1ed97d59d81970fdeb5dd24b14ac7643d0c8db81a36f737b154b501bd",
+          "finite_count": 10,
+          "n": 10
+        },
+        "levp": {
+          "shape": [
+            11
+          ],
+          "dtype": "float64",
+          "sha256": "40a69f10a84f6443ba765f050d0d65161adcd6bb052a4018803d47d3644a8f26",
+          "finite_count": 11,
+          "n": 11
+        },
+        "time": {
+          "shape": [
+            14
+          ],
+          "dtype": "int64",
+          "sha256": "53b18f29347cfeb1665dd035b23f3c49fa9d2d2916467903e74af468ab8e9161",
+          "finite_count": 14,
+          "n": 14
+        },
+        "ta": {
+          "shape": [
+            14,
+            10,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "af0174d928e685b93196959a61bc3727872ad5209ae7ad1de4b0b85877d8a706",
+          "finite_count": 286720,
+          "n": 286720
+        },
+        "ua": {
+          "shape": [
+            14,
+            10,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "3807390474a5e686e3153ce0d90ff82f8dbadadb480297e14c3c6b94b6568575",
+          "finite_count": 286720,
+          "n": 286720
+        },
+        "va": {
+          "shape": [
+            14,
+            10,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "86b552ebbe59eddf294947a5e48af961ea16c7e8d2579bd34024dd8a9b28239c",
+          "finite_count": 286720,
+          "n": 286720
+        },
+        "hus": {
+          "shape": [
+            14,
+            10,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "e9423c3e505d550ae0c916e3880f2a0809829e571f9cbeb4ad32990bb9c8ef08",
+          "finite_count": 286720,
+          "n": 286720
+        },
+        "ps": {
+          "shape": [
+            14,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "a2b2d5f30d7966f83e17ed0d99329e3bbed1b6ce33b5eee72029a33e7d72632e",
+          "finite_count": 28672,
+          "n": 28672
+        },
+        "tas": {
+          "shape": [
+            14,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "b0078a4d6d129e3e40257d4141c75758f5d0690d13c739dcea51f4fc06aa04f4",
+          "finite_count": 28672,
+          "n": 28672
+        },
+        "ts": {
+          "shape": [
+            14,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "a874f7deb35675e5e293571bffd2be7c2d02732743d740ecd6fde94ecbbd0f0b",
+          "finite_count": 28672,
+          "n": 28672
+        },
+        "pr": {
+          "shape": [
+            14,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "09b9ed2211bd2c0ea821c21b7b42d4003f2255484bdc36714523bdb30b11c12a",
+          "finite_count": 28672,
+          "n": 28672
+        },
+        "evap": {
+          "shape": [
+            14,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "21a4641a874df46cf1006085dfe0fb92ad2bf6d8954557b21eb8f99147ef43a2",
+          "finite_count": 28672,
+          "n": 28672
+        },
+        "prw": {
+          "shape": [
+            14,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "f35bf6a5a660dbf5ba5c6c696dda58bfa4f20423034bdd016ee05ce07d002c64",
+          "finite_count": 28672,
+          "n": 28672
+        },
+        "wap": {
+          "shape": [
+            14,
+            10,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "f07dae90f8a44915e615b4ff90eea741583ee7ce8c2962257d6ce5db7cd9d419",
+          "finite_count": 286720,
+          "n": 286720
+        },
+        "lsm": {
+          "shape": [
+            14,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "96c94d0826105fe47c587fd79e8869ce5edbfbacdddab9f4f30c5fecba2ca6a3",
+          "finite_count": 28672,
+          "n": 28672
+        },
+        "sic": {
+          "shape": [
+            14,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "96c94d0826105fe47c587fd79e8869ce5edbfbacdddab9f4f30c5fecba2ca6a3",
+          "finite_count": 28672,
+          "n": 28672
+        },
+        "zdec": {
+          "shape": [
+            14
+          ],
+          "dtype": "float32",
+          "sha256": "7104341ef965e4d09f5f515a3edd3b1535439738ddc5f835928d7e24a970c338",
+          "finite_count": 14,
+          "n": 14
+        },
+        "nu": {
+          "shape": [
+            14
+          ],
+          "dtype": "float32",
+          "sha256": "4e7033ee969052f9f6ade7ada97e2c063d24c4157f5a9fff0939ce3afa41ae1c",
+          "finite_count": 14,
+          "n": 14
+        },
+        "lambda": {
+          "shape": [
+            14
+          ],
+          "dtype": "float32",
+          "sha256": "9876597e40905d25fd413c3fd45aa614e0de68960b3633462e4c486c406453dc",
+          "finite_count": 14,
+          "n": 14
+        },
+        "rdist": {
+          "shape": [
+            14
+          ],
+          "dtype": "float32",
+          "sha256": "6f91366959059ff671babcb62b4cf8b3dfd3c02bb5057674dd18ab30b9452d47",
+          "finite_count": 14,
+          "n": 14
+        },
+        "zg": {
+          "shape": [
+            14,
+            11,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "071b6a26916578d072aad9315cb82d1719a10a776b640902dee952a693f90da2",
+          "finite_count": 315392,
+          "n": 315392
+        },
+        "prl": {
+          "shape": [
+            14,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "b8415fc98f9f5807cfd07d6013f70530c8d0b887176a9f9a4f9be26da6dc4966",
+          "finite_count": 28672,
+          "n": 28672
+        },
+        "prc": {
+          "shape": [
+            14,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "d5aa2469ff59dc0ebbef56f349853251b5e0878f7f0e78e1c4653bfccebb39f2",
+          "finite_count": 28672,
+          "n": 28672
+        },
+        "hfls": {
+          "shape": [
+            14,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "d687c4798c1222f21f358419faa533eb39b1a6caa0820f5367beee1c9586eb4d",
+          "finite_count": 28672,
+          "n": 28672
+        },
+        "hfss": {
+          "shape": [
+            14,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "f4c2a0666630b7260345a5b0de439e8428b0d80df6eb626058c4d8a4080d5262",
+          "finite_count": 28672,
+          "n": 28672
+        },
+        "tso": {
+          "shape": [
+            14,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "96c94d0826105fe47c587fd79e8869ce5edbfbacdddab9f4f30c5fecba2ca6a3",
+          "finite_count": 28672,
+          "n": 28672
+        },
+        "rsut": {
+          "shape": [
+            14,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "e2a7fc96e23ce1d7514a3f4a880a66a300648f46e5867b0ee324778f95c907ab",
+          "finite_count": 28672,
+          "n": 28672
+        },
+        "rlut": {
+          "shape": [
+            14,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "b61e3ec51bf2dbd899cb6380b8e041c17977a102a250de4d6130893006b3ca15",
+          "finite_count": 28672,
+          "n": 28672
+        }
+      },
+      "decoded_regular": {
+        "lat": {
+          "shape": [
+            32
+          ],
+          "dtype": "float64",
+          "sha256": "a4ee0577664a99f22c748ff2142a90f38d53426dde994fb7995c297912d33c8f",
+          "finite_count": 32,
+          "n": 32
+        },
+        "lon": {
+          "shape": [
+            64
+          ],
+          "dtype": "float64",
+          "sha256": "2269c9d310117b48c4a1e91269a91076c22a1ff2cc04ce56e690a3efd9298ef8",
+          "finite_count": 64,
+          "n": 64
+        },
+        "lev": {
+          "shape": [
+            10
+          ],
+          "dtype": "float64",
+          "sha256": "d847ced1ed97d59d81970fdeb5dd24b14ac7643d0c8db81a36f737b154b501bd",
+          "finite_count": 10,
+          "n": 10
+        },
+        "levp": {
+          "shape": [
+            11
+          ],
+          "dtype": "float64",
+          "sha256": "40a69f10a84f6443ba765f050d0d65161adcd6bb052a4018803d47d3644a8f26",
+          "finite_count": 11,
+          "n": 11
+        },
+        "time": {
+          "shape": [
+            14
+          ],
+          "dtype": "int64",
+          "sha256": "53b18f29347cfeb1665dd035b23f3c49fa9d2d2916467903e74af468ab8e9161",
+          "finite_count": 14,
+          "n": 14
+        },
+        "ta": {
+          "shape": [
+            14,
+            10,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "507bdb8cc7f48bb15007bfd39f5e7b338990e0496734b1a4fc81fee3690c3060",
+          "finite_count": 286720,
+          "n": 286720
+        },
+        "ua": {
+          "shape": [
+            14,
+            10,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "19f6cbca1ea19cfd55db52c85b352b1338f736e94b59caa1de7a63bf7775f1c9",
+          "finite_count": 286720,
+          "n": 286720
+        },
+        "va": {
+          "shape": [
+            14,
+            10,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "9f6af14e2d6103b7b4786196fc9290b93f7c1b5628fcc3826b3506d976686c7e",
+          "finite_count": 286720,
+          "n": 286720
+        },
+        "hus": {
+          "shape": [
+            14,
+            10,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "e9423c3e505d550ae0c916e3880f2a0809829e571f9cbeb4ad32990bb9c8ef08",
+          "finite_count": 286720,
+          "n": 286720
+        },
+        "ps": {
+          "shape": [
+            14,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "9ee020a5298a171953a11e56a367a802f37899f1078b62f44e7fb72c647aee54",
+          "finite_count": 28672,
+          "n": 28672
+        },
+        "tas": {
+          "shape": [
+            14,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "4f3594e8579ae075cb05e9153597e7a3fdf5f08960a0aee500d156c345ba7e87",
+          "finite_count": 28672,
+          "n": 28672
+        },
+        "ts": {
+          "shape": [
+            14,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "43e8fc401d612c45ac5f44fd19462a70d5428cd90810e17db981f62095baad71",
+          "finite_count": 28672,
+          "n": 28672
+        },
+        "pr": {
+          "shape": [
+            14,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "292552400b6f5b716b85f677f7b5b9896f7cf0afaf125f06a194e014d4c19c1f",
+          "finite_count": 28672,
+          "n": 28672
+        },
+        "evap": {
+          "shape": [
+            14,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "db16ad3ec0b860d40a4699c2d2e4c38dc33e17b524102fbca558ce82ff9fb876",
+          "finite_count": 28672,
+          "n": 28672
+        },
+        "prw": {
+          "shape": [
+            14,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "5236c8f64c290be50ef138ee07a9e73bef82d0a61c626f62fc7b15d43ec7a092",
+          "finite_count": 28672,
+          "n": 28672
+        },
+        "wap": {
+          "shape": [
+            14,
+            10,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "85eef1ef0f714458f3540efa64ec3cf5efd395aeaa091cc92693cefc593730e5",
+          "finite_count": 286720,
+          "n": 286720
+        },
+        "lsm": {
+          "shape": [
+            14,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "96c94d0826105fe47c587fd79e8869ce5edbfbacdddab9f4f30c5fecba2ca6a3",
+          "finite_count": 28672,
+          "n": 28672
+        },
+        "sic": {
+          "shape": [
+            14,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "96c94d0826105fe47c587fd79e8869ce5edbfbacdddab9f4f30c5fecba2ca6a3",
+          "finite_count": 28672,
+          "n": 28672
+        },
+        "zdec": {
+          "shape": [
+            14
+          ],
+          "dtype": "float32",
+          "sha256": "db8d5a69c726aec8428f9a4481c6fd4c63d5426ec3dad1757f6b234ef28dfc24",
+          "finite_count": 14,
+          "n": 14
+        },
+        "nu": {
+          "shape": [
+            14
+          ],
+          "dtype": "float32",
+          "sha256": "95e2f702001829cfa1cc871d84dc553a7537bcec4bacf032f2ae6491a2a75406",
+          "finite_count": 14,
+          "n": 14
+        },
+        "lambda": {
+          "shape": [
+            14
+          ],
+          "dtype": "float32",
+          "sha256": "f046b39304246a4f748ea28b1bee7877087239f33faf1ebe90dc511c22178e7b",
+          "finite_count": 14,
+          "n": 14
+        },
+        "rdist": {
+          "shape": [
+            14
+          ],
+          "dtype": "float32",
+          "sha256": "6f91366959059ff671babcb62b4cf8b3dfd3c02bb5057674dd18ab30b9452d47",
+          "finite_count": 14,
+          "n": 14
+        },
+        "zg": {
+          "shape": [
+            14,
+            11,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "826bf7432395c1894ce41d3970e75edab02f2e2699ddbb621d3f210c2d95dbc7",
+          "finite_count": 315392,
+          "n": 315392
+        },
+        "prl": {
+          "shape": [
+            14,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "900eba41d9a0bf8f2e715218274e43b0fb626dbdaee4f2a1332a0492fa465b1a",
+          "finite_count": 28672,
+          "n": 28672
+        },
+        "prc": {
+          "shape": [
+            14,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "6b608f8bc8b8c03126fe557d58202f5f6cd1f6ce875833aea39a64810201e988",
+          "finite_count": 28672,
+          "n": 28672
+        },
+        "hfls": {
+          "shape": [
+            14,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "7d7b493ee6fcf5bf49535e0514c23d37214dd393b253ddbb708078f9735919c4",
+          "finite_count": 28672,
+          "n": 28672
+        },
+        "hfss": {
+          "shape": [
+            14,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "db0beef4d0c5e5737fb009a9c7603f181ee2a54733822084174987a06d0542eb",
+          "finite_count": 28672,
+          "n": 28672
+        },
+        "tso": {
+          "shape": [
+            14,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "96c94d0826105fe47c587fd79e8869ce5edbfbacdddab9f4f30c5fecba2ca6a3",
+          "finite_count": 28672,
+          "n": 28672
+        },
+        "rsut": {
+          "shape": [
+            14,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "3850c8e4dc879413a605ab485b3d949c280988fcd6e7ef4b1c2689d63049fc06",
+          "finite_count": 28672,
+          "n": 28672
+        },
+        "rlut": {
+          "shape": [
+            14,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "2e35a8478febbb7ad72d7ec42c9c0f6ce16cc4e53140f236907599f2a76ecf81",
+          "finite_count": 28672,
+          "n": 28672
+        }
+      },
+      "selected_daily_sha": "e1a5a939aee51e87e204b47c60677174638619139ba2de22ffb11298b40b6b96",
+      "selected_snapshot_sha": "e5cb52101767df4c3c0c13c43ff6c795648db400087ad42083ff49d6faa45413",
+      "selected_snapshot_days": [
+        1,
+        4,
+        7,
+        14
+      ],
+      "selected_daily_bytes": 1058738,
+      "selected_snapshot_bytes": 1637366,
+      "selected_units": {
+        "lat": [
+          "lat",
+          "latitude",
+          "deg"
+        ],
+        "lon": [
+          "lon",
+          "longitude",
+          "deg"
+        ],
+        "lev": [
+          "lev",
+          "sigma_coordinate",
+          "nondimensional"
+        ],
+        "levp": [
+          "levp",
+          "half_sigma_coordinate",
+          "nondimensional"
+        ],
+        "time": [
+          "time",
+          "timestep_of_year",
+          "timesteps"
+        ],
+        "zdec": [
+          "zdec",
+          "solar_declination",
+          "deg",
+          "52",
+          "time"
+        ],
+        "ta": [
+          "ta",
+          "air_temperature",
+          "K",
+          "130",
+          "time/lev/lat/lon"
+        ],
+        "ua": [
+          "ua",
+          "eastward_wind",
+          "m s-1",
+          "131",
+          "time/lev/lat/lon"
+        ],
+        "va": [
+          "va",
+          "northward_wind",
+          "m s-1",
+          "132",
+          "time/lev/lat/lon"
+        ],
+        "hus": [
+          "hus",
+          "specific_humidity",
+          "1",
+          "133",
+          "time/lev/lat/lon"
+        ],
+        "ps": [
+          "ps",
+          "surface_air_pressure",
+          "hPa",
+          "134",
+          "time/lat/lon"
+        ],
+        "tas": [
+          "tas",
+          "air_temperature_2m",
+          "K",
+          "167",
+          "time/lat/lon"
+        ],
+        "ts": [
+          "ts",
+          "surface_temperature",
+          "K",
+          "139",
+          "time/lat/lon"
+        ],
+        "pr": [
+          "pr",
+          "total_precipitation",
+          "m s-1",
+          "260",
+          "time/lat/lon"
+        ],
+        "evap": [
+          "evap",
+          "lwe_of_water_evaporation",
+          "m s-1",
+          "182",
+          "time/lat/lon"
+        ],
+        "prw": [
+          "prw",
+          "atmosphere_water_vapor_content",
+          "kg m-2",
+          "230",
+          "time/lat/lon"
+        ],
+        "wap": [
+          "wap",
+          "vertical_air_velocity",
+          "Pa s-1",
+          "135",
+          "time/lev/lat/lon"
+        ],
+        "lsm": [
+          "lsm",
+          "land_binary_mask",
+          "1",
+          "172",
+          "time/lat/lon"
+        ],
+        "sic": [
+          "sic",
+          "sea_ice_cover",
+          "1",
+          "210",
+          "time/lat/lon"
+        ],
+        "tso": [
+          "tso",
+          "climate_deep_soil_temperature",
+          "K",
+          "183",
+          "time/lat/lon"
+        ],
+        "prl": [
+          "prl",
+          "lwe_of_large_scale_precipitation",
+          "m s-1",
+          "142",
+          "time/lat/lon"
+        ],
+        "prc": [
+          "prc",
+          "convective_precipitation_rate",
+          "m s-1",
+          "143",
+          "time/lat/lon"
+        ],
+        "hfls": [
+          "hfls",
+          "surface_latent_heat_flux",
+          "W m-2",
+          "147",
+          "time/lat/lon"
+        ],
+        "hfss": [
+          "hfss",
+          "surface_sensible_heat_flux",
+          "W m-2",
+          "146",
+          "time/lat/lon"
+        ],
+        "rlut": [
+          "rlut",
+          "toa_net_longwave_flux",
+          "W m-2",
+          "179",
+          "time/lat/lon"
+        ],
+        "rsut": [
+          "rsut",
+          "toa_outgoing_shortwave_flux",
+          "W m-2",
+          "203",
+          "time/lat/lon"
+        ]
+      },
+      "actual_files_sha": {
+        "EE-planet-namelist": "f47b2a60977e62deaf258aea51a0bec76b98add90e0e19c80f4b3eff6ea27287",
+        "EE-plasim-namelist": "19832bb0c6f96eaa568a546f77dc42ac7bee62d4b029944b9c2f2bc333c70e6d",
+        "EE-diag.txt": "a808169da958af2caa0f3631e598f5a21f0cd4e84511e99e694edebc7363cd7e",
+        "EE-regular-metadata.npz": "d2493765b0b936d1652b27e11c21df78c9ae40ce0967e1578e17c6d552830ec9",
+        "EE-snapshot-metadata.npz": "d2493765b0b936d1652b27e11c21df78c9ae40ce0967e1578e17c6d552830ec9"
+      }
+    },
+    "LE": {
+      "runtime": {
+        "case": "LE",
+        "physical_days": 14,
+        "radius_Earth": 0.1961947633263331,
+        "year_days": 365.25,
+        "common": {
+          "rotationperiod": 1.0,
+          "gravity": 9.80665,
+          "obliquity": 23.4,
+          "eccentricity": 0.0,
+          "fixedorbit": true,
+          "keplerian": true,
+          "meananomaly0": 0.0,
+          "aquaplanet": true,
+          "timestep": 10.0,
+          "writefrequency": 1,
+          "snapshots": 144,
+          "otherargs": {
+            "NSTPW@plasim_namelist": "144",
+            "NDIAG@plasim_namelist": "144",
+            "TGR@plasim_namelist": "288.0"
+          },
+          "seaice": true,
+          "runsteps": 2016,
+          "resources": [
+            "/workspace/scratch/b46886e90ef6/w118-reference-model/N032_surf_0169.sra"
+          ]
+        },
+        "seconds": 126.11888405199994,
+        "workdir": "/workspace/scratch/b46886e90ef6/w118-reference-model/LE-14d",
+        "sst_sha256": "c77dd255b56503af1880259da67d7d5ef3fba5090a9d04c6f89dae3142980fde",
+        "source_version": "3.4.2"
+      },
+      "summary": {
+        "P_total_mm": 49.54314557273771,
+        "E_total_mm": 69.63116363230993,
+        "P_first_positive_day": 1,
+        "q_path_final_kg_m2": 20.0435031727387,
+        "T2m_final_daily_C": 15.749754570714856,
+        "wind_max_final_m_s": 45.53951644897461,
+        "wind_massweighted_final_proxy_m_s": 9.881670284048157,
+        "omega_max_final_Pa_s": 0.009377912618219852,
+        "warm_sst_first_day_C": 18.81538998318831,
+        "positive_precip_cells_final": 1548,
+        "E_minus_P_minus_final_vapour_proxy_mm": 0.04451488683352878
+      },
+      "daily": [
+        {
+          "step": 143,
+          "elapsed_day": 1,
+          "T2m_daily_mean_C": 12.680290000501486,
+          "surface_daily_mean_C": 18.83025428961048,
+          "surface_skin_snapshot_C": 18.81538998318831,
+          "water_path_snapshot_kg_m2": 3.9216914173312922,
+          "daily_precip_mm": 0.032267715736867715,
+          "daily_precip_max_cell_mm": 0.5223454236984253,
+          "daily_precip_positive_cells": 568,
+          "daily_evap_mm": 3.9860038792470185,
+          "wind_speed_sigma_mass_weighted_proxy_m_s": 0.2341445288020973,
+          "max_wind_speed_m_s": 2.530188798904419,
+          "mean_ps_hPa": 1011.0002498977778,
+          "max_abs_omega_Pa_s": 0.00046071503311395645,
+          "solar_declination_snapshot_deg": -22.621374130249023,
+          "sea_ice_fraction_snapshot": 0.0
+        },
+        {
+          "step": 287,
+          "elapsed_day": 2,
+          "T2m_daily_mean_C": 11.912434215681174,
+          "surface_daily_mean_C": 18.80455792006694,
+          "surface_skin_snapshot_C": 18.794331646570527,
+          "water_path_snapshot_kg_m2": 7.086758915884853,
+          "daily_precip_mm": 0.5692608797781566,
+          "daily_precip_max_cell_mm": 21.47590446472168,
+          "daily_precip_positive_cells": 899,
+          "daily_evap_mm": 3.7253315418381083,
+          "wind_speed_sigma_mass_weighted_proxy_m_s": 0.7509388648007609,
+          "max_wind_speed_m_s": 7.7777791023254395,
+          "mean_ps_hPa": 1011.0009097768177,
+          "max_abs_omega_Pa_s": 0.015670504420995712,
+          "solar_declination_snapshot_deg": -22.512300491333008,
+          "sea_ice_fraction_snapshot": 0.0
+        },
+        {
+          "step": 431,
+          "elapsed_day": 3,
+          "T2m_daily_mean_C": 12.128108871378345,
+          "surface_daily_mean_C": 18.773944099262735,
+          "surface_skin_snapshot_C": 18.75018547729485,
+          "water_path_snapshot_kg_m2": 9.056851227358848,
+          "daily_precip_mm": 3.3121795376040506,
+          "daily_precip_max_cell_mm": 66.44285583496094,
+          "daily_precip_positive_cells": 1076,
+          "daily_evap_mm": 5.298924582284878,
+          "wind_speed_sigma_mass_weighted_proxy_m_s": 2.170739035815032,
+          "max_wind_speed_m_s": 9.238078117370605,
+          "mean_ps_hPa": 1011.0035946373782,
+          "max_abs_omega_Pa_s": 0.012886682525277138,
+          "solar_declination_snapshot_deg": -22.396291732788086,
+          "sea_ice_fraction_snapshot": 0.0
+        },
+        {
+          "step": 575,
+          "elapsed_day": 4,
+          "T2m_daily_mean_C": 12.703693440258235,
+          "surface_daily_mean_C": 18.726157616885757,
+          "surface_skin_snapshot_C": 18.700626327424004,
+          "water_path_snapshot_kg_m2": 11.181877826222532,
+          "daily_precip_mm": 3.570338553462121,
+          "daily_precip_max_cell_mm": 63.07848358154297,
+          "daily_precip_positive_cells": 1506,
+          "daily_evap_mm": 5.691632452612595,
+          "wind_speed_sigma_mass_weighted_proxy_m_s": 3.266477093936283,
+          "max_wind_speed_m_s": 14.81486701965332,
+          "mean_ps_hPa": 1011.0071457077287,
+          "max_abs_omega_Pa_s": 0.011065376922488213,
+          "solar_declination_snapshot_deg": -22.273399353027344,
+          "sea_ice_fraction_snapshot": 0.0
+        },
+        {
+          "step": 719,
+          "elapsed_day": 5,
+          "T2m_daily_mean_C": 13.367194273554333,
+          "surface_daily_mean_C": 18.673117703389266,
+          "surface_skin_snapshot_C": 18.645264265267656,
+          "water_path_snapshot_kg_m2": 12.85537958387716,
+          "daily_precip_mm": 4.6523385890260265,
+          "daily_precip_max_cell_mm": 79.66996002197266,
+          "daily_precip_positive_cells": 1620,
+          "daily_evap_mm": 6.325726915773703,
+          "wind_speed_sigma_mass_weighted_proxy_m_s": 4.464512008060969,
+          "max_wind_speed_m_s": 17.87433433532715,
+          "mean_ps_hPa": 1011.0106912406419,
+          "max_abs_omega_Pa_s": 0.009763280861079693,
+          "solar_declination_snapshot_deg": -22.143674850463867,
+          "sea_ice_fraction_snapshot": 0.0
+        },
+        {
+          "step": 863,
+          "elapsed_day": 6,
+          "T2m_daily_mean_C": 13.982503435204592,
+          "surface_daily_mean_C": 18.61790167056256,
+          "surface_skin_snapshot_C": 18.591651618204196,
+          "water_path_snapshot_kg_m2": 14.083968137792944,
+          "daily_precip_mm": 5.1978958170520695,
+          "daily_precip_max_cell_mm": 81.3310317993164,
+          "daily_precip_positive_cells": 1747,
+          "daily_evap_mm": 6.4263342039970945,
+          "wind_speed_sigma_mass_weighted_proxy_m_s": 5.681075648124253,
+          "max_wind_speed_m_s": 26.976787567138672,
+          "mean_ps_hPa": 1011.0125029454509,
+          "max_abs_omega_Pa_s": 0.011258301325142384,
+          "solar_declination_snapshot_deg": -22.007177352905273,
+          "sea_ice_fraction_snapshot": 0.0
+        },
+        {
+          "step": 1007,
+          "elapsed_day": 7,
+          "T2m_daily_mean_C": 14.569160630518752,
+          "surface_daily_mean_C": 18.56886883457628,
+          "surface_skin_snapshot_C": 18.54839277496609,
+          "water_path_snapshot_kg_m2": 15.32010740350329,
+          "daily_precip_mm": 4.722543746360693,
+          "daily_precip_max_cell_mm": 57.98073196411133,
+          "daily_precip_positive_cells": 1802,
+          "daily_evap_mm": 5.9621800867759625,
+          "wind_speed_sigma_mass_weighted_proxy_m_s": 6.328282884869356,
+          "max_wind_speed_m_s": 34.59429168701172,
+          "mean_ps_hPa": 1011.0125279265277,
+          "max_abs_omega_Pa_s": 0.013138020411133766,
+          "solar_declination_snapshot_deg": -21.86396598815918,
+          "sea_ice_fraction_snapshot": 0.0
+        },
+        {
+          "step": 1151,
+          "elapsed_day": 8,
+          "T2m_daily_mean_C": 15.037152476868073,
+          "surface_daily_mean_C": 18.53011983599015,
+          "surface_skin_snapshot_C": 18.51366793582696,
+          "water_path_snapshot_kg_m2": 16.15568634558203,
+          "daily_precip_mm": 4.733404643586644,
+          "daily_precip_max_cell_mm": 63.02832794189453,
+          "daily_precip_positive_cells": 1719,
+          "daily_evap_mm": 5.566640584103209,
+          "wind_speed_sigma_mass_weighted_proxy_m_s": 7.033598385367208,
+          "max_wind_speed_m_s": 32.30510711669922,
+          "mean_ps_hPa": 1011.0116655342933,
+          "max_abs_omega_Pa_s": 0.011603989638388157,
+          "solar_declination_snapshot_deg": -21.714101791381836,
+          "sea_ice_fraction_snapshot": 0.0
+        },
+        {
+          "step": 1295,
+          "elapsed_day": 9,
+          "T2m_daily_mean_C": 15.356534401399017,
+          "surface_daily_mean_C": 18.499769622834606,
+          "surface_skin_snapshot_C": 18.48766650780749,
+          "water_path_snapshot_kg_m2": 17.116412161700403,
+          "daily_precip_mm": 4.1460692121759735,
+          "daily_precip_max_cell_mm": 65.31802368164062,
+          "daily_precip_positive_cells": 1718,
+          "daily_evap_mm": 5.111951614149984,
+          "wind_speed_sigma_mass_weighted_proxy_m_s": 7.506549801849275,
+          "max_wind_speed_m_s": 36.61101150512695,
+          "mean_ps_hPa": 1011.0110661757135,
+          "max_abs_omega_Pa_s": 0.009905016049742699,
+          "solar_declination_snapshot_deg": -21.557647705078125,
+          "sea_ice_fraction_snapshot": 0.0
+        },
+        {
+          "step": 1439,
+          "elapsed_day": 10,
+          "T2m_daily_mean_C": 15.52699005379094,
+          "surface_daily_mean_C": 18.477269351644964,
+          "surface_skin_snapshot_C": 18.468081319136672,
+          "water_path_snapshot_kg_m2": 17.996931007395883,
+          "daily_precip_mm": 3.822110636953604,
+          "daily_precip_max_cell_mm": 55.27650451660156,
+          "daily_precip_positive_cells": 1701,
+          "daily_evap_mm": 4.702561553802569,
+          "wind_speed_sigma_mass_weighted_proxy_m_s": 7.937968989754802,
+          "max_wind_speed_m_s": 37.2490234375,
+          "mean_ps_hPa": 1011.0101767027613,
+          "max_abs_omega_Pa_s": 0.007664665579795837,
+          "solar_declination_snapshot_deg": -21.394670486450195,
+          "sea_ice_fraction_snapshot": 0.0
+        },
+        {
+          "step": 1583,
+          "elapsed_day": 11,
+          "T2m_daily_mean_C": 15.658818356425854,
+          "surface_daily_mean_C": 18.460099900108048,
+          "surface_skin_snapshot_C": 18.452970103941198,
+          "water_path_snapshot_kg_m2": 18.62160122944872,
+          "daily_precip_mm": 3.7954685529930803,
+          "daily_precip_max_cell_mm": 57.48302459716797,
+          "daily_precip_positive_cells": 1691,
+          "daily_evap_mm": 4.422589153813852,
+          "wind_speed_sigma_mass_weighted_proxy_m_s": 8.376724507838288,
+          "max_wind_speed_m_s": 41.71408462524414,
+          "mean_ps_hPa": 1011.0093665117097,
+          "max_abs_omega_Pa_s": 0.007337470073252916,
+          "solar_declination_snapshot_deg": -21.22524070739746,
+          "sea_ice_fraction_snapshot": 0.0
+        },
+        {
+          "step": 1727,
+          "elapsed_day": 12,
+          "T2m_daily_mean_C": 15.715545633895204,
+          "surface_daily_mean_C": 18.44656104618184,
+          "surface_skin_snapshot_C": 18.440684880087247,
+          "water_path_snapshot_kg_m2": 19.275846912847506,
+          "daily_precip_mm": 3.577216628633658,
+          "daily_precip_max_cell_mm": 61.06361389160156,
+          "daily_precip_positive_cells": 1685,
+          "daily_evap_mm": 4.230350612504838,
+          "wind_speed_sigma_mass_weighted_proxy_m_s": 8.840472250929233,
+          "max_wind_speed_m_s": 43.750213623046875,
+          "mean_ps_hPa": 1011.0087066163428,
+          "max_abs_omega_Pa_s": 0.007641876116394997,
+          "solar_declination_snapshot_deg": -21.049428939819336,
+          "sea_ice_fraction_snapshot": 0.0
+        },
+        {
+          "step": 1871,
+          "elapsed_day": 13,
+          "T2m_daily_mean_C": 15.722614609534162,
+          "surface_daily_mean_C": 18.43515839199972,
+          "surface_skin_snapshot_C": 18.430020893326173,
+          "water_path_snapshot_kg_m2": 19.669015348389287,
+          "daily_precip_mm": 3.7445712776146682,
+          "daily_precip_max_cell_mm": 64.45221710205078,
+          "daily_precip_positive_cells": 1578,
+          "daily_evap_mm": 4.1372923612835075,
+          "wind_speed_sigma_mass_weighted_proxy_m_s": 9.368322742332266,
+          "max_wind_speed_m_s": 44.106082916259766,
+          "mean_ps_hPa": 1011.0079080379166,
+          "max_abs_omega_Pa_s": 0.007582445628941059,
+          "solar_declination_snapshot_deg": -20.867305755615234,
+          "sea_ice_fraction_snapshot": 0.0
+        },
+        {
+          "step": 2015,
+          "elapsed_day": 14,
+          "T2m_daily_mean_C": 15.749754570714856,
+          "surface_daily_mean_C": 18.425377337189502,
+          "surface_skin_snapshot_C": 18.421093891328724,
+          "water_path_snapshot_kg_m2": 20.0435031727387,
+          "daily_precip_mm": 3.667479781760094,
+          "daily_precip_max_cell_mm": 55.42364501953125,
+          "daily_precip_positive_cells": 1548,
+          "daily_evap_mm": 4.043644090122617,
+          "wind_speed_sigma_mass_weighted_proxy_m_s": 9.881670284048157,
+          "max_wind_speed_m_s": 45.53951644897461,
+          "mean_ps_hPa": 1011.0068344938918,
+          "max_abs_omega_Pa_s": 0.009377912618219852,
+          "solar_declination_snapshot_deg": -20.67894744873047,
+          "sea_ice_fraction_snapshot": 0.0
+        }
+      ],
+      "binary_sha256": "3eba66cb364fec1b14148d287082f9c7ed7061d735b7534596457160a7bf65ce",
+      "full_source_sha": {
+        "snapshot": "069406d6b6f0606deb7e328209b376bec4506e9014e92c9ac73abacf4b5128b7",
+        "regular": "9092830933c4ae0ebd0dd600799791df49286242197f20e4444c2bf2be146bb7",
+        "snapshot_raw": null,
+        "regular_raw": "37b8292f81e033d088a3bbebf37ea9aa08b6cf5b6173731d96bb8f20fb87df7b",
+        "restart": "d88b5f3d50176349454563c931152ba0023af064b1f958011e9df1fbdfc90348"
+      },
+      "decoded_snapshot": {
+        "lat": {
+          "shape": [
+            32
+          ],
+          "dtype": "float64",
+          "sha256": "a4ee0577664a99f22c748ff2142a90f38d53426dde994fb7995c297912d33c8f",
+          "finite_count": 32,
+          "n": 32
+        },
+        "lon": {
+          "shape": [
+            64
+          ],
+          "dtype": "float64",
+          "sha256": "2269c9d310117b48c4a1e91269a91076c22a1ff2cc04ce56e690a3efd9298ef8",
+          "finite_count": 64,
+          "n": 64
+        },
+        "lev": {
+          "shape": [
+            10
+          ],
+          "dtype": "float64",
+          "sha256": "d847ced1ed97d59d81970fdeb5dd24b14ac7643d0c8db81a36f737b154b501bd",
+          "finite_count": 10,
+          "n": 10
+        },
+        "levp": {
+          "shape": [
+            11
+          ],
+          "dtype": "float64",
+          "sha256": "40a69f10a84f6443ba765f050d0d65161adcd6bb052a4018803d47d3644a8f26",
+          "finite_count": 11,
+          "n": 11
+        },
+        "time": {
+          "shape": [
+            14
+          ],
+          "dtype": "int64",
+          "sha256": "53b18f29347cfeb1665dd035b23f3c49fa9d2d2916467903e74af468ab8e9161",
+          "finite_count": 14,
+          "n": 14
+        },
+        "ta": {
+          "shape": [
+            14,
+            10,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "21567b5641946de169393ec19a241315bf4d8acb874f424c006aac1ca0ed149c",
+          "finite_count": 286720,
+          "n": 286720
+        },
+        "ua": {
+          "shape": [
+            14,
+            10,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "7cad33876872b7a7b86065eb1047f6332483b8a6e31ab10447a114400546acb6",
+          "finite_count": 286720,
+          "n": 286720
+        },
+        "va": {
+          "shape": [
+            14,
+            10,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "c204d9492c8b76d70d0c53d28d756a08f949599aae12818f671dfd32b060bb68",
+          "finite_count": 286720,
+          "n": 286720
+        },
+        "hus": {
+          "shape": [
+            14,
+            10,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "f849741e8367fea9ab2ef0762e5daa610cc9d4b8db85897796fe3b2896af7604",
+          "finite_count": 286720,
+          "n": 286720
+        },
+        "ps": {
+          "shape": [
+            14,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "70b0cabdbe0ad4626c1eb6e37db28e65f57c8e4f74e6fe7e01c51ace600f32bc",
+          "finite_count": 28672,
+          "n": 28672
+        },
+        "tas": {
+          "shape": [
+            14,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "7bb725c97e3900d1ebbe9046cfdf2a9b34dbf65eae7531177a7da3fdb3d6f5cb",
+          "finite_count": 28672,
+          "n": 28672
+        },
+        "ts": {
+          "shape": [
+            14,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "52d78d71ca9e95486dc11f4c40c2f9fe13c1b32d4085ba839ecf12e9280077a1",
+          "finite_count": 28672,
+          "n": 28672
+        },
+        "pr": {
+          "shape": [
+            14,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "447f263c02cf97bf26b3306b155ebbd711bea2051fc7b5980ae24519f718dc46",
+          "finite_count": 28672,
+          "n": 28672
+        },
+        "evap": {
+          "shape": [
+            14,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "13cf53a5d085f3231c800ee2477e375729ef284b072132364d3e30c68df6c70a",
+          "finite_count": 28672,
+          "n": 28672
+        },
+        "prw": {
+          "shape": [
+            14,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "ff6e0cb763198fc4e668daa6b944808ebc7b3d10745168155d7fbe59fe5ecaa6",
+          "finite_count": 28672,
+          "n": 28672
+        },
+        "wap": {
+          "shape": [
+            14,
+            10,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "898500300269cf5bf746f6cc6781a2d8e2117bcf4c0c39f7d840d0ac25a0cf5a",
+          "finite_count": 286720,
+          "n": 286720
+        },
+        "lsm": {
+          "shape": [
+            14,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "96c94d0826105fe47c587fd79e8869ce5edbfbacdddab9f4f30c5fecba2ca6a3",
+          "finite_count": 28672,
+          "n": 28672
+        },
+        "sic": {
+          "shape": [
+            14,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "96c94d0826105fe47c587fd79e8869ce5edbfbacdddab9f4f30c5fecba2ca6a3",
+          "finite_count": 28672,
+          "n": 28672
+        },
+        "zdec": {
+          "shape": [
+            14
+          ],
+          "dtype": "float32",
+          "sha256": "7104341ef965e4d09f5f515a3edd3b1535439738ddc5f835928d7e24a970c338",
+          "finite_count": 14,
+          "n": 14
+        },
+        "nu": {
+          "shape": [
+            14
+          ],
+          "dtype": "float32",
+          "sha256": "4e7033ee969052f9f6ade7ada97e2c063d24c4157f5a9fff0939ce3afa41ae1c",
+          "finite_count": 14,
+          "n": 14
+        },
+        "lambda": {
+          "shape": [
+            14
+          ],
+          "dtype": "float32",
+          "sha256": "9876597e40905d25fd413c3fd45aa614e0de68960b3633462e4c486c406453dc",
+          "finite_count": 14,
+          "n": 14
+        },
+        "rdist": {
+          "shape": [
+            14
+          ],
+          "dtype": "float32",
+          "sha256": "6f91366959059ff671babcb62b4cf8b3dfd3c02bb5057674dd18ab30b9452d47",
+          "finite_count": 14,
+          "n": 14
+        },
+        "zg": {
+          "shape": [
+            14,
+            11,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "7e68ff2b6a831a30785ba04b26ab89b37577efb783d79480e7df57a0bcf84ea0",
+          "finite_count": 315392,
+          "n": 315392
+        },
+        "prl": {
+          "shape": [
+            14,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "8a1ece8c7be1beab3282e0da68583c4d3c37fc943856a94d2265edc66b924953",
+          "finite_count": 28672,
+          "n": 28672
+        },
+        "prc": {
+          "shape": [
+            14,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "8f9e49e03e0c47a6905078f4cb1c1b3f4206ca83f9edd8019e9e337933dfb735",
+          "finite_count": 28672,
+          "n": 28672
+        },
+        "hfls": {
+          "shape": [
+            14,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "28deb82819cbad4d7f1bbd1936443f85ea19141b42f442c3322126666f6bb089",
+          "finite_count": 28672,
+          "n": 28672
+        },
+        "hfss": {
+          "shape": [
+            14,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "241be01bbe554c85fb24f34bc1e63839fe93147db043cb41d827093fdd38469c",
+          "finite_count": 28672,
+          "n": 28672
+        },
+        "tso": {
+          "shape": [
+            14,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "96c94d0826105fe47c587fd79e8869ce5edbfbacdddab9f4f30c5fecba2ca6a3",
+          "finite_count": 28672,
+          "n": 28672
+        },
+        "rsut": {
+          "shape": [
+            14,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "6e99561a472485085adfd42e5f1207f989b07f40bd8b3c4e21d4ffceac49486f",
+          "finite_count": 28672,
+          "n": 28672
+        },
+        "rlut": {
+          "shape": [
+            14,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "74b6d2ad87e87c35183fed852eff23f6d916c2c894b77e9dc310866c845e0b3c",
+          "finite_count": 28672,
+          "n": 28672
+        }
+      },
+      "decoded_regular": {
+        "lat": {
+          "shape": [
+            32
+          ],
+          "dtype": "float64",
+          "sha256": "a4ee0577664a99f22c748ff2142a90f38d53426dde994fb7995c297912d33c8f",
+          "finite_count": 32,
+          "n": 32
+        },
+        "lon": {
+          "shape": [
+            64
+          ],
+          "dtype": "float64",
+          "sha256": "2269c9d310117b48c4a1e91269a91076c22a1ff2cc04ce56e690a3efd9298ef8",
+          "finite_count": 64,
+          "n": 64
+        },
+        "lev": {
+          "shape": [
+            10
+          ],
+          "dtype": "float64",
+          "sha256": "d847ced1ed97d59d81970fdeb5dd24b14ac7643d0c8db81a36f737b154b501bd",
+          "finite_count": 10,
+          "n": 10
+        },
+        "levp": {
+          "shape": [
+            11
+          ],
+          "dtype": "float64",
+          "sha256": "40a69f10a84f6443ba765f050d0d65161adcd6bb052a4018803d47d3644a8f26",
+          "finite_count": 11,
+          "n": 11
+        },
+        "time": {
+          "shape": [
+            14
+          ],
+          "dtype": "int64",
+          "sha256": "53b18f29347cfeb1665dd035b23f3c49fa9d2d2916467903e74af468ab8e9161",
+          "finite_count": 14,
+          "n": 14
+        },
+        "ta": {
+          "shape": [
+            14,
+            10,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "3b4b4ce2fc9126f30ce1d9710d1619e5a5d7bd3684f830046710bd1af285f606",
+          "finite_count": 286720,
+          "n": 286720
+        },
+        "ua": {
+          "shape": [
+            14,
+            10,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "4f4f4687ae3f7d367ec7c41f2ddac78aac811384b09aa56d3bd289f85ad980dd",
+          "finite_count": 286720,
+          "n": 286720
+        },
+        "va": {
+          "shape": [
+            14,
+            10,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "65d3362f3c7f521f1214010410e9d829bcc05301e0cf1dbef149acec4fa4fbb1",
+          "finite_count": 286720,
+          "n": 286720
+        },
+        "hus": {
+          "shape": [
+            14,
+            10,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "f849741e8367fea9ab2ef0762e5daa610cc9d4b8db85897796fe3b2896af7604",
+          "finite_count": 286720,
+          "n": 286720
+        },
+        "ps": {
+          "shape": [
+            14,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "59f9c2e218e7062ada7a3272e1d574eebed10f457d6fc48018904a6367c5a683",
+          "finite_count": 28672,
+          "n": 28672
+        },
+        "tas": {
+          "shape": [
+            14,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "65288101059931f387bfe0e30985e442d745143fb660baa9913f4b58756acadd",
+          "finite_count": 28672,
+          "n": 28672
+        },
+        "ts": {
+          "shape": [
+            14,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "9183f628c793d6d44eb25cb82f5343808c23136fbad974dcc42d2c0804acde1e",
+          "finite_count": 28672,
+          "n": 28672
+        },
+        "pr": {
+          "shape": [
+            14,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "88ec2a647ffe459462c774c9859e13c66d1206ccb3cdc2f5dbd9e6bc5ad88113",
+          "finite_count": 28672,
+          "n": 28672
+        },
+        "evap": {
+          "shape": [
+            14,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "7ab9e3ce7998415b016b2b4a89bffa15d6d2c37b1b64a67409a1489cf1dc740c",
+          "finite_count": 28672,
+          "n": 28672
+        },
+        "prw": {
+          "shape": [
+            14,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "faa8df4fb4278e8cf5ee8f1a460c506bccae3cbc2150a13f3add65c7e8bb9196",
+          "finite_count": 28672,
+          "n": 28672
+        },
+        "wap": {
+          "shape": [
+            14,
+            10,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "9823b62d9da6617c785e71f361033f90f3a831fcf7f013602139c9b7f3e4ac2f",
+          "finite_count": 286720,
+          "n": 286720
+        },
+        "lsm": {
+          "shape": [
+            14,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "96c94d0826105fe47c587fd79e8869ce5edbfbacdddab9f4f30c5fecba2ca6a3",
+          "finite_count": 28672,
+          "n": 28672
+        },
+        "sic": {
+          "shape": [
+            14,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "96c94d0826105fe47c587fd79e8869ce5edbfbacdddab9f4f30c5fecba2ca6a3",
+          "finite_count": 28672,
+          "n": 28672
+        },
+        "zdec": {
+          "shape": [
+            14
+          ],
+          "dtype": "float32",
+          "sha256": "db8d5a69c726aec8428f9a4481c6fd4c63d5426ec3dad1757f6b234ef28dfc24",
+          "finite_count": 14,
+          "n": 14
+        },
+        "nu": {
+          "shape": [
+            14
+          ],
+          "dtype": "float32",
+          "sha256": "95e2f702001829cfa1cc871d84dc553a7537bcec4bacf032f2ae6491a2a75406",
+          "finite_count": 14,
+          "n": 14
+        },
+        "lambda": {
+          "shape": [
+            14
+          ],
+          "dtype": "float32",
+          "sha256": "f046b39304246a4f748ea28b1bee7877087239f33faf1ebe90dc511c22178e7b",
+          "finite_count": 14,
+          "n": 14
+        },
+        "rdist": {
+          "shape": [
+            14
+          ],
+          "dtype": "float32",
+          "sha256": "6f91366959059ff671babcb62b4cf8b3dfd3c02bb5057674dd18ab30b9452d47",
+          "finite_count": 14,
+          "n": 14
+        },
+        "zg": {
+          "shape": [
+            14,
+            11,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "b821a3aadf1d35f73aaf12093849dc844c176aeafcec5b1dc0cb229e0a1c9567",
+          "finite_count": 315392,
+          "n": 315392
+        },
+        "prl": {
+          "shape": [
+            14,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "aa4c669a25bea61a6c07959fd8dd23427bce2207138232fe8e435f00ad8512e6",
+          "finite_count": 28672,
+          "n": 28672
+        },
+        "prc": {
+          "shape": [
+            14,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "8c381b30931d8d9127205811de64f0d6feae42453fdb886fad456a0a52f82f7f",
+          "finite_count": 28672,
+          "n": 28672
+        },
+        "hfls": {
+          "shape": [
+            14,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "e72bf10d3f728e7706acfc29045fc97f9a8441ab0e19b75af1ad9bc65f101ec0",
+          "finite_count": 28672,
+          "n": 28672
+        },
+        "hfss": {
+          "shape": [
+            14,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "4e93324f7b05bb35dc347f0fece2b76e59b86200e8989030db4ea3b78014fb71",
+          "finite_count": 28672,
+          "n": 28672
+        },
+        "tso": {
+          "shape": [
+            14,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "96c94d0826105fe47c587fd79e8869ce5edbfbacdddab9f4f30c5fecba2ca6a3",
+          "finite_count": 28672,
+          "n": 28672
+        },
+        "rsut": {
+          "shape": [
+            14,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "84421cf9e7b4f270b8bea80640891947b9679c73e3edfc75f0772802d4d04c75",
+          "finite_count": 28672,
+          "n": 28672
+        },
+        "rlut": {
+          "shape": [
+            14,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "c7aecf46cf48bc215a9707890dfd0d7770e307033d2d0b1ff529502a2eb8eb28",
+          "finite_count": 28672,
+          "n": 28672
+        }
+      },
+      "selected_daily_sha": "fb64cb81a2ba81f084a3a47cf02d0cf7d5e124065c1dc486c7645ff816bfd30e",
+      "selected_snapshot_sha": "c4ececc0d7527b8333d21f638d32019590ae34d4a36a0129cc7972c2384c1694",
+      "selected_snapshot_days": [
+        1,
+        4,
+        7,
+        14
+      ],
+      "selected_daily_bytes": 1018641,
+      "selected_snapshot_bytes": 1626100,
+      "selected_units": {
+        "lat": [
+          "lat",
+          "latitude",
+          "deg"
+        ],
+        "lon": [
+          "lon",
+          "longitude",
+          "deg"
+        ],
+        "lev": [
+          "lev",
+          "sigma_coordinate",
+          "nondimensional"
+        ],
+        "levp": [
+          "levp",
+          "half_sigma_coordinate",
+          "nondimensional"
+        ],
+        "time": [
+          "time",
+          "timestep_of_year",
+          "timesteps"
+        ],
+        "zdec": [
+          "zdec",
+          "solar_declination",
+          "deg",
+          "52",
+          "time"
+        ],
+        "ta": [
+          "ta",
+          "air_temperature",
+          "K",
+          "130",
+          "time/lev/lat/lon"
+        ],
+        "ua": [
+          "ua",
+          "eastward_wind",
+          "m s-1",
+          "131",
+          "time/lev/lat/lon"
+        ],
+        "va": [
+          "va",
+          "northward_wind",
+          "m s-1",
+          "132",
+          "time/lev/lat/lon"
+        ],
+        "hus": [
+          "hus",
+          "specific_humidity",
+          "1",
+          "133",
+          "time/lev/lat/lon"
+        ],
+        "ps": [
+          "ps",
+          "surface_air_pressure",
+          "hPa",
+          "134",
+          "time/lat/lon"
+        ],
+        "tas": [
+          "tas",
+          "air_temperature_2m",
+          "K",
+          "167",
+          "time/lat/lon"
+        ],
+        "ts": [
+          "ts",
+          "surface_temperature",
+          "K",
+          "139",
+          "time/lat/lon"
+        ],
+        "pr": [
+          "pr",
+          "total_precipitation",
+          "m s-1",
+          "260",
+          "time/lat/lon"
+        ],
+        "evap": [
+          "evap",
+          "lwe_of_water_evaporation",
+          "m s-1",
+          "182",
+          "time/lat/lon"
+        ],
+        "prw": [
+          "prw",
+          "atmosphere_water_vapor_content",
+          "kg m-2",
+          "230",
+          "time/lat/lon"
+        ],
+        "wap": [
+          "wap",
+          "vertical_air_velocity",
+          "Pa s-1",
+          "135",
+          "time/lev/lat/lon"
+        ],
+        "lsm": [
+          "lsm",
+          "land_binary_mask",
+          "1",
+          "172",
+          "time/lat/lon"
+        ],
+        "sic": [
+          "sic",
+          "sea_ice_cover",
+          "1",
+          "210",
+          "time/lat/lon"
+        ],
+        "tso": [
+          "tso",
+          "climate_deep_soil_temperature",
+          "K",
+          "183",
+          "time/lat/lon"
+        ],
+        "prl": [
+          "prl",
+          "lwe_of_large_scale_precipitation",
+          "m s-1",
+          "142",
+          "time/lat/lon"
+        ],
+        "prc": [
+          "prc",
+          "convective_precipitation_rate",
+          "m s-1",
+          "143",
+          "time/lat/lon"
+        ],
+        "hfls": [
+          "hfls",
+          "surface_latent_heat_flux",
+          "W m-2",
+          "147",
+          "time/lat/lon"
+        ],
+        "hfss": [
+          "hfss",
+          "surface_sensible_heat_flux",
+          "W m-2",
+          "146",
+          "time/lat/lon"
+        ],
+        "rlut": [
+          "rlut",
+          "toa_net_longwave_flux",
+          "W m-2",
+          "179",
+          "time/lat/lon"
+        ],
+        "rsut": [
+          "rsut",
+          "toa_outgoing_shortwave_flux",
+          "W m-2",
+          "203",
+          "time/lat/lon"
+        ]
+      },
+      "actual_files_sha": {
+        "LE-planet-namelist": "409dd0f01e698e8cef8ee145395ed095c730777344674b3b139da6b83c64e47d",
+        "LE-plasim-namelist": "19832bb0c6f96eaa568a546f77dc42ac7bee62d4b029944b9c2f2bc333c70e6d",
+        "LE-diag.txt": "a5b40625925a933a83723cb3698906684689dffee3671327b84781a501d142d6",
+        "LE-regular-metadata.npz": "d2493765b0b936d1652b27e11c21df78c9ae40ce0967e1578e17c6d552830ec9",
+        "LE-snapshot-metadata.npz": "d2493765b0b936d1652b27e11c21df78c9ae40ce0967e1578e17c6d552830ec9"
+      }
+    },
+    "EL": {
+      "runtime": {
+        "case": "EL",
+        "physical_days": 14,
+        "radius_Earth": 1.0,
+        "year_days": 56.0,
+        "common": {
+          "rotationperiod": 1.0,
+          "gravity": 9.80665,
+          "obliquity": 23.4,
+          "eccentricity": 0.0,
+          "fixedorbit": true,
+          "keplerian": true,
+          "meananomaly0": 0.0,
+          "aquaplanet": true,
+          "timestep": 10.0,
+          "writefrequency": 1,
+          "snapshots": 144,
+          "otherargs": {
+            "NSTPW@plasim_namelist": "144",
+            "NDIAG@plasim_namelist": "144",
+            "TGR@plasim_namelist": "288.0"
+          },
+          "seaice": true,
+          "runsteps": 2016,
+          "resources": [
+            "/workspace/scratch/b46886e90ef6/w118-reference-model/N032_surf_0169.sra"
+          ]
+        },
+        "seconds": 199.336630801,
+        "workdir": "/workspace/scratch/b46886e90ef6/w118-reference-model/EL-14d",
+        "sst_sha256": "c77dd255b56503af1880259da67d7d5ef3fba5090a9d04c6f89dae3142980fde",
+        "source_version": "3.4.2"
+      },
+      "summary": {
+        "P_total_mm": 29.58854213111488,
+        "E_total_mm": 52.08224214243543,
+        "P_first_positive_day": 1,
+        "q_path_final_kg_m2": 22.104782492126404,
+        "T2m_final_daily_C": 14.412632299865606,
+        "wind_max_final_m_s": 33.1169548034668,
+        "wind_massweighted_final_proxy_m_s": 5.654225473585454,
+        "omega_max_final_Pa_s": 0.003740187268704176,
+        "warm_sst_first_day_C": 18.815671319302623,
+        "positive_precip_cells_final": 1959,
+        "E_minus_P_minus_final_vapour_proxy_mm": 0.3889175191941483
+      },
+      "daily": [
+        {
+          "step": 143,
+          "elapsed_day": 1,
+          "T2m_daily_mean_C": 12.606439479920425,
+          "surface_daily_mean_C": 18.83027554595367,
+          "surface_skin_snapshot_C": 18.815671319302623,
+          "water_path_snapshot_kg_m2": 3.8248531479901593,
+          "daily_precip_mm": 0.0352792614052616,
+          "daily_precip_max_cell_mm": 0.5035436153411865,
+          "daily_precip_positive_cells": 631,
+          "daily_evap_mm": 3.950539289832324,
+          "wind_speed_sigma_mass_weighted_proxy_m_s": 0.113730295313394,
+          "max_wind_speed_m_s": 0.6379647254943848,
+          "mean_ps_hPa": 1011.0002104544061,
+          "max_abs_omega_Pa_s": 8.41317669255659e-05,
+          "solar_declination_snapshot_deg": -22.044147491455078,
+          "sea_ice_fraction_snapshot": 0.0
+        },
+        {
+          "step": 287,
+          "elapsed_day": 2,
+          "T2m_daily_mean_C": 11.794885312210226,
+          "surface_daily_mean_C": 18.804411595992633,
+          "surface_skin_snapshot_C": 18.796011173819352,
+          "water_path_snapshot_kg_m2": 7.008856841950027,
+          "daily_precip_mm": 0.2452584719710338,
+          "daily_precip_max_cell_mm": 3.267449378967285,
+          "daily_precip_positive_cells": 912,
+          "daily_evap_mm": 3.481523642644449,
+          "wind_speed_sigma_mass_weighted_proxy_m_s": 0.2533985100638979,
+          "max_wind_speed_m_s": 1.2297419309616089,
+          "mean_ps_hPa": 1011.0004175779228,
+          "max_abs_omega_Pa_s": 0.00017484815907664597,
+          "solar_declination_snapshot_deg": -21.00334930419922,
+          "sea_ice_fraction_snapshot": 0.0
+        },
+        {
+          "step": 431,
+          "elapsed_day": 3,
+          "T2m_daily_mean_C": 12.180733438354594,
+          "surface_daily_mean_C": 18.787563137992265,
+          "surface_skin_snapshot_C": 18.780252399866527,
+          "water_path_snapshot_kg_m2": 9.791838499950636,
+          "daily_precip_mm": 0.5604034895464056,
+          "daily_precip_max_cell_mm": 4.094192028045654,
+          "daily_precip_positive_cells": 1356,
+          "daily_evap_mm": 3.3878855888860477,
+          "wind_speed_sigma_mass_weighted_proxy_m_s": 0.524638587434602,
+          "max_wind_speed_m_s": 2.8046364784240723,
+          "mean_ps_hPa": 1011.0011296471138,
+          "max_abs_omega_Pa_s": 0.0009678421774879098,
+          "solar_declination_snapshot_deg": -19.69522476196289,
+          "sea_ice_fraction_snapshot": 0.0
+        },
+        {
+          "step": 575,
+          "elapsed_day": 4,
+          "T2m_daily_mean_C": 12.605507788520072,
+          "surface_daily_mean_C": 18.77125475859009,
+          "surface_skin_snapshot_C": 18.761858139441642,
+          "water_path_snapshot_kg_m2": 12.002842104771272,
+          "daily_precip_mm": 1.50357427026609,
+          "daily_precip_max_cell_mm": 12.919906616210938,
+          "daily_precip_positive_cells": 1433,
+          "daily_evap_mm": 3.753840256011828,
+          "wind_speed_sigma_mass_weighted_proxy_m_s": 1.1822286775406738,
+          "max_wind_speed_m_s": 7.1224470138549805,
+          "mean_ps_hPa": 1011.0033265990498,
+          "max_abs_omega_Pa_s": 0.0023349826224148273,
+          "solar_declination_snapshot_deg": -18.141984939575195,
+          "sea_ice_fraction_snapshot": 0.0
+        },
+        {
+          "step": 719,
+          "elapsed_day": 5,
+          "T2m_daily_mean_C": 12.885767049944661,
+          "surface_daily_mean_C": 18.750737643443642,
+          "surface_skin_snapshot_C": 18.73977814561829,
+          "water_path_snapshot_kg_m2": 13.884289087079512,
+          "daily_precip_mm": 2.114215645063652,
+          "daily_precip_max_cell_mm": 13.508845329284668,
+          "daily_precip_positive_cells": 1800,
+          "daily_evap_mm": 4.020983633428378,
+          "wind_speed_sigma_mass_weighted_proxy_m_s": 1.7320241765779927,
+          "max_wind_speed_m_s": 10.848126411437988,
+          "mean_ps_hPa": 1011.0067628421319,
+          "max_abs_omega_Pa_s": 0.0022297461982816458,
+          "solar_declination_snapshot_deg": -16.368453979492188,
+          "sea_ice_fraction_snapshot": 0.0
+        },
+        {
+          "step": 863,
+          "elapsed_day": 6,
+          "T2m_daily_mean_C": 13.254935302256342,
+          "surface_daily_mean_C": 18.730640199753225,
+          "surface_skin_snapshot_C": 18.721970162588775,
+          "water_path_snapshot_kg_m2": 15.462360004397702,
+          "daily_precip_mm": 2.229218017617095,
+          "daily_precip_max_cell_mm": 16.08074188232422,
+          "daily_precip_positive_cells": 1843,
+          "daily_evap_mm": 3.8374754494750394,
+          "wind_speed_sigma_mass_weighted_proxy_m_s": 2.0037630254593664,
+          "max_wind_speed_m_s": 10.067719459533691,
+          "mean_ps_hPa": 1011.0111004782793,
+          "max_abs_omega_Pa_s": 0.0033784848637878895,
+          "solar_declination_snapshot_deg": -14.401169776916504,
+          "sea_ice_fraction_snapshot": 0.0
+        },
+        {
+          "step": 1007,
+          "elapsed_day": 7,
+          "T2m_daily_mean_C": 13.47968643556976,
+          "surface_daily_mean_C": 18.712345855536228,
+          "surface_skin_snapshot_C": 18.701937959251268,
+          "water_path_snapshot_kg_m2": 16.829732462446152,
+          "daily_precip_mm": 2.576632928712888,
+          "daily_precip_max_cell_mm": 21.66979217529297,
+          "daily_precip_positive_cells": 1970,
+          "daily_evap_mm": 3.9676228949038785,
+          "wind_speed_sigma_mass_weighted_proxy_m_s": 2.7728773474930644,
+          "max_wind_speed_m_s": 17.696266174316406,
+          "mean_ps_hPa": 1011.0161088953371,
+          "max_abs_omega_Pa_s": 0.004191771615296602,
+          "solar_declination_snapshot_deg": -12.267632484436035,
+          "sea_ice_fraction_snapshot": 0.0
+        },
+        {
+          "step": 1151,
+          "elapsed_day": 8,
+          "T2m_daily_mean_C": 13.712710074773781,
+          "surface_daily_mean_C": 18.691004839319135,
+          "surface_skin_snapshot_C": 18.681120720036006,
+          "water_path_snapshot_kg_m2": 17.969191105951918,
+          "daily_precip_mm": 2.8757000068710514,
+          "daily_precip_max_cell_mm": 30.447011947631836,
+          "daily_precip_positive_cells": 1966,
+          "daily_evap_mm": 4.0336700287288245,
+          "wind_speed_sigma_mass_weighted_proxy_m_s": 3.1471857822990073,
+          "max_wind_speed_m_s": 18.76258659362793,
+          "mean_ps_hPa": 1011.0223323509653,
+          "max_abs_omega_Pa_s": 0.005200797226279974,
+          "solar_declination_snapshot_deg": -9.995749473571777,
+          "sea_ice_fraction_snapshot": 0.0
+        },
+        {
+          "step": 1295,
+          "elapsed_day": 9,
+          "T2m_daily_mean_C": 13.887998824865065,
+          "surface_daily_mean_C": 18.67161982529359,
+          "surface_skin_snapshot_C": 18.66180743317034,
+          "water_path_snapshot_kg_m2": 19.152459448109646,
+          "daily_precip_mm": 2.6966914720891033,
+          "daily_precip_max_cell_mm": 34.27841567993164,
+          "daily_precip_positive_cells": 2026,
+          "daily_evap_mm": 3.898829775513951,
+          "wind_speed_sigma_mass_weighted_proxy_m_s": 3.6497506771738926,
+          "max_wind_speed_m_s": 18.890125274658203,
+          "mean_ps_hPa": 1011.025891674733,
+          "max_abs_omega_Pa_s": 0.004768740385770798,
+          "solar_declination_snapshot_deg": -7.6134467124938965,
+          "sea_ice_fraction_snapshot": 0.0
+        },
+        {
+          "step": 1439,
+          "elapsed_day": 10,
+          "T2m_daily_mean_C": 14.026315348793503,
+          "surface_daily_mean_C": 18.652144670759014,
+          "surface_skin_snapshot_C": 18.64369847770604,
+          "water_path_snapshot_kg_m2": 20.06523354124943,
+          "daily_precip_mm": 2.84046549557919,
+          "daily_precip_max_cell_mm": 29.905698776245117,
+          "daily_precip_positive_cells": 2001,
+          "daily_evap_mm": 3.767385695970523,
+          "wind_speed_sigma_mass_weighted_proxy_m_s": 3.8878744538526266,
+          "max_wind_speed_m_s": 18.817224502563477,
+          "mean_ps_hPa": 1011.0305258558955,
+          "max_abs_omega_Pa_s": 0.002957443008199334,
+          "solar_declination_snapshot_deg": -5.148464679718018,
+          "sea_ice_fraction_snapshot": 0.0
+        },
+        {
+          "step": 1583,
+          "elapsed_day": 11,
+          "T2m_daily_mean_C": 14.096185749174197,
+          "surface_daily_mean_C": 18.636004569187094,
+          "surface_skin_snapshot_C": 18.628268911794407,
+          "water_path_snapshot_kg_m2": 20.95455903194528,
+          "daily_precip_mm": 2.5961749127044653,
+          "daily_precip_max_cell_mm": 18.302040100097656,
+          "daily_precip_positive_cells": 2039,
+          "daily_evap_mm": 3.501635652830368,
+          "wind_speed_sigma_mass_weighted_proxy_m_s": 4.009533824492923,
+          "max_wind_speed_m_s": 20.251113891601562,
+          "mean_ps_hPa": 1011.0329660836874,
+          "max_abs_omega_Pa_s": 0.003307889448478818,
+          "solar_declination_snapshot_deg": -2.6282808780670166,
+          "sea_ice_fraction_snapshot": 0.0
+        },
+        {
+          "step": 1727,
+          "elapsed_day": 12,
+          "T2m_daily_mean_C": 14.192066925025813,
+          "surface_daily_mean_C": 18.620266840350382,
+          "surface_skin_snapshot_C": 18.61251144952041,
+          "water_path_snapshot_kg_m2": 21.57535376100591,
+          "daily_precip_mm": 2.805643467524514,
+          "daily_precip_max_cell_mm": 17.523468017578125,
+          "daily_precip_positive_cells": 2036,
+          "daily_evap_mm": 3.436057880254708,
+          "wind_speed_sigma_mass_weighted_proxy_m_s": 4.3385818293922105,
+          "max_wind_speed_m_s": 26.214576721191406,
+          "mean_ps_hPa": 1011.035754319277,
+          "max_abs_omega_Pa_s": 0.002261124551296234,
+          "solar_declination_snapshot_deg": -0.08013863116502762,
+          "sea_ice_fraction_snapshot": 0.0
+        },
+        {
+          "step": 1871,
+          "elapsed_day": 13,
+          "T2m_daily_mean_C": 14.30348007029778,
+          "surface_daily_mean_C": 18.604726952735632,
+          "surface_skin_snapshot_C": 18.596593923305136,
+          "water_path_snapshot_kg_m2": 21.951398980752714,
+          "daily_precip_mm": 3.0621615952116237,
+          "daily_precip_max_cell_mm": 21.344079971313477,
+          "daily_precip_positive_cells": 2018,
+          "daily_evap_mm": 3.4416415195760335,
+          "wind_speed_sigma_mass_weighted_proxy_m_s": 4.951286788039163,
+          "max_wind_speed_m_s": 30.5632381439209,
+          "mean_ps_hPa": 1011.0383884413644,
+          "max_abs_omega_Pa_s": 0.003039004048332572,
+          "solar_declination_snapshot_deg": 2.468853712081909,
+          "sea_ice_fraction_snapshot": 0.0
+        },
+        {
+          "step": 2015,
+          "elapsed_day": 14,
+          "T2m_daily_mean_C": 14.412632299865606,
+          "surface_daily_mean_C": 18.587825718336262,
+          "surface_skin_snapshot_C": 18.57894472071314,
+          "water_path_snapshot_kg_m2": 22.104782492126404,
+          "daily_precip_mm": 3.4471230965525077,
+          "daily_precip_max_cell_mm": 27.486766815185547,
+          "daily_precip_positive_cells": 1959,
+          "daily_evap_mm": 3.603150834379084,
+          "wind_speed_sigma_mass_weighted_proxy_m_s": 5.654225473585454,
+          "max_wind_speed_m_s": 33.1169548034668,
+          "mean_ps_hPa": 1011.0414256209667,
+          "max_abs_omega_Pa_s": 0.003740187268704176,
+          "solar_declination_snapshot_deg": 4.9915924072265625,
+          "sea_ice_fraction_snapshot": 0.0
+        }
+      ],
+      "binary_sha256": "3eba66cb364fec1b14148d287082f9c7ed7061d735b7534596457160a7bf65ce",
+      "full_source_sha": {
+        "snapshot": "ebeb1d50f1c48de47a6b1c42f5e2b83f380df6c1b955c0f778ea165e694abc3d",
+        "regular": "8161abf9d0b3dd6fc8a32bff7fb1068e8540995d7daada2a5b32f0af031537a1",
+        "snapshot_raw": null,
+        "regular_raw": "317263590729ac1a774e510a314055b3b6163730cb36156a6c78ba7461e2b681",
+        "restart": "23f927a15fe918535a3a38966eb2bc99f5da7a4379911a101a604c212d6889b7"
+      },
+      "decoded_snapshot": {
+        "lat": {
+          "shape": [
+            32
+          ],
+          "dtype": "float64",
+          "sha256": "a4ee0577664a99f22c748ff2142a90f38d53426dde994fb7995c297912d33c8f",
+          "finite_count": 32,
+          "n": 32
+        },
+        "lon": {
+          "shape": [
+            64
+          ],
+          "dtype": "float64",
+          "sha256": "2269c9d310117b48c4a1e91269a91076c22a1ff2cc04ce56e690a3efd9298ef8",
+          "finite_count": 64,
+          "n": 64
+        },
+        "lev": {
+          "shape": [
+            10
+          ],
+          "dtype": "float64",
+          "sha256": "d847ced1ed97d59d81970fdeb5dd24b14ac7643d0c8db81a36f737b154b501bd",
+          "finite_count": 10,
+          "n": 10
+        },
+        "levp": {
+          "shape": [
+            11
+          ],
+          "dtype": "float64",
+          "sha256": "40a69f10a84f6443ba765f050d0d65161adcd6bb052a4018803d47d3644a8f26",
+          "finite_count": 11,
+          "n": 11
+        },
+        "time": {
+          "shape": [
+            14
+          ],
+          "dtype": "int64",
+          "sha256": "53b18f29347cfeb1665dd035b23f3c49fa9d2d2916467903e74af468ab8e9161",
+          "finite_count": 14,
+          "n": 14
+        },
+        "ta": {
+          "shape": [
+            14,
+            10,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "b51375a732a15cd22027c28ae182c71210673a63eb2ff5f4a3ca756b8f6595d9",
+          "finite_count": 286720,
+          "n": 286720
+        },
+        "ua": {
+          "shape": [
+            14,
+            10,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "e521d85cd09a88f731a17c6f0b26de93f21aaebd2cde8ce1c0f01c3b78930481",
+          "finite_count": 286720,
+          "n": 286720
+        },
+        "va": {
+          "shape": [
+            14,
+            10,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "8d1fc1cd8f353856c545a4f06e80ccce2969ddb5e9d80558a5c3b73fd11db49a",
+          "finite_count": 286720,
+          "n": 286720
+        },
+        "hus": {
+          "shape": [
+            14,
+            10,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "2ff9a1d67bdb13af0074ed79bf52f227a825492a7e1edf4540934a5c1fa4fd36",
+          "finite_count": 286720,
+          "n": 286720
+        },
+        "ps": {
+          "shape": [
+            14,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "71a16e5f60b93be5ce6f6bd8edf745fb4087eeb52e090bd458db1cc9e1d08b6a",
+          "finite_count": 28672,
+          "n": 28672
+        },
+        "tas": {
+          "shape": [
+            14,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "eb2c0e18354cf0e87a07b66bb656bfff183d4351d53f3f0a4aed6dc89e86a35e",
+          "finite_count": 28672,
+          "n": 28672
+        },
+        "ts": {
+          "shape": [
+            14,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "f900c09e2f06219a193f667b796683271dc00107a3f4008e350ff318c5c9e36d",
+          "finite_count": 28672,
+          "n": 28672
+        },
+        "pr": {
+          "shape": [
+            14,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "93cebceb4ec9edf1aa0b5f61a29c26a06aaff3a6e2efddc9caf42eae43b2be0f",
+          "finite_count": 28672,
+          "n": 28672
+        },
+        "evap": {
+          "shape": [
+            14,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "57deebda8d4d8461c607ac5e896fac3b931103834c140f9fe0dafa5cb06ae5e8",
+          "finite_count": 28672,
+          "n": 28672
+        },
+        "prw": {
+          "shape": [
+            14,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "737cf6c9544e452e4ad74fde0e06703c7c0b87d6fc44dbb313293e75c22aa596",
+          "finite_count": 28672,
+          "n": 28672
+        },
+        "wap": {
+          "shape": [
+            14,
+            10,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "ac8ddb59763ed474c8c1d1a535176dc2714caeb7383d9ae710c5a85868fc9939",
+          "finite_count": 286720,
+          "n": 286720
+        },
+        "lsm": {
+          "shape": [
+            14,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "96c94d0826105fe47c587fd79e8869ce5edbfbacdddab9f4f30c5fecba2ca6a3",
+          "finite_count": 28672,
+          "n": 28672
+        },
+        "sic": {
+          "shape": [
+            14,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "96c94d0826105fe47c587fd79e8869ce5edbfbacdddab9f4f30c5fecba2ca6a3",
+          "finite_count": 28672,
+          "n": 28672
+        },
+        "zdec": {
+          "shape": [
+            14
+          ],
+          "dtype": "float32",
+          "sha256": "176b912f106f46a2a62f9cb414658ef182c2cf391c8fda40457ba6c8a0bb756d",
+          "finite_count": 14,
+          "n": 14
+        },
+        "nu": {
+          "shape": [
+            14
+          ],
+          "dtype": "float32",
+          "sha256": "cc184b4cbb6f6826736f2a0fbf0f14bd6050ea827a5a084a0b6d973c6535f46f",
+          "finite_count": 14,
+          "n": 14
+        },
+        "lambda": {
+          "shape": [
+            14
+          ],
+          "dtype": "float32",
+          "sha256": "27e590b458e4bdbc18cbdb8a941c6dc559d0093582f155cbade505a901bd1863",
+          "finite_count": 14,
+          "n": 14
+        },
+        "rdist": {
+          "shape": [
+            14
+          ],
+          "dtype": "float32",
+          "sha256": "6f91366959059ff671babcb62b4cf8b3dfd3c02bb5057674dd18ab30b9452d47",
+          "finite_count": 14,
+          "n": 14
+        },
+        "zg": {
+          "shape": [
+            14,
+            11,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "a24da8bdeafbbc8e7789a7cd4811e5274f211866ae24efffbc1bab7cb6d0905d",
+          "finite_count": 315392,
+          "n": 315392
+        },
+        "prl": {
+          "shape": [
+            14,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "bd58096703841155e502fb26e0068c57fee59af549b3f59c0a193d442426d39b",
+          "finite_count": 28672,
+          "n": 28672
+        },
+        "prc": {
+          "shape": [
+            14,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "82f076a7e3ca06398983575164a14409fddf353a3b9b7e71555ab80d298f7d54",
+          "finite_count": 28672,
+          "n": 28672
+        },
+        "hfls": {
+          "shape": [
+            14,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "9ccc91cec9ea8c069fdfb9bcaa5262daeac510af2f0f836471a59a2facfee68d",
+          "finite_count": 28672,
+          "n": 28672
+        },
+        "hfss": {
+          "shape": [
+            14,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "dcb566091f2c4bec903a138a83960f86e62afa19765be3065bdd82ff1710c912",
+          "finite_count": 28672,
+          "n": 28672
+        },
+        "tso": {
+          "shape": [
+            14,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "96c94d0826105fe47c587fd79e8869ce5edbfbacdddab9f4f30c5fecba2ca6a3",
+          "finite_count": 28672,
+          "n": 28672
+        },
+        "rsut": {
+          "shape": [
+            14,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "3b86283bf6d3d102be5b88e50c970c56721e6accead714dffd3b0972e072fa42",
+          "finite_count": 28672,
+          "n": 28672
+        },
+        "rlut": {
+          "shape": [
+            14,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "34a77b5f6474e80c50c94f2403aaad24f935b076c1654b222c123a29ca95313b",
+          "finite_count": 28672,
+          "n": 28672
+        }
+      },
+      "decoded_regular": {
+        "lat": {
+          "shape": [
+            32
+          ],
+          "dtype": "float64",
+          "sha256": "a4ee0577664a99f22c748ff2142a90f38d53426dde994fb7995c297912d33c8f",
+          "finite_count": 32,
+          "n": 32
+        },
+        "lon": {
+          "shape": [
+            64
+          ],
+          "dtype": "float64",
+          "sha256": "2269c9d310117b48c4a1e91269a91076c22a1ff2cc04ce56e690a3efd9298ef8",
+          "finite_count": 64,
+          "n": 64
+        },
+        "lev": {
+          "shape": [
+            10
+          ],
+          "dtype": "float64",
+          "sha256": "d847ced1ed97d59d81970fdeb5dd24b14ac7643d0c8db81a36f737b154b501bd",
+          "finite_count": 10,
+          "n": 10
+        },
+        "levp": {
+          "shape": [
+            11
+          ],
+          "dtype": "float64",
+          "sha256": "40a69f10a84f6443ba765f050d0d65161adcd6bb052a4018803d47d3644a8f26",
+          "finite_count": 11,
+          "n": 11
+        },
+        "time": {
+          "shape": [
+            14
+          ],
+          "dtype": "int64",
+          "sha256": "53b18f29347cfeb1665dd035b23f3c49fa9d2d2916467903e74af468ab8e9161",
+          "finite_count": 14,
+          "n": 14
+        },
+        "ta": {
+          "shape": [
+            14,
+            10,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "6cb3488baa287851c0a440d358eaceef77f679c4c4d89dff903a66262739028f",
+          "finite_count": 286720,
+          "n": 286720
+        },
+        "ua": {
+          "shape": [
+            14,
+            10,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "77a27d598b6c6f41af8d3bd9c8f01d8965d2e464172f5ed1eb54aaa025671510",
+          "finite_count": 286720,
+          "n": 286720
+        },
+        "va": {
+          "shape": [
+            14,
+            10,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "935542cb2a1c0a4654de6bfaef4ce5814b11318a5df19b1586b740fd02f0e613",
+          "finite_count": 286720,
+          "n": 286720
+        },
+        "hus": {
+          "shape": [
+            14,
+            10,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "2ff9a1d67bdb13af0074ed79bf52f227a825492a7e1edf4540934a5c1fa4fd36",
+          "finite_count": 286720,
+          "n": 286720
+        },
+        "ps": {
+          "shape": [
+            14,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "ed3165a93a304eeddf5b116c57d836047ca44ecae4bc5853e2d4b853960a1e19",
+          "finite_count": 28672,
+          "n": 28672
+        },
+        "tas": {
+          "shape": [
+            14,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "34f283063d57bf54b7d98c0926e58628e180167a20a6b96bf4a14f1e81c2ade3",
+          "finite_count": 28672,
+          "n": 28672
+        },
+        "ts": {
+          "shape": [
+            14,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "f9e0293d5ceceb3da8aadaaa5b14f9cdb0e714697b7b193f43b3a6d1d0623240",
+          "finite_count": 28672,
+          "n": 28672
+        },
+        "pr": {
+          "shape": [
+            14,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "0aee5fdbd7def1628c344272efa770209a8d43dd41fc89dc351784b96f24b085",
+          "finite_count": 28672,
+          "n": 28672
+        },
+        "evap": {
+          "shape": [
+            14,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "11f812504086735f92addf7e8261424c3fd1f1c6033f16a29b9375920482e69d",
+          "finite_count": 28672,
+          "n": 28672
+        },
+        "prw": {
+          "shape": [
+            14,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "cdc5497a0a220809774712330e6a1746a375b1a4b344a384cb9029b63561636b",
+          "finite_count": 28672,
+          "n": 28672
+        },
+        "wap": {
+          "shape": [
+            14,
+            10,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "07b6525657bac89dfee256c94a13ebf17080830d64389e311c17cc648a0b893a",
+          "finite_count": 286720,
+          "n": 286720
+        },
+        "lsm": {
+          "shape": [
+            14,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "96c94d0826105fe47c587fd79e8869ce5edbfbacdddab9f4f30c5fecba2ca6a3",
+          "finite_count": 28672,
+          "n": 28672
+        },
+        "sic": {
+          "shape": [
+            14,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "96c94d0826105fe47c587fd79e8869ce5edbfbacdddab9f4f30c5fecba2ca6a3",
+          "finite_count": 28672,
+          "n": 28672
+        },
+        "zdec": {
+          "shape": [
+            14
+          ],
+          "dtype": "float32",
+          "sha256": "fd276e1ed9ec40cd10931fb78753564f540b6b2bd6acd2521fb5278c292ebc41",
+          "finite_count": 14,
+          "n": 14
+        },
+        "nu": {
+          "shape": [
+            14
+          ],
+          "dtype": "float32",
+          "sha256": "4075a28727b9dfeb438e31cb063e50b17aaea53d4b1f32847ae41d5e5f280440",
+          "finite_count": 14,
+          "n": 14
+        },
+        "lambda": {
+          "shape": [
+            14
+          ],
+          "dtype": "float32",
+          "sha256": "a4b173c754e6181cb9a27b808f7caa639a921629a70bc9182ceedfdba6ecbc3d",
+          "finite_count": 14,
+          "n": 14
+        },
+        "rdist": {
+          "shape": [
+            14
+          ],
+          "dtype": "float32",
+          "sha256": "6f91366959059ff671babcb62b4cf8b3dfd3c02bb5057674dd18ab30b9452d47",
+          "finite_count": 14,
+          "n": 14
+        },
+        "zg": {
+          "shape": [
+            14,
+            11,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "76596207a9b56dbb610843d5da9a55712d3a9bd068f77f4b67a73786f02e9b4e",
+          "finite_count": 315392,
+          "n": 315392
+        },
+        "prl": {
+          "shape": [
+            14,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "540f1259e6eb4bd58dcd0102681ab1113427c10984b2a73eb1206a6e081f327f",
+          "finite_count": 28672,
+          "n": 28672
+        },
+        "prc": {
+          "shape": [
+            14,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "321283a6fc648a18aec551fe8e039a4f8e86be17db105f0ce519a213832d1d09",
+          "finite_count": 28672,
+          "n": 28672
+        },
+        "hfls": {
+          "shape": [
+            14,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "5a1c2786f5842fb8fb47bf07fb0cd502865e609945ce9b8b927301204d24d7bd",
+          "finite_count": 28672,
+          "n": 28672
+        },
+        "hfss": {
+          "shape": [
+            14,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "8ba3a82eded421d3085f393823c1768f41a8a7bf5bf35bae435abf127d5dc6c2",
+          "finite_count": 28672,
+          "n": 28672
+        },
+        "tso": {
+          "shape": [
+            14,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "96c94d0826105fe47c587fd79e8869ce5edbfbacdddab9f4f30c5fecba2ca6a3",
+          "finite_count": 28672,
+          "n": 28672
+        },
+        "rsut": {
+          "shape": [
+            14,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "ade7b5ead6854dce70f9f8e209d9c4afd560e2983239fae5c837b87a9bb9c596",
+          "finite_count": 28672,
+          "n": 28672
+        },
+        "rlut": {
+          "shape": [
+            14,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "044b43589990bb0896b1a48201332b5b327d75ef98f3cb871081c81e2ffc7705",
+          "finite_count": 28672,
+          "n": 28672
+        }
+      },
+      "selected_daily_sha": "c2400b8a6aee609b0c10874afe23e905059c2245d85aaf0083c85a019cd71014",
+      "selected_snapshot_sha": "2ca8b02cbbe09b62998866c79b1d652f4b31b0864ebb70d23c7709ca04eec645",
+      "selected_snapshot_days": [
+        1,
+        4,
+        7,
+        14
+      ],
+      "selected_daily_bytes": 1063811,
+      "selected_snapshot_bytes": 1637576,
+      "selected_units": {
+        "lat": [
+          "lat",
+          "latitude",
+          "deg"
+        ],
+        "lon": [
+          "lon",
+          "longitude",
+          "deg"
+        ],
+        "lev": [
+          "lev",
+          "sigma_coordinate",
+          "nondimensional"
+        ],
+        "levp": [
+          "levp",
+          "half_sigma_coordinate",
+          "nondimensional"
+        ],
+        "time": [
+          "time",
+          "timestep_of_year",
+          "timesteps"
+        ],
+        "zdec": [
+          "zdec",
+          "solar_declination",
+          "deg",
+          "52",
+          "time"
+        ],
+        "ta": [
+          "ta",
+          "air_temperature",
+          "K",
+          "130",
+          "time/lev/lat/lon"
+        ],
+        "ua": [
+          "ua",
+          "eastward_wind",
+          "m s-1",
+          "131",
+          "time/lev/lat/lon"
+        ],
+        "va": [
+          "va",
+          "northward_wind",
+          "m s-1",
+          "132",
+          "time/lev/lat/lon"
+        ],
+        "hus": [
+          "hus",
+          "specific_humidity",
+          "1",
+          "133",
+          "time/lev/lat/lon"
+        ],
+        "ps": [
+          "ps",
+          "surface_air_pressure",
+          "hPa",
+          "134",
+          "time/lat/lon"
+        ],
+        "tas": [
+          "tas",
+          "air_temperature_2m",
+          "K",
+          "167",
+          "time/lat/lon"
+        ],
+        "ts": [
+          "ts",
+          "surface_temperature",
+          "K",
+          "139",
+          "time/lat/lon"
+        ],
+        "pr": [
+          "pr",
+          "total_precipitation",
+          "m s-1",
+          "260",
+          "time/lat/lon"
+        ],
+        "evap": [
+          "evap",
+          "lwe_of_water_evaporation",
+          "m s-1",
+          "182",
+          "time/lat/lon"
+        ],
+        "prw": [
+          "prw",
+          "atmosphere_water_vapor_content",
+          "kg m-2",
+          "230",
+          "time/lat/lon"
+        ],
+        "wap": [
+          "wap",
+          "vertical_air_velocity",
+          "Pa s-1",
+          "135",
+          "time/lev/lat/lon"
+        ],
+        "lsm": [
+          "lsm",
+          "land_binary_mask",
+          "1",
+          "172",
+          "time/lat/lon"
+        ],
+        "sic": [
+          "sic",
+          "sea_ice_cover",
+          "1",
+          "210",
+          "time/lat/lon"
+        ],
+        "tso": [
+          "tso",
+          "climate_deep_soil_temperature",
+          "K",
+          "183",
+          "time/lat/lon"
+        ],
+        "prl": [
+          "prl",
+          "lwe_of_large_scale_precipitation",
+          "m s-1",
+          "142",
+          "time/lat/lon"
+        ],
+        "prc": [
+          "prc",
+          "convective_precipitation_rate",
+          "m s-1",
+          "143",
+          "time/lat/lon"
+        ],
+        "hfls": [
+          "hfls",
+          "surface_latent_heat_flux",
+          "W m-2",
+          "147",
+          "time/lat/lon"
+        ],
+        "hfss": [
+          "hfss",
+          "surface_sensible_heat_flux",
+          "W m-2",
+          "146",
+          "time/lat/lon"
+        ],
+        "rlut": [
+          "rlut",
+          "toa_net_longwave_flux",
+          "W m-2",
+          "179",
+          "time/lat/lon"
+        ],
+        "rsut": [
+          "rsut",
+          "toa_outgoing_shortwave_flux",
+          "W m-2",
+          "203",
+          "time/lat/lon"
+        ]
+      },
+      "actual_files_sha": {
+        "EL-planet-namelist": "3c759feeb591eeb637c63cd06d513b25c1ce8f181677d6d7365325b8ac4e8691",
+        "EL-plasim-namelist": "1816ab5456b1012fa542ac9dcf836b50f27a535f789529f89983c2501cfca5eb",
+        "EL-diag.txt": "49b08f51e11fc612432370ec5e67b4416fbd6baad3ee7adc7dbe7d204d10b065",
+        "EL-regular-metadata.npz": "d2493765b0b936d1652b27e11c21df78c9ae40ce0967e1578e17c6d552830ec9",
+        "EL-snapshot-metadata.npz": "d2493765b0b936d1652b27e11c21df78c9ae40ce0967e1578e17c6d552830ec9"
+      }
+    },
+    "LL": {
+      "runtime": {
+        "case": "LL",
+        "physical_days": 14,
+        "radius_Earth": 0.1961947633263331,
+        "year_days": 56.0,
+        "common": {
+          "rotationperiod": 1.0,
+          "gravity": 9.80665,
+          "obliquity": 23.4,
+          "eccentricity": 0.0,
+          "fixedorbit": true,
+          "keplerian": true,
+          "meananomaly0": 0.0,
+          "aquaplanet": true,
+          "timestep": 10.0,
+          "writefrequency": 1,
+          "snapshots": 144,
+          "otherargs": {
+            "NSTPW@plasim_namelist": "144",
+            "NDIAG@plasim_namelist": "144",
+            "TGR@plasim_namelist": "288.0"
+          },
+          "seaice": true,
+          "runsteps": 2016,
+          "resources": [
+            "/workspace/scratch/b46886e90ef6/w118-reference-model/N032_surf_0169.sra"
+          ]
+        },
+        "seconds": 177.32713237400003,
+        "workdir": "/workspace/scratch/b46886e90ef6/w118-reference-model/LL-14d",
+        "sst_sha256": "c77dd255b56503af1880259da67d7d5ef3fba5090a9d04c6f89dae3142980fde",
+        "source_version": "3.4.2"
+      },
+      "summary": {
+        "P_total_mm": 49.15862663825366,
+        "E_total_mm": 70.24989797850847,
+        "P_first_positive_day": 1,
+        "q_path_final_kg_m2": 20.72180038421969,
+        "T2m_final_daily_C": 15.652980664158349,
+        "wind_max_final_m_s": 43.4272346496582,
+        "wind_massweighted_final_proxy_m_s": 10.035107542735556,
+        "omega_max_final_Pa_s": 0.006848406977951527,
+        "warm_sst_first_day_C": 18.815241388627783,
+        "positive_precip_cells_final": 1454,
+        "E_minus_P_minus_final_vapour_proxy_mm": 0.3694709560351228
+      },
+      "daily": [
+        {
+          "step": 143,
+          "elapsed_day": 1,
+          "T2m_daily_mean_C": 12.69118084059005,
+          "surface_daily_mean_C": 18.830181257875665,
+          "surface_skin_snapshot_C": 18.815241388627783,
+          "water_path_snapshot_kg_m2": 3.865133484900559,
+          "daily_precip_mm": 0.030622558384623834,
+          "daily_precip_max_cell_mm": 0.513893723487854,
+          "daily_precip_positive_cells": 570,
+          "daily_evap_mm": 3.987516227387352,
+          "wind_speed_sigma_mass_weighted_proxy_m_s": 0.22651076222296032,
+          "max_wind_speed_m_s": 2.5084211826324463,
+          "mean_ps_hPa": 1011.000262671773,
+          "max_abs_omega_Pa_s": 0.0004609324096236378,
+          "solar_declination_snapshot_deg": -22.044147491455078,
+          "sea_ice_fraction_snapshot": 0.0
+        },
+        {
+          "step": 287,
+          "elapsed_day": 2,
+          "T2m_daily_mean_C": 11.916983584761283,
+          "surface_daily_mean_C": 18.804217745796677,
+          "surface_skin_snapshot_C": 18.79415856437356,
+          "water_path_snapshot_kg_m2": 7.023690889522265,
+          "daily_precip_mm": 0.5080976166742337,
+          "daily_precip_max_cell_mm": 17.657405853271484,
+          "daily_precip_positive_cells": 898,
+          "daily_evap_mm": 3.7076877113519533,
+          "wind_speed_sigma_mass_weighted_proxy_m_s": 0.6963521815706439,
+          "max_wind_speed_m_s": 7.162790775299072,
+          "mean_ps_hPa": 1011.0008725202249,
+          "max_abs_omega_Pa_s": 0.014020739123225212,
+          "solar_declination_snapshot_deg": -21.00334930419922,
+          "sea_ice_fraction_snapshot": 0.0
+        },
+        {
+          "step": 431,
+          "elapsed_day": 3,
+          "T2m_daily_mean_C": 12.129296978761715,
+          "surface_daily_mean_C": 18.77451786048482,
+          "surface_skin_snapshot_C": 18.751287147924813,
+          "water_path_snapshot_kg_m2": 8.971117303018508,
+          "daily_precip_mm": 3.2008835603390207,
+          "daily_precip_max_cell_mm": 68.16272735595703,
+          "daily_precip_positive_cells": 1045,
+          "daily_evap_mm": 5.193581205065529,
+          "wind_speed_sigma_mass_weighted_proxy_m_s": 2.08374817087038,
+          "max_wind_speed_m_s": 9.703267097473145,
+          "mean_ps_hPa": 1011.0034164860975,
+          "max_abs_omega_Pa_s": 0.010396376252174377,
+          "solar_declination_snapshot_deg": -19.69522476196289,
+          "sea_ice_fraction_snapshot": 0.0
+        },
+        {
+          "step": 575,
+          "elapsed_day": 4,
+          "T2m_daily_mean_C": 12.683615176556941,
+          "surface_daily_mean_C": 18.72736795039225,
+          "surface_skin_snapshot_C": 18.702049163520712,
+          "water_path_snapshot_kg_m2": 11.096894939515163,
+          "daily_precip_mm": 3.500136985702041,
+          "daily_precip_max_cell_mm": 55.230438232421875,
+          "daily_precip_positive_cells": 1487,
+          "daily_evap_mm": 5.654001701506223,
+          "wind_speed_sigma_mass_weighted_proxy_m_s": 3.1792506878113405,
+          "max_wind_speed_m_s": 14.211747169494629,
+          "mean_ps_hPa": 1011.00695485609,
+          "max_abs_omega_Pa_s": 0.013953532092273235,
+          "solar_declination_snapshot_deg": -18.141984939575195,
+          "sea_ice_fraction_snapshot": 0.0
+        },
+        {
+          "step": 719,
+          "elapsed_day": 5,
+          "T2m_daily_mean_C": 13.340496298130006,
+          "surface_daily_mean_C": 18.674385662277814,
+          "surface_skin_snapshot_C": 18.64586990881844,
+          "water_path_snapshot_kg_m2": 12.812328989213254,
+          "daily_precip_mm": 4.625909415261115,
+          "daily_precip_max_cell_mm": 70.52284240722656,
+          "daily_precip_positive_cells": 1622,
+          "daily_evap_mm": 6.373044714372839,
+          "wind_speed_sigma_mass_weighted_proxy_m_s": 4.381044828094438,
+          "max_wind_speed_m_s": 18.300493240356445,
+          "mean_ps_hPa": 1011.0107064043111,
+          "max_abs_omega_Pa_s": 0.011600359342992306,
+          "solar_declination_snapshot_deg": -16.368453979492188,
+          "sea_ice_fraction_snapshot": 0.0
+        },
+        {
+          "step": 863,
+          "elapsed_day": 6,
+          "T2m_daily_mean_C": 13.934399357523432,
+          "surface_daily_mean_C": 18.61767184633527,
+          "surface_skin_snapshot_C": 18.590575396865688,
+          "water_path_snapshot_kg_m2": 14.088810444754639,
+          "daily_precip_mm": 5.160858072534318,
+          "daily_precip_max_cell_mm": 76.74789428710938,
+          "daily_precip_positive_cells": 1793,
+          "daily_evap_mm": 6.454411302384768,
+          "wind_speed_sigma_mass_weighted_proxy_m_s": 5.6200977302677675,
+          "max_wind_speed_m_s": 25.136348724365234,
+          "mean_ps_hPa": 1011.0128250601433,
+          "max_abs_omega_Pa_s": 0.014658872969448566,
+          "solar_declination_snapshot_deg": -14.401169776916504,
+          "sea_ice_fraction_snapshot": 0.0
+        },
+        {
+          "step": 1007,
+          "elapsed_day": 7,
+          "T2m_daily_mean_C": 14.494466959112401,
+          "surface_daily_mean_C": 18.56679161758609,
+          "surface_skin_snapshot_C": 18.54471992379888,
+          "water_path_snapshot_kg_m2": 15.224106171571776,
+          "daily_precip_mm": 4.905300784146103,
+          "daily_precip_max_cell_mm": 68.88624572753906,
+          "daily_precip_positive_cells": 1847,
+          "daily_evap_mm": 6.057562849944448,
+          "wind_speed_sigma_mass_weighted_proxy_m_s": 6.350407613008691,
+          "max_wind_speed_m_s": 37.49961471557617,
+          "mean_ps_hPa": 1011.0128479544971,
+          "max_abs_omega_Pa_s": 0.01210674550384283,
+          "solar_declination_snapshot_deg": -12.267632484436035,
+          "sea_ice_fraction_snapshot": 0.0
+        },
+        {
+          "step": 1151,
+          "elapsed_day": 8,
+          "T2m_daily_mean_C": 14.96834242710571,
+          "surface_daily_mean_C": 18.524893280845845,
+          "surface_skin_snapshot_C": 18.506896202793712,
+          "water_path_snapshot_kg_m2": 16.03133936183442,
+          "daily_precip_mm": 4.883097683770346,
+          "daily_precip_max_cell_mm": 81.72564697265625,
+          "daily_precip_positive_cells": 1773,
+          "daily_evap_mm": 5.703138761230066,
+          "wind_speed_sigma_mass_weighted_proxy_m_s": 7.099528113598091,
+          "max_wind_speed_m_s": 32.168251037597656,
+          "mean_ps_hPa": 1011.0120870423625,
+          "max_abs_omega_Pa_s": 0.01060306467115879,
+          "solar_declination_snapshot_deg": -9.995749473571777,
+          "sea_ice_fraction_snapshot": 0.0
+        },
+        {
+          "step": 1295,
+          "elapsed_day": 9,
+          "T2m_daily_mean_C": 15.343078260308346,
+          "surface_daily_mean_C": 18.492072993552483,
+          "surface_skin_snapshot_C": 18.47961503081973,
+          "water_path_snapshot_kg_m2": 17.055138485515158,
+          "daily_precip_mm": 4.111762033061919,
+          "daily_precip_max_cell_mm": 66.50638580322266,
+          "daily_precip_positive_cells": 1696,
+          "daily_evap_mm": 5.156048923157647,
+          "wind_speed_sigma_mass_weighted_proxy_m_s": 7.468121119037823,
+          "max_wind_speed_m_s": 35.9942512512207,
+          "mean_ps_hPa": 1011.0115471595736,
+          "max_abs_omega_Pa_s": 0.008635463193058968,
+          "solar_declination_snapshot_deg": -7.6134467124938965,
+          "sea_ice_fraction_snapshot": 0.0
+        },
+        {
+          "step": 1439,
+          "elapsed_day": 10,
+          "T2m_daily_mean_C": 15.546233814973561,
+          "surface_daily_mean_C": 18.46917788607061,
+          "surface_skin_snapshot_C": 18.459940630992662,
+          "water_path_snapshot_kg_m2": 17.967513505868375,
+          "daily_precip_mm": 3.7524212032541278,
+          "daily_precip_max_cell_mm": 55.1297492980957,
+          "daily_precip_positive_cells": 1733,
+          "daily_evap_mm": 4.676243950640227,
+          "wind_speed_sigma_mass_weighted_proxy_m_s": 7.913298415305904,
+          "max_wind_speed_m_s": 36.540164947509766,
+          "mean_ps_hPa": 1011.010650665618,
+          "max_abs_omega_Pa_s": 0.009083785116672516,
+          "solar_declination_snapshot_deg": -5.148464679718018,
+          "sea_ice_fraction_snapshot": 0.0
+        },
+        {
+          "step": 1583,
+          "elapsed_day": 11,
+          "T2m_daily_mean_C": 15.629129644096338,
+          "surface_daily_mean_C": 18.4517048401097,
+          "surface_skin_snapshot_C": 18.444464522012595,
+          "water_path_snapshot_kg_m2": 18.6679426613902,
+          "daily_precip_mm": 3.6908321779651883,
+          "daily_precip_max_cell_mm": 57.7496223449707,
+          "daily_precip_positive_cells": 1670,
+          "daily_evap_mm": 4.404780836932368,
+          "wind_speed_sigma_mass_weighted_proxy_m_s": 8.326603109942539,
+          "max_wind_speed_m_s": 39.529170989990234,
+          "mean_ps_hPa": 1011.0099131795932,
+          "max_abs_omega_Pa_s": 0.007391568273305893,
+          "solar_declination_snapshot_deg": -2.6282808780670166,
+          "sea_ice_fraction_snapshot": 0.0
+        },
+        {
+          "step": 1727,
+          "elapsed_day": 12,
+          "T2m_daily_mean_C": 15.69711046845282,
+          "surface_daily_mean_C": 18.438172110499636,
+          "surface_skin_snapshot_C": 18.43210498808503,
+          "water_path_snapshot_kg_m2": 19.29871748205862,
+          "daily_precip_mm": 3.6017311385396464,
+          "daily_precip_max_cell_mm": 65.31426239013672,
+          "daily_precip_positive_cells": 1661,
+          "daily_evap_mm": 4.246676430689027,
+          "wind_speed_sigma_mass_weighted_proxy_m_s": 8.826289753506638,
+          "max_wind_speed_m_s": 39.99514389038086,
+          "mean_ps_hPa": 1011.0094002963001,
+          "max_abs_omega_Pa_s": 0.008622730150818825,
+          "solar_declination_snapshot_deg": -0.08013863116502762,
+          "sea_ice_fraction_snapshot": 0.0
+        },
+        {
+          "step": 1871,
+          "elapsed_day": 13,
+          "T2m_daily_mean_C": 15.69604593643544,
+          "surface_daily_mean_C": 18.425884918608517,
+          "surface_skin_snapshot_C": 18.41983128440154,
+          "water_path_snapshot_kg_m2": 19.95397109487914,
+          "daily_precip_mm": 3.5809269735146376,
+          "daily_precip_max_cell_mm": 60.35590362548828,
+          "daily_precip_positive_cells": 1584,
+          "daily_evap_mm": 4.246497840515249,
+          "wind_speed_sigma_mass_weighted_proxy_m_s": 9.439733596281126,
+          "max_wind_speed_m_s": 42.61365509033203,
+          "mean_ps_hPa": 1011.0084277290591,
+          "max_abs_omega_Pa_s": 0.008410059846937656,
+          "solar_declination_snapshot_deg": 2.468853712081909,
+          "sea_ice_fraction_snapshot": 0.0
+        },
+        {
+          "step": 2015,
+          "elapsed_day": 14,
+          "T2m_daily_mean_C": 15.652980664158349,
+          "surface_daily_mean_C": 18.412750584839046,
+          "surface_skin_snapshot_C": 18.405626862745407,
+          "water_path_snapshot_kg_m2": 20.72180038421969,
+          "daily_precip_mm": 3.606046435106335,
+          "daily_precip_max_cell_mm": 58.95827865600586,
+          "daily_precip_positive_cells": 1454,
+          "daily_evap_mm": 4.388705523330776,
+          "wind_speed_sigma_mass_weighted_proxy_m_s": 10.035107542735556,
+          "max_wind_speed_m_s": 43.4272346496582,
+          "mean_ps_hPa": 1011.0068794980873,
+          "max_abs_omega_Pa_s": 0.006848406977951527,
+          "solar_declination_snapshot_deg": 4.9915924072265625,
+          "sea_ice_fraction_snapshot": 0.0
+        }
+      ],
+      "binary_sha256": "3eba66cb364fec1b14148d287082f9c7ed7061d735b7534596457160a7bf65ce",
+      "full_source_sha": {
+        "snapshot": "a8e9bb806ef8a634d0c470770177b3d2e1f300a5d1912c25fc64e6b7ba68ad87",
+        "regular": "f71fb6ae9c771a5123c9816565866fc0094b8338cbe574ecffcb8f146f1549c3",
+        "snapshot_raw": null,
+        "regular_raw": "d4d7f4daca81948a8c6a6741de1aa1e8782475428adc961c1bc98e96d17d82ff",
+        "restart": "c78c6da7fbe931e90cf215a40dca8c9292dc6f92fd170faad4eaa7405f86f9e4"
+      },
+      "decoded_snapshot": {
+        "lat": {
+          "shape": [
+            32
+          ],
+          "dtype": "float64",
+          "sha256": "a4ee0577664a99f22c748ff2142a90f38d53426dde994fb7995c297912d33c8f",
+          "finite_count": 32,
+          "n": 32
+        },
+        "lon": {
+          "shape": [
+            64
+          ],
+          "dtype": "float64",
+          "sha256": "2269c9d310117b48c4a1e91269a91076c22a1ff2cc04ce56e690a3efd9298ef8",
+          "finite_count": 64,
+          "n": 64
+        },
+        "lev": {
+          "shape": [
+            10
+          ],
+          "dtype": "float64",
+          "sha256": "d847ced1ed97d59d81970fdeb5dd24b14ac7643d0c8db81a36f737b154b501bd",
+          "finite_count": 10,
+          "n": 10
+        },
+        "levp": {
+          "shape": [
+            11
+          ],
+          "dtype": "float64",
+          "sha256": "40a69f10a84f6443ba765f050d0d65161adcd6bb052a4018803d47d3644a8f26",
+          "finite_count": 11,
+          "n": 11
+        },
+        "time": {
+          "shape": [
+            14
+          ],
+          "dtype": "int64",
+          "sha256": "53b18f29347cfeb1665dd035b23f3c49fa9d2d2916467903e74af468ab8e9161",
+          "finite_count": 14,
+          "n": 14
+        },
+        "ta": {
+          "shape": [
+            14,
+            10,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "1c9e736f8ab0098e804cfedad3db77c663a11a6019ba1c292991a70b0ad2e8b0",
+          "finite_count": 286720,
+          "n": 286720
+        },
+        "ua": {
+          "shape": [
+            14,
+            10,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "ab0099370f8790032621465ee6cf0f797741cfbb640029944c7a29aa6dbc7095",
+          "finite_count": 286720,
+          "n": 286720
+        },
+        "va": {
+          "shape": [
+            14,
+            10,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "37199468cbba75ff8fe5c2a9ee8aa07e387e6f69641ced72b81b7cdb4e950c51",
+          "finite_count": 286720,
+          "n": 286720
+        },
+        "hus": {
+          "shape": [
+            14,
+            10,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "0fa82ee040a4062dafdbf893500de25248e9ed80f35ae91c4efbb2a89d829685",
+          "finite_count": 286720,
+          "n": 286720
+        },
+        "ps": {
+          "shape": [
+            14,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "12a81dceb6ba7c60440c743a5e18aba37db709530fa9142487a5d660bad7066a",
+          "finite_count": 28672,
+          "n": 28672
+        },
+        "tas": {
+          "shape": [
+            14,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "32500025acef7d21773e4b0f8df2e4b03f5ab86db7cfecd586be7879365f33ba",
+          "finite_count": 28672,
+          "n": 28672
+        },
+        "ts": {
+          "shape": [
+            14,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "5e220c6861d8647122b80d706760f8f0193d3c5eaa2b65710c397263cf3ca7a5",
+          "finite_count": 28672,
+          "n": 28672
+        },
+        "pr": {
+          "shape": [
+            14,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "77b2997ad53b8ae90f85d7c1cb0d6f93bcf3469d6acfa266fd4ba86019d98f0c",
+          "finite_count": 28672,
+          "n": 28672
+        },
+        "evap": {
+          "shape": [
+            14,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "aadabd1991550b215314d85bfece05d79f8fc031d0eec18f0f3a987008350e6a",
+          "finite_count": 28672,
+          "n": 28672
+        },
+        "prw": {
+          "shape": [
+            14,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "5eba7e9cb56d771a63df4fd156ea4431d620b63df687c16ae8dbfa2c043f34ef",
+          "finite_count": 28672,
+          "n": 28672
+        },
+        "wap": {
+          "shape": [
+            14,
+            10,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "4eefc3b6b925634a70d9af9d9b7c699bb01888c95e423a50dd861f94beb59c25",
+          "finite_count": 286720,
+          "n": 286720
+        },
+        "lsm": {
+          "shape": [
+            14,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "96c94d0826105fe47c587fd79e8869ce5edbfbacdddab9f4f30c5fecba2ca6a3",
+          "finite_count": 28672,
+          "n": 28672
+        },
+        "sic": {
+          "shape": [
+            14,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "96c94d0826105fe47c587fd79e8869ce5edbfbacdddab9f4f30c5fecba2ca6a3",
+          "finite_count": 28672,
+          "n": 28672
+        },
+        "zdec": {
+          "shape": [
+            14
+          ],
+          "dtype": "float32",
+          "sha256": "176b912f106f46a2a62f9cb414658ef182c2cf391c8fda40457ba6c8a0bb756d",
+          "finite_count": 14,
+          "n": 14
+        },
+        "nu": {
+          "shape": [
+            14
+          ],
+          "dtype": "float32",
+          "sha256": "cc184b4cbb6f6826736f2a0fbf0f14bd6050ea827a5a084a0b6d973c6535f46f",
+          "finite_count": 14,
+          "n": 14
+        },
+        "lambda": {
+          "shape": [
+            14
+          ],
+          "dtype": "float32",
+          "sha256": "27e590b458e4bdbc18cbdb8a941c6dc559d0093582f155cbade505a901bd1863",
+          "finite_count": 14,
+          "n": 14
+        },
+        "rdist": {
+          "shape": [
+            14
+          ],
+          "dtype": "float32",
+          "sha256": "6f91366959059ff671babcb62b4cf8b3dfd3c02bb5057674dd18ab30b9452d47",
+          "finite_count": 14,
+          "n": 14
+        },
+        "zg": {
+          "shape": [
+            14,
+            11,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "e740deb1da7b76049ea95ef049182c757e8aed204f19280cc6819e11f88a05bf",
+          "finite_count": 315392,
+          "n": 315392
+        },
+        "prl": {
+          "shape": [
+            14,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "7b4f4b6b6a011867c8449b6bd7091b84ad940731af76d1867d9dbe78a5fb43e3",
+          "finite_count": 28672,
+          "n": 28672
+        },
+        "prc": {
+          "shape": [
+            14,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "fca45be414860158dcd55f5d64a43e97a12e33a3e354f8043d3aab31d540fe1c",
+          "finite_count": 28672,
+          "n": 28672
+        },
+        "hfls": {
+          "shape": [
+            14,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "b836577aa9c149acb00b573931dc907a8d6270b3a8d8fcc65cf522d2a49bd051",
+          "finite_count": 28672,
+          "n": 28672
+        },
+        "hfss": {
+          "shape": [
+            14,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "6ff30a83187f3221032cb8952e342c26af7778eb4c688870b2ac59587435b2cf",
+          "finite_count": 28672,
+          "n": 28672
+        },
+        "tso": {
+          "shape": [
+            14,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "96c94d0826105fe47c587fd79e8869ce5edbfbacdddab9f4f30c5fecba2ca6a3",
+          "finite_count": 28672,
+          "n": 28672
+        },
+        "rsut": {
+          "shape": [
+            14,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "7a1180da3ceb1723195b84617aae82d1216996691af08cd5614a3bc5d50911cf",
+          "finite_count": 28672,
+          "n": 28672
+        },
+        "rlut": {
+          "shape": [
+            14,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "bb4b2fb3ac9ea8cb83d9c7b3af0f02d198a8655b5c30a798eb190393bad6c0f6",
+          "finite_count": 28672,
+          "n": 28672
+        }
+      },
+      "decoded_regular": {
+        "lat": {
+          "shape": [
+            32
+          ],
+          "dtype": "float64",
+          "sha256": "a4ee0577664a99f22c748ff2142a90f38d53426dde994fb7995c297912d33c8f",
+          "finite_count": 32,
+          "n": 32
+        },
+        "lon": {
+          "shape": [
+            64
+          ],
+          "dtype": "float64",
+          "sha256": "2269c9d310117b48c4a1e91269a91076c22a1ff2cc04ce56e690a3efd9298ef8",
+          "finite_count": 64,
+          "n": 64
+        },
+        "lev": {
+          "shape": [
+            10
+          ],
+          "dtype": "float64",
+          "sha256": "d847ced1ed97d59d81970fdeb5dd24b14ac7643d0c8db81a36f737b154b501bd",
+          "finite_count": 10,
+          "n": 10
+        },
+        "levp": {
+          "shape": [
+            11
+          ],
+          "dtype": "float64",
+          "sha256": "40a69f10a84f6443ba765f050d0d65161adcd6bb052a4018803d47d3644a8f26",
+          "finite_count": 11,
+          "n": 11
+        },
+        "time": {
+          "shape": [
+            14
+          ],
+          "dtype": "int64",
+          "sha256": "53b18f29347cfeb1665dd035b23f3c49fa9d2d2916467903e74af468ab8e9161",
+          "finite_count": 14,
+          "n": 14
+        },
+        "ta": {
+          "shape": [
+            14,
+            10,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "d161823764595d199cdca579780cf55c6f2617c3a95acf2f386bb46d790429e4",
+          "finite_count": 286720,
+          "n": 286720
+        },
+        "ua": {
+          "shape": [
+            14,
+            10,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "0adac24b4778ea56b6f5341be5cc84c60fac6cce6508d4a7a384d0ab714ce9a0",
+          "finite_count": 286720,
+          "n": 286720
+        },
+        "va": {
+          "shape": [
+            14,
+            10,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "42afd44ee20eaf9541ae0112bffc55f1f107ff869fc993821514d32a12cb3765",
+          "finite_count": 286720,
+          "n": 286720
+        },
+        "hus": {
+          "shape": [
+            14,
+            10,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "0fa82ee040a4062dafdbf893500de25248e9ed80f35ae91c4efbb2a89d829685",
+          "finite_count": 286720,
+          "n": 286720
+        },
+        "ps": {
+          "shape": [
+            14,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "57d8b2b4092d9cb5fb032dd7aef38174e9a219bd196e407fe0dfa071a74c8328",
+          "finite_count": 28672,
+          "n": 28672
+        },
+        "tas": {
+          "shape": [
+            14,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "b24e31ed99598a609e01a80d344a7b2a4f792060049367b98bf424564ea1b9be",
+          "finite_count": 28672,
+          "n": 28672
+        },
+        "ts": {
+          "shape": [
+            14,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "4fb9251c6d1dd8584f9457370e93761da59c2e1a414d07b3da76e50288342bf8",
+          "finite_count": 28672,
+          "n": 28672
+        },
+        "pr": {
+          "shape": [
+            14,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "b76179ee0de3bcf774fc23d64d4ac64a09653423766d4c97f1cf44bfb0524d78",
+          "finite_count": 28672,
+          "n": 28672
+        },
+        "evap": {
+          "shape": [
+            14,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "9a0b44e6d3bc8cd2ab13826645ab6006a2ef5a7751c820cd2a1125dbf70a8d10",
+          "finite_count": 28672,
+          "n": 28672
+        },
+        "prw": {
+          "shape": [
+            14,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "7b9c21b9e871336f05dc2c3b6425ed4621358f992c0cda1f0336c2f3b4d56e30",
+          "finite_count": 28672,
+          "n": 28672
+        },
+        "wap": {
+          "shape": [
+            14,
+            10,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "7757e927ab3f7b21ebf684f05420e770c7d2ae24f49cfb12df52ba31ee6edf5f",
+          "finite_count": 286720,
+          "n": 286720
+        },
+        "lsm": {
+          "shape": [
+            14,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "96c94d0826105fe47c587fd79e8869ce5edbfbacdddab9f4f30c5fecba2ca6a3",
+          "finite_count": 28672,
+          "n": 28672
+        },
+        "sic": {
+          "shape": [
+            14,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "96c94d0826105fe47c587fd79e8869ce5edbfbacdddab9f4f30c5fecba2ca6a3",
+          "finite_count": 28672,
+          "n": 28672
+        },
+        "zdec": {
+          "shape": [
+            14
+          ],
+          "dtype": "float32",
+          "sha256": "fd276e1ed9ec40cd10931fb78753564f540b6b2bd6acd2521fb5278c292ebc41",
+          "finite_count": 14,
+          "n": 14
+        },
+        "nu": {
+          "shape": [
+            14
+          ],
+          "dtype": "float32",
+          "sha256": "4075a28727b9dfeb438e31cb063e50b17aaea53d4b1f32847ae41d5e5f280440",
+          "finite_count": 14,
+          "n": 14
+        },
+        "lambda": {
+          "shape": [
+            14
+          ],
+          "dtype": "float32",
+          "sha256": "a4b173c754e6181cb9a27b808f7caa639a921629a70bc9182ceedfdba6ecbc3d",
+          "finite_count": 14,
+          "n": 14
+        },
+        "rdist": {
+          "shape": [
+            14
+          ],
+          "dtype": "float32",
+          "sha256": "6f91366959059ff671babcb62b4cf8b3dfd3c02bb5057674dd18ab30b9452d47",
+          "finite_count": 14,
+          "n": 14
+        },
+        "zg": {
+          "shape": [
+            14,
+            11,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "c69b67fce5fcebc6140f9e228cac93e5ce3856cd6e786592feb410a2f016e33e",
+          "finite_count": 315392,
+          "n": 315392
+        },
+        "prl": {
+          "shape": [
+            14,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "3e7e73ff783fed40b165221b6e991f15726cad9e629488f9ec9aad1d21710d85",
+          "finite_count": 28672,
+          "n": 28672
+        },
+        "prc": {
+          "shape": [
+            14,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "dadde4a4048eaee3206aaea72bb4f9b1305a9e132d79d92146de5403bc657995",
+          "finite_count": 28672,
+          "n": 28672
+        },
+        "hfls": {
+          "shape": [
+            14,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "501fdcc8000dec265fb476be909ed567e96fee203a879ebb50195fadf2c1616f",
+          "finite_count": 28672,
+          "n": 28672
+        },
+        "hfss": {
+          "shape": [
+            14,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "adfcdbe559fafc63270cdb1d3d300a7a2f9abf04ce9fb8b36c268bbe73596db6",
+          "finite_count": 28672,
+          "n": 28672
+        },
+        "tso": {
+          "shape": [
+            14,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "96c94d0826105fe47c587fd79e8869ce5edbfbacdddab9f4f30c5fecba2ca6a3",
+          "finite_count": 28672,
+          "n": 28672
+        },
+        "rsut": {
+          "shape": [
+            14,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "bd0a4e25e4c5d0fd49ac1993cca071b9ce534d4c7f6512dbefb48ab49850b508",
+          "finite_count": 28672,
+          "n": 28672
+        },
+        "rlut": {
+          "shape": [
+            14,
+            32,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "5cdf5642b9112df374c5faa9b94e8651e49899186acd34a35bb3c2516508d85c",
+          "finite_count": 28672,
+          "n": 28672
+        }
+      },
+      "selected_daily_sha": "666e8e6e6f90dd7658d41169fae6464c145abdae56dcf313142e859341308de2",
+      "selected_snapshot_sha": "02e9fe544706905f67130bda80e83225c8e8709f40ba3d9e007a2b83039151cb",
+      "selected_snapshot_days": [
+        1,
+        4,
+        7,
+        14
+      ],
+      "selected_daily_bytes": 1027430,
+      "selected_snapshot_bytes": 1626625,
+      "selected_units": {
+        "lat": [
+          "lat",
+          "latitude",
+          "deg"
+        ],
+        "lon": [
+          "lon",
+          "longitude",
+          "deg"
+        ],
+        "lev": [
+          "lev",
+          "sigma_coordinate",
+          "nondimensional"
+        ],
+        "levp": [
+          "levp",
+          "half_sigma_coordinate",
+          "nondimensional"
+        ],
+        "time": [
+          "time",
+          "timestep_of_year",
+          "timesteps"
+        ],
+        "zdec": [
+          "zdec",
+          "solar_declination",
+          "deg",
+          "52",
+          "time"
+        ],
+        "ta": [
+          "ta",
+          "air_temperature",
+          "K",
+          "130",
+          "time/lev/lat/lon"
+        ],
+        "ua": [
+          "ua",
+          "eastward_wind",
+          "m s-1",
+          "131",
+          "time/lev/lat/lon"
+        ],
+        "va": [
+          "va",
+          "northward_wind",
+          "m s-1",
+          "132",
+          "time/lev/lat/lon"
+        ],
+        "hus": [
+          "hus",
+          "specific_humidity",
+          "1",
+          "133",
+          "time/lev/lat/lon"
+        ],
+        "ps": [
+          "ps",
+          "surface_air_pressure",
+          "hPa",
+          "134",
+          "time/lat/lon"
+        ],
+        "tas": [
+          "tas",
+          "air_temperature_2m",
+          "K",
+          "167",
+          "time/lat/lon"
+        ],
+        "ts": [
+          "ts",
+          "surface_temperature",
+          "K",
+          "139",
+          "time/lat/lon"
+        ],
+        "pr": [
+          "pr",
+          "total_precipitation",
+          "m s-1",
+          "260",
+          "time/lat/lon"
+        ],
+        "evap": [
+          "evap",
+          "lwe_of_water_evaporation",
+          "m s-1",
+          "182",
+          "time/lat/lon"
+        ],
+        "prw": [
+          "prw",
+          "atmosphere_water_vapor_content",
+          "kg m-2",
+          "230",
+          "time/lat/lon"
+        ],
+        "wap": [
+          "wap",
+          "vertical_air_velocity",
+          "Pa s-1",
+          "135",
+          "time/lev/lat/lon"
+        ],
+        "lsm": [
+          "lsm",
+          "land_binary_mask",
+          "1",
+          "172",
+          "time/lat/lon"
+        ],
+        "sic": [
+          "sic",
+          "sea_ice_cover",
+          "1",
+          "210",
+          "time/lat/lon"
+        ],
+        "tso": [
+          "tso",
+          "climate_deep_soil_temperature",
+          "K",
+          "183",
+          "time/lat/lon"
+        ],
+        "prl": [
+          "prl",
+          "lwe_of_large_scale_precipitation",
+          "m s-1",
+          "142",
+          "time/lat/lon"
+        ],
+        "prc": [
+          "prc",
+          "convective_precipitation_rate",
+          "m s-1",
+          "143",
+          "time/lat/lon"
+        ],
+        "hfls": [
+          "hfls",
+          "surface_latent_heat_flux",
+          "W m-2",
+          "147",
+          "time/lat/lon"
+        ],
+        "hfss": [
+          "hfss",
+          "surface_sensible_heat_flux",
+          "W m-2",
+          "146",
+          "time/lat/lon"
+        ],
+        "rlut": [
+          "rlut",
+          "toa_net_longwave_flux",
+          "W m-2",
+          "179",
+          "time/lat/lon"
+        ],
+        "rsut": [
+          "rsut",
+          "toa_outgoing_shortwave_flux",
+          "W m-2",
+          "203",
+          "time/lat/lon"
+        ]
+      },
+      "actual_files_sha": {
+        "LL-planet-namelist": "51ebc6d7bdbcb37edc67b1411013718cb756f887a2ba0c0b9be5bf1902abf8a4",
+        "LL-plasim-namelist": "1816ab5456b1012fa542ac9dcf836b50f27a535f789529f89983c2501cfca5eb",
+        "LL-diag.txt": "20756327cca19729d7e8a80f49c1237666e905e5a2b495ee171c760ab8dcea26",
+        "LL-regular-metadata.npz": "d2493765b0b936d1652b27e11c21df78c9ae40ce0967e1578e17c6d552830ec9",
+        "LL-snapshot-metadata.npz": "d2493765b0b936d1652b27e11c21df78c9ae40ce0967e1578e17c6d552830ec9"
+      }
+    }
+  },
+  "notes": [
+    "Daily mean regular precipitation/evaporation from nlowio accumulation, source outmod averages by naccuout; physical time conversion 10min\u00d7144/day; snapshot instantaneous fields separately.",
+    "Regular and snapshot timestamps are model step indices; calendar labels are not authoritative for short year.",
+    "No empirical precipitation correction or tuned country masks. Air starts dry; no warm wet restart."
+  ],
+  "factorial_effects": {
+    "P_total_mm": {
+      "radius_main": 19.333189311661783,
+      "year_main": -0.6214141299610407,
+      "interaction_difference_of_differences": 0.4737903909539831,
+      "raw_EE_LE_EL_LL": [
+        30.446851456552913,
+        49.54314557273771,
+        29.58854213111488,
+        49.15862663825366
+      ]
+    },
+    "E_total_mm": {
+      "radius_main": 17.551334453427028,
+      "year_main": 0.0024129635525262927,
+      "interaction_difference_of_differences": 1.2326427652920202,
+      "raw_EE_LE_EL_LL": [
+        52.69615056152892,
+        69.63116363230993,
+        52.08224214243543,
+        70.24989797850847
+      ]
+    },
+    "q_path_final_kg_m2": {
+      "radius_main": -1.7701177155735603,
+      "year_main": 0.29116160381414424,
+      "interaction_difference_of_differences": 0.7742712153336946,
+      "raw_EE_LE_EL_LL": [
+        22.200756495979107,
+        20.0435031727387,
+        22.104782492126404,
+        20.72180038421969
+      ]
+    },
+    "T2m_final_daily_C": {
+      "radius_main": 1.2344917505613466,
+      "year_main": -0.10263052028790298,
+      "interaction_difference_of_differences": 0.01171322746279202,
+      "raw_EE_LE_EL_LL": [
+        14.521119433884905,
+        15.749754570714856,
+        14.412632299865606,
+        15.652980664158349
+      ]
+    },
+    "wind_max_final_m_s": {
+      "radius_main": 9.537626266479492,
+      "year_main": -2.8849353790283203,
+      "interaction_difference_of_differences": 1.5453071594238281,
+      "raw_EE_LE_EL_LL": [
+        36.77454376220703,
+        45.53951644897461,
+        33.1169548034668,
+        43.4272346496582
+      ]
+    },
+    "wind_massweighted_final_proxy_m_s": {
+      "radius_main": 4.070634752803718,
+      "year_main": -0.15681005765898526,
+      "interaction_difference_of_differences": 0.6204946326927683,
+      "raw_EE_LE_EL_LL": [
+        6.121282847590823,
+        9.881670284048157,
+        5.654225473585454,
+        10.035107542735556
+      ]
+    },
+    "omega_max_final_Pa_s": {
+      "radius_main": 0.0044155948562547565,
+      "year_main": -0.00122213049326092,
+      "interaction_difference_of_differences": -0.0026147502940148115,
+      "raw_EE_LE_EL_LL": [
+        0.0036549426149576902,
+        0.009377912618219852,
+        0.003740187268704176,
+        0.006848406977951527
+      ]
+    }
+  }
+}

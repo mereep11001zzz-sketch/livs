@@ -1,0 +1,61 @@
+{
+  "fixed_D_height_sha256": "c190ef4dce6cdb4a780e3579ec3ee37e60656226a87c62f5df72ffd5205463ff",
+  "fixed_F_height_sha256": "f52c5c7be8364dc55d39e0546978bd95a2866f2b2a3ed937e616eb9e54ad01e7",
+  "K2_height_sha256": "02a00db1c28aa8f58ce86fe07560fb51f0918f7edd3a21cd5528821abd7fe911",
+  "road_contract_sha256": "0ade50c4fa308ab047450901aeb37062662925c4fc9d94f836ce6012372375d3",
+  "geometric_neighborhood": "fixed 7x7 Chebyshev road-node neighborhood, longitude wrap; both endpoints native land and both orthogonal corner land for diagonal; edge touching neighborhood",
+  "road_nodes": 28004,
+  "nearby_land_nonroad_cells": 148927,
+  "edge_count": 763249,
+  "overlap_frozen_road_edges": 28162,
+  "all_D_feasible": true,
+  "cap_definition": "min(old global max(D_abs, floor(0.25*spherical_distance_m)), max(D_abs,F_abs)); overlap with road cap takes min. D is explicit feasible witness. Preserves existing reference gradients rather than regionwide flattening; allows valley or mountain slope supported by F or D. Not actual road construction or site acceptance.",
+  "K2_violation_count": 63612,
+  "K2_max_excess_delta_m": 736,
+  "direction_rows": [
+    {
+      "direction": [
+        0,
+        1
+      ],
+      "edges": 186715,
+      "K2_transition_violations": 14679,
+      "K2_max_excess_delta_m": 648,
+      "K2_p95_excess_when_violating_m": 452.0
+    },
+    {
+      "direction": [
+        1,
+        0
+      ],
+      "edges": 186242,
+      "K2_transition_violations": 14492,
+      "K2_max_excess_delta_m": 649,
+      "K2_p95_excess_when_violating_m": 373.0
+    },
+    {
+      "direction": [
+        1,
+        1
+      ],
+      "edges": 195175,
+      "K2_transition_violations": 17557,
+      "K2_max_excess_delta_m": 718,
+      "K2_p95_excess_when_violating_m": 462.0
+    },
+    {
+      "direction": [
+        1,
+        -1
+      ],
+      "edges": 195117,
+      "K2_transition_violations": 16884,
+      "K2_max_excess_delta_m": 736,
+      "K2_p95_excess_when_violating_m": 461.0
+    }
+  ],
+  "F_existing_vs_transition_cap_violations_due_road_caps": 2918,
+  "full_edge_array_sha256": "b753967a2b6a9f34ec960e63918738aec5d6d89e6bbb51fcbbf5aa35a57f7715",
+  "audit_array_sha256": "74f5d3fc29e20109274cd335b321e20e68be23eeee25a8a7a05ef2fc66edeb23",
+  "formal_adoption": false
+}
