@@ -1,0 +1,2005 @@
+{
+  "status": "schematic_design_only_not_3D_or_adopted",
+  "reference_source": "WORLD102 geography.md and WORLD103 world refs (fixed prior candidate); LIVS-STYLE-01 R01 exact unchanged",
+  "style_guide_git_blob": "18b8aa3c6dbe2d0a2c42e60b911d63b6f9ead412",
+  "types": {
+    "N15": {
+      "name": "アデルム",
+      "country": "リビア地理 ＋ エジプト水利を補助参照",
+      "typology": "乾燥地の中庭と日陰の通り",
+      "natural": "国域比較：水不足潜在77.1%／降水451mm（モデル区間合計）",
+      "terrain_note": "平坦な乾燥地を仮定。河川や取水を確定せず、日射・水源・給水維持を検証。",
+      "climate": "日陰・断熱／水の保管・計量／路地と公共空間",
+      "flags": [
+        "暑熱対策の庇と風の通る中庭",
+        "給水設備と医療・学校を別機能として接続",
+        "外壁・屋上・庇は地域材料の強度を確認"
+      ],
+      "build": [
+        {
+          "id": "H1",
+          "type": "housing",
+          "x": 7,
+          "y": 57,
+          "w": 25,
+          "d": 23,
+          "height": 8,
+          "roof": "flat",
+          "entry": [
+            19.5,
+            57
+          ]
+        },
+        {
+          "id": "M1",
+          "type": "market",
+          "x": 37,
+          "y": 57,
+          "w": 23,
+          "d": 18,
+          "height": 5,
+          "roof": "flat",
+          "entry": [
+            48.5,
+            57
+          ]
+        },
+        {
+          "id": "C1",
+          "type": "clinic",
+          "x": 67,
+          "y": 57,
+          "w": 21,
+          "d": 18,
+          "height": 5,
+          "roof": "flat",
+          "entry": [
+            77.5,
+            57
+          ]
+        },
+        {
+          "id": "W1",
+          "type": "work",
+          "x": 96,
+          "y": 57,
+          "w": 17,
+          "d": 18,
+          "height": 6,
+          "roof": "flat",
+          "entry": [
+            104.5,
+            57
+          ]
+        },
+        {
+          "id": "S1",
+          "type": "school",
+          "x": 8,
+          "y": 12,
+          "w": 32,
+          "d": 20,
+          "height": 7,
+          "roof": "flat",
+          "entry": [
+            24.0,
+            32
+          ]
+        },
+        {
+          "id": "H2",
+          "type": "housing",
+          "x": 75,
+          "y": 11,
+          "w": 34,
+          "d": 21,
+          "height": 8,
+          "roof": "flat",
+          "entry": [
+            92.0,
+            32
+          ]
+        }
+      ],
+      "park": [
+        45,
+        12,
+        24,
+        20
+      ],
+      "public_label": "日陰の広場",
+      "trees": [
+        [
+          48,
+          15
+        ],
+        [
+          65,
+          27
+        ],
+        [
+          3,
+          57
+        ],
+        [
+          3,
+          70
+        ],
+        [
+          116,
+          56
+        ]
+      ],
+      "ground": "dry",
+      "regional_features_candidate": [
+        {
+          "kind": "canopy",
+          "box": [
+            36,
+            54.2,
+            25,
+            2.4
+          ],
+          "label": "日射庇",
+          "height": 3.0
+        },
+        {
+          "kind": "canopy",
+          "box": [
+            44,
+            15,
+            24,
+            11
+          ],
+          "label": "中庭の庇",
+          "height": 3.0
+        },
+        {
+          "kind": "tank",
+          "box": [
+            97,
+            78,
+            7,
+            5
+          ],
+          "label": "貯水",
+          "height": 2.2
+        },
+        {
+          "kind": "water_channel",
+          "box": [
+            83,
+            81,
+            12,
+            2
+          ],
+          "label": "集水経路",
+          "height": 0.0
+        }
+      ],
+      "footprint_m": [
+        120,
+        90
+      ],
+      "road_y": [
+        40,
+        50
+      ],
+      "walk_y": [
+        [
+          35,
+          40
+        ],
+        [
+          50,
+          55
+        ]
+      ],
+      "accessible_route_width_m": 2.0,
+      "grade_target_max_pct": 5.0,
+      "crosswalk_x": 60,
+      "road_class_candidate": "local public mixed street; no exact road/traffic capacity inferred",
+      "route_graph_candidate": [
+        {
+          "id": "walk_n",
+          "points": [
+            [
+              0,
+              53
+            ],
+            [
+              120,
+              53
+            ]
+          ],
+          "max_drawn_grade_pct": 0
+        },
+        {
+          "id": "walk_s",
+          "points": [
+            [
+              0,
+              37
+            ],
+            [
+              120,
+              37
+            ]
+          ],
+          "max_drawn_grade_pct": 0
+        },
+        {
+          "id": "crosswalk",
+          "points": [
+            [
+              60,
+              37
+            ],
+            [
+              60,
+              53
+            ]
+          ],
+          "max_drawn_grade_pct": 0
+        },
+        {
+          "id": "H1",
+          "points": [
+            [
+              19.5,
+              53
+            ],
+            [
+              19.5,
+              57
+            ]
+          ],
+          "max_drawn_grade_pct": 0
+        },
+        {
+          "id": "M1",
+          "points": [
+            [
+              48.5,
+              53
+            ],
+            [
+              48.5,
+              57
+            ]
+          ],
+          "max_drawn_grade_pct": 0
+        },
+        {
+          "id": "C1",
+          "points": [
+            [
+              77.5,
+              53
+            ],
+            [
+              77.5,
+              57
+            ]
+          ],
+          "max_drawn_grade_pct": 0
+        },
+        {
+          "id": "W1",
+          "points": [
+            [
+              104.5,
+              53
+            ],
+            [
+              104.5,
+              57
+            ]
+          ],
+          "max_drawn_grade_pct": 0
+        },
+        {
+          "id": "S1",
+          "points": [
+            [
+              24.0,
+              37
+            ],
+            [
+              24.0,
+              32
+            ]
+          ],
+          "max_drawn_grade_pct": 0
+        },
+        {
+          "id": "H2",
+          "points": [
+            [
+              92.0,
+              37
+            ],
+            [
+              92.0,
+              32
+            ]
+          ],
+          "max_drawn_grade_pct": 0
+        },
+        {
+          "id": "public_space",
+          "points": [
+            [
+              57.0,
+              37
+            ],
+            [
+              57.0,
+              32
+            ]
+          ],
+          "max_drawn_grade_pct": 0
+        }
+      ],
+      "country_id": "N15",
+      "formal_adoption": false,
+      "actual_location": null,
+      "actual_capacity": null,
+      "actual_liv_count": null,
+      "geometry_summary": [
+        {
+          "id": "H1",
+          "footprint_area_m2": 575,
+          "entry_elevation_relative_m": 0.0,
+          "height_m_without_pitched_roof": 8
+        },
+        {
+          "id": "M1",
+          "footprint_area_m2": 414,
+          "entry_elevation_relative_m": 0.0,
+          "height_m_without_pitched_roof": 5
+        },
+        {
+          "id": "C1",
+          "footprint_area_m2": 378,
+          "entry_elevation_relative_m": 0.0,
+          "height_m_without_pitched_roof": 5
+        },
+        {
+          "id": "W1",
+          "footprint_area_m2": 306,
+          "entry_elevation_relative_m": 0.0,
+          "height_m_without_pitched_roof": 6
+        },
+        {
+          "id": "S1",
+          "footprint_area_m2": 640,
+          "entry_elevation_relative_m": 0.0,
+          "height_m_without_pitched_roof": 7
+        },
+        {
+          "id": "H2",
+          "footprint_area_m2": 714,
+          "entry_elevation_relative_m": 0.0,
+          "height_m_without_pitched_roof": 8
+        }
+      ],
+      "max_candidate_route_grade_pct": 0,
+      "unknowns": [
+        "regional fixture dimensions schematic, overhead clearance, canopy support, deck/retaining/drainage/water/solar performance unverified",
+        "actual local terrain, soil/water/flood/temperature and climate",
+        "building design, capacity, materials and code",
+        "actual population, dwelling occupancy, stock or people",
+        "full 2m walk path clear width / door swing / wheelchair turn radius / actual wheelchair or walking test",
+        "construction and service / utility / transport authorisation",
+        "final appearance style match not tested"
+      ]
+    },
+    "N18": {
+      "name": "ムヴァリ",
+      "country": "コンゴ民主共和国地理 ＋ 流域都市の補助参照",
+      "typology": "熱帯・水辺と通風する街区",
+      "natural": "国域比較：降水2154mm／森林潜在98.9%（潜在値）",
+      "terrain_note": "水辺の低地仮定。水位・浸水範囲は未計算で、道路面より床上げ+0.3m程度のみ比較候補。",
+      "climate": "強雨／排水と保全帯／軒下・床上げと通風",
+      "flags": [
+        "役割を区別した屋根付き歩行動線",
+        "水辺の植生帯と排水により生活空間を分離",
+        "木材・コンクリート等の個別材料を検証"
+      ],
+      "build": [
+        {
+          "id": "H1",
+          "type": "housing",
+          "x": 6,
+          "y": 58,
+          "w": 25,
+          "d": 20,
+          "height": 9,
+          "roof": "gable",
+          "entry": [
+            18.5,
+            58
+          ]
+        },
+        {
+          "id": "M1",
+          "type": "market",
+          "x": 39,
+          "y": 58,
+          "w": 17,
+          "d": 16,
+          "height": 5,
+          "roof": "gable",
+          "entry": [
+            47.5,
+            58
+          ]
+        },
+        {
+          "id": "S1",
+          "type": "school",
+          "x": 65,
+          "y": 58,
+          "w": 25,
+          "d": 20,
+          "height": 7,
+          "roof": "gable",
+          "entry": [
+            77.5,
+            58
+          ]
+        },
+        {
+          "id": "W1",
+          "type": "work",
+          "x": 97,
+          "y": 58,
+          "w": 17,
+          "d": 20,
+          "height": 6,
+          "roof": "gable",
+          "entry": [
+            105.5,
+            58
+          ]
+        },
+        {
+          "id": "C1",
+          "type": "clinic",
+          "x": 8,
+          "y": 20,
+          "w": 26,
+          "d": 11,
+          "height": 5,
+          "roof": "gable",
+          "entry": [
+            21.0,
+            31
+          ]
+        },
+        {
+          "id": "H2",
+          "type": "housing",
+          "x": 77,
+          "y": 19,
+          "w": 32,
+          "d": 12,
+          "height": 8,
+          "roof": "gable",
+          "entry": [
+            93.0,
+            31
+          ]
+        }
+      ],
+      "park": [
+        43,
+        19,
+        23,
+        11
+      ],
+      "public_label": "屋根付き広場",
+      "trees": [
+        [
+          4,
+          16
+        ],
+        [
+          38,
+          15
+        ],
+        [
+          67,
+          16
+        ],
+        [
+          113,
+          16
+        ],
+        [
+          32,
+          80
+        ],
+        [
+          91,
+          80
+        ]
+      ],
+      "ground": "wet",
+      "regional_features_candidate": [
+        {
+          "kind": "deck",
+          "box": [
+            7,
+            31,
+            103,
+            2.3
+          ],
+          "label": "高床の接続",
+          "height": 0.3
+        },
+        {
+          "kind": "canopy",
+          "box": [
+            43,
+            19,
+            23,
+            11
+          ],
+          "label": "雨天広場",
+          "height": 3.5
+        },
+        {
+          "kind": "water_channel",
+          "box": [
+            0,
+            13.0,
+            120,
+            1.8
+          ],
+          "label": "排水・植生帯",
+          "height": 0.0
+        },
+        {
+          "kind": "canopy",
+          "box": [
+            38,
+            55.5,
+            19,
+            2.5
+          ],
+          "label": "軒下",
+          "height": 3.0
+        }
+      ],
+      "footprint_m": [
+        120,
+        90
+      ],
+      "road_y": [
+        40,
+        50
+      ],
+      "walk_y": [
+        [
+          35,
+          40
+        ],
+        [
+          50,
+          55
+        ]
+      ],
+      "accessible_route_width_m": 2.0,
+      "grade_target_max_pct": 5.0,
+      "crosswalk_x": 60,
+      "road_class_candidate": "local public mixed street; no exact road/traffic capacity inferred",
+      "route_graph_candidate": [
+        {
+          "id": "walk_n",
+          "points": [
+            [
+              0,
+              53
+            ],
+            [
+              120,
+              53
+            ]
+          ],
+          "max_drawn_grade_pct": 0
+        },
+        {
+          "id": "walk_s",
+          "points": [
+            [
+              0,
+              37
+            ],
+            [
+              120,
+              37
+            ]
+          ],
+          "max_drawn_grade_pct": 0
+        },
+        {
+          "id": "crosswalk",
+          "points": [
+            [
+              60,
+              37
+            ],
+            [
+              60,
+              53
+            ]
+          ],
+          "max_drawn_grade_pct": 0
+        },
+        {
+          "id": "H1",
+          "points": [
+            [
+              18.5,
+              53
+            ],
+            [
+              18.5,
+              58
+            ]
+          ],
+          "max_drawn_grade_pct": 0
+        },
+        {
+          "id": "M1",
+          "points": [
+            [
+              47.5,
+              53
+            ],
+            [
+              47.5,
+              58
+            ]
+          ],
+          "max_drawn_grade_pct": 0
+        },
+        {
+          "id": "S1",
+          "points": [
+            [
+              77.5,
+              53
+            ],
+            [
+              77.5,
+              58
+            ]
+          ],
+          "max_drawn_grade_pct": 0
+        },
+        {
+          "id": "W1",
+          "points": [
+            [
+              105.5,
+              53
+            ],
+            [
+              105.5,
+              58
+            ]
+          ],
+          "max_drawn_grade_pct": 0
+        },
+        {
+          "id": "C1",
+          "points": [
+            [
+              21.0,
+              37
+            ],
+            [
+              21.0,
+              31
+            ]
+          ],
+          "max_drawn_grade_pct": 5.0
+        },
+        {
+          "id": "H2",
+          "points": [
+            [
+              93.0,
+              37
+            ],
+            [
+              93.0,
+              31
+            ]
+          ],
+          "max_drawn_grade_pct": 5.0
+        },
+        {
+          "id": "public_space",
+          "points": [
+            [
+              54.5,
+              37
+            ],
+            [
+              54.5,
+              30
+            ]
+          ],
+          "max_drawn_grade_pct": 5.0
+        }
+      ],
+      "country_id": "N18",
+      "formal_adoption": false,
+      "actual_location": null,
+      "actual_capacity": null,
+      "actual_liv_count": null,
+      "geometry_summary": [
+        {
+          "id": "H1",
+          "footprint_area_m2": 500,
+          "entry_elevation_relative_m": 0,
+          "height_m_without_pitched_roof": 9
+        },
+        {
+          "id": "M1",
+          "footprint_area_m2": 272,
+          "entry_elevation_relative_m": 0,
+          "height_m_without_pitched_roof": 5
+        },
+        {
+          "id": "S1",
+          "footprint_area_m2": 500,
+          "entry_elevation_relative_m": 0,
+          "height_m_without_pitched_roof": 7
+        },
+        {
+          "id": "W1",
+          "footprint_area_m2": 340,
+          "entry_elevation_relative_m": 0,
+          "height_m_without_pitched_roof": 6
+        },
+        {
+          "id": "C1",
+          "footprint_area_m2": 286,
+          "entry_elevation_relative_m": 0.3,
+          "height_m_without_pitched_roof": 5
+        },
+        {
+          "id": "H2",
+          "footprint_area_m2": 384,
+          "entry_elevation_relative_m": 0.3,
+          "height_m_without_pitched_roof": 8
+        }
+      ],
+      "max_candidate_route_grade_pct": 5.0,
+      "unknowns": [
+        "regional fixture dimensions schematic, overhead clearance, canopy support, deck/retaining/drainage/water/solar performance unverified",
+        "actual local terrain, soil/water/flood/temperature and climate",
+        "building design, capacity, materials and code",
+        "actual population, dwelling occupancy, stock or people",
+        "full 2m walk path clear width / door swing / wheelchair turn radius / actual wheelchair or walking test",
+        "construction and service / utility / transport authorisation",
+        "final appearance style match not tested"
+      ]
+    },
+    "N21": {
+      "name": "アーヴェリア",
+      "country": "米国地理 ＋ 河川・平原連邦都市の補助参照",
+      "typology": "中密度都市・交通と公共の通り",
+      "natural": "国域比較：標高15–4474m／降水692mm（粗格子候補）",
+      "terrain_note": "平坦な中密度都市の仮定。国域全体の気候や街路を同一にしない。",
+      "climate": "日照・積雪季候補／多交通手段／都市樹木と雨水",
+      "flags": [
+        "住居・食品市場・職場の歩行と裏方物流を分離",
+        "バス停と横断、公共広場を接続（自転車交差未検証）",
+        "中層の外部避難・設備・採光を別途検証"
+      ],
+      "build": [
+        {
+          "id": "H1",
+          "type": "housing",
+          "x": 5,
+          "y": 57,
+          "w": 27,
+          "d": 23,
+          "height": 16,
+          "roof": "flat",
+          "entry": [
+            18.5,
+            57
+          ]
+        },
+        {
+          "id": "M1",
+          "type": "market",
+          "x": 38,
+          "y": 57,
+          "w": 23,
+          "d": 23,
+          "height": 8,
+          "roof": "flat",
+          "entry": [
+            49.5,
+            57
+          ]
+        },
+        {
+          "id": "C1",
+          "type": "clinic",
+          "x": 66,
+          "y": 57,
+          "w": 21,
+          "d": 21,
+          "height": 9,
+          "roof": "flat",
+          "entry": [
+            76.5,
+            57
+          ]
+        },
+        {
+          "id": "W1",
+          "type": "work",
+          "x": 95,
+          "y": 57,
+          "w": 19,
+          "d": 24,
+          "height": 14,
+          "roof": "flat",
+          "entry": [
+            104.5,
+            57
+          ]
+        },
+        {
+          "id": "S1",
+          "type": "school",
+          "x": 5,
+          "y": 9,
+          "w": 31,
+          "d": 23,
+          "height": 10,
+          "roof": "flat",
+          "entry": [
+            20.5,
+            32
+          ]
+        },
+        {
+          "id": "H2",
+          "type": "housing",
+          "x": 78,
+          "y": 9,
+          "w": 36,
+          "d": 23,
+          "height": 18,
+          "roof": "flat",
+          "entry": [
+            96.0,
+            32
+          ]
+        }
+      ],
+      "park": [
+        42,
+        10,
+        28,
+        22
+      ],
+      "public_label": "公共広場",
+      "trees": [
+        [
+          45,
+          13
+        ],
+        [
+          67,
+          30
+        ],
+        [
+          3,
+          57
+        ],
+        [
+          35,
+          83
+        ],
+        [
+          90,
+          83
+        ],
+        [
+          115,
+          34
+        ]
+      ],
+      "ground": "urban",
+      "regional_features_candidate": [
+        {
+          "kind": "bus",
+          "box": [
+            85,
+            50,
+            14,
+            2.2
+          ],
+          "label": "乗降候補",
+          "height": 2.8
+        },
+        {
+          "kind": "cycle",
+          "box": [
+            0,
+            35,
+            120,
+            1.5
+          ],
+          "label": "自転車帯候補",
+          "height": 0
+        },
+        {
+          "kind": "canopy",
+          "box": [
+            42,
+            10,
+            14,
+            15
+          ],
+          "label": "公共施設前休息",
+          "height": 3.2
+        },
+        {
+          "kind": "loading",
+          "box": [
+            95,
+            81.5,
+            19,
+            5
+          ],
+          "label": "裏方荷捌き",
+          "height": 0
+        }
+      ],
+      "footprint_m": [
+        120,
+        90
+      ],
+      "road_y": [
+        40,
+        50
+      ],
+      "walk_y": [
+        [
+          35,
+          40
+        ],
+        [
+          50,
+          55
+        ]
+      ],
+      "accessible_route_width_m": 2.0,
+      "grade_target_max_pct": 5.0,
+      "crosswalk_x": 60,
+      "road_class_candidate": "local public mixed street; no exact road/traffic capacity inferred",
+      "route_graph_candidate": [
+        {
+          "id": "walk_n",
+          "points": [
+            [
+              0,
+              53
+            ],
+            [
+              120,
+              53
+            ]
+          ],
+          "max_drawn_grade_pct": 0
+        },
+        {
+          "id": "walk_s",
+          "points": [
+            [
+              0,
+              37
+            ],
+            [
+              120,
+              37
+            ]
+          ],
+          "max_drawn_grade_pct": 0
+        },
+        {
+          "id": "crosswalk",
+          "points": [
+            [
+              60,
+              37
+            ],
+            [
+              60,
+              53
+            ]
+          ],
+          "max_drawn_grade_pct": 0
+        },
+        {
+          "id": "H1",
+          "points": [
+            [
+              18.5,
+              53
+            ],
+            [
+              18.5,
+              57
+            ]
+          ],
+          "max_drawn_grade_pct": 0
+        },
+        {
+          "id": "M1",
+          "points": [
+            [
+              49.5,
+              53
+            ],
+            [
+              49.5,
+              57
+            ]
+          ],
+          "max_drawn_grade_pct": 0
+        },
+        {
+          "id": "C1",
+          "points": [
+            [
+              76.5,
+              53
+            ],
+            [
+              76.5,
+              57
+            ]
+          ],
+          "max_drawn_grade_pct": 0
+        },
+        {
+          "id": "W1",
+          "points": [
+            [
+              104.5,
+              53
+            ],
+            [
+              104.5,
+              57
+            ]
+          ],
+          "max_drawn_grade_pct": 0
+        },
+        {
+          "id": "S1",
+          "points": [
+            [
+              20.5,
+              37
+            ],
+            [
+              20.5,
+              32
+            ]
+          ],
+          "max_drawn_grade_pct": 0
+        },
+        {
+          "id": "H2",
+          "points": [
+            [
+              96.0,
+              37
+            ],
+            [
+              96.0,
+              32
+            ]
+          ],
+          "max_drawn_grade_pct": 0
+        },
+        {
+          "id": "public_space",
+          "points": [
+            [
+              56.0,
+              37
+            ],
+            [
+              56.0,
+              32
+            ]
+          ],
+          "max_drawn_grade_pct": 0
+        }
+      ],
+      "country_id": "N21",
+      "formal_adoption": false,
+      "actual_location": null,
+      "actual_capacity": null,
+      "actual_liv_count": null,
+      "geometry_summary": [
+        {
+          "id": "H1",
+          "footprint_area_m2": 621,
+          "entry_elevation_relative_m": 0.0,
+          "height_m_without_pitched_roof": 16
+        },
+        {
+          "id": "M1",
+          "footprint_area_m2": 529,
+          "entry_elevation_relative_m": 0.0,
+          "height_m_without_pitched_roof": 8
+        },
+        {
+          "id": "C1",
+          "footprint_area_m2": 441,
+          "entry_elevation_relative_m": 0.0,
+          "height_m_without_pitched_roof": 9
+        },
+        {
+          "id": "W1",
+          "footprint_area_m2": 456,
+          "entry_elevation_relative_m": 0.0,
+          "height_m_without_pitched_roof": 14
+        },
+        {
+          "id": "S1",
+          "footprint_area_m2": 713,
+          "entry_elevation_relative_m": 0.0,
+          "height_m_without_pitched_roof": 10
+        },
+        {
+          "id": "H2",
+          "footprint_area_m2": 828,
+          "entry_elevation_relative_m": 0.0,
+          "height_m_without_pitched_roof": 18
+        }
+      ],
+      "max_candidate_route_grade_pct": 0,
+      "unknowns": [
+        "regional fixture dimensions schematic, overhead clearance, canopy support, deck/retaining/drainage/water/solar performance unverified",
+        "actual local terrain, soil/water/flood/temperature and climate",
+        "building design, capacity, materials and code",
+        "actual population, dwelling occupancy, stock or people",
+        "full 2m walk path clear width / door swing / wheelchair turn radius / actual wheelchair or walking test",
+        "construction and service / utility / transport authorisation",
+        "final appearance style match not tested"
+      ]
+    },
+    "N25": {
+      "name": "ケルナヤ",
+      "country": "ペルー地理 ＋ エクアドル高地を補助参照",
+      "typology": "斜面の段状住宅・谷の生活路",
+      "natural": "国域比較：標高18–5055m／降水2617mm（粗格子候補）",
+      "terrain_note": "山間斜面の仮定。実都市標高とは別。上下1.2mゆるい斜面+局所テラス比較。",
+      "climate": "斜度／段状敷地／雨と温度差／眺望",
+      "flags": [
+        "谷の階段と連続した緩斜路を区別",
+        "擁壁・排水・建物の床高を同じ地形から設計",
+        "学校・市場・診療所の到達と標高を個別測定"
+      ],
+      "build": [
+        {
+          "id": "H1",
+          "type": "housing",
+          "x": 5,
+          "y": 59,
+          "w": 27,
+          "d": 19,
+          "height": 7,
+          "roof": "gable",
+          "entry": [
+            18.5,
+            59
+          ]
+        },
+        {
+          "id": "M1",
+          "type": "market",
+          "x": 38,
+          "y": 59,
+          "w": 23,
+          "d": 17,
+          "height": 6,
+          "roof": "gable",
+          "entry": [
+            49.5,
+            59
+          ]
+        },
+        {
+          "id": "C1",
+          "type": "clinic",
+          "x": 66,
+          "y": 59,
+          "w": 21,
+          "d": 19,
+          "height": 5,
+          "roof": "gable",
+          "entry": [
+            76.5,
+            59
+          ]
+        },
+        {
+          "id": "W1",
+          "type": "work",
+          "x": 94,
+          "y": 59,
+          "w": 20,
+          "d": 19,
+          "height": 7,
+          "roof": "gable",
+          "entry": [
+            104.0,
+            59
+          ]
+        },
+        {
+          "id": "S1",
+          "type": "school",
+          "x": 8,
+          "y": 10,
+          "w": 32,
+          "d": 21,
+          "height": 7,
+          "roof": "gable",
+          "entry": [
+            24.0,
+            31
+          ]
+        },
+        {
+          "id": "H2",
+          "type": "housing",
+          "x": 77,
+          "y": 10,
+          "w": 34,
+          "d": 21,
+          "height": 7,
+          "roof": "gable",
+          "entry": [
+            94.0,
+            31
+          ]
+        }
+      ],
+      "park": [
+        46,
+        12,
+        24,
+        18
+      ],
+      "public_label": "段状の広場",
+      "trees": [
+        [
+          43,
+          12
+        ],
+        [
+          71,
+          30
+        ],
+        [
+          3,
+          61
+        ],
+        [
+          115,
+          69
+        ]
+      ],
+      "ground": "hill",
+      "regional_features_candidate": [
+        {
+          "kind": "retaining",
+          "box": [
+            5,
+            78,
+            28,
+            0.75
+          ],
+          "label": "低い擁壁",
+          "height": 0.7
+        },
+        {
+          "kind": "retaining",
+          "box": [
+            7,
+            9.2,
+            34,
+            0.75
+          ],
+          "label": "テラス端",
+          "height": 0.7
+        },
+        {
+          "kind": "retaining",
+          "box": [
+            46,
+            11.2,
+            24,
+            0.75
+          ],
+          "label": "段状広場境界",
+          "height": 0.7
+        },
+        {
+          "kind": "terrace",
+          "box": [
+            46,
+            12,
+            24,
+            7
+          ],
+          "label": "下段休息",
+          "height": 0.6
+        }
+      ],
+      "footprint_m": [
+        120,
+        90
+      ],
+      "road_y": [
+        40,
+        50
+      ],
+      "walk_y": [
+        [
+          35,
+          40
+        ],
+        [
+          50,
+          55
+        ]
+      ],
+      "accessible_route_width_m": 2.0,
+      "grade_target_max_pct": 5.0,
+      "crosswalk_x": 60,
+      "road_class_candidate": "local public mixed street; no exact road/traffic capacity inferred",
+      "route_graph_candidate": [
+        {
+          "id": "walk_n",
+          "points": [
+            [
+              0,
+              53
+            ],
+            [
+              120,
+              53
+            ]
+          ],
+          "max_drawn_grade_pct": 0
+        },
+        {
+          "id": "walk_s",
+          "points": [
+            [
+              0,
+              37
+            ],
+            [
+              120,
+              37
+            ]
+          ],
+          "max_drawn_grade_pct": 0
+        },
+        {
+          "id": "crosswalk",
+          "points": [
+            [
+              60,
+              37
+            ],
+            [
+              60,
+              53
+            ]
+          ],
+          "max_drawn_grade_pct": 4.0
+        },
+        {
+          "id": "H1",
+          "points": [
+            [
+              18.5,
+              53
+            ],
+            [
+              18.5,
+              59
+            ]
+          ],
+          "max_drawn_grade_pct": 4.0
+        },
+        {
+          "id": "M1",
+          "points": [
+            [
+              49.5,
+              53
+            ],
+            [
+              49.5,
+              59
+            ]
+          ],
+          "max_drawn_grade_pct": 4.0
+        },
+        {
+          "id": "C1",
+          "points": [
+            [
+              76.5,
+              53
+            ],
+            [
+              76.5,
+              59
+            ]
+          ],
+          "max_drawn_grade_pct": 4.0
+        },
+        {
+          "id": "W1",
+          "points": [
+            [
+              104.0,
+              53
+            ],
+            [
+              104.0,
+              59
+            ]
+          ],
+          "max_drawn_grade_pct": 4.0
+        },
+        {
+          "id": "S1",
+          "points": [
+            [
+              24.0,
+              37
+            ],
+            [
+              24.0,
+              31
+            ]
+          ],
+          "max_drawn_grade_pct": 4.0
+        },
+        {
+          "id": "H2",
+          "points": [
+            [
+              94.0,
+              37
+            ],
+            [
+              94.0,
+              31
+            ]
+          ],
+          "max_drawn_grade_pct": 4.0
+        },
+        {
+          "id": "public_space",
+          "points": [
+            [
+              58.0,
+              37
+            ],
+            [
+              58.0,
+              30
+            ]
+          ],
+          "max_drawn_grade_pct": 4.0
+        }
+      ],
+      "country_id": "N25",
+      "formal_adoption": false,
+      "actual_location": null,
+      "actual_capacity": null,
+      "actual_liv_count": null,
+      "geometry_summary": [
+        {
+          "id": "H1",
+          "footprint_area_m2": 513,
+          "entry_elevation_relative_m": 0.36,
+          "height_m_without_pitched_roof": 7
+        },
+        {
+          "id": "M1",
+          "footprint_area_m2": 391,
+          "entry_elevation_relative_m": 0.36,
+          "height_m_without_pitched_roof": 6
+        },
+        {
+          "id": "C1",
+          "footprint_area_m2": 399,
+          "entry_elevation_relative_m": 0.36,
+          "height_m_without_pitched_roof": 5
+        },
+        {
+          "id": "W1",
+          "footprint_area_m2": 380,
+          "entry_elevation_relative_m": 0.36,
+          "height_m_without_pitched_roof": 7
+        },
+        {
+          "id": "S1",
+          "footprint_area_m2": 672,
+          "entry_elevation_relative_m": -0.36,
+          "height_m_without_pitched_roof": 7
+        },
+        {
+          "id": "H2",
+          "footprint_area_m2": 714,
+          "entry_elevation_relative_m": -0.36,
+          "height_m_without_pitched_roof": 7
+        }
+      ],
+      "max_candidate_route_grade_pct": 4.0,
+      "unknowns": [
+        "regional fixture dimensions schematic, overhead clearance, canopy support, deck/retaining/drainage/water/solar performance unverified",
+        "actual local terrain, soil/water/flood/temperature and climate",
+        "building design, capacity, materials and code",
+        "actual population, dwelling occupancy, stock or people",
+        "full 2m walk path clear width / door swing / wheelchair turn radius / actual wheelchair or walking test",
+        "construction and service / utility / transport authorisation",
+        "final appearance style match not tested"
+      ]
+    },
+    "N28": {
+      "name": "オルメイラ",
+      "country": "オーストラリア地理 ＋ 水供給・地域設備を補助参照",
+      "typology": "乾燥沿岸・分散供給の低中層街区",
+      "natural": "国域比較：水不足潜在55.7%／降水549mm（モデル区間合計）",
+      "terrain_note": "温帯沿岸に近い仮の低地。海岸線・水源・雨水貯留容量は未確定。",
+      "climate": "日射／屋上太陽光の可能性／浸透・水と電力管理",
+      "flags": [
+        "雨水貯留・公共供給を別資源として管理",
+        "設備保守車と歩行者を分け、住居アクセスを確保",
+        "地域の水と電力・断熱・自然管理を連動"
+      ],
+      "build": [
+        {
+          "id": "H1",
+          "type": "housing",
+          "x": 5,
+          "y": 58,
+          "w": 26,
+          "d": 20,
+          "height": 7,
+          "roof": "gable",
+          "entry": [
+            18.0,
+            58
+          ]
+        },
+        {
+          "id": "M1",
+          "type": "market",
+          "x": 39,
+          "y": 58,
+          "w": 22,
+          "d": 18,
+          "height": 5,
+          "roof": "flat",
+          "entry": [
+            50.0,
+            58
+          ]
+        },
+        {
+          "id": "C1",
+          "type": "clinic",
+          "x": 69,
+          "y": 58,
+          "w": 20,
+          "d": 18,
+          "height": 5,
+          "roof": "flat",
+          "entry": [
+            79.0,
+            58
+          ]
+        },
+        {
+          "id": "W1",
+          "type": "work",
+          "x": 97,
+          "y": 58,
+          "w": 17,
+          "d": 20,
+          "height": 6,
+          "roof": "flat",
+          "entry": [
+            105.5,
+            58
+          ]
+        },
+        {
+          "id": "S1",
+          "type": "school",
+          "x": 8,
+          "y": 11,
+          "w": 33,
+          "d": 21,
+          "height": 7,
+          "roof": "gable",
+          "entry": [
+            24.5,
+            32
+          ]
+        },
+        {
+          "id": "H2",
+          "type": "housing",
+          "x": 78,
+          "y": 12,
+          "w": 33,
+          "d": 20,
+          "height": 10,
+          "roof": "gable",
+          "entry": [
+            94.5,
+            32
+          ]
+        }
+      ],
+      "park": [
+        47,
+        11,
+        25,
+        20
+      ],
+      "public_label": "緑地と貯留候補",
+      "trees": [
+        [
+          49,
+          14
+        ],
+        [
+          69,
+          28
+        ],
+        [
+          3,
+          58
+        ],
+        [
+          34,
+          80
+        ],
+        [
+          116,
+          76
+        ]
+      ],
+      "ground": "coast",
+      "regional_features_candidate": [
+        {
+          "kind": "tank",
+          "box": [
+            100,
+            79,
+            10,
+            5
+          ],
+          "label": "貯留候補",
+          "height": 2.2
+        },
+        {
+          "kind": "water_channel",
+          "box": [
+            0,
+            32.4,
+            22,
+            1.2
+          ],
+          "label": "浸透帯候補",
+          "height": 0
+        },
+        {
+          "kind": "water_channel",
+          "box": [
+            27,
+            32.4,
+            30,
+            1.2
+          ],
+          "label": "浸透帯候補",
+          "height": 0
+        },
+        {
+          "kind": "water_channel",
+          "box": [
+            62,
+            32.4,
+            30,
+            1.2
+          ],
+          "label": "浸透帯候補",
+          "height": 0
+        },
+        {
+          "kind": "water_channel",
+          "box": [
+            97,
+            32.4,
+            23,
+            1.2
+          ],
+          "label": "浸透帯候補",
+          "height": 0
+        },
+        {
+          "kind": "canopy",
+          "box": [
+            48,
+            12,
+            14,
+            8
+          ],
+          "label": "日陰と休息",
+          "height": 3.2
+        },
+        {
+          "kind": "solar",
+          "box": [
+            98,
+            60,
+            12,
+            10
+          ],
+          "label": "屋上発電候補",
+          "height": 0.15,
+          "host": "W1"
+        }
+      ],
+      "footprint_m": [
+        120,
+        90
+      ],
+      "road_y": [
+        40,
+        50
+      ],
+      "walk_y": [
+        [
+          35,
+          40
+        ],
+        [
+          50,
+          55
+        ]
+      ],
+      "accessible_route_width_m": 2.0,
+      "grade_target_max_pct": 5.0,
+      "crosswalk_x": 60,
+      "road_class_candidate": "local public mixed street; no exact road/traffic capacity inferred",
+      "route_graph_candidate": [
+        {
+          "id": "walk_n",
+          "points": [
+            [
+              0,
+              53
+            ],
+            [
+              120,
+              53
+            ]
+          ],
+          "max_drawn_grade_pct": 0
+        },
+        {
+          "id": "walk_s",
+          "points": [
+            [
+              0,
+              37
+            ],
+            [
+              120,
+              37
+            ]
+          ],
+          "max_drawn_grade_pct": 0
+        },
+        {
+          "id": "crosswalk",
+          "points": [
+            [
+              60,
+              37
+            ],
+            [
+              60,
+              53
+            ]
+          ],
+          "max_drawn_grade_pct": 0
+        },
+        {
+          "id": "H1",
+          "points": [
+            [
+              18.0,
+              53
+            ],
+            [
+              18.0,
+              58
+            ]
+          ],
+          "max_drawn_grade_pct": 0
+        },
+        {
+          "id": "M1",
+          "points": [
+            [
+              50.0,
+              53
+            ],
+            [
+              50.0,
+              58
+            ]
+          ],
+          "max_drawn_grade_pct": 0
+        },
+        {
+          "id": "C1",
+          "points": [
+            [
+              79.0,
+              53
+            ],
+            [
+              79.0,
+              58
+            ]
+          ],
+          "max_drawn_grade_pct": 0
+        },
+        {
+          "id": "W1",
+          "points": [
+            [
+              105.5,
+              53
+            ],
+            [
+              105.5,
+              58
+            ]
+          ],
+          "max_drawn_grade_pct": 0
+        },
+        {
+          "id": "S1",
+          "points": [
+            [
+              24.5,
+              37
+            ],
+            [
+              24.5,
+              32
+            ]
+          ],
+          "max_drawn_grade_pct": 0
+        },
+        {
+          "id": "H2",
+          "points": [
+            [
+              94.5,
+              37
+            ],
+            [
+              94.5,
+              32
+            ]
+          ],
+          "max_drawn_grade_pct": 0
+        },
+        {
+          "id": "public_space",
+          "points": [
+            [
+              59.5,
+              37
+            ],
+            [
+              59.5,
+              31
+            ]
+          ],
+          "max_drawn_grade_pct": 0
+        }
+      ],
+      "country_id": "N28",
+      "formal_adoption": false,
+      "actual_location": null,
+      "actual_capacity": null,
+      "actual_liv_count": null,
+      "geometry_summary": [
+        {
+          "id": "H1",
+          "footprint_area_m2": 520,
+          "entry_elevation_relative_m": 0.0,
+          "height_m_without_pitched_roof": 7
+        },
+        {
+          "id": "M1",
+          "footprint_area_m2": 396,
+          "entry_elevation_relative_m": 0.0,
+          "height_m_without_pitched_roof": 5
+        },
+        {
+          "id": "C1",
+          "footprint_area_m2": 360,
+          "entry_elevation_relative_m": 0.0,
+          "height_m_without_pitched_roof": 5
+        },
+        {
+          "id": "W1",
+          "footprint_area_m2": 340,
+          "entry_elevation_relative_m": 0.0,
+          "height_m_without_pitched_roof": 6
+        },
+        {
+          "id": "S1",
+          "footprint_area_m2": 693,
+          "entry_elevation_relative_m": 0.0,
+          "height_m_without_pitched_roof": 7
+        },
+        {
+          "id": "H2",
+          "footprint_area_m2": 660,
+          "entry_elevation_relative_m": 0.0,
+          "height_m_without_pitched_roof": 10
+        }
+      ],
+      "max_candidate_route_grade_pct": 0,
+      "unknowns": [
+        "regional fixture dimensions schematic, overhead clearance, canopy support, deck/retaining/drainage/water/solar performance unverified",
+        "actual local terrain, soil/water/flood/temperature and climate",
+        "building design, capacity, materials and code",
+        "actual population, dwelling occupancy, stock or people",
+        "full 2m walk path clear width / door swing / wheelchair turn radius / actual wheelchair or walking test",
+        "construction and service / utility / transport authorisation",
+        "final appearance style match not tested"
+      ]
+    }
+  }
+}

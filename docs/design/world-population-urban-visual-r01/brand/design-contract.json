@@ -1,0 +1,20 @@
+{
+  "id": "world104-brand-design-contract/R01",
+  "state": "proposal_not_adopted",
+  "principles": ["既存W78/W103ブランドIDは変更せず、オリジナル識別・製品設計の候補に別IDを発行", "実在のモデル名・参照URL・権利区分を先に明示し、機能調査と外観採用を分離", "独自のマーク・色・形状を制作し、既存商標・ロゴ・特徴的な商品外観の転写を禁止", "各国語・文化・時代・生産設備・供給網・需要と整合してから採否判断", "採用作風の変更は別承認"],
+  "required_fields": {
+    "reference": ["brand_id", "source_id", "source_granularity", "real_model_name", "url", "source_date", "rights", "evidence_gap"],
+    "identity": ["design_id", "brand_id", "wordmark", "symbol_svg", "mono_svg", "palette_roles", "font_and_usage_rights", "clear_space", "minimum_usable_size", "differentiation"],
+    "product_design": ["product_design_id", "brand_id", "designer_liv_id", "version", "name", "unit_mm", "dimensions", "parts", "material", "connection", "usage_conditions", "quality", "style_guide", "geometry_source_status"],
+    "runtime": ["actual_object_id", "product_design_version", "maker_organization_id", "owner_id", "manufacture_history", "sale_price_currency", "warranty", "wear", "repair", "permissions"],
+    "service": ["facility_id", "operator_organization_id", "service_type", "location", "staff", "capacity", "availability", "accessibility", "booking", "fee", "policy"]
+  },
+  "gates": [
+    {"id":"BV1","criteria":"ID・実在機能参照・出典・権利・情報の不足を明示","status":"draft_records"},
+    {"id":"BV2","criteria":"原図編集可能、背景透過、小・単色用途、独立配色。16/24/32pxは実描画。本文色対背景4.5:1目安、アクセントは文字使用前に検査","status":"preliminary_raster_only"},
+    {"id":"BV3","criteria":"現実商標との類似・国別言語表記・文化的誤解・商標調査・利用許諾・フォント再配布条件","status":"not_verified"},
+    {"id":"BV4","criteria":"外寸・正面側面平面断面・接合・材質・重量・機構・荷重・衝突・身体適合の原本を検査。サービスなら制度設備担当者・予約・容量・料金を検証","status":"not_verified"},
+    {"id":"BV5","criteria":"同じLIVS世界状態から店頭・パッケージ・施術や修理の実体・在庫・販売履歴・サービス操作をゲーム内で一致させる","status":"not_verified"},
+    {"id":"BV6","criteria":"複数国・地域の比較、実ゲームでの識別、同じ条件で独立レビュー、ユーザーの正式採用、編集原本と検査記録の固定保存","status":"not_verified"}
+  ]
+}

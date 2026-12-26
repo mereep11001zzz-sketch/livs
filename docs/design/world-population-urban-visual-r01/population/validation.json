@@ -1,0 +1,89 @@
+{
+  "counts": {
+    "rows": 172,
+    "matched_proxy_countries": 165,
+    "no_disjoint_reference": [
+      "P002",
+      "P014",
+      "P016",
+      "P063",
+      "P126",
+      "P141",
+      "P142"
+    ],
+    "distinct_reference_codes_used": 165,
+    "fallback_population_reserved_in_benchmark": 2621320
+  },
+  "world_scenario_totals": {
+    "baseline": {
+      "pop": 500000000,
+      "urban": 350000000,
+      "rural": 150000000
+    },
+    "nature_smoothed": {
+      "pop": 500000000,
+      "urban": 350000000,
+      "rural": 150000000
+    },
+    "balanced50": {
+      "pop": 500000000,
+      "urban": 350000000,
+      "rural": 150000000
+    },
+    "recommended75": {
+      "pop": 500000000,
+      "urban": 350000000,
+      "rural": 150000000
+    },
+    "reference_only_diagnostic": {
+      "pop": 500000000,
+      "urban": 350000000,
+      "rural": 150000000
+    }
+  },
+  "urban_odds_multipliers": {
+    "nature_smoothed": 1.0191111244925315,
+    "balanced50": 1.0114365869892525,
+    "recommended75": 1.0076063145167513,
+    "reference_only_diagnostic": 1.0037807622311514
+  },
+  "flags_count": {
+    "country_population_increase_ge_2x": 49,
+    "urban_demand_more_than_2x_review_new_hubs": 50,
+    "existing_hub_water_context_missing": 56,
+    "rainfed_potential_below_5pct_review_climate_soil": 31,
+    "water_context_below_1pct_supply_unverified": 57,
+    "no_coastal_context_not_barrier_to_trade": 55,
+    "country_population_decrease_le_half": 37,
+    "urban_demand_less_than_half_review_existing_hubs": 37,
+    "no_disjoint_demographic_reference": 7,
+    "low_geographic_density_le_10_review_settlement": 2,
+    "high_geographic_density_ge_500_review_land": 5,
+    "one_cell_reference_extent_mismatch_geometry_blocker": 1
+  },
+  "checks": {
+    "172_identical_ids": true,
+    "all_scenarios_total500m": true,
+    "all_scenarios_urban350m": true,
+    "all_scenarios_urban_rural_nonnegative": true,
+    "all_baseline_country_population_matches_W101": true,
+    "all_baseline_city_matches_W101": true,
+    "unchanged_356_hubs": true,
+    "exact_528_demand_zone_count": true,
+    "all_fixed_blob_matches": true,
+    "no_double_benchmark_reference_totals": true,
+    "france_disjoint_not_aggregate": true,
+    "no_adoption": true
+  },
+  "source_blob_checks": {
+    "world-borders-r01/atlas-review.json": true,
+    "world-population-r01/country-populations.tsv": true,
+    "world-cities-r01/countries.tsv": true,
+    "world-cities-r01/urban-centers.tsv": true,
+    "world-nations-r01/nation-prototypes.tsv": true
+  },
+  "w101_ledger_sha256_gzip": "2b034ab427c489ee6238ce70a974a23b996b03c136c7b0573e219ad0d7aa82b9",
+  "reference_raw_total": 8075800222.0,
+  "used_reference_source_total": 8075800222,
+  "status": "comparison only, no population or capacity adoption"
+}

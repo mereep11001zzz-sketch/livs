@@ -1,0 +1,746 @@
+{
+  "status": "WORLD104 R4 separate terrain and watershed prototype; no accepted world layer, actual hydrology, climate or infrastructure",
+  "W103_sources_unchanged": true,
+  "original_coarse_and_country_geometry_unchanged": true,
+  "references": {
+    "Japan GSI Fuji 3776m as real-world scale only": "https://www.gsi.go.jp/WNEW/PRESS-RELEASE/keikaku61003.html",
+    "GSI mountain inventory morphology": "https://maps.gsi.go.jp/3d/mountain/mountain.html",
+    "Norway NVE survey and Galdhopiggen 2469 as scale only": "https://publikasjoner.nve.no/rapport/2021/rapport2021_31.pdf#page=85",
+    "SSB mapping authority geography": "https://www.ssb.no/en/befolkning/artikler-og-publikasjoner/_attachment/225814?_ts=14d005aeb20#page=8"
+  },
+  "inputs": {
+    "/tmp/livs-w103-terrain/trial-v03/N08-detail-candidate.npz": "0d46a431e81ac797bb4c42ec80f6f0923ebdbce955d98118d375717b12ed83e0",
+    "/tmp/livs-w103-terrain/trial-v03/N12-detail-candidate.npz": "a874272af776df2a3cf1ab0b6db5658dc67873c327705561eaef18aa7fca1afa",
+    "/tmp/livs-w103-terrain/N08-detail-candidate.npz": "057c310115239dab8d07266e819a57a2693871b20b975a32ecf058dc5e761a6e",
+    "/tmp/livs-w103-terrain/N12-detail-candidate.npz": "6ec3a64a39109a11907b88093a0aa82c55f479bd0a5a5815daf8f04c19780656",
+    "/tmp/livs-w103-terrain/trial-v03/terrain-review.json": "d54ad37ed4161aa1044fab70f8a85579c88f802911b6e2caa280f97662e77aa6",
+    "/tmp/livs-w103-terrain/terrain-review.json": "d0a4da0b4d41e59e8b07a7b1c269b27db175570db1dc3e5618a0f22cc1e8c0da",
+    "/tmp/livs-w103-terrain/trial-v03/validation.json": "c86669e099471d62178a00a6c223b487a1648068fa548f22b2e5513ee728df68",
+    "/tmp/livs-w101-nature/docs/design/world-climate-fronts-r01/balanced/climate-candidate.npz": "6457524096a189e78ea503d9dd65500eca423f006d12a47140f326f5598a2a5a",
+    "/tmp/livs-w101-nature/docs/design/world-water-network-r01/seasonal-water.npz": "52458950bc47c4c5993ba9718e74db4d8d6cc99c519e6479a99bf89aad9324a4",
+    "/tmp/livs-w101-nature/docs/design/world-elevation-r01/elevation-candidate.npz": "d913d8003a2491993a097bf7131c7914bba59c059687cb978cafbe974f6ca216",
+    "/tmp/livs-w101-nature/docs/design/world-soil-r01/soil-candidate.npz": "3edd4144a801f854654014900319915926923529a5d354435c582c3e8b8f8451",
+    "/tmp/livs-w101-nature/docs/design/world-resources-r01/resources-candidate.npz": "4ed73f13ed4364cbbd3a615a97e0acab31326e0878ce9f06bcb1b431bd79ac79",
+    "/workspace/scratch/b46886e90ef6/livs-geo-cache/docs/design/world-minashiro-r01/nature-patch.npz": "4c0cd4baa8dd990092d59804295b3ac330a2b52c3eee5ea48fc59fc00a87696b"
+  },
+  "method": [
+    "R3 starts fixed; deterministic correlated multi-scale relief bounded by local uplift and 220m",
+    "D8 geodesic steepest descent + no diagonal corner crossing, drainage-assisted small valley incision",
+    "Locked hub/shore/border parent cell elevations and mask unchanged; ordinary lowlands preserved unless separately recorded drainage correction",
+    "Locked pit uses conditional minimum-cost breach with max 15m below original base and max 170m local cut, otherwise unresolved",
+    "Ordinary geometric fill <=55m only; 55 percent diagnostic slope cap, no fictional lake assignment",
+    "W58 rainfall fixed ±25% sensitivity only, W59 evap demand proxy temperature adjusted, W64/W71 capacity fixed, W58 lapse -0.006C/m, snow/melt toy bucket with three-cycle spinup and closed mass balance"
+  ],
+  "records": [
+    {
+      "id": "N08",
+      "R2": {
+        "height": {
+          "elevation_m": {
+            "min": 15.0,
+            "p50": 729.5,
+            "p90": 1703.0,
+            "p99": 2681.0,
+            "max": 2847.0
+          },
+          "elevation_mean_m": 839.924,
+          "above_500m_pct": 59.785,
+          "above_1500m_pct": 18.232,
+          "slope_percent": {
+            "min": 0.0,
+            "p50": 4.13,
+            "p90": 11.958,
+            "p99": 20.176,
+            "max": 30.679
+          }
+        },
+        "route": {
+          "raw_uphill_edges": 7,
+          "fillmax": 47.0,
+          "fillcells": 15,
+          "seed_counts": {
+            "1": 1656,
+            "2": 0,
+            "3": 10
+          },
+          "catchment_counts": {
+            "1": 20678,
+            "2": 0,
+            "3": 702
+          }
+        }
+      },
+      "R3": {
+        "height": {
+          "elevation_m": {
+            "min": 15.0,
+            "p50": 733.0,
+            "p90": 1705.0,
+            "p99": 2681.0,
+            "max": 2847.0
+          },
+          "elevation_mean_m": 841.453,
+          "above_500m_pct": 59.883,
+          "above_1500m_pct": 18.283,
+          "slope_percent": {
+            "min": 0.0,
+            "p50": 4.153,
+            "p90": 11.915,
+            "p99": 20.076,
+            "max": 30.5
+          }
+        },
+        "route": {
+          "raw_uphill_edges": 3,
+          "filled_surface_max_raise_m": 46.0,
+          "filled_surface_cells": 9,
+          "terminal_kind": {
+            "1": 20569,
+            "2": 0,
+            "3": 811
+          },
+          "max_accumulation_km2": 826.8497331323136
+        }
+      },
+      "R4": {
+        "height": {
+          "elevation_m": {
+            "min": 15.0,
+            "p50": 725.0,
+            "p90": 1742.0,
+            "p99": 2676.21,
+            "max": 2931.0
+          },
+          "elevation_mean_m": 840.084,
+          "above_500m_pct": 59.719,
+          "above_1500m_pct": 17.746,
+          "slope_percent": {
+            "min": 0.0,
+            "p50": 4.35,
+            "p90": 11.952,
+            "p99": 19.715,
+            "max": 30.472
+          }
+        },
+        "route": {
+          "raw_uphill_edges": 0,
+          "filled_surface_max_raise_m": 0.0,
+          "filled_surface_cells": 0,
+          "terminal_kind": {
+            "1": 20604,
+            "2": 0,
+            "3": 776
+          },
+          "max_accumulation_km2": 594.5027764605685
+        }
+      },
+      "fine_cells": 21380,
+      "area_km2": 23321.96212977423,
+      "all_locks_exact": true,
+      "diagonal_corner_cut_violations": 0,
+      "drainage_mask_conserved": true,
+      "R3_lowland_cells": 3800,
+      "R3_lowland_cells_changed_for_correction": 4,
+      "roughness_p99_abs_m": 165.60746507083695,
+      "incision_p99_m": 38.25638756168664,
+      "below_original_base_cells": 0,
+      "repairs": [
+        {
+          "iteration": 0,
+          "source": 93776,
+          "status": "conditional outlet breach",
+          "outlet_cell": 91852,
+          "outlet_height_m": 17,
+          "source_height_m": 31,
+          "route_cells": 6,
+          "modified_cells": 4,
+          "max_cut_m": 53,
+          "below_original_base_cells": 0,
+          "path_cell_indices": [
+            93776,
+            93391,
+            93007,
+            92622,
+            92237,
+            91852
+          ]
+        },
+        {
+          "iteration": 0,
+          "status": "conditional geometric depression fill (not lake adoption)",
+          "cells": 1,
+          "max_raise_m": 1
+        }
+      ],
+      "seasonal_runoff_sensitivity": {
+        "drier": {
+          "precip_scale": 0.75,
+          "precip_km3": [
+            1.2382363724735845,
+            7.017752313722801,
+            4.33856659325931,
+            1.314995748882448
+          ],
+          "evap_km3": [
+            1.374692281005259,
+            3.46526937534313,
+            3.2506864831788858,
+            1.233583135206163
+          ],
+          "runoff_km3_proxy": [
+            0.03016980538187843,
+            3.1621896899161275,
+            1.3296499590641315,
+            0.013822235624613842
+          ],
+          "storage_change_km3": [
+            -0.1666257139135364,
+            0.3902932484635548,
+            -0.24176984898370965,
+            0.06759037805166636
+          ],
+          "terminal_runoff_km3_proxy": {
+            "1": [
+              0.030080168366310056,
+              2.9638814929234845,
+              1.2583546500946179,
+              0.013727840993575748
+            ],
+            "2": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "3": [
+              8.963701556841038e-05,
+              0.1983081969926255,
+              0.07129530896952113,
+              9.439463103809105e-05
+            ]
+          },
+          "max_cell_water_residual_mm": 1.6342482922482304e-13
+        },
+        "reference": {
+          "precip_scale": 1.0,
+          "precip_km3": [
+            1.6509818299647792,
+            9.357003084963734,
+            5.78475545767908,
+            1.7533276651765977
+          ],
+          "evap_km3": [
+            1.4413808962512056,
+            3.500479351229955,
+            3.312860533936703,
+            1.2917365669140894
+          ],
+          "runoff_km3_proxy": [
+            0.16921661470751082,
+            6.01777590218998,
+            2.642111124493366,
+            0.06958980685836212
+          ],
+          "storage_change_km3": [
+            0.04038431900605395,
+            -0.16125216845627133,
+            -0.17021620075101382,
+            0.3920012914041369
+          ],
+          "terminal_runoff_km3_proxy": {
+            "1": [
+              0.16395769310968442,
+              5.678546508789124,
+              2.5088239301089867,
+              0.0679662821035801
+            ],
+            "2": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "3": [
+              0.005258921597826583,
+              0.3392293934009398,
+              0.13328719438439574,
+              0.0016235247547821438
+            ]
+          },
+          "max_cell_water_residual_mm": 1.9895196601282805e-13
+        },
+        "wetter": {
+          "precip_scale": 1.25,
+          "precip_km3": [
+            2.063727287455974,
+            11.696253856204669,
+            7.23094432209885,
+            2.191659581470747
+          ],
+          "evap_km3": [
+            1.441406531651138,
+            3.500479351229955,
+            3.314689322361581,
+            1.2917367114410032
+          ],
+          "runoff_km3_proxy": [
+            0.4506726413387552,
+            8.76599017108826,
+            4.052023805532342,
+            0.19303600682064978
+          ],
+          "storage_change_km3": [
+            0.17164811446607003,
+            -0.5702156661135717,
+            -0.1357688057950937,
+            0.7068868632090809
+          ],
+          "terminal_runoff_km3_proxy": {
+            "1": [
+              0.4322188830284225,
+              8.295568955322215,
+              3.8563673426623724,
+              0.1879264606149909
+            ],
+            "2": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "3": [
+              0.018453758310332868,
+              0.47042121576606977,
+              0.19565646286997387,
+              0.005109546205659173
+            ]
+          },
+          "max_cell_water_residual_mm": 3.410605131648481e-13
+        }
+      },
+      "W59_baseline_runoff_proxy_km3_native_transfer": [
+        0.37702715038534085,
+        3.3426349201597843,
+        2.438382024974275,
+        0.8436613121173581
+      ],
+      "npz_sha256": "e078ede7a8d19306ae52973c490882e77fe241f980af32462538fda2eff8cb96",
+      "raw_uphill_resolved": true,
+      "all_diagnostic_pits_resolved": true
+    },
+    {
+      "id": "N12",
+      "R2": {
+        "height": {
+          "elevation_m": {
+            "min": 15.0,
+            "p50": 630.0,
+            "p90": 1615.5,
+            "p99": 2069.0,
+            "max": 2188.0
+          },
+          "elevation_mean_m": 718.969,
+          "above_500m_pct": 57.88,
+          "above_1500m_pct": 12.621,
+          "slope_percent": {
+            "min": 0.0,
+            "p50": 1.823,
+            "p90": 6.355,
+            "p99": 12.758,
+            "max": 54.98
+          }
+        },
+        "route": {
+          "raw_uphill_edges": 6,
+          "fillmax": 7.0,
+          "fillcells": 9,
+          "seed_counts": {
+            "1": 1484,
+            "2": 721,
+            "3": 0
+          },
+          "catchment_counts": {
+            "1": 19726,
+            "2": 13790,
+            "3": 0
+          }
+        }
+      },
+      "R3": {
+        "height": {
+          "elevation_m": {
+            "min": 15.0,
+            "p50": 624.0,
+            "p90": 1614.0,
+            "p99": 2069.0,
+            "max": 2188.0
+          },
+          "elevation_mean_m": 716.177,
+          "above_500m_pct": 57.54,
+          "above_1500m_pct": 12.582,
+          "slope_percent": {
+            "min": 0.0,
+            "p50": 1.84,
+            "p90": 6.437,
+            "p99": 12.798,
+            "max": 54.98
+          }
+        },
+        "route": {
+          "raw_uphill_edges": 11,
+          "filled_surface_max_raise_m": 8.0,
+          "filled_surface_cells": 22,
+          "terminal_kind": {
+            "1": 19528,
+            "2": 13988,
+            "3": 0
+          },
+          "max_accumulation_km2": 3653.1922905806314
+        }
+      },
+      "R4": {
+        "height": {
+          "elevation_m": {
+            "min": 15.0,
+            "p50": 609.0,
+            "p90": 1613.0,
+            "p99": 2084.0,
+            "max": 2310.0
+          },
+          "elevation_mean_m": 708.973,
+          "above_500m_pct": 56.821,
+          "above_1500m_pct": 12.618,
+          "slope_percent": {
+            "min": 0.0,
+            "p50": 2.046,
+            "p90": 6.702,
+            "p99": 12.208,
+            "max": 54.98
+          }
+        },
+        "route": {
+          "raw_uphill_edges": 0,
+          "filled_surface_max_raise_m": 0.0,
+          "filled_surface_cells": 0,
+          "terminal_kind": {
+            "1": 19242,
+            "2": 14274,
+            "3": 0
+          },
+          "max_accumulation_km2": 3577.924966588376
+        }
+      },
+      "fine_cells": 33516,
+      "area_km2": 36560.28450615122,
+      "all_locks_exact": true,
+      "diagonal_corner_cut_violations": 0,
+      "drainage_mask_conserved": true,
+      "R3_lowland_cells": 4882,
+      "R3_lowland_cells_changed_for_correction": 0,
+      "roughness_p99_abs_m": 172.51078903063836,
+      "incision_p99_m": 59.70193786052641,
+      "below_original_base_cells": 0,
+      "repairs": [
+        {
+          "iteration": 0,
+          "status": "conditional geometric depression fill (not lake adoption)",
+          "cells": 68,
+          "max_raise_m": 41
+        }
+      ],
+      "seasonal_runoff_sensitivity": {
+        "drier": {
+          "precip_scale": 0.75,
+          "precip_km3": [
+            3.3323868909515264,
+            4.536865581307883,
+            3.3490578086029066,
+            2.0835835507911526
+          ],
+          "evap_km3": [
+            0.05911548381660851,
+            1.9594846630436615,
+            0.43036642942334996,
+            0.08661080610547194
+          ],
+          "runoff_km3_proxy": [
+            0.0,
+            2.5817000466066196,
+            0.06072214081827272,
+            0.0
+          ],
+          "storage_change_km3": [
+            3.273271407134931,
+            -0.0043191283425649514,
+            2.857969238361104,
+            1.9969727446856702
+          ],
+          "terminal_runoff_km3_proxy": {
+            "1": [
+              0.0,
+              1.0477222223303013,
+              0.011629274055027283,
+              0.0
+            ],
+            "2": [
+              0.0,
+              1.5339778242763142,
+              0.04909286676324549,
+              0.0
+            ],
+            "3": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "max_cell_water_residual_mm": 3.410605131648481e-13
+        },
+        "reference": {
+          "precip_scale": 1.0,
+          "precip_km3": [
+            4.44318252126875,
+            6.049154108410015,
+            4.465410411470268,
+            2.7781114010547947
+          ],
+          "evap_km3": [
+            0.06355896938263761,
+            1.9791599171694856,
+            0.44339883251866086,
+            0.09446268630340858
+          ],
+          "runoff_km3_proxy": [
+            0.0,
+            3.7418395089883143,
+            0.09604514152645349,
+            0.0
+          ],
+          "storage_change_km3": [
+            4.379623551886189,
+            0.32815468225249766,
+            3.9259664374252035,
+            2.6836487147513464
+          ],
+          "terminal_runoff_km3_proxy": {
+            "1": [
+              0.0,
+              1.5773426466949318,
+              0.01888115326363901,
+              0.0
+            ],
+            "2": [
+              0.0,
+              2.164496862293377,
+              0.07716398826281465,
+              0.0
+            ],
+            "3": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "max_cell_water_residual_mm": 5.684341886080801e-13
+        },
+        "wetter": {
+          "precip_scale": 1.25,
+          "precip_km3": [
+            5.553978151586131,
+            7.561442635513567,
+            5.581763014338,
+            3.4726392513183857
+          ],
+          "evap_km3": [
+            0.06562019309490297,
+            1.988614272298278,
+            0.45030777510300424,
+            0.09887983318779767
+          ],
+          "runoff_km3_proxy": [
+            0.0,
+            4.920072827875864,
+            0.1327641138725309,
+            0.0
+          ],
+          "storage_change_km3": [
+            5.488357958491066,
+            0.6527555353387126,
+            4.998691125362193,
+            3.3737594181307857
+          ],
+          "terminal_runoff_km3_proxy": {
+            "1": [
+              0.0,
+              2.1195533265712263,
+              0.026397243853972418,
+              0.0
+            ],
+            "2": [
+              0.0,
+              2.800519501304643,
+              0.1063668700185586,
+              0.0
+            ],
+            "3": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "max_cell_water_residual_mm": 5.968558980384842e-13
+        }
+      },
+      "W59_baseline_runoff_proxy_km3_native_transfer": [
+        0.0964787759921237,
+        7.351835551430703,
+        1.5913345346309595,
+        0.4274742653667219
+      ],
+      "npz_sha256": "fd010b9194adc4be348c565c2eb4086b9fc454c6d83d2f3cf4493aa9f95aadfc",
+      "raw_uphill_resolved": true,
+      "all_diagnostic_pits_resolved": true
+    }
+  ],
+  "additional_Europe_priorities": [
+    {
+      "id": "N10",
+      "name_ja": "エルヴァン",
+      "name_en": "Ervan",
+      "land_area_km2": 15760.323145508797,
+      "latitude_minmax": [
+        45.999466600647835,
+        54.75249300794739
+      ],
+      "longitude_minmax": [
+        5.939999999999998,
+        15.539999999999992
+      ],
+      "height_m": {
+        "min": 109.0,
+        "p50": 775.0,
+        "p90": 1262.9,
+        "p99": 1408.0,
+        "max": 1450.0
+      },
+      "population_candidate": 162280,
+      "hubs": [
+        {
+          "id": "N10-U01",
+          "name_ja": "ベルクレア",
+          "lon": 7.26,
+          "lat": 54.752493,
+          "capital_adopted": false
+        }
+      ],
+      "priority_note": "priority 2: min 109m/median 775m/max 1450m; compare lower plains and source catchment, preserve highland where supported"
+    },
+    {
+      "id": "N11",
+      "name_ja": "ブレイノル",
+      "name_en": "Breynor",
+      "land_area_km2": 3298.672286269283,
+      "latitude_minmax": [
+        49.640832123590705,
+        53.57807576696384
+      ],
+      "longitude_minmax": [
+        -9.180000000000007,
+        -4.259999999999991
+      ],
+      "height_m": {
+        "min": 15.0,
+        "p50": 36.0,
+        "p90": 77.0,
+        "p99": 90.0,
+        "max": 98.0
+      },
+      "population_candidate": 92405,
+      "hubs": [
+        {
+          "id": "N11-U01",
+          "name_ja": "ヘイズフォード",
+          "lon": -6.06,
+          "lat": 50.473772,
+          "capital_adopted": false
+        }
+      ],
+      "priority_note": "priority 1: max 98m, almost flat island relief; verify coastal highlands and actual drainage before local patch"
+    },
+    {
+      "id": "N13",
+      "name_ja": "ヴェルシア",
+      "name_en": "Velsia",
+      "land_area_km2": 3089.2327760299636,
+      "latitude_minmax": [
+        41.249048803559255,
+        45.126534957384514
+      ],
+      "longitude_minmax": [
+        16.02000000000001,
+        19.860000000000014
+      ],
+      "height_m": {
+        "min": 332.0,
+        "p50": 657.0,
+        "p90": 1045.3,
+        "p99": 1182.93,
+        "max": 1218.0
+      },
+      "population_candidate": 362922,
+      "hubs": [
+        {
+          "id": "N13-U01",
+          "name_ja": "カレストラ",
+          "lon": 18.54,
+          "lat": 41.452583,
+          "capital_adopted": false
+        }
+      ],
+      "priority_note": "priority 1: minimum 332m despite Adriatic-like country reference; verify coastline vs inland placement and actual port eligibility; do not force coast"
+    },
+    {
+      "id": "N14",
+      "name_ja": "ドレヴァニ",
+      "name_en": "Drevani",
+      "land_area_km2": 24181.53678638144,
+      "latitude_minmax": [
+        44.16017823671044,
+        51.93700103173372
+      ],
+      "longitude_minmax": [
+        21.30000000000001,
+        39.78
+      ],
+      "height_m": {
+        "min": 40.0,
+        "p50": 1038.0,
+        "p90": 1273.0,
+        "p99": 1347.0,
+        "max": 1386.0
+      },
+      "population_candidate": 359194,
+      "hubs": [
+        {
+          "id": "N14-U01",
+          "name_ja": "ノヴェラド",
+          "lon": 28.62,
+          "lat": 44.910389,
+          "capital_adopted": false
+        }
+      ],
+      "priority_note": "priority 2: median 1038m/min 40m; compare lowland extent and river plain, G03 broad uplift may over-dominate"
+    }
+  ],
+  "limits": [
+    "Actual precipitation response to ridge windward/leeward not simulated; ±25% is scenario range not statistical confidence",
+    "Soil capacity and material become stale; W65 resource/economic/city and transport must be recalculated before world integration",
+    "N12 cross-border terminal handoff remains unresolved; count and volume explicitly separated from sea",
+    "R4 geomorphology is generated local candidate; no measured real-world DEM or true physical erosion calibrated",
+    "Fine scale 2x equal-area diagnostic ~1.09km²; no village roads/river mesh/fjord coast shape solved",
+    "If locked pit or cuts conflict with settlement engineering, require further local review; no automatic global promotion"
+  ]
+}

@@ -1,0 +1,4195 @@
+{
+  "version": "WORLD104-street-r01",
+  "sources": {
+    "index_file": "W103/index/country-model-index.json",
+    "source_commit": "dfdb08593ba1fd0f22d278876f67952019c9668c",
+    "atlas_blob": "df24dd2259ce5fafea38cd0cf113e2a28cf21372",
+    "style_guide": "docs/design/livs-style-guide.md"
+  },
+  "status": "candidate geometry only; not surveyed road or approved style",
+  "road_sections_and_massings": [
+    {
+      "id": "S01",
+      "title": "小さな駅前・商住街",
+      "models": "日本 → ミナシロ",
+      "use": "駅に向かう日常の通学・買物、2–5階程度の混在",
+      "length": 64,
+      "rows": [
+        [
+          "歩道",
+          2.5,
+          "walk"
+        ],
+        [
+          "緑・荷捌き",
+          1.5,
+          "green"
+        ],
+        [
+          "道路",
+          6,
+          "traffic"
+        ],
+        [
+          "歩道",
+          2.5,
+          "walk"
+        ]
+      ],
+      "sides": [
+        [
+          12,
+          [
+            12,
+            10,
+            15,
+            17
+          ],
+          [
+            10.5,
+            7,
+            14,
+            17.5
+          ],
+          [
+            "shop",
+            "home",
+            "clinic",
+            "shop"
+          ]
+        ],
+        [
+          11,
+          [
+            16,
+            12,
+            12,
+            14
+          ],
+          [
+            14,
+            10.5,
+            10.5,
+            7
+          ],
+          [
+            "shop",
+            "home",
+            "office",
+            "shop"
+          ]
+        ]
+      ],
+      "grade": 1.2,
+      "roof": "mixed",
+      "reference": "N08-U01（千凪）を起点とする駅前候補。横浜のみなとみらい・国交省自転車指針、JR東京駅の機能参考。駅・軌道は街路外で位置未決。",
+      "width_m": 12.5,
+      "row_details": [
+        {
+          "label": "歩道",
+          "width_m": 2.5,
+          "kind": "walk",
+          "x0": -6.25,
+          "x1": -3.75
+        },
+        {
+          "label": "緑・荷捌き",
+          "width_m": 1.5,
+          "kind": "green",
+          "x0": -3.75,
+          "x1": -2.25
+        },
+        {
+          "label": "道路",
+          "width_m": 6,
+          "kind": "traffic",
+          "x0": -2.25,
+          "x1": 3.75
+        },
+        {
+          "label": "歩道",
+          "width_m": 2.5,
+          "kind": "walk",
+          "x0": 3.75,
+          "x1": 6.25
+        }
+      ],
+      "buildings": [
+        {
+          "id": "S01-L01",
+          "side": -1,
+          "x0": -18.95,
+          "x1": -8.45,
+          "y0": 2.0,
+          "y1": 14.0,
+          "depth_m": 10.5,
+          "frontage_m": 12,
+          "height_eave_m": 10.5,
+          "floors": 3,
+          "gf": "shop",
+          "upper": "home",
+          "roof": "mixed",
+          "entrance_facing_street": true,
+          "service_access": "rear_lane_candidate",
+          "setback_m": 2.2,
+          "upper_setback_m": 0,
+          "podium_height_m": 3.5,
+          "awning_width_m": 0,
+          "awning_clearance_m": null
+        },
+        {
+          "id": "S01-L02",
+          "side": -1,
+          "x0": -21.25,
+          "x1": -8.45,
+          "y0": 16.0,
+          "y1": 26.0,
+          "depth_m": 12.8,
+          "frontage_m": 10,
+          "height_eave_m": 7,
+          "floors": 2,
+          "gf": "home",
+          "upper": "home",
+          "roof": "mixed",
+          "entrance_facing_street": true,
+          "service_access": "rear_lane_candidate",
+          "setback_m": 2.2,
+          "upper_setback_m": 0,
+          "podium_height_m": 3.5,
+          "awning_width_m": 0,
+          "awning_clearance_m": null
+        },
+        {
+          "id": "S01-L03",
+          "side": -1,
+          "x0": -18.95,
+          "x1": -8.45,
+          "y0": 28.0,
+          "y1": 43.0,
+          "depth_m": 10.5,
+          "frontage_m": 15,
+          "height_eave_m": 14,
+          "floors": 4,
+          "gf": "clinic",
+          "upper": "home",
+          "roof": "mixed",
+          "entrance_facing_street": true,
+          "service_access": "rear_lane_candidate",
+          "setback_m": 2.2,
+          "upper_setback_m": 0,
+          "podium_height_m": 3.5,
+          "awning_width_m": 0,
+          "awning_clearance_m": null
+        },
+        {
+          "id": "S01-L04",
+          "side": -1,
+          "x0": -21.25,
+          "x1": -8.45,
+          "y0": 45.0,
+          "y1": 62.0,
+          "depth_m": 12.8,
+          "frontage_m": 17,
+          "height_eave_m": 17.5,
+          "floors": 5,
+          "gf": "shop",
+          "upper": "home",
+          "roof": "mixed",
+          "entrance_facing_street": true,
+          "service_access": "rear_lane_candidate",
+          "setback_m": 2.2,
+          "upper_setback_m": 0,
+          "podium_height_m": 3.5,
+          "awning_width_m": 0,
+          "awning_clearance_m": null
+        },
+        {
+          "id": "S01-R01",
+          "side": 1,
+          "x0": 8.45,
+          "x1": 17.95,
+          "y0": 2.0,
+          "y1": 18.0,
+          "depth_m": 9.5,
+          "frontage_m": 16,
+          "height_eave_m": 14,
+          "floors": 4,
+          "gf": "shop",
+          "upper": "home",
+          "roof": "mixed",
+          "entrance_facing_street": true,
+          "service_access": "rear_lane_candidate",
+          "setback_m": 2.2,
+          "upper_setback_m": 0,
+          "podium_height_m": 3.5,
+          "awning_width_m": 0,
+          "awning_clearance_m": null
+        },
+        {
+          "id": "S01-R02",
+          "side": 1,
+          "x0": 8.45,
+          "x1": 20.25,
+          "y0": 20.0,
+          "y1": 32.0,
+          "depth_m": 11.8,
+          "frontage_m": 12,
+          "height_eave_m": 10.5,
+          "floors": 3,
+          "gf": "home",
+          "upper": "home",
+          "roof": "mixed",
+          "entrance_facing_street": true,
+          "service_access": "rear_lane_candidate",
+          "setback_m": 2.2,
+          "upper_setback_m": 0,
+          "podium_height_m": 3.5,
+          "awning_width_m": 0,
+          "awning_clearance_m": null
+        },
+        {
+          "id": "S01-R03",
+          "side": 1,
+          "x0": 8.45,
+          "x1": 17.95,
+          "y0": 34.0,
+          "y1": 46.0,
+          "depth_m": 9.5,
+          "frontage_m": 12,
+          "height_eave_m": 10.5,
+          "floors": 3,
+          "gf": "office",
+          "upper": "office",
+          "roof": "mixed",
+          "entrance_facing_street": true,
+          "service_access": "rear_lane_candidate",
+          "setback_m": 2.2,
+          "upper_setback_m": 0,
+          "podium_height_m": 3.5,
+          "awning_width_m": 0,
+          "awning_clearance_m": null
+        },
+        {
+          "id": "S01-R04",
+          "side": 1,
+          "x0": 8.45,
+          "x1": 20.25,
+          "y0": 48.0,
+          "y1": 62.0,
+          "depth_m": 11.8,
+          "frontage_m": 14,
+          "height_eave_m": 7,
+          "floors": 2,
+          "gf": "shop",
+          "upper": "home",
+          "roof": "mixed",
+          "entrance_facing_street": true,
+          "service_access": "rear_lane_candidate",
+          "setback_m": 2.2,
+          "upper_setback_m": 0,
+          "podium_height_m": 3.5,
+          "awning_width_m": 0,
+          "awning_clearance_m": null
+        }
+      ],
+      "open_spaces": [],
+      "section_y_m": 35,
+      "building_setback_m": 2.2,
+      "rear_service_lane_width_m": 3.5,
+      "cut_axis": "transverse",
+      "roof_height_extra_m": 1.6
+    },
+    {
+      "id": "S02",
+      "title": "高密度・交通軸の商住街",
+      "models": "中国 → シュンレイ",
+      "use": "広い主軸・生活サービスの低層基壇と上階住居",
+      "length": 96,
+      "rows": [
+        [
+          "歩道",
+          4.5,
+          "walk"
+        ],
+        [
+          "自転車",
+          2.5,
+          "cycle"
+        ],
+        [
+          "緑",
+          2,
+          "green"
+        ],
+        [
+          "道路",
+          7,
+          "traffic"
+        ],
+        [
+          "中央バス等",
+          6.5,
+          "transit"
+        ],
+        [
+          "道路",
+          7,
+          "traffic"
+        ],
+        [
+          "緑",
+          2,
+          "green"
+        ],
+        [
+          "自転車",
+          2.5,
+          "cycle"
+        ],
+        [
+          "歩道",
+          4.5,
+          "walk"
+        ]
+      ],
+      "sides": [
+        [
+          19,
+          [
+            18,
+            24,
+            22,
+            20
+          ],
+          [
+            31,
+            24,
+            38,
+            31
+          ],
+          [
+            "shop",
+            "office",
+            "shop",
+            "clinic"
+          ]
+        ],
+        [
+          16,
+          [
+            20,
+            22,
+            24,
+            18
+          ],
+          [
+            24,
+            31,
+            24,
+            38
+          ],
+          [
+            "office",
+            "shop",
+            "home",
+            "shop"
+          ]
+        ]
+      ],
+      "grade": 0.8,
+      "roof": "flat",
+      "reference": "N06-U01（リンファン）の近代商住と公共空間候補。上海の水辺資料は広域参照、ここに川や港を強制しない。軌道・バス運行の成立別。",
+      "width_m": 38.5,
+      "row_details": [
+        {
+          "label": "歩道",
+          "width_m": 4.5,
+          "kind": "walk",
+          "x0": -19.25,
+          "x1": -14.75
+        },
+        {
+          "label": "自転車",
+          "width_m": 2.5,
+          "kind": "cycle",
+          "x0": -14.75,
+          "x1": -12.25
+        },
+        {
+          "label": "緑",
+          "width_m": 2,
+          "kind": "green",
+          "x0": -12.25,
+          "x1": -10.25
+        },
+        {
+          "label": "道路",
+          "width_m": 7,
+          "kind": "traffic",
+          "x0": -10.25,
+          "x1": -3.25
+        },
+        {
+          "label": "中央バス等",
+          "width_m": 6.5,
+          "kind": "transit",
+          "x0": -3.25,
+          "x1": 3.25
+        },
+        {
+          "label": "道路",
+          "width_m": 7,
+          "kind": "traffic",
+          "x0": 3.25,
+          "x1": 10.25
+        },
+        {
+          "label": "緑",
+          "width_m": 2,
+          "kind": "green",
+          "x0": 10.25,
+          "x1": 12.25
+        },
+        {
+          "label": "自転車",
+          "width_m": 2.5,
+          "kind": "cycle",
+          "x0": 12.25,
+          "x1": 14.75
+        },
+        {
+          "label": "歩道",
+          "width_m": 4.5,
+          "kind": "walk",
+          "x0": 14.75,
+          "x1": 19.25
+        }
+      ],
+      "buildings": [
+        {
+          "id": "S02-L01",
+          "side": -1,
+          "x0": -40.45,
+          "x1": -21.45,
+          "y0": 2.4,
+          "y1": 20.4,
+          "depth_m": 19,
+          "frontage_m": 18,
+          "height_eave_m": 31,
+          "floors": 9,
+          "gf": "shop",
+          "upper": "home",
+          "roof": "flat",
+          "entrance_facing_street": true,
+          "service_access": "rear_lane_candidate",
+          "setback_m": 2.2,
+          "upper_setback_m": 2.2,
+          "podium_height_m": 7.0,
+          "awning_width_m": 0,
+          "awning_clearance_m": null
+        },
+        {
+          "id": "S02-L02",
+          "side": -1,
+          "x0": -40.45,
+          "x1": -21.45,
+          "y0": 22.799999999999997,
+          "y1": 46.8,
+          "depth_m": 19,
+          "frontage_m": 24,
+          "height_eave_m": 24,
+          "floors": 7,
+          "gf": "office",
+          "upper": "office",
+          "roof": "flat",
+          "entrance_facing_street": true,
+          "service_access": "rear_lane_candidate",
+          "setback_m": 2.2,
+          "upper_setback_m": 2.2,
+          "podium_height_m": 7.0,
+          "awning_width_m": 0,
+          "awning_clearance_m": null
+        },
+        {
+          "id": "S02-L03",
+          "side": -1,
+          "x0": -40.45,
+          "x1": -21.45,
+          "y0": 49.199999999999996,
+          "y1": 71.19999999999999,
+          "depth_m": 19,
+          "frontage_m": 22,
+          "height_eave_m": 38,
+          "floors": 11,
+          "gf": "shop",
+          "upper": "home",
+          "roof": "flat",
+          "entrance_facing_street": true,
+          "service_access": "rear_lane_candidate",
+          "setback_m": 2.2,
+          "upper_setback_m": 2.2,
+          "podium_height_m": 7.0,
+          "awning_width_m": 0,
+          "awning_clearance_m": null
+        },
+        {
+          "id": "S02-L04",
+          "side": -1,
+          "x0": -40.45,
+          "x1": -21.45,
+          "y0": 73.6,
+          "y1": 93.6,
+          "depth_m": 19,
+          "frontage_m": 20,
+          "height_eave_m": 31,
+          "floors": 9,
+          "gf": "clinic",
+          "upper": "home",
+          "roof": "flat",
+          "entrance_facing_street": true,
+          "service_access": "rear_lane_candidate",
+          "setback_m": 2.2,
+          "upper_setback_m": 2.2,
+          "podium_height_m": 7.0,
+          "awning_width_m": 0,
+          "awning_clearance_m": null
+        },
+        {
+          "id": "S02-R01",
+          "side": 1,
+          "x0": 21.45,
+          "x1": 37.45,
+          "y0": 2.4,
+          "y1": 22.4,
+          "depth_m": 16,
+          "frontage_m": 20,
+          "height_eave_m": 24,
+          "floors": 7,
+          "gf": "office",
+          "upper": "office",
+          "roof": "flat",
+          "entrance_facing_street": true,
+          "service_access": "rear_lane_candidate",
+          "setback_m": 2.2,
+          "upper_setback_m": 2.2,
+          "podium_height_m": 7.0,
+          "awning_width_m": 0,
+          "awning_clearance_m": null
+        },
+        {
+          "id": "S02-R02",
+          "side": 1,
+          "x0": 21.45,
+          "x1": 37.45,
+          "y0": 24.799999999999997,
+          "y1": 46.8,
+          "depth_m": 16,
+          "frontage_m": 22,
+          "height_eave_m": 31,
+          "floors": 9,
+          "gf": "shop",
+          "upper": "home",
+          "roof": "flat",
+          "entrance_facing_street": true,
+          "service_access": "rear_lane_candidate",
+          "setback_m": 2.2,
+          "upper_setback_m": 2.2,
+          "podium_height_m": 7.0,
+          "awning_width_m": 0,
+          "awning_clearance_m": null
+        },
+        {
+          "id": "S02-R03",
+          "side": 1,
+          "x0": 21.45,
+          "x1": 37.45,
+          "y0": 49.199999999999996,
+          "y1": 73.19999999999999,
+          "depth_m": 16,
+          "frontage_m": 24,
+          "height_eave_m": 24,
+          "floors": 7,
+          "gf": "home",
+          "upper": "home",
+          "roof": "flat",
+          "entrance_facing_street": true,
+          "service_access": "rear_lane_candidate",
+          "setback_m": 2.2,
+          "upper_setback_m": 2.2,
+          "podium_height_m": 7.0,
+          "awning_width_m": 0,
+          "awning_clearance_m": null
+        },
+        {
+          "id": "S02-R04",
+          "side": 1,
+          "x0": 21.45,
+          "x1": 37.45,
+          "y0": 75.6,
+          "y1": 93.6,
+          "depth_m": 16,
+          "frontage_m": 18,
+          "height_eave_m": 38,
+          "floors": 11,
+          "gf": "shop",
+          "upper": "home",
+          "roof": "flat",
+          "entrance_facing_street": true,
+          "service_access": "rear_lane_candidate",
+          "setback_m": 2.2,
+          "upper_setback_m": 2.2,
+          "podium_height_m": 7.0,
+          "awning_width_m": 0,
+          "awning_clearance_m": null
+        }
+      ],
+      "open_spaces": [],
+      "section_y_m": 52,
+      "building_setback_m": 2.2,
+      "rear_service_lane_width_m": 3.5,
+      "cut_axis": "transverse",
+      "roof_height_extra_m": 1.6
+    },
+    {
+      "id": "S03",
+      "title": "中密度・中庭市街の大通り",
+      "models": "ドイツ → エルヴァン／フランス → ルミエル",
+      "use": "工房・住宅・街路樹、各建物の背後を中庭に開く",
+      "length": 80,
+      "rows": [
+        [
+          "歩道",
+          3.5,
+          "walk"
+        ],
+        [
+          "自転車",
+          2,
+          "cycle"
+        ],
+        [
+          "緑",
+          1.5,
+          "green"
+        ],
+        [
+          "道路",
+          6.5,
+          "traffic"
+        ],
+        [
+          "公共交通",
+          6,
+          "transit"
+        ],
+        [
+          "緑",
+          1.5,
+          "green"
+        ],
+        [
+          "自転車",
+          2,
+          "cycle"
+        ],
+        [
+          "歩道",
+          3.5,
+          "walk"
+        ]
+      ],
+      "sides": [
+        [
+          14,
+          [
+            18,
+            16,
+            14,
+            18
+          ],
+          [
+            17.5,
+            14,
+            21,
+            17.5
+          ],
+          [
+            "shop",
+            "work",
+            "home",
+            "clinic"
+          ]
+        ],
+        [
+          15,
+          [
+            16,
+            18,
+            18,
+            14
+          ],
+          [
+            17.5,
+            21,
+            14,
+            17.5
+          ],
+          [
+            "shop",
+            "home",
+            "office",
+            "shop"
+          ]
+        ]
+      ],
+      "grade": 0.6,
+      "roof": "mixed",
+      "reference": "ベルクレア／ヴァルドールの商住・工房・公共サービス候補。ベルリン・バーゼル・パリの都市構成の参考。ここでは4–6階程度。",
+      "width_m": 26.5,
+      "row_details": [
+        {
+          "label": "歩道",
+          "width_m": 3.5,
+          "kind": "walk",
+          "x0": -13.25,
+          "x1": -9.75
+        },
+        {
+          "label": "自転車",
+          "width_m": 2,
+          "kind": "cycle",
+          "x0": -9.75,
+          "x1": -7.75
+        },
+        {
+          "label": "緑",
+          "width_m": 1.5,
+          "kind": "green",
+          "x0": -7.75,
+          "x1": -6.25
+        },
+        {
+          "label": "道路",
+          "width_m": 6.5,
+          "kind": "traffic",
+          "x0": -6.25,
+          "x1": 0.25
+        },
+        {
+          "label": "公共交通",
+          "width_m": 6,
+          "kind": "transit",
+          "x0": 0.25,
+          "x1": 6.25
+        },
+        {
+          "label": "緑",
+          "width_m": 1.5,
+          "kind": "green",
+          "x0": 6.25,
+          "x1": 7.75
+        },
+        {
+          "label": "自転車",
+          "width_m": 2,
+          "kind": "cycle",
+          "x0": 7.75,
+          "x1": 9.75
+        },
+        {
+          "label": "歩道",
+          "width_m": 3.5,
+          "kind": "walk",
+          "x0": 9.75,
+          "x1": 13.25
+        }
+      ],
+      "buildings": [
+        {
+          "id": "S03-L01",
+          "side": -1,
+          "x0": -29.45,
+          "x1": -15.45,
+          "y0": 2.8,
+          "y1": 20.8,
+          "depth_m": 14,
+          "frontage_m": 18,
+          "height_eave_m": 17.5,
+          "floors": 5,
+          "gf": "shop",
+          "upper": "home",
+          "roof": "mixed",
+          "entrance_facing_street": true,
+          "service_access": "rear_lane_candidate",
+          "setback_m": 2.2,
+          "upper_setback_m": 0,
+          "podium_height_m": 3.5,
+          "awning_width_m": 0,
+          "awning_clearance_m": null
+        },
+        {
+          "id": "S03-L02",
+          "side": -1,
+          "x0": -29.45,
+          "x1": -15.45,
+          "y0": 23.6,
+          "y1": 39.6,
+          "depth_m": 14,
+          "frontage_m": 16,
+          "height_eave_m": 14,
+          "floors": 4,
+          "gf": "work",
+          "upper": "office",
+          "roof": "mixed",
+          "entrance_facing_street": true,
+          "service_access": "rear_lane_candidate",
+          "setback_m": 2.2,
+          "upper_setback_m": 0,
+          "podium_height_m": 3.5,
+          "awning_width_m": 0,
+          "awning_clearance_m": null
+        },
+        {
+          "id": "S03-L03",
+          "side": -1,
+          "x0": -29.45,
+          "x1": -15.45,
+          "y0": 42.400000000000006,
+          "y1": 56.400000000000006,
+          "depth_m": 14,
+          "frontage_m": 14,
+          "height_eave_m": 21,
+          "floors": 6,
+          "gf": "home",
+          "upper": "home",
+          "roof": "mixed",
+          "entrance_facing_street": true,
+          "service_access": "rear_lane_candidate",
+          "setback_m": 2.2,
+          "upper_setback_m": 0,
+          "podium_height_m": 3.5,
+          "awning_width_m": 0,
+          "awning_clearance_m": null
+        },
+        {
+          "id": "S03-L04",
+          "side": -1,
+          "x0": -29.45,
+          "x1": -15.45,
+          "y0": 59.2,
+          "y1": 77.2,
+          "depth_m": 14,
+          "frontage_m": 18,
+          "height_eave_m": 17.5,
+          "floors": 5,
+          "gf": "clinic",
+          "upper": "home",
+          "roof": "mixed",
+          "entrance_facing_street": true,
+          "service_access": "rear_lane_candidate",
+          "setback_m": 2.2,
+          "upper_setback_m": 0,
+          "podium_height_m": 3.5,
+          "awning_width_m": 0,
+          "awning_clearance_m": null
+        },
+        {
+          "id": "S03-R01",
+          "side": 1,
+          "x0": 15.45,
+          "x1": 30.45,
+          "y0": 2.8,
+          "y1": 18.8,
+          "depth_m": 15,
+          "frontage_m": 16,
+          "height_eave_m": 17.5,
+          "floors": 5,
+          "gf": "shop",
+          "upper": "home",
+          "roof": "mixed",
+          "entrance_facing_street": true,
+          "service_access": "rear_lane_candidate",
+          "setback_m": 2.2,
+          "upper_setback_m": 0,
+          "podium_height_m": 3.5,
+          "awning_width_m": 0,
+          "awning_clearance_m": null
+        },
+        {
+          "id": "S03-R02",
+          "side": 1,
+          "x0": 15.45,
+          "x1": 30.45,
+          "y0": 21.6,
+          "y1": 39.6,
+          "depth_m": 15,
+          "frontage_m": 18,
+          "height_eave_m": 21,
+          "floors": 6,
+          "gf": "home",
+          "upper": "home",
+          "roof": "mixed",
+          "entrance_facing_street": true,
+          "service_access": "rear_lane_candidate",
+          "setback_m": 2.2,
+          "upper_setback_m": 0,
+          "podium_height_m": 3.5,
+          "awning_width_m": 0,
+          "awning_clearance_m": null
+        },
+        {
+          "id": "S03-R03",
+          "side": 1,
+          "x0": 15.45,
+          "x1": 30.45,
+          "y0": 42.400000000000006,
+          "y1": 60.400000000000006,
+          "depth_m": 15,
+          "frontage_m": 18,
+          "height_eave_m": 14,
+          "floors": 4,
+          "gf": "office",
+          "upper": "office",
+          "roof": "mixed",
+          "entrance_facing_street": true,
+          "service_access": "rear_lane_candidate",
+          "setback_m": 2.2,
+          "upper_setback_m": 0,
+          "podium_height_m": 3.5,
+          "awning_width_m": 0,
+          "awning_clearance_m": null
+        },
+        {
+          "id": "S03-R04",
+          "side": 1,
+          "x0": 15.45,
+          "x1": 30.45,
+          "y0": 63.2,
+          "y1": 77.2,
+          "depth_m": 15,
+          "frontage_m": 14,
+          "height_eave_m": 17.5,
+          "floors": 5,
+          "gf": "shop",
+          "upper": "home",
+          "roof": "mixed",
+          "entrance_facing_street": true,
+          "service_access": "rear_lane_candidate",
+          "setback_m": 2.2,
+          "upper_setback_m": 0,
+          "podium_height_m": 3.5,
+          "awning_width_m": 0,
+          "awning_clearance_m": null
+        }
+      ],
+      "open_spaces": [],
+      "section_y_m": 43,
+      "building_setback_m": 2.2,
+      "rear_service_lane_width_m": 3.5,
+      "cut_axis": "transverse",
+      "roof_height_extra_m": 1.6
+    },
+    {
+      "id": "S04",
+      "title": "低層テラス・ハイストリート",
+      "models": "アイルランド → ブレイノル／イギリス → アルブレイン",
+      "use": "長屋住居・小店・バス、奥に裏庭と荷受口",
+      "length": 72,
+      "rows": [
+        [
+          "歩道",
+          2.5,
+          "walk"
+        ],
+        [
+          "停留・荷受",
+          2.5,
+          "service"
+        ],
+        [
+          "道路",
+          6.5,
+          "traffic"
+        ],
+        [
+          "歩道",
+          2.5,
+          "walk"
+        ]
+      ],
+      "sides": [
+        [
+          11,
+          [
+            12,
+            8,
+            10,
+            8,
+            12,
+            12
+          ],
+          [
+            10.5,
+            7,
+            10.5,
+            7,
+            10.5,
+            10.5
+          ],
+          [
+            "shop",
+            "home",
+            "shop",
+            "home",
+            "work",
+            "home"
+          ]
+        ],
+        [
+          12,
+          [
+            10,
+            10,
+            12,
+            8,
+            8,
+            14
+          ],
+          [
+            10.5,
+            10.5,
+            7,
+            7,
+            10.5,
+            10.5
+          ],
+          [
+            "home",
+            "shop",
+            "home",
+            "home",
+            "shop",
+            "office"
+          ]
+        ]
+      ],
+      "grade": 1.0,
+      "roof": "pitched",
+      "reference": "ヘイズフォード／ウィンドミアの住宅・地域店の候補。ダブリン／コークと英国ハイストリート資料の役割参考。内街区として港や運河を描かない。",
+      "width_m": 14.0,
+      "row_details": [
+        {
+          "label": "歩道",
+          "width_m": 2.5,
+          "kind": "walk",
+          "x0": -7.0,
+          "x1": -4.5
+        },
+        {
+          "label": "停留・荷受",
+          "width_m": 2.5,
+          "kind": "service",
+          "x0": -4.5,
+          "x1": -2.0
+        },
+        {
+          "label": "道路",
+          "width_m": 6.5,
+          "kind": "traffic",
+          "x0": -2.0,
+          "x1": 4.5
+        },
+        {
+          "label": "歩道",
+          "width_m": 2.5,
+          "kind": "walk",
+          "x0": 4.5,
+          "x1": 7.0
+        }
+      ],
+      "buildings": [
+        {
+          "id": "S04-L01",
+          "side": -1,
+          "x0": -20.2,
+          "x1": -9.2,
+          "y0": 2.5,
+          "y1": 14.5,
+          "depth_m": 11,
+          "frontage_m": 12,
+          "height_eave_m": 10.5,
+          "floors": 3,
+          "gf": "shop",
+          "upper": "home",
+          "roof": "pitched",
+          "entrance_facing_street": true,
+          "service_access": "rear_lane_candidate",
+          "setback_m": 2.2,
+          "upper_setback_m": 0,
+          "podium_height_m": 3.5,
+          "awning_width_m": 0,
+          "awning_clearance_m": null
+        },
+        {
+          "id": "S04-L02",
+          "side": -1,
+          "x0": -20.2,
+          "x1": -9.2,
+          "y0": 14.5,
+          "y1": 22.5,
+          "depth_m": 11,
+          "frontage_m": 8,
+          "height_eave_m": 7,
+          "floors": 2,
+          "gf": "home",
+          "upper": "home",
+          "roof": "pitched",
+          "entrance_facing_street": true,
+          "service_access": "rear_lane_candidate",
+          "setback_m": 2.2,
+          "upper_setback_m": 0,
+          "podium_height_m": 3.5,
+          "awning_width_m": 0,
+          "awning_clearance_m": null
+        },
+        {
+          "id": "S04-L03",
+          "side": -1,
+          "x0": -20.2,
+          "x1": -9.2,
+          "y0": 25.0,
+          "y1": 35.0,
+          "depth_m": 11,
+          "frontage_m": 10,
+          "height_eave_m": 10.5,
+          "floors": 3,
+          "gf": "shop",
+          "upper": "home",
+          "roof": "pitched",
+          "entrance_facing_street": true,
+          "service_access": "rear_lane_candidate",
+          "setback_m": 2.2,
+          "upper_setback_m": 0,
+          "podium_height_m": 3.5,
+          "awning_width_m": 0,
+          "awning_clearance_m": null
+        },
+        {
+          "id": "S04-L04",
+          "side": -1,
+          "x0": -20.2,
+          "x1": -9.2,
+          "y0": 35.0,
+          "y1": 43.0,
+          "depth_m": 11,
+          "frontage_m": 8,
+          "height_eave_m": 7,
+          "floors": 2,
+          "gf": "home",
+          "upper": "home",
+          "roof": "pitched",
+          "entrance_facing_street": true,
+          "service_access": "rear_lane_candidate",
+          "setback_m": 2.2,
+          "upper_setback_m": 0,
+          "podium_height_m": 3.5,
+          "awning_width_m": 0,
+          "awning_clearance_m": null
+        },
+        {
+          "id": "S04-L05",
+          "side": -1,
+          "x0": -20.2,
+          "x1": -9.2,
+          "y0": 45.5,
+          "y1": 57.5,
+          "depth_m": 11,
+          "frontage_m": 12,
+          "height_eave_m": 10.5,
+          "floors": 3,
+          "gf": "work",
+          "upper": "office",
+          "roof": "pitched",
+          "entrance_facing_street": true,
+          "service_access": "rear_lane_candidate",
+          "setback_m": 2.2,
+          "upper_setback_m": 0,
+          "podium_height_m": 3.5,
+          "awning_width_m": 0,
+          "awning_clearance_m": null
+        },
+        {
+          "id": "S04-L06",
+          "side": -1,
+          "x0": -20.2,
+          "x1": -9.2,
+          "y0": 57.5,
+          "y1": 69.5,
+          "depth_m": 11,
+          "frontage_m": 12,
+          "height_eave_m": 10.5,
+          "floors": 3,
+          "gf": "home",
+          "upper": "home",
+          "roof": "pitched",
+          "entrance_facing_street": true,
+          "service_access": "rear_lane_candidate",
+          "setback_m": 2.2,
+          "upper_setback_m": 0,
+          "podium_height_m": 3.5,
+          "awning_width_m": 0,
+          "awning_clearance_m": null
+        },
+        {
+          "id": "S04-R01",
+          "side": 1,
+          "x0": 9.2,
+          "x1": 21.2,
+          "y0": 2.5,
+          "y1": 12.5,
+          "depth_m": 12,
+          "frontage_m": 10,
+          "height_eave_m": 10.5,
+          "floors": 3,
+          "gf": "home",
+          "upper": "home",
+          "roof": "pitched",
+          "entrance_facing_street": true,
+          "service_access": "rear_lane_candidate",
+          "setback_m": 2.2,
+          "upper_setback_m": 0,
+          "podium_height_m": 3.5,
+          "awning_width_m": 0,
+          "awning_clearance_m": null
+        },
+        {
+          "id": "S04-R02",
+          "side": 1,
+          "x0": 9.2,
+          "x1": 21.2,
+          "y0": 12.5,
+          "y1": 22.5,
+          "depth_m": 12,
+          "frontage_m": 10,
+          "height_eave_m": 10.5,
+          "floors": 3,
+          "gf": "shop",
+          "upper": "home",
+          "roof": "pitched",
+          "entrance_facing_street": true,
+          "service_access": "rear_lane_candidate",
+          "setback_m": 2.2,
+          "upper_setback_m": 0,
+          "podium_height_m": 3.5,
+          "awning_width_m": 0,
+          "awning_clearance_m": null
+        },
+        {
+          "id": "S04-R03",
+          "side": 1,
+          "x0": 9.2,
+          "x1": 21.2,
+          "y0": 25.0,
+          "y1": 37.0,
+          "depth_m": 12,
+          "frontage_m": 12,
+          "height_eave_m": 7,
+          "floors": 2,
+          "gf": "home",
+          "upper": "home",
+          "roof": "pitched",
+          "entrance_facing_street": true,
+          "service_access": "rear_lane_candidate",
+          "setback_m": 2.2,
+          "upper_setback_m": 0,
+          "podium_height_m": 3.5,
+          "awning_width_m": 0,
+          "awning_clearance_m": null
+        },
+        {
+          "id": "S04-R04",
+          "side": 1,
+          "x0": 9.2,
+          "x1": 21.2,
+          "y0": 37.0,
+          "y1": 45.0,
+          "depth_m": 12,
+          "frontage_m": 8,
+          "height_eave_m": 7,
+          "floors": 2,
+          "gf": "home",
+          "upper": "home",
+          "roof": "pitched",
+          "entrance_facing_street": true,
+          "service_access": "rear_lane_candidate",
+          "setback_m": 2.2,
+          "upper_setback_m": 0,
+          "podium_height_m": 3.5,
+          "awning_width_m": 0,
+          "awning_clearance_m": null
+        },
+        {
+          "id": "S04-R05",
+          "side": 1,
+          "x0": 9.2,
+          "x1": 21.2,
+          "y0": 47.5,
+          "y1": 55.5,
+          "depth_m": 12,
+          "frontage_m": 8,
+          "height_eave_m": 10.5,
+          "floors": 3,
+          "gf": "shop",
+          "upper": "home",
+          "roof": "pitched",
+          "entrance_facing_street": true,
+          "service_access": "rear_lane_candidate",
+          "setback_m": 2.2,
+          "upper_setback_m": 0,
+          "podium_height_m": 3.5,
+          "awning_width_m": 0,
+          "awning_clearance_m": null
+        },
+        {
+          "id": "S04-R06",
+          "side": 1,
+          "x0": 9.2,
+          "x1": 21.2,
+          "y0": 55.5,
+          "y1": 69.5,
+          "depth_m": 12,
+          "frontage_m": 14,
+          "height_eave_m": 10.5,
+          "floors": 3,
+          "gf": "office",
+          "upper": "office",
+          "roof": "pitched",
+          "entrance_facing_street": true,
+          "service_access": "rear_lane_candidate",
+          "setback_m": 2.2,
+          "upper_setback_m": 0,
+          "podium_height_m": 3.5,
+          "awning_width_m": 0,
+          "awning_clearance_m": null
+        }
+      ],
+      "open_spaces": [],
+      "section_y_m": 38,
+      "building_setback_m": 2.2,
+      "rear_service_lane_width_m": 3.5,
+      "cut_axis": "transverse",
+      "roof_height_extra_m": 1.6
+    },
+    {
+      "id": "S05",
+      "title": "寒冷・傾斜地の生活通り",
+      "models": "ノルウェー → スキェルナ／スイス → ヘルナス",
+      "use": "小さな木・石の住区、暖房・雪置きと歩行補助",
+      "length": 72,
+      "rows": [
+        [
+          "歩道",
+          2.5,
+          "walk"
+        ],
+        [
+          "雪・緑",
+          2,
+          "green"
+        ],
+        [
+          "道路",
+          6,
+          "traffic"
+        ],
+        [
+          "雪・緑",
+          2,
+          "green"
+        ],
+        [
+          "歩道",
+          2.5,
+          "walk"
+        ]
+      ],
+      "sides": [
+        [
+          10,
+          [
+            14,
+            14,
+            12,
+            18
+          ],
+          [
+            7,
+            10.5,
+            7,
+            14
+          ],
+          [
+            "home",
+            "clinic",
+            "work",
+            "shop"
+          ]
+        ],
+        [
+          10,
+          [
+            16,
+            12,
+            14,
+            16
+          ],
+          [
+            10.5,
+            7,
+            10.5,
+            7
+          ],
+          [
+            "home",
+            "shop",
+            "home",
+            "office"
+          ]
+        ]
+      ],
+      "grade": 4.0,
+      "roof": "pitched",
+      "reference": "ヴェストヴィーク／ベルンヴェール候補。ノルウェーのフィヨルド沿岸・木造街区とスイスの地形交通を参考。自然R2診断候補は未採用、雪・谷・海岸の実位置は不明。",
+      "width_m": 15.0,
+      "row_details": [
+        {
+          "label": "歩道",
+          "width_m": 2.5,
+          "kind": "walk",
+          "x0": -7.5,
+          "x1": -5.0
+        },
+        {
+          "label": "雪・緑",
+          "width_m": 2,
+          "kind": "green",
+          "x0": -5.0,
+          "x1": -3.0
+        },
+        {
+          "label": "道路",
+          "width_m": 6,
+          "kind": "traffic",
+          "x0": -3.0,
+          "x1": 3.0
+        },
+        {
+          "label": "雪・緑",
+          "width_m": 2,
+          "kind": "green",
+          "x0": 3.0,
+          "x1": 5.0
+        },
+        {
+          "label": "歩道",
+          "width_m": 2.5,
+          "kind": "walk",
+          "x0": 5.0,
+          "x1": 7.5
+        }
+      ],
+      "buildings": [
+        {
+          "id": "S05-L01",
+          "side": -1,
+          "x0": -18.2,
+          "x1": -9.7,
+          "y0": 2.8,
+          "y1": 16.8,
+          "depth_m": 8.5,
+          "frontage_m": 14,
+          "height_eave_m": 7,
+          "floors": 2,
+          "gf": "home",
+          "upper": "home",
+          "roof": "pitched",
+          "entrance_facing_street": true,
+          "service_access": "rear_lane_candidate",
+          "setback_m": 2.2,
+          "upper_setback_m": 0,
+          "podium_height_m": 3.5,
+          "awning_width_m": 0,
+          "awning_clearance_m": null
+        },
+        {
+          "id": "S05-L02",
+          "side": -1,
+          "x0": -20.5,
+          "x1": -9.7,
+          "y0": 19.6,
+          "y1": 33.6,
+          "depth_m": 10.8,
+          "frontage_m": 14,
+          "height_eave_m": 10.5,
+          "floors": 3,
+          "gf": "clinic",
+          "upper": "home",
+          "roof": "pitched",
+          "entrance_facing_street": true,
+          "service_access": "rear_lane_candidate",
+          "setback_m": 2.2,
+          "upper_setback_m": 0,
+          "podium_height_m": 3.5,
+          "awning_width_m": 0,
+          "awning_clearance_m": null
+        },
+        {
+          "id": "S05-L03",
+          "side": -1,
+          "x0": -18.2,
+          "x1": -9.7,
+          "y0": 36.400000000000006,
+          "y1": 48.400000000000006,
+          "depth_m": 8.5,
+          "frontage_m": 12,
+          "height_eave_m": 7,
+          "floors": 2,
+          "gf": "work",
+          "upper": "office",
+          "roof": "pitched",
+          "entrance_facing_street": true,
+          "service_access": "rear_lane_candidate",
+          "setback_m": 2.2,
+          "upper_setback_m": 0,
+          "podium_height_m": 3.5,
+          "awning_width_m": 0,
+          "awning_clearance_m": null
+        },
+        {
+          "id": "S05-L04",
+          "side": -1,
+          "x0": -20.5,
+          "x1": -9.7,
+          "y0": 51.2,
+          "y1": 69.2,
+          "depth_m": 10.8,
+          "frontage_m": 18,
+          "height_eave_m": 14,
+          "floors": 4,
+          "gf": "shop",
+          "upper": "home",
+          "roof": "pitched",
+          "entrance_facing_street": true,
+          "service_access": "rear_lane_candidate",
+          "setback_m": 2.2,
+          "upper_setback_m": 0,
+          "podium_height_m": 3.5,
+          "awning_width_m": 0,
+          "awning_clearance_m": null
+        },
+        {
+          "id": "S05-R01",
+          "side": 1,
+          "x0": 9.7,
+          "x1": 18.2,
+          "y0": 2.8,
+          "y1": 18.8,
+          "depth_m": 8.5,
+          "frontage_m": 16,
+          "height_eave_m": 10.5,
+          "floors": 3,
+          "gf": "home",
+          "upper": "home",
+          "roof": "pitched",
+          "entrance_facing_street": true,
+          "service_access": "rear_lane_candidate",
+          "setback_m": 2.2,
+          "upper_setback_m": 0,
+          "podium_height_m": 3.5,
+          "awning_width_m": 0,
+          "awning_clearance_m": null
+        },
+        {
+          "id": "S05-R02",
+          "side": 1,
+          "x0": 9.7,
+          "x1": 20.5,
+          "y0": 21.6,
+          "y1": 33.6,
+          "depth_m": 10.8,
+          "frontage_m": 12,
+          "height_eave_m": 7,
+          "floors": 2,
+          "gf": "shop",
+          "upper": "home",
+          "roof": "pitched",
+          "entrance_facing_street": true,
+          "service_access": "rear_lane_candidate",
+          "setback_m": 2.2,
+          "upper_setback_m": 0,
+          "podium_height_m": 3.5,
+          "awning_width_m": 0,
+          "awning_clearance_m": null
+        },
+        {
+          "id": "S05-R03",
+          "side": 1,
+          "x0": 9.7,
+          "x1": 18.2,
+          "y0": 36.400000000000006,
+          "y1": 50.400000000000006,
+          "depth_m": 8.5,
+          "frontage_m": 14,
+          "height_eave_m": 10.5,
+          "floors": 3,
+          "gf": "home",
+          "upper": "home",
+          "roof": "pitched",
+          "entrance_facing_street": true,
+          "service_access": "rear_lane_candidate",
+          "setback_m": 2.2,
+          "upper_setback_m": 0,
+          "podium_height_m": 3.5,
+          "awning_width_m": 0,
+          "awning_clearance_m": null
+        },
+        {
+          "id": "S05-R04",
+          "side": 1,
+          "x0": 9.7,
+          "x1": 20.5,
+          "y0": 53.2,
+          "y1": 69.2,
+          "depth_m": 10.8,
+          "frontage_m": 16,
+          "height_eave_m": 7,
+          "floors": 2,
+          "gf": "office",
+          "upper": "office",
+          "roof": "pitched",
+          "entrance_facing_street": true,
+          "service_access": "rear_lane_candidate",
+          "setback_m": 2.2,
+          "upper_setback_m": 0,
+          "podium_height_m": 3.5,
+          "awning_width_m": 0,
+          "awning_clearance_m": null
+        }
+      ],
+      "open_spaces": [],
+      "section_y_m": 37,
+      "building_setback_m": 2.2,
+      "rear_service_lane_width_m": 3.5,
+      "cut_axis": "transverse",
+      "roof_height_extra_m": 1.6
+    },
+    {
+      "id": "S06",
+      "title": "歴史街区・市場広場の通り",
+      "models": "イタリア → タレシア／スペイン → イベラス／セルビア → ヴェルシア",
+      "use": "歩行優先、石や漆喰の小区画、荷受時刻・広場",
+      "length": 72,
+      "rows": [
+        [
+          "回廊／歩道",
+          3,
+          "walk"
+        ],
+        [
+          "共用路",
+          5.5,
+          "shared"
+        ],
+        [
+          "広場・緑",
+          4,
+          "green"
+        ],
+        [
+          "歩道",
+          2.5,
+          "walk"
+        ]
+      ],
+      "sides": [
+        [
+          12,
+          [
+            10,
+            12,
+            10,
+            12,
+            12
+          ],
+          [
+            10.5,
+            10.5,
+            14,
+            10.5,
+            14
+          ],
+          [
+            "shop",
+            "work",
+            "home",
+            "shop",
+            "home"
+          ]
+        ],
+        [
+          13,
+          [
+            14,
+            10,
+            18,
+            14
+          ],
+          [
+            14,
+            10.5,
+            14,
+            10.5
+          ],
+          [
+            "shop",
+            "home",
+            "shop",
+            "clinic"
+          ]
+        ]
+      ],
+      "grade": 1.6,
+      "roof": "mixed",
+      "reference": "フィオレッタ／アルメラ／カレストラ候補。ボローニャ回廊、バルセロナ歩行計画、ノヴィ・サドの河畔文化参考。セルビア地理原型に海港を創作しない。",
+      "width_m": 15.0,
+      "row_details": [
+        {
+          "label": "回廊／歩道",
+          "width_m": 3,
+          "kind": "walk",
+          "x0": -7.5,
+          "x1": -4.5
+        },
+        {
+          "label": "共用路",
+          "width_m": 5.5,
+          "kind": "shared",
+          "x0": -4.5,
+          "x1": 1.0
+        },
+        {
+          "label": "広場・緑",
+          "width_m": 4,
+          "kind": "green",
+          "x0": 1.0,
+          "x1": 5.0
+        },
+        {
+          "label": "歩道",
+          "width_m": 2.5,
+          "kind": "walk",
+          "x0": 5.0,
+          "x1": 7.5
+        }
+      ],
+      "buildings": [
+        {
+          "id": "S06-L01",
+          "side": -1,
+          "x0": -21.7,
+          "x1": -9.7,
+          "y0": 2.6666666666666665,
+          "y1": 12.666666666666666,
+          "depth_m": 12,
+          "frontage_m": 10,
+          "height_eave_m": 10.5,
+          "floors": 3,
+          "gf": "shop",
+          "upper": "home",
+          "roof": "mixed",
+          "entrance_facing_street": true,
+          "service_access": "rear_lane_candidate",
+          "setback_m": 2.2,
+          "upper_setback_m": 0,
+          "podium_height_m": 3.5,
+          "awning_width_m": 1.8,
+          "awning_clearance_m": 2.8
+        },
+        {
+          "id": "S06-L02",
+          "side": -1,
+          "x0": -21.7,
+          "x1": -9.7,
+          "y0": 15.333333333333332,
+          "y1": 27.333333333333332,
+          "depth_m": 12,
+          "frontage_m": 12,
+          "height_eave_m": 10.5,
+          "floors": 3,
+          "gf": "work",
+          "upper": "office",
+          "roof": "mixed",
+          "entrance_facing_street": true,
+          "service_access": "rear_lane_candidate",
+          "setback_m": 2.2,
+          "upper_setback_m": 0,
+          "podium_height_m": 3.5,
+          "awning_width_m": 1.8,
+          "awning_clearance_m": 2.8
+        },
+        {
+          "id": "S06-L03",
+          "side": -1,
+          "x0": -21.7,
+          "x1": -9.7,
+          "y0": 30.0,
+          "y1": 40.0,
+          "depth_m": 12,
+          "frontage_m": 10,
+          "height_eave_m": 14,
+          "floors": 4,
+          "gf": "home",
+          "upper": "home",
+          "roof": "mixed",
+          "entrance_facing_street": true,
+          "service_access": "rear_lane_candidate",
+          "setback_m": 2.2,
+          "upper_setback_m": 0,
+          "podium_height_m": 3.5,
+          "awning_width_m": 0,
+          "awning_clearance_m": null
+        },
+        {
+          "id": "S06-L04",
+          "side": -1,
+          "x0": -21.7,
+          "x1": -9.7,
+          "y0": 42.666666666666664,
+          "y1": 54.666666666666664,
+          "depth_m": 12,
+          "frontage_m": 12,
+          "height_eave_m": 10.5,
+          "floors": 3,
+          "gf": "shop",
+          "upper": "home",
+          "roof": "mixed",
+          "entrance_facing_street": true,
+          "service_access": "rear_lane_candidate",
+          "setback_m": 2.2,
+          "upper_setback_m": 0,
+          "podium_height_m": 3.5,
+          "awning_width_m": 1.8,
+          "awning_clearance_m": 2.8
+        },
+        {
+          "id": "S06-L05",
+          "side": -1,
+          "x0": -21.7,
+          "x1": -9.7,
+          "y0": 57.33333333333333,
+          "y1": 69.33333333333333,
+          "depth_m": 12,
+          "frontage_m": 12,
+          "height_eave_m": 14,
+          "floors": 4,
+          "gf": "home",
+          "upper": "home",
+          "roof": "mixed",
+          "entrance_facing_street": true,
+          "service_access": "rear_lane_candidate",
+          "setback_m": 2.2,
+          "upper_setback_m": 0,
+          "podium_height_m": 3.5,
+          "awning_width_m": 0,
+          "awning_clearance_m": null
+        },
+        {
+          "id": "S06-R01",
+          "side": 1,
+          "x0": 9.7,
+          "x1": 22.7,
+          "y0": 3.2,
+          "y1": 17.2,
+          "depth_m": 13,
+          "frontage_m": 14,
+          "height_eave_m": 14,
+          "floors": 4,
+          "gf": "shop",
+          "upper": "home",
+          "roof": "mixed",
+          "entrance_facing_street": true,
+          "service_access": "rear_lane_candidate",
+          "setback_m": 2.2,
+          "upper_setback_m": 0,
+          "podium_height_m": 3.5,
+          "awning_width_m": 1.8,
+          "awning_clearance_m": 2.8
+        },
+        {
+          "id": "S06-R03",
+          "side": 1,
+          "x0": 9.7,
+          "x1": 22.7,
+          "y0": 33.599999999999994,
+          "y1": 51.599999999999994,
+          "depth_m": 13,
+          "frontage_m": 18,
+          "height_eave_m": 14,
+          "floors": 4,
+          "gf": "shop",
+          "upper": "home",
+          "roof": "mixed",
+          "entrance_facing_street": true,
+          "service_access": "rear_lane_candidate",
+          "setback_m": 2.2,
+          "upper_setback_m": 0,
+          "podium_height_m": 3.5,
+          "awning_width_m": 1.8,
+          "awning_clearance_m": 2.8
+        },
+        {
+          "id": "S06-R04",
+          "side": 1,
+          "x0": 9.7,
+          "x1": 22.7,
+          "y0": 54.8,
+          "y1": 68.8,
+          "depth_m": 13,
+          "frontage_m": 14,
+          "height_eave_m": 10.5,
+          "floors": 3,
+          "gf": "clinic",
+          "upper": "home",
+          "roof": "mixed",
+          "entrance_facing_street": true,
+          "service_access": "rear_lane_candidate",
+          "setback_m": 2.2,
+          "upper_setback_m": 0,
+          "podium_height_m": 3.5,
+          "awning_width_m": 0,
+          "awning_clearance_m": null
+        }
+      ],
+      "open_spaces": [
+        {
+          "id": "S06-open-1-1",
+          "kind": "public_square_candidate",
+          "x0": 9.7,
+          "x1": 22.7,
+          "y0": 20.4,
+          "y1": 30.4,
+          "access_facing_street": true
+        }
+      ],
+      "section_y_m": 37,
+      "building_setback_m": 2.2,
+      "rear_service_lane_width_m": 3.5,
+      "cut_axis": "transverse",
+      "roof_height_extra_m": 1.6
+    },
+    {
+      "id": "S07",
+      "title": "運河・自転車生活軸",
+      "models": "オランダ → ネーデルヴァ",
+      "use": "運河と両岸の歩道、自転車、荷受、段差の無い渡橋候補",
+      "length": 80,
+      "rows": [
+        [
+          "歩道",
+          2.5,
+          "walk"
+        ],
+        [
+          "自転車",
+          2,
+          "cycle"
+        ],
+        [
+          "共用路",
+          3.5,
+          "shared"
+        ],
+        [
+          "緑・護岸",
+          2,
+          "green"
+        ],
+        [
+          "水面",
+          10,
+          "water"
+        ],
+        [
+          "緑・護岸",
+          2,
+          "green"
+        ],
+        [
+          "共用路",
+          3.5,
+          "shared"
+        ],
+        [
+          "自転車",
+          2,
+          "cycle"
+        ],
+        [
+          "歩道",
+          2.5,
+          "walk"
+        ]
+      ],
+      "sides": [
+        [
+          12,
+          [
+            12,
+            14,
+            12,
+            14,
+            12
+          ],
+          [
+            14,
+            10.5,
+            14,
+            10.5,
+            10.5
+          ],
+          [
+            "home",
+            "shop",
+            "work",
+            "home",
+            "office"
+          ]
+        ],
+        [
+          12,
+          [
+            12,
+            12,
+            14,
+            14,
+            12
+          ],
+          [
+            10.5,
+            10.5,
+            14,
+            14,
+            10.5
+          ],
+          [
+            "shop",
+            "home",
+            "shop",
+            "home",
+            "clinic"
+          ]
+        ]
+      ],
+      "grade": 0.2,
+      "roof": "pitched",
+      "reference": "デルタダム候補。アムステルダムの水辺公共空間参考。世界側の水位・護岸・橋・船の成立を自然計算で確かめるまで水面は試験用。",
+      "width_m": 30.0,
+      "row_details": [
+        {
+          "label": "歩道",
+          "width_m": 2.5,
+          "kind": "walk",
+          "x0": -15.0,
+          "x1": -12.5
+        },
+        {
+          "label": "自転車",
+          "width_m": 2,
+          "kind": "cycle",
+          "x0": -12.5,
+          "x1": -10.5
+        },
+        {
+          "label": "共用路",
+          "width_m": 3.5,
+          "kind": "shared",
+          "x0": -10.5,
+          "x1": -7.0
+        },
+        {
+          "label": "緑・護岸",
+          "width_m": 2,
+          "kind": "green",
+          "x0": -7.0,
+          "x1": -5.0
+        },
+        {
+          "label": "水面",
+          "width_m": 10,
+          "kind": "water",
+          "x0": -5.0,
+          "x1": 5.0
+        },
+        {
+          "label": "緑・護岸",
+          "width_m": 2,
+          "kind": "green",
+          "x0": 5.0,
+          "x1": 7.0
+        },
+        {
+          "label": "共用路",
+          "width_m": 3.5,
+          "kind": "shared",
+          "x0": 7.0,
+          "x1": 10.5
+        },
+        {
+          "label": "自転車",
+          "width_m": 2,
+          "kind": "cycle",
+          "x0": 10.5,
+          "x1": 12.5
+        },
+        {
+          "label": "歩道",
+          "width_m": 2.5,
+          "kind": "walk",
+          "x0": 12.5,
+          "x1": 15.0
+        }
+      ],
+      "buildings": [
+        {
+          "id": "S07-L01",
+          "side": -1,
+          "x0": -29.2,
+          "x1": -17.2,
+          "y0": 2.6666666666666665,
+          "y1": 14.666666666666666,
+          "depth_m": 12,
+          "frontage_m": 12,
+          "height_eave_m": 14,
+          "floors": 4,
+          "gf": "home",
+          "upper": "home",
+          "roof": "pitched",
+          "entrance_facing_street": true,
+          "service_access": "rear_lane_candidate",
+          "setback_m": 2.2,
+          "upper_setback_m": 0,
+          "podium_height_m": 3.5,
+          "awning_width_m": 0,
+          "awning_clearance_m": null
+        },
+        {
+          "id": "S07-L02",
+          "side": -1,
+          "x0": -29.2,
+          "x1": -17.2,
+          "y0": 17.333333333333332,
+          "y1": 31.333333333333332,
+          "depth_m": 12,
+          "frontage_m": 14,
+          "height_eave_m": 10.5,
+          "floors": 3,
+          "gf": "shop",
+          "upper": "home",
+          "roof": "pitched",
+          "entrance_facing_street": true,
+          "service_access": "rear_lane_candidate",
+          "setback_m": 2.2,
+          "upper_setback_m": 0,
+          "podium_height_m": 3.5,
+          "awning_width_m": 0,
+          "awning_clearance_m": null
+        },
+        {
+          "id": "S07-L03",
+          "side": -1,
+          "x0": -29.2,
+          "x1": -17.2,
+          "y0": 34.0,
+          "y1": 46.0,
+          "depth_m": 12,
+          "frontage_m": 12,
+          "height_eave_m": 14,
+          "floors": 4,
+          "gf": "work",
+          "upper": "office",
+          "roof": "pitched",
+          "entrance_facing_street": true,
+          "service_access": "rear_lane_candidate",
+          "setback_m": 2.2,
+          "upper_setback_m": 0,
+          "podium_height_m": 3.5,
+          "awning_width_m": 0,
+          "awning_clearance_m": null
+        },
+        {
+          "id": "S07-L04",
+          "side": -1,
+          "x0": -29.2,
+          "x1": -17.2,
+          "y0": 48.666666666666664,
+          "y1": 62.666666666666664,
+          "depth_m": 12,
+          "frontage_m": 14,
+          "height_eave_m": 10.5,
+          "floors": 3,
+          "gf": "home",
+          "upper": "home",
+          "roof": "pitched",
+          "entrance_facing_street": true,
+          "service_access": "rear_lane_candidate",
+          "setback_m": 2.2,
+          "upper_setback_m": 0,
+          "podium_height_m": 3.5,
+          "awning_width_m": 0,
+          "awning_clearance_m": null
+        },
+        {
+          "id": "S07-L05",
+          "side": -1,
+          "x0": -29.2,
+          "x1": -17.2,
+          "y0": 65.33333333333333,
+          "y1": 77.33333333333333,
+          "depth_m": 12,
+          "frontage_m": 12,
+          "height_eave_m": 10.5,
+          "floors": 3,
+          "gf": "office",
+          "upper": "office",
+          "roof": "pitched",
+          "entrance_facing_street": true,
+          "service_access": "rear_lane_candidate",
+          "setback_m": 2.2,
+          "upper_setback_m": 0,
+          "podium_height_m": 3.5,
+          "awning_width_m": 0,
+          "awning_clearance_m": null
+        },
+        {
+          "id": "S07-R01",
+          "side": 1,
+          "x0": 17.2,
+          "x1": 29.2,
+          "y0": 2.6666666666666665,
+          "y1": 14.666666666666666,
+          "depth_m": 12,
+          "frontage_m": 12,
+          "height_eave_m": 10.5,
+          "floors": 3,
+          "gf": "shop",
+          "upper": "home",
+          "roof": "pitched",
+          "entrance_facing_street": true,
+          "service_access": "rear_lane_candidate",
+          "setback_m": 2.2,
+          "upper_setback_m": 0,
+          "podium_height_m": 3.5,
+          "awning_width_m": 0,
+          "awning_clearance_m": null
+        },
+        {
+          "id": "S07-R02",
+          "side": 1,
+          "x0": 17.2,
+          "x1": 29.2,
+          "y0": 17.333333333333332,
+          "y1": 29.333333333333332,
+          "depth_m": 12,
+          "frontage_m": 12,
+          "height_eave_m": 10.5,
+          "floors": 3,
+          "gf": "home",
+          "upper": "home",
+          "roof": "pitched",
+          "entrance_facing_street": true,
+          "service_access": "rear_lane_candidate",
+          "setback_m": 2.2,
+          "upper_setback_m": 0,
+          "podium_height_m": 3.5,
+          "awning_width_m": 0,
+          "awning_clearance_m": null
+        },
+        {
+          "id": "S07-R03",
+          "side": 1,
+          "x0": 17.2,
+          "x1": 29.2,
+          "y0": 32.0,
+          "y1": 46.0,
+          "depth_m": 12,
+          "frontage_m": 14,
+          "height_eave_m": 14,
+          "floors": 4,
+          "gf": "shop",
+          "upper": "home",
+          "roof": "pitched",
+          "entrance_facing_street": true,
+          "service_access": "rear_lane_candidate",
+          "setback_m": 2.2,
+          "upper_setback_m": 0,
+          "podium_height_m": 3.5,
+          "awning_width_m": 0,
+          "awning_clearance_m": null
+        },
+        {
+          "id": "S07-R04",
+          "side": 1,
+          "x0": 17.2,
+          "x1": 29.2,
+          "y0": 48.66666666666667,
+          "y1": 62.66666666666667,
+          "depth_m": 12,
+          "frontage_m": 14,
+          "height_eave_m": 14,
+          "floors": 4,
+          "gf": "home",
+          "upper": "home",
+          "roof": "pitched",
+          "entrance_facing_street": true,
+          "service_access": "rear_lane_candidate",
+          "setback_m": 2.2,
+          "upper_setback_m": 0,
+          "podium_height_m": 3.5,
+          "awning_width_m": 0,
+          "awning_clearance_m": null
+        },
+        {
+          "id": "S07-R05",
+          "side": 1,
+          "x0": 17.2,
+          "x1": 29.2,
+          "y0": 65.33333333333334,
+          "y1": 77.33333333333334,
+          "depth_m": 12,
+          "frontage_m": 12,
+          "height_eave_m": 10.5,
+          "floors": 3,
+          "gf": "clinic",
+          "upper": "home",
+          "roof": "pitched",
+          "entrance_facing_street": true,
+          "service_access": "rear_lane_candidate",
+          "setback_m": 2.2,
+          "upper_setback_m": 0,
+          "podium_height_m": 3.5,
+          "awning_width_m": 0,
+          "awning_clearance_m": null
+        }
+      ],
+      "open_spaces": [],
+      "section_y_m": 42,
+      "building_setback_m": 2.2,
+      "rear_service_lane_width_m": 3.5,
+      "cut_axis": "transverse",
+      "roof_height_extra_m": 1.6
+    },
+    {
+      "id": "S08",
+      "title": "低密度・生活サービスの地域軸",
+      "models": "アメリカ合衆国 → アーヴェリア／オーストラリア → オルメイラ／ウクライナ → ドレヴァニ",
+      "use": "住宅、小店、診療・倉庫、農村へつながる地域交通",
+      "length": 96,
+      "rows": [
+        [
+          "歩道",
+          2.5,
+          "walk"
+        ],
+        [
+          "緑",
+          2.5,
+          "green"
+        ],
+        [
+          "自転車",
+          2,
+          "cycle"
+        ],
+        [
+          "道路",
+          7,
+          "traffic"
+        ],
+        [
+          "停留・荷受",
+          2.5,
+          "service"
+        ],
+        [
+          "緑",
+          2.5,
+          "green"
+        ],
+        [
+          "歩道",
+          2.5,
+          "walk"
+        ]
+      ],
+      "sides": [
+        [
+          14,
+          [
+            20,
+            18,
+            20,
+            22
+          ],
+          [
+            7,
+            10.5,
+            7,
+            10.5
+          ],
+          [
+            "home",
+            "shop",
+            "home",
+            "clinic"
+          ]
+        ],
+        [
+          18,
+          [
+            22,
+            18,
+            22,
+            18
+          ],
+          [
+            7,
+            10.5,
+            7,
+            10.5
+          ],
+          [
+            "work",
+            "shop",
+            "home",
+            "office"
+          ]
+        ]
+      ],
+      "grade": 0.8,
+      "roof": "mixed",
+      "reference": "リバーヘイヴン等の低・中密度地区候補。米豪の地域商業・農産物流とドレヴァニの平原生活域。大都市全体の断定に使わない。",
+      "width_m": 21.5,
+      "row_details": [
+        {
+          "label": "歩道",
+          "width_m": 2.5,
+          "kind": "walk",
+          "x0": -10.75,
+          "x1": -8.25
+        },
+        {
+          "label": "緑",
+          "width_m": 2.5,
+          "kind": "green",
+          "x0": -8.25,
+          "x1": -5.75
+        },
+        {
+          "label": "自転車",
+          "width_m": 2,
+          "kind": "cycle",
+          "x0": -5.75,
+          "x1": -3.75
+        },
+        {
+          "label": "道路",
+          "width_m": 7,
+          "kind": "traffic",
+          "x0": -3.75,
+          "x1": 3.25
+        },
+        {
+          "label": "停留・荷受",
+          "width_m": 2.5,
+          "kind": "service",
+          "x0": 3.25,
+          "x1": 5.75
+        },
+        {
+          "label": "緑",
+          "width_m": 2.5,
+          "kind": "green",
+          "x0": 5.75,
+          "x1": 8.25
+        },
+        {
+          "label": "歩道",
+          "width_m": 2.5,
+          "kind": "walk",
+          "x0": 8.25,
+          "x1": 10.75
+        }
+      ],
+      "buildings": [
+        {
+          "id": "S08-L01",
+          "side": -1,
+          "x0": -25.45,
+          "x1": -12.95,
+          "y0": 3.2,
+          "y1": 23.2,
+          "depth_m": 12.5,
+          "frontage_m": 20,
+          "height_eave_m": 7,
+          "floors": 2,
+          "gf": "home",
+          "upper": "home",
+          "roof": "mixed",
+          "entrance_facing_street": true,
+          "service_access": "rear_lane_candidate",
+          "setback_m": 2.2,
+          "upper_setback_m": 0,
+          "podium_height_m": 3.5,
+          "awning_width_m": 0,
+          "awning_clearance_m": null
+        },
+        {
+          "id": "S08-L02",
+          "side": -1,
+          "x0": -27.75,
+          "x1": -12.95,
+          "y0": 26.4,
+          "y1": 44.4,
+          "depth_m": 14.8,
+          "frontage_m": 18,
+          "height_eave_m": 10.5,
+          "floors": 3,
+          "gf": "shop",
+          "upper": "home",
+          "roof": "mixed",
+          "entrance_facing_street": true,
+          "service_access": "rear_lane_candidate",
+          "setback_m": 2.2,
+          "upper_setback_m": 0,
+          "podium_height_m": 3.5,
+          "awning_width_m": 0,
+          "awning_clearance_m": null
+        },
+        {
+          "id": "S08-L03",
+          "side": -1,
+          "x0": -25.45,
+          "x1": -12.95,
+          "y0": 47.599999999999994,
+          "y1": 67.6,
+          "depth_m": 12.5,
+          "frontage_m": 20,
+          "height_eave_m": 7,
+          "floors": 2,
+          "gf": "home",
+          "upper": "home",
+          "roof": "mixed",
+          "entrance_facing_street": true,
+          "service_access": "rear_lane_candidate",
+          "setback_m": 2.2,
+          "upper_setback_m": 0,
+          "podium_height_m": 3.5,
+          "awning_width_m": 0,
+          "awning_clearance_m": null
+        },
+        {
+          "id": "S08-L04",
+          "side": -1,
+          "x0": -27.75,
+          "x1": -12.95,
+          "y0": 70.8,
+          "y1": 92.8,
+          "depth_m": 14.8,
+          "frontage_m": 22,
+          "height_eave_m": 10.5,
+          "floors": 3,
+          "gf": "clinic",
+          "upper": "home",
+          "roof": "mixed",
+          "entrance_facing_street": true,
+          "service_access": "rear_lane_candidate",
+          "setback_m": 2.2,
+          "upper_setback_m": 0,
+          "podium_height_m": 3.5,
+          "awning_width_m": 0,
+          "awning_clearance_m": null
+        },
+        {
+          "id": "S08-R01",
+          "side": 1,
+          "x0": 12.95,
+          "x1": 29.45,
+          "y0": 3.2,
+          "y1": 25.2,
+          "depth_m": 16.5,
+          "frontage_m": 22,
+          "height_eave_m": 7,
+          "floors": 2,
+          "gf": "work",
+          "upper": "office",
+          "roof": "mixed",
+          "entrance_facing_street": true,
+          "service_access": "rear_lane_candidate",
+          "setback_m": 2.2,
+          "upper_setback_m": 0,
+          "podium_height_m": 3.5,
+          "awning_width_m": 0,
+          "awning_clearance_m": null
+        },
+        {
+          "id": "S08-R02",
+          "side": 1,
+          "x0": 12.95,
+          "x1": 31.75,
+          "y0": 28.4,
+          "y1": 46.4,
+          "depth_m": 18.8,
+          "frontage_m": 18,
+          "height_eave_m": 10.5,
+          "floors": 3,
+          "gf": "shop",
+          "upper": "home",
+          "roof": "mixed",
+          "entrance_facing_street": true,
+          "service_access": "rear_lane_candidate",
+          "setback_m": 2.2,
+          "upper_setback_m": 0,
+          "podium_height_m": 3.5,
+          "awning_width_m": 0,
+          "awning_clearance_m": null
+        },
+        {
+          "id": "S08-R03",
+          "side": 1,
+          "x0": 12.95,
+          "x1": 29.45,
+          "y0": 49.599999999999994,
+          "y1": 71.6,
+          "depth_m": 16.5,
+          "frontage_m": 22,
+          "height_eave_m": 7,
+          "floors": 2,
+          "gf": "home",
+          "upper": "home",
+          "roof": "mixed",
+          "entrance_facing_street": true,
+          "service_access": "rear_lane_candidate",
+          "setback_m": 2.2,
+          "upper_setback_m": 0,
+          "podium_height_m": 3.5,
+          "awning_width_m": 0,
+          "awning_clearance_m": null
+        },
+        {
+          "id": "S08-R04",
+          "side": 1,
+          "x0": 12.95,
+          "x1": 31.75,
+          "y0": 74.8,
+          "y1": 92.8,
+          "depth_m": 18.8,
+          "frontage_m": 18,
+          "height_eave_m": 10.5,
+          "floors": 3,
+          "gf": "office",
+          "upper": "office",
+          "roof": "mixed",
+          "entrance_facing_street": true,
+          "service_access": "rear_lane_candidate",
+          "setback_m": 2.2,
+          "upper_setback_m": 0,
+          "podium_height_m": 3.5,
+          "awning_width_m": 0,
+          "awning_clearance_m": null
+        }
+      ],
+      "open_spaces": [],
+      "section_y_m": 50,
+      "building_setback_m": 2.2,
+      "rear_service_lane_width_m": 3.5,
+      "cut_axis": "transverse",
+      "roof_height_extra_m": 1.6
+    },
+    {
+      "id": "S09",
+      "title": "乾燥地・日陰の市場街",
+      "models": "リビア → アデルム",
+      "use": "日陰・通風の小市場、日中の熱対策、給水と保守",
+      "length": 64,
+      "rows": [
+        [
+          "日陰歩道",
+          3,
+          "walk"
+        ],
+        [
+          "道路",
+          5.5,
+          "traffic"
+        ],
+        [
+          "広場・日陰",
+          4,
+          "green"
+        ],
+        [
+          "歩道",
+          2,
+          "walk"
+        ]
+      ],
+      "sides": [
+        [
+          12,
+          [
+            10,
+            12,
+            14,
+            14
+          ],
+          [
+            7,
+            10.5,
+            7,
+            10.5
+          ],
+          [
+            "shop",
+            "work",
+            "clinic",
+            "home"
+          ]
+        ],
+        [
+          11,
+          [
+            12,
+            10,
+            12,
+            16
+          ],
+          [
+            7,
+            7,
+            10.5,
+            7
+          ],
+          [
+            "shop",
+            "home",
+            "home",
+            "shop"
+          ]
+        ]
+      ],
+      "grade": 1.0,
+      "roof": "flat",
+      "reference": "マルザーンの候補。リビア・トリポリ広場の都市空間、エジプトの水利資料は副参考。実在の日射/降水/水源を転写しない。",
+      "width_m": 14.5,
+      "row_details": [
+        {
+          "label": "日陰歩道",
+          "width_m": 3,
+          "kind": "walk",
+          "x0": -7.25,
+          "x1": -4.25
+        },
+        {
+          "label": "道路",
+          "width_m": 5.5,
+          "kind": "traffic",
+          "x0": -4.25,
+          "x1": 1.25
+        },
+        {
+          "label": "広場・日陰",
+          "width_m": 4,
+          "kind": "green",
+          "x0": 1.25,
+          "x1": 5.25
+        },
+        {
+          "label": "歩道",
+          "width_m": 2,
+          "kind": "walk",
+          "x0": 5.25,
+          "x1": 7.25
+        }
+      ],
+      "buildings": [
+        {
+          "id": "S09-L01",
+          "side": -1,
+          "x0": -19.95,
+          "x1": -9.45,
+          "y0": 2.8,
+          "y1": 12.8,
+          "depth_m": 10.5,
+          "frontage_m": 10,
+          "height_eave_m": 7,
+          "floors": 2,
+          "gf": "shop",
+          "upper": "home",
+          "roof": "flat",
+          "entrance_facing_street": true,
+          "service_access": "rear_lane_candidate",
+          "setback_m": 2.2,
+          "upper_setback_m": 0,
+          "podium_height_m": 3.5,
+          "awning_width_m": 1.8,
+          "awning_clearance_m": 2.8
+        },
+        {
+          "id": "S09-L02",
+          "side": -1,
+          "x0": -22.25,
+          "x1": -9.45,
+          "y0": 15.600000000000001,
+          "y1": 27.6,
+          "depth_m": 12.8,
+          "frontage_m": 12,
+          "height_eave_m": 10.5,
+          "floors": 3,
+          "gf": "work",
+          "upper": "office",
+          "roof": "flat",
+          "entrance_facing_street": true,
+          "service_access": "rear_lane_candidate",
+          "setback_m": 2.2,
+          "upper_setback_m": 0,
+          "podium_height_m": 3.5,
+          "awning_width_m": 1.8,
+          "awning_clearance_m": 2.8
+        },
+        {
+          "id": "S09-L03",
+          "side": -1,
+          "x0": -19.95,
+          "x1": -9.45,
+          "y0": 30.400000000000002,
+          "y1": 44.400000000000006,
+          "depth_m": 10.5,
+          "frontage_m": 14,
+          "height_eave_m": 7,
+          "floors": 2,
+          "gf": "clinic",
+          "upper": "home",
+          "roof": "flat",
+          "entrance_facing_street": true,
+          "service_access": "rear_lane_candidate",
+          "setback_m": 2.2,
+          "upper_setback_m": 0,
+          "podium_height_m": 3.5,
+          "awning_width_m": 0,
+          "awning_clearance_m": null
+        },
+        {
+          "id": "S09-L04",
+          "side": -1,
+          "x0": -22.25,
+          "x1": -9.45,
+          "y0": 47.2,
+          "y1": 61.2,
+          "depth_m": 12.8,
+          "frontage_m": 14,
+          "height_eave_m": 10.5,
+          "floors": 3,
+          "gf": "home",
+          "upper": "home",
+          "roof": "flat",
+          "entrance_facing_street": true,
+          "service_access": "rear_lane_candidate",
+          "setback_m": 2.2,
+          "upper_setback_m": 0,
+          "podium_height_m": 3.5,
+          "awning_width_m": 0,
+          "awning_clearance_m": null
+        },
+        {
+          "id": "S09-R01",
+          "side": 1,
+          "x0": 9.45,
+          "x1": 18.95,
+          "y0": 2.8,
+          "y1": 14.8,
+          "depth_m": 9.5,
+          "frontage_m": 12,
+          "height_eave_m": 7,
+          "floors": 2,
+          "gf": "shop",
+          "upper": "home",
+          "roof": "flat",
+          "entrance_facing_street": true,
+          "service_access": "rear_lane_candidate",
+          "setback_m": 2.2,
+          "upper_setback_m": 0,
+          "podium_height_m": 3.5,
+          "awning_width_m": 1.8,
+          "awning_clearance_m": 2.8
+        },
+        {
+          "id": "S09-R02",
+          "side": 1,
+          "x0": 9.45,
+          "x1": 21.25,
+          "y0": 17.6,
+          "y1": 27.6,
+          "depth_m": 11.8,
+          "frontage_m": 10,
+          "height_eave_m": 7,
+          "floors": 2,
+          "gf": "home",
+          "upper": "home",
+          "roof": "flat",
+          "entrance_facing_street": true,
+          "service_access": "rear_lane_candidate",
+          "setback_m": 2.2,
+          "upper_setback_m": 0,
+          "podium_height_m": 3.5,
+          "awning_width_m": 0,
+          "awning_clearance_m": null
+        },
+        {
+          "id": "S09-R03",
+          "side": 1,
+          "x0": 9.45,
+          "x1": 18.95,
+          "y0": 30.400000000000002,
+          "y1": 42.400000000000006,
+          "depth_m": 9.5,
+          "frontage_m": 12,
+          "height_eave_m": 10.5,
+          "floors": 3,
+          "gf": "home",
+          "upper": "home",
+          "roof": "flat",
+          "entrance_facing_street": true,
+          "service_access": "rear_lane_candidate",
+          "setback_m": 2.2,
+          "upper_setback_m": 0,
+          "podium_height_m": 3.5,
+          "awning_width_m": 0,
+          "awning_clearance_m": null
+        },
+        {
+          "id": "S09-R04",
+          "side": 1,
+          "x0": 9.45,
+          "x1": 21.25,
+          "y0": 45.2,
+          "y1": 61.2,
+          "depth_m": 11.8,
+          "frontage_m": 16,
+          "height_eave_m": 7,
+          "floors": 2,
+          "gf": "shop",
+          "upper": "home",
+          "roof": "flat",
+          "entrance_facing_street": true,
+          "service_access": "rear_lane_candidate",
+          "setback_m": 2.2,
+          "upper_setback_m": 0,
+          "podium_height_m": 3.5,
+          "awning_width_m": 1.8,
+          "awning_clearance_m": 2.8
+        }
+      ],
+      "open_spaces": [],
+      "section_y_m": 33,
+      "building_setback_m": 2.2,
+      "rear_service_lane_width_m": 3.5,
+      "cut_axis": "transverse",
+      "roof_height_extra_m": 1.6
+    },
+    {
+      "id": "S10",
+      "title": "湿潤地・地域市場と水辺",
+      "models": "コンゴ民主共和国 → ムヴァリ",
+      "use": "雨水排水・屋根付荷受・街路緑、地域工房と配送",
+      "length": 72,
+      "rows": [
+        [
+          "歩道",
+          2.5,
+          "walk"
+        ],
+        [
+          "雨水・緑",
+          2.5,
+          "green"
+        ],
+        [
+          "道路",
+          6,
+          "traffic"
+        ],
+        [
+          "荷受",
+          2.5,
+          "service"
+        ],
+        [
+          "雨水・緑",
+          2.5,
+          "green"
+        ],
+        [
+          "歩道",
+          2.5,
+          "walk"
+        ]
+      ],
+      "sides": [
+        [
+          13,
+          [
+            12,
+            14,
+            18,
+            12
+          ],
+          [
+            7,
+            10.5,
+            7,
+            10.5
+          ],
+          [
+            "work",
+            "shop",
+            "home",
+            "clinic"
+          ]
+        ],
+        [
+          12,
+          [
+            14,
+            14,
+            16,
+            12
+          ],
+          [
+            10.5,
+            7,
+            7,
+            10.5
+          ],
+          [
+            "shop",
+            "home",
+            "work",
+            "home"
+          ]
+        ]
+      ],
+      "grade": 1.2,
+      "roof": "pitched",
+      "reference": "モンデラ候補。コンゴ盆地の調査・都市文化を参考。河川は別区域で条件成立後に設計。舗装、排水・植生の性能は未検証。",
+      "width_m": 18.5,
+      "row_details": [
+        {
+          "label": "歩道",
+          "width_m": 2.5,
+          "kind": "walk",
+          "x0": -9.25,
+          "x1": -6.75
+        },
+        {
+          "label": "雨水・緑",
+          "width_m": 2.5,
+          "kind": "green",
+          "x0": -6.75,
+          "x1": -4.25
+        },
+        {
+          "label": "道路",
+          "width_m": 6,
+          "kind": "traffic",
+          "x0": -4.25,
+          "x1": 1.75
+        },
+        {
+          "label": "荷受",
+          "width_m": 2.5,
+          "kind": "service",
+          "x0": 1.75,
+          "x1": 4.25
+        },
+        {
+          "label": "雨水・緑",
+          "width_m": 2.5,
+          "kind": "green",
+          "x0": 4.25,
+          "x1": 6.75
+        },
+        {
+          "label": "歩道",
+          "width_m": 2.5,
+          "kind": "walk",
+          "x0": 6.75,
+          "x1": 9.25
+        }
+      ],
+      "buildings": [
+        {
+          "id": "S10-L01",
+          "side": -1,
+          "x0": -22.95,
+          "x1": -11.45,
+          "y0": 3.2,
+          "y1": 15.2,
+          "depth_m": 11.5,
+          "frontage_m": 12,
+          "height_eave_m": 7,
+          "floors": 2,
+          "gf": "work",
+          "upper": "office",
+          "roof": "pitched",
+          "entrance_facing_street": true,
+          "service_access": "rear_lane_candidate",
+          "setback_m": 2.2,
+          "upper_setback_m": 0,
+          "podium_height_m": 3.5,
+          "awning_width_m": 1.8,
+          "awning_clearance_m": 2.8
+        },
+        {
+          "id": "S10-L02",
+          "side": -1,
+          "x0": -25.25,
+          "x1": -11.45,
+          "y0": 18.4,
+          "y1": 32.4,
+          "depth_m": 13.8,
+          "frontage_m": 14,
+          "height_eave_m": 10.5,
+          "floors": 3,
+          "gf": "shop",
+          "upper": "home",
+          "roof": "pitched",
+          "entrance_facing_street": true,
+          "service_access": "rear_lane_candidate",
+          "setback_m": 2.2,
+          "upper_setback_m": 0,
+          "podium_height_m": 3.5,
+          "awning_width_m": 1.8,
+          "awning_clearance_m": 2.8
+        },
+        {
+          "id": "S10-L03",
+          "side": -1,
+          "x0": -22.95,
+          "x1": -11.45,
+          "y0": 35.599999999999994,
+          "y1": 53.599999999999994,
+          "depth_m": 11.5,
+          "frontage_m": 18,
+          "height_eave_m": 7,
+          "floors": 2,
+          "gf": "home",
+          "upper": "home",
+          "roof": "pitched",
+          "entrance_facing_street": true,
+          "service_access": "rear_lane_candidate",
+          "setback_m": 2.2,
+          "upper_setback_m": 0,
+          "podium_height_m": 3.5,
+          "awning_width_m": 0,
+          "awning_clearance_m": null
+        },
+        {
+          "id": "S10-L04",
+          "side": -1,
+          "x0": -25.25,
+          "x1": -11.45,
+          "y0": 56.8,
+          "y1": 68.8,
+          "depth_m": 13.8,
+          "frontage_m": 12,
+          "height_eave_m": 10.5,
+          "floors": 3,
+          "gf": "clinic",
+          "upper": "home",
+          "roof": "pitched",
+          "entrance_facing_street": true,
+          "service_access": "rear_lane_candidate",
+          "setback_m": 2.2,
+          "upper_setback_m": 0,
+          "podium_height_m": 3.5,
+          "awning_width_m": 0,
+          "awning_clearance_m": null
+        },
+        {
+          "id": "S10-R01",
+          "side": 1,
+          "x0": 11.45,
+          "x1": 21.95,
+          "y0": 3.2,
+          "y1": 17.2,
+          "depth_m": 10.5,
+          "frontage_m": 14,
+          "height_eave_m": 10.5,
+          "floors": 3,
+          "gf": "shop",
+          "upper": "home",
+          "roof": "pitched",
+          "entrance_facing_street": true,
+          "service_access": "rear_lane_candidate",
+          "setback_m": 2.2,
+          "upper_setback_m": 0,
+          "podium_height_m": 3.5,
+          "awning_width_m": 1.8,
+          "awning_clearance_m": 2.8
+        },
+        {
+          "id": "S10-R02",
+          "side": 1,
+          "x0": 11.45,
+          "x1": 24.25,
+          "y0": 20.4,
+          "y1": 34.4,
+          "depth_m": 12.8,
+          "frontage_m": 14,
+          "height_eave_m": 7,
+          "floors": 2,
+          "gf": "home",
+          "upper": "home",
+          "roof": "pitched",
+          "entrance_facing_street": true,
+          "service_access": "rear_lane_candidate",
+          "setback_m": 2.2,
+          "upper_setback_m": 0,
+          "podium_height_m": 3.5,
+          "awning_width_m": 0,
+          "awning_clearance_m": null
+        },
+        {
+          "id": "S10-R03",
+          "side": 1,
+          "x0": 11.45,
+          "x1": 21.95,
+          "y0": 37.599999999999994,
+          "y1": 53.599999999999994,
+          "depth_m": 10.5,
+          "frontage_m": 16,
+          "height_eave_m": 7,
+          "floors": 2,
+          "gf": "work",
+          "upper": "office",
+          "roof": "pitched",
+          "entrance_facing_street": true,
+          "service_access": "rear_lane_candidate",
+          "setback_m": 2.2,
+          "upper_setback_m": 0,
+          "podium_height_m": 3.5,
+          "awning_width_m": 1.8,
+          "awning_clearance_m": 2.8
+        },
+        {
+          "id": "S10-R04",
+          "side": 1,
+          "x0": 11.45,
+          "x1": 24.25,
+          "y0": 56.8,
+          "y1": 68.8,
+          "depth_m": 12.8,
+          "frontage_m": 12,
+          "height_eave_m": 10.5,
+          "floors": 3,
+          "gf": "home",
+          "upper": "home",
+          "roof": "pitched",
+          "entrance_facing_street": true,
+          "service_access": "rear_lane_candidate",
+          "setback_m": 2.2,
+          "upper_setback_m": 0,
+          "podium_height_m": 3.5,
+          "awning_width_m": 0,
+          "awning_clearance_m": null
+        }
+      ],
+      "open_spaces": [],
+      "section_y_m": 38,
+      "building_setback_m": 2.2,
+      "rear_service_lane_width_m": 3.5,
+      "cut_axis": "transverse",
+      "roof_height_extra_m": 1.6
+    },
+    {
+      "id": "S11",
+      "title": "山間斜面・段状の生活街",
+      "models": "ペルー → ケルナヤ",
+      "use": "斜面の段状区画、歩行と小型交通、階差迂回",
+      "length": 64,
+      "rows": [
+        [
+          "歩道",
+          2,
+          "walk"
+        ],
+        [
+          "植栽・排水",
+          1.5,
+          "green"
+        ],
+        [
+          "道路",
+          5.5,
+          "traffic"
+        ],
+        [
+          "休憩帯",
+          1.5,
+          "green"
+        ],
+        [
+          "歩道",
+          2,
+          "walk"
+        ]
+      ],
+      "sides": [
+        [
+          9,
+          [
+            12,
+            10,
+            14,
+            14
+          ],
+          [
+            7,
+            10.5,
+            7,
+            7
+          ],
+          [
+            "work",
+            "home",
+            "shop",
+            "home"
+          ]
+        ],
+        [
+          10,
+          [
+            10,
+            14,
+            14,
+            12
+          ],
+          [
+            7,
+            10.5,
+            7,
+            10.5
+          ],
+          [
+            "shop",
+            "home",
+            "office",
+            "clinic"
+          ]
+        ]
+      ],
+      "grade": 5.0,
+      "roof": "mixed",
+      "reference": "ケルナヤの高地集落と市街候補。山地の勾配、段差、支持、排水と輸送の検証が前提。具体的な現実遺跡・斜面を複製しない。",
+      "width_m": 12.5,
+      "row_details": [
+        {
+          "label": "歩道",
+          "width_m": 2,
+          "kind": "walk",
+          "x0": -6.25,
+          "x1": -4.25
+        },
+        {
+          "label": "植栽・排水",
+          "width_m": 1.5,
+          "kind": "green",
+          "x0": -4.25,
+          "x1": -2.75
+        },
+        {
+          "label": "道路",
+          "width_m": 5.5,
+          "kind": "traffic",
+          "x0": -2.75,
+          "x1": 2.75
+        },
+        {
+          "label": "休憩帯",
+          "width_m": 1.5,
+          "kind": "green",
+          "x0": 2.75,
+          "x1": 4.25
+        },
+        {
+          "label": "歩道",
+          "width_m": 2,
+          "kind": "walk",
+          "x0": 4.25,
+          "x1": 6.25
+        }
+      ],
+      "buildings": [
+        {
+          "id": "S11-L01",
+          "side": -1,
+          "x0": -15.25,
+          "x1": -7.75,
+          "y0": 2.8,
+          "y1": 14.8,
+          "depth_m": 7.5,
+          "frontage_m": 12,
+          "height_eave_m": 7,
+          "floors": 2,
+          "gf": "work",
+          "upper": "office",
+          "roof": "mixed",
+          "entrance_facing_street": true,
+          "service_access": "rear_lane_candidate",
+          "setback_m": 1.5000000000000002,
+          "upper_setback_m": 0,
+          "podium_height_m": 3.5,
+          "awning_width_m": 0,
+          "awning_clearance_m": null
+        },
+        {
+          "id": "S11-L02",
+          "side": -1,
+          "x0": -18.950000000000003,
+          "x1": -9.15,
+          "y0": 17.6,
+          "y1": 27.6,
+          "depth_m": 9.8,
+          "frontage_m": 10,
+          "height_eave_m": 10.5,
+          "floors": 3,
+          "gf": "home",
+          "upper": "home",
+          "roof": "mixed",
+          "entrance_facing_street": true,
+          "service_access": "rear_lane_candidate",
+          "setback_m": 2.9000000000000004,
+          "upper_setback_m": 0,
+          "podium_height_m": 3.5,
+          "awning_width_m": 0,
+          "awning_clearance_m": null
+        },
+        {
+          "id": "S11-L03",
+          "side": -1,
+          "x0": -15.25,
+          "x1": -7.75,
+          "y0": 30.400000000000002,
+          "y1": 44.400000000000006,
+          "depth_m": 7.5,
+          "frontage_m": 14,
+          "height_eave_m": 7,
+          "floors": 2,
+          "gf": "shop",
+          "upper": "home",
+          "roof": "mixed",
+          "entrance_facing_street": true,
+          "service_access": "rear_lane_candidate",
+          "setback_m": 1.5000000000000002,
+          "upper_setback_m": 0,
+          "podium_height_m": 3.5,
+          "awning_width_m": 0,
+          "awning_clearance_m": null
+        },
+        {
+          "id": "S11-L04",
+          "side": -1,
+          "x0": -18.950000000000003,
+          "x1": -9.15,
+          "y0": 47.2,
+          "y1": 61.2,
+          "depth_m": 9.8,
+          "frontage_m": 14,
+          "height_eave_m": 7,
+          "floors": 2,
+          "gf": "home",
+          "upper": "home",
+          "roof": "mixed",
+          "entrance_facing_street": true,
+          "service_access": "rear_lane_candidate",
+          "setback_m": 2.9000000000000004,
+          "upper_setback_m": 0,
+          "podium_height_m": 3.5,
+          "awning_width_m": 0,
+          "awning_clearance_m": null
+        },
+        {
+          "id": "S11-R01",
+          "side": 1,
+          "x0": 7.75,
+          "x1": 16.25,
+          "y0": 2.8,
+          "y1": 12.8,
+          "depth_m": 8.5,
+          "frontage_m": 10,
+          "height_eave_m": 7,
+          "floors": 2,
+          "gf": "shop",
+          "upper": "home",
+          "roof": "mixed",
+          "entrance_facing_street": true,
+          "service_access": "rear_lane_candidate",
+          "setback_m": 1.5000000000000002,
+          "upper_setback_m": 0,
+          "podium_height_m": 3.5,
+          "awning_width_m": 0,
+          "awning_clearance_m": null
+        },
+        {
+          "id": "S11-R02",
+          "side": 1,
+          "x0": 9.15,
+          "x1": 19.950000000000003,
+          "y0": 15.600000000000001,
+          "y1": 29.6,
+          "depth_m": 10.8,
+          "frontage_m": 14,
+          "height_eave_m": 10.5,
+          "floors": 3,
+          "gf": "home",
+          "upper": "home",
+          "roof": "mixed",
+          "entrance_facing_street": true,
+          "service_access": "rear_lane_candidate",
+          "setback_m": 2.9000000000000004,
+          "upper_setback_m": 0,
+          "podium_height_m": 3.5,
+          "awning_width_m": 0,
+          "awning_clearance_m": null
+        },
+        {
+          "id": "S11-R03",
+          "side": 1,
+          "x0": 7.75,
+          "x1": 16.25,
+          "y0": 32.400000000000006,
+          "y1": 46.400000000000006,
+          "depth_m": 8.5,
+          "frontage_m": 14,
+          "height_eave_m": 7,
+          "floors": 2,
+          "gf": "office",
+          "upper": "office",
+          "roof": "mixed",
+          "entrance_facing_street": true,
+          "service_access": "rear_lane_candidate",
+          "setback_m": 1.5000000000000002,
+          "upper_setback_m": 0,
+          "podium_height_m": 3.5,
+          "awning_width_m": 0,
+          "awning_clearance_m": null
+        },
+        {
+          "id": "S11-R04",
+          "side": 1,
+          "x0": 9.15,
+          "x1": 19.950000000000003,
+          "y0": 49.2,
+          "y1": 61.2,
+          "depth_m": 10.8,
+          "frontage_m": 12,
+          "height_eave_m": 10.5,
+          "floors": 3,
+          "gf": "clinic",
+          "upper": "home",
+          "roof": "mixed",
+          "entrance_facing_street": true,
+          "service_access": "rear_lane_candidate",
+          "setback_m": 2.9000000000000004,
+          "upper_setback_m": 0,
+          "podium_height_m": 3.5,
+          "awning_width_m": 0,
+          "awning_clearance_m": null
+        }
+      ],
+      "open_spaces": [],
+      "section_y_m": 33,
+      "building_setback_m": 2.2,
+      "rear_service_lane_width_m": 3.5,
+      "cut_axis": "transverse",
+      "roof_height_extra_m": 1.6
+    },
+    {
+      "id": "S12",
+      "title": "農村・集落の生活小路",
+      "models": "全18国 → 各地域の農村比較",
+      "use": "庭・菜園候補・小さな集荷/共同サービスと独立した住居",
+      "length": 96,
+      "rows": [
+        [
+          "歩行帯",
+          1.8,
+          "walk"
+        ],
+        [
+          "草・排水",
+          1.5,
+          "green"
+        ],
+        [
+          "共用路",
+          4.5,
+          "shared"
+        ],
+        [
+          "草・排水",
+          1.5,
+          "green"
+        ],
+        [
+          "歩行帯",
+          1.8,
+          "walk"
+        ]
+      ],
+      "sides": [
+        [
+          12,
+          [
+            18,
+            22,
+            14,
+            20
+          ],
+          [
+            7,
+            3.5,
+            7,
+            3.5
+          ],
+          [
+            "home",
+            "work",
+            "home",
+            "shop"
+          ]
+        ],
+        [
+          14,
+          [
+            16,
+            16,
+            26,
+            16
+          ],
+          [
+            3.5,
+            7,
+            3.5,
+            7
+          ],
+          [
+            "clinic",
+            "home",
+            "work",
+            "home"
+          ]
+        ]
+      ],
+      "grade": 1.0,
+      "roof": "pitched",
+      "reference": "都市街区の小型縮小ではない農村候補。集落の土地/農地/水源/物流/学校・診療の成立は国別設計後。圃場の収穫量や作物・所有者を仮定しない。",
+      "width_m": 11.1,
+      "row_details": [
+        {
+          "label": "歩行帯",
+          "width_m": 1.8,
+          "kind": "walk",
+          "x0": -5.55,
+          "x1": -3.75
+        },
+        {
+          "label": "草・排水",
+          "width_m": 1.5,
+          "kind": "green",
+          "x0": -3.75,
+          "x1": -2.25
+        },
+        {
+          "label": "共用路",
+          "width_m": 4.5,
+          "kind": "shared",
+          "x0": -2.25,
+          "x1": 2.25
+        },
+        {
+          "label": "草・排水",
+          "width_m": 1.5,
+          "kind": "green",
+          "x0": 2.25,
+          "x1": 3.75
+        },
+        {
+          "label": "歩行帯",
+          "width_m": 1.8,
+          "kind": "walk",
+          "x0": 3.75,
+          "x1": 5.55
+        }
+      ],
+      "buildings": [
+        {
+          "id": "S12-L01",
+          "side": -1,
+          "x0": -19.75,
+          "x1": -7.75,
+          "y0": 4.4,
+          "y1": 22.4,
+          "depth_m": 12,
+          "frontage_m": 18,
+          "height_eave_m": 7,
+          "floors": 2,
+          "gf": "home",
+          "upper": "home",
+          "roof": "pitched",
+          "entrance_facing_street": true,
+          "service_access": "rear_lane_candidate",
+          "setback_m": 2.2,
+          "upper_setback_m": 0,
+          "podium_height_m": 3.5,
+          "awning_width_m": 0,
+          "awning_clearance_m": null
+        },
+        {
+          "id": "S12-L03",
+          "side": -1,
+          "x0": -19.75,
+          "x1": -7.75,
+          "y0": 53.199999999999996,
+          "y1": 67.19999999999999,
+          "depth_m": 12,
+          "frontage_m": 14,
+          "height_eave_m": 7,
+          "floors": 2,
+          "gf": "home",
+          "upper": "home",
+          "roof": "pitched",
+          "entrance_facing_street": true,
+          "service_access": "rear_lane_candidate",
+          "setback_m": 2.2,
+          "upper_setback_m": 0,
+          "podium_height_m": 3.5,
+          "awning_width_m": 0,
+          "awning_clearance_m": null
+        },
+        {
+          "id": "S12-L04",
+          "side": -1,
+          "x0": -19.75,
+          "x1": -7.75,
+          "y0": 71.6,
+          "y1": 91.6,
+          "depth_m": 12,
+          "frontage_m": 20,
+          "height_eave_m": 3.5,
+          "floors": 1,
+          "gf": "shop",
+          "upper": "home",
+          "roof": "pitched",
+          "entrance_facing_street": true,
+          "service_access": "rear_lane_candidate",
+          "setback_m": 2.2,
+          "upper_setback_m": 0,
+          "podium_height_m": 3.5,
+          "awning_width_m": 0,
+          "awning_clearance_m": null
+        },
+        {
+          "id": "S12-R01",
+          "side": 1,
+          "x0": 7.75,
+          "x1": 21.75,
+          "y0": 4.4,
+          "y1": 20.4,
+          "depth_m": 14,
+          "frontage_m": 16,
+          "height_eave_m": 3.5,
+          "floors": 1,
+          "gf": "clinic",
+          "upper": "home",
+          "roof": "pitched",
+          "entrance_facing_street": true,
+          "service_access": "rear_lane_candidate",
+          "setback_m": 2.2,
+          "upper_setback_m": 0,
+          "podium_height_m": 3.5,
+          "awning_width_m": 0,
+          "awning_clearance_m": null
+        },
+        {
+          "id": "S12-R02",
+          "side": 1,
+          "x0": 7.75,
+          "x1": 21.75,
+          "y0": 24.799999999999997,
+          "y1": 40.8,
+          "depth_m": 14,
+          "frontage_m": 16,
+          "height_eave_m": 7,
+          "floors": 2,
+          "gf": "home",
+          "upper": "home",
+          "roof": "pitched",
+          "entrance_facing_street": true,
+          "service_access": "rear_lane_candidate",
+          "setback_m": 2.2,
+          "upper_setback_m": 0,
+          "podium_height_m": 3.5,
+          "awning_width_m": 0,
+          "awning_clearance_m": null
+        },
+        {
+          "id": "S12-R04",
+          "side": 1,
+          "x0": 7.75,
+          "x1": 21.75,
+          "y0": 75.6,
+          "y1": 91.6,
+          "depth_m": 14,
+          "frontage_m": 16,
+          "height_eave_m": 7,
+          "floors": 2,
+          "gf": "home",
+          "upper": "home",
+          "roof": "pitched",
+          "entrance_facing_street": true,
+          "service_access": "rear_lane_candidate",
+          "setback_m": 2.2,
+          "upper_setback_m": 0,
+          "podium_height_m": 3.5,
+          "awning_width_m": 0,
+          "awning_clearance_m": null
+        }
+      ],
+      "open_spaces": [
+        {
+          "id": "S12-open--1-1",
+          "kind": "garden_farm_candidate",
+          "x0": -19.75,
+          "x1": -7.75,
+          "y0": 26.799999999999997,
+          "y1": 48.8,
+          "access_facing_street": true
+        },
+        {
+          "id": "S12-open-1-2",
+          "kind": "garden_farm_candidate",
+          "x0": 7.75,
+          "x1": 21.75,
+          "y0": 45.199999999999996,
+          "y1": 71.19999999999999,
+          "access_facing_street": true
+        }
+      ],
+      "section_y_m": 76,
+      "building_setback_m": 2.2,
+      "rear_service_lane_width_m": 3.5,
+      "cut_axis": "transverse",
+      "roof_height_extra_m": 1.6
+    }
+  ],
+  "country_assignment_candidates": [
+    {
+      "country_id": "N08",
+      "reference_model_ja": "日本",
+      "livs_ja": "ミナシロ",
+      "name_status": "W69_prototype_name",
+      "urban_primary": "S01",
+      "secondary": [
+        "S03",
+        "S05",
+        "S08",
+        "S12"
+      ],
+      "rural_baseline": "S12",
+      "primary_city_candidate": "千凪",
+      "geography_conditions": "candidate profile only; slope, water, urban placement and transit to be tested; no automatic geography inference",
+      "formal_adoption": false
+    },
+    {
+      "country_id": "N06",
+      "reference_model_ja": "中国",
+      "livs_ja": "シュンレイ",
+      "name_status": "W69_prototype_name",
+      "urban_primary": "S02",
+      "secondary": [
+        "S03",
+        "S08",
+        "S12"
+      ],
+      "rural_baseline": "S12",
+      "primary_city_candidate": "リンファン",
+      "geography_conditions": "candidate profile only; slope, water, urban placement and transit to be tested; no automatic geography inference",
+      "formal_adoption": false
+    },
+    {
+      "country_id": "N12",
+      "reference_model_ja": "ノルウェー",
+      "livs_ja": "スキェルナ",
+      "name_status": "W69_prototype_name",
+      "urban_primary": "S05",
+      "secondary": [
+        "S04",
+        "S08",
+        "S12"
+      ],
+      "rural_baseline": "S12",
+      "primary_city_candidate": "ヴェストヴィーク",
+      "geography_conditions": "candidate profile only; slope, water, urban placement and transit to be tested; no automatic geography inference",
+      "formal_adoption": false
+    },
+    {
+      "country_id": "N15",
+      "reference_model_ja": "リビア",
+      "livs_ja": "アデルム",
+      "name_status": "W69_prototype_name",
+      "urban_primary": "S09",
+      "secondary": [
+        "S08",
+        "S12"
+      ],
+      "rural_baseline": "S12",
+      "primary_city_candidate": "マルザーン",
+      "geography_conditions": "candidate profile only; slope, water, urban placement and transit to be tested; no automatic geography inference",
+      "formal_adoption": false
+    },
+    {
+      "country_id": "N18",
+      "reference_model_ja": "コンゴ民主共和国",
+      "livs_ja": "ムヴァリ",
+      "name_status": "W69_prototype_name",
+      "urban_primary": "S10",
+      "secondary": [
+        "S08",
+        "S12"
+      ],
+      "rural_baseline": "S12",
+      "primary_city_candidate": "モンデラ",
+      "geography_conditions": "candidate profile only; slope, water, urban placement and transit to be tested; no automatic geography inference",
+      "formal_adoption": false
+    },
+    {
+      "country_id": "N21",
+      "reference_model_ja": "アメリカ合衆国",
+      "livs_ja": "アーヴェリア",
+      "name_status": "W69_prototype_name",
+      "urban_primary": "S08",
+      "secondary": [
+        "S03",
+        "S02",
+        "S12"
+      ],
+      "rural_baseline": "S12",
+      "primary_city_candidate": "リバーヘイヴン",
+      "geography_conditions": "candidate profile only; slope, water, urban placement and transit to be tested; no automatic geography inference",
+      "formal_adoption": false
+    },
+    {
+      "country_id": "N25",
+      "reference_model_ja": "ペルー",
+      "livs_ja": "ケルナヤ",
+      "name_status": "W69_prototype_name",
+      "urban_primary": "S11",
+      "secondary": [
+        "S08",
+        "S06",
+        "S12"
+      ],
+      "rural_baseline": "S12",
+      "primary_city_candidate": "アヤルコ",
+      "geography_conditions": "candidate profile only; slope, water, urban placement and transit to be tested; no automatic geography inference",
+      "formal_adoption": false
+    },
+    {
+      "country_id": "N28",
+      "reference_model_ja": "オーストラリア連邦",
+      "livs_ja": "オルメイラ",
+      "name_status": "W69_prototype_name",
+      "urban_primary": "S08",
+      "secondary": [
+        "S04",
+        "S09",
+        "S12"
+      ],
+      "rural_baseline": "S12",
+      "primary_city_candidate": "メロウベイ",
+      "geography_conditions": "candidate profile only; slope, water, urban placement and transit to be tested; no automatic geography inference",
+      "formal_adoption": false
+    },
+    {
+      "country_id": "N10",
+      "reference_model_ja": "ドイツ",
+      "livs_ja": "エルヴァン",
+      "name_status": "W69_prototype_name",
+      "urban_primary": "S03",
+      "secondary": [
+        "S08",
+        "S04",
+        "S12"
+      ],
+      "rural_baseline": "S12",
+      "primary_city_candidate": "ベルクレア",
+      "geography_conditions": "candidate profile only; slope, water, urban placement and transit to be tested; no automatic geography inference",
+      "formal_adoption": false
+    },
+    {
+      "country_id": "N11",
+      "reference_model_ja": "アイルランド",
+      "livs_ja": "ブレイノル",
+      "name_status": "W69_prototype_name",
+      "urban_primary": "S04",
+      "secondary": [
+        "S08",
+        "S12"
+      ],
+      "rural_baseline": "S12",
+      "primary_city_candidate": "ヘイズフォード",
+      "geography_conditions": "candidate profile only; slope, water, urban placement and transit to be tested; no automatic geography inference",
+      "formal_adoption": false
+    },
+    {
+      "country_id": "N13",
+      "reference_model_ja": "セルビア",
+      "livs_ja": "ヴェルシア",
+      "name_status": "W69_prototype_name",
+      "urban_primary": "S06",
+      "secondary": [
+        "S08",
+        "S12"
+      ],
+      "rural_baseline": "S12",
+      "primary_city_candidate": "カレストラ",
+      "geography_conditions": "candidate profile only; slope, water, urban placement and transit to be tested; no automatic geography inference",
+      "formal_adoption": false
+    },
+    {
+      "country_id": "N14",
+      "reference_model_ja": "ウクライナ",
+      "livs_ja": "ドレヴァニ",
+      "name_status": "W69_prototype_name",
+      "urban_primary": "S08",
+      "secondary": [
+        "S03",
+        "S12"
+      ],
+      "rural_baseline": "S12",
+      "primary_city_candidate": "ノヴェラド",
+      "geography_conditions": "candidate profile only; slope, water, urban placement and transit to be tested; no automatic geography inference",
+      "formal_adoption": false
+    },
+    {
+      "country_id": "P032",
+      "reference_model_ja": "フランス",
+      "livs_ja": "ルミエル",
+      "name_status": "W73_provisional_display_alias_not_final",
+      "urban_primary": "S03",
+      "secondary": [
+        "S08",
+        "S06",
+        "S12"
+      ],
+      "rural_baseline": "S12",
+      "primary_city_candidate": "ヴァルドール",
+      "geography_conditions": "candidate profile only; slope, water, urban placement and transit to be tested; no automatic geography inference",
+      "formal_adoption": false
+    },
+    {
+      "country_id": "P111",
+      "reference_model_ja": "イギリス",
+      "livs_ja": "アルブレイン",
+      "name_status": "W73_provisional_display_alias_not_final",
+      "urban_primary": "S04",
+      "secondary": [
+        "S03",
+        "S08",
+        "S12"
+      ],
+      "rural_baseline": "S12",
+      "primary_city_candidate": "ウィンドミア",
+      "geography_conditions": "candidate profile only; slope, water, urban placement and transit to be tested; no automatic geography inference",
+      "formal_adoption": false
+    },
+    {
+      "country_id": "P104",
+      "reference_model_ja": "スペイン",
+      "livs_ja": "イベラス",
+      "name_status": "W73_provisional_display_alias_not_final",
+      "urban_primary": "S06",
+      "secondary": [
+        "S08",
+        "S09",
+        "S12"
+      ],
+      "rural_baseline": "S12",
+      "primary_city_candidate": "アルメラ",
+      "geography_conditions": "candidate profile only; slope, water, urban placement and transit to be tested; no automatic geography inference",
+      "formal_adoption": false
+    },
+    {
+      "country_id": "P109",
+      "reference_model_ja": "イタリア",
+      "livs_ja": "タレシア",
+      "name_status": "W73_provisional_display_alias_not_final",
+      "urban_primary": "S06",
+      "secondary": [
+        "S03",
+        "S08",
+        "S12"
+      ],
+      "rural_baseline": "S12",
+      "primary_city_candidate": "フィオレッタ",
+      "geography_conditions": "candidate profile only; slope, water, urban placement and transit to be tested; no automatic geography inference",
+      "formal_adoption": false
+    },
+    {
+      "country_id": "P102",
+      "reference_model_ja": "オランダ",
+      "livs_ja": "ネーデルヴァ",
+      "name_status": "W73_provisional_display_alias_not_final",
+      "urban_primary": "S07",
+      "secondary": [
+        "S03",
+        "S08",
+        "S12"
+      ],
+      "rural_baseline": "S12",
+      "primary_city_candidate": "デルタダム",
+      "geography_conditions": "candidate profile only; slope, water, urban placement and transit to be tested; no automatic geography inference",
+      "formal_adoption": false
+    },
+    {
+      "country_id": "P099",
+      "reference_model_ja": "スイス",
+      "livs_ja": "ヘルナス",
+      "name_status": "W73_provisional_display_alias_not_final",
+      "urban_primary": "S05",
+      "secondary": [
+        "S03",
+        "S08",
+        "S12"
+      ],
+      "rural_baseline": "S12",
+      "primary_city_candidate": "ベルンヴェール",
+      "geography_conditions": "candidate profile only; slope, water, urban placement and transit to be tested; no automatic geography inference",
+      "formal_adoption": false
+    }
+  ],
+  "formal_adoption": false,
+  "actual_model_ids": null,
+  "runtime_tested": false
+}
