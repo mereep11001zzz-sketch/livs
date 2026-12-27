@@ -1,0 +1,196 @@
+{
+  "scope": "3 equal-area idealized boxes, W129 fixed-volume EOS only, prescribed heat and advective exchange, no W129 momentum/actual geographic weather",
+  "sources": {
+    "w129-air/moist125.py": "8e62de0aa2b73a42ce6116b4021a6276d748296cea91ee69a76e65bf303cbd9b"
+  },
+  "results": {
+    "no_transport": {
+      "dt_h": 6.0,
+      "exchange_per_6h": 0,
+      "evaporation_on": true,
+      "precipitation_mm": [
+        3.4918383611215935,
+        9.760880514184723,
+        4.502702558818784
+      ],
+      "evap_mm": [
+        8.552593160007675,
+        13.58548532837506,
+        4.1015650336365255
+      ],
+      "snowfall_mm": [
+        0.0,
+        0.0,
+        3.1004545916039365
+      ],
+      "melt_mm": [
+        0.0,
+        0.0,
+        5.356237287111138
+      ],
+      "end_soil_mm": [
+        994.9392452011139,
+        11.175395185809666,
+        17.65692022068948
+      ],
+      "end_snow_mm": [
+        0.0,
+        0.0,
+        2.7442173044927984
+      ],
+      "end_atmosphere_mm": [
+        15.06075479888609,
+        10.824604814190337,
+        3.598862474817742
+      ],
+      "max_water_residual_mm": 6.821210263296962e-13,
+      "max_energy_residual_J_m2": 2.086162567138672e-07,
+      "max_RH": 1.0,
+      "external_heat_J_m2": -40837451.15834126
+    },
+    "transport": {
+      "dt_h": 6.0,
+      "exchange_per_6h": 0.35,
+      "evaporation_on": true,
+      "precipitation_mm": [
+        0.0,
+        4.337486771035194,
+        149.84473032226845
+      ],
+      "evap_mm": [
+        145.28644241618022,
+        18.62375580509591,
+        0.0
+      ],
+      "snowfall_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "melt_mm": [
+        0.0,
+        0.0,
+        5.0
+      ],
+      "end_soil_mm": [
+        999.558287906088,
+        0.7137309659392894,
+        25.0
+      ],
+      "end_snow_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "end_atmosphere_mm": [
+        10.743008846370403,
+        11.070372289206512,
+        8.914599992395702
+      ],
+      "max_water_residual_mm": 4.547473508864641e-13,
+      "max_energy_residual_J_m2": 1.7881393432617188e-07,
+      "max_RH": 1.0,
+      "external_heat_J_m2": -355953142.41940314
+    },
+    "transport_half_dt": {
+      "dt_h": 3.0,
+      "exchange_per_6h": 0.35,
+      "evaporation_on": true,
+      "precipitation_mm": [
+        0.0,
+        4.042749145531005,
+        119.6150046610787
+      ],
+      "evap_mm": [
+        115.05233586670884,
+        17.99409337942209,
+        0.07421611722167087
+      ],
+      "snowfall_mm": [
+        0.0,
+        0.0,
+        0.08492504972080041
+      ],
+      "melt_mm": [
+        0.0,
+        0.0,
+        5.0849250497208
+      ],
+      "end_soil_mm": [
+        999.4884526771492,
+        1.048655766108916,
+        25.0
+      ],
+      "end_snow_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "end_atmosphere_mm": [
+        10.548269296080099,
+        10.848444806999135,
+        9.06617745366293
+      ],
+      "max_water_residual_mm": 1.1368683772161603e-12,
+      "max_energy_residual_J_m2": 2.682209014892578e-06,
+      "max_RH": 1.0,
+      "external_heat_J_m2": -285814973.2402469
+    },
+    "no_evap": {
+      "dt_h": 6.0,
+      "exchange_per_6h": 0.35,
+      "evaporation_on": false,
+      "precipitation_mm": [
+        0.0,
+        0.0,
+        7.796660315033014
+      ],
+      "evap_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "snowfall_mm": [
+        0.0,
+        0.0,
+        1.7147773615806567
+      ],
+      "melt_mm": [
+        0.0,
+        0.0,
+        5.0
+      ],
+      "end_soil_mm": [
+        1001.0818829534525,
+        15.0,
+        25.0
+      ],
+      "end_snow_mm": [
+        0.0,
+        0.0,
+        1.7147773615806567
+      ],
+      "end_atmosphere_mm": [
+        4.40111322832231,
+        4.401113228322432,
+        4.401113228322252
+      ],
+      "max_water_residual_mm": 2.2737367544323206e-13,
+      "max_energy_residual_J_m2": 6.332993507385254e-08,
+      "max_RH": 1.0,
+      "external_heat_J_m2": -17476874.09958613
+    }
+  },
+  "checks": {
+    "water_and_energy_all_steps": true,
+    "nonnegative_stocks": true,
+    "negative_unaccounted_water_rejected": true
+  },
+  "not_verified": [
+    "dynamic winds and pressure",
+    "ocean heat and land surface temperature feedback",
+    "actual temperature and precip",
+    "regional or global climate",
+    "physical crop times"
+  ]
+}

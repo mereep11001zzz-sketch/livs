@@ -1,0 +1,1466 @@
+{
+  "grid_shape": [
+    101,
+    91,
+    151
+  ],
+  "step_m": 0.005,
+  "domain_z_cell_centres": [
+    0.52,
+    1.26
+  ],
+  "landmarks_m": {
+    "ASIS": [
+      0.1135,
+      -0.083,
+      1.021
+    ],
+    "PSIS": [
+      0.065,
+      0.083,
+      1.029
+    ],
+    "ILIAC_POST": [
+      0.083,
+      0.067,
+      1.061
+    ],
+    "ILIAC_LAT": [
+      0.121,
+      0.018,
+      1.069
+    ],
+    "ILIAC_ANT": [
+      0.113,
+      -0.06,
+      1.055
+    ],
+    "SACRUM": [
+      0.015,
+      0.069,
+      0.995
+    ],
+    "ISCHIAL_TUBEROSITY": [
+      0.052,
+      0.046,
+      0.879
+    ],
+    "PUBIS": [
+      0.016,
+      -0.047,
+      0.918
+    ],
+    "ADDUCTOR_ORIGIN": [
+      0.042,
+      -0.018,
+      0.889
+    ],
+    "AIIS": [
+      0.096,
+      -0.063,
+      0.987
+    ],
+    "HJC": [
+      0.08,
+      -0.0238,
+      0.9144
+    ],
+    "GT_LAT": [
+      0.131,
+      0.012,
+      0.877
+    ],
+    "GT_POST": [
+      0.12,
+      0.031,
+      0.891
+    ],
+    "GT_ANT": [
+      0.12,
+      -0.023,
+      0.881
+    ],
+    "GLUTEAL_TUBEROSITY": [
+      0.117,
+      0.033,
+      0.827
+    ],
+    "IT_BAND": [
+      0.15,
+      0.002,
+      0.807
+    ],
+    "FEMORAL_SHAFT_PROX": [
+      0.113,
+      0.003,
+      0.835
+    ],
+    "FEMORAL_CUT": [
+      0.1,
+      0,
+      0.52
+    ],
+    "DISTAL_QUAD_CUT": [
+      0.101,
+      -0.028,
+      0.52
+    ],
+    "DISTAL_HAM_CUT": [
+      0.101,
+      0.03,
+      0.52
+    ],
+    "DISTAL_ADDUCTOR_CUT": [
+      0.076,
+      0.009,
+      0.52
+    ],
+    "LESSER_TROCHANTER": [
+      0.1,
+      -0.011,
+      0.849
+    ],
+    "ILIOPSOAS_ORIGIN": [
+      0.055,
+      -0.026,
+      1.038
+    ],
+    "FASCIA_ORIGIN": [
+      0.132,
+      -0.039,
+      1.014
+    ]
+  },
+  "muscle_paths": {
+    "GMAX": {
+      "origin": [
+        "ILIAC_POST",
+        "SACRUM"
+      ],
+      "insertion": [
+        "GLUTEAL_TUBEROSITY",
+        "IT_BAND"
+      ],
+      "paths": [
+        [
+          [
+            0.083,
+            0.067,
+            1.061
+          ],
+          [
+            0.093,
+            0.087,
+            1.006
+          ],
+          [
+            0.094,
+            0.097,
+            0.927
+          ],
+          [
+            0.117,
+            0.033,
+            0.827
+          ]
+        ],
+        [
+          [
+            0.015,
+            0.069,
+            0.995
+          ],
+          [
+            0.056,
+            0.093,
+            0.964
+          ],
+          [
+            0.096,
+            0.105,
+            0.899
+          ],
+          [
+            0.15,
+            0.002,
+            0.807
+          ]
+        ]
+      ],
+      "radii": [
+        [
+          0.014,
+          0.029,
+          0.031,
+          0.014
+        ],
+        [
+          0.011,
+          0.027,
+          0.032,
+          0.01
+        ]
+      ]
+    },
+    "GMED": {
+      "origin": [
+        "ILIAC_LAT",
+        "ILIAC_POST"
+      ],
+      "insertion": [
+        "GT_LAT",
+        "GT_POST"
+      ],
+      "paths": [
+        [
+          [
+            0.121,
+            0.018,
+            1.069
+          ],
+          [
+            0.129,
+            0.027,
+            1.004
+          ],
+          [
+            0.132,
+            0.018,
+            0.943
+          ],
+          [
+            0.131,
+            0.012,
+            0.877
+          ]
+        ],
+        [
+          [
+            0.083,
+            0.067,
+            1.061
+          ],
+          [
+            0.107,
+            0.053,
+            1.013
+          ],
+          [
+            0.126,
+            0.036,
+            0.946
+          ],
+          [
+            0.12,
+            0.031,
+            0.891
+          ]
+        ]
+      ],
+      "radii": [
+        [
+          0.012,
+          0.023,
+          0.025,
+          0.012
+        ],
+        [
+          0.011,
+          0.018,
+          0.02,
+          0.01
+        ]
+      ]
+    },
+    "GMIN": {
+      "origin": [
+        "ILIAC_ANT"
+      ],
+      "insertion": [
+        "GT_ANT"
+      ],
+      "paths": [
+        [
+          [
+            0.113,
+            -0.06,
+            1.055
+          ],
+          [
+            0.108,
+            -0.037,
+            1.005
+          ],
+          [
+            0.114,
+            -0.034,
+            0.944
+          ],
+          [
+            0.12,
+            -0.023,
+            0.881
+          ]
+        ]
+      ],
+      "radii": [
+        [
+          0.01,
+          0.015,
+          0.016,
+          0.009
+        ]
+      ]
+    },
+    "TFL": {
+      "origin": [
+        "FASCIA_ORIGIN"
+      ],
+      "insertion": [
+        "IT_BAND"
+      ],
+      "paths": [
+        [
+          [
+            0.132,
+            -0.039,
+            1.014
+          ],
+          [
+            0.142,
+            -0.047,
+            0.964
+          ],
+          [
+            0.154,
+            -0.021,
+            0.903
+          ],
+          [
+            0.15,
+            0.002,
+            0.807
+          ]
+        ]
+      ],
+      "radii": [
+        [
+          0.008,
+          0.015,
+          0.011,
+          0.008
+        ]
+      ]
+    },
+    "QUAD": {
+      "origin": [
+        "AIIS",
+        "FEMORAL_SHAFT_PROX"
+      ],
+      "insertion": [
+        "DISTAL_QUAD_CUT"
+      ],
+      "paths": [
+        [
+          [
+            0.096,
+            -0.063,
+            0.987
+          ],
+          [
+            0.104,
+            -0.058,
+            0.903
+          ],
+          [
+            0.106,
+            -0.055,
+            0.766
+          ],
+          [
+            0.107,
+            -0.041,
+            0.646
+          ],
+          [
+            0.101,
+            -0.028,
+            0.52
+          ]
+        ],
+        [
+          [
+            0.113,
+            0.003,
+            0.835
+          ],
+          [
+            0.14,
+            -0.025,
+            0.778
+          ],
+          [
+            0.133,
+            -0.026,
+            0.66
+          ],
+          [
+            0.101,
+            -0.028,
+            0.52
+          ]
+        ]
+      ],
+      "radii": [
+        [
+          0.011,
+          0.027,
+          0.041,
+          0.035,
+          0.026
+        ],
+        [
+          0.014,
+          0.032,
+          0.031,
+          0.024
+        ]
+      ]
+    },
+    "HAM": {
+      "origin": [
+        "ISCHIAL_TUBEROSITY"
+      ],
+      "insertion": [
+        "DISTAL_HAM_CUT"
+      ],
+      "paths": [
+        [
+          [
+            0.052,
+            0.046,
+            0.879
+          ],
+          [
+            0.079,
+            0.043,
+            0.816
+          ],
+          [
+            0.105,
+            0.047,
+            0.729
+          ],
+          [
+            0.111,
+            0.043,
+            0.631
+          ],
+          [
+            0.101,
+            0.03,
+            0.52
+          ]
+        ]
+      ],
+      "radii": [
+        [
+          0.014,
+          0.026,
+          0.035,
+          0.03,
+          0.023
+        ]
+      ]
+    },
+    "ADD": {
+      "origin": [
+        "ADDUCTOR_ORIGIN",
+        "PUBIS"
+      ],
+      "insertion": [
+        "FEMORAL_CUT",
+        "DISTAL_ADDUCTOR_CUT"
+      ],
+      "paths": [
+        [
+          [
+            0.042,
+            -0.018,
+            0.889
+          ],
+          [
+            0.055,
+            -0.001,
+            0.808
+          ],
+          [
+            0.06,
+            0.005,
+            0.709
+          ],
+          [
+            0.073,
+            0.006,
+            0.62
+          ],
+          [
+            0.076,
+            0.009,
+            0.52
+          ]
+        ],
+        [
+          [
+            0.016,
+            -0.047,
+            0.918
+          ],
+          [
+            0.051,
+            -0.028,
+            0.833
+          ],
+          [
+            0.065,
+            -0.01,
+            0.752
+          ],
+          [
+            0.1,
+            0,
+            0.52
+          ]
+        ]
+      ],
+      "radii": [
+        [
+          0.012,
+          0.028,
+          0.031,
+          0.025,
+          0.017
+        ],
+        [
+          0.01,
+          0.02,
+          0.023,
+          0.011
+        ]
+      ]
+    },
+    "ILIOPSOAS": {
+      "origin": [
+        "ILIOPSOAS_ORIGIN"
+      ],
+      "insertion": [
+        "LESSER_TROCHANTER"
+      ],
+      "paths": [
+        [
+          [
+            0.055,
+            -0.026,
+            1.038
+          ],
+          [
+            0.053,
+            -0.044,
+            0.987
+          ],
+          [
+            0.055,
+            -0.046,
+            0.942
+          ],
+          [
+            0.077,
+            -0.035,
+            0.884
+          ],
+          [
+            0.1,
+            -0.011,
+            0.849
+          ]
+        ]
+      ],
+      "radii": [
+        [
+          0.013,
+          0.018,
+          0.02,
+          0.015,
+          0.009
+        ]
+      ]
+    }
+  },
+  "partition": {
+    "PELVIS_R": {
+      "cells": 5774,
+      "volume_L": 0.7217499999999981,
+      "expected_cell_volume_L": 0.7217500000000001,
+      "com_mm": [
+        66.80377554554869,
+        11.23138205749935,
+        965.6200207828209
+      ],
+      "non2_edges": 37,
+      "components_6": 1,
+      "largest_component_frac": 1.0
+    },
+    "FEMUR_R": {
+      "cells": 2936,
+      "volume_L": 0.3669999999999977,
+      "expected_cell_volume_L": 0.3670000000000001,
+      "com_mm": [
+        107.370572207085,
+        -0.3712534059946251,
+        775.9792234332457
+      ],
+      "non2_edges": 0,
+      "components_6": 1,
+      "largest_component_frac": 1.0
+    },
+    "FASCIA_R": {
+      "cells": 855,
+      "volume_L": 0.10687500000000003,
+      "expected_cell_volume_L": 0.10687500000000003,
+      "com_mm": [
+        143.53216374269047,
+        -13.058479532163846,
+        800.9941520467835
+      ],
+      "non2_edges": 1,
+      "components_6": 1,
+      "largest_component_frac": 1.0
+    },
+    "GMAX_R": {
+      "cells": 6095,
+      "volume_L": 0.7618749999999932,
+      "expected_cell_volume_L": 0.7618750000000001,
+      "com_mm": [
+        93.14356029532448,
+        85.63986874487304,
+        929.3798195242048
+      ],
+      "non2_edges": 18,
+      "components_6": 8,
+      "largest_component_frac": 0.9973748974569319
+    },
+    "GMED_R": {
+      "cells": 2533,
+      "volume_L": 0.3166250000000007,
+      "expected_cell_volume_L": 0.31662500000000005,
+      "com_mm": [
+        125.5684958547178,
+        29.13343861034351,
+        973.7761547572046
+      ],
+      "non2_edges": 5,
+      "components_6": 1,
+      "largest_component_frac": 1.0
+    },
+    "GMIN_R": {
+      "cells": 606,
+      "volume_L": 0.07574999999999629,
+      "expected_cell_volume_L": 0.07575000000000001,
+      "com_mm": [
+        114.1996699669978,
+        -35.18151815181538,
+        961.6914191419255
+      ],
+      "non2_edges": 8,
+      "components_6": 1,
+      "largest_component_frac": 1.0
+    },
+    "TFL_R": {
+      "cells": 287,
+      "volume_L": 0.035874999999995376,
+      "expected_cell_volume_L": 0.035875000000000004,
+      "com_mm": [
+        147.16027874564838,
+        -35.90592334494777,
+        937.5087108014213
+      ],
+      "non2_edges": 48,
+      "components_6": 15,
+      "largest_component_frac": 0.8850174216027874
+    },
+    "QUAD_R": {
+      "cells": 14632,
+      "volume_L": 1.8289999999999922,
+      "expected_cell_volume_L": 1.8290000000000004,
+      "com_mm": [
+        112.58816293056339,
+        -43.93110989611692,
+        729.5947238928406
+      ],
+      "non2_edges": 6,
+      "components_6": 2,
+      "largest_component_frac": 0.9998633132859486
+    },
+    "HAM_R": {
+      "cells": 7259,
+      "volume_L": 0.9073750000000039,
+      "expected_cell_volume_L": 0.9073750000000002,
+      "com_mm": [
+        100.66331450612998,
+        43.33999173439824,
+        692.3653395784527
+      ],
+      "non2_edges": 2,
+      "components_6": 1,
+      "largest_component_frac": 1.0
+    },
+    "ADD_R": {
+      "cells": 6579,
+      "volume_L": 0.8223750000000009,
+      "expected_cell_volume_L": 0.8223750000000002,
+      "com_mm": [
+        61.04727162182747,
+        -1.2714698282413892,
+        719.1123271013823
+      ],
+      "non2_edges": 1,
+      "components_6": 1,
+      "largest_component_frac": 1.0
+    },
+    "ILIOPSOAS_R": {
+      "cells": 665,
+      "volume_L": 0.08312499999999953,
+      "expected_cell_volume_L": 0.08312500000000002,
+      "com_mm": [
+        65.68421052631582,
+        -42.65413533834578,
+        934.7218045112793
+      ],
+      "non2_edges": 18,
+      "components_6": 5,
+      "largest_component_frac": 0.5909774436090226
+    },
+    "PELVIS_L": {
+      "cells": 5774,
+      "volume_L": 0.7217499999999993,
+      "expected_cell_volume_L": 0.7217500000000001,
+      "com_mm": [
+        -66.8037755455484,
+        11.231382057499387,
+        965.6200207828208
+      ],
+      "non2_edges": 37,
+      "components_6": 1,
+      "largest_component_frac": 1.0
+    },
+    "FEMUR_L": {
+      "cells": 2936,
+      "volume_L": 0.367000000000004,
+      "expected_cell_volume_L": 0.3670000000000001,
+      "com_mm": [
+        -107.37057220708333,
+        -0.3712534059945949,
+        775.9792234332422
+      ],
+      "non2_edges": 0,
+      "components_6": 1,
+      "largest_component_frac": 1.0
+    },
+    "FASCIA_L": {
+      "cells": 854,
+      "volume_L": 0.10674999999999964,
+      "expected_cell_volume_L": 0.10675000000000003,
+      "com_mm": [
+        -143.56557377049097,
+        -13.07962529274004,
+        801.3231850117082
+      ],
+      "non2_edges": 1,
+      "components_6": 1,
+      "largest_component_frac": 1.0
+    },
+    "GMAX_L": {
+      "cells": 6095,
+      "volume_L": 0.7618750000000147,
+      "expected_cell_volume_L": 0.7618750000000001,
+      "com_mm": [
+        -93.14356029532382,
+        85.6398687448721,
+        929.3798195241981
+      ],
+      "non2_edges": 18,
+      "components_6": 8,
+      "largest_component_frac": 0.9973748974569319
+    },
+    "GMED_L": {
+      "cells": 2533,
+      "volume_L": 0.3166250000000015,
+      "expected_cell_volume_L": 0.31662500000000005,
+      "com_mm": [
+        -125.56849585471727,
+        29.133438610343685,
+        973.7761547572036
+      ],
+      "non2_edges": 5,
+      "components_6": 1,
+      "largest_component_frac": 1.0
+    },
+    "GMIN_L": {
+      "cells": 606,
+      "volume_L": 0.07574999999999894,
+      "expected_cell_volume_L": 0.07575000000000001,
+      "com_mm": [
+        -114.19966996699759,
+        -35.181518151815276,
+        961.6914191419198
+      ],
+      "non2_edges": 8,
+      "components_6": 1,
+      "largest_component_frac": 1.0
+    },
+    "TFL_L": {
+      "cells": 287,
+      "volume_L": 0.03587499999999971,
+      "expected_cell_volume_L": 0.035875000000000004,
+      "com_mm": [
+        -147.16027874564475,
+        -35.90592334494695,
+        937.5087108013932
+      ],
+      "non2_edges": 48,
+      "components_6": 15,
+      "largest_component_frac": 0.8850174216027874
+    },
+    "QUAD_L": {
+      "cells": 14633,
+      "volume_L": 1.8291249999999972,
+      "expected_cell_volume_L": 1.8291250000000003,
+      "com_mm": [
+        -112.59208638009858,
+        -43.93118294266267,
+        729.6067108590174
+      ],
+      "non2_edges": 6,
+      "components_6": 2,
+      "largest_component_frac": 0.9998633226269391
+    },
+    "HAM_L": {
+      "cells": 7259,
+      "volume_L": 0.9073750000000024,
+      "expected_cell_volume_L": 0.9073750000000002,
+      "com_mm": [
+        -100.67433530789434,
+        43.33930293428782,
+        692.3550075768006
+      ],
+      "non2_edges": 2,
+      "components_6": 1,
+      "largest_component_frac": 1.0
+    },
+    "ADD_L": {
+      "cells": 6579,
+      "volume_L": 0.8223750000000002,
+      "expected_cell_volume_L": 0.8223750000000002,
+      "com_mm": [
+        -61.04727162182695,
+        -1.2714698282413712,
+        719.1123271013829
+      ],
+      "non2_edges": 1,
+      "components_6": 1,
+      "largest_component_frac": 1.0
+    },
+    "ILIOPSOAS_L": {
+      "cells": 665,
+      "volume_L": 0.08312499999999959,
+      "expected_cell_volume_L": 0.08312500000000002,
+      "com_mm": [
+        -65.68421052631622,
+        -42.65413533834583,
+        934.7218045112777
+      ],
+      "non2_edges": 18,
+      "components_6": 5,
+      "largest_component_frac": 0.5909774436090226
+    },
+    "OTHER": {
+      "cells": 41127,
+      "volume_L": 5.140874999999996,
+      "expected_cell_volume_L": 5.140875,
+      "com_mm": [
+        -2.1656214750356153e-14,
+        -8.231940088020062,
+        1076.2195151603428
+      ],
+      "non2_edges": 40,
+      "components_6": 13,
+      "largest_component_frac": 0.998832883507185
+    },
+    "FAT_SKIN": {
+      "cells": 96436,
+      "volume_L": 12.054500000000031,
+      "expected_cell_volume_L": 12.054500000000003,
+      "com_mm": [
+        -0.006636525778946649,
+        11.154651789788135,
+        898.6456821103956
+      ],
+      "non2_edges": 264,
+      "components_6": 15,
+      "largest_component_frac": 0.9997926085694139
+    },
+    "outer": {
+      "cells": 234005,
+      "volume_L": 29.250625000000024,
+      "expected_cell_volume_L": 29.250625000000007,
+      "com_mm": [
+        -0.003311895044958409,
+        5.302151663425968,
+        889.1899104719947
+      ],
+      "non2_edges": 0,
+      "components_6": 1,
+      "largest_component_frac": 1.0
+    }
+  },
+  "raw_field_audit": {
+    "PELVIS_R": {
+      "raw_cells": 5774,
+      "assigned_cells": 5774,
+      "conflicted_or_lost_cells": 0
+    },
+    "FEMUR_R": {
+      "raw_cells": 2936,
+      "assigned_cells": 2936,
+      "conflicted_or_lost_cells": 0
+    },
+    "FASCIA_R": {
+      "raw_cells": 855,
+      "assigned_cells": 855,
+      "conflicted_or_lost_cells": 0
+    },
+    "GMAX_R": {
+      "raw_cells": 6558,
+      "assigned_cells": 6095,
+      "conflicted_or_lost_cells": 463
+    },
+    "GMED_R": {
+      "raw_cells": 2996,
+      "assigned_cells": 2533,
+      "conflicted_or_lost_cells": 463
+    },
+    "GMIN_R": {
+      "raw_cells": 873,
+      "assigned_cells": 606,
+      "conflicted_or_lost_cells": 267
+    },
+    "TFL_R": {
+      "raw_cells": 712,
+      "assigned_cells": 287,
+      "conflicted_or_lost_cells": 425
+    },
+    "QUAD_R": {
+      "raw_cells": 15610,
+      "assigned_cells": 14632,
+      "conflicted_or_lost_cells": 978
+    },
+    "HAM_R": {
+      "raw_cells": 7553,
+      "assigned_cells": 7259,
+      "conflicted_or_lost_cells": 294
+    },
+    "ADD_R": {
+      "raw_cells": 7275,
+      "assigned_cells": 6579,
+      "conflicted_or_lost_cells": 696
+    },
+    "ILIOPSOAS_R": {
+      "raw_cells": 1441,
+      "assigned_cells": 665,
+      "conflicted_or_lost_cells": 776
+    },
+    "PELVIS_L": {
+      "raw_cells": 5774,
+      "assigned_cells": 5774,
+      "conflicted_or_lost_cells": 0
+    },
+    "FEMUR_L": {
+      "raw_cells": 2936,
+      "assigned_cells": 2936,
+      "conflicted_or_lost_cells": 0
+    },
+    "FASCIA_L": {
+      "raw_cells": 854,
+      "assigned_cells": 854,
+      "conflicted_or_lost_cells": 0
+    },
+    "GMAX_L": {
+      "raw_cells": 6558,
+      "assigned_cells": 6095,
+      "conflicted_or_lost_cells": 463
+    },
+    "GMED_L": {
+      "raw_cells": 2996,
+      "assigned_cells": 2533,
+      "conflicted_or_lost_cells": 463
+    },
+    "GMIN_L": {
+      "raw_cells": 873,
+      "assigned_cells": 606,
+      "conflicted_or_lost_cells": 267
+    },
+    "TFL_L": {
+      "raw_cells": 712,
+      "assigned_cells": 287,
+      "conflicted_or_lost_cells": 425
+    },
+    "QUAD_L": {
+      "raw_cells": 15610,
+      "assigned_cells": 14633,
+      "conflicted_or_lost_cells": 977
+    },
+    "HAM_L": {
+      "raw_cells": 7552,
+      "assigned_cells": 7259,
+      "conflicted_or_lost_cells": 293
+    },
+    "ADD_L": {
+      "raw_cells": 7275,
+      "assigned_cells": 6579,
+      "conflicted_or_lost_cells": 696
+    },
+    "ILIOPSOAS_L": {
+      "raw_cells": 1441,
+      "assigned_cells": 665,
+      "conflicted_or_lost_cells": 776
+    },
+    "OTHER": {
+      "raw_cells": 42895,
+      "assigned_cells": 41127,
+      "conflicted_or_lost_cells": 1768
+    }
+  },
+  "raw_multiple_occupancy_cells": 9624,
+  "raw_field_union_cells": 137569,
+  "partition_outside_cells": 0,
+  "partition_missing_cells": 0,
+  "surface_volume_error_ml": 0.0,
+  "mass_kg": 29.77226125000002,
+  "com_mm": [
+    -0.003056746319610921,
+    5.177856829736321,
+    887.8530909371124
+  ],
+  "bone_bone_contact_area_mm2": {
+    "L": 0.0,
+    "R": 0.0
+  },
+  "attachment_checks": {
+    "GMAX_R": {
+      "total_contact_area_proxy_mm2": {
+        "PELVIS_R": 6300.0,
+        "FEMUR_R": 1925.0,
+        "FASCIA_R": 550.0
+      },
+      "patch_local": {
+        "ILIAC_POST": {
+          "requested": "PELVIS_R",
+          "contact_faces_within_40mm": 111,
+          "contact_area_proxy_mm2": 2775.0,
+          "nearest_contact_centroid_mm": 10.500000000000101
+        },
+        "SACRUM": {
+          "requested": "PELVIS_R",
+          "contact_faces_within_40mm": 68,
+          "contact_area_proxy_mm2": 1700.0000000000002,
+          "nearest_contact_centroid_mm": 14.396180048887988
+        },
+        "GLUTEAL_TUBEROSITY": {
+          "requested": "FEMUR_R",
+          "contact_faces_within_40mm": 77,
+          "contact_area_proxy_mm2": 1925.0,
+          "nearest_contact_centroid_mm": 8.558621384311751
+        },
+        "IT_BAND": {
+          "requested": "FASCIA_R",
+          "contact_faces_within_40mm": 22,
+          "contact_area_proxy_mm2": 550.0,
+          "nearest_contact_centroid_mm": 5.852349955359757
+        }
+      }
+    },
+    "GMED_R": {
+      "total_contact_area_proxy_mm2": {
+        "PELVIS_R": 3925.0000000000005,
+        "FEMUR_R": 1975.0000000000002,
+        "FASCIA_R": 0.0
+      },
+      "patch_local": {
+        "ILIAC_LAT": {
+          "requested": "PELVIS_R",
+          "contact_faces_within_40mm": 64,
+          "contact_area_proxy_mm2": 1600.0,
+          "nearest_contact_centroid_mm": 10.356157588603995
+        },
+        "ILIAC_POST": {
+          "requested": "PELVIS_R",
+          "contact_faces_within_40mm": 32,
+          "contact_area_proxy_mm2": 800.0,
+          "nearest_contact_centroid_mm": 14.671400751120983
+        },
+        "GT_LAT": {
+          "requested": "FEMUR_R",
+          "contact_faces_within_40mm": 79,
+          "contact_area_proxy_mm2": 1975.0000000000002,
+          "nearest_contact_centroid_mm": 17.47140520965625
+        },
+        "GT_POST": {
+          "requested": "FEMUR_R",
+          "contact_faces_within_40mm": 79,
+          "contact_area_proxy_mm2": 1975.0000000000002,
+          "nearest_contact_centroid_mm": 11.543396380615262
+        }
+      }
+    },
+    "GMIN_R": {
+      "total_contact_area_proxy_mm2": {
+        "PELVIS_R": 4500.000000000001,
+        "FEMUR_R": 825.0,
+        "FASCIA_R": 300.0
+      },
+      "patch_local": {
+        "ILIAC_ANT": {
+          "requested": "PELVIS_R",
+          "contact_faces_within_40mm": 55,
+          "contact_area_proxy_mm2": 1375.0000000000002,
+          "nearest_contact_centroid_mm": 11.412712210513208
+        },
+        "GT_ANT": {
+          "requested": "FEMUR_R",
+          "contact_faces_within_40mm": 31,
+          "contact_area_proxy_mm2": 775.0000000000001,
+          "nearest_contact_centroid_mm": 10.78192932642395
+        }
+      }
+    },
+    "TFL_R": {
+      "total_contact_area_proxy_mm2": {
+        "PELVIS_R": 0.0,
+        "FEMUR_R": 0.0,
+        "FASCIA_R": 7250.0
+      },
+      "patch_local": {
+        "FASCIA_ORIGIN": {
+          "requested": "FASCIA_R",
+          "contact_faces_within_40mm": 33,
+          "contact_area_proxy_mm2": 825.0,
+          "nearest_contact_centroid_mm": 12.73773920285709
+        },
+        "IT_BAND": {
+          "requested": "FASCIA_R",
+          "contact_faces_within_40mm": 17,
+          "contact_area_proxy_mm2": 425.00000000000006,
+          "nearest_contact_centroid_mm": 16.560495161679164
+        }
+      }
+    },
+    "QUAD_R": {
+      "total_contact_area_proxy_mm2": {
+        "PELVIS_R": 1675.0,
+        "FEMUR_R": 13750.0,
+        "FASCIA_R": 7975.000000000001
+      },
+      "patch_local": {
+        "AIIS": {
+          "requested": "PELVIS_R",
+          "contact_faces_within_40mm": 42,
+          "contact_area_proxy_mm2": 1050.0000000000002,
+          "nearest_contact_centroid_mm": 12.459935794377081
+        },
+        "FEMORAL_SHAFT_PROX": {
+          "requested": "FEMUR_R",
+          "contact_faces_within_40mm": 86,
+          "contact_area_proxy_mm2": 2150.0,
+          "nearest_contact_centroid_mm": 14.115594213493083
+        },
+        "DISTAL_QUAD_CUT": {
+          "requested": "cut continuation; distal insertion outside scope"
+        }
+      }
+    },
+    "HAM_R": {
+      "total_contact_area_proxy_mm2": {
+        "PELVIS_R": 1400.0,
+        "FEMUR_R": 6225.000000000001,
+        "FASCIA_R": 0.0
+      },
+      "patch_local": {
+        "ISCHIAL_TUBEROSITY": {
+          "requested": "PELVIS_R",
+          "contact_faces_within_40mm": 56,
+          "contact_area_proxy_mm2": 1400.0,
+          "nearest_contact_centroid_mm": 20.056171120131584
+        },
+        "DISTAL_HAM_CUT": {
+          "requested": "cut continuation; distal insertion outside scope"
+        }
+      }
+    },
+    "ADD_R": {
+      "total_contact_area_proxy_mm2": {
+        "PELVIS_R": 1825.0,
+        "FEMUR_R": 5650.000000000001,
+        "FASCIA_R": 0.0
+      },
+      "patch_local": {
+        "ADDUCTOR_ORIGIN": {
+          "requested": "PELVIS_R",
+          "contact_faces_within_40mm": 73,
+          "contact_area_proxy_mm2": 1825.0,
+          "nearest_contact_centroid_mm": 14.150971698084863
+        },
+        "PUBIS": {
+          "requested": "PELVIS_R",
+          "contact_faces_within_40mm": 19,
+          "contact_area_proxy_mm2": 475.0,
+          "nearest_contact_centroid_mm": 21.10094784600918
+        },
+        "FEMORAL_CUT": {
+          "requested": "FEMUR_R",
+          "contact_faces_within_40mm": 40,
+          "contact_area_proxy_mm2": 1000.0,
+          "nearest_contact_centroid_mm": 12.499999999999973
+        },
+        "DISTAL_ADDUCTOR_CUT": {
+          "requested": "cut continuation; distal insertion outside scope"
+        }
+      }
+    },
+    "ILIOPSOAS_R": {
+      "total_contact_area_proxy_mm2": {
+        "PELVIS_R": 8100.0,
+        "FEMUR_R": 2775.0,
+        "FASCIA_R": 0.0
+      },
+      "patch_local": {
+        "ILIOPSOAS_ORIGIN": {
+          "requested": "PELVIS_R",
+          "contact_faces_within_40mm": 0,
+          "contact_area_proxy_mm2": 0.0,
+          "nearest_contact_centroid_mm": 59.171361316096046
+        },
+        "LESSER_TROCHANTER": {
+          "requested": "FEMUR_R",
+          "contact_faces_within_40mm": 15,
+          "contact_area_proxy_mm2": 375.0,
+          "nearest_contact_centroid_mm": 8.558621384312017
+        }
+      }
+    },
+    "GMAX_L": {
+      "total_contact_area_proxy_mm2": {
+        "PELVIS_L": 6300.0,
+        "FEMUR_L": 1925.0,
+        "FASCIA_L": 550.0
+      },
+      "patch_local": {
+        "ILIAC_POST": {
+          "requested": "PELVIS_L",
+          "contact_faces_within_40mm": 111,
+          "contact_area_proxy_mm2": 2775.0,
+          "nearest_contact_centroid_mm": 10.50000000000011
+        },
+        "SACRUM": {
+          "requested": "PELVIS_L",
+          "contact_faces_within_40mm": 68,
+          "contact_area_proxy_mm2": 1700.0000000000002,
+          "nearest_contact_centroid_mm": 14.396180048887977
+        },
+        "GLUTEAL_TUBEROSITY": {
+          "requested": "FEMUR_L",
+          "contact_faces_within_40mm": 77,
+          "contact_area_proxy_mm2": 1925.0,
+          "nearest_contact_centroid_mm": 8.558621384311751
+        },
+        "IT_BAND": {
+          "requested": "FASCIA_L",
+          "contact_faces_within_40mm": 22,
+          "contact_area_proxy_mm2": 550.0,
+          "nearest_contact_centroid_mm": 5.852349955359757
+        }
+      }
+    },
+    "GMED_L": {
+      "total_contact_area_proxy_mm2": {
+        "PELVIS_L": 3925.0000000000005,
+        "FEMUR_L": 1975.0000000000002,
+        "FASCIA_L": 0.0
+      },
+      "patch_local": {
+        "ILIAC_LAT": {
+          "requested": "PELVIS_L",
+          "contact_faces_within_40mm": 64,
+          "contact_area_proxy_mm2": 1600.0,
+          "nearest_contact_centroid_mm": 10.356157588603995
+        },
+        "ILIAC_POST": {
+          "requested": "PELVIS_L",
+          "contact_faces_within_40mm": 32,
+          "contact_area_proxy_mm2": 800.0,
+          "nearest_contact_centroid_mm": 14.671400751120963
+        },
+        "GT_LAT": {
+          "requested": "FEMUR_L",
+          "contact_faces_within_40mm": 79,
+          "contact_area_proxy_mm2": 1975.0000000000002,
+          "nearest_contact_centroid_mm": 17.47140520965625
+        },
+        "GT_POST": {
+          "requested": "FEMUR_L",
+          "contact_faces_within_40mm": 79,
+          "contact_area_proxy_mm2": 1975.0000000000002,
+          "nearest_contact_centroid_mm": 11.543396380615262
+        }
+      }
+    },
+    "GMIN_L": {
+      "total_contact_area_proxy_mm2": {
+        "PELVIS_L": 4500.000000000001,
+        "FEMUR_L": 825.0,
+        "FASCIA_L": 300.0
+      },
+      "patch_local": {
+        "ILIAC_ANT": {
+          "requested": "PELVIS_L",
+          "contact_faces_within_40mm": 55,
+          "contact_area_proxy_mm2": 1375.0000000000002,
+          "nearest_contact_centroid_mm": 11.412712210513208
+        },
+        "GT_ANT": {
+          "requested": "FEMUR_L",
+          "contact_faces_within_40mm": 31,
+          "contact_area_proxy_mm2": 775.0000000000001,
+          "nearest_contact_centroid_mm": 10.78192932642395
+        }
+      }
+    },
+    "TFL_L": {
+      "total_contact_area_proxy_mm2": {
+        "PELVIS_L": 0.0,
+        "FEMUR_L": 0.0,
+        "FASCIA_L": 7250.0
+      },
+      "patch_local": {
+        "FASCIA_ORIGIN": {
+          "requested": "FASCIA_L",
+          "contact_faces_within_40mm": 33,
+          "contact_area_proxy_mm2": 825.0,
+          "nearest_contact_centroid_mm": 12.73773920285709
+        },
+        "IT_BAND": {
+          "requested": "FASCIA_L",
+          "contact_faces_within_40mm": 17,
+          "contact_area_proxy_mm2": 425.00000000000006,
+          "nearest_contact_centroid_mm": 16.560495161679153
+        }
+      }
+    },
+    "QUAD_L": {
+      "total_contact_area_proxy_mm2": {
+        "PELVIS_L": 1675.0,
+        "FEMUR_L": 13750.0,
+        "FASCIA_L": 7975.000000000001
+      },
+      "patch_local": {
+        "AIIS": {
+          "requested": "PELVIS_L",
+          "contact_faces_within_40mm": 42,
+          "contact_area_proxy_mm2": 1050.0000000000002,
+          "nearest_contact_centroid_mm": 12.459935794377081
+        },
+        "FEMORAL_SHAFT_PROX": {
+          "requested": "FEMUR_L",
+          "contact_faces_within_40mm": 86,
+          "contact_area_proxy_mm2": 2150.0,
+          "nearest_contact_centroid_mm": 14.115594213493065
+        },
+        "DISTAL_QUAD_CUT": {
+          "requested": "cut continuation; distal insertion outside scope"
+        }
+      }
+    },
+    "HAM_L": {
+      "total_contact_area_proxy_mm2": {
+        "PELVIS_L": 1400.0,
+        "FEMUR_L": 6225.000000000001,
+        "FASCIA_L": 0.0
+      },
+      "patch_local": {
+        "ISCHIAL_TUBEROSITY": {
+          "requested": "PELVIS_L",
+          "contact_faces_within_40mm": 56,
+          "contact_area_proxy_mm2": 1400.0,
+          "nearest_contact_centroid_mm": 20.056171120131584
+        },
+        "DISTAL_HAM_CUT": {
+          "requested": "cut continuation; distal insertion outside scope"
+        }
+      }
+    },
+    "ADD_L": {
+      "total_contact_area_proxy_mm2": {
+        "PELVIS_L": 1825.0,
+        "FEMUR_L": 5650.000000000001,
+        "FASCIA_L": 0.0
+      },
+      "patch_local": {
+        "ADDUCTOR_ORIGIN": {
+          "requested": "PELVIS_L",
+          "contact_faces_within_40mm": 73,
+          "contact_area_proxy_mm2": 1825.0,
+          "nearest_contact_centroid_mm": 14.150971698084863
+        },
+        "PUBIS": {
+          "requested": "PELVIS_L",
+          "contact_faces_within_40mm": 19,
+          "contact_area_proxy_mm2": 475.0,
+          "nearest_contact_centroid_mm": 21.100947846009163
+        },
+        "FEMORAL_CUT": {
+          "requested": "FEMUR_L",
+          "contact_faces_within_40mm": 40,
+          "contact_area_proxy_mm2": 1000.0,
+          "nearest_contact_centroid_mm": 12.499999999999991
+        },
+        "DISTAL_ADDUCTOR_CUT": {
+          "requested": "cut continuation; distal insertion outside scope"
+        }
+      }
+    },
+    "ILIOPSOAS_L": {
+      "total_contact_area_proxy_mm2": {
+        "PELVIS_L": 8100.0,
+        "FEMUR_L": 2775.0,
+        "FASCIA_L": 0.0
+      },
+      "patch_local": {
+        "ILIOPSOAS_ORIGIN": {
+          "requested": "PELVIS_L",
+          "contact_faces_within_40mm": 0,
+          "contact_area_proxy_mm2": 0.0,
+          "nearest_contact_centroid_mm": 59.171361316096046
+        },
+        "LESSER_TROCHANTER": {
+          "requested": "FEMUR_L",
+          "contact_faces_within_40mm": 15,
+          "contact_area_proxy_mm2": 375.0,
+          "nearest_contact_centroid_mm": 8.558621384312017
+        }
+      }
+    }
+  },
+  "fill_holes_cells": 0,
+  "mesh_vertices": 101294,
+  "owned_interfaces": 104253,
+  "topology_repair_added_fat_cells": 0
+}
