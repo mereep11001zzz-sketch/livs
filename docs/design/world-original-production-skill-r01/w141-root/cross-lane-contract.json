@@ -1,0 +1,20 @@
+{
+  "schema":"livs.world141.cross-lane.v1",
+  "status":"cross-lane acceptance plan, not a skill or product approval",
+  "parent_git_commit":"facb4e305df34d6ec2b29300d6d2ae3ab6419c57",
+  "fixture":"FX01 original asymmetric test door, not production district placement",
+  "world_axes":{"east":"+X","up":"+Y","north":"-Z","unit":"m"},
+  "hinge_relative_latch_native_m":{"closed":[0.95,0,0],"open90":[0,0,-0.95]},
+  "angle_deg":{"closed":0,"open":90},
+  "ids":{"required_distinct_count":2,"aliases":["A","B"],"type":"same design, distinct instances"},
+  "gates":[
+    {"id":"X01","scope":"static geometry","requirement":"Both endpoint physical marker displacements match the separately declared native axes and 0.95 m radius; declare static versus actual animation."},
+    {"id":"X02","scope":"visual","requirement":"Known camera and independent geometry comparison; distinguish pose, appearance-only changes and hidden geometry; intentional mirror versus wrong-handed fixture are distinct outcomes."},
+    {"id":"X03","scope":"interchange","requirement":"Real authored original asset and actual export plus an independently decoded world transform. Valid deliberate negative scale outside W140 positive-scale scope is not format corruption."},
+    {"id":"X04","scope":"state","requirement":"Only A opens; same-type B stays closed. Unauthorized and obstructed changes rejected; duplicate request cannot reapply; restart preserves A/B state, IDs and ownership."},
+    {"id":"X05","scope":"cross-lane identity","requirement":"Explicit same asset revision, instance IDs, endpoint and coordinate mapping in integrated evidence, not merely equal alias strings. Only actual connection proves identity."},
+    {"id":"X06","scope":"runtime","requirement":"Native engine uses the same instance and state, with actual interaction, obstruction, render, save/reload; not inferred from isolated fixtures."},
+    {"id":"X07","scope":"product","requirement":"Independent quality assessment of visual and gameplay outcome, actual performance and relevant platform tests. Separate from technical skill scope."}
+  ],
+  "qualification_rule":"No umbrella pass. Independent implementations and independent expected data required. Unverified or incompatible scopes remain explicitly unverified. No tolerance changes after holdout."
+}

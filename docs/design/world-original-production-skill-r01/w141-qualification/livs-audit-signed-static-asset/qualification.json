@@ -1,0 +1,27 @@
+{
+  "id": "M25-SIGNED-STATIC-PROFILE-R3",
+  "scope": "closed-profile static original asset comparison only",
+  "qualification": "LIMITED_SKILL_QUALIFIED",
+  "broad_M25": "NOT_QUALIFIED",
+  "dependencies": {
+    "w141-asset-r3-strict/strict.py": "9d9dc18dddfcc90d0509749c0574f2f5b958ad9cbd22a49f67802bde7d26bf2b",
+    "w141-asset-r3-strict/contract.json": "d8d98617d69926759daff8a1c78d4df044fa5dce801da7d9cc56030dea5a8901",
+    "w141-asset/r1.py": "01b3553f6a2ab20f8125b3598f03608865c57096448b610d8adaee63bc2b09f1",
+    "w141-asset/verify.py": "27874a170e85b047daa3a49afb69a23cfa254c2e340c9c2d3655ebc030a72618",
+    "w141-asset/gates.json": "12e944481ddac48d339737da95e57042184f913fedf10ad8c42da287e353e960",
+    "w141-asset/contract.json": "0988ee0b59934826c5b8c3b681954db0355408022b61b4849fd387e4de992e5f"
+  },
+  "strict_contract_frozen": true,
+  "tests": {
+    "9 distinct valid": "PASS",
+    "1 null mutation": "PASS; not negative",
+    "40 actual negatives": "PASS",
+    "independent R3 9": "PASS",
+    "historical R2 8 independent false accepts": "REJECTED_R2",
+    "actual aligned asset reused": "PASS",
+    "renderer/UV/animation/runtime": "OUTSIDE_SCOPE"
+  },
+  "reuse": "Original aligned 40 mm asset separately created for ledger integration checked by R3; independent separate Blender asset also verified.",
+  "rights": "LIVS original authored source fixtures; primary format specification reference only; no external asset import.",
+  "demotion": "Missing source-truth trust pin, changed dependency, failed or missing mandatory regression => no recognition."
+}

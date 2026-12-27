@@ -1,0 +1,17 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/b46886e90ef6/w141-hydro/coupled.py", line 138, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "/workspace/scratch/b46886e90ef6/w141-hydro/coupled.py", line 129, in main
+    tests=operator_tests();rep=replay_test();print('operators/replay',tests,rep,flush=True)
+                               ^^^^^^^^^^^^^
+  File "/workspace/scratch/b46886e90ef6/w141-hydro/coupled.py", line 107, in replay_test
+    for _ in range(24):step(s,3600,year,5,-3);step(q,3600,year,5,-3)
+                       ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/b46886e90ef6/w141-hydro/coupled.py", line 91, in step
+    ps,p1,p2=pressure(st);a,r1,hp1=adjust(a,p1);b,r2,hp2=adjust(b,p2)
+                                   ^^^^^^^^^^^^
+  File "/workspace/scratch/b46886e90ef6/w141-hydro/coupled.py", line 57, in adjust
+    tf=(lo+hi)*.5;vp=np.minimum(m,dry*sat(tf,pp));rain[ii]=m-vp;hp[ii]=rain[ii]*CL*tf;V[ii]=vp;H[ii]=h-hp
+                                                                                                     ~^~~
+ValueError: operands could not be broadcast together with shapes (2,) (24,) 

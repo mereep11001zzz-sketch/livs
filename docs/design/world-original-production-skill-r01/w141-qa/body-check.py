@@ -1,0 +1,21 @@
+from scipy.ndimage import label as cc
+D=ROOT/'w141-body';reg=read(D/'registration.json');old=ROOT/'recovered/w139/docs/design/world-local-surface-moist-dynamics-r01/w139-body';b=read(P/'bvh-result.json') if (P/'bvh-result.json').exists() else {}
+for path in sorted(D.glob('candidate-*.npz')):
+ n=path.stem.split('-')[-1];z=np.load(path);j=read(D/f'{n}-results.json');v=z['exterior_v'];f=z['exterior_f'];t=v[f];N=np.cross(t[:,1]-t[:,0],t[:,2]-t[:,0]);area=np.linalg.norm(N,axis=1);unit=N/np.maximum(area[:,None],1e-30);vol=np.einsum('ij,ij->i',t[:,0],np.cross(t[:,1],t[:,2]))/6;V=vol.sum();C=np.sum(vol[:,None]*t.sum(1)/4,axis=0)/V
+ e=np.vstack([f[:,[0,1]],f[:,[1,2]],f[:,[2,0]]]);fi=np.tile(np.arange(len(f)),3);k=np.sort(e,axis=1);i=np.lexsort(k.T[::-1]);k=k[i];e=e[i];fi=fi[i];u,c=np.unique(k,axis=0,return_counts=True);ix=np.where(np.all(k[:-1]==k[1:],axis=1))[0];angle=np.rad2deg(np.arccos(np.clip(np.sum(unit[fi[ix]]*unit[fi[ix+1]],axis=1),-1,1)));middle=v[k[ix]].mean(1);sel=(middle[:,2]>.525)&(middle[:,2]<1.255);m=j['surface_metrics'];ck(n+' actual finite and valid indexed surface',np.isfinite(v).all() and np.all(f>=0) and np.max(f)<len(v));ck(n+' topology exact edge incidence and winding',np.all(c==2) and np.all(np.any(e[ix]!=e[ix+1],axis=1)))
+ ck(n+' independent reported geometry metrics agree',abs(V*1000-m['volume_L'])<1e-6 and np.max(abs(C*1000-m['geometric_center_mm']))<1e-5 and abs(angle[sel].max()-m['noncap_max_deg'])<1e-6 and int((area<1e-12).sum())==m['near_degenerate_faces'])
+ ck(n+' preregistered no near degenerate',int((area<1e-12).sum())==0,{'count':int((area<1e-12).sum()),'min_double_area':float(area.min())});ck(n+' preregistered local normal angle ≤40',not np.any(angle[sel]>40),{'max_deg':float(angle[sel].max()),'over40':int((angle[sel]>40).sum())})
+ if path.stem in b:ck(n+' actual Blender disjoint BVH intersections absent',b[path.stem]['pairs']==0,b[path.stem])
+ else:pending(n+' actual BVH','not run')
+ l=z['label_grid'];g=z['field_grid'];step=float(z['step_m']);names=z['material_names'];dens=z['density_kg_m3'];f0=z['interface_q'];owners=z['interface_owner'];iv=z['interface_v'];gridvol=(l>0).sum()*step**3*1000;mass=np.bincount(l.ravel(),minlength=len(dens))@dens*step**3;st=j['support'];ck(n+' independent material grid exact volume mass',abs(gridvol-st['material_grid_volume_L'])<1e-8 and abs(mass-st['material_grid_mass_kg'])<1e-8 and np.all(l<len(names)))
+ ck(n+' preregistered smooth vs grid volume within .2%',abs(gridvol-V*1000)/(V*1000)<=.002,{'volume_relative_difference':float(abs(gridvol-V*1000)/(V*1000))})
+ ck(n+' material occupancy exact field negative domain',np.array_equal(l>0,g<0),{'missing':int(((g<0)&(l==0)).sum()),'outside':int(((g>=0)&(l>0)).sum())})
+ # Count all finite-volume interfaces from independent padded grid and unordered material pair counts, then compare actual quadrilateral table.
+ a=np.pad(l,1);pcount=collections.Counter()
+ for ax in range(3):
+  i0=[slice(None)]*3;i1=[slice(None)]*3;i0[ax]=slice(None,-1);i1[ax]=slice(1,None);x=a[tuple(i0)];y=a[tuple(i1)];m0=x!=y;pair=np.sort(np.stack([x[m0],y[m0]],axis=1),axis=1);u,c=np.unique(pair,axis=0,return_counts=True);pcount.update({tuple(p):int(n) for p,n in zip(u,c)})
+ actual=collections.Counter(map(tuple,np.sort(owners,axis=1)));ck(n+' exact interface owner pair counts across all adjacency',actual==pcount and np.max(f0)<len(iv))
+ for i,key in enumerate(names[1:],1):
+  lbl=cc(l==i)[1];ck(n+' '+str(key)+' assigned connected component actual agrees',lbl==st['material'][key]['connected_components_6']);ck(n+' '+str(key)+' all assigned tissue connected',lbl==1,{'components':int(lbl)})
+  q=f0[(owners==i).any(1)];edge=np.sort(np.concatenate([q[:,[0,1]],q[:,[1,2]],q[:,[2,3]],q[:,[3,0]]]),axis=1);_,cnt=np.unique(edge,axis=0,return_counts=True);bad=int((cnt!=2).sum());ck(n+' '+str(key)+' independent quad surface manifold matches producer',bad==st['material'][key]['non2_edges']);ck(n+' '+str(key)+' preregistered material non2 absent',bad==0,{'non2':bad})
+ pending(n+' anatomy raw tissue overlap/actual visual/style and deformation','independent material grid arithmetic does not establish actual muscle/bone support or clinical shape; raw proxy fields not exported per tissue, cannot reconstruct raw overlap; no production model adoption')

@@ -1,0 +1,12 @@
+{
+  "scope":"offline static asset/state binding diagnostic; does not replace ledger collision or prove runtime",
+  "asset_sha256":"de50fa86a0392f31fddaa4e8773e54425d8ae80f087ad464982d26e69f168543",
+  "world_axes":"glTF +X east, +Y up, -Z north",
+  "binding":{"object:w141-fx01-A":"FX01-A","object:w141-fx01-B":"FX01-B"},
+  "hinge_origins_m":{"FX01-A":[0,0,0],"FX01-B":[3,0,0]},
+  "latch_local_m":[0.95,1,0],
+  "angles":"integer 0 through 90 inclusive",
+  "marker_error_m":0.000001,
+  "requirement":"read exact pinned GLB, validate independent node identity and parent links, only rotate hinge nodes according to persisted state; preserve geometry buffer and other nodes; verify newly encoded geometry state at 0,45,90, A/B independence; reject duplicate missing wrong ID/asset/revision.",
+  "strict_limit":"Original static mesh shape and test ledger geometry differ (leaf thickness, offset). Report mismatch, do not claim collision/render consistency or actual game operation."
+}

@@ -1,0 +1,22 @@
+{
+  "id": "E-CLOCK-SCHEDULE-R02",
+  "scope": "56-day calendar to 56/365 physical-day year, 1800/3600s exact scheduler; API use only",
+  "qualification": "LIMITED_SKILL_QUALIFIED",
+  "broad_world_runtime": "NOT_QUALIFIED",
+  "dependencies": {
+    "w141-hydro/clock-contract.py": "a527698c926c9e44fc5d8c5ac6ad75c949f1249de19349aaa74ae7f1e97adac2",
+    "w141-hydro/design-freeze.json": "35a532a5822d31fb8909039a5af4260ad63f58fd11724fbd7fd4ee2942ee0b20",
+    "w141-qualification/livs-schedule-physical-clock/scripts/clock.py": "a527698c926c9e44fc5d8c5ac6ad75c949f1249de19349aaa74ae7f1e97adac2"
+  },
+  "tests": {
+    "four modes 100-year exact replay": "PASS",
+    "13 actual negative inputs": "PASS",
+    "independent Fraction+config/holdout": "PASS",
+    "actual coast model 4 modes scheduling": "PASS",
+    "separate actual 176543s reuse 4 modes 40–54 reloads": "PASS",
+    "365 annual climate cases": "FAIL; outside scheduler scope",
+    "server atomic persistence and performance": "OUTSIDE_SCOPE"
+  },
+  "rights": "Original LIVS implementation, Python stdlib",
+  "demotion": "Dependency changes, missing or failed required test => withdraw recognition."
+}

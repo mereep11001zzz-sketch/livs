@@ -1,0 +1,82 @@
+{
+  "state": {
+    "world_id": "world:w131-fixture",
+    "branch_id": "branch:main",
+    "actors": [
+      "liv:w131-aya",
+      "liv:w131-ren",
+      "liv:w131-mio",
+      "liv:w131-sora",
+      "liv:w131-nagi",
+      "liv:w131-emi",
+      "liv:w131-kai",
+      "liv:w131-tomo"
+    ],
+    "assets": {
+      "object:w131-chair-01": {
+        "owner": "liv:w131-aya",
+        "grants": [
+          "liv:w131-mio",
+          "liv:w131-ren"
+        ]
+      }
+    },
+    "lots": {
+      "init:FOOD_FUTURE:0:protein_chilled_g": {
+        "unit": "protein_chilled_g",
+        "expires_min": 4320,
+        "initial_quantity": 520,
+        "holdings": {
+          "liv:w131-sora": 520
+        },
+        "grants": {
+          "liv:w131-sora": [
+            "liv:w131-aya",
+            "liv:w131-ren"
+          ]
+        },
+        "consumed": 0,
+        "disposed": 0
+      }
+    },
+    "reservations": {},
+    "doors": {
+      "object:w141-fx01-A": {
+        "design_id": "FX01",
+        "hinge_mm": [
+          0,
+          0
+        ],
+        "angle_deg": 37,
+        "locked": false,
+        "owner": "liv:w131-aya",
+        "grants": [
+          "liv:w131-ren"
+        ],
+        "revision": 1
+      },
+      "object:w141-fx01-B": {
+        "design_id": "FX01",
+        "hinge_mm": [
+          3000,
+          0
+        ],
+        "angle_deg": 0,
+        "locked": false,
+        "owner": "liv:w131-sora",
+        "grants": [
+          "liv:w131-ren"
+        ],
+        "revision": 0
+      }
+    },
+    "obstacles": {},
+    "obstacle_owner": "liv:w131-aya",
+    "door_contract_sha256": "612c17718f0521342c9c007ddb5c4a3ece2687eb5974c6dbc5bed1b29706313e"
+  },
+  "seq": 1,
+  "head_hash": "efd7b66b5d716a855b2f841ad2bfb31050cdd5d0bd61149242ec05b9423d0769",
+  "state_hash": "eb174c5f2758a8bc356a75f482c09527e6dfaa3b2ce16b847ab3ea3eb3d16645",
+  "last_now_min": 17,
+  "genesis": "1eedad92b43f2f39922a6a207adf80075d15ee47ed7ba123d6c014f28799e62f"
+}

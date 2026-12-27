@@ -1,0 +1,410 @@
+{
+  "contract_sha256": "d8d98617d69926759daff8a1c78d4df044fa5dce801da7d9cc56030dea5a8901",
+  "r2_verifier_sha256": "27874a170e85b047daa3a49afb69a23cfa254c2e340c9c2d3655ebc030a72618",
+  "counts": {
+    "valid_accepts": 10,
+    "negative_rejects": 40
+  },
+  "results": [
+    {
+      "file": "w141-asset/M/asset.glb",
+      "expected_accept": true,
+      "actual_accept": true,
+      "pass": true,
+      "reason": "accepted",
+      "sha256": "11fa37578ad183c21e719d6733664cee2b609bed455587059c03a21c48c00257"
+    },
+    {
+      "file": "w141-asset/M/asset.gltf",
+      "expected_accept": true,
+      "actual_accept": true,
+      "pass": true,
+      "reason": "accepted",
+      "sha256": "52203ad7c746fd559e063d1521d948244debe0e2366c6dc13c7e737fc005b381"
+    },
+    {
+      "file": "w141-asset/H/asset.glb",
+      "expected_accept": true,
+      "actual_accept": true,
+      "pass": true,
+      "reason": "accepted",
+      "sha256": "07ea375478a46e81e311e4c8bb36bc781bc3ff143e4f86cc56282bcc2d1b55be"
+    },
+    {
+      "file": "w141-asset/H/asset.gltf",
+      "expected_accept": true,
+      "actual_accept": true,
+      "pass": true,
+      "reason": "accepted",
+      "sha256": "ab8744d83f8c711f5ac1e8cfb30975cbafeea7b70ba2db971a877d08e1bce7ce"
+    },
+    {
+      "file": "w141-asset/FX01/asset.glb",
+      "expected_accept": true,
+      "actual_accept": true,
+      "pass": true,
+      "reason": "accepted",
+      "sha256": "de50fa86a0392f31fddaa4e8773e54425d8ae80f087ad464982d26e69f168543"
+    },
+    {
+      "file": "w141-asset/FX01/asset.gltf",
+      "expected_accept": true,
+      "actual_accept": true,
+      "pass": true,
+      "reason": "accepted",
+      "sha256": "0f419b74b6fd8580de37c6a877f3b7ebc78ccf4cef532570382ff021a9bfd830"
+    },
+    {
+      "file": "w141-asset-aligned/FX01/asset.glb",
+      "expected_accept": true,
+      "actual_accept": true,
+      "pass": true,
+      "reason": "accepted",
+      "sha256": "55405bf51596f536e8d10d1feb876ea454d08bc05eb7ef7cf1aec0964be1d217"
+    },
+    {
+      "file": "w141-asset-aligned/FX01/asset.gltf",
+      "expected_accept": true,
+      "actual_accept": true,
+      "pass": true,
+      "reason": "accepted",
+      "sha256": "12d2ae4bb7b70c68e8329a5c3c07c63eabf11355dcf447f777c06627a52050e6"
+    },
+    {
+      "file": "w141-qa/asset-holdout/asset.glb",
+      "expected_accept": true,
+      "actual_accept": true,
+      "pass": true,
+      "reason": "accepted",
+      "sha256": "85588813af32455b62e263c5cff142f3809dabf5ffbbbb1c245767e1e683c934"
+    },
+    {
+      "file": "w141-asset/negative/accidental-reflection.glb",
+      "expected_accept": false,
+      "actual_accept": false,
+      "pass": true,
+      "reason": "accidental reflection",
+      "sha256": "26a495dfaac8e5f462395896993519328cb20133537a802a5d392efcc6dffc15"
+    },
+    {
+      "file": "w141-asset/negative/bad-index.glb",
+      "expected_accept": false,
+      "actual_accept": false,
+      "pass": true,
+      "reason": "bounds/dtype",
+      "sha256": "6f35090943316320f669ac8ba6996391fa0a1c73c8b49b34ac1ce61bc5b48d26"
+    },
+    {
+      "file": "w141-asset/negative/negative-material.glb",
+      "expected_accept": false,
+      "actual_accept": false,
+      "pass": true,
+      "reason": "index out of range/type",
+      "sha256": "e0742f9e6feb4ca03bdd93807370793bb8695f8b2c51dd6b70605a055155d7a2"
+    },
+    {
+      "file": "w141-asset/negative/truncated.glb",
+      "expected_accept": false,
+      "actual_accept": false,
+      "pass": true,
+      "reason": "GLB header length/version",
+      "sha256": "ae525f9f295de16f8e2e88f784cfb3cb8e0b3e455962af1b91c10d5147979716"
+    },
+    {
+      "file": "w141-asset/negative/unauthorized-mirror.glb",
+      "expected_accept": false,
+      "actual_accept": false,
+      "pass": true,
+      "reason": "metadata/mirror authorization",
+      "sha256": "5d644a13a6ee0645195b97bb45ea968ad2d34ef9d7cdb536a0907d50ddc0fac7"
+    },
+    {
+      "file": "w141-asset/negative/wrong-axis.glb",
+      "expected_accept": false,
+      "actual_accept": false,
+      "pass": true,
+      "reason": "matrix axis/scale mismatch",
+      "sha256": "cdb0baf191b705d33bdb5519a56d71ad89b891f9f2ea092c01a215ea1022dcb6"
+    },
+    {
+      "file": "w141-asset/negative/wrong-id.glb",
+      "expected_accept": false,
+      "actual_accept": false,
+      "pass": true,
+      "reason": "node metadata",
+      "sha256": "44c86dcf823f2f0961fb68153fe7a7d715bebcc534d57c2a8d92aee9315dd13c"
+    },
+    {
+      "file": "w141-asset/negative/wrong-normal.glb",
+      "expected_accept": false,
+      "actual_accept": false,
+      "pass": true,
+      "reason": "corner normal",
+      "sha256": "46357192227aa0573a6ad1666935fc52a3143d2e66dff61bb485e7bcc3dc439a"
+    },
+    {
+      "file": "w141-asset/negative/wrong-unit.glb",
+      "expected_accept": false,
+      "actual_accept": false,
+      "pass": true,
+      "reason": "node metadata",
+      "sha256": "5ce98669627705b8b5b79d25a7b5fef3b0ce02b77364cd7ba83fcbce20cb0c97"
+    },
+    {
+      "file": "w141-asset/negative/wrong-winding.glb",
+      "expected_accept": false,
+      "actual_accept": false,
+      "pass": true,
+      "reason": "oriented triangle geometry",
+      "sha256": "7689100bc9a9830d1e711c81ad78cd375c19de89bdf3069dc6b93ef07396fa64"
+    },
+    {
+      "file": "w141-asset/negative/zero-scale.glb",
+      "expected_accept": false,
+      "actual_accept": false,
+      "pass": true,
+      "reason": "invalid scale",
+      "sha256": "01fbb09beee64d9dcf4c238236693a73edf40e783e8b520be3df3134e83bd5b8"
+    },
+    {
+      "file": "w141-root/asset-negative-audit/double_sided.glb",
+      "expected_accept": true,
+      "actual_accept": true,
+      "pass": true,
+      "reason": "accepted",
+      "sha256": "11fa37578ad183c21e719d6733664cee2b609bed455587059c03a21c48c00257"
+    },
+    {
+      "file": "w141-root/asset-negative-audit/double_sided_actual_toggle.glb",
+      "expected_accept": false,
+      "actual_accept": false,
+      "pass": true,
+      "reason": "material sidedness policy mismatch",
+      "sha256": "597b0759a7ec9770944b78b07afb5d9d3a64df4440943eedad11adcec219d6d0"
+    },
+    {
+      "file": "w141-root/asset-negative-audit/emissive_color.glb",
+      "expected_accept": false,
+      "actual_accept": false,
+      "pass": true,
+      "reason": "nonzero emission",
+      "sha256": "7fb15dcb2d5b62fb07225c36e0a8358ee6c0dfbca377cacea43ec2c979a307d9"
+    },
+    {
+      "file": "w141-root/asset-negative-audit/invalid_scene_selection.glb",
+      "expected_accept": false,
+      "actual_accept": false,
+      "pass": true,
+      "reason": "only scene zero permitted",
+      "sha256": "a4990e9e37c817ec18f87f68e169b92bab93ae49e4aba22c18f33fcb481b3712"
+    },
+    {
+      "file": "w141-root/asset-negative-audit/transparent_mode.glb",
+      "expected_accept": false,
+      "actual_accept": false,
+      "pass": true,
+      "reason": "non-opaque alpha",
+      "sha256": "98c9e8eacd90190ae712a865a77596eee2c07c36574a91815dd1c32a1d1cf5e7"
+    },
+    {
+      "file": "w141-asset-r3-strict/negative/unknown-material.glb",
+      "expected_accept": false,
+      "actual_accept": false,
+      "pass": true,
+      "reason": "unknown or missing fields: {'foo'} / set()",
+      "sha256": "0a3bb0e1cb6b2ac35366658e68901ef7f7c13e67c12f7d21de06b12dbeeae288"
+    },
+    {
+      "file": "w141-asset-r3-strict/negative/base-texture.glb",
+      "expected_accept": false,
+      "actual_accept": false,
+      "pass": true,
+      "reason": "unknown or missing fields: {'baseColorTexture'} / set()",
+      "sha256": "3917fde869b1c88441e3ce67b32a77ac2935e0b9a938f53963d9344fa3cac1a2"
+    },
+    {
+      "file": "w141-asset-r3-strict/negative/normal-texture.glb",
+      "expected_accept": false,
+      "actual_accept": false,
+      "pass": true,
+      "reason": "unknown or missing fields: {'normalTexture'} / set()",
+      "sha256": "d1ac93b0061718de61e63c78799933a282e6f606a472b37a343cf06d9a2e3851"
+    },
+    {
+      "file": "w141-asset-r3-strict/negative/alpha-cutoff.glb",
+      "expected_accept": false,
+      "actual_accept": false,
+      "pass": true,
+      "reason": "unknown or missing fields: {'alphaCutoff'} / set()",
+      "sha256": "8f98dccc9296953652f1f7a67519d027b3def0294d69661182b68856eaf25161"
+    },
+    {
+      "file": "w141-asset-r3-strict/negative/alpha-factor.glb",
+      "expected_accept": false,
+      "actual_accept": false,
+      "pass": true,
+      "reason": "color bounds/alpha",
+      "sha256": "c13512468ef6da50e482d967daa81a92d4d65a73c69b24e587cd09dad1bd0c69"
+    },
+    {
+      "file": "w141-asset-r3-strict/negative/omitted-sidedness.glb",
+      "expected_accept": false,
+      "actual_accept": false,
+      "pass": true,
+      "reason": "unknown or missing fields: set() / {'doubleSided'}",
+      "sha256": "891a6393d779a4ab8ff1170e1203d38a54e7e313d6b0f29eb98859758a21198f"
+    },
+    {
+      "file": "w141-asset-r3-strict/negative/extra-scene.glb",
+      "expected_accept": false,
+      "actual_accept": false,
+      "pass": true,
+      "reason": "only scene zero permitted",
+      "sha256": "c08ff77a2ef797b99e6cd8430a5a8c15dbc7eda0ef73e1de129003fa9b179061"
+    },
+    {
+      "file": "w141-asset-r3-strict/negative/bool-scene.glb",
+      "expected_accept": false,
+      "actual_accept": false,
+      "pass": true,
+      "reason": "only scene zero permitted",
+      "sha256": "33692e7840bd6acb15133b14412b61b3f2be35e8ae19de6cfa4745f6068edf43"
+    },
+    {
+      "file": "w141-asset-r3-strict/negative/node-extension.glb",
+      "expected_accept": false,
+      "actual_accept": false,
+      "pass": true,
+      "reason": "unknown or missing fields: {'extensions'} / set()",
+      "sha256": "a14d98d9be0171bec6df6e4927cff16de8fe0c24dce64627a09cb139734d371a"
+    },
+    {
+      "file": "w141-asset-r3-strict/negative/top-extension.glb",
+      "expected_accept": false,
+      "actual_accept": false,
+      "pass": true,
+      "reason": "unknown or missing fields: {'extensionsUsed'} / set()",
+      "sha256": "c3b70c39901b6f198cd47b55cef0b258a0adf4ba3bc9143e30077fa24befd115"
+    },
+    {
+      "file": "w141-asset-r3-strict/negative/morph.glb",
+      "expected_accept": false,
+      "actual_accept": false,
+      "pass": true,
+      "reason": "unknown or missing fields: {'targets'} / set()",
+      "sha256": "592353429a29b6e6ef17d2cd86645663475ce7259a541b1f1e7a9474114e17a1"
+    },
+    {
+      "file": "w141-asset-r3-strict/negative/mesh-weights.glb",
+      "expected_accept": false,
+      "actual_accept": false,
+      "pass": true,
+      "reason": "unknown or missing fields: {'weights'} / set()",
+      "sha256": "8609d7a5e8ddaebbe72f5529ecef17491d38ad86571c729e1a1e15ae3298ee80"
+    },
+    {
+      "file": "w141-asset-r3-strict/negative/skin.glb",
+      "expected_accept": false,
+      "actual_accept": false,
+      "pass": true,
+      "reason": "unsupported glTF feature",
+      "sha256": "5a881b927c7b1aaab171789e68b090340d748dc4f0aeea51c8bdea82cc248f6b"
+    },
+    {
+      "file": "w141-asset-r3-strict/negative/missing-position-bounds.glb",
+      "expected_accept": false,
+      "actual_accept": false,
+      "pass": true,
+      "reason": "position bounds required",
+      "sha256": "60ac1d516e9ee9b956d4449505934b9378adb413df8e0e9835cad1324c6a9567"
+    },
+    {
+      "file": "w141-asset-r3-strict/negative/wrong-bound-dimension.glb",
+      "expected_accept": false,
+      "actual_accept": false,
+      "pass": true,
+      "reason": "bad array shape",
+      "sha256": "c861ed66d5718caff78e6d6e1353aed9a7d84c2267ddfda73d093edc54b47af3"
+    },
+    {
+      "file": "w141-asset-r3-strict/negative/bounds-order.glb",
+      "expected_accept": false,
+      "actual_accept": false,
+      "pass": true,
+      "reason": "bounds order",
+      "sha256": "a6edc41b8b11f493759f29eeefa34fcaf6a66967c6c32a732841a7f7795fd110"
+    },
+    {
+      "file": "w141-asset-r3-strict/negative/boolean-index.glb",
+      "expected_accept": false,
+      "actual_accept": false,
+      "pass": true,
+      "reason": "index out of range/type",
+      "sha256": "c989487f6afc63f19aa578691ed35832d8310cf56629f9780ddea57adc210a42"
+    },
+    {
+      "file": "w141-asset-r3-strict/negative/unused-material.glb",
+      "expected_accept": false,
+      "actual_accept": false,
+      "pass": true,
+      "reason": "unused material",
+      "sha256": "2dadcfe999f779d787e95f34f631465f73563140223fb1fdd2d9d42671c77035"
+    },
+    {
+      "file": "w141-asset-r3-strict/negative/unused-mesh.glb",
+      "expected_accept": false,
+      "actual_accept": false,
+      "pass": true,
+      "reason": "unused mesh",
+      "sha256": "a239a62ddb278d0e463417b5049b47768d7d419cdd2d3b3a500fbd3e00e6c0b5"
+    },
+    {
+      "file": "w141-asset-r3-strict/negative/unused-accessor.glb",
+      "expected_accept": false,
+      "actual_accept": false,
+      "pass": true,
+      "reason": "unused accessor",
+      "sha256": "f96186f798b3b944cf79b422b9ff5ae5784aa2d1e6066e972e98f34124c4a6d3"
+    },
+    {
+      "file": "w141-asset-r3-strict/negative/duplicate-key.glb",
+      "expected_accept": false,
+      "actual_accept": false,
+      "pass": true,
+      "reason": "duplicate JSON key: scene",
+      "sha256": "2e5d42b1826842505ca21a3ac9491489829291d467d186f94b74628d21547dbf"
+    },
+    {
+      "file": "w141-asset-r3-strict/negative/nested-duplicate-key.glb",
+      "expected_accept": false,
+      "actual_accept": false,
+      "pass": true,
+      "reason": "duplicate JSON key: doubleSided",
+      "sha256": "17735ad56748bc93ab7024d96fcf6aca46edd4ba980df559c9f3cce5f99e1310"
+    },
+    {
+      "file": "w141-asset-r3-strict/negative/nan.glb",
+      "expected_accept": false,
+      "actual_accept": false,
+      "pass": true,
+      "reason": "nonfinite JSON constant NaN",
+      "sha256": "5f754659faaa451bbdcb434c6154d18bb7a4b811665eee7c8b16aa7b5fb4d743"
+    },
+    {
+      "file": "w141-asset-r3-strict/negative/infinity.glb",
+      "expected_accept": false,
+      "actual_accept": false,
+      "pass": true,
+      "reason": "nonfinite JSON constant Infinity",
+      "sha256": "108856c5bebeff53a4eb0c0b976e61b5ba54abe5c1a6da12e73c461dfa93be60"
+    },
+    {
+      "file": "w141-asset-r3-strict/negative/overflow.glb",
+      "expected_accept": false,
+      "actual_accept": false,
+      "pass": true,
+      "reason": "nonfinite JSON number",
+      "sha256": "70c88378f829a5aed77459451e0332e1666abb06a57ffb8af57258d29e684be8"
+    }
+  ]
+}

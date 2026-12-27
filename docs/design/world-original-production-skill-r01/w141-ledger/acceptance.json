@@ -1,0 +1,29 @@
+{
+ "scope":"FX01 local plane continuous collision + W140 exact transactional reuse, not physical simulation/network/game",
+ "fixture":{"source_blob":"6b4a479eb2d7d4b1557a88ff4929d35c4e884e05","source_commit":"45781b1303f221d1689632aa636aaeecbb51374d","door_A":"object:w141-fx01-A","door_B":"object:w141-fx01-B","world_plane":"east,north in integer mm; native world X east,Y up,Z minus north","hinges_mm":{"A":[0,0],"B":[3000,0]},"leaf_rectangle_hinge_relative_mm":{"long":[0,950],"thickness":[-20,20]},"angle_deg":"integer inclusive 0 to 90, positive east to north","marker_closed_native_m":[0.95,0,0],"marker_open_native_m":[0,0,-0.95],"marker_error_max_m":1e-9,"contact":"closed-set circle/leaf contact including tangency counts blocked; continuous interval for either rotation direction; compare minimum distance <= radius + 1e-9 m; no partial motion","obstacles":"explicit synthetic circles with integer mm coordinates; independent door frames/floor/person not modeled","revision":"optimistic expected revision, successful door angle changes increment once, denied/duplicate unchanged","rights":"candidate owner, explicit grantees, blocked lock; no verified authentication"},
+ "predeclared_tests":[
+ ["D01","W140 original source SHA + FX01 source blob exact, W140 8 IDs unchanged, different A/B same FX01 design"],
+ ["D02","closed/open marker exact tolerance; intermediate45 consistent; return closed and B untouched"],
+ ["D03","authorized A open, B stays closed; unauthorized B/A fail and no state mutation"],
+ ["D04","static clear endpoints but continuous middle obstruction blocks; other door unaffected"],
+ ["D05","remove blocker permits A; closing sweep obstacle blocks, removal permits close"],
+ ["D06","tangent blocked, outside-by1mm clear, thickness-sensitive case detected"],
+ ["D07","lock denies opening; authorized unlock + explicit grant/revoke; stale revision denies"],
+ ["D08","same request returns exactly same result/one event; altered same ID rejects"],
+ ["D09","8 simultaneous duplicate operations one accepted update; distinct concurrent same-door commands same expected revision exactly one accepted"],
+ ["D10","distinct same-design A/B concurrent commands do not share state; each correct"],
+ ["D11","actual process crash after append and after projection before commit recovers no partial state; retry once"],
+ ["D12","actual process crash after commit before response preserves angle/ID/revision; retry idempotent"],
+ ["D13","reopen verify and export event replay match state/hash/anchor; partition operation and lock/permission preserved"],
+ ["D14","direct tamper of persisted angle projection rejected by replay"],
+ ["D15","independent polygon-distance sample with Lipschitz clearance certificate agrees for held-out cases (no unresolved result accepted)"],
+ ["D16","legacy W140 reserve and consume commands execute via unchanged core with independent door state preserved"],
+ ["D17","malformed angle/revision/door ID and obstacle placement on current leaf denied without state mutation"],
+ ["D18","unknown world/branch, denied future time then valid earlier (accepted clock) and permission fail correctly"],
+ ["D19","held-out independent small door-state oracle fixed seed; compare operation results and full door-state after every step"],
+ ["D20","source code reuse actual W140 exact unchanged hash and verification/submit entrypoints; no replacement snapshot-only path"]
+ ],
+ "heldout_geometry_seed":141950,"heldout_geometry_cases":200,
+ "heldout_state_seed":14105,"heldout_state_steps":80,
+ "pass":"all twenty gates pass; sample clear certified by distance-Lipschitz bound or physically intersecting sample; unresolved fails; independent QA separate; no adoption"
+}

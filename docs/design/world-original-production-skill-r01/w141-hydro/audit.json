@@ -1,0 +1,129 @@
+{
+  "cases": [
+    {
+      "case": "56d_no_horizontal",
+      "complete": true,
+      "failure": null,
+      "independent_dry_relative": 0.0,
+      "independent_water_relative": 3.46043717181679e-15,
+      "independent_energy_relative": 8.276223672477737e-15,
+      "numerical_gates": {
+        "dry": true,
+        "water": true,
+        "energy": true,
+        "finite_saturation": true
+      },
+      "physical_acceptance": false,
+      "ledger_method": "recomputed from four seasonal SW/OLR and final totals"
+    },
+    {
+      "case": "56d_MUSCL_3600",
+      "complete": true,
+      "failure": null,
+      "independent_dry_relative": 0.0,
+      "independent_water_relative": 4.773016788712814e-16,
+      "independent_energy_relative": 5.032838719749975e-15,
+      "numerical_gates": {
+        "dry": true,
+        "water": true,
+        "energy": true,
+        "finite_saturation": true
+      },
+      "physical_acceptance": false,
+      "ledger_method": "recomputed from four seasonal SW/OLR and final totals"
+    },
+    {
+      "case": "56d_MUSCL_1800",
+      "complete": true,
+      "failure": null,
+      "independent_dry_relative": 0.0,
+      "independent_water_relative": 3.57976259153461e-16,
+      "independent_energy_relative": 9.506473137305507e-16,
+      "numerical_gates": {
+        "dry": true,
+        "water": true,
+        "energy": true,
+        "finite_saturation": true
+      },
+      "physical_acceptance": false,
+      "ledger_method": "recomputed from four seasonal SW/OLR and final totals"
+    },
+    {
+      "case": "365d_MUSCL_3600",
+      "complete": false,
+      "failure": {
+        "step": 5834,
+        "time_days": 243.08333333333334,
+        "reason": "liquid surface freezes; ice physics absent; no clipping",
+        "rolled_back": true
+      },
+      "independent_dry_relative": 0.0,
+      "independent_water_relative": 0.0,
+      "independent_energy_relative": 3.769036996790537e-14,
+      "numerical_gates": {
+        "dry": true,
+        "water": true,
+        "energy": true,
+        "finite_saturation": true
+      },
+      "physical_acceptance": false,
+      "ledger_method": "reported last committed residual; partial season flux not independently re-summed"
+    },
+    {
+      "case": "365d_MUSCL_1800",
+      "complete": false,
+      "failure": {
+        "step": 11669,
+        "time_days": 243.10416666666666,
+        "reason": "liquid surface freezes; ice physics absent; no clipping",
+        "rolled_back": true
+      },
+      "independent_dry_relative": 0.0,
+      "independent_water_relative": 4.773016788712814e-16,
+      "independent_energy_relative": 9.618313997744396e-15,
+      "numerical_gates": {
+        "dry": true,
+        "water": true,
+        "energy": true,
+        "finite_saturation": true
+      },
+      "physical_acceptance": false,
+      "ledger_method": "reported last committed residual; partial season flux not independently re-summed"
+    },
+    {
+      "case": "365d_holdout_reversed_6000",
+      "complete": false,
+      "failure": {
+        "step": 5691,
+        "time_days": 237.125,
+        "reason": "liquid surface freezes; ice physics absent; no clipping",
+        "rolled_back": true
+      },
+      "independent_dry_relative": 0.0,
+      "independent_water_relative": 9.838822116694688e-16,
+      "independent_energy_relative": 2.5387892625655944e-14,
+      "numerical_gates": {
+        "dry": true,
+        "water": true,
+        "energy": true,
+        "finite_saturation": true
+      },
+      "physical_acceptance": false,
+      "ledger_method": "reported last committed residual; partial season flux not independently re-summed"
+    }
+  ],
+  "refinement": {
+    "56": {
+      "annual_E_relative": 0.000928279088871669,
+      "annual_P_relative": 0.00045677168182512703,
+      "final_all_columns_T_RMS_C": 0.013951414072167986,
+      "gate_pass": true
+    },
+    "365": {
+      "gate_pass": null,
+      "reason": "one or both cases did not complete"
+    }
+  },
+  "clock_negative_count": 13,
+  "source_scope": "independent summary+season ledger arithmetic; not independent new physical solver; no world climate adoption"
+}

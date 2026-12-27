@@ -1,0 +1,33 @@
+operators/replay {'24_upwind': {'rms': 0.07942199369675224, 'mass_error': 0.0, 'steps': 60}, '24_muscl': {'rms': 0.02067885495338915, 'mass_error': 0.0, 'steps': 60}, '48_upwind': {'rms': 0.04770152615683683, 'mass_error': 1.4210854715202004e-14, 'steps': 120}, '48_muscl': {'rms': 0.008297220223625288, 'mass_error': 0.0, 'steps': 120}, '96_upwind': {'rms': 0.026286298130174593, 'mass_error': 0.0, 'steps': 240}, '96_muscl': {'rms': 0.0026822556978126034, 'mass_error': -2.842170943040401e-14, 'steps': 240}} {'checkpoint_steps': 24, 'replayed_steps': 24, 'all_state_fields_bit_exact': True, 'checkpoint_sha256': '36c284bc2a49b0945d5e6d42fcfdb86759dd511492395cd30dd71cf5db09eb6c', 'phase_absolute_seconds': 172800.0}
+56d_no_horizontal day 14.0 SST 20.54 P 15.43
+56d_no_horizontal day 28.0 SST 19.26 P 38.74
+56d_no_horizontal day 42.0 SST 18.23 P 60.09
+56d_no_horizontal day 56.0 SST 16.95 P 71.61
+Traceback (most recent call last):
+  File "/workspace/scratch/b46886e90ef6/w141-hydro/coupled.py", line 138, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "/workspace/scratch/b46886e90ef6/w141-hydro/coupled.py", line 134, in main
+    (P/'coupled-results.json').write_text(json.dumps(dict(freeze_sha256=hashlib.sha256(freeze.read_bytes()).hexdigest(),source_hashes={str(f):hashlib.sha256(f.read_bytes()).hexdigest() for f in [R140/'representative-columns.csv',R140/'fixed-temperature-boundary-requirement.csv',R139/'README.md',R139/'moist-dynamics.cpp']},operator_tests=tests,replay=rep,cases=results,scope='synthetic periodic coast ring; fixed wind, pressure diagnostic only; daily mean insolation, no ice microphysics, no global climate'),indent=2))
+                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/__init__.py", line 238, in dumps
+    **kw).encode(obj)
+          ^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/encoder.py", line 202, in encode
+    chunks = list(chunks)
+             ^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/encoder.py", line 432, in _iterencode
+    yield from _iterencode_dict(o, _current_indent_level)
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/encoder.py", line 406, in _iterencode_dict
+    yield from chunks
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/encoder.py", line 406, in _iterencode_dict
+    yield from chunks
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/encoder.py", line 406, in _iterencode_dict
+    yield from chunks
+  [Previous line repeated 1 more time]
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/encoder.py", line 439, in _iterencode
+    o = _default(o)
+        ^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/encoder.py", line 180, in default
+    raise TypeError(f'Object of type {o.__class__.__name__} '
+TypeError: Object of type bool is not JSON serializable
