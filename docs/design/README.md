@@ -252,3 +252,7 @@
 [WORLD139設計入口](world-local-surface-moist-dynamics-r01/README.md)：股・臀部・内腿の局所曲面と支持構造、圧力・熱・水分の局所数値計算、全球の湿潤大気境界・輸送診断、地域供給の気候入力妥当性・個体別配分を検証。本体・実気候・実施設・実ゲームの採用判定とは区別。
 
 2026-12-27 10:19 JST追記：既存の方法に拘束されず、ビジュアル・モデリング・ゲーム開発の全能力を洗い出し、新しい仕組みを実証。**全必須条件PASSのみ正式スキル**。 [新しい能力開発基盤・125候補・認定規則](world-local-surface-moist-dynamics-r01/w139-skill-core/README.md) と [329世界決定の対応](world-local-surface-moist-dynamics-r01/w139-skill-world/README.md)。未合格の候補・技術を新規スキルとして登録しない。
+
+## WORLD140｜限定スキル実証・後方身体曲面と大気境界
+
+[WORLD140統合入口](world-skill-qualification-boundary-r01/README.md)：P03の固定ZIP照合を全必須・独立検査で限定認定。V06既知投影、M25静的3D交換原本、E15/E16単一世界台帳、人体の後方支持曲面、世界年/物理時間の独立検査を並行。人体/気候/独自ゲーム全体の採用とは区別する。

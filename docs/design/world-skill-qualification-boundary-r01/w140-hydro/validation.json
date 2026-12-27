@@ -1,0 +1,73 @@
+{
+  "source_sha256": "65c3a8161786f4124c096fc69e79d13f12c000797ebac9f07fc1fcc69f80bb0c",
+  "source_area_count": 27,
+  "parameters": {
+    "solar_constant_W_m2": 1361.0,
+    "atmos_reflect": 0.25,
+    "transmission": 0.65,
+    "lower_LW_emissivity": 0.75,
+    "upper_LW_emissivity": 0.5,
+    "bulk_evap_coefficient": 0.0012,
+    "sensible_W_m2_K": 8,
+    "vertical_sensible_W_m2_K": 1.5,
+    "dry_exchange_tau_days": 2,
+    "soil_base_heat_capacity_J_m2_K": 640000.0,
+    "ocean_initial_slab_water_mm": 10000,
+    "land_water_cap_mm": 100,
+    "evap_thermal_guard_initial_minus_K": 5
+  },
+  "scenarios": {
+    "physical14d_3h": {
+      "steps_per_season": 112,
+      "dt_seconds": 10800.0,
+      "max_water_residual_mm": 1.6370904631912708e-11,
+      "max_energy_residual_J_m2": 1.8477439880371094e-06,
+      "max_post_condensation_excess_mm": 3.579221186100767e-08,
+      "max_water_weight_fraction_of_assumed_surface_pressure": 0.010735139011748608,
+      "min_state_temperature_C": -75.53525484595296,
+      "max_state_temperature_C": 28.111890112800285,
+      "external_temperature_cap_used": false
+    },
+    "physical14d_1p5h": {
+      "steps_per_season": 224,
+      "dt_seconds": 5400.0,
+      "max_water_residual_mm": 1.8189894035458565e-11,
+      "max_energy_residual_J_m2": 2.115964889526367e-06,
+      "max_post_condensation_excess_mm": 3.6065820552266814e-08,
+      "max_water_weight_fraction_of_assumed_surface_pressure": 0.010710473841061269,
+      "min_state_temperature_C": -75.53147681164155,
+      "max_state_temperature_C": 28.114028735441394,
+      "external_temperature_cap_used": false
+    },
+    "comparison91p25d_3h": {
+      "failed": {
+        "reason": "temperature outside validated column domain; no hidden heat cap",
+        "season": 1,
+        "step": 52,
+        "elapsed_days_in_season": 6.5,
+        "sample": "C7-I",
+        "surface_T_C": -80.45533295257421,
+        "lower_T_C": -80.10144824163471,
+        "upper_T_C": -79.62810502929642,
+        "completed_rows": 27
+      },
+      "complete": false
+    },
+    "comparison91p25d_1p5h": {
+      "failed": {
+        "reason": "temperature outside validated column domain; no hidden heat cap",
+        "season": 1,
+        "step": 103,
+        "elapsed_days_in_season": 6.4375,
+        "sample": "C7-I",
+        "surface_T_C": -80.4012194262542,
+        "lower_T_C": -80.04968598556486,
+        "upper_T_C": -79.56557448375563,
+        "completed_rows": 27
+      },
+      "complete": false
+    }
+  },
+  "scope": "isolated hydrostatic dry-mass approximate layers, fixed p by initial dry column, no horizontal wind/water transfer; not global climate or supply",
+  "country_ids_unchanged": true
+}

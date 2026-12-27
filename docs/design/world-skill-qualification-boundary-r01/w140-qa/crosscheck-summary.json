@@ -1,0 +1,101 @@
+{
+  "fixed_parent": "092ca98cbf5685bade291ecf20afba33b4389968",
+  "summary": {
+    "PASS": 2251,
+    "NOT_VERIFIED": 7,
+    "FAIL": 3
+  },
+  "raw_sha256": "2c165a39e213084f6b80b6d547988f5016a891efcf869bd8858c67a6d16562f8",
+  "raw_bytes": 383988,
+  "gzip_sha256": "19e8f819e474acbc831bd70ed2bf8cfefa94fe26ab34ff8af475e6bbbe4355ce",
+  "failures": [
+    {
+      "test": "hydro actual incomplete comparison comparison91p25d_3h",
+      "result": "FAIL",
+      "detail": {
+        "scope": "rejected actual isolated column temperature out of validated domain; not accepted",
+        "reason": {
+          "reason": "temperature outside validated column domain; no hidden heat cap",
+          "season": 1,
+          "step": 52,
+          "elapsed_days_in_season": 6.5,
+          "sample": "C7-I",
+          "surface_T_C": -80.45533295257421,
+          "lower_T_C": -80.10144824163471,
+          "upper_T_C": -79.62810502929642,
+          "completed_rows": 27
+        }
+      }
+    },
+    {
+      "test": "hydro actual incomplete comparison comparison91p25d_1p5h",
+      "result": "FAIL",
+      "detail": {
+        "scope": "rejected actual isolated column temperature out of validated domain; not accepted",
+        "reason": {
+          "reason": "temperature outside validated column domain; no hidden heat cap",
+          "season": 1,
+          "step": 103,
+          "elapsed_days_in_season": 6.4375,
+          "sample": "C7-I",
+          "surface_T_C": -80.4012194262542,
+          "lower_T_C": -80.04968598556486,
+          "upper_T_C": -79.56557448375563,
+          "completed_rows": 27
+        }
+      }
+    },
+    {
+      "test": "REJECTED HISTORICAL R0 P03 Q05 heldout invalid deflate bitstream structured rejection",
+      "result": "FAIL",
+      "detail": {
+        "original": {
+          "expected_accept": false,
+          "returncode": 1,
+          "structured": false,
+          "eligible": null,
+          "error": null,
+          "stderr_sample": "Traceback (most recent call last):\n  File \"/workspace/scratch/b46886e90ef6/w140-qualification/verify_bundle.py\", line 134, in <module>\n    if __name__=='__main__':raise SystemExit(main())\n                                             ^^^^^^\n  File \"/workspace/scratch/b46886e90ef6/w140-qualification/verify_bundle.py\", line 130, in main\n    a,m,mp,c,c"
+        },
+        "current": "R1 corrected independently"
+      }
+    }
+  ],
+  "not_verified": [
+    {
+      "test": "candidate-U anatomical visual and tissue fitting",
+      "result": "NOT_VERIFIED",
+      "detail": "geometric tests on actual surfaces independent of subjective passes; no natural anatomy, contact or game-body adoption follows from geometry"
+    },
+    {
+      "test": "candidate-V anatomical visual and tissue fitting",
+      "result": "NOT_VERIFIED",
+      "detail": "geometric tests on actual surfaces independent of subjective passes; no natural anatomy, contact or game-body adoption follows from geometry"
+    },
+    {
+      "test": "candidate-W anatomical visual and tissue fitting",
+      "result": "NOT_VERIFIED",
+      "detail": "geometric tests on actual surfaces independent of subjective passes; no natural anatomy, contact or game-body adoption follows from geometry"
+    },
+    {
+      "test": "global atmosphere, cloud/ice microphysics, horizontal momentum, calibrated fluxes and weather",
+      "result": "NOT_VERIFIED",
+      "detail": "actual column model restricted: dry mass fixed by pressure approximation, shortwave and grey longwave parameters hypothetical; no global supply or weather adoption"
+    },
+    {
+      "test": "asset rigged/animated, arbitrary format/runtime, materials/rendering aesthetics",
+      "result": "NOT_VERIFIED",
+      "detail": "restricted original static triangles, exact geometry and source metadata; no engine or human quality acceptance"
+    },
+    {
+      "test": "ledger distributed consensus, malicious DB root, actual engine integration",
+      "result": "NOT_VERIFIED",
+      "detail": "single SQLite local transaction and trusted anchor; no real runtime, server/network, nutrition or permissions adoption"
+    },
+    {
+      "test": "V06 generalized camera size/perspective and genuine photographs",
+      "result": "NOT_VERIFIED",
+      "detail": "contract is 256x256 calibrated orthographic known geometry only; no arbitrary photos, odd dimension/perspective support or visual anatomy quality"
+    }
+  ]
+}

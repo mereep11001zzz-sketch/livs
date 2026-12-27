@@ -1,0 +1,266 @@
+[
+  {
+    "case": "normal mixed binary NFC and empty",
+    "expected": true,
+    "actual": true,
+    "exit": 0,
+    "error": null,
+    "pass": true
+  },
+  {
+    "case": "stored normal",
+    "expected": true,
+    "actual": true,
+    "exit": 0,
+    "error": null,
+    "pass": true
+  },
+  {
+    "case": "missing",
+    "expected": false,
+    "actual": false,
+    "exit": 1,
+    "error": "ZIP file set differs from manifest",
+    "pass": true
+  },
+  {
+    "case": "additional",
+    "expected": false,
+    "actual": false,
+    "exit": 1,
+    "error": "ZIP file set differs from manifest",
+    "pass": true
+  },
+  {
+    "case": "changed content",
+    "expected": false,
+    "actual": false,
+    "exit": 1,
+    "error": "member content mismatch:b/abc.bin",
+    "pass": true
+  },
+  {
+    "case": "wrong size",
+    "expected": false,
+    "actual": false,
+    "exit": 1,
+    "error": "metadata size mismatch",
+    "pass": true
+  },
+  {
+    "case": "wrong digest",
+    "expected": false,
+    "actual": false,
+    "exit": 1,
+    "error": "member content mismatch:b/abc.bin",
+    "pass": true
+  },
+  {
+    "case": "wrong manifest pin",
+    "expected": false,
+    "actual": false,
+    "exit": 1,
+    "error": "pin mismatch",
+    "pass": true
+  },
+  {
+    "case": "wrong contract pin",
+    "expected": false,
+    "actual": false,
+    "exit": 1,
+    "error": "pin mismatch",
+    "pass": true
+  },
+  {
+    "case": "traversal",
+    "expected": false,
+    "actual": false,
+    "exit": 1,
+    "error": "ambiguous path component",
+    "pass": true
+  },
+  {
+    "case": "absolute",
+    "expected": false,
+    "actual": false,
+    "exit": 1,
+    "error": "absolute/ambiguous path",
+    "pass": true
+  },
+  {
+    "case": "backslash",
+    "expected": false,
+    "actual": false,
+    "exit": 1,
+    "error": "absolute/ambiguous path",
+    "pass": true
+  },
+  {
+    "case": "unicode decomposed",
+    "expected": false,
+    "actual": false,
+    "exit": 1,
+    "error": "non-NFC path",
+    "pass": true
+  },
+  {
+    "case": "reserved Windows name",
+    "expected": false,
+    "actual": false,
+    "exit": 1,
+    "error": "reserved path component",
+    "pass": true
+  },
+  {
+    "case": "trailing dot",
+    "expected": false,
+    "actual": false,
+    "exit": 1,
+    "error": "ambiguous path component",
+    "pass": true
+  },
+  {
+    "case": "control names",
+    "expected": false,
+    "actual": false,
+    "exit": 1,
+    "error": "control/format path",
+    "pass": true
+  },
+  {
+    "case": "file directory collision",
+    "expected": false,
+    "actual": false,
+    "exit": 1,
+    "error": "file/directory collision",
+    "pass": true
+  },
+  {
+    "case": "casefold file path collision",
+    "expected": false,
+    "actual": false,
+    "exit": 1,
+    "error": "duplicate or casefold collision",
+    "pass": true
+  },
+  {
+    "case": "duplicate ZIP",
+    "expected": false,
+    "actual": false,
+    "exit": 1,
+    "error": "duplicate or casefold collision",
+    "pass": true
+  },
+  {
+    "case": "duplicate manifest path",
+    "expected": false,
+    "actual": false,
+    "exit": 1,
+    "error": "duplicate manifest path",
+    "pass": true
+  },
+  {
+    "case": "duplicate JSON key",
+    "expected": false,
+    "actual": false,
+    "exit": 1,
+    "error": "duplicate JSON key",
+    "pass": true
+  },
+  {
+    "case": "nan",
+    "expected": false,
+    "actual": false,
+    "exit": 1,
+    "error": "nonfinite numeric",
+    "pass": true
+  },
+  {
+    "case": "huge integer",
+    "expected": false,
+    "actual": false,
+    "exit": 1,
+    "error": "integer out of scope",
+    "pass": true
+  },
+  {
+    "case": "float",
+    "expected": false,
+    "actual": false,
+    "exit": 1,
+    "error": "floating point out of scope",
+    "pass": true
+  },
+  {
+    "case": "wrong JSON type",
+    "expected": false,
+    "actual": false,
+    "exit": 1,
+    "error": "manifest file count/schema",
+    "pass": true
+  },
+  {
+    "case": "boolean size",
+    "expected": false,
+    "actual": false,
+    "exit": 1,
+    "error": "member size",
+    "pass": true
+  },
+  {
+    "case": "oversized member metadata",
+    "expected": false,
+    "actual": false,
+    "exit": 1,
+    "error": "member size",
+    "pass": true
+  },
+  {
+    "case": "symlink",
+    "expected": false,
+    "actual": false,
+    "exit": 1,
+    "error": "nonregular ZIP entry",
+    "pass": true
+  },
+  {
+    "case": "unsupported compression",
+    "expected": false,
+    "actual": false,
+    "exit": 1,
+    "error": "unsupported compression/encryption",
+    "pass": true
+  },
+  {
+    "case": "corrupt header",
+    "expected": false,
+    "actual": false,
+    "exit": 1,
+    "error": "unsupported prefix/empty ZIP",
+    "pass": true
+  },
+  {
+    "case": "trailing bytes",
+    "expected": false,
+    "actual": false,
+    "exit": 1,
+    "error": "missing terminal EOCD/no-comment ZIP required",
+    "pass": true
+  },
+  {
+    "case": "truncated",
+    "expected": false,
+    "actual": false,
+    "exit": 1,
+    "error": "missing terminal EOCD/no-comment ZIP required",
+    "pass": true
+  },
+  {
+    "case": "corrupt compressed payload",
+    "expected": false,
+    "actual": false,
+    "exit": 1,
+    "error": "Bad CRC-32 for file 'b/abc.bin'",
+    "pass": true
+  }
+]

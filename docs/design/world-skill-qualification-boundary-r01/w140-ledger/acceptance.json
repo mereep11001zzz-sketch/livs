@@ -1,0 +1,31 @@
+{
+  "scope": "E15/E16 transactional event fixture; not game/runtime/distributed consensus",
+  "status": "PREDECLARED_BEFORE_IMPLEMENTATION_AND_TEST_EXECUTION",
+  "test_cases": [
+    ["I01","fixture keeps original W131 8 person IDs, chair ID, W139 ingredient lot ID and quantity"],
+    ["I02","legitimate reservation, non-overlap including touching boundary, cancel, inventory debit and transfer are exact"],
+    ["I03","permission denies action without state mutation; grant/revoke and asset transfer affect only authorized identity"],
+    ["I04","asset or actor overlapping time reservation rejects; insufficient inventory and expiry-at-limit reject"],
+    ["I05","reserve+consume atomic operation rejects all changes if one part fails"],
+    ["I06","exact duplicate request returns identical result/no append; conflicting same request ID rejects/no append"],
+    ["I07","wrong world/branch, malformed command, actor/asset/lot ID, type, negative time/quantity reject"],
+    ["I08","same event world-time not retroactively changed; earlier new request rejects"],
+    ["I09","process dies after append before projection; reopening no partial state/event; retry executes once"],
+    ["I10","process dies after projection before commit; reopening no partial state/event; retry executes once"],
+    ["I11","process dies after commit before reply; reopening preserves committed result; retry no duplicate"],
+    ["I12","8 simultaneous duplicate submits append once, all return same result"],
+    ["I13","2 simultaneous overlapping reservations: exactly one accepted, one denied"],
+    ["I14","2 simultaneous overdraws: exactly one accepted, one denied, total stock conserved"],
+    ["I15","SQLite append-only trigger rejects UPDATE and DELETE"],
+    ["I16","bypassed trigger change or truncation detected by event hash/sequence/trusted anchor"],
+    ["I17","projection tamper detected by replay/hash, seed tamper by trusted fixture hash"],
+    ["I18","truncated DB or non-DB input detected, never silently recreate or submit to corrupt store"],
+    ["I19","held-out fixed-seed mixed commands: expected independent stock/reservation oracle equals per-step results and final state"],
+    ["I20","canonical snapshot and full event replay produce exactly identical state; snapshot alone is blind to historical tamper"],
+    ["I21","trusted anchor checkpoint prefix recognizes newer valid appends; missing/truncated anchor prefix denied"],
+    ["I22","end-to-end repeat run deterministic for heldout; concurrency winner identity nondeterministic but invariant exact"]
+  ],
+  "heldout_seed": 726140,
+  "heldout_steps": 120,
+  "accept": "all assertions and all test cases true, no expected failure counted as pass unless refusal observed and state unchanged. Independent QA separately required. No production adoption."
+}

@@ -1,0 +1,64 @@
+{
+  "scope": "IDs and quantity extracted; ownership and grants are synthetic hypotheses, expiry 3 world days from W139 fixture not real safety",
+  "source_sha256": {
+    "W131 fixture": "9725c81261bdf22907883a3080f9b1218674a298b86a13ee2d2b62415b58530c",
+    "corrected W139 fixed ledger": "39cda436b96035b5d6275026094e224cb93892a00d044f9171810c01334ac4d0"
+  },
+  "source_row": {
+    "scenario": "DEFICIT_BUNDLE",
+    "day": "0",
+    "minute": "311",
+    "world_us": "18660000000",
+    "action": "daily-grocery-release",
+    "actor": "",
+    "source": "FOOD_FUTURE:0",
+    "destination": "GROCERY-EXTERNAL",
+    "unit": "protein_chilled_g",
+    "quantity": "520",
+    "status": "ok",
+    "lot_ids": "init:FOOD_FUTURE:0:protein_chilled_g=520",
+    "reason": ""
+  },
+  "seed": {
+    "world_id": "world:w131-fixture",
+    "branch_id": "branch:main",
+    "actors": [
+      "liv:w131-aya",
+      "liv:w131-ren",
+      "liv:w131-mio",
+      "liv:w131-sora",
+      "liv:w131-nagi",
+      "liv:w131-emi",
+      "liv:w131-kai",
+      "liv:w131-tomo"
+    ],
+    "assets": {
+      "object:w131-chair-01": {
+        "owner": "liv:w131-aya",
+        "grants": [
+          "liv:w131-mio",
+          "liv:w131-ren"
+        ]
+      }
+    },
+    "lots": {
+      "init:FOOD_FUTURE:0:protein_chilled_g": {
+        "unit": "protein_chilled_g",
+        "expires_min": 4320,
+        "initial_quantity": 520,
+        "holdings": {
+          "liv:w131-sora": 520
+        },
+        "grants": {
+          "liv:w131-sora": [
+            "liv:w131-aya",
+            "liv:w131-ren"
+          ]
+        },
+        "consumed": 0,
+        "disposed": 0
+      }
+    },
+    "reservations": {}
+  }
+}
