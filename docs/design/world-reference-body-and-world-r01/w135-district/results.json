@@ -1,0 +1,2421 @@
+{
+  "scope": "56 sequential world days synthetic resource and facility availability comparison, no actual district assignment/runtime",
+  "source_sha256": {
+    "build.py": "9abf294fd8bc10b801aa986efd6067ebaef78cc9cccb67ab19f7b7536f309fd2",
+    "regional-district-quota.csv": "e18116851c0a28bc470101f0cf579ebab132c189bbdd68a329be6692a80d19bc",
+    "seasonal.csv": "f6d7c901f45e69150e96dcfffcdbf6c82cf8da18acfe541d578ade903bb6df92"
+  },
+  "fixed_source": {
+    "fixture": {
+      "path": "docs/design/world-district-country-conditions-r01/w131-life/fixture.json",
+      "commit": "45781b1303f221d1689632aa636aaeecbb51374d",
+      "blob": "eb526842096b362993adccf34b5df3448f3aa980",
+      "sha256": "9725c81261bdf22907883a3080f9b1218674a298b86a13ee2d2b62415b58530c"
+    },
+    "events": {
+      "path": "docs/design/world-district-country-conditions-r01/w131-life/event-log.csv",
+      "commit": "45781b1303f221d1689632aa636aaeecbb51374d",
+      "blob": "ddfbdf7827681421c232392c170644e37e4fd248",
+      "sha256": "2a336df9b8476245e3eb36c51b1d9ad3a13a7378b946e535f0ca35d828d5f28e"
+    },
+    "layout": {
+      "path": "docs/design/world-reference-production-evidence-r01/w132-district/design-candidate.json",
+      "commit": "45781b1303f221d1689632aa636aaeecbb51374d",
+      "blob": "353f4b0bb6a281ff7dbbc8d3f3a0cdeb1ba08c65",
+      "sha256": "1a107d609e6e39c0e0174a8a1affb931f9477bdc896604dca09aa12f6da8261c"
+    },
+    "seats": {
+      "path": "docs/design/world-local-mesh-and-supply-evidence-r01/w133-root/adaptive-breakfast-results.json",
+      "commit": "45781b1303f221d1689632aa636aaeecbb51374d",
+      "blob": "23dab68b1fa538eeb042ad62987e28df977c57e1",
+      "sha256": "4fcbf666fbc8dd75454f41947c1d593659e38adbf5a0b5ae2f5d9bfabd17c0fb"
+    },
+    "water": {
+      "path": "docs/design/world-local-mesh-and-supply-evidence-r01/w133-water/storage-outage-14d.csv",
+      "commit": "45781b1303f221d1689632aa636aaeecbb51374d",
+      "blob": "fb0ec0932f2db5937b8f13de95089f3f8692a34b",
+      "sha256": "b25eb1b78eed4b4aa0478c78c92135988c2f0df2c5a5e90ec506abf2d2f729fa"
+    },
+    "delivery": {
+      "path": "docs/design/world-local-mesh-and-supply-evidence-r01/w133-root/joint-delivery-screen.csv",
+      "commit": "45781b1303f221d1689632aa636aaeecbb51374d",
+      "blob": "d8ff8466fd557a6e15d32fdb72a761027cd020da",
+      "sha256": "cc50c519feb457df3b4d52bfca2f8884c29fa6a4303bdd0e71b3ff0eea60f233"
+    }
+  },
+  "scenarios": {
+    "S0_RAIN70": {
+      "quotas": [
+        [
+          268,
+          0
+        ],
+        [
+          268,
+          549
+        ],
+        [
+          268,
+          143
+        ],
+        [
+          268,
+          364
+        ]
+      ]
+    },
+    "S1_IRRIG70": {
+      "quotas": [
+        [
+          268,
+          1740
+        ],
+        [
+          268,
+          1609
+        ],
+        [
+          268,
+          1543
+        ],
+        [
+          268,
+          1764
+        ]
+      ]
+    },
+    "S2_IRRIG_FULL": {
+      "quotas": [
+        [
+          384,
+          2800
+        ],
+        [
+          384,
+          2800
+        ],
+        [
+          384,
+          2800
+        ],
+        [
+          384,
+          2800
+        ]
+      ]
+    },
+    "S3_DISRUPT": {
+      "quotas": [
+        [
+          214,
+          2800
+        ],
+        [
+          192,
+          1504
+        ],
+        [
+          384,
+          2800
+        ],
+        [
+          384,
+          2800
+        ]
+      ]
+    },
+    "S4_HIGH_WATER_CROP": {
+      "quotas": [
+        [
+          268,
+          1740
+        ],
+        [
+          268,
+          1609
+        ],
+        [
+          268,
+          1543
+        ],
+        [
+          268,
+          1764
+        ]
+      ]
+    },
+    "S5_ROAD_ONLY": {
+      "quotas": [
+        [
+          0,
+          1139
+        ],
+        [
+          0,
+          1007
+        ],
+        [
+          0,
+          942
+        ],
+        [
+          0,
+          1163
+        ]
+      ]
+    },
+    "S2_LOCAL_COMBINED": {
+      "quotas": [
+        [
+          384,
+          2800
+        ],
+        [
+          384,
+          2800
+        ],
+        [
+          384,
+          2800
+        ],
+        [
+          384,
+          2800
+        ]
+      ],
+      "road_days": [
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "water_days": [
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "power_days": [
+        14,
+        15,
+        16,
+        17
+      ],
+      "ride_days": [
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "staff_absent": {
+        "15": [
+          "D-CLINIC"
+        ],
+        "16": [
+          "D-CLINIC"
+        ]
+      }
+    },
+    "S3_COMBINED": {
+      "quotas": [
+        [
+          214,
+          2800
+        ],
+        [
+          192,
+          1504
+        ],
+        [
+          384,
+          2800
+        ],
+        [
+          384,
+          2800
+        ]
+      ],
+      "road_days": [
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "water_days": [
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "power_days": [
+        14,
+        15,
+        16,
+        17
+      ],
+      "ride_days": [
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "staff_absent": {
+        "15": [
+          "D-CLINIC"
+        ],
+        "16": [
+          "D-CLINIC"
+        ]
+      }
+    },
+    "S3_COMBINED_RESERVE": {
+      "quotas": [
+        [
+          214,
+          2800
+        ],
+        [
+          192,
+          1504
+        ],
+        [
+          384,
+          2800
+        ],
+        [
+          384,
+          2800
+        ]
+      ],
+      "road_days": [
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "water_days": [
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "power_days": [
+        14,
+        15,
+        16,
+        17
+      ],
+      "ride_days": [
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "staff_absent": {
+        "15": [
+          "D-CLINIC"
+        ],
+        "16": [
+          "D-CLINIC"
+        ]
+      },
+      "reserve": true
+    },
+    "PHYSICAL_C_SEPARATE": {
+      "quotas": [
+        [
+          384,
+          2800
+        ],
+        [
+          384,
+          2800
+        ],
+        [
+          384,
+          2800
+        ],
+        [
+          384,
+          2800
+        ]
+      ],
+      "cereal_caps_g": [
+        44800,
+        44800,
+        44800,
+        44800
+      ],
+      "physical_season_window": true
+    },
+    "PHYSICAL_D_DRY_OUTAGE": {
+      "quotas": [
+        [
+          384,
+          4540
+        ],
+        [
+          384,
+          104
+        ],
+        [
+          384,
+          2800
+        ],
+        [
+          384,
+          2800
+        ]
+      ],
+      "cereal_caps_g": [
+        44800,
+        0,
+        44800,
+        44800
+      ],
+      "physical_season_window": true,
+      "road_days": [
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27
+      ],
+      "ride_days": [
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27
+      ]
+    },
+    "PHYSICAL_H_RESERVE": {
+      "quotas": [
+        [
+          384,
+          5522
+        ],
+        [
+          384,
+          104
+        ],
+        [
+          384,
+          2800
+        ],
+        [
+          384,
+          2800
+        ]
+      ],
+      "cereal_caps_g": [
+        90514,
+        0,
+        44800,
+        44800
+      ],
+      "physical_season_window": true,
+      "road_days": [
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27
+      ],
+      "ride_days": [
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27
+      ]
+    },
+    "PHYSICAL_H_LOCAL_RESERVE": {
+      "quotas": [
+        [
+          384,
+          5522
+        ],
+        [
+          384,
+          104
+        ],
+        [
+          384,
+          2800
+        ],
+        [
+          384,
+          2800
+        ]
+      ],
+      "cereal_caps_g": [
+        90514,
+        0,
+        44800,
+        44800
+      ],
+      "physical_season_window": true,
+      "road_days": [
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27
+      ],
+      "ride_days": [
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27
+      ],
+      "cereal_delivery_batch_g": 12800,
+      "cereal_depot_capacity_g": 64000,
+      "water_tank_cap_l": 3000,
+      "water_daily_pipe_cap_l": 400
+    }
+  },
+  "checks": {
+    "nine_scenarios_56_days": true,
+    "same_8_original_ids": true,
+    "reservation_ids_unique": true,
+    "original_blocked_unchanged": true,
+    "all_original_plan_rows_observed": true,
+    "clock_order": true,
+    "all_resource_conservation": true,
+    "all_candidate_limits_checked_for_each_day": true,
+    "old_reference_full_quota": true,
+    "full_baseline_no_meal_loss": true,
+    "order_queue_crosses_season_boundary": true,
+    "no_stock_queue_reset_at_season_boundary": true,
+    "all_seasons_open_once": true,
+    "all_seasons_release_only_at_boundary": true,
+    "candidate_ride_disruption": true,
+    "candidate_staff_absence": true,
+    "candidate_recovery": true,
+    "negative_zero_no_release": true,
+    "negative_zero_failed_requests": true,
+    "negative_zero_backlog_carryover": true,
+    "physical_quota_unused_expires_not_lost": true,
+    "cereal_proxy_complete_only_in_full_physical": true,
+    "cereal_proxy_closure_loss_explicit": true,
+    "cereal_proxy_reserve_effect": true,
+    "negative_future_quota_rejected": true
+  },
+  "summary": [
+    {
+      "scenario": "S0_RAIN70",
+      "initial": {
+        "meal_equiv": 1168,
+        "drink": 237,
+        "water": 1256,
+        "power": 142500
+      },
+      "end": {
+        "meal_equiv": 155,
+        "drink": 183,
+        "water": 0,
+        "power": 61860,
+        "cereal_g": 0
+      },
+      "consumed": {
+        "meal_equiv": 1013,
+        "water": 1256,
+        "power": 80640,
+        "drink": 54
+      },
+      "unfulfilled_orders": [
+        {
+          "id": "order:44",
+          "requested_day": 44,
+          "meal": 48,
+          "drink": 6
+        },
+        {
+          "id": "order:46",
+          "requested_day": 46,
+          "meal": 48,
+          "drink": 6
+        },
+        {
+          "id": "order:48",
+          "requested_day": 48,
+          "meal": 48,
+          "drink": 6
+        },
+        {
+          "id": "order:50",
+          "requested_day": 50,
+          "meal": 48,
+          "drink": 6
+        },
+        {
+          "id": "order:52",
+          "requested_day": 52,
+          "meal": 48,
+          "drink": 6
+        },
+        {
+          "id": "order:54",
+          "requested_day": 54,
+          "meal": 48,
+          "drink": 6
+        }
+      ],
+      "actual_capacity": null,
+      "meals_ok": 117,
+      "meals_blocked": 331,
+      "supplemental_ok_days": 56,
+      "direct_water_blocked_l": 3532,
+      "direct_energy_blocked_wh": 0,
+      "rides_blocked": 0,
+      "facilities_closed_days": 0,
+      "maximum_queue": 6,
+      "max_wait_days": 11,
+      "cereal_ration_ok": 0,
+      "cereal_g_blocked": 0,
+      "quarters": [
+        {
+          "season": 1,
+          "meals_ok": 21,
+          "final_pending_orders": 2,
+          "end_stock": {
+            "depot_meals": 0,
+            "tank_l": 0,
+            "cabinet_wh": 1180,
+            "home_raw": 30,
+            "home_ready": 0,
+            "home_packed": 0,
+            "external_meals": 28,
+            "pipe_water_remaining_l": 0
+          }
+        },
+        {
+          "season": 2,
+          "meals_ok": 48,
+          "final_pending_orders": 3,
+          "end_stock": {
+            "depot_meals": 16,
+            "tank_l": 0,
+            "cabinet_wh": 1180,
+            "home_raw": 30,
+            "home_ready": 0,
+            "home_packed": 0,
+            "external_meals": 8,
+            "pipe_water_remaining_l": 0
+          }
+        },
+        {
+          "season": 3,
+          "meals_ok": 16,
+          "final_pending_orders": 5,
+          "end_stock": {
+            "depot_meals": 16,
+            "tank_l": 0,
+            "cabinet_wh": 1180,
+            "home_raw": 30,
+            "home_ready": 0,
+            "home_packed": 0,
+            "external_meals": 36,
+            "pipe_water_remaining_l": 0
+          }
+        },
+        {
+          "season": 4,
+          "meals_ok": 32,
+          "final_pending_orders": 6,
+          "end_stock": {
+            "depot_meals": 48,
+            "tank_l": 0,
+            "cabinet_wh": 1180,
+            "home_raw": 30,
+            "home_ready": 0,
+            "home_packed": 0,
+            "external_meals": 16,
+            "pipe_water_remaining_l": 0
+          }
+        }
+      ]
+    },
+    {
+      "scenario": "S1_IRRIG70",
+      "initial": {
+        "meal_equiv": 1168,
+        "drink": 237,
+        "water": 6856,
+        "power": 142500
+      },
+      "end": {
+        "meal_equiv": 42,
+        "drink": 84,
+        "water": 1510,
+        "power": 42600,
+        "cereal_g": 0
+      },
+      "consumed": {
+        "meal_equiv": 1126,
+        "water": 5346,
+        "power": 99900,
+        "drink": 153
+      },
+      "unfulfilled_orders": [
+        {
+          "id": "order:44",
+          "requested_day": 44,
+          "meal": 48,
+          "drink": 6
+        },
+        {
+          "id": "order:46",
+          "requested_day": 46,
+          "meal": 48,
+          "drink": 6
+        },
+        {
+          "id": "order:48",
+          "requested_day": 48,
+          "meal": 48,
+          "drink": 6
+        },
+        {
+          "id": "order:50",
+          "requested_day": 50,
+          "meal": 48,
+          "drink": 6
+        },
+        {
+          "id": "order:52",
+          "requested_day": 52,
+          "meal": 48,
+          "drink": 6
+        },
+        {
+          "id": "order:54",
+          "requested_day": 54,
+          "meal": 48,
+          "drink": 6
+        }
+      ],
+      "actual_capacity": null,
+      "meals_ok": 438,
+      "meals_blocked": 10,
+      "supplemental_ok_days": 43,
+      "direct_water_blocked_l": 0,
+      "direct_energy_blocked_wh": 0,
+      "rides_blocked": 0,
+      "facilities_closed_days": 0,
+      "maximum_queue": 6,
+      "max_wait_days": 11,
+      "cereal_ration_ok": 0,
+      "cereal_g_blocked": 0,
+      "quarters": [
+        {
+          "season": 1,
+          "meals_ok": 112,
+          "final_pending_orders": 2,
+          "end_stock": {
+            "depot_meals": 0,
+            "tank_l": 124,
+            "cabinet_wh": 700,
+            "home_raw": 3,
+            "home_ready": 3,
+            "home_packed": 2,
+            "external_meals": 28,
+            "pipe_water_remaining_l": 472
+          }
+        },
+        {
+          "season": 2,
+          "meals_ok": 112,
+          "final_pending_orders": 3,
+          "end_stock": {
+            "depot_meals": 0,
+            "tank_l": 124,
+            "cabinet_wh": 700,
+            "home_raw": 3,
+            "home_ready": 3,
+            "home_packed": 2,
+            "external_meals": 8,
+            "pipe_water_remaining_l": 737
+          }
+        },
+        {
+          "season": 3,
+          "meals_ok": 107,
+          "final_pending_orders": 5,
+          "end_stock": {
+            "depot_meals": 0,
+            "tank_l": 134,
+            "cabinet_wh": 1000,
+            "home_raw": 4,
+            "home_ready": 0,
+            "home_packed": 0,
+            "external_meals": 36,
+            "pipe_water_remaining_l": 946
+          }
+        },
+        {
+          "season": 4,
+          "meals_ok": 107,
+          "final_pending_orders": 6,
+          "end_stock": {
+            "depot_meals": 0,
+            "tank_l": 134,
+            "cabinet_wh": 1000,
+            "home_raw": 3,
+            "home_ready": 0,
+            "home_packed": 0,
+            "external_meals": 16,
+            "pipe_water_remaining_l": 1376
+          }
+        }
+      ]
+    },
+    {
+      "scenario": "S2_IRRIG_FULL",
+      "initial": {
+        "meal_equiv": 1632,
+        "drink": 237,
+        "water": 11400,
+        "power": 142500
+      },
+      "end": {
+        "meal_equiv": 288,
+        "drink": 69,
+        "water": 6024,
+        "power": 41700,
+        "cereal_g": 0
+      },
+      "consumed": {
+        "meal_equiv": 1344,
+        "water": 5376,
+        "power": 100800,
+        "drink": 168
+      },
+      "unfulfilled_orders": [],
+      "actual_capacity": null,
+      "meals_ok": 448,
+      "meals_blocked": 0,
+      "supplemental_ok_days": 56,
+      "direct_water_blocked_l": 0,
+      "direct_energy_blocked_wh": 0,
+      "rides_blocked": 0,
+      "facilities_closed_days": 0,
+      "maximum_queue": 0,
+      "max_wait_days": 0,
+      "cereal_ration_ok": 0,
+      "cereal_g_blocked": 0,
+      "quarters": [
+        {
+          "season": 1,
+          "meals_ok": 112,
+          "final_pending_orders": 0,
+          "end_stock": {
+            "depot_meals": 32,
+            "tank_l": 124,
+            "cabinet_wh": 700,
+            "home_raw": 3,
+            "home_ready": 3,
+            "home_packed": 2,
+            "external_meals": 48,
+            "pipe_water_remaining_l": 1532
+          }
+        },
+        {
+          "season": 2,
+          "meals_ok": 112,
+          "final_pending_orders": 0,
+          "end_stock": {
+            "depot_meals": 32,
+            "tank_l": 124,
+            "cabinet_wh": 700,
+            "home_raw": 3,
+            "home_ready": 3,
+            "home_packed": 2,
+            "external_meals": 96,
+            "pipe_water_remaining_l": 2988
+          }
+        },
+        {
+          "season": 3,
+          "meals_ok": 112,
+          "final_pending_orders": 0,
+          "end_stock": {
+            "depot_meals": 32,
+            "tank_l": 124,
+            "cabinet_wh": 700,
+            "home_raw": 3,
+            "home_ready": 3,
+            "home_packed": 2,
+            "external_meals": 144,
+            "pipe_water_remaining_l": 4444
+          }
+        },
+        {
+          "season": 4,
+          "meals_ok": 112,
+          "final_pending_orders": 0,
+          "end_stock": {
+            "depot_meals": 32,
+            "tank_l": 124,
+            "cabinet_wh": 700,
+            "home_raw": 3,
+            "home_ready": 3,
+            "home_packed": 2,
+            "external_meals": 192,
+            "pipe_water_remaining_l": 5900
+          }
+        }
+      ]
+    },
+    {
+      "scenario": "S3_DISRUPT",
+      "initial": {
+        "meal_equiv": 1270,
+        "drink": 237,
+        "water": 10104,
+        "power": 142500
+      },
+      "end": {
+        "meal_equiv": 136,
+        "drink": 84,
+        "water": 4762,
+        "power": 42780,
+        "cereal_g": 0
+      },
+      "consumed": {
+        "meal_equiv": 1134,
+        "water": 5342,
+        "power": 99720,
+        "drink": 153
+      },
+      "unfulfilled_orders": [
+        {
+          "id": "order:48",
+          "requested_day": 48,
+          "meal": 48,
+          "drink": 6
+        },
+        {
+          "id": "order:50",
+          "requested_day": 50,
+          "meal": 48,
+          "drink": 6
+        },
+        {
+          "id": "order:52",
+          "requested_day": 52,
+          "meal": 48,
+          "drink": 6
+        },
+        {
+          "id": "order:54",
+          "requested_day": 54,
+          "meal": 48,
+          "drink": 6
+        }
+      ],
+      "actual_capacity": null,
+      "meals_ok": 430,
+      "meals_blocked": 18,
+      "supplemental_ok_days": 44,
+      "direct_water_blocked_l": 0,
+      "direct_energy_blocked_wh": 0,
+      "rides_blocked": 0,
+      "facilities_closed_days": 0,
+      "maximum_queue": 6,
+      "max_wait_days": 11,
+      "cereal_ration_ok": 0,
+      "cereal_g_blocked": 0,
+      "quarters": [
+        {
+          "season": 1,
+          "meals_ok": 112,
+          "final_pending_orders": 3,
+          "end_stock": {
+            "depot_meals": 0,
+            "tank_l": 124,
+            "cabinet_wh": 700,
+            "home_raw": 3,
+            "home_ready": 3,
+            "home_packed": 2,
+            "external_meals": 22,
+            "pipe_water_remaining_l": 1532
+          }
+        },
+        {
+          "season": 2,
+          "meals_ok": 99,
+          "final_pending_orders": 6,
+          "end_stock": {
+            "depot_meals": 0,
+            "tank_l": 138,
+            "cabinet_wh": 1180,
+            "home_raw": 1,
+            "home_ready": 0,
+            "home_packed": 0,
+            "external_meals": 22,
+            "pipe_water_remaining_l": 1712
+          }
+        },
+        {
+          "season": 3,
+          "meals_ok": 107,
+          "final_pending_orders": 5,
+          "end_stock": {
+            "depot_meals": 8,
+            "tank_l": 124,
+            "cabinet_wh": 700,
+            "home_raw": 1,
+            "home_ready": 3,
+            "home_packed": 2,
+            "external_meals": 22,
+            "pipe_water_remaining_l": 3182
+          }
+        },
+        {
+          "season": 4,
+          "meals_ok": 112,
+          "final_pending_orders": 4,
+          "end_stock": {
+            "depot_meals": 56,
+            "tank_l": 124,
+            "cabinet_wh": 700,
+            "home_raw": 1,
+            "home_ready": 3,
+            "home_packed": 2,
+            "external_meals": 22,
+            "pipe_water_remaining_l": 4638
+          }
+        }
+      ]
+    },
+    {
+      "scenario": "S4_HIGH_WATER_CROP",
+      "initial": {
+        "meal_equiv": 1168,
+        "drink": 237,
+        "water": 6856,
+        "power": 142500
+      },
+      "end": {
+        "meal_equiv": 42,
+        "drink": 84,
+        "water": 1510,
+        "power": 42600,
+        "cereal_g": 0
+      },
+      "consumed": {
+        "meal_equiv": 1126,
+        "water": 5346,
+        "power": 99900,
+        "drink": 153
+      },
+      "unfulfilled_orders": [
+        {
+          "id": "order:44",
+          "requested_day": 44,
+          "meal": 48,
+          "drink": 6
+        },
+        {
+          "id": "order:46",
+          "requested_day": 46,
+          "meal": 48,
+          "drink": 6
+        },
+        {
+          "id": "order:48",
+          "requested_day": 48,
+          "meal": 48,
+          "drink": 6
+        },
+        {
+          "id": "order:50",
+          "requested_day": 50,
+          "meal": 48,
+          "drink": 6
+        },
+        {
+          "id": "order:52",
+          "requested_day": 52,
+          "meal": 48,
+          "drink": 6
+        },
+        {
+          "id": "order:54",
+          "requested_day": 54,
+          "meal": 48,
+          "drink": 6
+        }
+      ],
+      "actual_capacity": null,
+      "meals_ok": 438,
+      "meals_blocked": 10,
+      "supplemental_ok_days": 43,
+      "direct_water_blocked_l": 0,
+      "direct_energy_blocked_wh": 0,
+      "rides_blocked": 0,
+      "facilities_closed_days": 0,
+      "maximum_queue": 6,
+      "max_wait_days": 11,
+      "cereal_ration_ok": 0,
+      "cereal_g_blocked": 0,
+      "quarters": [
+        {
+          "season": 1,
+          "meals_ok": 112,
+          "final_pending_orders": 2,
+          "end_stock": {
+            "depot_meals": 0,
+            "tank_l": 124,
+            "cabinet_wh": 700,
+            "home_raw": 3,
+            "home_ready": 3,
+            "home_packed": 2,
+            "external_meals": 28,
+            "pipe_water_remaining_l": 472
+          }
+        },
+        {
+          "season": 2,
+          "meals_ok": 112,
+          "final_pending_orders": 3,
+          "end_stock": {
+            "depot_meals": 0,
+            "tank_l": 124,
+            "cabinet_wh": 700,
+            "home_raw": 3,
+            "home_ready": 3,
+            "home_packed": 2,
+            "external_meals": 8,
+            "pipe_water_remaining_l": 737
+          }
+        },
+        {
+          "season": 3,
+          "meals_ok": 107,
+          "final_pending_orders": 5,
+          "end_stock": {
+            "depot_meals": 0,
+            "tank_l": 134,
+            "cabinet_wh": 1000,
+            "home_raw": 4,
+            "home_ready": 0,
+            "home_packed": 0,
+            "external_meals": 36,
+            "pipe_water_remaining_l": 946
+          }
+        },
+        {
+          "season": 4,
+          "meals_ok": 107,
+          "final_pending_orders": 6,
+          "end_stock": {
+            "depot_meals": 0,
+            "tank_l": 134,
+            "cabinet_wh": 1000,
+            "home_raw": 3,
+            "home_ready": 0,
+            "home_packed": 0,
+            "external_meals": 16,
+            "pipe_water_remaining_l": 1376
+          }
+        }
+      ]
+    },
+    {
+      "scenario": "S5_ROAD_ONLY",
+      "initial": {
+        "meal_equiv": 96,
+        "drink": 237,
+        "water": 4451,
+        "power": 142500
+      },
+      "end": {
+        "meal_equiv": 8,
+        "drink": 219,
+        "water": 18,
+        "power": 65520,
+        "cereal_g": 0
+      },
+      "consumed": {
+        "meal_equiv": 88,
+        "water": 4433,
+        "power": 76980,
+        "drink": 18
+      },
+      "unfulfilled_orders": [
+        {
+          "id": "order:0",
+          "requested_day": 0,
+          "meal": 48,
+          "drink": 6
+        },
+        {
+          "id": "order:2",
+          "requested_day": 2,
+          "meal": 48,
+          "drink": 6
+        },
+        {
+          "id": "order:4",
+          "requested_day": 4,
+          "meal": 48,
+          "drink": 6
+        },
+        {
+          "id": "order:6",
+          "requested_day": 6,
+          "meal": 48,
+          "drink": 6
+        },
+        {
+          "id": "order:8",
+          "requested_day": 8,
+          "meal": 48,
+          "drink": 6
+        },
+        {
+          "id": "order:10",
+          "requested_day": 10,
+          "meal": 48,
+          "drink": 6
+        },
+        {
+          "id": "order:12",
+          "requested_day": 12,
+          "meal": 48,
+          "drink": 6
+        },
+        {
+          "id": "order:14",
+          "requested_day": 14,
+          "meal": 48,
+          "drink": 6
+        },
+        {
+          "id": "order:16",
+          "requested_day": 16,
+          "meal": 48,
+          "drink": 6
+        },
+        {
+          "id": "order:18",
+          "requested_day": 18,
+          "meal": 48,
+          "drink": 6
+        },
+        {
+          "id": "order:20",
+          "requested_day": 20,
+          "meal": 48,
+          "drink": 6
+        },
+        {
+          "id": "order:22",
+          "requested_day": 22,
+          "meal": 48,
+          "drink": 6
+        },
+        {
+          "id": "order:24",
+          "requested_day": 24,
+          "meal": 48,
+          "drink": 6
+        },
+        {
+          "id": "order:26",
+          "requested_day": 26,
+          "meal": 48,
+          "drink": 6
+        },
+        {
+          "id": "order:28",
+          "requested_day": 28,
+          "meal": 48,
+          "drink": 6
+        },
+        {
+          "id": "order:30",
+          "requested_day": 30,
+          "meal": 48,
+          "drink": 6
+        },
+        {
+          "id": "order:32",
+          "requested_day": 32,
+          "meal": 48,
+          "drink": 6
+        },
+        {
+          "id": "order:34",
+          "requested_day": 34,
+          "meal": 48,
+          "drink": 6
+        },
+        {
+          "id": "order:36",
+          "requested_day": 36,
+          "meal": 48,
+          "drink": 6
+        },
+        {
+          "id": "order:38",
+          "requested_day": 38,
+          "meal": 48,
+          "drink": 6
+        },
+        {
+          "id": "order:40",
+          "requested_day": 40,
+          "meal": 48,
+          "drink": 6
+        },
+        {
+          "id": "order:42",
+          "requested_day": 42,
+          "meal": 48,
+          "drink": 6
+        },
+        {
+          "id": "order:44",
+          "requested_day": 44,
+          "meal": 48,
+          "drink": 6
+        },
+        {
+          "id": "order:46",
+          "requested_day": 46,
+          "meal": 48,
+          "drink": 6
+        },
+        {
+          "id": "order:48",
+          "requested_day": 48,
+          "meal": 48,
+          "drink": 6
+        },
+        {
+          "id": "order:50",
+          "requested_day": 50,
+          "meal": 48,
+          "drink": 6
+        },
+        {
+          "id": "order:52",
+          "requested_day": 52,
+          "meal": 48,
+          "drink": 6
+        },
+        {
+          "id": "order:54",
+          "requested_day": 54,
+          "meal": 48,
+          "drink": 6
+        }
+      ],
+      "actual_capacity": null,
+      "meals_ok": 56,
+      "meals_blocked": 392,
+      "supplemental_ok_days": 2,
+      "direct_water_blocked_l": 247,
+      "direct_energy_blocked_wh": 0,
+      "rides_blocked": 0,
+      "facilities_closed_days": 0,
+      "maximum_queue": 28,
+      "max_wait_days": 55,
+      "cereal_ration_ok": 0,
+      "cereal_g_blocked": 0,
+      "quarters": [
+        {
+          "season": 1,
+          "meals_ok": 56,
+          "final_pending_orders": 7,
+          "end_stock": {
+            "depot_meals": 0,
+            "tank_l": 103,
+            "cabinet_wh": 1180,
+            "home_raw": 0,
+            "home_ready": 0,
+            "home_packed": 0,
+            "external_meals": 0,
+            "pipe_water_remaining_l": 0
+          }
+        },
+        {
+          "season": 2,
+          "meals_ok": 0,
+          "final_pending_orders": 14,
+          "end_stock": {
+            "depot_meals": 0,
+            "tank_l": 0,
+            "cabinet_wh": 1180,
+            "home_raw": 0,
+            "home_ready": 0,
+            "home_packed": 0,
+            "external_meals": 0,
+            "pipe_water_remaining_l": 0
+          }
+        },
+        {
+          "season": 3,
+          "meals_ok": 0,
+          "final_pending_orders": 21,
+          "end_stock": {
+            "depot_meals": 0,
+            "tank_l": 0,
+            "cabinet_wh": 1180,
+            "home_raw": 0,
+            "home_ready": 0,
+            "home_packed": 0,
+            "external_meals": 0,
+            "pipe_water_remaining_l": 0
+          }
+        },
+        {
+          "season": 4,
+          "meals_ok": 0,
+          "final_pending_orders": 28,
+          "end_stock": {
+            "depot_meals": 0,
+            "tank_l": 18,
+            "cabinet_wh": 1180,
+            "home_raw": 0,
+            "home_ready": 0,
+            "home_packed": 0,
+            "external_meals": 0,
+            "pipe_water_remaining_l": 0
+          }
+        }
+      ]
+    },
+    {
+      "scenario": "S2_LOCAL_COMBINED",
+      "initial": {
+        "meal_equiv": 1632,
+        "drink": 237,
+        "water": 11400,
+        "power": 142500
+      },
+      "end": {
+        "meal_equiv": 384,
+        "drink": 78,
+        "water": 6380,
+        "power": 48420,
+        "cereal_g": 0
+      },
+      "consumed": {
+        "meal_equiv": 1248,
+        "water": 5020,
+        "power": 94080,
+        "drink": 159
+      },
+      "unfulfilled_orders": [],
+      "actual_capacity": null,
+      "meals_ok": 416,
+      "meals_blocked": 32,
+      "supplemental_ok_days": 52,
+      "direct_water_blocked_l": 255,
+      "direct_energy_blocked_wh": 4560,
+      "rides_blocked": 18,
+      "facilities_closed_days": 16,
+      "maximum_queue": 3,
+      "max_wait_days": 5,
+      "cereal_ration_ok": 0,
+      "cereal_g_blocked": 0,
+      "quarters": [
+        {
+          "season": 1,
+          "meals_ok": 112,
+          "final_pending_orders": 1,
+          "end_stock": {
+            "depot_meals": 0,
+            "tank_l": 28,
+            "cabinet_wh": 700,
+            "home_raw": 3,
+            "home_ready": 3,
+            "home_packed": 2,
+            "external_meals": 96,
+            "pipe_water_remaining_l": 1628
+          }
+        },
+        {
+          "season": 2,
+          "meals_ok": 80,
+          "final_pending_orders": 0,
+          "end_stock": {
+            "depot_meals": 136,
+            "tank_l": 124,
+            "cabinet_wh": 700,
+            "home_raw": 11,
+            "home_ready": 3,
+            "home_packed": 2,
+            "external_meals": 96,
+            "pipe_water_remaining_l": 3344
+          }
+        },
+        {
+          "season": 3,
+          "meals_ok": 112,
+          "final_pending_orders": 0,
+          "end_stock": {
+            "depot_meals": 136,
+            "tank_l": 124,
+            "cabinet_wh": 700,
+            "home_raw": 11,
+            "home_ready": 3,
+            "home_packed": 2,
+            "external_meals": 144,
+            "pipe_water_remaining_l": 4800
+          }
+        },
+        {
+          "season": 4,
+          "meals_ok": 112,
+          "final_pending_orders": 0,
+          "end_stock": {
+            "depot_meals": 136,
+            "tank_l": 124,
+            "cabinet_wh": 700,
+            "home_raw": 11,
+            "home_ready": 3,
+            "home_packed": 2,
+            "external_meals": 192,
+            "pipe_water_remaining_l": 6256
+          }
+        }
+      ]
+    },
+    {
+      "scenario": "S3_COMBINED",
+      "initial": {
+        "meal_equiv": 1270,
+        "drink": 237,
+        "water": 10104,
+        "power": 142500
+      },
+      "end": {
+        "meal_equiv": 150,
+        "drink": 84,
+        "water": 5084,
+        "power": 48420,
+        "cereal_g": 0
+      },
+      "consumed": {
+        "meal_equiv": 1120,
+        "water": 5020,
+        "power": 94080,
+        "drink": 153
+      },
+      "unfulfilled_orders": [
+        {
+          "id": "order:48",
+          "requested_day": 48,
+          "meal": 48,
+          "drink": 6
+        },
+        {
+          "id": "order:50",
+          "requested_day": 50,
+          "meal": 48,
+          "drink": 6
+        },
+        {
+          "id": "order:52",
+          "requested_day": 52,
+          "meal": 48,
+          "drink": 6
+        },
+        {
+          "id": "order:54",
+          "requested_day": 54,
+          "meal": 48,
+          "drink": 6
+        }
+      ],
+      "actual_capacity": null,
+      "meals_ok": 416,
+      "meals_blocked": 32,
+      "supplemental_ok_days": 44,
+      "direct_water_blocked_l": 255,
+      "direct_energy_blocked_wh": 4560,
+      "rides_blocked": 18,
+      "facilities_closed_days": 16,
+      "maximum_queue": 6,
+      "max_wait_days": 11,
+      "cereal_ration_ok": 0,
+      "cereal_g_blocked": 0,
+      "quarters": [
+        {
+          "season": 1,
+          "meals_ok": 112,
+          "final_pending_orders": 3,
+          "end_stock": {
+            "depot_meals": 0,
+            "tank_l": 28,
+            "cabinet_wh": 700,
+            "home_raw": 3,
+            "home_ready": 3,
+            "home_packed": 2,
+            "external_meals": 22,
+            "pipe_water_remaining_l": 1628
+          }
+        },
+        {
+          "season": 2,
+          "meals_ok": 80,
+          "final_pending_orders": 6,
+          "end_stock": {
+            "depot_meals": 0,
+            "tank_l": 124,
+            "cabinet_wh": 700,
+            "home_raw": 5,
+            "home_ready": 3,
+            "home_packed": 2,
+            "external_meals": 22,
+            "pipe_water_remaining_l": 2048
+          }
+        },
+        {
+          "season": 3,
+          "meals_ok": 112,
+          "final_pending_orders": 5,
+          "end_stock": {
+            "depot_meals": 18,
+            "tank_l": 124,
+            "cabinet_wh": 700,
+            "home_raw": 5,
+            "home_ready": 3,
+            "home_packed": 2,
+            "external_meals": 22,
+            "pipe_water_remaining_l": 3504
+          }
+        },
+        {
+          "season": 4,
+          "meals_ok": 112,
+          "final_pending_orders": 4,
+          "end_stock": {
+            "depot_meals": 66,
+            "tank_l": 124,
+            "cabinet_wh": 700,
+            "home_raw": 5,
+            "home_ready": 3,
+            "home_packed": 2,
+            "external_meals": 22,
+            "pipe_water_remaining_l": 4960
+          }
+        }
+      ]
+    },
+    {
+      "scenario": "S3_COMBINED_RESERVE",
+      "initial": {
+        "meal_equiv": 1318,
+        "drink": 249,
+        "water": 10504,
+        "power": 147500
+      },
+      "end": {
+        "meal_equiv": 142,
+        "drink": 84,
+        "water": 5152,
+        "power": 48260,
+        "cereal_g": 0
+      },
+      "consumed": {
+        "meal_equiv": 1176,
+        "water": 5352,
+        "power": 99240,
+        "drink": 165
+      },
+      "unfulfilled_orders": [
+        {
+          "id": "order:48",
+          "requested_day": 48,
+          "meal": 48,
+          "drink": 6
+        },
+        {
+          "id": "order:50",
+          "requested_day": 50,
+          "meal": 48,
+          "drink": 6
+        },
+        {
+          "id": "order:52",
+          "requested_day": 52,
+          "meal": 48,
+          "drink": 6
+        },
+        {
+          "id": "order:54",
+          "requested_day": 54,
+          "meal": 48,
+          "drink": 6
+        }
+      ],
+      "actual_capacity": null,
+      "meals_ok": 440,
+      "meals_blocked": 8,
+      "supplemental_ok_days": 46,
+      "direct_water_blocked_l": 0,
+      "direct_energy_blocked_wh": 840,
+      "rides_blocked": 18,
+      "facilities_closed_days": 3,
+      "maximum_queue": 6,
+      "max_wait_days": 11,
+      "cereal_ration_ok": 0,
+      "cereal_g_blocked": 0,
+      "quarters": [
+        {
+          "season": 1,
+          "meals_ok": 112,
+          "final_pending_orders": 3,
+          "end_stock": {
+            "depot_meals": 0,
+            "tank_l": 408,
+            "cabinet_wh": 5700,
+            "home_raw": 3,
+            "home_ready": 3,
+            "home_packed": 2,
+            "external_meals": 22,
+            "pipe_water_remaining_l": 1648
+          }
+        },
+        {
+          "season": 2,
+          "meals_ok": 104,
+          "final_pending_orders": 6,
+          "end_stock": {
+            "depot_meals": 0,
+            "tank_l": 504,
+            "cabinet_wh": 5700,
+            "home_raw": 3,
+            "home_ready": 3,
+            "home_packed": 2,
+            "external_meals": 22,
+            "pipe_water_remaining_l": 1736
+          }
+        },
+        {
+          "season": 3,
+          "meals_ok": 112,
+          "final_pending_orders": 5,
+          "end_stock": {
+            "depot_meals": 12,
+            "tank_l": 504,
+            "cabinet_wh": 5700,
+            "home_raw": 3,
+            "home_ready": 3,
+            "home_packed": 2,
+            "external_meals": 22,
+            "pipe_water_remaining_l": 3192
+          }
+        },
+        {
+          "season": 4,
+          "meals_ok": 112,
+          "final_pending_orders": 4,
+          "end_stock": {
+            "depot_meals": 60,
+            "tank_l": 504,
+            "cabinet_wh": 5700,
+            "home_raw": 3,
+            "home_ready": 3,
+            "home_packed": 2,
+            "external_meals": 22,
+            "pipe_water_remaining_l": 4648
+          }
+        }
+      ]
+    },
+    {
+      "scenario": "PHYSICAL_C_SEPARATE",
+      "initial": {
+        "meal_equiv": 1632,
+        "drink": 237,
+        "water": 11400,
+        "cereal_g": 179200,
+        "power": 142500
+      },
+      "end": {
+        "meal_equiv": 288,
+        "drink": 69,
+        "water": 6024,
+        "cereal_g": 0,
+        "power": 41700
+      },
+      "consumed": {
+        "cereal_g": 179200,
+        "meal_equiv": 1344,
+        "water": 5376,
+        "power": 100800,
+        "drink": 168
+      },
+      "unfulfilled_orders": [],
+      "actual_capacity": null,
+      "meals_ok": 448,
+      "meals_blocked": 0,
+      "supplemental_ok_days": 56,
+      "direct_water_blocked_l": 0,
+      "direct_energy_blocked_wh": 0,
+      "rides_blocked": 0,
+      "facilities_closed_days": 0,
+      "maximum_queue": 0,
+      "max_wait_days": 0,
+      "cereal_ration_ok": 448,
+      "cereal_g_blocked": 0,
+      "quarters": [
+        {
+          "season": 1,
+          "meals_ok": 112,
+          "final_pending_orders": 0,
+          "end_stock": {
+            "depot_meals": 32,
+            "tank_l": 124,
+            "cabinet_wh": 700,
+            "home_raw": 3,
+            "home_ready": 3,
+            "home_packed": 2,
+            "external_meals": 48,
+            "pipe_water_remaining_l": 1532
+          }
+        },
+        {
+          "season": 2,
+          "meals_ok": 112,
+          "final_pending_orders": 0,
+          "end_stock": {
+            "depot_meals": 32,
+            "tank_l": 124,
+            "cabinet_wh": 700,
+            "home_raw": 3,
+            "home_ready": 3,
+            "home_packed": 2,
+            "external_meals": 96,
+            "pipe_water_remaining_l": 1456
+          }
+        },
+        {
+          "season": 3,
+          "meals_ok": 112,
+          "final_pending_orders": 0,
+          "end_stock": {
+            "depot_meals": 32,
+            "tank_l": 124,
+            "cabinet_wh": 700,
+            "home_raw": 3,
+            "home_ready": 3,
+            "home_packed": 2,
+            "external_meals": 144,
+            "pipe_water_remaining_l": 1456
+          }
+        },
+        {
+          "season": 4,
+          "meals_ok": 112,
+          "final_pending_orders": 0,
+          "end_stock": {
+            "depot_meals": 32,
+            "tank_l": 124,
+            "cabinet_wh": 700,
+            "home_raw": 3,
+            "home_ready": 3,
+            "home_packed": 2,
+            "external_meals": 192,
+            "pipe_water_remaining_l": 1456
+          }
+        }
+      ]
+    },
+    {
+      "scenario": "PHYSICAL_D_DRY_OUTAGE",
+      "initial": {
+        "meal_equiv": 1632,
+        "drink": 237,
+        "water": 10444,
+        "cereal_g": 134400,
+        "power": 142500
+      },
+      "end": {
+        "meal_equiv": 576,
+        "drink": 96,
+        "water": 6187,
+        "cereal_g": 0,
+        "power": 47460
+      },
+      "consumed": {
+        "cereal_g": 134400,
+        "meal_equiv": 1056,
+        "water": 4257,
+        "power": 95040,
+        "drink": 141
+      },
+      "unfulfilled_orders": [
+        {
+          "id": "order:48",
+          "requested_day": 48,
+          "meal": 48,
+          "drink": 6
+        },
+        {
+          "id": "order:50",
+          "requested_day": 50,
+          "meal": 48,
+          "drink": 6
+        },
+        {
+          "id": "order:52",
+          "requested_day": 52,
+          "meal": 48,
+          "drink": 6
+        },
+        {
+          "id": "order:54",
+          "requested_day": 54,
+          "meal": 48,
+          "drink": 6
+        }
+      ],
+      "actual_capacity": null,
+      "meals_ok": 352,
+      "meals_blocked": 96,
+      "supplemental_ok_days": 44,
+      "direct_water_blocked_l": 951,
+      "direct_energy_blocked_wh": 0,
+      "rides_blocked": 42,
+      "facilities_closed_days": 0,
+      "maximum_queue": 7,
+      "max_wait_days": 13,
+      "cereal_ration_ok": 336,
+      "cereal_g_blocked": 44800,
+      "quarters": [
+        {
+          "season": 1,
+          "meals_ok": 112,
+          "final_pending_orders": 0,
+          "end_stock": {
+            "depot_meals": 32,
+            "tank_l": 124,
+            "cabinet_wh": 700,
+            "home_raw": 3,
+            "home_ready": 3,
+            "home_packed": 2,
+            "external_meals": 48,
+            "pipe_water_remaining_l": 3272
+          }
+        },
+        {
+          "season": 2,
+          "meals_ok": 21,
+          "final_pending_orders": 7,
+          "end_stock": {
+            "depot_meals": 0,
+            "tank_l": 0,
+            "cabinet_wh": 1180,
+            "home_raw": 30,
+            "home_ready": 0,
+            "home_packed": 0,
+            "external_meals": 432,
+            "pipe_water_remaining_l": 0
+          }
+        },
+        {
+          "season": 3,
+          "meals_ok": 107,
+          "final_pending_orders": 4,
+          "end_stock": {
+            "depot_meals": 125,
+            "tank_l": 124,
+            "cabinet_wh": 700,
+            "home_raw": 22,
+            "home_ready": 3,
+            "home_packed": 2,
+            "external_meals": 336,
+            "pipe_water_remaining_l": 1335
+          }
+        },
+        {
+          "season": 4,
+          "meals_ok": 112,
+          "final_pending_orders": 4,
+          "end_stock": {
+            "depot_meals": 125,
+            "tank_l": 124,
+            "cabinet_wh": 700,
+            "home_raw": 22,
+            "home_ready": 3,
+            "home_packed": 2,
+            "external_meals": 384,
+            "pipe_water_remaining_l": 1456
+          }
+        }
+      ]
+    },
+    {
+      "scenario": "PHYSICAL_H_RESERVE",
+      "initial": {
+        "meal_equiv": 1632,
+        "drink": 237,
+        "water": 11426,
+        "cereal_g": 180114,
+        "power": 142500
+      },
+      "end": {
+        "meal_equiv": 576,
+        "drink": 96,
+        "water": 7169,
+        "cereal_g": 45714,
+        "power": 47460
+      },
+      "consumed": {
+        "cereal_g": 134400,
+        "meal_equiv": 1056,
+        "water": 4257,
+        "power": 95040,
+        "drink": 141
+      },
+      "unfulfilled_orders": [
+        {
+          "id": "order:48",
+          "requested_day": 48,
+          "meal": 48,
+          "drink": 6
+        },
+        {
+          "id": "order:50",
+          "requested_day": 50,
+          "meal": 48,
+          "drink": 6
+        },
+        {
+          "id": "order:52",
+          "requested_day": 52,
+          "meal": 48,
+          "drink": 6
+        },
+        {
+          "id": "order:54",
+          "requested_day": 54,
+          "meal": 48,
+          "drink": 6
+        }
+      ],
+      "actual_capacity": null,
+      "meals_ok": 352,
+      "meals_blocked": 96,
+      "supplemental_ok_days": 44,
+      "direct_water_blocked_l": 951,
+      "direct_energy_blocked_wh": 0,
+      "rides_blocked": 42,
+      "facilities_closed_days": 0,
+      "maximum_queue": 7,
+      "max_wait_days": 13,
+      "cereal_ration_ok": 336,
+      "cereal_g_blocked": 44800,
+      "quarters": [
+        {
+          "season": 1,
+          "meals_ok": 112,
+          "final_pending_orders": 0,
+          "end_stock": {
+            "depot_meals": 32,
+            "tank_l": 124,
+            "cabinet_wh": 700,
+            "home_raw": 3,
+            "home_ready": 3,
+            "home_packed": 2,
+            "external_meals": 48,
+            "pipe_water_remaining_l": 4254
+          }
+        },
+        {
+          "season": 2,
+          "meals_ok": 21,
+          "final_pending_orders": 7,
+          "end_stock": {
+            "depot_meals": 0,
+            "tank_l": 0,
+            "cabinet_wh": 1180,
+            "home_raw": 30,
+            "home_ready": 0,
+            "home_packed": 0,
+            "external_meals": 432,
+            "pipe_water_remaining_l": 0
+          }
+        },
+        {
+          "season": 3,
+          "meals_ok": 107,
+          "final_pending_orders": 4,
+          "end_stock": {
+            "depot_meals": 125,
+            "tank_l": 124,
+            "cabinet_wh": 700,
+            "home_raw": 22,
+            "home_ready": 3,
+            "home_packed": 2,
+            "external_meals": 336,
+            "pipe_water_remaining_l": 1335
+          }
+        },
+        {
+          "season": 4,
+          "meals_ok": 112,
+          "final_pending_orders": 4,
+          "end_stock": {
+            "depot_meals": 125,
+            "tank_l": 124,
+            "cabinet_wh": 700,
+            "home_raw": 22,
+            "home_ready": 3,
+            "home_packed": 2,
+            "external_meals": 384,
+            "pipe_water_remaining_l": 1456
+          }
+        }
+      ]
+    },
+    {
+      "scenario": "PHYSICAL_H_LOCAL_RESERVE",
+      "initial": {
+        "meal_equiv": 1632,
+        "drink": 237,
+        "water": 11426,
+        "cereal_g": 180114,
+        "power": 142500
+      },
+      "end": {
+        "meal_equiv": 533,
+        "drink": 90,
+        "water": 6144,
+        "cereal_g": 914,
+        "power": 44880
+      },
+      "consumed": {
+        "cereal_g": 179200,
+        "meal_equiv": 1099,
+        "water": 5282,
+        "power": 97620,
+        "drink": 147
+      },
+      "unfulfilled_orders": [
+        {
+          "id": "order:50",
+          "requested_day": 50,
+          "meal": 48,
+          "drink": 6
+        },
+        {
+          "id": "order:52",
+          "requested_day": 52,
+          "meal": 48,
+          "drink": 6
+        },
+        {
+          "id": "order:54",
+          "requested_day": 54,
+          "meal": 48,
+          "drink": 6
+        }
+      ],
+      "actual_capacity": null,
+      "meals_ok": 395,
+      "meals_blocked": 53,
+      "supplemental_ok_days": 44,
+      "direct_water_blocked_l": 0,
+      "direct_energy_blocked_wh": 0,
+      "rides_blocked": 42,
+      "facilities_closed_days": 0,
+      "maximum_queue": 7,
+      "max_wait_days": 13,
+      "cereal_ration_ok": 448,
+      "cereal_g_blocked": 0,
+      "quarters": [
+        {
+          "season": 1,
+          "meals_ok": 112,
+          "final_pending_orders": 0,
+          "end_stock": {
+            "depot_meals": 32,
+            "tank_l": 2904,
+            "cabinet_wh": 700,
+            "home_raw": 3,
+            "home_ready": 3,
+            "home_packed": 2,
+            "external_meals": 48,
+            "pipe_water_remaining_l": 1474
+          }
+        },
+        {
+          "season": 2,
+          "meals_ok": 64,
+          "final_pending_orders": 7,
+          "end_stock": {
+            "depot_meals": 0,
+            "tank_l": 1758,
+            "cabinet_wh": 1180,
+            "home_raw": 0,
+            "home_ready": 0,
+            "home_packed": 0,
+            "external_meals": 432,
+            "pipe_water_remaining_l": 0
+          }
+        },
+        {
+          "season": 3,
+          "meals_ok": 107,
+          "final_pending_orders": 3,
+          "end_stock": {
+            "depot_meals": 152,
+            "tank_l": 2904,
+            "cabinet_wh": 700,
+            "home_raw": 0,
+            "home_ready": 3,
+            "home_packed": 2,
+            "external_meals": 288,
+            "pipe_water_remaining_l": 310
+          }
+        },
+        {
+          "season": 4,
+          "meals_ok": 112,
+          "final_pending_orders": 3,
+          "end_stock": {
+            "depot_meals": 152,
+            "tank_l": 2904,
+            "cabinet_wh": 700,
+            "home_raw": 0,
+            "home_ready": 3,
+            "home_packed": 2,
+            "external_meals": 336,
+            "pipe_water_remaining_l": 1456
+          }
+        }
+      ]
+    }
+  ],
+  "negative_zero": {
+    "pending_orders": 28,
+    "meals_blocked": 427,
+    "direct_water_blocked_l": 4422
+  },
+  "world_clock": {
+    "day_index": 0,
+    "day_minutes": 1440,
+    "days_per_month": 14,
+    "days_per_week": 7,
+    "months_per_year": 4,
+    "real_seconds_per_game_day": 7200
+  },
+  "actual_capacity": null,
+  "actual_district_country_id": null,
+  "physical_mapping": [
+    {
+      "regional_scenario": "C_SEPARATE",
+      "season": "N_spring",
+      "cereal_input_fraction": 0.9999999926641212,
+      "gross_life_water_input_fraction": 0.9999999796225468,
+      "local_cereal_source_g": 44800,
+      "local_water_source_l": 2800,
+      "regional_cereal_unmet_t": 1e-05,
+      "regional_net_water_unmet_m3": 0.0075,
+      "actual_capacity": null
+    },
+    {
+      "regional_scenario": "C_SEPARATE",
+      "season": "N_summer",
+      "cereal_input_fraction": 1.0,
+      "gross_life_water_input_fraction": 0.9999999999999999,
+      "local_cereal_source_g": 44800,
+      "local_water_source_l": 2800,
+      "regional_cereal_unmet_t": -0.0,
+      "regional_net_water_unmet_m3": 0.0,
+      "actual_capacity": null
+    },
+    {
+      "regional_scenario": "C_SEPARATE",
+      "season": "N_autumn",
+      "cereal_input_fraction": 1.0,
+      "gross_life_water_input_fraction": 1.0,
+      "local_cereal_source_g": 44800,
+      "local_water_source_l": 2800,
+      "regional_cereal_unmet_t": 0.0,
+      "regional_net_water_unmet_m3": 0.0,
+      "actual_capacity": null
+    },
+    {
+      "regional_scenario": "C_SEPARATE",
+      "season": "N_winter",
+      "cereal_input_fraction": 1.0,
+      "gross_life_water_input_fraction": 1.0,
+      "local_cereal_source_g": 44800,
+      "local_water_source_l": 2800,
+      "regional_cereal_unmet_t": 0.0,
+      "regional_net_water_unmet_m3": 0.0,
+      "actual_capacity": null
+    },
+    {
+      "regional_scenario": "D_DRY_OUTAGE",
+      "season": "N_spring",
+      "cereal_input_fraction": 1.0,
+      "gross_life_water_input_fraction": 1.6215338735429627,
+      "local_cereal_source_g": 44800,
+      "local_water_source_l": 4540,
+      "regional_cereal_unmet_t": 0.0,
+      "regional_net_water_unmet_m3": 0.0,
+      "actual_capacity": null
+    },
+    {
+      "regional_scenario": "D_DRY_OUTAGE",
+      "season": "N_summer",
+      "cereal_input_fraction": 0.0,
+      "gross_life_water_input_fraction": 0.03735561650104792,
+      "local_cereal_source_g": 0,
+      "local_water_source_l": 104,
+      "regional_cereal_unmet_t": 1363.1632,
+      "regional_net_water_unmet_m3": 127834.61355777629,
+      "actual_capacity": null
+    },
+    {
+      "regional_scenario": "D_DRY_OUTAGE",
+      "season": "N_autumn",
+      "cereal_input_fraction": 0.9999999926641212,
+      "gross_life_water_input_fraction": 1.0,
+      "local_cereal_source_g": 44800,
+      "local_water_source_l": 2800,
+      "regional_cereal_unmet_t": 9.999999974752427e-06,
+      "regional_net_water_unmet_m3": 0.0,
+      "actual_capacity": null
+    },
+    {
+      "regional_scenario": "D_DRY_OUTAGE",
+      "season": "N_winter",
+      "cereal_input_fraction": 1.0,
+      "gross_life_water_input_fraction": 1.0,
+      "local_cereal_source_g": 44800,
+      "local_water_source_l": 2800,
+      "regional_cereal_unmet_t": 0.0,
+      "regional_net_water_unmet_m3": 0.0,
+      "actual_capacity": null
+    },
+    {
+      "regional_scenario": "H_RESERVE",
+      "season": "N_spring",
+      "cereal_input_fraction": 2.0204081557797156,
+      "gross_life_water_input_fraction": 1.9723680435570694,
+      "local_cereal_source_g": 90514,
+      "local_water_source_l": 5522,
+      "regional_cereal_unmet_t": 0.0,
+      "regional_net_water_unmet_m3": 0.0,
+      "actual_capacity": null
+    },
+    {
+      "regional_scenario": "H_RESERVE",
+      "season": "N_summer",
+      "cereal_input_fraction": 0.0,
+      "gross_life_water_input_fraction": 0.03735561650104792,
+      "local_cereal_source_g": 0,
+      "local_water_source_l": 104,
+      "regional_cereal_unmet_t": 1e-05,
+      "regional_net_water_unmet_m3": 0.0075,
+      "actual_capacity": null
+    },
+    {
+      "regional_scenario": "H_RESERVE",
+      "season": "N_autumn",
+      "cereal_input_fraction": 1.0,
+      "gross_life_water_input_fraction": 1.0,
+      "local_cereal_source_g": 44800,
+      "local_water_source_l": 2800,
+      "regional_cereal_unmet_t": 0.0,
+      "regional_net_water_unmet_m3": 0.0,
+      "actual_capacity": null
+    },
+    {
+      "regional_scenario": "H_RESERVE",
+      "season": "N_winter",
+      "cereal_input_fraction": 1.0,
+      "gross_life_water_input_fraction": 1.0,
+      "local_cereal_source_g": 44800,
+      "local_water_source_l": 2800,
+      "regional_cereal_unmet_t": 0.0,
+      "regional_net_water_unmet_m3": 0.0,
+      "actual_capacity": null
+    }
+  ],
+  "regional_reference": "W134 P147 dimensionless scenario supply fraction mapped to synthetic unit caps. No actual household/province allocation. W135 cereal kg is not converted to arbitrary meals. C/D/H source-release fractions are regional input/demand, not served fractions so H seasonal preloading and closures remain explicit. Cereal quantities 400g/person/day separate from full meal plan. Water input/gross need mapped to hypothetical local L; not actual allocation.",
+  "reservation_limit": "Daily W131 planned reservations are stable IDs with status history; a cancelled commute or clinical visit is retained, not automatically rebooked. Delivery orders persist until eventual service; no real appointment itinerary rescheduling."
+}

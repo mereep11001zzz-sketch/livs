@@ -1,0 +1,19 @@
+# WORLD135 人体寸法・測定部位の一次資料
+計測値は原資料の公表統計のみ。個別データ、人体メッシュ、スキャン画像、既存モデルの利用なし。数値は設計値ではなく比較資料であり同一個体の値を示さない。正確な断面輪郭や内部骨格位置・股関節中心は特定できない。
+
+## 一次資料
+1. **河内まき子・持丸正明 (2006), AIST/HQL人体寸法・形状データベース2003 H18PRO-503**。[統計PDF p1–4](https://www.airc.aist.go.jp/dhrt/fbodydb/2003_Statistics.pdf)・[寸法定義](https://www.airc.aist.go.jp/dhrt/fbodydb/data/index.html)・[概要](https://www.airc.aist.go.jp/dhrt/fbodydb/)・[断面定義表](https://www.airc.aist.go.jp/dhrt/fbodydb/model/index.html)・[計測方法](https://www.airc.aist.go.jp/dhrt/fbodydb/measure/measure.html)。日本の青年層男性49（20–30歳）女性48（21–35歳）、2003年。公表統計p1–2男性、p3–4女性、定義番号を対応。代表性はこの集団に限定。公開数値は引用指定に従い引用。本データベース個人データは申込・同意が必要。[FAQ](https://www.airc.aist.go.jp/dhrt/dhdb-faq.html)にクラウド生成AIへの提供済み全データ入力不可の明記あり。今回取得なし。一般公開は無制限の再配布ライセンスとは見なさず、必要数値のみを参照用に記録。
+2. **Gordon et al. (2014), 2012 Anthropometric Survey of U.S. Army Personnel: Methods and Summary Statistics, NATICK/TR-15/007, ADA611869**。[原報告](https://dacowits.defense.gov/LinkClick.aspx?fileticket=EbsKcm6A10U%3D&portalid=48)・[原データの公開元](https://ph.health.mil/topics/workplacehealth/ergo/Pages/Anthropometric-Database.aspx)・[Army公式説明](https://www.army.mil/article/188601/for_good_measure_natick_releases_raw_data_from_army_wide_anthropometric_survey)。米陸軍の男女別 working sample 男4082、女1986（2010–12年）、統計は合算しない。報告書および測定値は無制限公開と確認。3Dデータは非公開。臀囲#16 p75、股下高#27、立位臀幅#50、下腿側大腿囲#60 p163。原報告本文の検索抽出から値を確認、PDFバイトの直接取得は失敗した。未確認パーセンタイルは空欄。
+3. **Hotzman et al. (2011), Measurer’s Handbook: US Army and Marine Corps Anthropometric Surveys, NATICK/TR-11/017**。[公式報告の大学ミラー](https://mreed.umtri.umich.edu/Anthro/Hotzman_2011_ANSURIII_Measurements_a548497.pdf)。p155 thigh circumference は臀溝点を基準に大腿軸に垂直に測る、両脚が触れない幅・筋弛緩。p164–167 waist circumference/depth/height は臍（omphalion）高さ、安静呼吸・直立。最狭ウエストとは別。資料内写真・図は転載せず、測定法のみ参照。
+4. **Zhou et al. (2016), Anthropometry model generation based on ANSUR II database**, International Journal of the Digital Human 1(4), 321–343。[出版社](https://www.inderscience.com/info/e_inarticle.php?artid=84584)・[著者公開本文](https://www.researchgate.net/publication/317634404_Anthropometry_model_generation_based_on_ANSUR_II_database)。公表されたANSUR測定とPCAモデルの比較（Table 1–2）より男性の手測定平均: 大腿囲625mm, 臍囲941mm, 臍高1056mm。女性: 大腿囲616.1mm, 臍囲860.9mm, 臍高980.1mm, 臍前後深さ213mm, 横幅299.9mm。平均は独立統計で、PCA形状のモデル実体は未使用。本文の複製ライセンス未確認、数値のみ参照。
+5. **SHIP 3D photonic body scanning study** [The site of waist measurement impacts the estimation of visceral fat](https://www.cambridge.org/core/journals/british-journal-of-nutrition/article/site-of-waist-measurement-impacts-the-estimation-of-visceral-fat-results-from-threedimensional-photonic-body-scanning/4C47C7E6A9EF81375E89683BD563557C)。211人、男103、23–77歳、ドイツ北東部、足肩幅・腕30–45度外転。最低肋骨と腸骨稜間の最小幅/最小周、臀最大囲を腸骨稜～股下範囲、臀溝近くの大腿囲を区別。臀幅・周長と断面位置の自動測定を目視と水平断で再確認する手法を参考にする。個体データまたは図の利用なし。ライセンス未確認。
+6. **How shape-based anthropometry can complement traditional anthropometric techniques: a cross-sectional study** [Scientific Reports 2020](https://pmc.ncbi.nlm.nih.gov/articles/PMC7376175/)。胸骨剣状突起、前上腸骨棘(ASIS)ほか骨指標を標定してローカル座標系を作成し、体幹断面を2mm間隔で抽出する。形状と寸法の独立評価が必要。元メッシュや画像未取得、ライセンス未確認。
+
+## 配置・検査の提案
+- AISTの臀突幅#34・同前後厚#47は同一定義面、#35・#46は大転子の位置。#36最大幅は別面で、#37・#50・#65は最大腿囲面。脚分岐面/臀溝/股下/股関節中心は別物。AIST断面定義では S9=腸骨稜, S6=臀突, S3=臀溝下縁, S1=股下100mm下。S4/S5はS3～S6中間、S7/S8はS6～S9中間。外包を一つの中央リングに集約しない。
+- AISTの形状比較座標は腸骨稜左右点から定義し、体幹形状重ね合わせ時に腸骨稜レベルの前後径中心に合わせて上下・前後移動。床高さのみで異なる身体を固定しない。
+- 旧Mの中央人工リングの幅374.27mm・AP299.42mmはAIST男性臀突位置のP95 346.2/273.8mmより大きい。ただし人工リングと人体臀突高さが同一と確認できないので参考診断であり、不自然さの直接証明にはならない。
+- 肌表面が前後対称になる必要はない。実測幅・奥行き・周長・高さがあっても曲面・断面の曲率・前後配分は一意にならず、人体連続性は未確認。採用作風と実測資料の役割を混ぜず、次は同一姿勢の複数実測断面および支持の対応表を別に確立。新形状は合格候補ではなく診断。
+
+## 独立外観判定
+[公表寸法の比較図](WORLD135-measurement-basis.png)・[実メッシュ広域5視点](WORLD135-matched-wide.jpg)・[旧と同一クロップ5視点](WORLD135-matched-crop.jpg)・[候補判定と描画手順](visual-findings.md)。F/Gとも外観不合格。旧人工固定リングを外すと棚は減るが、人体の張りとして自然な股と腿への連続は未成立。実測幅だけで合格させない。

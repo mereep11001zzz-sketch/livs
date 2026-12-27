@@ -1,0 +1,274 @@
+[
+  {
+    "path": "w129-air/profiles.npz",
+    "sha256": "2ec189c169cdcd0322b15c2a1dc3c33c07e2055385f91f89ccf46d1fd6fee062",
+    "scope": "W129 local 1D periodic contact, 3.2km/14.4s, retained/donor/MC",
+    "usage": "NOT geographically indexed precipitation/runoff",
+    "arrays": {
+      "200_1_donor": [
+        16,
+        4
+      ],
+      "200_1_MC": [
+        16,
+        4
+      ],
+      "200_1_retained": [
+        16,
+        4
+      ],
+      "200_0.5_donor": [
+        16,
+        4
+      ],
+      "200_0.5_MC": [
+        16,
+        4
+      ],
+      "200_0.5_retained": [
+        16,
+        4
+      ],
+      "100_1_donor": [
+        32,
+        4
+      ],
+      "100_1_MC": [
+        32,
+        4
+      ],
+      "100_1_retained": [
+        32,
+        4
+      ],
+      "100_0.5_donor": [
+        32,
+        4
+      ],
+      "100_0.5_MC": [
+        32,
+        4
+      ],
+      "100_0.5_retained": [
+        32,
+        4
+      ],
+      "50_1_donor": [
+        64,
+        4
+      ],
+      "50_1_MC": [
+        64,
+        4
+      ],
+      "50_1_retained": [
+        64,
+        4
+      ],
+      "50_0.5_donor": [
+        64,
+        4
+      ],
+      "50_0.5_MC": [
+        64,
+        4
+      ],
+      "50_0.5_retained": [
+        64,
+        4
+      ]
+    }
+  },
+  {
+    "path": "w129-air/audit-arrays.npz",
+    "sha256": "e1629fee304caaefc1f3f01e7d8ef4d5ff87f8fbd9798c06ca0a6fc5cf0599ed",
+    "scope": "W129 local independent audit",
+    "usage": "NOT rainfall / runoff",
+    "arrays": {
+      "wet20.0_initial": [
+        2,
+        6
+      ],
+      "wet20.0_final": [
+        2,
+        6
+      ],
+      "wet20.0_edges": [
+        3
+      ],
+      "dry20.0_initial": [
+        2,
+        6
+      ],
+      "dry20.0_final": [
+        2,
+        6
+      ],
+      "dry20.0_edges": [
+        3
+      ],
+      "wet-20.0_initial": [
+        2,
+        6
+      ],
+      "wet-20.0_final": [
+        2,
+        6
+      ],
+      "wet-20.0_edges": [
+        3
+      ],
+      "wet0.0_initial": [
+        2,
+        6
+      ],
+      "wet0.0_final": [
+        2,
+        6
+      ],
+      "wet0.0_edges": [
+        3
+      ]
+    }
+  },
+  {
+    "path": "w123-atmosphere/atmos-arrays.npz",
+    "sha256": "471afa4fc0b07b2530c6ac0a5fafff810fe7bf6feee44c63ed1b630d7259c0dc",
+    "scope": "W123 two dry 320-cell slabs, 2h, passive tracer",
+    "usage": "NOT seasonal precipitation / runoff; no hydrologic closure",
+    "arrays": {
+      "stable_rest_initial": [
+        2,
+        320,
+        5
+      ],
+      "stable_rest_final": [
+        2,
+        320,
+        5
+      ],
+      "unstable_initial": [
+        2,
+        320,
+        5
+      ],
+      "unstable_final": [
+        2,
+        320,
+        5
+      ],
+      "unstable_no_vertical_initial": [
+        2,
+        320,
+        5
+      ],
+      "unstable_no_vertical_final": [
+        2,
+        320,
+        5
+      ],
+      "unstable_no_gravity_initial": [
+        2,
+        320,
+        5
+      ],
+      "unstable_no_gravity_final": [
+        2,
+        320,
+        5
+      ],
+      "coupled_thermal_initial": [
+        2,
+        320,
+        5
+      ],
+      "coupled_thermal_final": [
+        2,
+        320,
+        5
+      ],
+      "r": [
+        320,
+        3
+      ],
+      "area": [
+        320
+      ]
+    }
+  },
+  {
+    "path": "w135-hydro/source/W112-climate-comparison.npz",
+    "sha256": "ac93f5606cf8d331bd840d2ebc5939f0be534a2af6887e0cd53856571b553929",
+    "scope": "W112 D/G/GL 31,755 patch-cell seasonal P and global annual P only",
+    "usage": "Use precip ratios only as separate sensitivity proxy, NOT runoff",
+    "arrays": {
+      "case": [
+        3
+      ],
+      "rows": [
+        31755
+      ],
+      "cols": [
+        31755
+      ],
+      "territory_reference_or_existing": [
+        31755
+      ],
+      "height_D_m": [
+        31755
+      ],
+      "precip_mm_model_season_native_coarse": [
+        3,
+        4,
+        31755
+      ],
+      "global_annual_precip_mm_float32": [
+        3,
+        300,
+        600
+      ]
+    }
+  },
+  {
+    "path": "w134-hydro/source/seasonal-water.npz",
+    "sha256": "ae5735cf86dc6255c4faaff740deaff55283e34caea7299e65765f01c2cb33b4",
+    "scope": "W109/L historical 4×300×600 seasonal land-water fields",
+    "usage": "Only actual gridded runoff input recovered in this audit",
+    "arrays": {
+      "land_P": [
+        4,
+        300,
+        600
+      ],
+      "land_E": [
+        4,
+        300,
+        600
+      ],
+      "runoff": [
+        4,
+        300,
+        600
+      ],
+      "snowfall": [
+        4,
+        300,
+        600
+      ],
+      "melt": [
+        4,
+        300,
+        600
+      ],
+      "net_storage": [
+        4,
+        300,
+        600
+      ],
+      "land_fraction": [
+        300,
+        600
+      ]
+    }
+  }
+]
