@@ -1,0 +1,214 @@
+{
+  "candidate_sha256": "6bba080ff19a1fe6e8982ca580ed6c9b6fc54cb6b9effed820b4faf77772b0f7",
+  "clock_sha256": "a527698c926c9e44fc5d8c5ac6ad75c949f1249de19349aaa74ae7f1e97adac2",
+  "tests": [
+    {
+      "name": "liquid_at_5",
+      "passed": true,
+      "actual": [
+        5.0,
+        20.0,
+        0.0
+      ],
+      "expected": [
+        5,
+        20,
+        0
+      ]
+    },
+    {
+      "name": "freeze_half",
+      "passed": true,
+      "actual": [
+        0.0,
+        10.0,
+        10.0
+      ],
+      "expected": [
+        0,
+        10,
+        10
+      ]
+    },
+    {
+      "name": "boundary_all_liquid",
+      "passed": true,
+      "actual": [
+        0.0,
+        20.0,
+        0.0
+      ],
+      "expected": [
+        0,
+        20,
+        0
+      ]
+    },
+    {
+      "name": "boundary_all_solid",
+      "passed": true,
+      "actual": [
+        0.0,
+        0.0,
+        20.0
+      ],
+      "expected": [
+        0,
+        0,
+        20
+      ]
+    },
+    {
+      "name": "solid_at_minus_7",
+      "passed": true,
+      "actual": [
+        -7.0,
+        0.0,
+        20.0
+      ],
+      "expected": [
+        -7,
+        0,
+        20
+      ]
+    },
+    {
+      "name": "no_water_soil",
+      "passed": true,
+      "actual": [
+        -8.0,
+        0.0,
+        0.0
+      ],
+      "expected": [
+        -8,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "melt_3_of_8",
+      "passed": true,
+      "actual": [
+        0.0,
+        3.0,
+        5.0
+      ],
+      "expected": [
+        0,
+        3,
+        5
+      ]
+    },
+    {
+      "name": "cycle_full_freeze_then_melt",
+      "passed": true,
+      "energy_J_m2": -13452228.0,
+      "state_after_freeze": [
+        -6.0,
+        0.0,
+        37.0
+      ],
+      "state_after_melt": [
+        4.0,
+        37.0,
+        0.0
+      ]
+    },
+    {
+      "name": "random_2048_analytic_phase_points",
+      "passed": true,
+      "phase_relative_error": 2.2946052967563062e-14,
+      "enthalpy_relative_error": 1.965652385094387e-16,
+      "count": 2048
+    },
+    {
+      "name": "mass_negative",
+      "passed": true
+    },
+    {
+      "name": "capacity_negative",
+      "passed": true
+    },
+    {
+      "name": "capacity_nan",
+      "passed": true
+    },
+    {
+      "name": "mass_nan",
+      "passed": true
+    },
+    {
+      "name": "infinite_enthalpy",
+      "passed": true
+    },
+    {
+      "name": "no_store",
+      "passed": true
+    },
+    {
+      "name": "ice_resistance_and_equal_opposite_flux",
+      "passed": true,
+      "flux_sum": -5.551115123125783e-17,
+      "max_error": 0.0
+    },
+    {
+      "name": "ice_albedo_boundary",
+      "passed": true
+    },
+    {
+      "name": "clock_actual_ice_replay_56_3600",
+      "passed": true,
+      "steps": 24,
+      "all_fields_bit_exact": true,
+      "reloads": 4,
+      "remaining_numerator": 6888,
+      "energy_relative": 2.4401130802936423e-16,
+      "water_relative": 1.413023952072139e-16,
+      "freeze_mm": 0.0,
+      "melt_mm": 60.0,
+      "max_ice_mm": 9.121755159075567
+    },
+    {
+      "name": "clock_actual_ice_replay_56_1800",
+      "passed": true,
+      "steps": 48,
+      "all_fields_bit_exact": true,
+      "reloads": 4,
+      "remaining_numerator": 6888,
+      "energy_relative": 2.6619415421385187e-16,
+      "water_relative": 1.413023952072139e-16,
+      "freeze_mm": 0.0,
+      "melt_mm": 59.73127456300111,
+      "max_ice_mm": 9.561076634516231
+    },
+    {
+      "name": "clock_actual_ice_replay_365_3600",
+      "passed": true,
+      "steps": 156,
+      "all_fields_bit_exact": true,
+      "reloads": 4,
+      "remaining_numerator": 131295,
+      "energy_relative": 1.2422393863313088e-15,
+      "water_relative": 2.826047904144278e-16,
+      "freeze_mm": 1255.4280718784971,
+      "melt_mm": 59.132479050724136,
+      "max_ice_mm": 85.3089813365027
+    },
+    {
+      "name": "clock_actual_ice_replay_365_1800",
+      "passed": true,
+      "steps": 313,
+      "all_fields_bit_exact": true,
+      "reloads": 4,
+      "remaining_numerator": 30495,
+      "energy_relative": 1.0647766168554075e-15,
+      "water_relative": 5.652095808288556e-16,
+      "freeze_mm": 1261.3891232818796,
+      "melt_mm": 58.484812488322206,
+      "max_ice_mm": 86.80622293531181
+    }
+  ],
+  "pass_count": 21,
+  "fail_count": 0
+}

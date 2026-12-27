@@ -1,0 +1,126 @@
+id,name,scope,dependencies,acceptance,source,status,group,dependency_level,broad_status,limited_qualification,current_lane
+V01,作風体系,visual,,人物/自然/建築/物の同一照明比較と独立美観合格,catalog-core.csv,candidate,0,0,candidate,,not specifically tested by this wave
+V02,資料調査・権利追跡,visual,,全参照が版・取得元・用途を再取得可能；流用禁止検査,catalog-core.csv,candidate,1,0,candidate,,not specifically tested by this wave
+V03,統一多視点原画,visual,V01 V02,同一姿勢・投影・尺度、見えない部分は補完ラベル、別視点の整合,catalog-core.csv,candidate,2,1,candidate,,human partial
+V04,画像生成と編集,visual,V01 V03,固定箇所不変、別個体の区別、独立視覚採点；画像を3D合格としない,catalog-core.csv,candidate,3,2,candidate,,not specifically tested by this wave
+V05,構図・光・色,visual,V01,屋内外・昼夜・肌/素材の白飛び/黒潰れ、同条件再撮影,catalog-core.csv,candidate,4,1,candidate,,not specifically tested by this wave
+V06,視覚比較・欠陥診断,visual,V03 V05,正常/欠陥/未知形状を盲検識別、未確認を拒否,catalog-core.csv,candidate,5,2,candidate,,human partial
+V07,動画・動作可視化,visual,V05,時刻整合・接地/貫通の再現、コード動画と実機の区別,catalog-core.csv,candidate,6,2,candidate,,not specifically tested by this wave
+V08,UIグラフィック・UX,visual,V01,解像度/色覚/字幕/フォーカス/操作で独立試遊,catalog-core.csv,candidate,7,1,candidate,,not specifically tested by this wave
+V09,ブランド・印刷表示,visual,V01 V02,16pxから看板、1色、識別、実物配置と権利,catalog-core.csv,candidate,8,1,candidate,,not specifically tested by this wave
+V10,テクスチャ生成・処理,visual,V01 V02,照明依存しない色、継ぎ目/反復/解像度・物理の同期,catalog-core.csv,candidate,9,1,candidate,,not specifically tested by this wave
+V11,視覚多様性・一貫性,visual,V01 V03,未知ID・異なる特徴・同一個体の再現、単なる色替え不可,catalog-core.csv,candidate,10,2,candidate,,not specifically tested by this wave
+V12,カメラ・表情演出,visual,V05 V08,自由視点・酔い対策・見切れ/身体視野・相手認識,catalog-core.csv,candidate,11,2,candidate,,not specifically tested by this wave
+M01,共通形状表現・座標契約,modeling,V02,単位/軸/左右/スケール、同seed、再読込の一致,catalog-core.csv,candidate,12,1,candidate,,human partial
+M02,解剖資料→内部支持,modeling,V03 M01,アンカー、包含、密度と重心、層相互接触、別体格,catalog-core.csv,candidate,13,2,candidate,,human partial
+M03,独自連続曲面・局所スカルプ,modeling,V03 M01 M02,5視点、密断面、接合の曲率、自己交差/退化0、非局所差分なし、未知形状,catalog-core.csv,candidate,14,3,candidate,,human partial
+M04,頭蓋・眼窩・顔,modeling,M02 M03,顔5視点、瞼厚/眼球/接続、開閉・表情、年齢/左右差,catalog-core.csv,candidate,15,4,candidate,,not specifically tested by this wave
+M05,胴・肩腋・骨盤股臀,modeling,M02 M03,自然な曲面、先端/皺/折返し・貫通、断面・運動、異体格,catalog-core.csv,candidate,16,4,candidate,,human partial
+M06,腕脚・手足・指,modeling,M02 M03,五指・親指、開握・接地・関節域、形状差,catalog-core.csv,candidate,17,4,candidate,,not specifically tested by this wave
+M07,体格・年齢・遺伝・個体制御,modeling,M02 M03 M04 M05 M06,男女/成長/体脂肪筋力/左右差、境界・複合・未知入力,catalog-core.csv,candidate,18,5,candidate,,not specifically tested by this wave
+M08,表情・歯・口内部・舌,modeling,M04,瞬き・閉口・発話/咀嚼の連続、衝突・視覚,catalog-core.csv,candidate,19,5,candidate,,not specifically tested by this wave
+M09,皮膚・肌色・微細形状,modeling,V10 M02 M07,実寸・肌色/凹凸、変形時質感・基底色の保持,catalog-core.csv,candidate,20,6,candidate,,not specifically tested by this wave
+M10,髪・体毛・眉まつ毛,modeling,M04 V10,毛根、結ぶ/ほどく/染色、頭形差、動的接触,catalog-core.csv,candidate,21,5,candidate,,not specifically tested by this wave
+M11,布と服・靴・アクセサリ,modeling,M01 M07 V10,体格違い、重さ/伸び/着脱、動的貫通、実物所有,catalog-core.csv,candidate,22,6,candidate,,not specifically tested by this wave
+M12,メッシュ品質・UV/ベイク,modeling,M01 M03 V10,閉包・トポロジー・面向き、UV distortion/縫目、再読込,catalog-core.csv,candidate,23,4,candidate,,not specifically tested by this wave
+M13,リグ・ウェイト・補正変形,modeling,M02 M07 M12,範囲・荷重・極端姿勢、肩股顔手の破綻なし,catalog-core.csv,candidate,24,6,candidate,,not specifically tested by this wave
+M14,LOD/簡略化・衝突形状,modeling,M12,視覚誤差/実用判定・体積・重心・同ID、性能実測,catalog-core.csv,candidate,25,5,candidate,,not specifically tested by this wave
+M15,動物種別身体・毛羽鱗,modeling,M01 M02 M03,種の構造・運動・成長・変形、独立生態評価,catalog-core.csv,candidate,26,4,candidate,,not specifically tested by this wave
+M16,植物構造生成・成長,modeling,M01 M03,異種/剪定/風/季節成長、同一個体時系列,catalog-core.csv,candidate,27,4,candidate,,not specifically tested by this wave
+M17,菌類・群集と子実体,modeling,M01,領域と個体生成・枯死分解・水分関係,catalog-core.csv,candidate,28,2,candidate,,not specifically tested by this wave
+M18,硬質部品・機構,modeling,M01,接続・干渉・負荷・交換、未知設計の機能,catalog-core.csv,candidate,29,2,candidate,,not specifically tested by this wave
+M19,家具・道具・生活設備,modeling,M18 M07,届く/持てる/座れる、別体格、正しい失敗,catalog-core.csv,candidate,30,6,candidate,,not specifically tested by this wave
+M20,建築・構造・設備,modeling,M18 M19,構造/動線/機能/容量/改装後再計算、独立3D,catalog-core.csv,candidate,31,7,candidate,,not specifically tested by this wave
+M21,道路鉄道・橋トンネル,modeling,M18 M20,勾配・支持・交差/容積・連続移動と実機性能,catalog-core.csv,candidate,32,8,candidate,,not specifically tested by this wave
+M22,車両・船舶・航空民間機,modeling,M18 M19 M14,荷重移動/駆動/操作・実寸と修理,catalog-core.csv,candidate,33,7,candidate,,not specifically tested by this wave
+M23,地形・岩石・地下,modeling,M01 V10,連続境界・流域/掘削/支持・摩擦/水,catalog-core.csv,candidate,34,2,candidate,,not specifically tested by this wave
+M24,水と環境の視覚資産,modeling,M23 V10,物理状態同期、局地・遠景・時間変化、素材の違い,catalog-core.csv,candidate,35,3,candidate,,not specifically tested by this wave
+M25,資産輸出と編集往復,modeling,M12 M13 M14,書出→独立読込→同一表示/衝突/ID/再編集,catalog-core.csv,candidate,36,7,candidate,M25-SIGNED-STATIC-PROFILE-R3 (W141; rechecked native input W142),engine partial
+E01,独自実行環境とビルド,engine,,クリーンビルド→Windows起動→同じ場面、ログ/異常終了,catalog-core.csv,candidate,37,0,candidate,,engine partial
+E02,レンダラ/ライティング,engine,E01 V05,実GPU比較/画質/フレーム時間、単独/街区/昼夜,catalog-core.csv,candidate,38,2,candidate,,engine partial
+E03,アセット管理・ストリーミング,engine,E01 M25,同一ID/変化保存・遠近往復、不要ロードなし,catalog-core.csv,candidate,39,8,candidate,,engine partial
+E04,入力・視点・アクセシビリティ,engine,E01 V08,入力遅延・再割当・両デバイス同条件・酔い対策,catalog-core.csv,candidate,40,2,candidate,,engine partial
+E05,座標・球体世界・時刻,engine,E01,世界一周/極地/時差・境界・長時間精度,catalog-core.csv,candidate,41,1,candidate,"E-CLOCK-SCHEDULE-R02 (W141; physical clock subset, not world coordinate/tick)",engine partial
+E06,衝突・剛体・接触,engine,E01 M14,落下/滑り/段差/複数物・保存・貫通判定,catalog-core.csv,candidate,42,6,candidate,,engine partial
+E07,関節・筋力・疲労・姿勢,engine,E06 M13,同身長異組成、負荷疲労、失敗・回復、動作実際,catalog-core.csv,candidate,43,7,candidate,,not specifically tested by this wave
+E08,運動計画・接地・握り,engine,E04 E06 E07,未知路面/道具/寸法、転倒立直し、反応・失敗,catalog-core.csv,candidate,44,8,candidate,,not specifically tested by this wave
+E09,柔体・布髪・生物組織,engine,M10 M11 E06,質量/伸び/接触、激しい動き、時間収束・性能,catalog-core.csv,candidate,45,7,candidate,,not specifically tested by this wave
+E10,車両・環境物理,engine,E06 M22,速度/荷重/座席/積荷、実経路、操作モード,catalog-core.csv,candidate,46,8,candidate,,not specifically tested by this wave
+E11,音響・環境音・音楽,engine,E01,遮蔽/距離・反射・同時音源・字幕/音量・権利検査,catalog-core.csv,candidate,47,1,candidate,,not specifically tested by this wave
+E12,声・言語・対話音,engine,E11 M08,同人物・認識限界/字幕切替/遅延、音声の権利,catalog-core.csv,candidate,48,6,candidate,,not specifically tested by this wave
+E13,インタラクション・編集UI,engine,E04 E06 V08,直接操作/目的/委任、未見対象、取り消し/保存,catalog-core.csv,candidate,49,7,candidate,,engine partial
+E14,AI認識・判断・目的,engine,E08,視聴覚制約、異個体、重要選択保留、失敗後再計画,catalog-core.csv,candidate,50,9,candidate,,engine partial
+E15,データ契約・イベント因果,engine,E01 E05,競合/重複/再実行、整合と由来、未知入力拒否,catalog-core.csv,candidate,51,2,candidate,,engine partial
+E16,保存・分岐・復元,engine,E15,強制停止/再接続/旧版移行、二重更新なし,catalog-core.csv,candidate,52,3,candidate,,engine partial
+E17,マルチ・同期・地域分散,engine,E04 E15 E16,100人規模目標実測、遅延/通信切/重複取引・ID,catalog-core.csv,candidate,53,4,candidate,,not specifically tested by this wave
+E18,遠近シミュレーション・大規模,engine,E03 E15 E17,大量個体の保存量/速度、遠近同個体、金/物/時刻の一致,catalog-core.csv,candidate,54,9,candidate,,not specifically tested by this wave
+E19,性能計測・並列スケジューラ,engine,E01 E02 E18,60/120FPS別設定、p99、メモリ、実PCの測定,catalog-core.csv,candidate,55,10,candidate,,engine partial
+E20,PC配布・互換性・設定,engine,E01 E16 E19,Windows実機再インストール・セーブ互換、操作確認,catalog-core.csv,candidate,56,11,candidate,,not specifically tested by this wave
+E21,拡張ランタイム・権限,engine,E15 E17,互換性/不正入力/マルチ権限、無効化時の安全な復元,catalog-core.csv,candidate,57,5,candidate,,not specifically tested by this wave
+P01,研究・代替方式選定,pipeline,V02,制約固定・対照・反例・未知入力、ライセンス根拠,catalog-core.csv,candidate,58,1,candidate,,not specifically tested by this wave
+P02,評価契約と合否管理,pipeline,P01,不合格1件/未知1件/偽ハッシュ/欠損を拒否、全合格だけ候補通過,catalog-core.csv,candidate,59,2,candidate,,not specifically tested by this wave
+P03,再現・編集原本・資産保存,pipeline,P02,別環境再現/原本再読込、取り直し、同じID,catalog-core.csv,candidate,60,3,candidate,P03 fixed ZIP profile (W140; rechecked W142),not specifically tested by this wave
+P04,統合回帰・未知テスト,pipeline,P02 P03,正常/負例/境界/未知/旧採用退行、独立再実行,catalog-core.csv,candidate,61,4,candidate,,not specifically tested by this wave
+P05,自動化・エージェント分担,pipeline,P02 P03,別担当リプレイ/競合検出、保存点から再開,catalog-core.csv,candidate,62,4,candidate,,not specifically tested by this wave
+P06,デバッグ可視化と計測,pipeline,V06 V07 P03,原因切分け・表示値と原データ一致、保存,catalog-core.csv,candidate,63,4,candidate,,not specifically tested by this wave
+P07,最適化と継続改善,pipeline,P04 P06,性能と品質、コスト、再現性、後継採否,catalog-core.csv,candidate,64,5,candidate,,not specifically tested by this wave
+P08,ゲーム体験・統合試遊,pipeline,E13 E14 E16 P04,食事/休息/勤務/移動・意図/自律・保存実機、本人承認,catalog-core.csv,candidate,65,10,candidate,,not specifically tested by this wave
+SW01,livs-world-identity-and-provenance,基盤,E15 E16,同型10個から割当・移動・変化・再読込でID/出所/数量完全一致,../w139-skill-world/catalog-world.csv,candidate,66,4,candidate,,engine partial
+SW02,livs-causal-state-and-affordance,基盤,SW01 SW19,新規道具の形状・権利・能力から実行/代替/不能理由を導出,../w139-skill-world/catalog-world.csv,candidate,68,6,candidate,,engine partial
+SW03,livs-world-event-atomicity,基盤,SW01 SW04,2人が同時に最後の品を購入、予約・在庫・履歴・支払を1件のみ成立,../w139-skill-world/catalog-world.csv,candidate,70,6,candidate,,not specifically tested by this wave
+SW04,livs-authority-and-knowledge,基盤,SW01,物理アクセス/許可/知覚/記録公開が独立し、本人が知る範囲のみ表示,../w139-skill-world/catalog-world.csv,candidate,69,5,candidate,,not specifically tested by this wave
+SW05,livs-time-calendar-and-astronomy,基盤,SW01,一時計、12倍速、7日週、56日年、緯度/日照/時差/独立月相の境界往復一致,../w139-skill-world/catalog-world.csv,candidate,71,5,candidate,,engine partial
+SW06,livs-persistent-simulation-lod,基盤,SW01 SW03 SW05,近→遠→近/地域移管で同一個体・数量・関係/履歴維持、5億規模負荷測定,../w139-skill-world/catalog-world.csv,candidate,72,7,candidate,,not specifically tested by this wave
+SW07,livs-reproducible-history-and-migration,基盤,SW01 SW03 SW05,保存再起動→旧版移行→ソロ分岐、元世界不変・所有/時刻/因果一致,../w139-skill-world/catalog-world.csv,candidate,73,7,candidate,,engine partial
+SW08,livs-autonomy-control-handoff,基盤,SW02 SW04 SW05 SW07,本人操作/委任/離脱継続、期限付き就職を保留・承認・失効で一回実行,../w139-skill-world/catalog-world.csv,candidate,74,8,candidate,,not specifically tested by this wave
+SW09,livs-long-horizon-scenario-qualification,基盤,SW01 SW05 SW07,独立した代表街区と未使用生態・物体・生活シナリオを固定seedから再現,../w139-skill-world/catalog-world.csv,candidate,75,8,candidate,,not specifically tested by this wave
+SW10,livs-planet-multiscale-coordinate,土地自然,SW05,球体/緯経度/極地/実寸m/局所原点の往復誤差上限を固定、7大陸海域連続,../w139-skill-world/catalog-world.csv,candidate,76,6,candidate,,not specifically tested by this wave
+SW11,livs-geology-topography-and-landform,土地自然,SW10,標高地質と崖/洞窟/地下メッシュ一致、全境界標高・勾配・質量収支,../w139-skill-world/catalog-world.csv,candidate,77,7,candidate,,not specifically tested by this wave
+SW12,livs-earthworks-and-ground-contact,土地自然,SW11 SW19,地層別掘削/埋立/排水/滑り/沈下が土砂量・道具・権利と一致,../w139-skill-world/catalog-world.csv,candidate,78,8,candidate,,not specifically tested by this wave
+SW13,livs-hydrology-groundwater-and-snow,土地自然,SW11 SW05,全流域P-E-R-ΔS収支、貯留/雪/地下水/季節・排水の同状態再生,../w139-skill-world/catalog-world.csv,candidate,79,8,candidate,,world partial
+SW14,livs-global-weather-enthalpy-and-transport,土地自然,SW10 SW11 SW13,旧17/17・5対比・heldout30/30、全球質量・熱・水分・周期と局地視界一致,../w139-skill-world/catalog-world.csv,candidate,80,9,candidate,,world partial
+SW15,livs-surface-and-ocean-fluid,土地自然,SW10 SW13 SW14,河川/海岸/船/浮力/濡れ/波/潮位/塩分を同じ水の状態で検証,../w139-skill-world/catalog-world.csv,candidate,81,10,candidate,,world partial
+SW16,livs-ecosystem-resource-cycle,土地自然,SW11 SW13 SW14 SW01,生育・採取・分解・土壌還元・枯渇で資源物量を追跡、再生履歴保持,../w139-skill-world/catalog-world.csv,candidate,82,10,candidate,,not specifically tested by this wave
+SW17,livs-plant-physiology-and-propagation,土地自然,SW16 SW13 SW14,気温・根域・水・栄養・剪定を変え、分岐/生育/収穫/遺伝が同履歴から再現,../w139-skill-world/catalog-world.csv,candidate,83,11,candidate,,not specifically tested by this wave
+SW18,livs-animal-fungal-population-behavior,土地自然,SW16 SW06 SW02,種固有感覚・移動・養育/群れ・繁殖・健康・死亡で同個体/資源の履歴一致,../w139-skill-world/catalog-world.csv,candidate,84,11,candidate,,not specifically tested by this wave
+SW19,livs-material-mechanical-contract,物と場所,SW01,機械/布材質の寸法・密度・接触・荷重・破損・外観を試験片と同様に再現,../w139-skill-world/catalog-world.csv,candidate,67,5,candidate,,not specifically tested by this wave
+SW20,livs-part-assembly-and-repair,物と場所,SW01 SW19 SW02,新規部品互換/加工・分解・交換・工具・時間・部品在庫を照合,../w139-skill-world/catalog-world.csv,candidate,85,7,candidate,,not specifically tested by this wave
+SW21,livs-spatial-storage-and-placement,物と場所,SW02 SW19,異体格/棚/容器で支持・内寸・質量/通行・取出・操作が成立,../w139-skill-world/catalog-world.csv,candidate,86,7,candidate,,not specifically tested by this wave
+SW22,livs-appliance-control-and-network-ports,物と場所,SW19 SW21,機器上操作と補助UI同状態、供給制約/流量/消費/故障で機能一致,../w139-skill-world/catalog-world.csv,candidate,87,8,candidate,,not specifically tested by this wave
+SW23,livs-building-space-and-structure,物と場所,SW11 SW19 SW21 SW22 SW04,敷地/許可/費用/材料/施工/実寸/支持/動線/設備/改装を整合,../w139-skill-world/catalog-world.csv,candidate,88,9,candidate,,not specifically tested by this wave
+SW24,livs-transport-vehicle-dynamics,物と場所,SW19 SW22 SW15 SW12,車重・積載・重心・燃料・車内個体/荷物/接触、故障/整備の差を実操作で測定,../w139-skill-world/catalog-world.csv,candidate,89,11,candidate,,not specifically tested by this wave
+SW25,livs-infrastructure-climate-and-sensing,物と場所,SW14 SW22 SW23 SW04,電水通信/断熱換気/音・臭気・視界/災害の局所到達と個体反応一致,../w139-skill-world/catalog-world.csv,candidate,90,10,candidate,,not specifically tested by this wave
+SW26,livs-recipe-food-and-material-transformation,暮らし,SW16 SW19 SW20 SW01,原材料・重量/品質/鮮度・温度/時間/味・栄養をレシピ変更と実調理で照合,../w139-skill-world/catalog-world.csv,candidate,91,11,candidate,,not specifically tested by this wave
+SW27,livs-domestic-care-and-cleaning,暮らし,SW02 SW21 SW22,洗濯/掃除/衛生・着替え/手入れで汚れ・水/電力/服・収納状態変化と時間保存,../w139-skill-world/catalog-world.csv,candidate,92,9,candidate,,not specifically tested by this wave
+SW28,livs-shopping-and-retail-service,暮らし,SW03 SW21 SW26 SW33,買物リスト/陳列/在庫/購入/代替/配送・料金・実着手の数量一致,../w139-skill-world/catalog-world.csv,candidate,94,13,candidate,,not specifically tested by this wave
+SW29,livs-work-training-and-skill-growth,暮らし,SW02 SW08 SW26,同職業の直接/委任/失敗・練習から成果・報酬・経験・疲労差、回復/技能転移,../w139-skill-world/catalog-world.csv,candidate,95,12,candidate,,not specifically tested by this wave
+SW30,livs-life-planning-discovery-and-relationships,暮らし,SW02 SW04 SW08,趣味発見/誘い/自由訪問・旅程/家族・日課/関係の選択と履歴、双方同意,../w139-skill-world/catalog-world.csv,candidate,96,9,candidate,,not specifically tested by this wave
+SW31,livs-rest-circadian-and-healthcare,暮らし,SW05 SW08 SW25,睡眠/休息体力回復・時刻独立（マルチ）/疲労/受診予約/処置・待ち行列、回復の個体差,../w139-skill-world/catalog-world.csv,candidate,97,11,candidate,,not specifically tested by this wave
+SW32,livs-autonomous-activity-session,暮らし,SW02 SW08 SW27 SW29 SW31,24h/112日生活・勤務・買物・移動・休息、直接操作↔委任で実在庫/時刻一致,../w139-skill-world/catalog-world.csv,candidate,98,13,candidate,,not specifically tested by this wave
+SW33,livs-production-logistics-and-resilience,社会経済,SW03 SW16 SW20 SW24 SW25,5国/街区、食料水/他品目・配送遅延/保管/リサイクル/不足と権利/備蓄・災害を保存,../w139-skill-world/catalog-world.csv,candidate,93,12,candidate,,not specifically tested by this wave
+SW34,livs-traffic-demand-and-capacity,社会経済,SW24 SW23 SW05,駅/道路/船/航空・時刻表、予約・積載・混雑/運休で経路/所要時間が実測変化,../w139-skill-world/catalog-world.csv,candidate,99,12,candidate,,not specifically tested by this wave
+SW35,livs-organizations-and-governance,社会経済,SW04 SW03 SW07,組織作成・役職/選挙/規則・承認/権限・国地域制度改定の履歴と適用範囲,../w139-skill-world/catalog-world.csv,candidate,100,8,candidate,,not specifically tested by this wave
+SW36,livs-contract-and-dispute-procedure,社会経済,SW03 SW04 SW35,雇用/売買/賃貸・変更/不履行→記録と証拠の相談/調停/司法手続、当事者/第三者の知識分離,../w139-skill-world/catalog-world.csv,candidate,101,9,candidate,,not specifically tested by this wave
+SW37,livs-market-credit-and-business,社会経済,SW03 SW20 SW33 SW35,売上/費用/需要/在庫/債務/賃金/投資・架空会社株債/合併と市場の整合。現実金融取引無し,../w139-skill-world/catalog-world.csv,candidate,102,13,candidate,,not specifically tested by this wave
+SW38,livs-fiscal-public-service-and-diplomacy,社会経済,SW35 SW36 SW37 SW34 SW33,税収/借入/予算/公共施設人口容量/外交/条約/移住・供給経済変化を同会計で再生,../w139-skill-world/catalog-world.csv,candidate,103,14,candidate,,not specifically tested by this wave
+SW39,livs-civilization-history-and-population,社会文化,SW10 SW16 SW05 SW07,文明発祥/交流経路/歴史イベント→177地域・5億整数人口、家族/都市/居住/資源/文化整合,../w139-skill-world/catalog-world.csv,candidate,104,11,candidate,,not specifically tested by this wave
+SW40,livs-language-and-communication,社会文化,SW04 SW30 SW35,自由発言/意図/音声・翻訳の表示と本人知識の分離、情報伝播・信頼/権限の結果,../w139-skill-world/catalog-world.csv,candidate,105,10,candidate,,not specifically tested by this wave
+SW41,livs-culture-events-creative-rights,社会文化,SW35 SW30 SW37 SW02,家庭・文化・行事・競技・作品の創作/保存/役割/利用権/設備/予約/実参加を整合,../w139-skill-world/catalog-world.csv,candidate,106,14,candidate,,not specifically tested by this wave
+SW42,livs-technology-diffusion-and-industry,社会文化,SW39 SW37 SW29 SW20,研究→試作→教育→地域製造→流通、技術の存在と利用可能性を分離,../w139-skill-world/catalog-world.csv,candidate,107,14,candidate,,not specifically tested by this wave
+SW43,livs-simulation-extension-and-runtime-contract,基盤,SW01 SW06 SW07 SW09,新拡張/操作補助/LODでも世界事実、物理、品質を維持、別担当ゲーム実行とFPS/ユーザ確認,../w139-skill-world/catalog-world.csv,candidate,108,9,candidate,,not specifically tested by this wave
+SW44,livs-climate-source-and-supply-quality-gate,土地自然,SW13 SW14 SW09 SW33,凍結出典と水量/気候holdout/権利/供給容量を区別。未合格気候から容量採用しない,../w139-skill-world/catalog-world.csv,candidate,109,13,candidate,,world partial
+SW45,livs-population-services-and-neighborhood-generation,社会経済,SW39 SW23 SW33 SW34 SW38,住宅/世帯・職業/学校・医療/介護・店舗/文化施設・インフラ需要と実容量、地域間差を同人口で検証,../w139-skill-world/catalog-world.csv,candidate,110,15,candidate,,not specifically tested by this wave
+SW46,livs-information-disaster-recovery,基盤,SW25 SW33 SW34 SW36 SW07,災害→供給遮断/避難/対応・復旧・報告の状態遷移、実職員と距離を再生,../w139-skill-world/catalog-world.csv,candidate,111,13,candidate,,not specifically tested by this wave
+SW47,livs-brand-catalog-and-original-identity,社会文化,SW37 SW41 SW20 SW28,メーカー/ブランド/作者/SKU/商品個体・権利・価格/評価/店の区別と原創性、未使用品へ同契約,../w139-skill-world/catalog-world.csv,candidate,112,15,candidate,,not specifically tested by this wave
+SW48,livs-original-atlas-and-reference-derivation,土地自然,SW10 SW11,7大陸・5大洋・3〜4主島と離島を元格子/縮尺/海路で検証、別の国・文化に原典対応,../w139-skill-world/catalog-world.csv,candidate,113,8,candidate,,not specifically tested by this wave
+SW49,livs-tectonic-and-geomorphic-regionalization,土地自然,SW11 SW12 SW13,高山・海溝・地溝・高原・盆地・平野の地質因果と流域/切断を検証、最高8500/最深10500候補維持,../w139-skill-world/catalog-world.csv,candidate,114,9,candidate,,not specifically tested by this wave
+SW50,livs-ocean-atmosphere-coupling,土地自然,SW05 SW14 SW15,天体/海面/大気/地形の交換を数理保存し全独立気候地域・季節・水蒸気経路を成立,../w139-skill-world/catalog-world.csv,candidate,115,11,candidate,,world partial
+SW51,livs-hydrologic-ecological-classification,土地自然,SW13 SW16 SW17,逆勾配0、恒常湖/季節湖/湿地・氷床/露岩・土壌/植生・居住適地の因果と四季収支維持,../w139-skill-world/catalog-world.csv,candidate,116,12,candidate,,world partial
+SW52,livs-civilization-causal-history-builder,社会文化,SW39 SW05 SW16 SW34,17流域・交流と複数独立文明の歴史イベント、国域/都市/組織と世代関係の因果を再生成,../w139-skill-world/catalog-world.csv,candidate,117,13,candidate,,not specifically tested by this wave
+SW53,livs-household-accounting-and-currency,社会経済,SW03 SW35 SW37 SW38,個人/共同家計・残高・現金/口座/カード/架空両替・税/借入・所有を複式保存,../w139-skill-world/catalog-world.csv,candidate,118,15,candidate,,not specifically tested by this wave
+SW54,livs-lifespan-development-and-care,暮らし,SW08 SW29 SW31 SW07,成長速度・栄養運動・年齢/疾病/障害・親/兄弟/介護・生物学的限界、死亡/記録/継承を検証,../w139-skill-world/catalog-world.csv,candidate,119,13,candidate,,not specifically tested by this wave
+SW55,livs-appearance-care-and-customizer-state,暮らし,SW27 SW20 SW19 SW41,美容技能・髪/化粧/ネイル/服・手入れ/着用/設計図共有で生来状態と一時状態を区別,../w139-skill-world/catalog-world.csv,candidate,120,15,candidate,,not specifically tested by this wave
+SW56,livs-collaborative-intent-and-concurrency,暮らし,SW02 SW08 SW03,協力作業の役割/身体部位/注意資源、操作省略と割込みが実行結果/時刻/資源一致,../w139-skill-world/catalog-world.csv,candidate,121,9,candidate,,not specifically tested by this wave
+SW57,livs-personality-emotion-and-social-memory,暮らし,SW30 SW04 SW40,内心/表出・複数感情・経験/個性/評判・非言語反応、相手観測でのみ理解と学習,../w139-skill-world/catalog-world.csv,candidate,122,11,candidate,,not specifically tested by this wave
+SW58,livs-housing-family-and-career-decisions,暮らし,SW29 SW30 SW53 SW45 SW34,住居/同居/保育/教育/資格/応募/働き方/交渉と能力・資源・期限・体験の相互作用,../w139-skill-world/catalog-world.csv,candidate,123,16,candidate,,not specifically tested by this wave
+SW59,livs-session-branch-and-admin-rights,基盤,SW07 SW08 SW43 SW35,ソロ分岐/複数開始/専用サーバー/オフライン/創作共有/世界設定合意/管理権限、元状態を保持,../w139-skill-world/catalog-world.csv,candidate,124,10,candidate,,not specifically tested by this wave

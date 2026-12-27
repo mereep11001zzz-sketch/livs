@@ -1,0 +1,59 @@
+{
+  "scope": "Synthetic intended range annual results unaffected; extremes are outside meaningful physical domain. No unrestricted phase function certification: extreme finite input must be bounded/rejected before future broader use.",
+  "rows": [
+    {
+      "input": [
+        1e+308,
+        1e+308,
+        0.0
+      ],
+      "output": [
+        0.0,
+        1e+308,
+        0.0
+      ],
+      "reconstructed": null,
+      "closure_pass": false,
+      "warnings": [
+        "overflow encountered in multiply",
+        "overflow encountered in multiply",
+        "overflow encountered in multiply",
+        "overflow encountered in multiply",
+        "overflow encountered in multiply",
+        "invalid value encountered in scalar divide",
+        "overflow encountered in scalar multiply",
+        "invalid value encountered in multiply"
+      ]
+    },
+    {
+      "input": [
+        1.0,
+        1e+308,
+        0.0
+      ],
+      "output": [
+        2.3889154323936935e+304,
+        1.0,
+        0.0
+      ],
+      "reconstructed": 1e+308,
+      "closure_pass": true,
+      "warnings": []
+    },
+    {
+      "input": [
+        20.0,
+        -3340000.0,
+        0.0
+      ],
+      "output": [
+        0.0,
+        10.0,
+        10.0
+      ],
+      "reconstructed": -3340000.0,
+      "closure_pass": true,
+      "warnings": []
+    }
+  ]
+}

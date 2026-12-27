@@ -1,0 +1,18 @@
+{
+ "scope": "independent native room heldout, current interface subject to exact candidate confirmation",
+ "inputs": [
+ "wait 7",
+ "door A 37 qa-37-1 aya 0",
+ "door A 37 qa-37-1 aya 0",
+ "door A 61 qa-37-1 aya 1",
+ "door B 88 qa-no-grant aya 0",
+ "door A 25 qa-stale aya 0",
+ "wait 29",
+ "door A 90 qa-open-2 ren 1",
+ "wait 67"
+ ],
+ "expected": "New 37 degree and then 90 degree action, duplicated conflicting request rejected, stale revision rejected, wrong owner rejected, two accepted actual events and A revision2/B revision0. Elapsed ticks and errand exact across replay. Source ground truth actual decoded GLB identical to fixed W141.",
+ "negative": ["wrong GLB one bit changed", "missing/foreign door ID", "negative radius, malformed move/tick", "corrupt serialized state", "wrong request revision"],
+ "cadence": [0,60,120],
+ "probe": "5 mm radius at 475 mm along closed leaf, y=2035mm; 2020 misses, 2050 hits. At 37deg rotate in native x,z."
+}

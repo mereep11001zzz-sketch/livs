@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/b46886e90ef6/w142-climate/coupled-ice.py", line 177, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "/workspace/scratch/b46886e90ef6/w142-climate/coupled-ice.py", line 164, in main
+    tests=operator_tests();rep=replay_test();print('operators/replay',tests,rep,flush=True)
+                               ^^^^^^^^^^^^^
+  File "/workspace/scratch/b46886e90ef6/w142-climate/coupled-ice.py", line 132, in replay_test
+    s=initialise();year=56*DAY
+      ^^^^^^^^^^^^
+  File "/workspace/scratch/b46886e90ef6/w142-climate/coupled-ice.py", line 24, in initialise
+    W=np.where(sea,ocean,50.);return dict(a=np.stack([d1,v1,(d1*CD+CV*v1)*t1+LV*v1]),b=np.stack([d2,v2,(d2*CD+CV*v2)*t2+LV*v2]),W=W,HS=(CB+CL*W)*Ts0,ro=np.zeros(N),rh=np.zeros(N),time=0.,SW=0.,OLR=0.,ev=np.zeros(N),rain=np.zeros(N),surface_diff=0.,horizontal_abs=0.,steps=0,freeze=np.zeros(N),melt=np.zeros(N),max_ice=np.zeros(N),ice_time=np.zeros(N),Tguard=st["Tguard"])
+                                                                                                                                                                                                                                                                                                                                                                      ^^
+NameError: name 'st' is not defined. Did you mean: 'sat'?

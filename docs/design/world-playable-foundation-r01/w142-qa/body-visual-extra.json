@@ -1,0 +1,62 @@
+{
+  "summary": {
+    "PASS": 2,
+    "FAIL": 3
+  },
+  "results": [
+    {
+      "test": "full independent Blender nonadjacent BVH no pairs",
+      "result": "PASS",
+      "detail": {
+        "vertices": 95999,
+        "triangles": 195929,
+        "nonadjacent_BVH_pairs": 0,
+        "first": []
+      }
+    },
+    {
+      "test": "preview independent Blender nonadjacent BVH no pairs",
+      "result": "PASS",
+      "detail": {
+        "vertices": 92064,
+        "triangles": 184124,
+        "nonadjacent_BVH_pairs": 0,
+        "first": []
+      }
+    },
+    {
+      "test": "full surface matches preview geometry counts",
+      "result": "FAIL",
+      "detail": {
+        "preview": {
+          "vertices": 92064,
+          "triangles": 184124,
+          "nonadjacent_BVH_pairs": 0,
+          "first": []
+        },
+        "full": {
+          "vertices": 95999,
+          "triangles": 195929,
+          "nonadjacent_BVH_pairs": 0,
+          "first": []
+        }
+      }
+    },
+    {
+      "test": "independent visual anatomy rear shelf / upper-thigh belt eliminated",
+      "result": "FAIL",
+      "detail": {
+        "matched_board_sha256": "7e5631feb2e409482986649c56e5c83ebaf33bd493c27b61b582a9929c2f8058",
+        "review": "Rear and front show a near-horizontal root band more pronounced than D; side shelf remains. Gluteal transition fails. Root pinch still apparent from rear-lower oblique. No natural anatomy pass."
+      }
+    },
+    {
+      "test": "independent visual natural integrated material shape",
+      "result": "FAIL",
+      "detail": {
+        "section_board_sha256": "7cf1791dd812877ac578cb5225500dfb4f474e24116c2cd6e34d385e32cc50ba",
+        "review": "Jagged disconnected tissue cross section outlines and no demonstrated clinical anatomical fit. Mathematical owner pairing does not repair these structures."
+      }
+    }
+  ]
+}

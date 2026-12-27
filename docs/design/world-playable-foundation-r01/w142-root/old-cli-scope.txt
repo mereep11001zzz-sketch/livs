@@ -1,0 +1,10 @@
+25:            world.step((tick % 120 < 60) ? 1 : -1, (i+warmup)%3 == 0 ? -1 : 0);
+69:        || (argc == 5 && std::string(argv[1]) == "--render-glb")) {
+103:        for (unsigned i=0; i<240; ++i) final.step(1,0);
+112:        for (unsigned i=0; i<140; ++i) w.step(1,0);
+118:        for (unsigned i=0; i<160; ++i) original.step(0,-1);
+124:            out << original.save(); out.flush();
+129:        if (!in || !World::load(bytes,resumed) || resumed.save()!=original.save()) return 1;
+130:        for (unsigned i=0; i<180; ++i) { original.step(0,1); resumed.step(0,1); }
+131:        const bool ok=resumed.save()==original.save() && resumed.arrivals==1;
+153:                 "  --inspect-glb <asset.glb>\n  --render-glb <a.glb> <b.glb> <out.ppm>\n"

@@ -1,0 +1,757 @@
+{
+  "scope": "actual native runtime vs actual original W141 SQLite, independent stores, unlocked/no contacts within parity fixture only. Does not attest shared storage or broad gameplay authority.",
+  "binary_sha256": "4ba2182c49449ba504611f9a16d19413afca149fe0bd623596fb9c96322ded91",
+  "cases": [
+    {
+      "command": [
+        "A",
+        37,
+        "parity-001",
+        "aya",
+        0
+      ],
+      "native": {
+        "tick": 1,
+        "action": "door_A",
+        "result": "accepted_changed",
+        "A": {
+          "id": "object:w141-fx01-A",
+          "angle": 37,
+          "revision": 1
+        },
+        "B": {
+          "id": "object:w141-fx01-B",
+          "angle": 0,
+          "revision": 0
+        },
+        "player": [
+          -1000,
+          1100
+        ],
+        "peer": [
+          -1000,
+          1800
+        ],
+        "peer_id": "liv:w131-ren",
+        "plan": 0,
+        "arrivals": 0,
+        "contacts": 0,
+        "last_contact": false
+      },
+      "ledger": {
+        "status": "accepted",
+        "reason": "ok",
+        "seq": 1,
+        "request_id": "parity-001"
+      },
+      "ledger_doors": {
+        "object:w141-fx01-A": {
+          "design_id": "FX01",
+          "hinge_mm": [
+            0,
+            0
+          ],
+          "angle_deg": 37,
+          "locked": false,
+          "owner": "liv:w131-aya",
+          "grants": [
+            "liv:w131-ren"
+          ],
+          "revision": 1
+        },
+        "object:w141-fx01-B": {
+          "design_id": "FX01",
+          "hinge_mm": [
+            3000,
+            0
+          ],
+          "angle_deg": 0,
+          "locked": false,
+          "owner": "liv:w131-sora",
+          "grants": [
+            "liv:w131-ren"
+          ],
+          "revision": 0
+        }
+      },
+      "same_status": true,
+      "same_pose_identity_revision": true
+    },
+    {
+      "command": [
+        "B",
+        90,
+        "parity-002",
+        "aya",
+        0
+      ],
+      "native": {
+        "tick": 2,
+        "action": "door_B",
+        "result": "denied_permission",
+        "A": {
+          "id": "object:w141-fx01-A",
+          "angle": 37,
+          "revision": 1
+        },
+        "B": {
+          "id": "object:w141-fx01-B",
+          "angle": 0,
+          "revision": 0
+        },
+        "player": [
+          -1000,
+          1100
+        ],
+        "peer": [
+          -1000,
+          1800
+        ],
+        "peer_id": "liv:w131-ren",
+        "plan": 0,
+        "arrivals": 0,
+        "contacts": 0,
+        "last_contact": false
+      },
+      "ledger": {
+        "status": "denied",
+        "reason": "door_permission_denied",
+        "seq": 2,
+        "request_id": "parity-002"
+      },
+      "ledger_doors": {
+        "object:w141-fx01-A": {
+          "design_id": "FX01",
+          "hinge_mm": [
+            0,
+            0
+          ],
+          "angle_deg": 37,
+          "locked": false,
+          "owner": "liv:w131-aya",
+          "grants": [
+            "liv:w131-ren"
+          ],
+          "revision": 1
+        },
+        "object:w141-fx01-B": {
+          "design_id": "FX01",
+          "hinge_mm": [
+            3000,
+            0
+          ],
+          "angle_deg": 0,
+          "locked": false,
+          "owner": "liv:w131-sora",
+          "grants": [
+            "liv:w131-ren"
+          ],
+          "revision": 0
+        }
+      },
+      "same_status": true,
+      "same_pose_identity_revision": true
+    },
+    {
+      "command": [
+        "A",
+        37,
+        "parity-003",
+        "ren",
+        1
+      ],
+      "native": {
+        "tick": 3,
+        "action": "door_A",
+        "result": "accepted_nochange",
+        "A": {
+          "id": "object:w141-fx01-A",
+          "angle": 37,
+          "revision": 1
+        },
+        "B": {
+          "id": "object:w141-fx01-B",
+          "angle": 0,
+          "revision": 0
+        },
+        "player": [
+          -1000,
+          1100
+        ],
+        "peer": [
+          -1000,
+          1800
+        ],
+        "peer_id": "liv:w131-ren",
+        "plan": 0,
+        "arrivals": 0,
+        "contacts": 0,
+        "last_contact": false
+      },
+      "ledger": {
+        "status": "accepted",
+        "reason": "ok",
+        "seq": 3,
+        "request_id": "parity-003"
+      },
+      "ledger_doors": {
+        "object:w141-fx01-A": {
+          "design_id": "FX01",
+          "hinge_mm": [
+            0,
+            0
+          ],
+          "angle_deg": 37,
+          "locked": false,
+          "owner": "liv:w131-aya",
+          "grants": [
+            "liv:w131-ren"
+          ],
+          "revision": 1
+        },
+        "object:w141-fx01-B": {
+          "design_id": "FX01",
+          "hinge_mm": [
+            3000,
+            0
+          ],
+          "angle_deg": 0,
+          "locked": false,
+          "owner": "liv:w131-sora",
+          "grants": [
+            "liv:w131-ren"
+          ],
+          "revision": 0
+        }
+      },
+      "same_status": true,
+      "same_pose_identity_revision": true
+    },
+    {
+      "command": [
+        "A",
+        0,
+        "parity-004",
+        "ren",
+        0
+      ],
+      "native": {
+        "tick": 4,
+        "action": "door_A",
+        "result": "denied_revision",
+        "A": {
+          "id": "object:w141-fx01-A",
+          "angle": 37,
+          "revision": 1
+        },
+        "B": {
+          "id": "object:w141-fx01-B",
+          "angle": 0,
+          "revision": 0
+        },
+        "player": [
+          -1000,
+          1100
+        ],
+        "peer": [
+          -1000,
+          1800
+        ],
+        "peer_id": "liv:w131-ren",
+        "plan": 0,
+        "arrivals": 0,
+        "contacts": 0,
+        "last_contact": false
+      },
+      "ledger": {
+        "status": "denied",
+        "reason": "stale_or_invalid_revision",
+        "seq": 4,
+        "request_id": "parity-004"
+      },
+      "ledger_doors": {
+        "object:w141-fx01-A": {
+          "design_id": "FX01",
+          "hinge_mm": [
+            0,
+            0
+          ],
+          "angle_deg": 37,
+          "locked": false,
+          "owner": "liv:w131-aya",
+          "grants": [
+            "liv:w131-ren"
+          ],
+          "revision": 1
+        },
+        "object:w141-fx01-B": {
+          "design_id": "FX01",
+          "hinge_mm": [
+            3000,
+            0
+          ],
+          "angle_deg": 0,
+          "locked": false,
+          "owner": "liv:w131-sora",
+          "grants": [
+            "liv:w131-ren"
+          ],
+          "revision": 0
+        }
+      },
+      "same_status": true,
+      "same_pose_identity_revision": true
+    },
+    {
+      "command": [
+        "B",
+        65,
+        "parity-005",
+        "sora",
+        0
+      ],
+      "native": {
+        "tick": 5,
+        "action": "door_B",
+        "result": "accepted_changed",
+        "A": {
+          "id": "object:w141-fx01-A",
+          "angle": 37,
+          "revision": 1
+        },
+        "B": {
+          "id": "object:w141-fx01-B",
+          "angle": 65,
+          "revision": 1
+        },
+        "player": [
+          -1000,
+          1100
+        ],
+        "peer": [
+          -1000,
+          1800
+        ],
+        "peer_id": "liv:w131-ren",
+        "plan": 0,
+        "arrivals": 0,
+        "contacts": 0,
+        "last_contact": false
+      },
+      "ledger": {
+        "status": "accepted",
+        "reason": "ok",
+        "seq": 5,
+        "request_id": "parity-005"
+      },
+      "ledger_doors": {
+        "object:w141-fx01-A": {
+          "design_id": "FX01",
+          "hinge_mm": [
+            0,
+            0
+          ],
+          "angle_deg": 37,
+          "locked": false,
+          "owner": "liv:w131-aya",
+          "grants": [
+            "liv:w131-ren"
+          ],
+          "revision": 1
+        },
+        "object:w141-fx01-B": {
+          "design_id": "FX01",
+          "hinge_mm": [
+            3000,
+            0
+          ],
+          "angle_deg": 65,
+          "locked": false,
+          "owner": "liv:w131-sora",
+          "grants": [
+            "liv:w131-ren"
+          ],
+          "revision": 1
+        }
+      },
+      "same_status": true,
+      "same_pose_identity_revision": true
+    },
+    {
+      "command": [
+        "A",
+        0,
+        "parity-006",
+        "ren",
+        1
+      ],
+      "native": {
+        "tick": 6,
+        "action": "door_A",
+        "result": "accepted_changed",
+        "A": {
+          "id": "object:w141-fx01-A",
+          "angle": 0,
+          "revision": 2
+        },
+        "B": {
+          "id": "object:w141-fx01-B",
+          "angle": 65,
+          "revision": 1
+        },
+        "player": [
+          -1000,
+          1100
+        ],
+        "peer": [
+          -1000,
+          1800
+        ],
+        "peer_id": "liv:w131-ren",
+        "plan": 0,
+        "arrivals": 0,
+        "contacts": 0,
+        "last_contact": false
+      },
+      "ledger": {
+        "status": "accepted",
+        "reason": "ok",
+        "seq": 6,
+        "request_id": "parity-006"
+      },
+      "ledger_doors": {
+        "object:w141-fx01-A": {
+          "design_id": "FX01",
+          "hinge_mm": [
+            0,
+            0
+          ],
+          "angle_deg": 0,
+          "locked": false,
+          "owner": "liv:w131-aya",
+          "grants": [
+            "liv:w131-ren"
+          ],
+          "revision": 2
+        },
+        "object:w141-fx01-B": {
+          "design_id": "FX01",
+          "hinge_mm": [
+            3000,
+            0
+          ],
+          "angle_deg": 65,
+          "locked": false,
+          "owner": "liv:w131-sora",
+          "grants": [
+            "liv:w131-ren"
+          ],
+          "revision": 1
+        }
+      },
+      "same_status": true,
+      "same_pose_identity_revision": true
+    },
+    {
+      "command": [
+        "A",
+        0,
+        "parity-006",
+        "ren",
+        1
+      ],
+      "native": {
+        "tick": 7,
+        "action": "door_A",
+        "result": "duplicate_accepted_changed",
+        "A": {
+          "id": "object:w141-fx01-A",
+          "angle": 0,
+          "revision": 2
+        },
+        "B": {
+          "id": "object:w141-fx01-B",
+          "angle": 65,
+          "revision": 1
+        },
+        "player": [
+          -1000,
+          1100
+        ],
+        "peer": [
+          -1000,
+          1800
+        ],
+        "peer_id": "liv:w131-ren",
+        "plan": 0,
+        "arrivals": 0,
+        "contacts": 0,
+        "last_contact": false
+      },
+      "ledger": {
+        "reason": "ok",
+        "request_id": "parity-006",
+        "seq": 6,
+        "status": "accepted"
+      },
+      "ledger_doors": {
+        "object:w141-fx01-A": {
+          "design_id": "FX01",
+          "hinge_mm": [
+            0,
+            0
+          ],
+          "angle_deg": 0,
+          "locked": false,
+          "owner": "liv:w131-aya",
+          "grants": [
+            "liv:w131-ren"
+          ],
+          "revision": 2
+        },
+        "object:w141-fx01-B": {
+          "design_id": "FX01",
+          "hinge_mm": [
+            3000,
+            0
+          ],
+          "angle_deg": 65,
+          "locked": false,
+          "owner": "liv:w131-sora",
+          "grants": [
+            "liv:w131-ren"
+          ],
+          "revision": 1
+        }
+      },
+      "same_status": true,
+      "same_pose_identity_revision": true
+    },
+    {
+      "command": [
+        "B",
+        0,
+        "parity-007",
+        "sora",
+        1
+      ],
+      "native": {
+        "tick": 8,
+        "action": "door_B",
+        "result": "accepted_changed",
+        "A": {
+          "id": "object:w141-fx01-A",
+          "angle": 0,
+          "revision": 2
+        },
+        "B": {
+          "id": "object:w141-fx01-B",
+          "angle": 0,
+          "revision": 2
+        },
+        "player": [
+          -1000,
+          1100
+        ],
+        "peer": [
+          -1000,
+          1800
+        ],
+        "peer_id": "liv:w131-ren",
+        "plan": 0,
+        "arrivals": 0,
+        "contacts": 0,
+        "last_contact": false
+      },
+      "ledger": {
+        "status": "accepted",
+        "reason": "ok",
+        "seq": 7,
+        "request_id": "parity-007"
+      },
+      "ledger_doors": {
+        "object:w141-fx01-A": {
+          "design_id": "FX01",
+          "hinge_mm": [
+            0,
+            0
+          ],
+          "angle_deg": 0,
+          "locked": false,
+          "owner": "liv:w131-aya",
+          "grants": [
+            "liv:w131-ren"
+          ],
+          "revision": 2
+        },
+        "object:w141-fx01-B": {
+          "design_id": "FX01",
+          "hinge_mm": [
+            3000,
+            0
+          ],
+          "angle_deg": 0,
+          "locked": false,
+          "owner": "liv:w131-sora",
+          "grants": [
+            "liv:w131-ren"
+          ],
+          "revision": 2
+        }
+      },
+      "same_status": true,
+      "same_pose_identity_revision": true
+    },
+    {
+      "command": [
+        "B",
+        77,
+        "parity-008",
+        "ren",
+        2
+      ],
+      "native": {
+        "tick": 9,
+        "action": "door_B",
+        "result": "accepted_changed",
+        "A": {
+          "id": "object:w141-fx01-A",
+          "angle": 0,
+          "revision": 2
+        },
+        "B": {
+          "id": "object:w141-fx01-B",
+          "angle": 77,
+          "revision": 3
+        },
+        "player": [
+          -1000,
+          1100
+        ],
+        "peer": [
+          -1000,
+          1800
+        ],
+        "peer_id": "liv:w131-ren",
+        "plan": 0,
+        "arrivals": 0,
+        "contacts": 0,
+        "last_contact": false
+      },
+      "ledger": {
+        "status": "accepted",
+        "reason": "ok",
+        "seq": 8,
+        "request_id": "parity-008"
+      },
+      "ledger_doors": {
+        "object:w141-fx01-A": {
+          "design_id": "FX01",
+          "hinge_mm": [
+            0,
+            0
+          ],
+          "angle_deg": 0,
+          "locked": false,
+          "owner": "liv:w131-aya",
+          "grants": [
+            "liv:w131-ren"
+          ],
+          "revision": 2
+        },
+        "object:w141-fx01-B": {
+          "design_id": "FX01",
+          "hinge_mm": [
+            3000,
+            0
+          ],
+          "angle_deg": 77,
+          "locked": false,
+          "owner": "liv:w131-sora",
+          "grants": [
+            "liv:w131-ren"
+          ],
+          "revision": 3
+        }
+      },
+      "same_status": true,
+      "same_pose_identity_revision": true
+    },
+    {
+      "command": [
+        "A",
+        12,
+        "parity-009",
+        "tomo",
+        2
+      ],
+      "native": {
+        "tick": 10,
+        "action": "door_A",
+        "result": "denied_permission",
+        "A": {
+          "id": "object:w141-fx01-A",
+          "angle": 0,
+          "revision": 2
+        },
+        "B": {
+          "id": "object:w141-fx01-B",
+          "angle": 77,
+          "revision": 3
+        },
+        "player": [
+          -1000,
+          1100
+        ],
+        "peer": [
+          -1000,
+          1800
+        ],
+        "peer_id": "liv:w131-ren",
+        "plan": 0,
+        "arrivals": 0,
+        "contacts": 0,
+        "last_contact": false
+      },
+      "ledger": {
+        "status": "denied",
+        "reason": "door_permission_denied",
+        "seq": 9,
+        "request_id": "parity-009"
+      },
+      "ledger_doors": {
+        "object:w141-fx01-A": {
+          "design_id": "FX01",
+          "hinge_mm": [
+            0,
+            0
+          ],
+          "angle_deg": 0,
+          "locked": false,
+          "owner": "liv:w131-aya",
+          "grants": [
+            "liv:w131-ren"
+          ],
+          "revision": 2
+        },
+        "object:w141-fx01-B": {
+          "design_id": "FX01",
+          "hinge_mm": [
+            3000,
+            0
+          ],
+          "angle_deg": 77,
+          "locked": false,
+          "owner": "liv:w131-sora",
+          "grants": [
+            "liv:w131-ren"
+          ],
+          "revision": 3
+        }
+      },
+      "same_status": true,
+      "same_pose_identity_revision": true
+    }
+  ],
+  "pass": true
+}
