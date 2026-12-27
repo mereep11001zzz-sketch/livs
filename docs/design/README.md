@@ -246,3 +246,9 @@
 ## WORLD138｜連続外皮・大気水分輸送・食事と生活供給
 
 [WORLD138設計入口](world-continuous-surface-moisture-r01/README.md)：独立外皮M/N/P/O/Q、固定内部との包含比較、旧W109の7配列完全再現と新全球水分輸送の限定計算、W129熱力学時間積分の改良、同一位置の圃場水分・有限食品/生活供給を検証。人体・実気候・実施設・実ゲームの採用なし。
+
+## WORLD139｜人体局所曲面・熱水分連成と供給の頑健性
+
+[WORLD139設計入口](world-local-surface-moist-dynamics-r01/README.md)：股・臀部・内腿の局所曲面と支持構造、圧力・熱・水分の局所数値計算、全球の湿潤大気境界・輸送診断、地域供給の気候入力妥当性・個体別配分を検証。本体・実気候・実施設・実ゲームの採用判定とは区別。
+
+2026-12-27 10:19 JST追記：既存の方法に拘束されず、ビジュアル・モデリング・ゲーム開発の全能力を洗い出し、新しい仕組みを実証。**全必須条件PASSのみ正式スキル**。 [新しい能力開発基盤・125候補・認定規則](world-local-surface-moist-dynamics-r01/w139-skill-core/README.md) と [329世界決定の対応](world-local-surface-moist-dynamics-r01/w139-skill-world/README.md)。未合格の候補・技術を新規スキルとして登録しない。

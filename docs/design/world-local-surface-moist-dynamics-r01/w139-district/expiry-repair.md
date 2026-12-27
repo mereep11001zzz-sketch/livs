@@ -1,0 +1,8 @@
+# WORLD139 correction — rejected pre-fix lot expiry
+**Original candidate rejected.** Independent QA chronological scan identified 41 expired ingredient pieces across 9 lots, total1744g, consumed in DEFICIT_STRESS. expiry-failed-before-fix.json preserves the exact offending rows and original ledger hashes. failed-pre-fix-sha256.txt preserves hashes of original code, raw fixed/regional ledgers, results/offsets/split manifest. Exact old bytes were copied to the separate local w139-district-pre-fix before repair; they are evidence only, not the corrected candidate.
+
+Cause: failed utility preflight returned reserved raw pieces to the kitchen queue. Old expiry loop stopped at the first fresh item and did not inspect stale pieces behind it. That allowed stale ingredient lots to survive and later be consumed.
+
+Repair: partition every piece in each edible storage queue into live and expired regardless of order, identity or return history; record each expired lot quantity explicitly to quarantine/waste. Cold failure moves all affected pieces. Additionally sort edible FIFO moves by absolute birth day, reject any future or expired active piece at move and consumption, and verify remaining active pieces at each day end. Source release is date-bound. Deliberate out-of-order test places expired pieces (including exactly-at-expiry) behind fresh pieces; checks exact removed quantities, intact fresh quantities and total conservation. All fixed, regional, and eight offset scenarios are to be rerun with the same inputs. No physical food safety, real nutrition or game adoption is inferred.
+
+QA must independently verify corrected hashes and consumption events before any adoption.

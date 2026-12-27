@@ -1,0 +1,89 @@
+{
+  "fixed_inputs": {
+    "w137-hydro/source/climate-candidate.npz": "65c3a8161786f4124c096fc69e79d13f12c000797ebac9f07fc1fcc69f80bb0c",
+    "w137-hydro/regional-snow-arrays.npz": "654e2f10b75681d5ead4cb940ec06ea120753289abd437d0eb6618afb35e0516",
+    "w136-hydro/regional-bucket-arrays.npz": "33e2798b37b273a283660927e62cb5c4d4b916610b82f1b692c3749c52516bfb",
+    "w138-hydro/moist-transport-land-arrays.npz": "6f619c5ac10829fa1924c6f1de136a9e863b293195e9cd512702dfa4b5406492",
+    "w121-recovered/terrain-base/C-z.bin": "07ee75d757f5f386d23890a1143648361294729d62feed8a954a9cd6365c8fb4",
+    "w121-recovered/terrain-base/Hstrict-z.bin": "64e08bc5b05b51e262c385ea3af12655a89b7a9f75535d4640cfc85a810bbf0b",
+    "w136-hydro/source/W110-groups.json": "065ba9076d0c98f9101b6787ce8d17e4db403837fdbe068685c28a5e6e9146d5",
+    "w136-hydro/source/W110-criteria.json": "21677723e1ca837b272f2e0d999e97cf17a6b09165890edc43daec869015fe84"
+  },
+  "local_derived_archives": {
+    "source/legacy-end-state.npz": {
+      "sha256": "55ee77021f1de215091d86e88e2b3b92ab08bf17df7b594a521e466019b1a7a0",
+      "bytes": 2462499,
+      "arrays": {
+        "vapor": {
+          "shape": [
+            300,
+            600
+          ],
+          "dtype": "float64",
+          "decoded_sha256": "6ad27e36256e8781fc540c7f50adcd6c322faaba4975ce3621f6220dcf37f023"
+        },
+        "soil": {
+          "shape": [
+            300,
+            600
+          ],
+          "dtype": "float64",
+          "decoded_sha256": "8d03d16213c1f8ac80e97dd812a8ef9e7619b3f7c7af17140fbde9d88aeb44d8"
+        },
+        "snow": {
+          "shape": [
+            300,
+            600
+          ],
+          "dtype": "float64",
+          "decoded_sha256": "73fc613fb76097b0adf3c2f29dbbcc1ae76694a9d037a5c9c2f6c0792ee69f4e"
+        },
+        "veg": {
+          "shape": [
+            300,
+            600
+          ],
+          "dtype": "float64",
+          "decoded_sha256": "c663d52113ec91edbf4fb8775d8eb7a7d6d21f6613a0550cd73d38db72a5a98f"
+        }
+      }
+    },
+    "source/balanced-flows.npz": {
+      "sha256": "5692414ec6ba48bb06824c95c2ff43dd66753df914f7c173b26aa7998932e18a",
+      "bytes": 10874580,
+      "arrays": {
+        "flows": {
+          "shape": [
+            4,
+            4,
+            300,
+            600
+          ],
+          "dtype": "float64",
+          "decoded_sha256": "03bea01cb936742adfc7bee191a3f0929548b0b88b9e37e16bac39c731c3faef"
+        }
+      }
+    },
+    "source/L-from-C-height-patch.npz": {
+      "sha256": "e1505c78f8ddc7c87516798ef6b3975a48a5ef5dd72c3b0b64393ca5cd20065c",
+      "bytes": 3204,
+      "arrays": {
+        "cell_id": {
+          "shape": [
+            936
+          ],
+          "dtype": "int32",
+          "decoded_sha256": "b676acedd327cba2dacbb1875c2e5c3d016f989fe906ed2f49794cee589608d3"
+        },
+        "height_m": {
+          "shape": [
+            936
+          ],
+          "dtype": "int16",
+          "decoded_sha256": "8a28dc10116e3b3bcfb4be5333b35dd58cac3565052cae2e3e8e1fbfff98061c"
+        }
+      }
+    }
+  },
+  "notes": "replay-old-state.py recreates exact old final state; project-wind.py creates balanced flows. L patch from W138 fixed Git source-manifest, old W109 from W137 fixed 13 Git chunks. No raw source duplication required."
+}

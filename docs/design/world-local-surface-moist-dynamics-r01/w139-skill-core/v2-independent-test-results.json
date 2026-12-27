@@ -1,0 +1,152 @@
+{
+  "fixture_good": {
+    "exit": 0,
+    "result": {
+      "eligible_by_pinned_evidence": true,
+      "failures": [],
+      "statement": "Scope-bound evidence eligibility only. Out-of-band trust anchors and human/independent judgment of actual validity still required."
+    }
+  },
+  "finite_fail": {
+    "exit": 1,
+    "result": {
+      "eligible_by_pinned_evidence": false,
+      "failures": [
+        "criterion mismatch:metric:['count']"
+      ],
+      "statement": "Scope-bound evidence eligibility only. Out-of-band trust anchors and human/independent judgment of actual validity still required."
+    }
+  },
+  "boolean_vs_numeric": {
+    "exit": 1,
+    "result": {
+      "eligible_by_pinned_evidence": false,
+      "failures": [
+        "criterion mismatch:metric:['count']"
+      ],
+      "statement": "Scope-bound evidence eligibility only. Out-of-band trust anchors and human/independent judgment of actual validity still required."
+    }
+  },
+  "nonfinite_le_rejected": {
+    "exit": 1,
+    "result": {
+      "eligible_by_pinned_evidence": false,
+      "failures": [
+        "criterion mismatch:metric:['count']"
+      ],
+      "statement": "Scope-bound evidence eligibility only. Out-of-band trust anchors and human/independent judgment of actual validity still required."
+    }
+  },
+  "nonfinite_eq_accepted": {
+    "exit": 0,
+    "result": {
+      "eligible_by_pinned_evidence": true,
+      "failures": [],
+      "statement": "Scope-bound evidence eligibility only. Out-of-band trust anchors and human/independent judgment of actual validity still required."
+    }
+  },
+  "nested_bool_equals_int": {
+    "exit": 0,
+    "result": {
+      "eligible_by_pinned_evidence": true,
+      "failures": [],
+      "statement": "Scope-bound evidence eligibility only. Out-of-band trust anchors and human/independent judgment of actual validity still required."
+    }
+  },
+  "duplicate_metric_keys_last_wins": {
+    "exit": 0,
+    "result": {
+      "eligible_by_pinned_evidence": true,
+      "failures": [],
+      "statement": "Scope-bound evidence eligibility only. Out-of-band trust anchors and human/independent judgment of actual validity still required."
+    }
+  },
+  "unrelated_source_metric_valid_trusted_receipt": {
+    "exit": 0,
+    "result": {
+      "eligible_by_pinned_evidence": true,
+      "failures": [],
+      "statement": "Scope-bound evidence eligibility only. Out-of-band trust anchors and human/independent judgment of actual validity still required."
+    }
+  },
+  "metadata_source_identity_changed": {
+    "exit": 2,
+    "result": {
+      "eligible_by_pinned_evidence": false,
+      "error": "evidence digest mismatch"
+    }
+  },
+  "trusted_review_gate_missing": {
+    "exit": 1,
+    "result": {
+      "eligible_by_pinned_evidence": false,
+      "failures": [
+        "incomplete independent review"
+      ],
+      "statement": "Scope-bound evidence eligibility only. Out-of-band trust anchors and human/independent judgment of actual validity still required."
+    }
+  },
+  "untrusted_review_pin": {
+    "exit": 1,
+    "result": {
+      "eligible_by_pinned_evidence": false,
+      "failures": [
+        "untrusted_or_changed_review"
+      ],
+      "statement": "Scope-bound evidence eligibility only. Out-of-band trust anchors and human/independent judgment of actual validity still required."
+    }
+  },
+  "untrusted_contract_pin": {
+    "exit": 1,
+    "result": {
+      "eligible_by_pinned_evidence": false,
+      "failures": [
+        "untrusted_or_changed_contract"
+      ],
+      "statement": "Scope-bound evidence eligibility only. Out-of-band trust anchors and human/independent judgment of actual validity still required."
+    }
+  },
+  "invalid_kind_selector": {
+    "exit": 2,
+    "result": {
+      "eligible_by_pinned_evidence": false,
+      "error": "selector mismatch"
+    }
+  },
+  "actual_T_scope_only_numeric_record": {
+    "exit": 0,
+    "result": {
+      "eligible_by_pinned_evidence": true,
+      "failures": [],
+      "statement": "Scope-bound evidence eligibility only. Out-of-band trust anchors and human/independent judgment of actual validity still required."
+    }
+  },
+  "actual_T_truthful_full_visual_FAIL": {
+    "exit": 1,
+    "result": {
+      "eligible_by_pinned_evidence": false,
+      "failures": [
+        "independent review not PASS"
+      ],
+      "statement": "Scope-bound evidence eligibility only. Out-of-band trust anchors and human/independent judgment of actual validity still required."
+    }
+  },
+  "actual_T_spoof_label_but_negative_visual_json": {
+    "exit": 1,
+    "result": {
+      "eligible_by_pinned_evidence": false,
+      "failures": [
+        "criterion mismatch:appearance:['status']"
+      ],
+      "statement": "Scope-bound evidence eligibility only. Out-of-band trust anchors and human/independent judgment of actual validity still required."
+    }
+  },
+  "actual_T_spoof_json_new_untrusted_receipt_pin": {
+    "exit": 0,
+    "result": {
+      "eligible_by_pinned_evidence": true,
+      "failures": [],
+      "statement": "Scope-bound evidence eligibility only. Out-of-band trust anchors and human/independent judgment of actual validity still required."
+    }
+  }
+}

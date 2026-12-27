@@ -1,0 +1,96 @@
+{
+  "normal": {
+    "exit": 0,
+    "result": {
+      "eligible_by_pinned_evidence": true,
+      "failures": [],
+      "statement": "Scope-bound evidence eligibility only. Out-of-band trust anchors and human/independent judgment of actual validity still required."
+    }
+  },
+  "infinity-eq": {
+    "exit": 2,
+    "result": {
+      "eligible_by_pinned_evidence": false,
+      "error": "nonfinite JSON constant:Infinity"
+    }
+  },
+  "overflow-json-number": {
+    "exit": 2,
+    "result": {
+      "eligible_by_pinned_evidence": false,
+      "error": "nonfinite JSON number"
+    }
+  },
+  "nested-bool-v-int": {
+    "exit": 1,
+    "result": {
+      "eligible_by_pinned_evidence": false,
+      "failures": [
+        "criterion mismatch:numeric:['n']"
+      ],
+      "statement": "Scope-bound evidence eligibility only. Out-of-band trust anchors and human/independent judgment of actual validity still required."
+    }
+  },
+  "duplicate-metric-key": {
+    "exit": 2,
+    "result": {
+      "eligible_by_pinned_evidence": false,
+      "error": "duplicate JSON key:n"
+    }
+  },
+  "wrong-unit": {
+    "exit": 1,
+    "result": {
+      "eligible_by_pinned_evidence": false,
+      "failures": [
+        "criterion unit mismatch:numeric"
+      ],
+      "statement": "Scope-bound evidence eligibility only. Out-of-band trust anchors and human/independent judgment of actual validity still required."
+    }
+  },
+  "wrong-source": {
+    "exit": 1,
+    "result": {
+      "eligible_by_pinned_evidence": false,
+      "failures": [
+        "criterion source pin mismatch:numeric"
+      ],
+      "statement": "Scope-bound evidence eligibility only. Out-of-band trust anchors and human/independent judgment of actual validity still required."
+    }
+  },
+  "numeric-overflow-int": {
+    "exit": 1,
+    "result": {
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"/workspace/scratch/b46886e90ef6/w139-skill-core/qualify-v3.py\", line 108, in <module>\n    if __name__=='__main__':raise SystemExit(main())\n                                             ^^^^^^\n  File \"/workspace/scratch/b46886e90ef6/w139-skill-core/qualify-v3.py\", line 103, in main\n    c,r,v,root=map(Path,sys.argv[1:5]);errs=run(c,r,v,root.resolve(strict=True),sys.argv[5],sys.argv[6])\n                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/b46886e90ef6/w139-skill-core/qualify-v3.py\", line 97, in run\n    req(compare(v,cr['op'],cr['expected']),'criterion mismatch:'+i+':'+str(cr['selector']))\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/b46886e90ef6/w139-skill-core/qualify-v3.py\", line 42, in compare\n    if op not in ('le','ge') or isinstance(v,bool) or isinstance(expected,bool) or not isinstance(v,(int,float)) or not isinstance(expected,(int,float)) or not math.isfinite(v) or not math.isfinite(expected):return False\n                                                                                                                                                                ^^^^^^^^^^^^^^^^\nOverflowError: int too large to convert to float\n"
+    }
+  },
+  "false-declared-metric-with-valid-metadata": {
+    "exit": 0,
+    "result": {
+      "eligible_by_pinned_evidence": true,
+      "failures": [],
+      "statement": "Scope-bound evidence eligibility only. Out-of-band trust anchors and human/independent judgment of actual validity still required."
+    }
+  },
+  "boolean-v-int": {
+    "exit": 1,
+    "result": {
+      "eligible_by_pinned_evidence": false,
+      "failures": [
+        "criterion mismatch:numeric:['n']"
+      ],
+      "statement": "Scope-bound evidence eligibility only. Out-of-band trust anchors and human/independent judgment of actual validity still required."
+    }
+  },
+  "missing-unit-source-selectors": {
+    "exit": 1,
+    "result": {
+      "eligible_by_pinned_evidence": false,
+      "failures": [
+        "criteria evidence unavailable:numeric"
+      ],
+      "statement": "Scope-bound evidence eligibility only. Out-of-band trust anchors and human/independent judgment of actual validity still required."
+    }
+  }
+}

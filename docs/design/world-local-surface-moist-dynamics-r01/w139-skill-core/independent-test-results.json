@@ -1,0 +1,180 @@
+{
+  "spoof_generic_same_file_reused_valid_hash": {
+    "exit": 0,
+    "result": {
+      "candidate_id": "fresh-F01",
+      "eligible_by_record": true,
+      "failures": [],
+      "required_count": 2,
+      "statement": "Eligibility under the frozen declared scope only; not independent proof or installation."
+    }
+  },
+  "missing_test": {
+    "exit": 1,
+    "result": {
+      "candidate_id": "fresh-F01",
+      "eligible_by_record": false,
+      "failures": [
+        "missing_required:mechanical"
+      ],
+      "required_count": 2,
+      "statement": "Eligibility under the frozen declared scope only; not independent proof or installation."
+    }
+  },
+  "missing_evidence": {
+    "exit": 1,
+    "result": {
+      "candidate_id": "fresh-F01",
+      "eligible_by_record": false,
+      "failures": [
+        "missing_evidence:shape"
+      ],
+      "required_count": 2,
+      "statement": "Eligibility under the frozen declared scope only; not independent proof or installation."
+    }
+  },
+  "wrong_hash": {
+    "exit": 1,
+    "result": {
+      "candidate_id": "fresh-F01",
+      "eligible_by_record": false,
+      "failures": [
+        "bad_hash:shape"
+      ],
+      "required_count": 2,
+      "statement": "Eligibility under the frozen declared scope only; not independent proof or installation."
+    }
+  },
+  "wrong_scope": {
+    "exit": 1,
+    "result": {
+      "candidate_id": "fresh-F01",
+      "eligible_by_record": false,
+      "failures": [
+        "wrong_scope:shape"
+      ],
+      "required_count": 2,
+      "statement": "Eligibility under the frozen declared scope only; not independent proof or installation."
+    }
+  },
+  "duplicate": {
+    "exit": 1,
+    "result": {
+      "candidate_id": "fresh-F01",
+      "eligible_by_record": false,
+      "failures": [
+        "duplicate_test:shape"
+      ],
+      "required_count": 2,
+      "statement": "Eligibility under the frozen declared scope only; not independent proof or installation."
+    }
+  },
+  "same_reviewer": {
+    "exit": 1,
+    "result": {
+      "candidate_id": "fresh-F01",
+      "eligible_by_record": false,
+      "failures": [
+        "reviewer_not_independent_record"
+      ],
+      "required_count": 2,
+      "statement": "Eligibility under the frozen declared scope only; not independent proof or installation."
+    }
+  },
+  "arbitrary_contract_and_record_reducing_scope": {
+    "exit": 0,
+    "result": {
+      "candidate_id": "fresh-F01",
+      "eligible_by_record": true,
+      "failures": [],
+      "required_count": 1,
+      "statement": "Eligibility under the frozen declared scope only; not independent proof or installation."
+    }
+  },
+  "missing_kind_scope_in_both": {
+    "exit": 0,
+    "result": {
+      "candidate_id": "fresh-F01",
+      "eligible_by_record": true,
+      "failures": [],
+      "required_count": 2,
+      "statement": "Eligibility under the frozen declared scope only; not independent proof or installation."
+    }
+  },
+  "malformed_tests_object": {
+    "exit": 2,
+    "result": {
+      "eligible_by_record": false,
+      "error": "'str' object has no attribute 'get'"
+    }
+  },
+  "malformed_required_int": {
+    "exit": 2,
+    "result": {
+      "eligible_by_record": false,
+      "error": "'int' object is not iterable"
+    }
+  },
+  "malformed_test_id_list": {
+    "exit": 2,
+    "result": {
+      "eligible_by_record": false,
+      "error": "unhashable type: 'list'"
+    }
+  },
+  "malformed_reviewer_mapping": {
+    "exit": 0,
+    "result": {
+      "candidate_id": "fresh-F01",
+      "eligible_by_record": true,
+      "failures": [],
+      "required_count": 2,
+      "statement": "Eligibility under the frozen declared scope only; not independent proof or installation."
+    }
+  },
+  "path_escape": {
+    "exit": 1,
+    "result": {
+      "candidate_id": "fresh-F01",
+      "eligible_by_record": false,
+      "failures": [
+        "missing_or_outside_evidence:shape"
+      ],
+      "required_count": 2,
+      "statement": "Eligibility under the frozen declared scope only; not independent proof or installation."
+    }
+  },
+  "same_source_no_actual_file": {
+    "exit": 0,
+    "result": {
+      "candidate_id": "fresh-F01",
+      "eligible_by_record": true,
+      "failures": [],
+      "required_count": 2,
+      "statement": "Eligibility under the frozen declared scope only; not independent proof or installation."
+    }
+  },
+  "actual_T_independent_record": {
+    "exit": 1,
+    "result": {
+      "candidate_id": "W139-T",
+      "eligible_by_record": false,
+      "failures": [
+        "not_pass:shape",
+        "missing_required:internal"
+      ],
+      "required_count": 3,
+      "statement": "Eligibility under the frozen declared scope only; not independent proof or installation."
+    }
+  },
+  "actual_T_falsely_marked_pass": {
+    "exit": 0,
+    "result": {
+      "candidate_id": "W139-T",
+      "eligible_by_record": true,
+      "failures": [],
+      "required_count": 3,
+      "statement": "Eligibility under the frozen declared scope only; not independent proof or installation."
+    }
+  }
+}

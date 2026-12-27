@@ -1,0 +1,263 @@
+{
+  "fixed_parent": "57112fe14b0dd44c4f5f0aeff7a0e820a3cfd747",
+  "summary": {
+    "PASS": 24462,
+    "FAIL": 5,
+    "NOT_VERIFIED": 27
+  },
+  "raw_sha256": "3441b12296c10646c59c263b06d01ee4a30cf3e7a4cbc8c042d75dc8bc5b6e2e",
+  "raw_bytes": 3113552,
+  "gzip_sha256": "f5d2045f7650c8f945c3591bb0bd8c62fee4823e0e2ec5c6591fefd400ba0187",
+  "failures": [
+    {
+      "test": "candidate-R actual closed oriented surface",
+      "result": "FAIL",
+      "detail": {
+        "n_non2": 48,
+        "n_same": 0,
+        "min_area": 3.6117097462054645e-09,
+        "near_degenerate": 0,
+        "noncap_max_deg": 53.1984530883814,
+        "noncap_p95_deg": 3.1080325968944242,
+        "folds": 0,
+        "min_edge": 5.729511839242767e-06,
+        "triangles": 82180,
+        "vertices": 43972,
+        "euler": -14,
+        "quality_min": 0.001242533049051146,
+        "quality_p01": 0.08539994159586643
+      }
+    },
+    {
+      "test": "candidate-R euler and physical local volume finite",
+      "result": "FAIL",
+      "detail": {
+        "euler": -14,
+        "volume_L": 37.09472559237927,
+        "centroid_mm": [
+          -2.2138369626103834e-05,
+          8.191570401727585,
+          921.6915407931901
+        ],
+        "old_volume_L": 37.054837995715474,
+        "old_centroid_mm": [
+          -0.0002525922479505586,
+          7.101725493814405,
+          922.41977678681
+        ]
+      }
+    },
+    {
+      "test": "candidate-S actual closed oriented surface",
+      "result": "FAIL",
+      "detail": {
+        "n_non2": 48,
+        "n_same": 0,
+        "min_area": 3.6117097462054645e-09,
+        "near_degenerate": 0,
+        "noncap_max_deg": 53.19713887024499,
+        "noncap_p95_deg": 3.126867592127249,
+        "folds": 0,
+        "min_edge": 5.729511839242767e-06,
+        "triangles": 82180,
+        "vertices": 43972,
+        "euler": -14,
+        "quality_min": 0.001242533049051146,
+        "quality_p01": 0.08539994159586643
+      }
+    },
+    {
+      "test": "candidate-S euler and physical local volume finite",
+      "result": "FAIL",
+      "detail": {
+        "euler": -14,
+        "volume_L": 37.09374350202972,
+        "centroid_mm": [
+          -2.2108470308805724e-05,
+          8.183166016730757,
+          921.693755782875
+        ],
+        "old_volume_L": 37.054837995715474,
+        "old_centroid_mm": [
+          -0.0002525922479505586,
+          7.101725493814405,
+          922.41977678681
+        ]
+      }
+    },
+    {
+      "test": "district REJECTED historical pre-fix expiry before correction",
+      "result": "FAIL",
+      "detail": {
+        "scope": "rejected original ledger, NOT corrected candidate",
+        "occurrences": 41,
+        "grams": 1744
+      }
+    }
+  ],
+  "not_verified": [
+    {
+      "test": "candidate-R anatomical visual and tissue fitting",
+      "result": "NOT_VERIFIED",
+      "detail": "geometric tests on actual surfaces independent of subjective passes; no natural anatomy, contact or game-body adoption follows from geometry"
+    },
+    {
+      "test": "candidate-R2 anatomical visual and tissue fitting",
+      "result": "NOT_VERIFIED",
+      "detail": "geometric tests on actual surfaces independent of subjective passes; no natural anatomy, contact or game-body adoption follows from geometry"
+    },
+    {
+      "test": "candidate-S anatomical visual and tissue fitting",
+      "result": "NOT_VERIFIED",
+      "detail": "geometric tests on actual surfaces independent of subjective passes; no natural anatomy, contact or game-body adoption follows from geometry"
+    },
+    {
+      "test": "candidate-S2 anatomical visual and tissue fitting",
+      "result": "NOT_VERIFIED",
+      "detail": "geometric tests on actual surfaces independent of subjective passes; no natural anatomy, contact or game-body adoption follows from geometry"
+    },
+    {
+      "test": "candidate-T anatomical visual and tissue fitting",
+      "result": "NOT_VERIFIED",
+      "detail": "geometric tests on actual surfaces independent of subjective passes; no natural anatomy, contact or game-body adoption follows from geometry"
+    },
+    {
+      "test": "hydro physically constrained wind dynamics",
+      "result": "NOT_VERIFIED",
+      "detail": "divergence projection, fixed winds and polar forcing synthetic sensitivity, dry transport tracer not verified momentum"
+    },
+    {
+      "test": "hydro fully coupled momentum and surface thermodynamics",
+      "result": "NOT_VERIFIED",
+      "detail": "explicit energy cap/relaxation and dry column prescribed; surface freeze melt required separate energy, no actual validated weather"
+    },
+    {
+      "test": "hydro global enthalpy geographic climate acceptance",
+      "result": "NOT_VERIFIED",
+      "detail": "[('archive_W109_L', 17, 5), ('W137_baseline', 17, 5), ('enthalpy_balanced_32', 0, 2), ('enthalpy_balanced_64', 2, 2)]"
+    },
+    {
+      "test": "hydro actual country water capacity",
+      "result": "NOT_VERIFIED",
+      "detail": "water generated, transit, rights, withdrawal, donor and actual weather remain separate."
+    },
+    {
+      "test": "food real rights/capacities and farm/weather production",
+      "result": "NOT_VERIFIED",
+      "detail": "planning candidate envelope only, non-adopted scientific climate and unknown rights/actual crop capacities"
+    },
+    {
+      "test": "food LP feasibility ('PLAN_BASE', '7') infeasibility/optimality independently certified",
+      "result": "NOT_VERIFIED",
+      "detail": "no explicit LP dual certificate; feasibility verifier only"
+    },
+    {
+      "test": "food LP feasibility ('PLAN_DRY50', '7') infeasibility/optimality independently certified",
+      "result": "NOT_VERIFIED",
+      "detail": "no explicit LP dual certificate; feasibility verifier only"
+    },
+    {
+      "test": "food LP feasibility ('PLAN_DRY25', '7') infeasibility/optimality independently certified",
+      "result": "NOT_VERIFIED",
+      "detail": "no explicit LP dual certificate; feasibility verifier only"
+    },
+    {
+      "test": "food LP feasibility ('PLAN_DRY25', '14') infeasibility/optimality independently certified",
+      "result": "NOT_VERIFIED",
+      "detail": "no explicit LP dual certificate; feasibility verifier only"
+    },
+    {
+      "test": "food LP feasibility ('PLAN_ZERO_CAPTURE', '7') infeasibility/optimality independently certified",
+      "result": "NOT_VERIFIED",
+      "detail": "no explicit LP dual certificate; feasibility verifier only"
+    },
+    {
+      "test": "food LP feasibility ('PLAN_ZERO_CAPTURE', '14') infeasibility/optimality independently certified",
+      "result": "NOT_VERIFIED",
+      "detail": "no explicit LP dual certificate; feasibility verifier only"
+    },
+    {
+      "test": "food parcel placement and physical production",
+      "result": "NOT_VERIFIED",
+      "detail": "uniform candidate subarea allocation, no actual parcel titles or validated soil/crop yield."
+    },
+    {
+      "test": "dynamics sc2 real-weather validity and numerical grid convergence",
+      "result": "NOT_VERIFIED",
+      "detail": {
+        "candidate_rain_kg_m2": [
+          8.935225798511556,
+          10.575538466909613,
+          11.586860393553177
+        ],
+        "scope": "1-D periodic synthetic test; no validated physical forcing or measurement threshold"
+      }
+    },
+    {
+      "test": "dynamics sc3 real-weather validity and numerical grid convergence",
+      "result": "NOT_VERIFIED",
+      "detail": {
+        "candidate_rain_kg_m2": [
+          6.856556623866795,
+          8.62534085313551,
+          9.817868074373523
+        ],
+        "scope": "1-D periodic synthetic test; no validated physical forcing or measurement threshold"
+      }
+    },
+    {
+      "test": "dynamics independently reconstructible momentum/energy whole system",
+      "result": "NOT_VERIFIED",
+      "detail": "profiles lack surface momentum energy and separate condensed phase; reported residuals only"
+    },
+    {
+      "test": "MUSCL dynamics sc2 real-weather validity and numerical grid convergence",
+      "result": "NOT_VERIFIED",
+      "detail": {
+        "candidate_rain_kg_m2": [
+          12.37545341346676,
+          12.667897030083964,
+          12.716391906830847
+        ],
+        "scope": "1-D periodic synthetic test; no validated physical forcing or measurement threshold"
+      }
+    },
+    {
+      "test": "MUSCL dynamics sc3 real-weather validity and numerical grid convergence",
+      "result": "NOT_VERIFIED",
+      "detail": {
+        "candidate_rain_kg_m2": [
+          10.833367965922807,
+          11.269993161398403,
+          11.308942309231925
+        ],
+        "scope": "1-D periodic synthetic test; no validated physical forcing or measurement threshold"
+      }
+    },
+    {
+      "test": "MUSCL dynamics independently reconstructible momentum/energy whole system",
+      "result": "NOT_VERIFIED",
+      "detail": "profiles lack surface momentum energy and separate condensed phase; reported residuals only"
+    },
+    {
+      "test": "district real food safety, cold temperature, nutrition, staffing and actor preferences",
+      "result": "NOT_VERIFIED",
+      "detail": "individual recipe mass, synthetic expiry and refrigeration, not actual food safety or validated full diet."
+    },
+    {
+      "test": "district full chronological and regional-source replay",
+      "result": "NOT_VERIFIED",
+      "detail": "fixed food and clinical outputs available; only direct independent fast ledger checks at freeze"
+    },
+    {
+      "test": "district real nutrient adequacy, temperatures, source availability and transport rights",
+      "result": "NOT_VERIFIED",
+      "detail": "raw recipe coverage and finite supplies only; no physical health or capacity"
+    },
+    {
+      "test": "regional actual country/district allocation and traceable farms",
+      "result": "NOT_VERIFIED",
+      "detail": "fraction mapping only, no nation assignment, source rights or actual regional food capacity"
+    }
+  ]
+}

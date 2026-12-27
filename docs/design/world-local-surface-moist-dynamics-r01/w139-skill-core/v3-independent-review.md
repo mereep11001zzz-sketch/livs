@@ -1,0 +1,8 @@
+# qualify-v3 独立前向き検査（11件）
+v2凍結ファイルは変更なし。v3新規fixtureから直接subprocess実行した結果は v3-independent-test-results.json。正常数値記録は通過、v2で通過したInfinity eq・入れ子bool/整数・重複JSONキーは拒否した。1e309も拒否、wrong unit/source、scalar bool/int、metadata selector欠落はいずれも拒否。これらは明確な改善。
+
+残る実装上の弱点：401桁整数を比較させると OverflowError で非0終了するため資格付与はしないが、構造化JSONのエラーでなくtracebackになる。OverflowError/RecursionErrorを捕捉し、入力長・数値範囲・入れ子深さを制限するのが堅牢。compareのle/geで有限判定にfloat化する必要がない整数も、明示上限を契約にするか整数型のまま扱う。
+
+信頼境界：任意の数値を正しいsource SHA/unitと一緒に自己申告し、捏造receiptのSHAを外部pinとしたfixtureは通過。外部pinの出所が独立で実在の検証結果を裏づければ有効だが、製作者がpinを選べる運用では意味の真偽を保証できない。実際の測定抽出/再計算、coverage、独立評価・実行receiptを固定契約と一緒に確認する必要がある。実Tの部位外観や内部支持の決定はv1/v2独立評価から変更なし、不合格。
+
+結論：v3は限定証拠整合性スキル候補として改良され、v2で指摘した形式的問題は代表ケースで改善。正式採用は未達。再現性のある意味検査・実際の独立レビュアーを含む運用検証は別工程。
