@@ -1,0 +1,634 @@
+{
+  "reference": {
+    "basis": "AIST/HQL 2003 stature-scaled M male marginal medians as W135. New skeletal anatomical compartment proxies are independent of W132 rings.",
+    "AIST": "https://www.airc.aist.go.jp/dhrt/fbodydb/2003_Statistics.pdf",
+    "Harrington2007": "https://pubmed.ncbi.nlm.nih.gov/16584737/",
+    "MadenWilkinson2014": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3889894/",
+    "data": {
+      "femur_gt_to_condyle_m": 0.454,
+      "femur_proximal_CSA_m2": 0.00063,
+      "seidel_medial_fraction_pelvic_width": 0.14,
+      "seidel_posterior_fraction_depth": 0.34,
+      "seidel_inferior_fraction_height": 0.79
+    },
+    "hypotheses": "ASIS/PSIS coordinate, pelvis dimensions, independent joint center and head radius, flexed/extended stance neutral, joint cavity, attachments and muscle radii are test inputs; no same individual measurements. No diagnostic/model anatomical accuracy claim.",
+    "Seidel1995": "https://pubmed.ncbi.nlm.nih.gov/7673267/",
+    "metadata_correction": "Citation corrected after generation: Seidel et al., not Bell; no candidate files modified. H/I used hypothesized coordinates and relative fractions; no anatomical exactness."
+  },
+  "landmarks_m": {
+    "ASIS_right": [
+      0.115,
+      -0.085,
+      1.025
+    ],
+    "PSIS_right": [
+      0.07,
+      0.095,
+      1.035
+    ],
+    "assumed_pelvic_height": 0.14,
+    "HJC_right": [
+      0.0828,
+      -0.0238,
+      0.9143999999999999
+    ],
+    "GT_height": 0.8761061946902655,
+    "estimated_condyle_height": 0.4221061946902655,
+    "femur_head_radius": 0.024,
+    "shaft_radius_proxy": 0.014161046158239446
+  },
+  "cases": {
+    "H": {
+      "candidate": "H",
+      "outer_adjustment_m": 0.0,
+      "muscle_radius_scale": 1.0,
+      "other_radius_scale": 1.0,
+      "meshes": {
+        "outer": {
+          "volume_L": 35.64312198849918,
+          "moment_m4": [
+            -7.793148037046518e-09,
+            9.803375106822624e-05,
+            0.032860937816537795
+          ],
+          "com_mm": [
+            -0.00021864381126774192,
+            2.7504254846098606,
+            921.9433086456594
+          ],
+          "vertices": 61720,
+          "triangles": 123436,
+          "non2_edges": 0,
+          "outer_field_violation_vertices": 0
+        },
+        "pelvic_bone": {
+          "volume_L": 3.299219434082401,
+          "moment_m4": [
+            4.860225517597264e-09,
+            0.0001132345731181784,
+            0.0033076641670105964
+          ],
+          "com_mm": [
+            0.001473144061710166,
+            34.321625275486376,
+            1002.5596154171976
+          ],
+          "vertices": 15128,
+          "triangles": 30256,
+          "non2_edges": 0,
+          "outer_field_violation_vertices": 824
+        },
+        "femoral_bone": {
+          "volume_L": 0.729062478768716,
+          "moment_m4": [
+            3.426080121696463e-09,
+            -4.807313898651157e-06,
+            0.0005616839841928767
+          ],
+          "com_mm": [
+            0.004699295631675669,
+            -6.593829800115396,
+            770.4195464035977
+          ],
+          "vertices": 7932,
+          "triangles": 15856,
+          "non2_edges": 0,
+          "outer_field_violation_vertices": 0
+        },
+        "bone_union": {
+          "volume_L": 4.028281912851118,
+          "moment_m4": [
+            8.286305639293472e-09,
+            0.00010842725921952704,
+            0.0038693481512034954
+          ],
+          "com_mm": [
+            0.0020570322084108132,
+            26.916502262073536,
+            960.5455216178915
+          ],
+          "vertices": 23060,
+          "triangles": 46112,
+          "non2_edges": 0,
+          "outer_field_violation_vertices": 824
+        },
+        "other": {
+          "volume_L": 4.448904858831945,
+          "moment_m4": [
+            -7.197999435207741e-09,
+            -8.943807189277188e-05,
+            0.004603401538078776
+          ],
+          "com_mm": [
+            -0.001617926133196197,
+            -20.10339054907408,
+            1034.726901147397
+          ],
+          "vertices": 20950,
+          "triangles": 41912,
+          "non2_edges": 0,
+          "outer_field_violation_vertices": 0
+        },
+        "muscle": {
+          "volume_L": 17.292723778274294,
+          "moment_m4": [
+            2.592130087309889e-09,
+            0.00024002912223595744,
+            0.014198637262637499
+          ],
+          "com_mm": [
+            0.00014989715446484553,
+            13.8803536859542,
+            821.0758145848573
+          ],
+          "vertices": 82480,
+          "triangles": 165024,
+          "non2_edges": 0,
+          "outer_field_violation_vertices": 20522
+        },
+        "fat_residual": {
+          "volume_L": 11.798880533797757,
+          "moment_m4": [
+            3.9054469206852024e-09,
+            -0.00011881241399758167,
+            0.011560329732860074
+          ],
+          "com_mm": [
+            0.0003310014801402637,
+            -10.069803966337728,
+            979.781912338687
+          ],
+          "vertices": 95326,
+          "triangles": 190676,
+          "non2_edges": 0,
+          "outer_field_violation_vertices": 0
+        },
+        "group_gluteus_max": {
+          "volume_L": 3.8719842591740816,
+          "moment_m4": [
+            -2.494453864536775e-12,
+            0.00026329492568799464,
+            0.003457681679696855
+          ],
+          "com_mm": [
+            -6.442314063200396e-07,
+            67.99999898350752,
+            892.9999318836074
+          ],
+          "vertices": 14672,
+          "triangles": 29336,
+          "non2_edges": 0,
+          "outer_field_violation_vertices": 2542
+        },
+        "group_gluteus_med_min": {
+          "volume_L": 1.8394367241230323,
+          "moment_m4": [
+            -1.741854781233856e-11,
+            4.046763434611068e-05,
+            0.0017713775603712793
+          ],
+          "com_mm": [
+            -9.46950095314804e-06,
+            22.00001436059399,
+            962.9999973039569
+          ],
+          "vertices": 9000,
+          "triangles": 17992,
+          "non2_edges": 0,
+          "outer_field_violation_vertices": 8
+        },
+        "group_hip_flexor": {
+          "volume_L": 0.9849874100686009,
+          "moment_m4": [
+            -5.4290565181709826e-12,
+            -3.7429508296879864e-05,
+            0.0009583925849683816
+          ],
+          "com_mm": [
+            -5.511802955728e-06,
+            -37.99998651177991,
+            972.9998324563691
+          ],
+          "vertices": 6840,
+          "triangles": 13672,
+          "non2_edges": 0,
+          "outer_field_violation_vertices": 0
+        },
+        "group_adductors": {
+          "volume_L": 3.393615461949187,
+          "moment_m4": [
+            -2.137431119075696e-11,
+            6.787226981858554e-06,
+            0.0024196472319598676
+          ],
+          "com_mm": [
+            -6.298389263726487e-06,
+            1.9999988383952563,
+            712.9998254339923
+          ],
+          "vertices": 15396,
+          "triangles": 30784,
+          "non2_edges": 0,
+          "outer_field_violation_vertices": 3590
+        },
+        "group_quadriceps": {
+          "volume_L": 4.711761868952756,
+          "moment_m4": [
+            3.281144065589934e-10,
+            -0.00020260473755425302,
+            0.003283270511182325
+          ],
+          "com_mm": [
+            6.96373067410388e-05,
+            -42.99978292393717,
+            696.8243732385546
+          ],
+          "vertices": 18612,
+          "triangles": 37216,
+          "non2_edges": 0,
+          "outer_field_violation_vertices": 5354
+        },
+        "group_hamstrings": {
+          "volume_L": 4.361158840592287,
+          "moment_m4": [
+            -7.320735227403711e-10,
+            0.0001788084185072532,
+            0.003004911027558031
+          ],
+          "com_mm": [
+            -0.00016786215533505963,
+            41.000207752802076,
+            689.0166438308253
+          ],
+          "vertices": 17756,
+          "triangles": 35504,
+          "non2_edges": 0,
+          "outer_field_violation_vertices": 5638
+        },
+        "group_trunk_wall": {
+          "volume_L": 2.041601918707849,
+          "moment_m4": [
+            -3.5522352354430877e-11,
+            -4.6956755225294414e-05,
+            0.0023008852126365385
+          ],
+          "com_mm": [
+            -1.7399254981555534e-05,
+            -22.999956453319673,
+            1126.9999266521029
+          ],
+          "vertices": 10476,
+          "triangles": 20944,
+          "non2_edges": 0,
+          "outer_field_violation_vertices": 1756
+        },
+        "group_trunk_erector": {
+          "volume_L": 1.368519203222981,
+          "moment_m4": [
+            -1.2736782595541199e-10,
+            0.00010263913757447039,
+            0.0015586140224390565
+          ],
+          "com_mm": [
+            -9.306981272564518e-05,
+            75.0001441943572,
+            1138.9054817560366
+          ],
+          "vertices": 8188,
+          "triangles": 16368,
+          "non2_edges": 0,
+          "outer_field_violation_vertices": 1664
+        }
+      },
+      "partition_sum_L": 37.568791083755116,
+      "outer_partition_error_ml": 1925.669095255933,
+      "old_partition_L": [
+        1.9999753742699165,
+        4.999957135049938,
+        13.942083746311377,
+        12.717269922672223
+      ],
+      "new_partition_L": [
+        4.028281912851118,
+        4.448904858831945,
+        17.292723778274294,
+        11.798880533797757
+      ],
+      "total_mass_kg": 39.330730548607825,
+      "old_mass_kg": 34.19957562147709,
+      "mass_difference_kg": 5.131154927130737,
+      "com_mm": [
+        0.00029290799639044375,
+        5.428978313033073,
+        910.471516108816
+      ],
+      "old_com_mm": [
+        1.3603418865857744e-13,
+        0.0013061422819683499,
+        933.3526754354054
+      ],
+      "outside_voxel_volume_L": {
+        "bone": 0.036224000000000006,
+        "other": 0.0,
+        "muscle": 1.865728,
+        "pelvis_femur_overlap_L": 0.0
+      }
+    },
+    "I": {
+      "candidate": "I",
+      "outer_adjustment_m": -0.019436425274372688,
+      "muscle_radius_scale": 0.8879437389343146,
+      "other_radius_scale": 1.064398071988275,
+      "meshes": {
+        "outer": {
+          "volume_L": 33.78560335502149,
+          "moment_m4": [
+            -6.6236738044062965e-09,
+            9.61304795862126e-05,
+            0.03128060761873738
+          ],
+          "com_mm": [
+            -0.00019605018548297826,
+            2.8453089493790227,
+            925.8561195441313
+          ],
+          "vertices": 61302,
+          "triangles": 122600,
+          "non2_edges": 0,
+          "outer_field_violation_vertices": 0
+        },
+        "pelvic_bone": {
+          "volume_L": 3.299219434082401,
+          "moment_m4": [
+            4.860225517597264e-09,
+            0.0001132345731181784,
+            0.0033076641670105964
+          ],
+          "com_mm": [
+            0.001473144061710166,
+            34.321625275486376,
+            1002.5596154171976
+          ],
+          "vertices": 15128,
+          "triangles": 30256,
+          "non2_edges": 0,
+          "outer_field_violation_vertices": 1612
+        },
+        "femoral_bone": {
+          "volume_L": 0.729062478768716,
+          "moment_m4": [
+            3.426080121696463e-09,
+            -4.807313898651157e-06,
+            0.0005616839841928767
+          ],
+          "com_mm": [
+            0.004699295631675669,
+            -6.593829800115396,
+            770.4195464035977
+          ],
+          "vertices": 7932,
+          "triangles": 15856,
+          "non2_edges": 0,
+          "outer_field_violation_vertices": 0
+        },
+        "bone_union": {
+          "volume_L": 4.028281912851118,
+          "moment_m4": [
+            8.286305639293472e-09,
+            0.00010842725921952704,
+            0.0038693481512034954
+          ],
+          "com_mm": [
+            0.0020570322084108132,
+            26.916502262073536,
+            960.5455216178915
+          ],
+          "vertices": 23060,
+          "triangles": 46112,
+          "non2_edges": 0,
+          "outer_field_violation_vertices": 1612
+        },
+        "other": {
+          "volume_L": 4.995223393512079,
+          "moment_m4": [
+            -4.4856351668004245e-09,
+            -0.0001022305393044907,
+            0.005169583322570704
+          ],
+          "com_mm": [
+            -0.000897984897457535,
+            -20.465659140944584,
+            1034.9053316184193
+          ],
+          "vertices": 22762,
+          "triangles": 45528,
+          "non2_edges": 0,
+          "outer_field_violation_vertices": 0
+        },
+        "muscle": {
+          "volume_L": 13.950874986849039,
+          "moment_m4": [
+            2.0931537511804503e-09,
+            0.0001972490951555752,
+            0.011394298706983224
+          ],
+          "com_mm": [
+            0.00015003745307398905,
+            14.138833251786318,
+            816.7443775192737
+          ],
+          "vertices": 73900,
+          "triangles": 147776,
+          "non2_edges": 0,
+          "outer_field_violation_vertices": 15086
+        },
+        "fat_residual": {
+          "volume_L": 12.56098390704022,
+          "moment_m4": [
+            -1.087079328872132e-08,
+            -6.948359788079308e-05,
+            0.012055801153903567
+          ],
+          "com_mm": [
+            -0.0008654412241248414,
+            -5.531700254933748,
+            959.781593792704
+          ],
+          "vertices": 102818,
+          "triangles": 205704,
+          "non2_edges": 0,
+          "outer_field_violation_vertices": 0
+        },
+        "group_gluteus_max": {
+          "volume_L": 3.052021336064287,
+          "moment_m4": [
+            2.1468007999422284e-12,
+            0.0002075374502437283,
+            0.0027254549170129655
+          ],
+          "com_mm": [
+            7.034029462948056e-07,
+            67.99999980057702,
+            892.9999554090789
+          ],
+          "vertices": 12688,
+          "triangles": 25368,
+          "non2_edges": 0,
+          "outer_field_violation_vertices": 1582
+        },
+        "group_gluteus_med_min": {
+          "volume_L": 1.4495137600941954,
+          "moment_m4": [
+            -1.1946523961018087e-11,
+            3.188932767124613e-05,
+            0.001395880529437844
+          ],
+          "com_mm": [
+            -8.241745811534588e-06,
+            22.00001721209865,
+            962.9991572809449
+          ],
+          "vertices": 7800,
+          "triangles": 15592,
+          "non2_edges": 0,
+          "outer_field_violation_vertices": 58
+        },
+        "group_hip_flexor": {
+          "volume_L": 0.7754122597033459,
+          "moment_m4": [
+            1.5658794680582174e-13,
+            -2.9465679268215267e-05,
+            0.0007544761824045342
+          ],
+          "com_mm": [
+            2.019415412205741e-07,
+            -38.000017280469784,
+            973.000069270479
+          ],
+          "vertices": 6000,
+          "triangles": 11992,
+          "non2_edges": 0,
+          "outer_field_violation_vertices": 0
+        },
+        "group_adductors": {
+          "volume_L": 2.674170011345935,
+          "moment_m4": [
+            -4.533510890940424e-12,
+            5.348348109032342e-06,
+            0.0019066824411865147
+          ],
+          "com_mm": [
+            -1.6952964365413196e-06,
+            2.0000030238692523,
+            712.9997094787789
+          ],
+          "vertices": 13292,
+          "triangles": 26576,
+          "non2_edges": 0,
+          "outer_field_violation_vertices": 2780
+        },
+        "group_quadriceps": {
+          "volume_L": 3.7134507125836302,
+          "moment_m4": [
+            1.9371159338814254e-10,
+            -0.00015967914858850738,
+            0.002587621455041288
+          ],
+          "com_mm": [
+            5.216484837989619e-05,
+            -43.000206801562946,
+            696.8239665259897
+          ],
+          "vertices": 16356,
+          "triangles": 32704,
+          "non2_edges": 0,
+          "outer_field_violation_vertices": 3910
+        },
+        "group_hamstrings": {
+          "volume_L": 3.4370208591548748,
+          "moment_m4": [
+            -8.313104636110384e-10,
+            0.00014091558664880942,
+            0.0023681601378288774
+          ],
+          "com_mm": [
+            -0.00024186948455571738,
+            40.99933995846013,
+            689.0153522115027
+          ],
+          "vertices": 15456,
+          "triangles": 30904,
+          "non2_edges": 0,
+          "outer_field_violation_vertices": 4610
+        },
+        "group_trunk_wall": {
+          "volume_L": 1.6085518713432452,
+          "moment_m4": [
+            -4.663450801809459e-11,
+            -3.699675593467535e-05,
+            0.0018128379573980613
+          ],
+          "com_mm": [
+            -2.8991609688751756e-05,
+            -23.000039099628577,
+            1126.9999990017257
+          ],
+          "vertices": 9136,
+          "triangles": 18264,
+          "non2_edges": 0,
+          "outer_field_violation_vertices": 974
+        },
+        "group_trunk_erector": {
+          "volume_L": 1.077902670998293,
+          "moment_m4": [
+            -3.771541826083082e-10,
+            8.084291958327754e-05,
+            0.0012276316756788665
+          ],
+          "com_mm": [
+            -0.00034989632436758795,
+            75.00020341206256,
+            1138.907722106211
+          ],
+          "vertices": 7172,
+          "triangles": 14336,
+          "non2_edges": 0,
+          "outer_field_violation_vertices": 1466
+        }
+      },
+      "partition_sum_L": 35.53536420025245,
+      "outer_partition_error_ml": 1749.7608452309576,
+      "old_partition_L": [
+        1.9999753742699165,
+        4.999957135049938,
+        13.942083746311377,
+        12.717269922672223
+      ],
+      "new_partition_L": [
+        4.028281912851118,
+        4.995223393512079,
+        13.950874986849039,
+        12.56098390704022
+      ],
+      "total_mass_kg": 37.10266144358876,
+      "old_mass_kg": 34.19957562147709,
+      "mass_difference_kg": 2.9030858221116684,
+      "com_mm": [
+        3.222770634005269e-06,
+        5.434232763674386,
+        914.0857271868351
+      ],
+      "old_com_mm": [
+        1.3603418865857744e-13,
+        0.0013061422819683499,
+        933.3526754354054
+      ],
+      "outside_voxel_volume_L": {
+        "bone": 0.16012800000000002,
+        "other": 0.0,
+        "muscle": 1.5878400000000001,
+        "pelvis_femur_overlap_L": 0.0
+      }
+    }
+  }
+}

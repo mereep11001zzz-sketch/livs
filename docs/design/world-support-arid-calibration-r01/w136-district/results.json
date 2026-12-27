@@ -1,0 +1,5015 @@
+{
+  "scope": "conditional district sensitivity, not real transport engineering, full diet, regional allocation or game",
+  "source_sha256": {
+    "build.py": "701acffde3ed1d6173bc02ffc596c15ea7ce4005c47c930295eb62ab7adfb4b1",
+    "results.json": "0755ea5196efc52dcb16df5e066e637b0a826cb657e82f7ce8b8b3ece25d4ad4",
+    "seasonal.csv": "7c9bbe6c9254c29c171f67c327a7292966e55e5fe8b7a93a73d8ef75eb5b15d7"
+  },
+  "old_13_conditions_preserved": true,
+  "fixed_refs": {
+    "fixture": {
+      "path": "docs/design/world-district-country-conditions-r01/w131-life/fixture.json",
+      "commit": "45781b1303f221d1689632aa636aaeecbb51374d",
+      "blob": "eb526842096b362993adccf34b5df3448f3aa980",
+      "sha256": "9725c81261bdf22907883a3080f9b1218674a298b86a13ee2d2b62415b58530c"
+    },
+    "events": {
+      "path": "docs/design/world-district-country-conditions-r01/w131-life/event-log.csv",
+      "commit": "45781b1303f221d1689632aa636aaeecbb51374d",
+      "blob": "ddfbdf7827681421c232392c170644e37e4fd248",
+      "sha256": "2a336df9b8476245e3eb36c51b1d9ad3a13a7378b946e535f0ca35d828d5f28e"
+    },
+    "layout": {
+      "path": "docs/design/world-reference-production-evidence-r01/w132-district/design-candidate.json",
+      "commit": "45781b1303f221d1689632aa636aaeecbb51374d",
+      "blob": "353f4b0bb6a281ff7dbbc8d3f3a0cdeb1ba08c65",
+      "sha256": "1a107d609e6e39c0e0174a8a1affb931f9477bdc896604dca09aa12f6da8261c"
+    },
+    "seats": {
+      "path": "docs/design/world-local-mesh-and-supply-evidence-r01/w133-root/adaptive-breakfast-results.json",
+      "commit": "45781b1303f221d1689632aa636aaeecbb51374d",
+      "blob": "23dab68b1fa538eeb042ad62987e28df977c57e1",
+      "sha256": "4fcbf666fbc8dd75454f41947c1d593659e38adbf5a0b5ae2f5d9bfabd17c0fb"
+    },
+    "water": {
+      "path": "docs/design/world-local-mesh-and-supply-evidence-r01/w133-water/storage-outage-14d.csv",
+      "commit": "45781b1303f221d1689632aa636aaeecbb51374d",
+      "blob": "fb0ec0932f2db5937b8f13de95089f3f8692a34b",
+      "sha256": "b25eb1b78eed4b4aa0478c78c92135988c2f0df2c5a5e90ec506abf2d2f729fa"
+    },
+    "delivery": {
+      "path": "docs/design/world-local-mesh-and-supply-evidence-r01/w133-root/joint-delivery-screen.csv",
+      "commit": "45781b1303f221d1689632aa636aaeecbb51374d",
+      "blob": "d8ff8466fd557a6e15d32fdb72a761027cd020da",
+      "sha256": "cc50c519feb457df3b4d52bfca2f8884c29fa6a4303bdd0e71b3ff0eea60f233"
+    }
+  },
+  "scenario_inputs": {
+    "H0_BASE": {
+      "quotas": [
+        [
+          384,
+          5522
+        ],
+        [
+          384,
+          104
+        ],
+        [
+          384,
+          2800
+        ],
+        [
+          384,
+          2800
+        ]
+      ],
+      "cereal_caps_g": [
+        90514,
+        0,
+        44800,
+        44800
+      ],
+      "physical_season_window": true,
+      "road_days": [
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27
+      ],
+      "ride_days": [
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27
+      ],
+      "cereal_delivery_batch_g": 12800,
+      "cereal_depot_capacity_g": 64000,
+      "water_tank_cap_l": 3000,
+      "water_daily_pipe_cap_l": 400
+    },
+    "H1_WATER_SMALL": {
+      "quotas": [
+        [
+          384,
+          5522
+        ],
+        [
+          384,
+          104
+        ],
+        [
+          384,
+          2800
+        ],
+        [
+          384,
+          2800
+        ]
+      ],
+      "cereal_caps_g": [
+        90514,
+        0,
+        44800,
+        44800
+      ],
+      "physical_season_window": true,
+      "road_days": [
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27
+      ],
+      "ride_days": [
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27
+      ],
+      "cereal_delivery_batch_g": 12800,
+      "cereal_depot_capacity_g": 64000,
+      "water_tank_cap_l": 220,
+      "water_daily_pipe_cap_l": 200
+    },
+    "H2_WATER_EXPAND": {
+      "quotas": [
+        [
+          384,
+          5522
+        ],
+        [
+          384,
+          104
+        ],
+        [
+          384,
+          2800
+        ],
+        [
+          384,
+          2800
+        ]
+      ],
+      "cereal_caps_g": [
+        90514,
+        0,
+        44800,
+        44800
+      ],
+      "physical_season_window": true,
+      "road_days": [
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27
+      ],
+      "ride_days": [
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27
+      ],
+      "cereal_delivery_batch_g": 12800,
+      "cereal_depot_capacity_g": 64000,
+      "water_tank_cap_l": 4000,
+      "water_daily_pipe_cap_l": 500
+    },
+    "H3_MEALS_PRELOAD": {
+      "quotas": [
+        [
+          768,
+          5522
+        ],
+        [
+          384,
+          104
+        ],
+        [
+          384,
+          2800
+        ],
+        [
+          384,
+          2800
+        ]
+      ],
+      "cereal_caps_g": [
+        90514,
+        0,
+        44800,
+        44800
+      ],
+      "physical_season_window": true,
+      "road_days": [
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27
+      ],
+      "ride_days": [
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27
+      ],
+      "cereal_delivery_batch_g": 12800,
+      "cereal_depot_capacity_g": 64000,
+      "water_tank_cap_l": 3000,
+      "water_daily_pipe_cap_l": 400,
+      "spring_order_batch": 96,
+      "spring_drink_batch": 12,
+      "quarter_drink_caps": [
+        108,
+        54,
+        54,
+        54
+      ],
+      "depot_meal_cap": 512
+    },
+    "H4_CARGO_DETOUR": {
+      "quotas": [
+        [
+          384,
+          5522
+        ],
+        [
+          384,
+          104
+        ],
+        [
+          384,
+          2800
+        ],
+        [
+          384,
+          2800
+        ]
+      ],
+      "cereal_caps_g": [
+        90514,
+        0,
+        44800,
+        44800
+      ],
+      "physical_season_window": true,
+      "road_days": [
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27
+      ],
+      "ride_days": [
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27
+      ],
+      "cereal_delivery_batch_g": 12800,
+      "cereal_depot_capacity_g": 64000,
+      "water_tank_cap_l": 3000,
+      "water_daily_pipe_cap_l": 400,
+      "backup_cargo_days": [
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27
+      ],
+      "daily_backup_freight_slots": 1
+    },
+    "H5_RIDER_DETOUR": {
+      "quotas": [
+        [
+          384,
+          5522
+        ],
+        [
+          384,
+          104
+        ],
+        [
+          384,
+          2800
+        ],
+        [
+          384,
+          2800
+        ]
+      ],
+      "cereal_caps_g": [
+        90514,
+        0,
+        44800,
+        44800
+      ],
+      "physical_season_window": true,
+      "road_days": [
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27
+      ],
+      "ride_days": [
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27
+      ],
+      "cereal_delivery_batch_g": 12800,
+      "cereal_depot_capacity_g": 64000,
+      "water_tank_cap_l": 3000,
+      "water_daily_pipe_cap_l": 400,
+      "backup_ride_days": [
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27
+      ],
+      "backup_ride_reservations_per_day": 3
+    },
+    "H6_BOTH_DETOURS": {
+      "quotas": [
+        [
+          384,
+          5522
+        ],
+        [
+          384,
+          104
+        ],
+        [
+          384,
+          2800
+        ],
+        [
+          384,
+          2800
+        ]
+      ],
+      "cereal_caps_g": [
+        90514,
+        0,
+        44800,
+        44800
+      ],
+      "physical_season_window": true,
+      "road_days": [
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27
+      ],
+      "ride_days": [
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27
+      ],
+      "cereal_delivery_batch_g": 12800,
+      "cereal_depot_capacity_g": 64000,
+      "water_tank_cap_l": 3000,
+      "water_daily_pipe_cap_l": 400,
+      "backup_cargo_days": [
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27
+      ],
+      "daily_backup_freight_slots": 1,
+      "backup_ride_days": [
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27
+      ],
+      "backup_ride_reservations_per_day": 3
+    },
+    "H7_PRELOAD_DETOUR": {
+      "quotas": [
+        [
+          768,
+          5522
+        ],
+        [
+          384,
+          104
+        ],
+        [
+          384,
+          2800
+        ],
+        [
+          384,
+          2800
+        ]
+      ],
+      "cereal_caps_g": [
+        90514,
+        0,
+        44800,
+        44800
+      ],
+      "physical_season_window": true,
+      "road_days": [
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27
+      ],
+      "ride_days": [
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27
+      ],
+      "cereal_delivery_batch_g": 12800,
+      "cereal_depot_capacity_g": 64000,
+      "water_tank_cap_l": 3000,
+      "water_daily_pipe_cap_l": 400,
+      "spring_order_batch": 96,
+      "spring_drink_batch": 12,
+      "quarter_drink_caps": [
+        108,
+        54,
+        54,
+        54
+      ],
+      "depot_meal_cap": 512,
+      "backup_cargo_days": [
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27
+      ],
+      "daily_backup_freight_slots": 1,
+      "backup_ride_days": [
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27
+      ],
+      "backup_ride_reservations_per_day": 3
+    },
+    "H8_SHARED_SLOT": {
+      "quotas": [
+        [
+          384,
+          5522
+        ],
+        [
+          384,
+          104
+        ],
+        [
+          384,
+          2800
+        ],
+        [
+          384,
+          2800
+        ]
+      ],
+      "cereal_caps_g": [
+        90514,
+        0,
+        44800,
+        44800
+      ],
+      "physical_season_window": true,
+      "road_days": [
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27
+      ],
+      "ride_days": [
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27
+      ],
+      "cereal_delivery_batch_g": 12800,
+      "cereal_depot_capacity_g": 64000,
+      "water_tank_cap_l": 3000,
+      "water_daily_pipe_cap_l": 400,
+      "daily_primary_freight_slots": 1,
+      "retry_cereal_order": true
+    },
+    "H9_WATER_TANKER": {
+      "quotas": [
+        [
+          384,
+          5522
+        ],
+        [
+          384,
+          104
+        ],
+        [
+          384,
+          2800
+        ],
+        [
+          384,
+          2800
+        ]
+      ],
+      "cereal_caps_g": [
+        90514,
+        0,
+        44800,
+        44800
+      ],
+      "physical_season_window": true,
+      "road_days": [
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27
+      ],
+      "ride_days": [
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27
+      ],
+      "cereal_delivery_batch_g": 12800,
+      "cereal_depot_capacity_g": 64000,
+      "water_tank_cap_l": 3000,
+      "water_daily_pipe_cap_l": 400,
+      "water_tanker_mode": true,
+      "daily_primary_freight_slots": 2,
+      "retry_cereal_order": true
+    },
+    "H10_SHARED_ONLY": {
+      "quotas": [
+        [
+          384,
+          5522
+        ],
+        [
+          384,
+          104
+        ],
+        [
+          384,
+          2800
+        ],
+        [
+          384,
+          2800
+        ]
+      ],
+      "cereal_caps_g": [
+        90514,
+        0,
+        44800,
+        44800
+      ],
+      "physical_season_window": true,
+      "road_days": [
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27
+      ],
+      "ride_days": [
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27
+      ],
+      "cereal_delivery_batch_g": 12800,
+      "cereal_depot_capacity_g": 64000,
+      "water_tank_cap_l": 3000,
+      "water_daily_pipe_cap_l": 400,
+      "water_tanker_mode": true,
+      "daily_primary_freight_slots": 1,
+      "retry_cereal_order": true
+    },
+    "H11_MULTI_SLOT": {
+      "quotas": [
+        [
+          384,
+          5522
+        ],
+        [
+          384,
+          104
+        ],
+        [
+          384,
+          2800
+        ],
+        [
+          384,
+          2800
+        ]
+      ],
+      "cereal_caps_g": [
+        90514,
+        0,
+        44800,
+        44800
+      ],
+      "physical_season_window": true,
+      "road_days": [
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27
+      ],
+      "ride_days": [
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27
+      ],
+      "cereal_delivery_batch_g": 12800,
+      "cereal_depot_capacity_g": 64000,
+      "water_tank_cap_l": 3000,
+      "water_daily_pipe_cap_l": 400,
+      "water_tanker_mode": true,
+      "daily_primary_freight_slots": 3,
+      "retry_cereal_order": true
+    },
+    "H12_GRID_STAFF": {
+      "quotas": [
+        [
+          384,
+          5522
+        ],
+        [
+          384,
+          104
+        ],
+        [
+          384,
+          2800
+        ],
+        [
+          384,
+          2800
+        ]
+      ],
+      "cereal_caps_g": [
+        90514,
+        0,
+        44800,
+        44800
+      ],
+      "physical_season_window": true,
+      "road_days": [
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27
+      ],
+      "ride_days": [
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27
+      ],
+      "cereal_delivery_batch_g": 12800,
+      "cereal_depot_capacity_g": 64000,
+      "water_tank_cap_l": 3000,
+      "water_daily_pipe_cap_l": 400,
+      "backup_cargo_days": [
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27
+      ],
+      "daily_backup_freight_slots": 1,
+      "backup_ride_days": [
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27
+      ],
+      "backup_ride_reservations_per_day": 3,
+      "power_days": [
+        14,
+        15,
+        16,
+        17
+      ],
+      "water_days": [
+        14,
+        15,
+        16,
+        17
+      ],
+      "staff_absent": {
+        "15": [
+          "D-CLINIC"
+        ],
+        "16": [
+          "D-CLINIC"
+        ]
+      }
+    },
+    "H13_ENERGY_BUFFER": {
+      "quotas": [
+        [
+          384,
+          5522
+        ],
+        [
+          384,
+          104
+        ],
+        [
+          384,
+          2800
+        ],
+        [
+          384,
+          2800
+        ]
+      ],
+      "cereal_caps_g": [
+        90514,
+        0,
+        44800,
+        44800
+      ],
+      "physical_season_window": true,
+      "road_days": [
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27
+      ],
+      "ride_days": [
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27
+      ],
+      "cereal_delivery_batch_g": 12800,
+      "cereal_depot_capacity_g": 64000,
+      "water_tank_cap_l": 3000,
+      "water_daily_pipe_cap_l": 400,
+      "backup_cargo_days": [
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27
+      ],
+      "daily_backup_freight_slots": 1,
+      "backup_ride_days": [
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27
+      ],
+      "backup_ride_reservations_per_day": 3,
+      "power_days": [
+        14,
+        15,
+        16,
+        17
+      ],
+      "water_days": [
+        14,
+        15,
+        16,
+        17
+      ],
+      "staff_absent": {
+        "15": [
+          "D-CLINIC"
+        ],
+        "16": [
+          "D-CLINIC"
+        ]
+      },
+      "cabinet_cap_wh": 12000
+    },
+    "REGIONAL_L_OLD": {
+      "quotas": [
+        [
+          384,
+          2800
+        ],
+        [
+          384,
+          2800
+        ],
+        [
+          384,
+          2800
+        ],
+        [
+          384,
+          2800
+        ]
+      ],
+      "cereal_caps_g": [
+        44800,
+        44800,
+        44800,
+        44800
+      ],
+      "physical_season_window": true,
+      "road_days": [],
+      "ride_days": [],
+      "cereal_delivery_batch_g": 12800,
+      "cereal_depot_capacity_g": 64000,
+      "water_tank_cap_l": 3000,
+      "water_daily_pipe_cap_l": 400,
+      "road_water_caps_l": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "daily_primary_freight_slots": 2
+    },
+    "REGIONAL_P_ONLY": {
+      "quotas": [
+        [
+          384,
+          2800
+        ],
+        [
+          384,
+          2800
+        ],
+        [
+          384,
+          2800
+        ],
+        [
+          384,
+          2800
+        ]
+      ],
+      "cereal_caps_g": [
+        44800,
+        44800,
+        44800,
+        44800
+      ],
+      "physical_season_window": true,
+      "road_days": [],
+      "ride_days": [],
+      "cereal_delivery_batch_g": 12800,
+      "cereal_depot_capacity_g": 64000,
+      "water_tank_cap_l": 3000,
+      "water_daily_pipe_cap_l": 400,
+      "road_water_caps_l": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "daily_primary_freight_slots": 2
+    },
+    "REGIONAL_J_JOINT": {
+      "quotas": [
+        [
+          384,
+          2800
+        ],
+        [
+          384,
+          2800
+        ],
+        [
+          384,
+          2800
+        ],
+        [
+          384,
+          2800
+        ]
+      ],
+      "cereal_caps_g": [
+        44800,
+        44800,
+        44800,
+        44800
+      ],
+      "physical_season_window": true,
+      "road_days": [],
+      "ride_days": [],
+      "cereal_delivery_batch_g": 12800,
+      "cereal_depot_capacity_g": 64000,
+      "water_tank_cap_l": 3000,
+      "water_daily_pipe_cap_l": 400,
+      "road_water_caps_l": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "daily_primary_freight_slots": 2
+    },
+    "REGIONAL_K_LIMITED_DONOR": {
+      "quotas": [
+        [
+          384,
+          340
+        ],
+        [
+          384,
+          2800
+        ],
+        [
+          384,
+          1521
+        ],
+        [
+          384,
+          2268
+        ]
+      ],
+      "cereal_caps_g": [
+        0,
+        44800,
+        44800,
+        44800
+      ],
+      "physical_season_window": true,
+      "road_days": [],
+      "ride_days": [],
+      "cereal_delivery_batch_g": 12800,
+      "cereal_depot_capacity_g": 64000,
+      "water_tank_cap_l": 3000,
+      "water_daily_pipe_cap_l": 400,
+      "road_water_caps_l": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "daily_primary_freight_slots": 2
+    },
+    "REGIONAL_M_NO_RIGHTS": {
+      "quotas": [
+        [
+          384,
+          0
+        ],
+        [
+          384,
+          0
+        ],
+        [
+          384,
+          0
+        ],
+        [
+          384,
+          0
+        ]
+      ],
+      "cereal_caps_g": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "physical_season_window": true,
+      "road_days": [],
+      "ride_days": [],
+      "cereal_delivery_batch_g": 12800,
+      "cereal_depot_capacity_g": 64000,
+      "water_tank_cap_l": 3000,
+      "water_daily_pipe_cap_l": 400,
+      "road_water_caps_l": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "daily_primary_freight_slots": 2
+    },
+    "REGIONAL_N_SHARED_ROAD": {
+      "quotas": [
+        [
+          384,
+          340
+        ],
+        [
+          384,
+          209
+        ],
+        [
+          384,
+          143
+        ],
+        [
+          384,
+          364
+        ]
+      ],
+      "cereal_caps_g": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "physical_season_window": true,
+      "road_days": [],
+      "ride_days": [],
+      "cereal_delivery_batch_g": 12800,
+      "cereal_depot_capacity_g": 64000,
+      "water_tank_cap_l": 3000,
+      "water_daily_pipe_cap_l": 400,
+      "road_water_caps_l": [
+        798,
+        798,
+        798,
+        798
+      ],
+      "daily_primary_freight_slots": 2
+    },
+    "REGIONAL_N_3_SLOTS": {
+      "quotas": [
+        [
+          384,
+          340
+        ],
+        [
+          384,
+          209
+        ],
+        [
+          384,
+          143
+        ],
+        [
+          384,
+          364
+        ]
+      ],
+      "cereal_caps_g": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "physical_season_window": true,
+      "road_days": [],
+      "ride_days": [],
+      "cereal_delivery_batch_g": 12800,
+      "cereal_depot_capacity_g": 64000,
+      "water_tank_cap_l": 3000,
+      "water_daily_pipe_cap_l": 400,
+      "road_water_caps_l": [
+        798,
+        798,
+        798,
+        798
+      ],
+      "daily_primary_freight_slots": 3
+    },
+    "REGIONAL_O_RESERVE_CLOSURE": {
+      "quotas": [
+        [
+          384,
+          5416
+        ],
+        [
+          384,
+          209
+        ],
+        [
+          384,
+          2800
+        ],
+        [
+          384,
+          2800
+        ]
+      ],
+      "cereal_caps_g": [
+        90514,
+        0,
+        44800,
+        44800
+      ],
+      "physical_season_window": true,
+      "road_days": [
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27
+      ],
+      "ride_days": [
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27
+      ],
+      "cereal_delivery_batch_g": 12800,
+      "cereal_depot_capacity_g": 64000,
+      "water_tank_cap_l": 3000,
+      "water_daily_pipe_cap_l": 400,
+      "road_water_caps_l": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "daily_primary_freight_slots": 2
+    },
+    "REGIONAL_O_PLUS_DETOURS": {
+      "quotas": [
+        [
+          384,
+          5416
+        ],
+        [
+          384,
+          209
+        ],
+        [
+          384,
+          2800
+        ],
+        [
+          384,
+          2800
+        ]
+      ],
+      "cereal_caps_g": [
+        90514,
+        0,
+        44800,
+        44800
+      ],
+      "physical_season_window": true,
+      "road_days": [
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27
+      ],
+      "ride_days": [
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27
+      ],
+      "cereal_delivery_batch_g": 12800,
+      "cereal_depot_capacity_g": 64000,
+      "water_tank_cap_l": 3000,
+      "water_daily_pipe_cap_l": 400,
+      "road_water_caps_l": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "daily_primary_freight_slots": 2,
+      "backup_cargo_days": [
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27
+      ],
+      "daily_backup_freight_slots": 1,
+      "backup_ride_days": [
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27
+      ],
+      "backup_ride_reservations_per_day": 3
+    },
+    "REGIONAL_Q_LITERAL_CROP": {
+      "quotas": [
+        [
+          384,
+          2800
+        ],
+        [
+          384,
+          2800
+        ],
+        [
+          384,
+          2800
+        ],
+        [
+          384,
+          2800
+        ]
+      ],
+      "cereal_caps_g": [
+        44800,
+        44800,
+        44800,
+        44800
+      ],
+      "physical_season_window": true,
+      "road_days": [],
+      "ride_days": [],
+      "cereal_delivery_batch_g": 12800,
+      "cereal_depot_capacity_g": 64000,
+      "water_tank_cap_l": 3000,
+      "water_daily_pipe_cap_l": 400,
+      "road_water_caps_l": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "daily_primary_freight_slots": 2
+    },
+    "REGIONAL_R_LOCAL25": {
+      "quotas": [
+        [
+          384,
+          4500
+        ],
+        [
+          384,
+          7900
+        ],
+        [
+          384,
+          9600
+        ],
+        [
+          384,
+          6200
+        ]
+      ],
+      "cereal_caps_g": [
+        44800,
+        44800,
+        44800,
+        44800
+      ],
+      "physical_season_window": true,
+      "road_days": [],
+      "ride_days": [],
+      "cereal_delivery_batch_g": 12800,
+      "cereal_depot_capacity_g": 64000,
+      "water_tank_cap_l": 3000,
+      "water_daily_pipe_cap_l": 400,
+      "road_water_caps_l": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "daily_primary_freight_slots": 2
+    },
+    "REGIONAL_S_LOSS_LOW_EFF": {
+      "quotas": [
+        [
+          384,
+          2800
+        ],
+        [
+          384,
+          2800
+        ],
+        [
+          384,
+          2800
+        ],
+        [
+          384,
+          2800
+        ]
+      ],
+      "cereal_caps_g": [
+        44800,
+        44800,
+        44800,
+        44800
+      ],
+      "physical_season_window": true,
+      "road_days": [],
+      "ride_days": [],
+      "cereal_delivery_batch_g": 12800,
+      "cereal_depot_capacity_g": 64000,
+      "water_tank_cap_l": 3000,
+      "water_daily_pipe_cap_l": 400,
+      "road_water_caps_l": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "daily_primary_freight_slots": 2
+    },
+    "REGIONAL_T_NO_RAIN_CREDIT": {
+      "quotas": [
+        [
+          384,
+          2800
+        ],
+        [
+          384,
+          2800
+        ],
+        [
+          384,
+          2800
+        ],
+        [
+          384,
+          2800
+        ]
+      ],
+      "cereal_caps_g": [
+        44800,
+        44800,
+        44800,
+        44800
+      ],
+      "physical_season_window": true,
+      "road_days": [],
+      "ride_days": [],
+      "cereal_delivery_batch_g": 12800,
+      "cereal_depot_capacity_g": 64000,
+      "water_tank_cap_l": 3000,
+      "water_daily_pipe_cap_l": 400,
+      "road_water_caps_l": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "daily_primary_freight_slots": 2
+    },
+    "REGIONAL_U_NO_RAIN_LIMITED": {
+      "quotas": [
+        [
+          384,
+          340
+        ],
+        [
+          384,
+          209
+        ],
+        [
+          384,
+          2800
+        ],
+        [
+          384,
+          2800
+        ]
+      ],
+      "cereal_caps_g": [
+        44800,
+        29786,
+        0,
+        0
+      ],
+      "physical_season_window": true,
+      "road_days": [],
+      "ride_days": [],
+      "cereal_delivery_batch_g": 12800,
+      "cereal_depot_capacity_g": 64000,
+      "water_tank_cap_l": 3000,
+      "water_daily_pipe_cap_l": 400,
+      "road_water_caps_l": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "daily_primary_freight_slots": 2
+    }
+  },
+  "checks": {
+    "w135_13_conditions_unchanged": true,
+    "W135_reference_reproduced": true,
+    "new_regional_48_rows": true,
+    "regional_integer_slot_ledger": true,
+    "regional_modes_split_water": true,
+    "regional_no_rights_negative": true,
+    "56_days_all_cases": true,
+    "same_41_original_plan_refs": true,
+    "same_8_ids": true,
+    "all_resource_conservation": true,
+    "integer_trip_capacity": true,
+    "vehicle_ids_unique": true,
+    "all_closures_candidate": true,
+    "water_small_negative": true,
+    "water_expansion_no_residual_food_fix": true,
+    "meal_preload_effect": true,
+    "ride_alternate_restores_reservations": true,
+    "ride_alternate_does_not_manufacture_food": true,
+    "combined_road_constraints": true,
+    "shared_capacity_negative": true,
+    "power_reserve_independent_effect": true,
+    "physical_staff_absence_not_solved_by_energy": true,
+    "no_stock_reset_at_season_boundary": true
+  },
+  "summary": [
+    {
+      "scenario": "H0_BASE",
+      "initial": {
+        "meal_equiv": 1632,
+        "drink": 237,
+        "water": 11426,
+        "cereal_g": 180114,
+        "power": 142500
+      },
+      "end": {
+        "meal_equiv": 533,
+        "drink": 90,
+        "water": 6144,
+        "cereal_g": 914,
+        "power": 44880
+      },
+      "consumed": {
+        "cereal_g": 179200,
+        "meal_equiv": 1099,
+        "water": 5282,
+        "power": 97620,
+        "drink": 147
+      },
+      "unfulfilled_orders": [
+        {
+          "id": "order:50",
+          "requested_day": 50,
+          "meal": 48,
+          "drink": 6
+        },
+        {
+          "id": "order:52",
+          "requested_day": 52,
+          "meal": 48,
+          "drink": 6
+        },
+        {
+          "id": "order:54",
+          "requested_day": 54,
+          "meal": 48,
+          "drink": 6
+        }
+      ],
+      "actual_capacity": null,
+      "pending_cereal_orders": [],
+      "service_recoveries": [],
+      "planned_meal_ok": 395,
+      "planned_meal_blocked": 53,
+      "cereal_ration_ok": 448,
+      "cereal_unmet_g": 0,
+      "supplemental_ok_days": 44,
+      "direct_water_blocked_l": 0,
+      "direct_energy_blocked_wh": 0,
+      "ride_blocked": 42,
+      "backup_ride_ok": 0,
+      "facility_closed_days": 0,
+      "freight_trips": 40,
+      "maximum_queue": 7,
+      "cereal_queue_final": 0
+    },
+    {
+      "scenario": "H1_WATER_SMALL",
+      "initial": {
+        "meal_equiv": 1632,
+        "drink": 237,
+        "water": 11426,
+        "cereal_g": 180114,
+        "power": 142500
+      },
+      "end": {
+        "meal_equiv": 576,
+        "drink": 96,
+        "water": 7169,
+        "cereal_g": 914,
+        "power": 47460
+      },
+      "consumed": {
+        "cereal_g": 179200,
+        "meal_equiv": 1056,
+        "water": 4257,
+        "power": 95040,
+        "drink": 141
+      },
+      "unfulfilled_orders": [
+        {
+          "id": "order:48",
+          "requested_day": 48,
+          "meal": 48,
+          "drink": 6
+        },
+        {
+          "id": "order:50",
+          "requested_day": 50,
+          "meal": 48,
+          "drink": 6
+        },
+        {
+          "id": "order:52",
+          "requested_day": 52,
+          "meal": 48,
+          "drink": 6
+        },
+        {
+          "id": "order:54",
+          "requested_day": 54,
+          "meal": 48,
+          "drink": 6
+        }
+      ],
+      "actual_capacity": null,
+      "pending_cereal_orders": [],
+      "service_recoveries": [],
+      "planned_meal_ok": 352,
+      "planned_meal_blocked": 96,
+      "cereal_ration_ok": 448,
+      "cereal_unmet_g": 0,
+      "supplemental_ok_days": 44,
+      "direct_water_blocked_l": 951,
+      "direct_energy_blocked_wh": 0,
+      "ride_blocked": 42,
+      "backup_ride_ok": 0,
+      "facility_closed_days": 0,
+      "freight_trips": 39,
+      "maximum_queue": 7,
+      "cereal_queue_final": 0
+    },
+    {
+      "scenario": "H2_WATER_EXPAND",
+      "initial": {
+        "meal_equiv": 1632,
+        "drink": 237,
+        "water": 11426,
+        "cereal_g": 180114,
+        "power": 142500
+      },
+      "end": {
+        "meal_equiv": 533,
+        "drink": 90,
+        "water": 6144,
+        "cereal_g": 914,
+        "power": 44880
+      },
+      "consumed": {
+        "cereal_g": 179200,
+        "meal_equiv": 1099,
+        "water": 5282,
+        "power": 97620,
+        "drink": 147
+      },
+      "unfulfilled_orders": [
+        {
+          "id": "order:50",
+          "requested_day": 50,
+          "meal": 48,
+          "drink": 6
+        },
+        {
+          "id": "order:52",
+          "requested_day": 52,
+          "meal": 48,
+          "drink": 6
+        },
+        {
+          "id": "order:54",
+          "requested_day": 54,
+          "meal": 48,
+          "drink": 6
+        }
+      ],
+      "actual_capacity": null,
+      "pending_cereal_orders": [],
+      "service_recoveries": [],
+      "planned_meal_ok": 395,
+      "planned_meal_blocked": 53,
+      "cereal_ration_ok": 448,
+      "cereal_unmet_g": 0,
+      "supplemental_ok_days": 44,
+      "direct_water_blocked_l": 0,
+      "direct_energy_blocked_wh": 0,
+      "ride_blocked": 42,
+      "backup_ride_ok": 0,
+      "facility_closed_days": 0,
+      "freight_trips": 40,
+      "maximum_queue": 7,
+      "cereal_queue_final": 0
+    },
+    {
+      "scenario": "H3_MEALS_PRELOAD",
+      "initial": {
+        "meal_equiv": 2016,
+        "drink": 291,
+        "water": 11426,
+        "cereal_g": 180114,
+        "power": 142500
+      },
+      "end": {
+        "meal_equiv": 672,
+        "drink": 123,
+        "water": 6050,
+        "cereal_g": 914,
+        "power": 41700
+      },
+      "consumed": {
+        "cereal_g": 179200,
+        "meal_equiv": 1344,
+        "water": 5376,
+        "power": 100800,
+        "drink": 168
+      },
+      "unfulfilled_orders": [],
+      "actual_capacity": null,
+      "pending_cereal_orders": [],
+      "service_recoveries": [],
+      "planned_meal_ok": 448,
+      "planned_meal_blocked": 0,
+      "cereal_ration_ok": 448,
+      "cereal_unmet_g": 0,
+      "supplemental_ok_days": 56,
+      "direct_water_blocked_l": 0,
+      "direct_energy_blocked_wh": 0,
+      "ride_blocked": 42,
+      "backup_ride_ok": 0,
+      "facility_closed_days": 0,
+      "freight_trips": 43,
+      "maximum_queue": 7,
+      "cereal_queue_final": 0
+    },
+    {
+      "scenario": "H4_CARGO_DETOUR",
+      "initial": {
+        "meal_equiv": 1632,
+        "drink": 237,
+        "water": 11426,
+        "cereal_g": 180114,
+        "power": 142500
+      },
+      "end": {
+        "meal_equiv": 288,
+        "drink": 69,
+        "water": 6050,
+        "cereal_g": 914,
+        "power": 41700
+      },
+      "consumed": {
+        "cereal_g": 179200,
+        "meal_equiv": 1344,
+        "water": 5376,
+        "power": 100800,
+        "drink": 168
+      },
+      "unfulfilled_orders": [],
+      "actual_capacity": null,
+      "pending_cereal_orders": [],
+      "service_recoveries": [],
+      "planned_meal_ok": 448,
+      "planned_meal_blocked": 0,
+      "cereal_ration_ok": 448,
+      "cereal_unmet_g": 0,
+      "supplemental_ok_days": 56,
+      "direct_water_blocked_l": 0,
+      "direct_energy_blocked_wh": 0,
+      "ride_blocked": 42,
+      "backup_ride_ok": 0,
+      "facility_closed_days": 0,
+      "freight_trips": 43,
+      "maximum_queue": 0,
+      "cereal_queue_final": 0
+    },
+    {
+      "scenario": "H5_RIDER_DETOUR",
+      "initial": {
+        "meal_equiv": 1632,
+        "drink": 237,
+        "water": 11426,
+        "cereal_g": 180114,
+        "power": 142500
+      },
+      "end": {
+        "meal_equiv": 533,
+        "drink": 90,
+        "water": 6144,
+        "cereal_g": 914,
+        "power": 44880
+      },
+      "consumed": {
+        "cereal_g": 179200,
+        "meal_equiv": 1099,
+        "water": 5282,
+        "power": 97620,
+        "drink": 147
+      },
+      "unfulfilled_orders": [
+        {
+          "id": "order:50",
+          "requested_day": 50,
+          "meal": 48,
+          "drink": 6
+        },
+        {
+          "id": "order:52",
+          "requested_day": 52,
+          "meal": 48,
+          "drink": 6
+        },
+        {
+          "id": "order:54",
+          "requested_day": 54,
+          "meal": 48,
+          "drink": 6
+        }
+      ],
+      "actual_capacity": null,
+      "pending_cereal_orders": [],
+      "service_recoveries": [
+        [
+          "14:liv:w131-ren:ride:600",
+          "alternative_route",
+          14,
+          600
+        ],
+        [
+          "14:liv:w131-tomo:ride:600",
+          "alternative_route",
+          14,
+          610
+        ],
+        [
+          "14:liv:w131-ren:ride:620",
+          "alternative_route",
+          14,
+          620
+        ],
+        [
+          "15:liv:w131-ren:ride:600",
+          "alternative_route",
+          15,
+          600
+        ],
+        [
+          "15:liv:w131-tomo:ride:600",
+          "alternative_route",
+          15,
+          610
+        ],
+        [
+          "15:liv:w131-ren:ride:620",
+          "alternative_route",
+          15,
+          620
+        ],
+        [
+          "16:liv:w131-ren:ride:600",
+          "alternative_route",
+          16,
+          600
+        ],
+        [
+          "16:liv:w131-tomo:ride:600",
+          "alternative_route",
+          16,
+          610
+        ],
+        [
+          "16:liv:w131-ren:ride:620",
+          "alternative_route",
+          16,
+          620
+        ],
+        [
+          "17:liv:w131-ren:ride:600",
+          "alternative_route",
+          17,
+          600
+        ],
+        [
+          "17:liv:w131-tomo:ride:600",
+          "alternative_route",
+          17,
+          610
+        ],
+        [
+          "17:liv:w131-ren:ride:620",
+          "alternative_route",
+          17,
+          620
+        ],
+        [
+          "18:liv:w131-ren:ride:600",
+          "alternative_route",
+          18,
+          600
+        ],
+        [
+          "18:liv:w131-tomo:ride:600",
+          "alternative_route",
+          18,
+          610
+        ],
+        [
+          "18:liv:w131-ren:ride:620",
+          "alternative_route",
+          18,
+          620
+        ],
+        [
+          "19:liv:w131-ren:ride:600",
+          "alternative_route",
+          19,
+          600
+        ],
+        [
+          "19:liv:w131-tomo:ride:600",
+          "alternative_route",
+          19,
+          610
+        ],
+        [
+          "19:liv:w131-ren:ride:620",
+          "alternative_route",
+          19,
+          620
+        ],
+        [
+          "20:liv:w131-ren:ride:600",
+          "alternative_route",
+          20,
+          600
+        ],
+        [
+          "20:liv:w131-tomo:ride:600",
+          "alternative_route",
+          20,
+          610
+        ],
+        [
+          "20:liv:w131-ren:ride:620",
+          "alternative_route",
+          20,
+          620
+        ],
+        [
+          "21:liv:w131-ren:ride:600",
+          "alternative_route",
+          21,
+          600
+        ],
+        [
+          "21:liv:w131-tomo:ride:600",
+          "alternative_route",
+          21,
+          610
+        ],
+        [
+          "21:liv:w131-ren:ride:620",
+          "alternative_route",
+          21,
+          620
+        ],
+        [
+          "22:liv:w131-ren:ride:600",
+          "alternative_route",
+          22,
+          600
+        ],
+        [
+          "22:liv:w131-tomo:ride:600",
+          "alternative_route",
+          22,
+          610
+        ],
+        [
+          "22:liv:w131-ren:ride:620",
+          "alternative_route",
+          22,
+          620
+        ],
+        [
+          "23:liv:w131-ren:ride:600",
+          "alternative_route",
+          23,
+          600
+        ],
+        [
+          "23:liv:w131-tomo:ride:600",
+          "alternative_route",
+          23,
+          610
+        ],
+        [
+          "23:liv:w131-ren:ride:620",
+          "alternative_route",
+          23,
+          620
+        ],
+        [
+          "24:liv:w131-ren:ride:600",
+          "alternative_route",
+          24,
+          600
+        ],
+        [
+          "24:liv:w131-tomo:ride:600",
+          "alternative_route",
+          24,
+          610
+        ],
+        [
+          "24:liv:w131-ren:ride:620",
+          "alternative_route",
+          24,
+          620
+        ],
+        [
+          "25:liv:w131-ren:ride:600",
+          "alternative_route",
+          25,
+          600
+        ],
+        [
+          "25:liv:w131-tomo:ride:600",
+          "alternative_route",
+          25,
+          610
+        ],
+        [
+          "25:liv:w131-ren:ride:620",
+          "alternative_route",
+          25,
+          620
+        ],
+        [
+          "26:liv:w131-ren:ride:600",
+          "alternative_route",
+          26,
+          600
+        ],
+        [
+          "26:liv:w131-tomo:ride:600",
+          "alternative_route",
+          26,
+          610
+        ],
+        [
+          "26:liv:w131-ren:ride:620",
+          "alternative_route",
+          26,
+          620
+        ],
+        [
+          "27:liv:w131-ren:ride:600",
+          "alternative_route",
+          27,
+          600
+        ],
+        [
+          "27:liv:w131-tomo:ride:600",
+          "alternative_route",
+          27,
+          610
+        ],
+        [
+          "27:liv:w131-ren:ride:620",
+          "alternative_route",
+          27,
+          620
+        ]
+      ],
+      "planned_meal_ok": 395,
+      "planned_meal_blocked": 53,
+      "cereal_ration_ok": 448,
+      "cereal_unmet_g": 0,
+      "supplemental_ok_days": 44,
+      "direct_water_blocked_l": 0,
+      "direct_energy_blocked_wh": 0,
+      "ride_blocked": 0,
+      "backup_ride_ok": 42,
+      "facility_closed_days": 0,
+      "freight_trips": 40,
+      "maximum_queue": 7,
+      "cereal_queue_final": 0
+    },
+    {
+      "scenario": "H6_BOTH_DETOURS",
+      "initial": {
+        "meal_equiv": 1632,
+        "drink": 237,
+        "water": 11426,
+        "cereal_g": 180114,
+        "power": 142500
+      },
+      "end": {
+        "meal_equiv": 288,
+        "drink": 69,
+        "water": 6050,
+        "cereal_g": 914,
+        "power": 41700
+      },
+      "consumed": {
+        "cereal_g": 179200,
+        "meal_equiv": 1344,
+        "water": 5376,
+        "power": 100800,
+        "drink": 168
+      },
+      "unfulfilled_orders": [],
+      "actual_capacity": null,
+      "pending_cereal_orders": [],
+      "service_recoveries": [
+        [
+          "14:liv:w131-ren:ride:600",
+          "alternative_route",
+          14,
+          600
+        ],
+        [
+          "14:liv:w131-tomo:ride:600",
+          "alternative_route",
+          14,
+          610
+        ],
+        [
+          "14:liv:w131-ren:ride:620",
+          "alternative_route",
+          14,
+          620
+        ],
+        [
+          "15:liv:w131-ren:ride:600",
+          "alternative_route",
+          15,
+          600
+        ],
+        [
+          "15:liv:w131-tomo:ride:600",
+          "alternative_route",
+          15,
+          610
+        ],
+        [
+          "15:liv:w131-ren:ride:620",
+          "alternative_route",
+          15,
+          620
+        ],
+        [
+          "16:liv:w131-ren:ride:600",
+          "alternative_route",
+          16,
+          600
+        ],
+        [
+          "16:liv:w131-tomo:ride:600",
+          "alternative_route",
+          16,
+          610
+        ],
+        [
+          "16:liv:w131-ren:ride:620",
+          "alternative_route",
+          16,
+          620
+        ],
+        [
+          "17:liv:w131-ren:ride:600",
+          "alternative_route",
+          17,
+          600
+        ],
+        [
+          "17:liv:w131-tomo:ride:600",
+          "alternative_route",
+          17,
+          610
+        ],
+        [
+          "17:liv:w131-ren:ride:620",
+          "alternative_route",
+          17,
+          620
+        ],
+        [
+          "18:liv:w131-ren:ride:600",
+          "alternative_route",
+          18,
+          600
+        ],
+        [
+          "18:liv:w131-tomo:ride:600",
+          "alternative_route",
+          18,
+          610
+        ],
+        [
+          "18:liv:w131-ren:ride:620",
+          "alternative_route",
+          18,
+          620
+        ],
+        [
+          "19:liv:w131-ren:ride:600",
+          "alternative_route",
+          19,
+          600
+        ],
+        [
+          "19:liv:w131-tomo:ride:600",
+          "alternative_route",
+          19,
+          610
+        ],
+        [
+          "19:liv:w131-ren:ride:620",
+          "alternative_route",
+          19,
+          620
+        ],
+        [
+          "20:liv:w131-ren:ride:600",
+          "alternative_route",
+          20,
+          600
+        ],
+        [
+          "20:liv:w131-tomo:ride:600",
+          "alternative_route",
+          20,
+          610
+        ],
+        [
+          "20:liv:w131-ren:ride:620",
+          "alternative_route",
+          20,
+          620
+        ],
+        [
+          "21:liv:w131-ren:ride:600",
+          "alternative_route",
+          21,
+          600
+        ],
+        [
+          "21:liv:w131-tomo:ride:600",
+          "alternative_route",
+          21,
+          610
+        ],
+        [
+          "21:liv:w131-ren:ride:620",
+          "alternative_route",
+          21,
+          620
+        ],
+        [
+          "22:liv:w131-ren:ride:600",
+          "alternative_route",
+          22,
+          600
+        ],
+        [
+          "22:liv:w131-tomo:ride:600",
+          "alternative_route",
+          22,
+          610
+        ],
+        [
+          "22:liv:w131-ren:ride:620",
+          "alternative_route",
+          22,
+          620
+        ],
+        [
+          "23:liv:w131-ren:ride:600",
+          "alternative_route",
+          23,
+          600
+        ],
+        [
+          "23:liv:w131-tomo:ride:600",
+          "alternative_route",
+          23,
+          610
+        ],
+        [
+          "23:liv:w131-ren:ride:620",
+          "alternative_route",
+          23,
+          620
+        ],
+        [
+          "24:liv:w131-ren:ride:600",
+          "alternative_route",
+          24,
+          600
+        ],
+        [
+          "24:liv:w131-tomo:ride:600",
+          "alternative_route",
+          24,
+          610
+        ],
+        [
+          "24:liv:w131-ren:ride:620",
+          "alternative_route",
+          24,
+          620
+        ],
+        [
+          "25:liv:w131-ren:ride:600",
+          "alternative_route",
+          25,
+          600
+        ],
+        [
+          "25:liv:w131-tomo:ride:600",
+          "alternative_route",
+          25,
+          610
+        ],
+        [
+          "25:liv:w131-ren:ride:620",
+          "alternative_route",
+          25,
+          620
+        ],
+        [
+          "26:liv:w131-ren:ride:600",
+          "alternative_route",
+          26,
+          600
+        ],
+        [
+          "26:liv:w131-tomo:ride:600",
+          "alternative_route",
+          26,
+          610
+        ],
+        [
+          "26:liv:w131-ren:ride:620",
+          "alternative_route",
+          26,
+          620
+        ],
+        [
+          "27:liv:w131-ren:ride:600",
+          "alternative_route",
+          27,
+          600
+        ],
+        [
+          "27:liv:w131-tomo:ride:600",
+          "alternative_route",
+          27,
+          610
+        ],
+        [
+          "27:liv:w131-ren:ride:620",
+          "alternative_route",
+          27,
+          620
+        ]
+      ],
+      "planned_meal_ok": 448,
+      "planned_meal_blocked": 0,
+      "cereal_ration_ok": 448,
+      "cereal_unmet_g": 0,
+      "supplemental_ok_days": 56,
+      "direct_water_blocked_l": 0,
+      "direct_energy_blocked_wh": 0,
+      "ride_blocked": 0,
+      "backup_ride_ok": 42,
+      "facility_closed_days": 0,
+      "freight_trips": 43,
+      "maximum_queue": 0,
+      "cereal_queue_final": 0
+    },
+    {
+      "scenario": "H7_PRELOAD_DETOUR",
+      "initial": {
+        "meal_equiv": 2016,
+        "drink": 291,
+        "water": 11426,
+        "cereal_g": 180114,
+        "power": 142500
+      },
+      "end": {
+        "meal_equiv": 672,
+        "drink": 123,
+        "water": 6050,
+        "cereal_g": 914,
+        "power": 41700
+      },
+      "consumed": {
+        "cereal_g": 179200,
+        "meal_equiv": 1344,
+        "water": 5376,
+        "power": 100800,
+        "drink": 168
+      },
+      "unfulfilled_orders": [],
+      "actual_capacity": null,
+      "pending_cereal_orders": [],
+      "service_recoveries": [
+        [
+          "14:liv:w131-ren:ride:600",
+          "alternative_route",
+          14,
+          600
+        ],
+        [
+          "14:liv:w131-tomo:ride:600",
+          "alternative_route",
+          14,
+          610
+        ],
+        [
+          "14:liv:w131-ren:ride:620",
+          "alternative_route",
+          14,
+          620
+        ],
+        [
+          "15:liv:w131-ren:ride:600",
+          "alternative_route",
+          15,
+          600
+        ],
+        [
+          "15:liv:w131-tomo:ride:600",
+          "alternative_route",
+          15,
+          610
+        ],
+        [
+          "15:liv:w131-ren:ride:620",
+          "alternative_route",
+          15,
+          620
+        ],
+        [
+          "16:liv:w131-ren:ride:600",
+          "alternative_route",
+          16,
+          600
+        ],
+        [
+          "16:liv:w131-tomo:ride:600",
+          "alternative_route",
+          16,
+          610
+        ],
+        [
+          "16:liv:w131-ren:ride:620",
+          "alternative_route",
+          16,
+          620
+        ],
+        [
+          "17:liv:w131-ren:ride:600",
+          "alternative_route",
+          17,
+          600
+        ],
+        [
+          "17:liv:w131-tomo:ride:600",
+          "alternative_route",
+          17,
+          610
+        ],
+        [
+          "17:liv:w131-ren:ride:620",
+          "alternative_route",
+          17,
+          620
+        ],
+        [
+          "18:liv:w131-ren:ride:600",
+          "alternative_route",
+          18,
+          600
+        ],
+        [
+          "18:liv:w131-tomo:ride:600",
+          "alternative_route",
+          18,
+          610
+        ],
+        [
+          "18:liv:w131-ren:ride:620",
+          "alternative_route",
+          18,
+          620
+        ],
+        [
+          "19:liv:w131-ren:ride:600",
+          "alternative_route",
+          19,
+          600
+        ],
+        [
+          "19:liv:w131-tomo:ride:600",
+          "alternative_route",
+          19,
+          610
+        ],
+        [
+          "19:liv:w131-ren:ride:620",
+          "alternative_route",
+          19,
+          620
+        ],
+        [
+          "20:liv:w131-ren:ride:600",
+          "alternative_route",
+          20,
+          600
+        ],
+        [
+          "20:liv:w131-tomo:ride:600",
+          "alternative_route",
+          20,
+          610
+        ],
+        [
+          "20:liv:w131-ren:ride:620",
+          "alternative_route",
+          20,
+          620
+        ],
+        [
+          "21:liv:w131-ren:ride:600",
+          "alternative_route",
+          21,
+          600
+        ],
+        [
+          "21:liv:w131-tomo:ride:600",
+          "alternative_route",
+          21,
+          610
+        ],
+        [
+          "21:liv:w131-ren:ride:620",
+          "alternative_route",
+          21,
+          620
+        ],
+        [
+          "22:liv:w131-ren:ride:600",
+          "alternative_route",
+          22,
+          600
+        ],
+        [
+          "22:liv:w131-tomo:ride:600",
+          "alternative_route",
+          22,
+          610
+        ],
+        [
+          "22:liv:w131-ren:ride:620",
+          "alternative_route",
+          22,
+          620
+        ],
+        [
+          "23:liv:w131-ren:ride:600",
+          "alternative_route",
+          23,
+          600
+        ],
+        [
+          "23:liv:w131-tomo:ride:600",
+          "alternative_route",
+          23,
+          610
+        ],
+        [
+          "23:liv:w131-ren:ride:620",
+          "alternative_route",
+          23,
+          620
+        ],
+        [
+          "24:liv:w131-ren:ride:600",
+          "alternative_route",
+          24,
+          600
+        ],
+        [
+          "24:liv:w131-tomo:ride:600",
+          "alternative_route",
+          24,
+          610
+        ],
+        [
+          "24:liv:w131-ren:ride:620",
+          "alternative_route",
+          24,
+          620
+        ],
+        [
+          "25:liv:w131-ren:ride:600",
+          "alternative_route",
+          25,
+          600
+        ],
+        [
+          "25:liv:w131-tomo:ride:600",
+          "alternative_route",
+          25,
+          610
+        ],
+        [
+          "25:liv:w131-ren:ride:620",
+          "alternative_route",
+          25,
+          620
+        ],
+        [
+          "26:liv:w131-ren:ride:600",
+          "alternative_route",
+          26,
+          600
+        ],
+        [
+          "26:liv:w131-tomo:ride:600",
+          "alternative_route",
+          26,
+          610
+        ],
+        [
+          "26:liv:w131-ren:ride:620",
+          "alternative_route",
+          26,
+          620
+        ],
+        [
+          "27:liv:w131-ren:ride:600",
+          "alternative_route",
+          27,
+          600
+        ],
+        [
+          "27:liv:w131-tomo:ride:600",
+          "alternative_route",
+          27,
+          610
+        ],
+        [
+          "27:liv:w131-ren:ride:620",
+          "alternative_route",
+          27,
+          620
+        ]
+      ],
+      "planned_meal_ok": 448,
+      "planned_meal_blocked": 0,
+      "cereal_ration_ok": 448,
+      "cereal_unmet_g": 0,
+      "supplemental_ok_days": 56,
+      "direct_water_blocked_l": 0,
+      "direct_energy_blocked_wh": 0,
+      "ride_blocked": 0,
+      "backup_ride_ok": 42,
+      "facility_closed_days": 0,
+      "freight_trips": 43,
+      "maximum_queue": 0,
+      "cereal_queue_final": 0
+    },
+    {
+      "scenario": "H8_SHARED_SLOT",
+      "initial": {
+        "meal_equiv": 1632,
+        "drink": 237,
+        "water": 11426,
+        "cereal_g": 180114,
+        "power": 142500
+      },
+      "end": {
+        "meal_equiv": 533,
+        "drink": 90,
+        "water": 6144,
+        "cereal_g": 26514,
+        "power": 44880
+      },
+      "consumed": {
+        "meal_equiv": 1099,
+        "water": 5282,
+        "power": 97620,
+        "drink": 147,
+        "cereal_g": 153600
+      },
+      "unfulfilled_orders": [
+        {
+          "id": "order:50",
+          "requested_day": 50,
+          "meal": 48,
+          "drink": 6
+        },
+        {
+          "id": "order:52",
+          "requested_day": 52,
+          "meal": 48,
+          "drink": 6
+        },
+        {
+          "id": "order:54",
+          "requested_day": 54,
+          "meal": 48,
+          "drink": 6
+        }
+      ],
+      "actual_capacity": null,
+      "pending_cereal_orders": [
+        {
+          "id": "cereal-order:26",
+          "requested_day": 26,
+          "grams": 6400
+        },
+        {
+          "id": "cereal-order:28",
+          "requested_day": 28,
+          "grams": 12800
+        },
+        {
+          "id": "cereal-order:30",
+          "requested_day": 30,
+          "grams": 12800
+        },
+        {
+          "id": "cereal-order:32",
+          "requested_day": 32,
+          "grams": 12800
+        },
+        {
+          "id": "cereal-order:34",
+          "requested_day": 34,
+          "grams": 12800
+        },
+        {
+          "id": "cereal-order:36",
+          "requested_day": 36,
+          "grams": 12800
+        },
+        {
+          "id": "cereal-order:38",
+          "requested_day": 38,
+          "grams": 12800
+        },
+        {
+          "id": "cereal-order:40",
+          "requested_day": 40,
+          "grams": 12800
+        },
+        {
+          "id": "cereal-order:42",
+          "requested_day": 42,
+          "grams": 12800
+        },
+        {
+          "id": "cereal-order:44",
+          "requested_day": 44,
+          "grams": 12800
+        },
+        {
+          "id": "cereal-order:46",
+          "requested_day": 46,
+          "grams": 12800
+        },
+        {
+          "id": "cereal-order:48",
+          "requested_day": 48,
+          "grams": 12800
+        },
+        {
+          "id": "cereal-order:50",
+          "requested_day": 50,
+          "grams": 12800
+        },
+        {
+          "id": "cereal-order:52",
+          "requested_day": 52,
+          "grams": 12800
+        },
+        {
+          "id": "cereal-order:54",
+          "requested_day": 54,
+          "grams": 12800
+        }
+      ],
+      "service_recoveries": [],
+      "planned_meal_ok": 395,
+      "planned_meal_blocked": 53,
+      "cereal_ration_ok": 384,
+      "cereal_unmet_g": 25600,
+      "supplemental_ok_days": 44,
+      "direct_water_blocked_l": 0,
+      "direct_energy_blocked_wh": 0,
+      "ride_blocked": 42,
+      "backup_ride_ok": 0,
+      "facility_closed_days": 0,
+      "freight_trips": 39,
+      "maximum_queue": 7,
+      "cereal_queue_final": 15
+    },
+    {
+      "scenario": "H9_WATER_TANKER",
+      "initial": {
+        "meal_equiv": 1632,
+        "drink": 237,
+        "water": 11426,
+        "cereal_g": 180114,
+        "power": 142500
+      },
+      "end": {
+        "meal_equiv": 533,
+        "drink": 90,
+        "water": 6144,
+        "cereal_g": 914,
+        "power": 44880
+      },
+      "consumed": {
+        "cereal_g": 179200,
+        "meal_equiv": 1099,
+        "water": 5282,
+        "power": 97620,
+        "drink": 147
+      },
+      "unfulfilled_orders": [
+        {
+          "id": "order:50",
+          "requested_day": 50,
+          "meal": 48,
+          "drink": 6
+        },
+        {
+          "id": "order:52",
+          "requested_day": 52,
+          "meal": 48,
+          "drink": 6
+        },
+        {
+          "id": "order:54",
+          "requested_day": 54,
+          "meal": 48,
+          "drink": 6
+        }
+      ],
+      "actual_capacity": null,
+      "pending_cereal_orders": [
+        {
+          "id": "cereal-order:28",
+          "requested_day": 28,
+          "grams": 12800
+        },
+        {
+          "id": "cereal-order:30",
+          "requested_day": 30,
+          "grams": 12800
+        },
+        {
+          "id": "cereal-order:32",
+          "requested_day": 32,
+          "grams": 12800
+        },
+        {
+          "id": "cereal-order:34",
+          "requested_day": 34,
+          "grams": 12800
+        },
+        {
+          "id": "cereal-order:36",
+          "requested_day": 36,
+          "grams": 12800
+        },
+        {
+          "id": "cereal-order:38",
+          "requested_day": 38,
+          "grams": 12800
+        },
+        {
+          "id": "cereal-order:40",
+          "requested_day": 40,
+          "grams": 12800
+        },
+        {
+          "id": "cereal-order:42",
+          "requested_day": 42,
+          "grams": 12800
+        },
+        {
+          "id": "cereal-order:44",
+          "requested_day": 44,
+          "grams": 12800
+        },
+        {
+          "id": "cereal-order:46",
+          "requested_day": 46,
+          "grams": 12800
+        },
+        {
+          "id": "cereal-order:48",
+          "requested_day": 48,
+          "grams": 12800
+        },
+        {
+          "id": "cereal-order:50",
+          "requested_day": 50,
+          "grams": 12800
+        },
+        {
+          "id": "cereal-order:52",
+          "requested_day": 52,
+          "grams": 12800
+        },
+        {
+          "id": "cereal-order:54",
+          "requested_day": 54,
+          "grams": 12800
+        }
+      ],
+      "service_recoveries": [],
+      "planned_meal_ok": 395,
+      "planned_meal_blocked": 53,
+      "cereal_ration_ok": 448,
+      "cereal_unmet_g": 0,
+      "supplemental_ok_days": 44,
+      "direct_water_blocked_l": 0,
+      "direct_energy_blocked_wh": 0,
+      "ride_blocked": 42,
+      "backup_ride_ok": 0,
+      "facility_closed_days": 0,
+      "freight_trips": 66,
+      "maximum_queue": 7,
+      "cereal_queue_final": 14
+    },
+    {
+      "scenario": "H10_SHARED_ONLY",
+      "initial": {
+        "meal_equiv": 1632,
+        "drink": 237,
+        "water": 11426,
+        "cereal_g": 180114,
+        "power": 142500
+      },
+      "end": {
+        "meal_equiv": 736,
+        "drink": 180,
+        "water": 9851,
+        "cereal_g": 16914,
+        "power": 60900
+      },
+      "consumed": {
+        "meal_equiv": 896,
+        "water": 1575,
+        "power": 81600,
+        "drink": 57,
+        "cereal_g": 163200
+      },
+      "unfulfilled_orders": [
+        {
+          "id": "order:42",
+          "requested_day": 42,
+          "meal": 48,
+          "drink": 6
+        },
+        {
+          "id": "order:44",
+          "requested_day": 44,
+          "meal": 48,
+          "drink": 6
+        },
+        {
+          "id": "order:46",
+          "requested_day": 46,
+          "meal": 48,
+          "drink": 6
+        },
+        {
+          "id": "order:48",
+          "requested_day": 48,
+          "meal": 48,
+          "drink": 6
+        },
+        {
+          "id": "order:50",
+          "requested_day": 50,
+          "meal": 48,
+          "drink": 6
+        },
+        {
+          "id": "order:52",
+          "requested_day": 52,
+          "meal": 48,
+          "drink": 6
+        },
+        {
+          "id": "order:54",
+          "requested_day": 54,
+          "meal": 48,
+          "drink": 6
+        }
+      ],
+      "actual_capacity": null,
+      "pending_cereal_orders": [
+        {
+          "id": "cereal-order:28",
+          "requested_day": 28,
+          "grams": 12800
+        },
+        {
+          "id": "cereal-order:30",
+          "requested_day": 30,
+          "grams": 12800
+        },
+        {
+          "id": "cereal-order:32",
+          "requested_day": 32,
+          "grams": 12800
+        },
+        {
+          "id": "cereal-order:34",
+          "requested_day": 34,
+          "grams": 12800
+        },
+        {
+          "id": "cereal-order:36",
+          "requested_day": 36,
+          "grams": 12800
+        },
+        {
+          "id": "cereal-order:38",
+          "requested_day": 38,
+          "grams": 12800
+        },
+        {
+          "id": "cereal-order:40",
+          "requested_day": 40,
+          "grams": 12800
+        },
+        {
+          "id": "cereal-order:42",
+          "requested_day": 42,
+          "grams": 12800
+        },
+        {
+          "id": "cereal-order:44",
+          "requested_day": 44,
+          "grams": 12800
+        },
+        {
+          "id": "cereal-order:46",
+          "requested_day": 46,
+          "grams": 12800
+        },
+        {
+          "id": "cereal-order:48",
+          "requested_day": 48,
+          "grams": 12800
+        },
+        {
+          "id": "cereal-order:50",
+          "requested_day": 50,
+          "grams": 12800
+        },
+        {
+          "id": "cereal-order:52",
+          "requested_day": 52,
+          "grams": 12800
+        },
+        {
+          "id": "cereal-order:54",
+          "requested_day": 54,
+          "grams": 12800
+        }
+      ],
+      "service_recoveries": [],
+      "planned_meal_ok": 128,
+      "planned_meal_blocked": 320,
+      "cereal_ration_ok": 408,
+      "cereal_unmet_g": 16000,
+      "supplemental_ok_days": 48,
+      "direct_water_blocked_l": 3241,
+      "direct_energy_blocked_wh": 0,
+      "ride_blocked": 42,
+      "backup_ride_ok": 0,
+      "facility_closed_days": 0,
+      "freight_trips": 42,
+      "maximum_queue": 7,
+      "cereal_queue_final": 14
+    },
+    {
+      "scenario": "H11_MULTI_SLOT",
+      "initial": {
+        "meal_equiv": 1632,
+        "drink": 237,
+        "water": 11426,
+        "cereal_g": 180114,
+        "power": 142500
+      },
+      "end": {
+        "meal_equiv": 533,
+        "drink": 90,
+        "water": 6144,
+        "cereal_g": 914,
+        "power": 44880
+      },
+      "consumed": {
+        "cereal_g": 179200,
+        "meal_equiv": 1099,
+        "water": 5282,
+        "power": 97620,
+        "drink": 147
+      },
+      "unfulfilled_orders": [
+        {
+          "id": "order:50",
+          "requested_day": 50,
+          "meal": 48,
+          "drink": 6
+        },
+        {
+          "id": "order:52",
+          "requested_day": 52,
+          "meal": 48,
+          "drink": 6
+        },
+        {
+          "id": "order:54",
+          "requested_day": 54,
+          "meal": 48,
+          "drink": 6
+        }
+      ],
+      "actual_capacity": null,
+      "pending_cereal_orders": [
+        {
+          "id": "cereal-order:28",
+          "requested_day": 28,
+          "grams": 12800
+        },
+        {
+          "id": "cereal-order:30",
+          "requested_day": 30,
+          "grams": 12800
+        },
+        {
+          "id": "cereal-order:32",
+          "requested_day": 32,
+          "grams": 12800
+        },
+        {
+          "id": "cereal-order:34",
+          "requested_day": 34,
+          "grams": 12800
+        },
+        {
+          "id": "cereal-order:36",
+          "requested_day": 36,
+          "grams": 12800
+        },
+        {
+          "id": "cereal-order:38",
+          "requested_day": 38,
+          "grams": 12800
+        },
+        {
+          "id": "cereal-order:40",
+          "requested_day": 40,
+          "grams": 12800
+        },
+        {
+          "id": "cereal-order:42",
+          "requested_day": 42,
+          "grams": 12800
+        },
+        {
+          "id": "cereal-order:44",
+          "requested_day": 44,
+          "grams": 12800
+        },
+        {
+          "id": "cereal-order:46",
+          "requested_day": 46,
+          "grams": 12800
+        },
+        {
+          "id": "cereal-order:48",
+          "requested_day": 48,
+          "grams": 12800
+        },
+        {
+          "id": "cereal-order:50",
+          "requested_day": 50,
+          "grams": 12800
+        },
+        {
+          "id": "cereal-order:52",
+          "requested_day": 52,
+          "grams": 12800
+        },
+        {
+          "id": "cereal-order:54",
+          "requested_day": 54,
+          "grams": 12800
+        }
+      ],
+      "service_recoveries": [],
+      "planned_meal_ok": 395,
+      "planned_meal_blocked": 53,
+      "cereal_ration_ok": 448,
+      "cereal_unmet_g": 0,
+      "supplemental_ok_days": 44,
+      "direct_water_blocked_l": 0,
+      "direct_energy_blocked_wh": 0,
+      "ride_blocked": 42,
+      "backup_ride_ok": 0,
+      "facility_closed_days": 0,
+      "freight_trips": 82,
+      "maximum_queue": 7,
+      "cereal_queue_final": 14
+    },
+    {
+      "scenario": "H12_GRID_STAFF",
+      "initial": {
+        "meal_equiv": 1632,
+        "drink": 237,
+        "water": 11426,
+        "cereal_g": 180114,
+        "power": 142500
+      },
+      "end": {
+        "meal_equiv": 368,
+        "drink": 78,
+        "water": 6151,
+        "cereal_g": 914,
+        "power": 48420
+      },
+      "consumed": {
+        "cereal_g": 179200,
+        "meal_equiv": 1264,
+        "water": 5275,
+        "power": 94080,
+        "drink": 159
+      },
+      "unfulfilled_orders": [],
+      "actual_capacity": null,
+      "pending_cereal_orders": [],
+      "service_recoveries": [
+        [
+          "14:liv:w131-ren:ride:600",
+          "alternative_route",
+          14,
+          600
+        ],
+        [
+          "14:liv:w131-tomo:ride:600",
+          "alternative_route",
+          14,
+          610
+        ],
+        [
+          "14:liv:w131-ren:ride:620",
+          "alternative_route",
+          14,
+          620
+        ],
+        [
+          "18:liv:w131-ren:ride:600",
+          "alternative_route",
+          18,
+          600
+        ],
+        [
+          "18:liv:w131-tomo:ride:600",
+          "alternative_route",
+          18,
+          610
+        ],
+        [
+          "18:liv:w131-ren:ride:620",
+          "alternative_route",
+          18,
+          620
+        ],
+        [
+          "19:liv:w131-ren:ride:600",
+          "alternative_route",
+          19,
+          600
+        ],
+        [
+          "19:liv:w131-tomo:ride:600",
+          "alternative_route",
+          19,
+          610
+        ],
+        [
+          "19:liv:w131-ren:ride:620",
+          "alternative_route",
+          19,
+          620
+        ],
+        [
+          "20:liv:w131-ren:ride:600",
+          "alternative_route",
+          20,
+          600
+        ],
+        [
+          "20:liv:w131-tomo:ride:600",
+          "alternative_route",
+          20,
+          610
+        ],
+        [
+          "20:liv:w131-ren:ride:620",
+          "alternative_route",
+          20,
+          620
+        ],
+        [
+          "21:liv:w131-ren:ride:600",
+          "alternative_route",
+          21,
+          600
+        ],
+        [
+          "21:liv:w131-tomo:ride:600",
+          "alternative_route",
+          21,
+          610
+        ],
+        [
+          "21:liv:w131-ren:ride:620",
+          "alternative_route",
+          21,
+          620
+        ],
+        [
+          "22:liv:w131-ren:ride:600",
+          "alternative_route",
+          22,
+          600
+        ],
+        [
+          "22:liv:w131-tomo:ride:600",
+          "alternative_route",
+          22,
+          610
+        ],
+        [
+          "22:liv:w131-ren:ride:620",
+          "alternative_route",
+          22,
+          620
+        ],
+        [
+          "23:liv:w131-ren:ride:600",
+          "alternative_route",
+          23,
+          600
+        ],
+        [
+          "23:liv:w131-tomo:ride:600",
+          "alternative_route",
+          23,
+          610
+        ],
+        [
+          "23:liv:w131-ren:ride:620",
+          "alternative_route",
+          23,
+          620
+        ],
+        [
+          "24:liv:w131-ren:ride:600",
+          "alternative_route",
+          24,
+          600
+        ],
+        [
+          "24:liv:w131-tomo:ride:600",
+          "alternative_route",
+          24,
+          610
+        ],
+        [
+          "24:liv:w131-ren:ride:620",
+          "alternative_route",
+          24,
+          620
+        ],
+        [
+          "25:liv:w131-ren:ride:600",
+          "alternative_route",
+          25,
+          600
+        ],
+        [
+          "25:liv:w131-tomo:ride:600",
+          "alternative_route",
+          25,
+          610
+        ],
+        [
+          "25:liv:w131-ren:ride:620",
+          "alternative_route",
+          25,
+          620
+        ],
+        [
+          "26:liv:w131-ren:ride:600",
+          "alternative_route",
+          26,
+          600
+        ],
+        [
+          "26:liv:w131-tomo:ride:600",
+          "alternative_route",
+          26,
+          610
+        ],
+        [
+          "26:liv:w131-ren:ride:620",
+          "alternative_route",
+          26,
+          620
+        ],
+        [
+          "27:liv:w131-ren:ride:600",
+          "alternative_route",
+          27,
+          600
+        ],
+        [
+          "27:liv:w131-tomo:ride:600",
+          "alternative_route",
+          27,
+          610
+        ],
+        [
+          "27:liv:w131-ren:ride:620",
+          "alternative_route",
+          27,
+          620
+        ]
+      ],
+      "planned_meal_ok": 416,
+      "planned_meal_blocked": 32,
+      "cereal_ration_ok": 448,
+      "cereal_unmet_g": 0,
+      "supplemental_ok_days": 53,
+      "direct_water_blocked_l": 0,
+      "direct_energy_blocked_wh": 4560,
+      "ride_blocked": 9,
+      "backup_ride_ok": 33,
+      "facility_closed_days": 16,
+      "freight_trips": 43,
+      "maximum_queue": 0,
+      "cereal_queue_final": 0
+    },
+    {
+      "scenario": "H13_ENERGY_BUFFER",
+      "initial": {
+        "meal_equiv": 1632,
+        "drink": 237,
+        "water": 11426,
+        "cereal_g": 180114,
+        "power": 142500
+      },
+      "end": {
+        "meal_equiv": 288,
+        "drink": 69,
+        "water": 6060,
+        "cereal_g": 914,
+        "power": 41940
+      },
+      "consumed": {
+        "cereal_g": 179200,
+        "meal_equiv": 1344,
+        "water": 5366,
+        "power": 100560,
+        "drink": 168
+      },
+      "unfulfilled_orders": [],
+      "actual_capacity": null,
+      "pending_cereal_orders": [],
+      "service_recoveries": [
+        [
+          "14:liv:w131-ren:ride:600",
+          "alternative_route",
+          14,
+          600
+        ],
+        [
+          "14:liv:w131-tomo:ride:600",
+          "alternative_route",
+          14,
+          610
+        ],
+        [
+          "14:liv:w131-ren:ride:620",
+          "alternative_route",
+          14,
+          620
+        ],
+        [
+          "15:liv:w131-ren:ride:600",
+          "alternative_route",
+          15,
+          600
+        ],
+        [
+          "15:liv:w131-tomo:ride:600",
+          "alternative_route",
+          15,
+          610
+        ],
+        [
+          "15:liv:w131-ren:ride:620",
+          "alternative_route",
+          15,
+          620
+        ],
+        [
+          "16:liv:w131-ren:ride:600",
+          "alternative_route",
+          16,
+          600
+        ],
+        [
+          "16:liv:w131-tomo:ride:600",
+          "alternative_route",
+          16,
+          610
+        ],
+        [
+          "16:liv:w131-ren:ride:620",
+          "alternative_route",
+          16,
+          620
+        ],
+        [
+          "17:liv:w131-ren:ride:600",
+          "alternative_route",
+          17,
+          600
+        ],
+        [
+          "17:liv:w131-tomo:ride:600",
+          "alternative_route",
+          17,
+          610
+        ],
+        [
+          "17:liv:w131-ren:ride:620",
+          "alternative_route",
+          17,
+          620
+        ],
+        [
+          "18:liv:w131-ren:ride:600",
+          "alternative_route",
+          18,
+          600
+        ],
+        [
+          "18:liv:w131-tomo:ride:600",
+          "alternative_route",
+          18,
+          610
+        ],
+        [
+          "18:liv:w131-ren:ride:620",
+          "alternative_route",
+          18,
+          620
+        ],
+        [
+          "19:liv:w131-ren:ride:600",
+          "alternative_route",
+          19,
+          600
+        ],
+        [
+          "19:liv:w131-tomo:ride:600",
+          "alternative_route",
+          19,
+          610
+        ],
+        [
+          "19:liv:w131-ren:ride:620",
+          "alternative_route",
+          19,
+          620
+        ],
+        [
+          "20:liv:w131-ren:ride:600",
+          "alternative_route",
+          20,
+          600
+        ],
+        [
+          "20:liv:w131-tomo:ride:600",
+          "alternative_route",
+          20,
+          610
+        ],
+        [
+          "20:liv:w131-ren:ride:620",
+          "alternative_route",
+          20,
+          620
+        ],
+        [
+          "21:liv:w131-ren:ride:600",
+          "alternative_route",
+          21,
+          600
+        ],
+        [
+          "21:liv:w131-tomo:ride:600",
+          "alternative_route",
+          21,
+          610
+        ],
+        [
+          "21:liv:w131-ren:ride:620",
+          "alternative_route",
+          21,
+          620
+        ],
+        [
+          "22:liv:w131-ren:ride:600",
+          "alternative_route",
+          22,
+          600
+        ],
+        [
+          "22:liv:w131-tomo:ride:600",
+          "alternative_route",
+          22,
+          610
+        ],
+        [
+          "22:liv:w131-ren:ride:620",
+          "alternative_route",
+          22,
+          620
+        ],
+        [
+          "23:liv:w131-ren:ride:600",
+          "alternative_route",
+          23,
+          600
+        ],
+        [
+          "23:liv:w131-tomo:ride:600",
+          "alternative_route",
+          23,
+          610
+        ],
+        [
+          "23:liv:w131-ren:ride:620",
+          "alternative_route",
+          23,
+          620
+        ],
+        [
+          "24:liv:w131-ren:ride:600",
+          "alternative_route",
+          24,
+          600
+        ],
+        [
+          "24:liv:w131-tomo:ride:600",
+          "alternative_route",
+          24,
+          610
+        ],
+        [
+          "24:liv:w131-ren:ride:620",
+          "alternative_route",
+          24,
+          620
+        ],
+        [
+          "25:liv:w131-ren:ride:600",
+          "alternative_route",
+          25,
+          600
+        ],
+        [
+          "25:liv:w131-tomo:ride:600",
+          "alternative_route",
+          25,
+          610
+        ],
+        [
+          "25:liv:w131-ren:ride:620",
+          "alternative_route",
+          25,
+          620
+        ],
+        [
+          "26:liv:w131-ren:ride:600",
+          "alternative_route",
+          26,
+          600
+        ],
+        [
+          "26:liv:w131-tomo:ride:600",
+          "alternative_route",
+          26,
+          610
+        ],
+        [
+          "26:liv:w131-ren:ride:620",
+          "alternative_route",
+          26,
+          620
+        ],
+        [
+          "27:liv:w131-ren:ride:600",
+          "alternative_route",
+          27,
+          600
+        ],
+        [
+          "27:liv:w131-tomo:ride:600",
+          "alternative_route",
+          27,
+          610
+        ],
+        [
+          "27:liv:w131-ren:ride:620",
+          "alternative_route",
+          27,
+          620
+        ]
+      ],
+      "planned_meal_ok": 448,
+      "planned_meal_blocked": 0,
+      "cereal_ration_ok": 448,
+      "cereal_unmet_g": 0,
+      "supplemental_ok_days": 56,
+      "direct_water_blocked_l": 0,
+      "direct_energy_blocked_wh": 0,
+      "ride_blocked": 0,
+      "backup_ride_ok": 42,
+      "facility_closed_days": 2,
+      "freight_trips": 43,
+      "maximum_queue": 0,
+      "cereal_queue_final": 0
+    },
+    {
+      "scenario": "REGIONAL_L_OLD",
+      "initial": {
+        "meal_equiv": 1632,
+        "drink": 237,
+        "water": 11400,
+        "cereal_g": 179200,
+        "power": 142500
+      },
+      "end": {
+        "meal_equiv": 288,
+        "drink": 69,
+        "water": 6024,
+        "cereal_g": 0,
+        "power": 41700
+      },
+      "consumed": {
+        "cereal_g": 179200,
+        "meal_equiv": 1344,
+        "water": 5376,
+        "power": 100800,
+        "drink": 168
+      },
+      "unfulfilled_orders": [],
+      "actual_capacity": null,
+      "pending_cereal_orders": [],
+      "service_recoveries": [],
+      "planned_meal_ok": 448,
+      "planned_meal_blocked": 0,
+      "cereal_ration_ok": 448,
+      "cereal_unmet_g": 0,
+      "supplemental_ok_days": 56,
+      "direct_water_blocked_l": 0,
+      "direct_energy_blocked_wh": 0,
+      "ride_blocked": 0,
+      "backup_ride_ok": 0,
+      "facility_closed_days": 0,
+      "freight_trips": 44,
+      "maximum_queue": 0,
+      "cereal_queue_final": 0
+    },
+    {
+      "scenario": "REGIONAL_P_ONLY",
+      "initial": {
+        "meal_equiv": 1632,
+        "drink": 237,
+        "water": 11400,
+        "cereal_g": 179200,
+        "power": 142500
+      },
+      "end": {
+        "meal_equiv": 288,
+        "drink": 69,
+        "water": 6024,
+        "cereal_g": 0,
+        "power": 41700
+      },
+      "consumed": {
+        "cereal_g": 179200,
+        "meal_equiv": 1344,
+        "water": 5376,
+        "power": 100800,
+        "drink": 168
+      },
+      "unfulfilled_orders": [],
+      "actual_capacity": null,
+      "pending_cereal_orders": [],
+      "service_recoveries": [],
+      "planned_meal_ok": 448,
+      "planned_meal_blocked": 0,
+      "cereal_ration_ok": 448,
+      "cereal_unmet_g": 0,
+      "supplemental_ok_days": 56,
+      "direct_water_blocked_l": 0,
+      "direct_energy_blocked_wh": 0,
+      "ride_blocked": 0,
+      "backup_ride_ok": 0,
+      "facility_closed_days": 0,
+      "freight_trips": 44,
+      "maximum_queue": 0,
+      "cereal_queue_final": 0
+    },
+    {
+      "scenario": "REGIONAL_J_JOINT",
+      "initial": {
+        "meal_equiv": 1632,
+        "drink": 237,
+        "water": 11400,
+        "cereal_g": 179200,
+        "power": 142500
+      },
+      "end": {
+        "meal_equiv": 288,
+        "drink": 69,
+        "water": 6024,
+        "cereal_g": 0,
+        "power": 41700
+      },
+      "consumed": {
+        "cereal_g": 179200,
+        "meal_equiv": 1344,
+        "water": 5376,
+        "power": 100800,
+        "drink": 168
+      },
+      "unfulfilled_orders": [],
+      "actual_capacity": null,
+      "pending_cereal_orders": [],
+      "service_recoveries": [],
+      "planned_meal_ok": 448,
+      "planned_meal_blocked": 0,
+      "cereal_ration_ok": 448,
+      "cereal_unmet_g": 0,
+      "supplemental_ok_days": 56,
+      "direct_water_blocked_l": 0,
+      "direct_energy_blocked_wh": 0,
+      "ride_blocked": 0,
+      "backup_ride_ok": 0,
+      "facility_closed_days": 0,
+      "freight_trips": 44,
+      "maximum_queue": 0,
+      "cereal_queue_final": 0
+    },
+    {
+      "scenario": "REGIONAL_K_LIMITED_DONOR",
+      "initial": {
+        "meal_equiv": 1632,
+        "drink": 237,
+        "water": 7129,
+        "cereal_g": 134400,
+        "power": 142500
+      },
+      "end": {
+        "meal_equiv": 352,
+        "drink": 84,
+        "water": 2560,
+        "cereal_g": 0,
+        "power": 45540
+      },
+      "consumed": {
+        "meal_equiv": 1280,
+        "water": 4569,
+        "power": 96960,
+        "drink": 153,
+        "cereal_g": 134400
+      },
+      "unfulfilled_orders": [],
+      "actual_capacity": null,
+      "pending_cereal_orders": [],
+      "service_recoveries": [],
+      "planned_meal_ok": 384,
+      "planned_meal_blocked": 64,
+      "cereal_ration_ok": 336,
+      "cereal_unmet_g": 44800,
+      "supplemental_ok_days": 56,
+      "direct_water_blocked_l": 695,
+      "direct_energy_blocked_wh": 0,
+      "ride_blocked": 0,
+      "backup_ride_ok": 0,
+      "facility_closed_days": 0,
+      "freight_trips": 40,
+      "maximum_queue": 0,
+      "cereal_queue_final": 0
+    },
+    {
+      "scenario": "REGIONAL_M_NO_RIGHTS",
+      "initial": {
+        "meal_equiv": 1632,
+        "drink": 237,
+        "water": 200,
+        "cereal_g": 0,
+        "power": 142500
+      },
+      "end": {
+        "meal_equiv": 715,
+        "drink": 219,
+        "water": 2,
+        "cereal_g": 0,
+        "power": 67620
+      },
+      "consumed": {
+        "meal_equiv": 917,
+        "water": 198,
+        "power": 74880,
+        "drink": 18
+      },
+      "unfulfilled_orders": [
+        {
+          "id": "order:38",
+          "requested_day": 38,
+          "meal": 48,
+          "drink": 6
+        },
+        {
+          "id": "order:40",
+          "requested_day": 40,
+          "meal": 48,
+          "drink": 6
+        },
+        {
+          "id": "order:42",
+          "requested_day": 42,
+          "meal": 48,
+          "drink": 6
+        },
+        {
+          "id": "order:44",
+          "requested_day": 44,
+          "meal": 48,
+          "drink": 6
+        },
+        {
+          "id": "order:46",
+          "requested_day": 46,
+          "meal": 48,
+          "drink": 6
+        },
+        {
+          "id": "order:48",
+          "requested_day": 48,
+          "meal": 48,
+          "drink": 6
+        },
+        {
+          "id": "order:50",
+          "requested_day": 50,
+          "meal": 48,
+          "drink": 6
+        },
+        {
+          "id": "order:52",
+          "requested_day": 52,
+          "meal": 48,
+          "drink": 6
+        },
+        {
+          "id": "order:54",
+          "requested_day": 54,
+          "meal": 48,
+          "drink": 6
+        }
+      ],
+      "actual_capacity": null,
+      "pending_cereal_orders": [],
+      "service_recoveries": [],
+      "planned_meal_ok": 21,
+      "planned_meal_blocked": 427,
+      "cereal_ration_ok": 0,
+      "cereal_unmet_g": 179200,
+      "supplemental_ok_days": 56,
+      "direct_water_blocked_l": 4422,
+      "direct_energy_blocked_wh": 0,
+      "ride_blocked": 0,
+      "backup_ride_ok": 0,
+      "facility_closed_days": 0,
+      "freight_trips": 19,
+      "maximum_queue": 9,
+      "cereal_queue_final": 0
+    },
+    {
+      "scenario": "REGIONAL_N_SHARED_ROAD",
+      "initial": {
+        "meal_equiv": 1632,
+        "drink": 237,
+        "water": 4448,
+        "cereal_g": 0,
+        "power": 142500
+      },
+      "end": {
+        "meal_equiv": 355,
+        "drink": 84,
+        "water": 3,
+        "cereal_g": 0,
+        "power": 46020
+      },
+      "consumed": {
+        "meal_equiv": 1277,
+        "water": 4445,
+        "power": 96480,
+        "drink": 153
+      },
+      "unfulfilled_orders": [],
+      "actual_capacity": null,
+      "pending_cereal_orders": [],
+      "service_recoveries": [],
+      "planned_meal_ok": 381,
+      "planned_meal_blocked": 67,
+      "cereal_ration_ok": 0,
+      "cereal_unmet_g": 179200,
+      "supplemental_ok_days": 56,
+      "direct_water_blocked_l": 805,
+      "direct_energy_blocked_wh": 0,
+      "ride_blocked": 0,
+      "backup_ride_ok": 0,
+      "facility_closed_days": 0,
+      "freight_trips": 36,
+      "maximum_queue": 0,
+      "cereal_queue_final": 0
+    },
+    {
+      "scenario": "REGIONAL_N_3_SLOTS",
+      "initial": {
+        "meal_equiv": 1632,
+        "drink": 237,
+        "water": 4448,
+        "cereal_g": 0,
+        "power": 142500
+      },
+      "end": {
+        "meal_equiv": 355,
+        "drink": 84,
+        "water": 3,
+        "cereal_g": 0,
+        "power": 46020
+      },
+      "consumed": {
+        "meal_equiv": 1277,
+        "water": 4445,
+        "power": 96480,
+        "drink": 153
+      },
+      "unfulfilled_orders": [],
+      "actual_capacity": null,
+      "pending_cereal_orders": [],
+      "service_recoveries": [],
+      "planned_meal_ok": 381,
+      "planned_meal_blocked": 67,
+      "cereal_ration_ok": 0,
+      "cereal_unmet_g": 179200,
+      "supplemental_ok_days": 56,
+      "direct_water_blocked_l": 805,
+      "direct_energy_blocked_wh": 0,
+      "ride_blocked": 0,
+      "backup_ride_ok": 0,
+      "facility_closed_days": 0,
+      "freight_trips": 36,
+      "maximum_queue": 0,
+      "cereal_queue_final": 0
+    },
+    {
+      "scenario": "REGIONAL_O_RESERVE_CLOSURE",
+      "initial": {
+        "meal_equiv": 1632,
+        "drink": 237,
+        "water": 11425,
+        "cereal_g": 180114,
+        "power": 142500
+      },
+      "end": {
+        "meal_equiv": 533,
+        "drink": 90,
+        "water": 6143,
+        "cereal_g": 914,
+        "power": 44880
+      },
+      "consumed": {
+        "cereal_g": 179200,
+        "meal_equiv": 1099,
+        "water": 5282,
+        "power": 97620,
+        "drink": 147
+      },
+      "unfulfilled_orders": [
+        {
+          "id": "order:50",
+          "requested_day": 50,
+          "meal": 48,
+          "drink": 6
+        },
+        {
+          "id": "order:52",
+          "requested_day": 52,
+          "meal": 48,
+          "drink": 6
+        },
+        {
+          "id": "order:54",
+          "requested_day": 54,
+          "meal": 48,
+          "drink": 6
+        }
+      ],
+      "actual_capacity": null,
+      "pending_cereal_orders": [],
+      "service_recoveries": [],
+      "planned_meal_ok": 395,
+      "planned_meal_blocked": 53,
+      "cereal_ration_ok": 448,
+      "cereal_unmet_g": 0,
+      "supplemental_ok_days": 44,
+      "direct_water_blocked_l": 0,
+      "direct_energy_blocked_wh": 0,
+      "ride_blocked": 42,
+      "backup_ride_ok": 0,
+      "facility_closed_days": 0,
+      "freight_trips": 40,
+      "maximum_queue": 7,
+      "cereal_queue_final": 0
+    },
+    {
+      "scenario": "REGIONAL_O_PLUS_DETOURS",
+      "initial": {
+        "meal_equiv": 1632,
+        "drink": 237,
+        "water": 11425,
+        "cereal_g": 180114,
+        "power": 142500
+      },
+      "end": {
+        "meal_equiv": 288,
+        "drink": 69,
+        "water": 6049,
+        "cereal_g": 914,
+        "power": 41700
+      },
+      "consumed": {
+        "cereal_g": 179200,
+        "meal_equiv": 1344,
+        "water": 5376,
+        "power": 100800,
+        "drink": 168
+      },
+      "unfulfilled_orders": [],
+      "actual_capacity": null,
+      "pending_cereal_orders": [],
+      "service_recoveries": [
+        [
+          "14:liv:w131-ren:ride:600",
+          "alternative_route",
+          14,
+          600
+        ],
+        [
+          "14:liv:w131-tomo:ride:600",
+          "alternative_route",
+          14,
+          610
+        ],
+        [
+          "14:liv:w131-ren:ride:620",
+          "alternative_route",
+          14,
+          620
+        ],
+        [
+          "15:liv:w131-ren:ride:600",
+          "alternative_route",
+          15,
+          600
+        ],
+        [
+          "15:liv:w131-tomo:ride:600",
+          "alternative_route",
+          15,
+          610
+        ],
+        [
+          "15:liv:w131-ren:ride:620",
+          "alternative_route",
+          15,
+          620
+        ],
+        [
+          "16:liv:w131-ren:ride:600",
+          "alternative_route",
+          16,
+          600
+        ],
+        [
+          "16:liv:w131-tomo:ride:600",
+          "alternative_route",
+          16,
+          610
+        ],
+        [
+          "16:liv:w131-ren:ride:620",
+          "alternative_route",
+          16,
+          620
+        ],
+        [
+          "17:liv:w131-ren:ride:600",
+          "alternative_route",
+          17,
+          600
+        ],
+        [
+          "17:liv:w131-tomo:ride:600",
+          "alternative_route",
+          17,
+          610
+        ],
+        [
+          "17:liv:w131-ren:ride:620",
+          "alternative_route",
+          17,
+          620
+        ],
+        [
+          "18:liv:w131-ren:ride:600",
+          "alternative_route",
+          18,
+          600
+        ],
+        [
+          "18:liv:w131-tomo:ride:600",
+          "alternative_route",
+          18,
+          610
+        ],
+        [
+          "18:liv:w131-ren:ride:620",
+          "alternative_route",
+          18,
+          620
+        ],
+        [
+          "19:liv:w131-ren:ride:600",
+          "alternative_route",
+          19,
+          600
+        ],
+        [
+          "19:liv:w131-tomo:ride:600",
+          "alternative_route",
+          19,
+          610
+        ],
+        [
+          "19:liv:w131-ren:ride:620",
+          "alternative_route",
+          19,
+          620
+        ],
+        [
+          "20:liv:w131-ren:ride:600",
+          "alternative_route",
+          20,
+          600
+        ],
+        [
+          "20:liv:w131-tomo:ride:600",
+          "alternative_route",
+          20,
+          610
+        ],
+        [
+          "20:liv:w131-ren:ride:620",
+          "alternative_route",
+          20,
+          620
+        ],
+        [
+          "21:liv:w131-ren:ride:600",
+          "alternative_route",
+          21,
+          600
+        ],
+        [
+          "21:liv:w131-tomo:ride:600",
+          "alternative_route",
+          21,
+          610
+        ],
+        [
+          "21:liv:w131-ren:ride:620",
+          "alternative_route",
+          21,
+          620
+        ],
+        [
+          "22:liv:w131-ren:ride:600",
+          "alternative_route",
+          22,
+          600
+        ],
+        [
+          "22:liv:w131-tomo:ride:600",
+          "alternative_route",
+          22,
+          610
+        ],
+        [
+          "22:liv:w131-ren:ride:620",
+          "alternative_route",
+          22,
+          620
+        ],
+        [
+          "23:liv:w131-ren:ride:600",
+          "alternative_route",
+          23,
+          600
+        ],
+        [
+          "23:liv:w131-tomo:ride:600",
+          "alternative_route",
+          23,
+          610
+        ],
+        [
+          "23:liv:w131-ren:ride:620",
+          "alternative_route",
+          23,
+          620
+        ],
+        [
+          "24:liv:w131-ren:ride:600",
+          "alternative_route",
+          24,
+          600
+        ],
+        [
+          "24:liv:w131-tomo:ride:600",
+          "alternative_route",
+          24,
+          610
+        ],
+        [
+          "24:liv:w131-ren:ride:620",
+          "alternative_route",
+          24,
+          620
+        ],
+        [
+          "25:liv:w131-ren:ride:600",
+          "alternative_route",
+          25,
+          600
+        ],
+        [
+          "25:liv:w131-tomo:ride:600",
+          "alternative_route",
+          25,
+          610
+        ],
+        [
+          "25:liv:w131-ren:ride:620",
+          "alternative_route",
+          25,
+          620
+        ],
+        [
+          "26:liv:w131-ren:ride:600",
+          "alternative_route",
+          26,
+          600
+        ],
+        [
+          "26:liv:w131-tomo:ride:600",
+          "alternative_route",
+          26,
+          610
+        ],
+        [
+          "26:liv:w131-ren:ride:620",
+          "alternative_route",
+          26,
+          620
+        ],
+        [
+          "27:liv:w131-ren:ride:600",
+          "alternative_route",
+          27,
+          600
+        ],
+        [
+          "27:liv:w131-tomo:ride:600",
+          "alternative_route",
+          27,
+          610
+        ],
+        [
+          "27:liv:w131-ren:ride:620",
+          "alternative_route",
+          27,
+          620
+        ]
+      ],
+      "planned_meal_ok": 448,
+      "planned_meal_blocked": 0,
+      "cereal_ration_ok": 448,
+      "cereal_unmet_g": 0,
+      "supplemental_ok_days": 56,
+      "direct_water_blocked_l": 0,
+      "direct_energy_blocked_wh": 0,
+      "ride_blocked": 0,
+      "backup_ride_ok": 42,
+      "facility_closed_days": 0,
+      "freight_trips": 43,
+      "maximum_queue": 0,
+      "cereal_queue_final": 0
+    },
+    {
+      "scenario": "REGIONAL_Q_LITERAL_CROP",
+      "initial": {
+        "meal_equiv": 1632,
+        "drink": 237,
+        "water": 11400,
+        "cereal_g": 179200,
+        "power": 142500
+      },
+      "end": {
+        "meal_equiv": 288,
+        "drink": 69,
+        "water": 6024,
+        "cereal_g": 0,
+        "power": 41700
+      },
+      "consumed": {
+        "cereal_g": 179200,
+        "meal_equiv": 1344,
+        "water": 5376,
+        "power": 100800,
+        "drink": 168
+      },
+      "unfulfilled_orders": [],
+      "actual_capacity": null,
+      "pending_cereal_orders": [],
+      "service_recoveries": [],
+      "planned_meal_ok": 448,
+      "planned_meal_blocked": 0,
+      "cereal_ration_ok": 448,
+      "cereal_unmet_g": 0,
+      "supplemental_ok_days": 56,
+      "direct_water_blocked_l": 0,
+      "direct_energy_blocked_wh": 0,
+      "ride_blocked": 0,
+      "backup_ride_ok": 0,
+      "facility_closed_days": 0,
+      "freight_trips": 44,
+      "maximum_queue": 0,
+      "cereal_queue_final": 0
+    },
+    {
+      "scenario": "REGIONAL_R_LOCAL25",
+      "initial": {
+        "meal_equiv": 1632,
+        "drink": 237,
+        "water": 28400,
+        "cereal_g": 179200,
+        "power": 142500
+      },
+      "end": {
+        "meal_equiv": 288,
+        "drink": 69,
+        "water": 23024,
+        "cereal_g": 0,
+        "power": 41700
+      },
+      "consumed": {
+        "cereal_g": 179200,
+        "meal_equiv": 1344,
+        "water": 5376,
+        "power": 100800,
+        "drink": 168
+      },
+      "unfulfilled_orders": [],
+      "actual_capacity": null,
+      "pending_cereal_orders": [],
+      "service_recoveries": [],
+      "planned_meal_ok": 448,
+      "planned_meal_blocked": 0,
+      "cereal_ration_ok": 448,
+      "cereal_unmet_g": 0,
+      "supplemental_ok_days": 56,
+      "direct_water_blocked_l": 0,
+      "direct_energy_blocked_wh": 0,
+      "ride_blocked": 0,
+      "backup_ride_ok": 0,
+      "facility_closed_days": 0,
+      "freight_trips": 44,
+      "maximum_queue": 0,
+      "cereal_queue_final": 0
+    },
+    {
+      "scenario": "REGIONAL_S_LOSS_LOW_EFF",
+      "initial": {
+        "meal_equiv": 1632,
+        "drink": 237,
+        "water": 11400,
+        "cereal_g": 179200,
+        "power": 142500
+      },
+      "end": {
+        "meal_equiv": 288,
+        "drink": 69,
+        "water": 6024,
+        "cereal_g": 0,
+        "power": 41700
+      },
+      "consumed": {
+        "cereal_g": 179200,
+        "meal_equiv": 1344,
+        "water": 5376,
+        "power": 100800,
+        "drink": 168
+      },
+      "unfulfilled_orders": [],
+      "actual_capacity": null,
+      "pending_cereal_orders": [],
+      "service_recoveries": [],
+      "planned_meal_ok": 448,
+      "planned_meal_blocked": 0,
+      "cereal_ration_ok": 448,
+      "cereal_unmet_g": 0,
+      "supplemental_ok_days": 56,
+      "direct_water_blocked_l": 0,
+      "direct_energy_blocked_wh": 0,
+      "ride_blocked": 0,
+      "backup_ride_ok": 0,
+      "facility_closed_days": 0,
+      "freight_trips": 44,
+      "maximum_queue": 0,
+      "cereal_queue_final": 0
+    },
+    {
+      "scenario": "REGIONAL_T_NO_RAIN_CREDIT",
+      "initial": {
+        "meal_equiv": 1632,
+        "drink": 237,
+        "water": 11400,
+        "cereal_g": 179200,
+        "power": 142500
+      },
+      "end": {
+        "meal_equiv": 288,
+        "drink": 69,
+        "water": 6024,
+        "cereal_g": 0,
+        "power": 41700
+      },
+      "consumed": {
+        "cereal_g": 179200,
+        "meal_equiv": 1344,
+        "water": 5376,
+        "power": 100800,
+        "drink": 168
+      },
+      "unfulfilled_orders": [],
+      "actual_capacity": null,
+      "pending_cereal_orders": [],
+      "service_recoveries": [],
+      "planned_meal_ok": 448,
+      "planned_meal_blocked": 0,
+      "cereal_ration_ok": 448,
+      "cereal_unmet_g": 0,
+      "supplemental_ok_days": 56,
+      "direct_water_blocked_l": 0,
+      "direct_energy_blocked_wh": 0,
+      "ride_blocked": 0,
+      "backup_ride_ok": 0,
+      "facility_closed_days": 0,
+      "freight_trips": 44,
+      "maximum_queue": 0,
+      "cereal_queue_final": 0
+    },
+    {
+      "scenario": "REGIONAL_U_NO_RAIN_LIMITED",
+      "initial": {
+        "meal_equiv": 1632,
+        "drink": 237,
+        "water": 6349,
+        "cereal_g": 74586,
+        "power": 142500
+      },
+      "end": {
+        "meal_equiv": 448,
+        "drink": 120,
+        "water": 2914,
+        "cereal_g": 186,
+        "power": 51300
+      },
+      "consumed": {
+        "cereal_g": 74400,
+        "meal_equiv": 1184,
+        "water": 3435,
+        "power": 91200,
+        "drink": 117
+      },
+      "unfulfilled_orders": [
+        {
+          "id": "order:54",
+          "requested_day": 54,
+          "meal": 48,
+          "drink": 6
+        }
+      ],
+      "actual_capacity": null,
+      "pending_cereal_orders": [],
+      "service_recoveries": [],
+      "planned_meal_ok": 288,
+      "planned_meal_blocked": 160,
+      "cereal_ration_ok": 186,
+      "cereal_unmet_g": 104800,
+      "supplemental_ok_days": 56,
+      "direct_water_blocked_l": 1661,
+      "direct_energy_blocked_wh": 0,
+      "ride_blocked": 0,
+      "backup_ride_ok": 0,
+      "facility_closed_days": 0,
+      "freight_trips": 34,
+      "maximum_queue": 1,
+      "cereal_queue_final": 0
+    }
+  ],
+  "actual_capacity": null,
+  "actual_district_country_id": null
+}
