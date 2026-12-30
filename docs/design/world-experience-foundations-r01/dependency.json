@@ -1,0 +1,550 @@
+{
+  "status": "design_proposal_only; production_authorization=false",
+  "foundation_nodes": [
+    {
+      "id": "F01",
+      "title": "個体・設計版・種別・来歴",
+      "depends": [],
+      "world130_refs": [
+        "I-BASE",
+        "I-CONTRACT"
+      ]
+    },
+    {
+      "id": "F02",
+      "title": "世界時計・因果・保存・確定権威",
+      "depends": [
+        "F01"
+      ],
+      "world130_refs": [
+        "I-CONTRACT",
+        "P-RUNTIME"
+      ]
+    },
+    {
+      "id": "F03",
+      "title": "世界座標・空間・地形・接続",
+      "depends": [
+        "F01",
+        "F02"
+      ],
+      "world130_refs": [
+        "I-COUNTRY",
+        "I-CONTRACT",
+        "P-NATURE",
+        "P-THINGS"
+      ]
+    },
+    {
+      "id": "F04",
+      "title": "物質・物体・部品・接触",
+      "depends": [
+        "F01",
+        "F03"
+      ],
+      "world130_refs": [
+        "I-CONTRACT",
+        "P-THINGS",
+        "G2b"
+      ]
+    },
+    {
+      "id": "F05",
+      "title": "リヴ生命・身体・成長・能力",
+      "depends": [
+        "F01",
+        "F02",
+        "F03",
+        "F04"
+      ],
+      "world130_refs": [
+        "G2a-P0",
+        "G2a-variant",
+        "G2b",
+        "G3",
+        "G4",
+        "I-GATES"
+      ]
+    },
+    {
+      "id": "F06",
+      "title": "自然・環境・生態・資源",
+      "depends": [
+        "F01",
+        "F02",
+        "F03",
+        "F04"
+      ],
+      "world130_refs": [
+        "I-COUNTRY",
+        "P-NATURE",
+        "WORLD-SCALE"
+      ]
+    },
+    {
+      "id": "F07",
+      "title": "知覚・認識・会話・情報・声",
+      "depends": [
+        "F01",
+        "F02",
+        "F03",
+        "F04",
+        "F05"
+      ],
+      "world130_refs": [
+        "I-CONTRACT",
+        "P-LIFE",
+        "P-RUNTIME"
+      ]
+    },
+    {
+      "id": "F08",
+      "title": "行為・直接操作・自律・技能実行",
+      "depends": [
+        "F02",
+        "F04",
+        "F05",
+        "F07",
+        "F09",
+        "F10"
+      ],
+      "world130_refs": [
+        "G3",
+        "P-LIFE",
+        "P-RUNTIME"
+      ]
+    },
+    {
+      "id": "F09",
+      "title": "所有・利用権・組織・契約・貨幣",
+      "depends": [
+        "F01",
+        "F02"
+      ],
+      "world130_refs": [
+        "I-CONTRACT",
+        "P-LIFE"
+      ]
+    },
+    {
+      "id": "F10",
+      "title": "有限資源・予定・予約・倉庫・供給",
+      "depends": [
+        "F01",
+        "F02",
+        "F04",
+        "F09"
+      ],
+      "world130_refs": [
+        "I-CONTRACT",
+        "P-LIFE",
+        "P-THINGS"
+      ]
+    },
+    {
+      "id": "F11",
+      "title": "建築・施設・インフラ・空間利用",
+      "depends": [
+        "F03",
+        "F04",
+        "F06",
+        "F08",
+        "F09",
+        "F10"
+      ],
+      "world130_refs": [
+        "I-SLICE",
+        "P-THINGS",
+        "P-LIFE"
+      ]
+    },
+    {
+      "id": "F12",
+      "title": "製品・設計編集・制作・加工・修理",
+      "depends": [
+        "F04",
+        "F08",
+        "F09",
+        "F10",
+        "F11"
+      ],
+      "world130_refs": [
+        "P-THINGS",
+        "P-LIFE",
+        "I-REF"
+      ]
+    },
+    {
+      "id": "F13",
+      "title": "移動・交通・乗り物・運行",
+      "depends": [
+        "F03",
+        "F04",
+        "F05",
+        "F06",
+        "F08",
+        "F10",
+        "F11"
+      ],
+      "world130_refs": [
+        "P-THINGS",
+        "P-LIFE",
+        "WORLD-SCALE"
+      ]
+    },
+    {
+      "id": "F14",
+      "title": "関係・社会・法・文化・制度",
+      "depends": [
+        "F05",
+        "F07",
+        "F08",
+        "F09"
+      ],
+      "world130_refs": [
+        "P-LIFE",
+        "I-COUNTRY"
+      ]
+    },
+    {
+      "id": "F15",
+      "title": "生活・職業・教育・サービス提供",
+      "depends": [
+        "F08",
+        "F09",
+        "F10",
+        "F11",
+        "F12",
+        "F13",
+        "F14"
+      ],
+      "world130_refs": [
+        "P-LIFE",
+        "I-SLICE",
+        "G5"
+      ]
+    },
+    {
+      "id": "F16",
+      "title": "作品・メディア・創作・競技・イベント",
+      "depends": [
+        "F08",
+        "F09",
+        "F10",
+        "F11",
+        "F12",
+        "F14"
+      ],
+      "world130_refs": [
+        "P-LIFE",
+        "P-THINGS",
+        "G5"
+      ]
+    },
+    {
+      "id": "F17",
+      "title": "UI・入力・描画・音響・制作接続",
+      "depends": [
+        "F01",
+        "F02",
+        "F03",
+        "F04",
+        "F05",
+        "F07",
+        "F08"
+      ],
+      "world130_refs": [
+        "I-REF",
+        "P-RUNTIME",
+        "WIN"
+      ]
+    },
+    {
+      "id": "F18",
+      "title": "広域処理・マルチ・詳細化・運用",
+      "depends": [
+        "F01",
+        "F02",
+        "F03",
+        "F06",
+        "F09",
+        "F10",
+        "F13",
+        "F14",
+        "F17"
+      ],
+      "world130_refs": [
+        "I-CONTRACT",
+        "WORLD-SCALE",
+        "WORLD-FINAL"
+      ]
+    }
+  ],
+  "design_waves": [
+    [
+      "F01"
+    ],
+    [
+      "F02"
+    ],
+    [
+      "F03",
+      "F09"
+    ],
+    [
+      "F04"
+    ],
+    [
+      "F05",
+      "F06",
+      "F10"
+    ],
+    [
+      "F07"
+    ],
+    [
+      "F08"
+    ],
+    [
+      "F11",
+      "F14",
+      "F17"
+    ],
+    [
+      "F12",
+      "F13"
+    ],
+    [
+      "F15",
+      "F16",
+      "F18"
+    ]
+  ],
+  "existing_gate_graph": {
+    "status": "design_candidate; production_authorization=false",
+    "nodes": [
+      {
+        "id": "I-BASE",
+        "depends": [],
+        "evidence": "fixed original SHA + manifests and 99 gap routing; no loss of old decisions",
+        "scope": "design",
+        "state": "review"
+      },
+      {
+        "id": "I-COUNTRY",
+        "depends": [
+          "I-BASE"
+        ],
+        "evidence": "177 identifiers, population conservation, unresolved values explicit, common version bridge; 397 hub/source links",
+        "scope": "design",
+        "state": "review"
+      },
+      {
+        "id": "I-CONTRACT",
+        "depends": [
+          "I-BASE"
+        ],
+        "evidence": "shared schema + positive/negative design test, original contract preservation",
+        "scope": "design",
+        "state": "review"
+      },
+      {
+        "id": "I-REF",
+        "depends": [
+          "I-BASE"
+        ],
+        "evidence": "source/rights and required visual/reconstruction input coverage for all chapter families",
+        "scope": "design",
+        "state": "incomplete"
+      },
+      {
+        "id": "I-GATES",
+        "depends": [
+          "I-BASE",
+          "I-CONTRACT",
+          "I-REF"
+        ],
+        "evidence": "all chapter gates and 115 HL-G mapped to executable test inputs, expected/negative/threshold; approval of remaining design choices",
+        "scope": "design",
+        "state": "incomplete"
+      },
+      {
+        "id": "I-SLICE",
+        "depends": [
+          "I-CONTRACT",
+          "I-GATES"
+        ],
+        "evidence": "independent representative small district, exact dimensions, all required assets and input data, separate environmental fixtures",
+        "scope": "design",
+        "state": "candidate"
+      },
+      {
+        "id": "AUTH",
+        "depends": [
+          "I-COUNTRY",
+          "I-SLICE",
+          "I-REF"
+        ],
+        "evidence": "director explicitly authorizes production restart, after design review",
+        "scope": "approval",
+        "state": "not_authorized"
+      },
+      {
+        "id": "G1",
+        "depends": [
+          "AUTH"
+        ],
+        "evidence": "only recovered verified references, artificial technical proof with hashes; don't recreate proven skills",
+        "scope": "production",
+        "state": "recovery_done_prior_not_human_pass"
+      },
+      {
+        "id": "G2a-P0",
+        "depends": [
+          "G1"
+        ],
+        "evidence": "fixed-section closed volume, mass center, same input and independent visual acceptance of pelvis/thigh connection",
+        "scope": "production",
+        "state": "blocked_visual"
+      },
+      {
+        "id": "G2a-variant",
+        "depends": [
+          "G2a-P0"
+        ],
+        "evidence": "multiple physique/age/held-out and editing cases, visual + quantitative",
+        "scope": "production",
+        "state": "not_started"
+      },
+      {
+        "id": "G2b",
+        "depends": [
+          "G2a-variant"
+        ],
+        "evidence": "joint/forces/physiology, actual source mesh, regressions",
+        "scope": "production",
+        "state": "not_started"
+      },
+      {
+        "id": "G3",
+        "depends": [
+          "G2b"
+        ],
+        "evidence": "walking/posture/grasp/fatigue/life motion, autonomy and intervention",
+        "scope": "production",
+        "state": "not_started"
+      },
+      {
+        "id": "G4",
+        "depends": [
+          "G3"
+        ],
+        "evidence": "face/hair/skin/clothing/age same identity, approved style, visual acceptance",
+        "scope": "production",
+        "state": "not_started"
+      },
+      {
+        "id": "P-NATURE",
+        "depends": [
+          "AUTH",
+          "I-CONTRACT"
+        ],
+        "evidence": "small representative nature, moisture/pressure convergence and relevant ecology; no full world claim",
+        "scope": "production",
+        "state": "candidate"
+      },
+      {
+        "id": "P-THINGS",
+        "depends": [
+          "AUTH",
+          "I-CONTRACT"
+        ],
+        "evidence": "actual assets and functional physics including clothing/furniture, places/vehicles; independent visuals",
+        "scope": "production",
+        "state": "not_started"
+      },
+      {
+        "id": "P-LIFE",
+        "depends": [
+          "AUTH",
+          "I-CONTRACT"
+        ],
+        "evidence": "daily/organization/social/family/finance/service transactions and outcomes, shared clock",
+        "scope": "production",
+        "state": "candidate"
+      },
+      {
+        "id": "P-RUNTIME",
+        "depends": [
+          "AUTH",
+          "I-CONTRACT"
+        ],
+        "evidence": "independent engine real C++ build and rendering/input/physics/save, UI and accessibility",
+        "scope": "production",
+        "state": "limited_artificial_pass_prior"
+      },
+      {
+        "id": "G5",
+        "depends": [
+          "G4",
+          "P-NATURE",
+          "P-THINGS",
+          "P-LIFE",
+          "P-RUNTIME"
+        ],
+        "evidence": "same approved test district, full 115 HL-G and all applicable cross-chapter representative tests; failure/regression evidence",
+        "scope": "production",
+        "state": "not_started"
+      },
+      {
+        "id": "WIN",
+        "depends": [
+          "G5"
+        ],
+        "evidence": "actual Windows exe, fresh start/controls/reload, actual frame profile/settings, independent rerun; 120FPS target",
+        "scope": "release_gate",
+        "state": "not_started"
+      },
+      {
+        "id": "PLAY",
+        "depends": [
+          "WIN"
+        ],
+        "evidence": "director plays and explicitly accepts",
+        "scope": "release_gate",
+        "state": "not_started"
+      },
+      {
+        "id": "WORLD-SCALE",
+        "depends": [
+          "AUTH",
+          "I-COUNTRY",
+          "I-CONTRACT"
+        ],
+        "evidence": "177-country full world actual global climate/supply/transport, complete content, region handoff, 100 clients, 500M persistent identities and budgets measured separately",
+        "scope": "wide_world_expansion",
+        "state": "incomplete"
+      },
+      {
+        "id": "WORLD-FINAL",
+        "depends": [
+          "PLAY",
+          "WORLD-SCALE"
+        ],
+        "evidence": "full planned world scope, regression across versions and deployment/operation/rights approvals",
+        "scope": "release_gate",
+        "state": "not_started"
+      }
+    ]
+  },
+  "validation": {
+    "foundation_nodes": 18,
+    "chapters": 32,
+    "depth_routed": 280,
+    "scope_routed": 311,
+    "wcf_routed": 70,
+    "gap_routed": 99,
+    "acyclic": true,
+    "not_runtime_acceptance": true
+  }
+}
