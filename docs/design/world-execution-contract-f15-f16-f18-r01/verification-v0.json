@@ -1,0 +1,804 @@
+{
+  "source_blob_hashes": {
+    "world-contract.schema.json": "a87c3b55caf084c3c4673dfc04279b43cf854605",
+    "f01-f02-supplement.schema.json": "c5a718f75d6f038a61ea9e2fefee249a3cca3af0",
+    "f03-f09-supplement.schema.json": "9a672f6dfe16d12ca3040606be083d894b1eb45e",
+    "f04-supplement.schema.json": "6448612ebf5e99bbbfdae0ccb4e8ba0ccee8364a",
+    "f05-f06-f10-supplement.schema.json": "1ad2cbd70adca6284fe98622a1f13e8d1d2ce105",
+    "f07-supplement.schema.json": "246370dbf221c2a109061965afd7e79996a075a8",
+    "f08-supplement.schema.json": "d2008d2acbb50268c9c5920e58ccb2b1b786f0dd",
+    "f11-f14-f17-supplement.schema.json": "d586245ed202de25594fdf4fbfd77b9672f93a50",
+    "f12-f13-supplement.schema.json": "9ad7aba6ae987c76cf01c4ff937f143cfe2d3679"
+  },
+  "requirements": 74,
+  "future_cases": 148,
+  "integration_future_cases": 12,
+  "product_tests_run": 0,
+  "core_types": 17,
+  "by_stage": {
+    "shape": 51,
+    "semantics": 60
+  },
+  "matches": 109,
+  "total": 111,
+  "scope": "artificial shapes and single-record local semantics, not real life/service/creation/audio/sports, cross-record permissions or distributed authority, load, measured FPS or Windows product testing",
+  "results": [
+    {
+      "name": "DailyActivityOutcomeCore nominal",
+      "stage": "shape",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "name": "DailyActivityOutcomeCore missing event",
+      "stage": "shape",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "DailyActivityOutcomeCore extra field",
+      "stage": "shape",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "DailyActivityOutcomeCore local meaning",
+      "stage": "semantics",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "name": "DailyActivityOutcomeCore cross branch",
+      "stage": "semantics",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "LearningSessionCore nominal",
+      "stage": "shape",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "name": "LearningSessionCore missing event",
+      "stage": "shape",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "LearningSessionCore extra field",
+      "stage": "shape",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "LearningSessionCore local meaning",
+      "stage": "semantics",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "name": "LearningSessionCore cross branch",
+      "stage": "semantics",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "AssessmentQualificationCore nominal",
+      "stage": "shape",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "name": "AssessmentQualificationCore missing event",
+      "stage": "shape",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "AssessmentQualificationCore extra field",
+      "stage": "shape",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "AssessmentQualificationCore local meaning",
+      "stage": "semantics",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "name": "AssessmentQualificationCore cross branch",
+      "stage": "semantics",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "WorkResultCore nominal",
+      "stage": "shape",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "name": "WorkResultCore missing event",
+      "stage": "shape",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "WorkResultCore extra field",
+      "stage": "shape",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "WorkResultCore local meaning",
+      "stage": "semantics",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "name": "WorkResultCore cross branch",
+      "stage": "semantics",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "ServiceFulfillmentCore nominal",
+      "stage": "shape",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "name": "ServiceFulfillmentCore missing event",
+      "stage": "shape",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "ServiceFulfillmentCore extra field",
+      "stage": "shape",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "ServiceFulfillmentCore local meaning",
+      "stage": "semantics",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "name": "ServiceFulfillmentCore cross branch",
+      "stage": "semantics",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "PublicServiceResponseCore nominal",
+      "stage": "shape",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "name": "PublicServiceResponseCore missing event",
+      "stage": "shape",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "PublicServiceResponseCore extra field",
+      "stage": "shape",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "PublicServiceResponseCore local meaning",
+      "stage": "semantics",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "name": "PublicServiceResponseCore cross branch",
+      "stage": "semantics",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "WorkRevisionCore nominal",
+      "stage": "shape",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "name": "WorkRevisionCore missing event",
+      "stage": "shape",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "WorkRevisionCore extra field",
+      "stage": "shape",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "WorkRevisionCore local meaning",
+      "stage": "semantics",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "name": "WorkRevisionCore cross branch",
+      "stage": "semantics",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "WorkReleaseCore nominal",
+      "stage": "shape",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "name": "WorkReleaseCore missing event",
+      "stage": "shape",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "WorkReleaseCore extra field",
+      "stage": "shape",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "WorkReleaseCore local meaning",
+      "stage": "semantics",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "name": "WorkReleaseCore cross branch",
+      "stage": "semantics",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "EventParticipationCore nominal",
+      "stage": "shape",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "name": "EventParticipationCore missing event",
+      "stage": "shape",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "EventParticipationCore extra field",
+      "stage": "shape",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "EventParticipationCore local meaning",
+      "stage": "semantics",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "name": "EventParticipationCore cross branch",
+      "stage": "semantics",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "EventOccurrenceCore nominal",
+      "stage": "shape",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "name": "EventOccurrenceCore missing event",
+      "stage": "shape",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "EventOccurrenceCore extra field",
+      "stage": "shape",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "EventOccurrenceCore local meaning",
+      "stage": "semantics",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "name": "EventOccurrenceCore cross branch",
+      "stage": "semantics",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "CompetitionResultCore nominal",
+      "stage": "shape",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "name": "CompetitionResultCore missing event",
+      "stage": "shape",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "CompetitionResultCore extra field",
+      "stage": "shape",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "CompetitionResultCore local meaning",
+      "stage": "semantics",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "name": "CompetitionResultCore cross branch",
+      "stage": "semantics",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "DetailTransitionCore nominal",
+      "stage": "shape",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "name": "DetailTransitionCore missing event",
+      "stage": "shape",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "DetailTransitionCore extra field",
+      "stage": "shape",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "DetailTransitionCore local meaning",
+      "stage": "semantics",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "name": "DetailTransitionCore cross branch",
+      "stage": "semantics",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "PopulationRepresentationCore nominal",
+      "stage": "shape",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "name": "PopulationRepresentationCore missing event",
+      "stage": "shape",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "PopulationRepresentationCore extra field",
+      "stage": "shape",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "PopulationRepresentationCore local meaning",
+      "stage": "semantics",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "name": "PopulationRepresentationCore cross branch",
+      "stage": "semantics",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "RegionalHandoffBundle nominal",
+      "stage": "shape",
+      "expected": true,
+      "actual": false,
+      "match": false
+    },
+    {
+      "name": "RegionalHandoffBundle missing event",
+      "stage": "shape",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "RegionalHandoffBundle extra field",
+      "stage": "shape",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "RegionalHandoffBundle local meaning",
+      "stage": "semantics",
+      "expected": true,
+      "actual": false,
+      "match": false
+    },
+    {
+      "name": "RegionalHandoffBundle cross branch",
+      "stage": "semantics",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "PlayerSessionCore nominal",
+      "stage": "shape",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "name": "PlayerSessionCore missing event",
+      "stage": "shape",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "PlayerSessionCore extra field",
+      "stage": "shape",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "PlayerSessionCore local meaning",
+      "stage": "semantics",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "name": "PlayerSessionCore cross branch",
+      "stage": "semantics",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "ScaleMeasurementCore nominal",
+      "stage": "shape",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "name": "ScaleMeasurementCore missing event",
+      "stage": "shape",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "ScaleMeasurementCore extra field",
+      "stage": "shape",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "ScaleMeasurementCore local meaning",
+      "stage": "semantics",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "name": "ScaleMeasurementCore cross branch",
+      "stage": "semantics",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "ExtensionManifestCore nominal",
+      "stage": "shape",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "name": "ExtensionManifestCore missing event",
+      "stage": "shape",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "ExtensionManifestCore extra field",
+      "stage": "shape",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "ExtensionManifestCore local meaning",
+      "stage": "semantics",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "name": "ExtensionManifestCore cross branch",
+      "stage": "semantics",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "DailyActivityOutcomeCore negative state",
+      "stage": "semantics",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "LearningSessionCore negative state",
+      "stage": "semantics",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "AssessmentQualificationCore negative result",
+      "stage": "semantics",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "WorkResultCore negative remaining",
+      "stage": "semantics",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "ServiceFulfillmentCore negative state",
+      "stage": "semantics",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "PublicServiceResponseCore negative assigned_staff",
+      "stage": "semantics",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "WorkRevisionCore negative licence",
+      "stage": "semantics",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "WorkReleaseCore negative release_event",
+      "stage": "semantics",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "EventParticipationCore negative state",
+      "stage": "semantics",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "EventOccurrenceCore negative actual_end",
+      "stage": "semantics",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "EventOccurrenceCore negative state",
+      "stage": "semantics",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "CompetitionResultCore negative rule_state",
+      "stage": "semantics",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "DetailTransitionCore negative outcome",
+      "stage": "semantics",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "PopulationRepresentationCore negative total_count",
+      "stage": "semantics",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "PopulationRepresentationCore negative explicit_ids",
+      "stage": "semantics",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "RegionalHandoffBundle negative transfer",
+      "stage": "semantics",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "PlayerSessionCore negative lease",
+      "stage": "semantics",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "ScaleMeasurementCore negative status",
+      "stage": "semantics",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "ExtensionManifestCore negative permission_scope",
+      "stage": "semantics",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "DailyActivityOutcomeCore alternate state",
+      "stage": "semantics",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "name": "LearningSessionCore alternate state",
+      "stage": "semantics",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "name": "ServiceFulfillmentCore alternate state",
+      "stage": "semantics",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "name": "WorkRevisionCore alternate state",
+      "stage": "semantics",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "name": "EventOccurrenceCore alternate state",
+      "stage": "semantics",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "name": "PopulationRepresentationCore alternate explicit_ids",
+      "stage": "semantics",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "name": "PlayerSessionCore alternate state",
+      "stage": "semantics",
+      "expected": true,
+      "actual": true,
+      "match": true
+    }
+  ]
+}
