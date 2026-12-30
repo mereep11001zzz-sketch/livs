@@ -1,0 +1,725 @@
+{
+  "scope": "design only; single-record shape and limited semantics plus arithmetic probes; no world state/real ledger/physics/persistence tests",
+  "base_git_blob": "a87c3b55caf084c3c4673dfc04279b43cf854605",
+  "f01_f02_supplement_git_blob": "c5a718f75d6f038a61ea9e2fefee249a3cca3af0",
+  "f03_f09_supplement_git_blob": "9a672f6dfe16d12ca3040606be083d894b1eb45e",
+  "supplement_record_types": 15,
+  "shape_checks": 48,
+  "limited_semantic_checks": 33,
+  "arithmetic_probes": 20,
+  "pass": 101,
+  "fail": 0,
+  "requirements": 31,
+  "acceptance_candidates": 54,
+  "acceptance_candidates_executed": 0,
+  "antimeridian_example_distance_m": 4363.323129985859,
+  "checks": [
+    {
+      "id": "OK-PlanetGeometry",
+      "check": "schema_shape",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "id": "OK-PlanetGeometry",
+      "check": "limited_local_semantics",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "id": "OK-FramePose",
+      "check": "schema_shape",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "id": "OK-FramePose",
+      "check": "limited_local_semantics",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "id": "OK-SpatialPlacement",
+      "check": "schema_shape",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "id": "OK-SpatialPlacement",
+      "check": "limited_local_semantics",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "id": "OK-BoundaryLayer",
+      "check": "schema_shape",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "id": "OK-BoundaryLayer",
+      "check": "limited_local_semantics",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "id": "OK-ParcelChange",
+      "check": "schema_shape",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "id": "OK-ParcelChange",
+      "check": "limited_local_semantics",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "id": "OK-SpatialEdge",
+      "check": "schema_shape",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "id": "OK-SpatialEdge",
+      "check": "limited_local_semantics",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "id": "OK-RightTerms",
+      "check": "schema_shape",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "id": "OK-RightTerms",
+      "check": "limited_local_semantics",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "id": "OK-OrgRoleGrant",
+      "check": "schema_shape",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "id": "OK-OrgRoleGrant",
+      "check": "limited_local_semantics",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "id": "OK-AuthorityDecision",
+      "check": "schema_shape",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "id": "OK-AuthorityDecision",
+      "check": "limited_local_semantics",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "id": "OK-ContractRevision",
+      "check": "schema_shape",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "id": "OK-ContractRevision",
+      "check": "limited_local_semantics",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "id": "OK-CurrencyDefinition",
+      "check": "schema_shape",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "id": "OK-CurrencyDefinition",
+      "check": "limited_local_semantics",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "id": "OK-AccountBalanceView",
+      "check": "schema_shape",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "id": "OK-AccountBalanceView",
+      "check": "limited_local_semantics",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "id": "OK-FundsHold",
+      "check": "schema_shape",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "id": "OK-FundsHold",
+      "check": "limited_local_semantics",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "id": "OK-FXQuote",
+      "check": "schema_shape",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "id": "OK-FXQuote",
+      "check": "limited_local_semantics",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "id": "OK-SettlementManifest",
+      "check": "schema_shape",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "id": "OK-SettlementManifest",
+      "check": "limited_local_semantics",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "id": "SHAPE-BAD-PlanetGeometry",
+      "check": "schema_shape",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "id": "SHAPE-BAD-FramePose",
+      "check": "schema_shape",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "id": "SHAPE-BAD-SpatialPlacement",
+      "check": "schema_shape",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "id": "SHAPE-BAD-BoundaryLayer",
+      "check": "schema_shape",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "id": "SHAPE-BAD-ParcelChange",
+      "check": "schema_shape",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "id": "SHAPE-BAD-SpatialEdge",
+      "check": "schema_shape",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "id": "SHAPE-BAD-RightTerms",
+      "check": "schema_shape",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "id": "SHAPE-BAD-OrgRoleGrant",
+      "check": "schema_shape",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "id": "SHAPE-BAD-AuthorityDecision",
+      "check": "schema_shape",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "id": "SHAPE-BAD-ContractRevision",
+      "check": "schema_shape",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "id": "SHAPE-BAD-CurrencyDefinition",
+      "check": "schema_shape",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "id": "SHAPE-BAD-AccountBalanceView",
+      "check": "schema_shape",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "id": "SHAPE-BAD-FundsHold",
+      "check": "schema_shape",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "id": "SHAPE-BAD-FXQuote",
+      "check": "schema_shape",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "id": "SHAPE-BAD-SettlementManifest",
+      "check": "schema_shape",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "id": "SEM-BAD-1",
+      "check": "schema_shape",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "id": "SEM-BAD-1",
+      "check": "limited_local_semantics",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "id": "SEM-BAD-2",
+      "check": "schema_shape",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "id": "SEM-BAD-2",
+      "check": "limited_local_semantics",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "id": "SEM-BAD-3",
+      "check": "schema_shape",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "id": "SEM-BAD-3",
+      "check": "limited_local_semantics",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "id": "SEM-BAD-4",
+      "check": "schema_shape",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "id": "SEM-BAD-4",
+      "check": "limited_local_semantics",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "id": "SEM-BAD-5",
+      "check": "schema_shape",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "id": "SEM-BAD-5",
+      "check": "limited_local_semantics",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "id": "SEM-BAD-6",
+      "check": "schema_shape",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "id": "SEM-BAD-6",
+      "check": "limited_local_semantics",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "id": "SEM-BAD-7",
+      "check": "schema_shape",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "id": "SEM-BAD-7",
+      "check": "limited_local_semantics",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "id": "SEM-BAD-8",
+      "check": "schema_shape",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "id": "SEM-BAD-8",
+      "check": "limited_local_semantics",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "id": "SEM-BAD-9",
+      "check": "schema_shape",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "id": "SEM-BAD-9",
+      "check": "limited_local_semantics",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "id": "SEM-BAD-10",
+      "check": "schema_shape",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "id": "SEM-BAD-10",
+      "check": "limited_local_semantics",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "id": "SEM-BAD-11",
+      "check": "schema_shape",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "id": "SEM-BAD-11",
+      "check": "limited_local_semantics",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "id": "SEM-BAD-12",
+      "check": "schema_shape",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "id": "SEM-BAD-12",
+      "check": "limited_local_semantics",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "id": "SEM-BAD-13",
+      "check": "schema_shape",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "id": "SEM-BAD-13",
+      "check": "limited_local_semantics",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "id": "SEM-BAD-14",
+      "check": "schema_shape",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "id": "SEM-BAD-14",
+      "check": "limited_local_semantics",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "id": "SEM-BAD-15",
+      "check": "schema_shape",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "id": "SEM-BAD-15",
+      "check": "limited_local_semantics",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "id": "SEM-BAD-16",
+      "check": "schema_shape",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "id": "SEM-BAD-16",
+      "check": "limited_local_semantics",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "id": "SEM-BAD-17",
+      "check": "schema_shape",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "id": "SEM-BAD-17",
+      "check": "limited_local_semantics",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "id": "SEM-BAD-18",
+      "check": "schema_shape",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "id": "SEM-BAD-18",
+      "check": "limited_local_semantics",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "id": "A01 EX01 to ENU & native axes",
+      "check": "arithmetic_probe",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "id": "A02 production to glTF proper axes",
+      "check": "arithmetic_probe",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "id": "A03 units mm -> m once",
+      "check": "arithmetic_probe",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "id": "A04 EX01 adapter parity",
+      "check": "arithmetic_probe",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "id": "A05 child position",
+      "check": "arithmetic_probe",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "id": "A06 direction no translation",
+      "check": "arithmetic_probe",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "id": "A07-0 ENU roundtrip and orientation",
+      "check": "arithmetic_probe",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "id": "A07-1 ENU roundtrip and orientation",
+      "check": "arithmetic_probe",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "id": "A07-2 ENU roundtrip and orientation",
+      "check": "arithmetic_probe",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "id": "A07-3 ENU roundtrip and orientation",
+      "check": "arithmetic_probe",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "id": "A07-4 ENU roundtrip and orientation",
+      "check": "arithmetic_probe",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "id": "A08 antimeridian",
+      "check": "arithmetic_probe",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "id": "A09 partition area",
+      "check": "arithmetic_probe",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "id": "A10 rejected excess area",
+      "check": "arithmetic_probe",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "id": "A11 title share exact",
+      "check": "arithmetic_probe",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "id": "A12 multi-currency conservation",
+      "check": "arithmetic_probe",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "id": "A13 cannot cross-offset",
+      "check": "arithmetic_probe",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "id": "A14 funds hold without debit",
+      "check": "arithmetic_probe",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "id": "A15 loss vs debt",
+      "check": "arithmetic_probe",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "id": "A16 half-open interval",
+      "check": "arithmetic_probe",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    }
+  ]
+}
