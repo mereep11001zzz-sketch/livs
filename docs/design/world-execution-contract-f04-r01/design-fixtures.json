@@ -1,0 +1,2786 @@
+{
+  "scope": "独立人工形状・限定意味のみ。仮数値、実原本・強度/接触・履歴/永続化の認定なし。",
+  "fixtures": [
+    {
+      "id": "OK-MaterialDefinition",
+      "expected_shape": true,
+      "expected_semantic": true,
+      "explanation": "独立人工例。実形状/物性/強度/世界状態を認定しない。",
+      "value": {
+        "record_type": "MaterialDefinition",
+        "record": {
+          "context": {
+            "world_id": "world:synthetic",
+            "branch_id": "branch:main",
+            "schema_version": "0.1.0"
+          },
+          "material": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "id": "material:synthetic_wood",
+            "revision": "0"
+          },
+          "material_version": "0.1.0",
+          "category": "solid",
+          "properties": [
+            {
+              "kind": "density",
+              "unit": "kg/m3",
+              "value": 500,
+              "minimum_valid": 400,
+              "maximum_valid": 600,
+              "condition_ref": {
+                "contract": "design:fixture",
+                "record_id": "condition:nominal",
+                "version": "0.1.0",
+                "revision": "0"
+              },
+              "method_ref": {
+                "contract": "design:fixture",
+                "record_id": "method:nominal",
+                "version": "0.1.0",
+                "revision": "0"
+              },
+              "source_ref": {
+                "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+                "path": "synthetic-example-not-source.csv",
+                "raw_key": "U-N01-U01",
+                "catalog_version": "0.1.0",
+                "status": "candidate",
+                "blob_sha": null
+              },
+              "evidence": "nominal_design",
+              "unknown_reason": null
+            }
+          ],
+          "appearance_ref": null,
+          "composition_ref": null,
+          "application_ref": {
+            "contract": "design:fixture",
+            "record_id": "rule:benign_furniture",
+            "version": "0.1.0",
+            "revision": "0"
+          },
+          "source_refs": [
+            {
+              "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+              "path": "synthetic-example-not-source.csv",
+              "raw_key": "U-N01-U01",
+              "catalog_version": "0.1.0",
+              "status": "candidate",
+              "blob_sha": null
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "OK-ObjectDesignBinding",
+      "expected_shape": true,
+      "expected_semantic": true,
+      "explanation": "独立人工例。実形状/物性/強度/世界状態を認定しない。",
+      "value": {
+        "record_type": "ObjectDesignBinding",
+        "record": {
+          "context": {
+            "world_id": "world:synthetic",
+            "branch_id": "branch:main",
+            "schema_version": "0.1.0"
+          },
+          "blueprint": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "id": "blueprint:chair",
+            "revision": "0"
+          },
+          "scope": "civilian",
+          "design_source": {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "synthetic-example-not-source.csv",
+            "raw_key": "U-N01-U01",
+            "catalog_version": "0.1.0",
+            "status": "candidate",
+            "blob_sha": null
+          },
+          "editor_original_hash": "5ad6e4509c71ed28dee6eb8f92c7b53ab2f0fbe266b0ba6ed512d0764dfc5f43",
+          "render_asset_hash": "5ad6e4509c71ed28dee6eb8f92c7b53ab2f0fbe266b0ba6ed512d0764dfc5f43",
+          "collision_asset_hash": "5ad6e4509c71ed28dee6eb8f92c7b53ab2f0fbe266b0ba6ed512d0764dfc5f43",
+          "physical_geometry_ref": {
+            "contract": "design:fixture",
+            "record_id": "geometry:chair",
+            "version": "0.1.0",
+            "revision": "0"
+          },
+          "coordinate_policy_ref": {
+            "contract": "design:fixture",
+            "record_id": "rule:coords",
+            "version": "0.1.0",
+            "revision": "0"
+          },
+          "dimensions_m": {
+            "x_m": 0.5,
+            "y_m": 0.5,
+            "z_m": 0.9
+          },
+          "binding_status": "candidate",
+          "physical_model_scope": "civilian_geometry"
+        }
+      }
+    },
+    {
+      "id": "OK-MassBreakdown",
+      "expected_shape": true,
+      "expected_semantic": true,
+      "explanation": "独立人工例。実形状/物性/強度/世界状態を認定しない。",
+      "value": {
+        "record_type": "MassBreakdown",
+        "record": {
+          "context": {
+            "world_id": "world:synthetic",
+            "branch_id": "branch:main",
+            "schema_version": "0.1.0"
+          },
+          "object": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "id": "obj:bench",
+            "revision": "0"
+          },
+          "geometry_ref": {
+            "contract": "design:fixture",
+            "record_id": "geometry:bench",
+            "version": "0.1.0",
+            "revision": "0"
+          },
+          "frame": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "id": "frame:bench",
+            "revision": "0"
+          },
+          "terms": [
+            {
+              "term_id": "term:first",
+              "component_ref": {
+                "context": {
+                  "world_id": "world:synthetic",
+                  "branch_id": "branch:main",
+                  "schema_version": "0.1.0"
+                },
+                "id": "part:board1",
+                "revision": "0"
+              },
+              "basis": "volume_density",
+              "volume_m3": 0.004,
+              "density_kg_m3": 500,
+              "area_m2": null,
+              "areal_density_kg_m2": null,
+              "mass_kg": 2,
+              "centroid_local_m": {
+                "x_m": 0,
+                "y_m": 0,
+                "z_m": 0
+              },
+              "source_ref": {
+                "contract": "design:fixture",
+                "record_id": "source:nominal_mass",
+                "version": "0.1.0",
+                "revision": "0"
+              }
+            },
+            {
+              "term_id": "term:second",
+              "component_ref": {
+                "context": {
+                  "world_id": "world:synthetic",
+                  "branch_id": "branch:main",
+                  "schema_version": "0.1.0"
+                },
+                "id": "part:board2",
+                "revision": "0"
+              },
+              "basis": "known_mass",
+              "volume_m3": null,
+              "density_kg_m3": null,
+              "area_m2": null,
+              "areal_density_kg_m2": null,
+              "mass_kg": 1,
+              "centroid_local_m": {
+                "x_m": 0.6,
+                "y_m": 0,
+                "z_m": 0
+              },
+              "source_ref": {
+                "contract": "design:fixture",
+                "record_id": "source:nominal_mass",
+                "version": "0.1.0",
+                "revision": "0"
+              }
+            },
+            {
+              "term_id": "term:contents",
+              "component_ref": {
+                "context": {
+                  "world_id": "world:synthetic",
+                  "branch_id": "branch:main",
+                  "schema_version": "0.1.0"
+                },
+                "id": "obj:bag",
+                "revision": "0"
+              },
+              "basis": "known_mass",
+              "volume_m3": null,
+              "density_kg_m3": null,
+              "area_m2": null,
+              "areal_density_kg_m2": null,
+              "mass_kg": 1,
+              "centroid_local_m": {
+                "x_m": 0.2,
+                "y_m": 0,
+                "z_m": 0
+              },
+              "source_ref": {
+                "contract": "design:fixture",
+                "record_id": "source:nominal_mass",
+                "version": "0.1.0",
+                "revision": "0"
+              }
+            }
+          ],
+          "total_mass_kg": 4,
+          "center_of_mass_m": {
+            "x_m": 0.2,
+            "y_m": 0,
+            "z_m": 0
+          },
+          "inertia_ref": null,
+          "status": "complete_nominal",
+          "rule_ref": {
+            "contract": "design:fixture",
+            "record_id": "rule:mass",
+            "version": "0.1.0",
+            "revision": "0"
+          }
+        }
+      }
+    },
+    {
+      "id": "OK-ComponentSlot",
+      "expected_shape": true,
+      "expected_semantic": true,
+      "explanation": "独立人工例。実形状/物性/強度/世界状態を認定しない。",
+      "value": {
+        "record_type": "ComponentSlot",
+        "record": {
+          "context": {
+            "world_id": "world:synthetic",
+            "branch_id": "branch:main",
+            "schema_version": "0.1.0"
+          },
+          "blueprint": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "id": "blueprint:chair",
+            "revision": "0"
+          },
+          "slot_id": "slot:leg1",
+          "design_part_ref": {
+            "contract": "design:fixture",
+            "record_id": "partdef:leg",
+            "version": "0.1.0",
+            "revision": "0"
+          },
+          "frame": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "id": "frame:chair",
+            "revision": "0"
+          },
+          "connection_profile_ref": {
+            "contract": "design:fixture",
+            "record_id": "profile:chair_slot",
+            "version": "0.1.0",
+            "revision": "0"
+          },
+          "fit_rule_ref": {
+            "contract": "design:fixture",
+            "record_id": "rule:furniture_fit",
+            "version": "0.1.0",
+            "revision": "0"
+          },
+          "nonhazardous_scope": "civilian"
+        }
+      }
+    },
+    {
+      "id": "OK-PartInstallation",
+      "expected_shape": true,
+      "expected_semantic": true,
+      "explanation": "独立人工例。実形状/物性/強度/世界状態を認定しない。",
+      "value": {
+        "record_type": "PartInstallation",
+        "record": {
+          "context": {
+            "world_id": "world:synthetic",
+            "branch_id": "branch:main",
+            "schema_version": "0.1.0"
+          },
+          "body": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "id": "obj:chair",
+            "revision": "0"
+          },
+          "slot_id": "slot:leg1",
+          "part": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "id": "part:leg1",
+            "revision": "0"
+          },
+          "connection_rule": {
+            "contract": "design:fixture",
+            "record_id": "rule:joint",
+            "version": "0.1.0",
+            "revision": "0"
+          },
+          "pose_ref": {
+            "contract": "design:fixture",
+            "record_id": "pose:leg1",
+            "version": "0.1.0",
+            "revision": "0"
+          },
+          "state": "installed",
+          "effective_from": {
+            "world_time_us": "0",
+            "world_min": "0",
+            "tick_id": "0"
+          },
+          "authority_commit": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "id": "event:assembly",
+            "revision": "0"
+          }
+        }
+      }
+    },
+    {
+      "id": "OK-ArticulationState",
+      "expected_shape": true,
+      "expected_semantic": true,
+      "explanation": "独立人工例。実形状/物性/強度/世界状態を認定しない。",
+      "value": {
+        "record_type": "ArticulationState",
+        "record": {
+          "context": {
+            "world_id": "world:synthetic",
+            "branch_id": "branch:main",
+            "schema_version": "0.1.0"
+          },
+          "object": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "id": "obj:door",
+            "revision": "0"
+          },
+          "component": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "id": "part:leaf",
+            "revision": "0"
+          },
+          "joint_id": "joint:hinge",
+          "kind": "hinge",
+          "axis_rule_ref": {
+            "contract": "design:fixture",
+            "record_id": "rule:door_axis",
+            "version": "0.1.0",
+            "revision": "0"
+          },
+          "unit": "rad",
+          "minimum": 0,
+          "maximum": 1.5707963267948966,
+          "actual_value": 0.7853981633974483,
+          "at": {
+            "world_time_us": "0",
+            "world_min": "0",
+            "tick_id": "0"
+          },
+          "lock_state": "unlocked",
+          "physical_state": "clear",
+          "scope": "civilian"
+        }
+      }
+    },
+    {
+      "id": "OK-ContactAssessment",
+      "expected_shape": true,
+      "expected_semantic": true,
+      "explanation": "独立人工例。実形状/物性/強度/世界状態を認定しない。",
+      "value": {
+        "record_type": "ContactAssessment",
+        "record": {
+          "context": {
+            "world_id": "world:synthetic",
+            "branch_id": "branch:main",
+            "schema_version": "0.1.0"
+          },
+          "object_a": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "id": "obj:box1",
+            "revision": "0"
+          },
+          "object_b": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "id": "obj:box2",
+            "revision": "0"
+          },
+          "geometry_a": {
+            "contract": "design:fixture",
+            "record_id": "geometry:box1",
+            "version": "0.1.0",
+            "revision": "0"
+          },
+          "geometry_b": {
+            "contract": "design:fixture",
+            "record_id": "geometry:box2",
+            "version": "0.1.0",
+            "revision": "0"
+          },
+          "pose_a": {
+            "contract": "design:fixture",
+            "record_id": "pose:box1",
+            "version": "0.1.0",
+            "revision": "0"
+          },
+          "pose_b": {
+            "contract": "design:fixture",
+            "record_id": "pose:box2",
+            "version": "0.1.0",
+            "revision": "0"
+          },
+          "query_kind": "swept",
+          "start": {
+            "world_time_us": "0",
+            "world_min": "0",
+            "tick_id": "0"
+          },
+          "end": {
+            "world_time_us": "1000000",
+            "world_min": "0",
+            "tick_id": "0"
+          },
+          "quality_ref": {
+            "contract": "design:fixture",
+            "record_id": "rule:artificial",
+            "version": "0.1.0",
+            "revision": "0"
+          },
+          "classification": "separated",
+          "signed_gap_m": 0.05,
+          "result_source_ref": {
+            "contract": "design:fixture",
+            "record_id": "result:illustrative",
+            "version": "0.1.0",
+            "revision": "0"
+          }
+        }
+      }
+    },
+    {
+      "id": "OK-StorageAssessment",
+      "expected_shape": true,
+      "expected_semantic": true,
+      "explanation": "独立人工例。実形状/物性/強度/世界状態を認定しない。",
+      "value": {
+        "record_type": "StorageAssessment",
+        "record": {
+          "context": {
+            "world_id": "world:synthetic",
+            "branch_id": "branch:main",
+            "schema_version": "0.1.0"
+          },
+          "item": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "id": "obj:book",
+            "revision": "0"
+          },
+          "container": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "id": "obj:shelf",
+            "revision": "0"
+          },
+          "oriented_item_extent_m": {
+            "x_m": 0.2,
+            "y_m": 0.03,
+            "z_m": 0.3
+          },
+          "internal_extent_m": {
+            "x_m": 0.4,
+            "y_m": 0.5,
+            "z_m": 0.4
+          },
+          "opening_profile_ref": {
+            "contract": "design:fixture",
+            "record_id": "profile:shelf",
+            "version": "0.1.0",
+            "revision": "0"
+          },
+          "opening_assessment": "fits",
+          "current_payload_kg": 1,
+          "item_mass_kg": 0.5,
+          "max_payload_kg": 10,
+          "shape_assessment": "fits",
+          "result": "compatible_candidate",
+          "condition_ref": {
+            "contract": "design:fixture",
+            "record_id": "condition:nominal",
+            "version": "0.1.0",
+            "revision": "0"
+          }
+        }
+      }
+    },
+    {
+      "id": "OK-ContentState",
+      "expected_shape": true,
+      "expected_semantic": true,
+      "explanation": "独立人工例。実形状/物性/強度/世界状態を認定しない。",
+      "value": {
+        "record_type": "ContentState",
+        "record": {
+          "context": {
+            "world_id": "world:synthetic",
+            "branch_id": "branch:main",
+            "schema_version": "0.1.0"
+          },
+          "container": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "id": "obj:bottle",
+            "revision": "0"
+          },
+          "content_design": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "id": "blueprint:drink",
+            "revision": "0"
+          },
+          "quantity": 500,
+          "unit": "mL",
+          "usable_capacity": 0.6,
+          "capacity_unit": "L",
+          "quality_ref": {
+            "contract": "design:fixture",
+            "record_id": "quality:example",
+            "version": "0.1.0",
+            "revision": "0"
+          },
+          "at": {
+            "world_time_us": "0",
+            "world_min": "0",
+            "tick_id": "0"
+          },
+          "condition_ref": {
+            "contract": "design:fixture",
+            "record_id": "condition:nominal",
+            "version": "0.1.0",
+            "revision": "0"
+          }
+        }
+      }
+    },
+    {
+      "id": "OK-ObjectCondition",
+      "expected_shape": true,
+      "expected_semantic": true,
+      "explanation": "独立人工例。実形状/物性/強度/世界状態を認定しない。",
+      "value": {
+        "record_type": "ObjectCondition",
+        "record": {
+          "context": {
+            "world_id": "world:synthetic",
+            "branch_id": "branch:main",
+            "schema_version": "0.1.0"
+          },
+          "object": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "id": "obj:desk",
+            "revision": "0"
+          },
+          "component": null,
+          "at": {
+            "world_time_us": "0",
+            "world_min": "0",
+            "tick_id": "0"
+          },
+          "facets": [
+            {
+              "facet": "surface",
+              "state": "affected",
+              "condition_ref": {
+                "contract": "design:fixture",
+                "record_id": "condition:dirty",
+                "version": "0.1.0",
+                "revision": "0"
+              },
+              "source_event": {
+                "context": {
+                  "world_id": "world:synthetic",
+                  "branch_id": "branch:main",
+                  "schema_version": "0.1.0"
+                },
+                "id": "event:use",
+                "revision": "0"
+              }
+            },
+            {
+              "facet": "structure",
+              "state": "failed",
+              "condition_ref": {
+                "contract": "design:fixture",
+                "record_id": "condition:broken",
+                "version": "0.1.0",
+                "revision": "0"
+              },
+              "source_event": {
+                "context": {
+                  "world_id": "world:synthetic",
+                  "branch_id": "branch:main",
+                  "schema_version": "0.1.0"
+                },
+                "id": "event:damage",
+                "revision": "0"
+              }
+            }
+          ],
+          "history_ref": {
+            "contract": "design:fixture",
+            "record_id": "history:desk",
+            "version": "0.1.0",
+            "revision": "0"
+          }
+        }
+      }
+    },
+    {
+      "id": "OK-AffordanceBoundary",
+      "expected_shape": true,
+      "expected_semantic": true,
+      "explanation": "独立人工例。実形状/物性/強度/世界状態を認定しない。",
+      "value": {
+        "record_type": "AffordanceBoundary",
+        "record": {
+          "context": {
+            "world_id": "world:synthetic",
+            "branch_id": "branch:main",
+            "schema_version": "0.1.0"
+          },
+          "object": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "id": "obj:chair",
+            "revision": "0"
+          },
+          "interaction_id": "interaction:sit",
+          "meaning_ref": {
+            "contract": "design:fixture",
+            "record_id": "meaning:sitting",
+            "version": "0.1.0",
+            "revision": "0"
+          },
+          "contact_geometry_ref": {
+            "contract": "design:fixture",
+            "record_id": "geometry:seat",
+            "version": "0.1.0",
+            "revision": "0"
+          },
+          "anchor_pose_ref": {
+            "contract": "design:fixture",
+            "record_id": "pose:seat",
+            "version": "0.1.0",
+            "revision": "0"
+          },
+          "body_condition_ref": {
+            "contract": "design:fixture",
+            "record_id": "condition:body",
+            "version": "0.1.0",
+            "revision": "0"
+          },
+          "space_condition_ref": {
+            "contract": "design:fixture",
+            "record_id": "condition:space",
+            "version": "0.1.0",
+            "revision": "0"
+          },
+          "permission_condition_ref": {
+            "contract": "design:fixture",
+            "record_id": "condition:use",
+            "version": "0.1.0",
+            "revision": "0"
+          },
+          "consumable_condition_ref": null,
+          "device_condition_ref": null,
+          "state": "available_if_conditions"
+        }
+      }
+    },
+    {
+      "id": "OK-SupplyPort",
+      "expected_shape": true,
+      "expected_semantic": true,
+      "explanation": "独立人工例。実形状/物性/強度/世界状態を認定しない。",
+      "value": {
+        "record_type": "SupplyPort",
+        "record": {
+          "context": {
+            "world_id": "world:synthetic",
+            "branch_id": "branch:main",
+            "schema_version": "0.1.0"
+          },
+          "object": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "id": "obj:washbasin",
+            "revision": "0"
+          },
+          "port_id": "port:water_in",
+          "kind": "water_service",
+          "direction": "input",
+          "attachment_ref": {
+            "contract": "design:fixture",
+            "record_id": "point:basin",
+            "version": "0.1.0",
+            "revision": "0"
+          },
+          "capacity_ref": {
+            "contract": "design:fixture",
+            "record_id": "capacity:flow",
+            "version": "0.1.0",
+            "revision": "0"
+          },
+          "network_connection": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "id": "resource:water_service",
+            "revision": "0"
+          },
+          "state": "connected",
+          "function_condition_ref": {
+            "contract": "design:fixture",
+            "record_id": "rule:water_service",
+            "version": "0.1.0",
+            "revision": "0"
+          }
+        }
+      }
+    },
+    {
+      "id": "OK-ObjectOperationManifest",
+      "expected_shape": true,
+      "expected_semantic": true,
+      "explanation": "独立人工例。実形状/物性/強度/世界状態を認定しない。",
+      "value": {
+        "record_type": "ObjectOperationManifest",
+        "record": {
+          "context": {
+            "world_id": "world:synthetic",
+            "branch_id": "branch:main",
+            "schema_version": "0.1.0"
+          },
+          "operation_id": "operation:repair",
+          "object": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "id": "obj:chair",
+            "revision": "0"
+          },
+          "scope": "civilian",
+          "kind": "repair",
+          "expected_revisions": [
+            {
+              "context": {
+                "world_id": "world:synthetic",
+                "branch_id": "branch:main",
+                "schema_version": "0.1.0"
+              },
+              "id": "obj:chair",
+              "revision": "1"
+            },
+            {
+              "context": {
+                "world_id": "world:synthetic",
+                "branch_id": "branch:main",
+                "schema_version": "0.1.0"
+              },
+              "id": "part:leg1",
+              "revision": "0"
+            }
+          ],
+          "material_posting_refs": [],
+          "lifecycle_refs": [],
+          "condition_delta_refs": [],
+          "receipt": null,
+          "commit_bundle": null,
+          "placement_after": null,
+          "state": "proposed"
+        }
+      }
+    },
+    {
+      "id": "SHAPE-BAD-MaterialDefinition",
+      "expected_shape": false,
+      "explanation": "物性参照なし",
+      "value": {
+        "record_type": "MaterialDefinition",
+        "record": {
+          "context": {
+            "world_id": "world:synthetic",
+            "branch_id": "branch:main",
+            "schema_version": "0.1.0"
+          },
+          "material": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "id": "material:synthetic_wood",
+            "revision": "0"
+          },
+          "material_version": "0.1.0",
+          "category": "solid",
+          "properties": [],
+          "appearance_ref": null,
+          "composition_ref": null,
+          "application_ref": {
+            "contract": "design:fixture",
+            "record_id": "rule:benign_furniture",
+            "version": "0.1.0",
+            "revision": "0"
+          },
+          "source_refs": [
+            {
+              "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+              "path": "synthetic-example-not-source.csv",
+              "raw_key": "U-N01-U01",
+              "catalog_version": "0.1.0",
+              "status": "candidate",
+              "blob_sha": null
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "SHAPE-BAD-ObjectDesignBinding",
+      "expected_shape": false,
+      "explanation": "非正寸法",
+      "value": {
+        "record_type": "ObjectDesignBinding",
+        "record": {
+          "context": {
+            "world_id": "world:synthetic",
+            "branch_id": "branch:main",
+            "schema_version": "0.1.0"
+          },
+          "blueprint": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "id": "blueprint:chair",
+            "revision": "0"
+          },
+          "scope": "civilian",
+          "design_source": {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "synthetic-example-not-source.csv",
+            "raw_key": "U-N01-U01",
+            "catalog_version": "0.1.0",
+            "status": "candidate",
+            "blob_sha": null
+          },
+          "editor_original_hash": "5ad6e4509c71ed28dee6eb8f92c7b53ab2f0fbe266b0ba6ed512d0764dfc5f43",
+          "render_asset_hash": "5ad6e4509c71ed28dee6eb8f92c7b53ab2f0fbe266b0ba6ed512d0764dfc5f43",
+          "collision_asset_hash": "5ad6e4509c71ed28dee6eb8f92c7b53ab2f0fbe266b0ba6ed512d0764dfc5f43",
+          "physical_geometry_ref": {
+            "contract": "design:fixture",
+            "record_id": "geometry:chair",
+            "version": "0.1.0",
+            "revision": "0"
+          },
+          "coordinate_policy_ref": {
+            "contract": "design:fixture",
+            "record_id": "rule:coords",
+            "version": "0.1.0",
+            "revision": "0"
+          },
+          "dimensions_m": {
+            "x_m": 0,
+            "y_m": 0.5,
+            "z_m": 0.9
+          },
+          "binding_status": "candidate",
+          "physical_model_scope": "civilian_geometry"
+        }
+      }
+    },
+    {
+      "id": "SHAPE-BAD-MassBreakdown",
+      "expected_shape": false,
+      "explanation": "質量項なし",
+      "value": {
+        "record_type": "MassBreakdown",
+        "record": {
+          "context": {
+            "world_id": "world:synthetic",
+            "branch_id": "branch:main",
+            "schema_version": "0.1.0"
+          },
+          "object": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "id": "obj:bench",
+            "revision": "0"
+          },
+          "geometry_ref": {
+            "contract": "design:fixture",
+            "record_id": "geometry:bench",
+            "version": "0.1.0",
+            "revision": "0"
+          },
+          "frame": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "id": "frame:bench",
+            "revision": "0"
+          },
+          "terms": [],
+          "total_mass_kg": 4,
+          "center_of_mass_m": {
+            "x_m": 0.2,
+            "y_m": 0,
+            "z_m": 0
+          },
+          "inertia_ref": null,
+          "status": "complete_nominal",
+          "rule_ref": {
+            "contract": "design:fixture",
+            "record_id": "rule:mass",
+            "version": "0.1.0",
+            "revision": "0"
+          }
+        }
+      }
+    },
+    {
+      "id": "SHAPE-BAD-ComponentSlot",
+      "expected_shape": false,
+      "explanation": "ID形式",
+      "value": {
+        "record_type": "ComponentSlot",
+        "record": {
+          "context": {
+            "world_id": "world:synthetic",
+            "branch_id": "branch:main",
+            "schema_version": "0.1.0"
+          },
+          "blueprint": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "id": "blueprint:chair",
+            "revision": "0"
+          },
+          "slot_id": "leg1",
+          "design_part_ref": {
+            "contract": "design:fixture",
+            "record_id": "partdef:leg",
+            "version": "0.1.0",
+            "revision": "0"
+          },
+          "frame": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "id": "frame:chair",
+            "revision": "0"
+          },
+          "connection_profile_ref": {
+            "contract": "design:fixture",
+            "record_id": "profile:chair_slot",
+            "version": "0.1.0",
+            "revision": "0"
+          },
+          "fit_rule_ref": {
+            "contract": "design:fixture",
+            "record_id": "rule:furniture_fit",
+            "version": "0.1.0",
+            "revision": "0"
+          },
+          "nonhazardous_scope": "civilian"
+        }
+      }
+    },
+    {
+      "id": "SHAPE-BAD-PartInstallation",
+      "expected_shape": false,
+      "explanation": "未定義の状態",
+      "value": {
+        "record_type": "PartInstallation",
+        "record": {
+          "context": {
+            "world_id": "world:synthetic",
+            "branch_id": "branch:main",
+            "schema_version": "0.1.0"
+          },
+          "body": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "id": "obj:chair",
+            "revision": "0"
+          },
+          "slot_id": "slot:leg1",
+          "part": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "id": "part:leg1",
+            "revision": "0"
+          },
+          "connection_rule": {
+            "contract": "design:fixture",
+            "record_id": "rule:joint",
+            "version": "0.1.0",
+            "revision": "0"
+          },
+          "pose_ref": {
+            "contract": "design:fixture",
+            "record_id": "pose:leg1",
+            "version": "0.1.0",
+            "revision": "0"
+          },
+          "state": "invisible_installed",
+          "effective_from": {
+            "world_time_us": "0",
+            "world_min": "0",
+            "tick_id": "0"
+          },
+          "authority_commit": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "id": "event:assembly",
+            "revision": "0"
+          }
+        }
+      }
+    },
+    {
+      "id": "SHAPE-BAD-ArticulationState",
+      "expected_shape": false,
+      "explanation": "民生関節の範囲外",
+      "value": {
+        "record_type": "ArticulationState",
+        "record": {
+          "context": {
+            "world_id": "world:synthetic",
+            "branch_id": "branch:main",
+            "schema_version": "0.1.0"
+          },
+          "object": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "id": "obj:door",
+            "revision": "0"
+          },
+          "component": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "id": "part:leaf",
+            "revision": "0"
+          },
+          "joint_id": "joint:hinge",
+          "kind": "unsupported_kind",
+          "axis_rule_ref": {
+            "contract": "design:fixture",
+            "record_id": "rule:door_axis",
+            "version": "0.1.0",
+            "revision": "0"
+          },
+          "unit": "rad",
+          "minimum": 0,
+          "maximum": 1.5707963267948966,
+          "actual_value": 0.7853981633974483,
+          "at": {
+            "world_time_us": "0",
+            "world_min": "0",
+            "tick_id": "0"
+          },
+          "lock_state": "unlocked",
+          "physical_state": "clear",
+          "scope": "civilian"
+        }
+      }
+    },
+    {
+      "id": "SHAPE-BAD-ContactAssessment",
+      "expected_shape": false,
+      "explanation": "未定義分類",
+      "value": {
+        "record_type": "ContactAssessment",
+        "record": {
+          "context": {
+            "world_id": "world:synthetic",
+            "branch_id": "branch:main",
+            "schema_version": "0.1.0"
+          },
+          "object_a": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "id": "obj:box1",
+            "revision": "0"
+          },
+          "object_b": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "id": "obj:box2",
+            "revision": "0"
+          },
+          "geometry_a": {
+            "contract": "design:fixture",
+            "record_id": "geometry:box1",
+            "version": "0.1.0",
+            "revision": "0"
+          },
+          "geometry_b": {
+            "contract": "design:fixture",
+            "record_id": "geometry:box2",
+            "version": "0.1.0",
+            "revision": "0"
+          },
+          "pose_a": {
+            "contract": "design:fixture",
+            "record_id": "pose:box1",
+            "version": "0.1.0",
+            "revision": "0"
+          },
+          "pose_b": {
+            "contract": "design:fixture",
+            "record_id": "pose:box2",
+            "version": "0.1.0",
+            "revision": "0"
+          },
+          "query_kind": "swept",
+          "start": {
+            "world_time_us": "0",
+            "world_min": "0",
+            "tick_id": "0"
+          },
+          "end": {
+            "world_time_us": "1000000",
+            "world_min": "0",
+            "tick_id": "0"
+          },
+          "quality_ref": {
+            "contract": "design:fixture",
+            "record_id": "rule:artificial",
+            "version": "0.1.0",
+            "revision": "0"
+          },
+          "classification": "definitely_safe",
+          "signed_gap_m": 0.05,
+          "result_source_ref": {
+            "contract": "design:fixture",
+            "record_id": "result:illustrative",
+            "version": "0.1.0",
+            "revision": "0"
+          }
+        }
+      }
+    },
+    {
+      "id": "SHAPE-BAD-StorageAssessment",
+      "expected_shape": false,
+      "explanation": "負容量",
+      "value": {
+        "record_type": "StorageAssessment",
+        "record": {
+          "context": {
+            "world_id": "world:synthetic",
+            "branch_id": "branch:main",
+            "schema_version": "0.1.0"
+          },
+          "item": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "id": "obj:book",
+            "revision": "0"
+          },
+          "container": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "id": "obj:shelf",
+            "revision": "0"
+          },
+          "oriented_item_extent_m": {
+            "x_m": 0.2,
+            "y_m": 0.03,
+            "z_m": 0.3
+          },
+          "internal_extent_m": {
+            "x_m": 0.4,
+            "y_m": 0.5,
+            "z_m": 0.4
+          },
+          "opening_profile_ref": {
+            "contract": "design:fixture",
+            "record_id": "profile:shelf",
+            "version": "0.1.0",
+            "revision": "0"
+          },
+          "opening_assessment": "fits",
+          "current_payload_kg": 1,
+          "item_mass_kg": 0.5,
+          "max_payload_kg": -1,
+          "shape_assessment": "fits",
+          "result": "compatible_candidate",
+          "condition_ref": {
+            "contract": "design:fixture",
+            "record_id": "condition:nominal",
+            "version": "0.1.0",
+            "revision": "0"
+          }
+        }
+      }
+    },
+    {
+      "id": "SHAPE-BAD-ContentState",
+      "expected_shape": false,
+      "explanation": "負の量",
+      "value": {
+        "record_type": "ContentState",
+        "record": {
+          "context": {
+            "world_id": "world:synthetic",
+            "branch_id": "branch:main",
+            "schema_version": "0.1.0"
+          },
+          "container": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "id": "obj:bottle",
+            "revision": "0"
+          },
+          "content_design": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "id": "blueprint:drink",
+            "revision": "0"
+          },
+          "quantity": -1,
+          "unit": "mL",
+          "usable_capacity": 0.6,
+          "capacity_unit": "L",
+          "quality_ref": {
+            "contract": "design:fixture",
+            "record_id": "quality:example",
+            "version": "0.1.0",
+            "revision": "0"
+          },
+          "at": {
+            "world_time_us": "0",
+            "world_min": "0",
+            "tick_id": "0"
+          },
+          "condition_ref": {
+            "contract": "design:fixture",
+            "record_id": "condition:nominal",
+            "version": "0.1.0",
+            "revision": "0"
+          }
+        }
+      }
+    },
+    {
+      "id": "SHAPE-BAD-ObjectCondition",
+      "expected_shape": false,
+      "explanation": "状態面無し",
+      "value": {
+        "record_type": "ObjectCondition",
+        "record": {
+          "context": {
+            "world_id": "world:synthetic",
+            "branch_id": "branch:main",
+            "schema_version": "0.1.0"
+          },
+          "object": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "id": "obj:desk",
+            "revision": "0"
+          },
+          "component": null,
+          "at": {
+            "world_time_us": "0",
+            "world_min": "0",
+            "tick_id": "0"
+          },
+          "facets": [],
+          "history_ref": {
+            "contract": "design:fixture",
+            "record_id": "history:desk",
+            "version": "0.1.0",
+            "revision": "0"
+          }
+        }
+      }
+    },
+    {
+      "id": "SHAPE-BAD-AffordanceBoundary",
+      "expected_shape": false,
+      "explanation": "成立と結果の混同",
+      "value": {
+        "record_type": "AffordanceBoundary",
+        "record": {
+          "context": {
+            "world_id": "world:synthetic",
+            "branch_id": "branch:main",
+            "schema_version": "0.1.0"
+          },
+          "object": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "id": "obj:chair",
+            "revision": "0"
+          },
+          "interaction_id": "interaction:sit",
+          "meaning_ref": {
+            "contract": "design:fixture",
+            "record_id": "meaning:sitting",
+            "version": "0.1.0",
+            "revision": "0"
+          },
+          "contact_geometry_ref": {
+            "contract": "design:fixture",
+            "record_id": "geometry:seat",
+            "version": "0.1.0",
+            "revision": "0"
+          },
+          "anchor_pose_ref": {
+            "contract": "design:fixture",
+            "record_id": "pose:seat",
+            "version": "0.1.0",
+            "revision": "0"
+          },
+          "body_condition_ref": {
+            "contract": "design:fixture",
+            "record_id": "condition:body",
+            "version": "0.1.0",
+            "revision": "0"
+          },
+          "space_condition_ref": {
+            "contract": "design:fixture",
+            "record_id": "condition:space",
+            "version": "0.1.0",
+            "revision": "0"
+          },
+          "permission_condition_ref": {
+            "contract": "design:fixture",
+            "record_id": "condition:use",
+            "version": "0.1.0",
+            "revision": "0"
+          },
+          "consumable_condition_ref": null,
+          "device_condition_ref": null,
+          "state": "already_succeeded"
+        }
+      }
+    },
+    {
+      "id": "SHAPE-BAD-SupplyPort",
+      "expected_shape": false,
+      "explanation": "実供給参照不正",
+      "value": {
+        "record_type": "SupplyPort",
+        "record": {
+          "context": {
+            "world_id": "world:synthetic",
+            "branch_id": "branch:main",
+            "schema_version": "0.1.0"
+          },
+          "object": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "id": "obj:washbasin",
+            "revision": "0"
+          },
+          "port_id": "port:water_in",
+          "kind": "water_service",
+          "direction": "input",
+          "attachment_ref": {
+            "contract": "design:fixture",
+            "record_id": "point:basin",
+            "version": "0.1.0",
+            "revision": "0"
+          },
+          "capacity_ref": {
+            "contract": "design:fixture",
+            "record_id": "capacity:flow",
+            "version": "0.1.0",
+            "revision": "0"
+          },
+          "network_connection": "infinite_water",
+          "state": "connected",
+          "function_condition_ref": {
+            "contract": "design:fixture",
+            "record_id": "rule:water_service",
+            "version": "0.1.0",
+            "revision": "0"
+          }
+        }
+      }
+    },
+    {
+      "id": "SHAPE-BAD-ObjectOperationManifest",
+      "expected_shape": false,
+      "explanation": "版参照無し",
+      "value": {
+        "record_type": "ObjectOperationManifest",
+        "record": {
+          "context": {
+            "world_id": "world:synthetic",
+            "branch_id": "branch:main",
+            "schema_version": "0.1.0"
+          },
+          "operation_id": "operation:repair",
+          "object": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "id": "obj:chair",
+            "revision": "0"
+          },
+          "scope": "civilian",
+          "kind": "repair",
+          "expected_revisions": [],
+          "material_posting_refs": [],
+          "lifecycle_refs": [],
+          "condition_delta_refs": [],
+          "receipt": null,
+          "commit_bundle": null,
+          "placement_after": null,
+          "state": "proposed"
+        }
+      }
+    },
+    {
+      "id": "SEM-BAD-1",
+      "expected_shape": true,
+      "expected_semantic": false,
+      "explanation": "密度と面密度の単位不一致",
+      "value": {
+        "record_type": "MaterialDefinition",
+        "record": {
+          "context": {
+            "world_id": "world:synthetic",
+            "branch_id": "branch:main",
+            "schema_version": "0.1.0"
+          },
+          "material": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "id": "material:synthetic_wood",
+            "revision": "0"
+          },
+          "material_version": "0.1.0",
+          "category": "solid",
+          "properties": [
+            {
+              "kind": "density",
+              "unit": "kg/m2",
+              "value": 500,
+              "minimum_valid": 400,
+              "maximum_valid": 600,
+              "condition_ref": {
+                "contract": "design:fixture",
+                "record_id": "condition:nominal",
+                "version": "0.1.0",
+                "revision": "0"
+              },
+              "method_ref": {
+                "contract": "design:fixture",
+                "record_id": "method:nominal",
+                "version": "0.1.0",
+                "revision": "0"
+              },
+              "source_ref": {
+                "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+                "path": "synthetic-example-not-source.csv",
+                "raw_key": "U-N01-U01",
+                "catalog_version": "0.1.0",
+                "status": "candidate",
+                "blob_sha": null
+              },
+              "evidence": "nominal_design",
+              "unknown_reason": null
+            }
+          ],
+          "appearance_ref": null,
+          "composition_ref": null,
+          "application_ref": {
+            "contract": "design:fixture",
+            "record_id": "rule:benign_furniture",
+            "version": "0.1.0",
+            "revision": "0"
+          },
+          "source_refs": [
+            {
+              "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+              "path": "synthetic-example-not-source.csv",
+              "raw_key": "U-N01-U01",
+              "catalog_version": "0.1.0",
+              "status": "candidate",
+              "blob_sha": null
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "SEM-BAD-2",
+      "expected_shape": true,
+      "expected_semantic": false,
+      "explanation": "未知を0とする",
+      "value": {
+        "record_type": "MaterialDefinition",
+        "record": {
+          "context": {
+            "world_id": "world:synthetic",
+            "branch_id": "branch:main",
+            "schema_version": "0.1.0"
+          },
+          "material": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "id": "material:synthetic_wood",
+            "revision": "0"
+          },
+          "material_version": "0.1.0",
+          "category": "solid",
+          "properties": [
+            {
+              "kind": "density",
+              "unit": "kg/m3",
+              "value": 0,
+              "minimum_valid": 400,
+              "maximum_valid": 600,
+              "condition_ref": {
+                "contract": "design:fixture",
+                "record_id": "condition:nominal",
+                "version": "0.1.0",
+                "revision": "0"
+              },
+              "method_ref": {
+                "contract": "design:fixture",
+                "record_id": "method:nominal",
+                "version": "0.1.0",
+                "revision": "0"
+              },
+              "source_ref": {
+                "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+                "path": "synthetic-example-not-source.csv",
+                "raw_key": "U-N01-U01",
+                "catalog_version": "0.1.0",
+                "status": "candidate",
+                "blob_sha": null
+              },
+              "evidence": "unknown",
+              "unknown_reason": null
+            }
+          ],
+          "appearance_ref": null,
+          "composition_ref": null,
+          "application_ref": {
+            "contract": "design:fixture",
+            "record_id": "rule:benign_furniture",
+            "version": "0.1.0",
+            "revision": "0"
+          },
+          "source_refs": [
+            {
+              "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+              "path": "synthetic-example-not-source.csv",
+              "raw_key": "U-N01-U01",
+              "catalog_version": "0.1.0",
+              "status": "candidate",
+              "blob_sha": null
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "SEM-BAD-3",
+      "expected_shape": true,
+      "expected_semantic": false,
+      "explanation": "架空装備に非許容の実構造モデル",
+      "value": {
+        "record_type": "ObjectDesignBinding",
+        "record": {
+          "context": {
+            "world_id": "world:synthetic",
+            "branch_id": "branch:main",
+            "schema_version": "0.1.0"
+          },
+          "blueprint": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "id": "blueprint:chair",
+            "revision": "0"
+          },
+          "scope": "abstract_equipment",
+          "design_source": {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "synthetic-example-not-source.csv",
+            "raw_key": "U-N01-U01",
+            "catalog_version": "0.1.0",
+            "status": "candidate",
+            "blob_sha": null
+          },
+          "editor_original_hash": "5ad6e4509c71ed28dee6eb8f92c7b53ab2f0fbe266b0ba6ed512d0764dfc5f43",
+          "render_asset_hash": "5ad6e4509c71ed28dee6eb8f92c7b53ab2f0fbe266b0ba6ed512d0764dfc5f43",
+          "collision_asset_hash": "5ad6e4509c71ed28dee6eb8f92c7b53ab2f0fbe266b0ba6ed512d0764dfc5f43",
+          "physical_geometry_ref": {
+            "contract": "design:fixture",
+            "record_id": "geometry:chair",
+            "version": "0.1.0",
+            "revision": "0"
+          },
+          "coordinate_policy_ref": {
+            "contract": "design:fixture",
+            "record_id": "rule:coords",
+            "version": "0.1.0",
+            "revision": "0"
+          },
+          "dimensions_m": {
+            "x_m": 0.5,
+            "y_m": 0.5,
+            "z_m": 0.9
+          },
+          "binding_status": "candidate",
+          "physical_model_scope": "civilian_geometry"
+        }
+      }
+    },
+    {
+      "id": "SEM-BAD-4",
+      "expected_shape": true,
+      "expected_semantic": false,
+      "explanation": "質量誤加算",
+      "value": {
+        "record_type": "MassBreakdown",
+        "record": {
+          "context": {
+            "world_id": "world:synthetic",
+            "branch_id": "branch:main",
+            "schema_version": "0.1.0"
+          },
+          "object": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "id": "obj:bench",
+            "revision": "0"
+          },
+          "geometry_ref": {
+            "contract": "design:fixture",
+            "record_id": "geometry:bench",
+            "version": "0.1.0",
+            "revision": "0"
+          },
+          "frame": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "id": "frame:bench",
+            "revision": "0"
+          },
+          "terms": [
+            {
+              "term_id": "term:first",
+              "component_ref": {
+                "context": {
+                  "world_id": "world:synthetic",
+                  "branch_id": "branch:main",
+                  "schema_version": "0.1.0"
+                },
+                "id": "part:board1",
+                "revision": "0"
+              },
+              "basis": "volume_density",
+              "volume_m3": 0.004,
+              "density_kg_m3": 500,
+              "area_m2": null,
+              "areal_density_kg_m2": null,
+              "mass_kg": 2,
+              "centroid_local_m": {
+                "x_m": 0,
+                "y_m": 0,
+                "z_m": 0
+              },
+              "source_ref": {
+                "contract": "design:fixture",
+                "record_id": "source:nominal_mass",
+                "version": "0.1.0",
+                "revision": "0"
+              }
+            },
+            {
+              "term_id": "term:second",
+              "component_ref": {
+                "context": {
+                  "world_id": "world:synthetic",
+                  "branch_id": "branch:main",
+                  "schema_version": "0.1.0"
+                },
+                "id": "part:board2",
+                "revision": "0"
+              },
+              "basis": "known_mass",
+              "volume_m3": null,
+              "density_kg_m3": null,
+              "area_m2": null,
+              "areal_density_kg_m2": null,
+              "mass_kg": 1,
+              "centroid_local_m": {
+                "x_m": 0.6,
+                "y_m": 0,
+                "z_m": 0
+              },
+              "source_ref": {
+                "contract": "design:fixture",
+                "record_id": "source:nominal_mass",
+                "version": "0.1.0",
+                "revision": "0"
+              }
+            },
+            {
+              "term_id": "term:contents",
+              "component_ref": {
+                "context": {
+                  "world_id": "world:synthetic",
+                  "branch_id": "branch:main",
+                  "schema_version": "0.1.0"
+                },
+                "id": "obj:bag",
+                "revision": "0"
+              },
+              "basis": "known_mass",
+              "volume_m3": null,
+              "density_kg_m3": null,
+              "area_m2": null,
+              "areal_density_kg_m2": null,
+              "mass_kg": 1,
+              "centroid_local_m": {
+                "x_m": 0.2,
+                "y_m": 0,
+                "z_m": 0
+              },
+              "source_ref": {
+                "contract": "design:fixture",
+                "record_id": "source:nominal_mass",
+                "version": "0.1.0",
+                "revision": "0"
+              }
+            }
+          ],
+          "total_mass_kg": 7,
+          "center_of_mass_m": {
+            "x_m": 0.2,
+            "y_m": 0,
+            "z_m": 0
+          },
+          "inertia_ref": null,
+          "status": "complete_nominal",
+          "rule_ref": {
+            "contract": "design:fixture",
+            "record_id": "rule:mass",
+            "version": "0.1.0",
+            "revision": "0"
+          }
+        }
+      }
+    },
+    {
+      "id": "SEM-BAD-5",
+      "expected_shape": true,
+      "expected_semantic": false,
+      "explanation": "部品二重集計",
+      "value": {
+        "record_type": "MassBreakdown",
+        "record": {
+          "context": {
+            "world_id": "world:synthetic",
+            "branch_id": "branch:main",
+            "schema_version": "0.1.0"
+          },
+          "object": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "id": "obj:bench",
+            "revision": "0"
+          },
+          "geometry_ref": {
+            "contract": "design:fixture",
+            "record_id": "geometry:bench",
+            "version": "0.1.0",
+            "revision": "0"
+          },
+          "frame": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "id": "frame:bench",
+            "revision": "0"
+          },
+          "terms": [
+            {
+              "term_id": "term:first",
+              "component_ref": {
+                "context": {
+                  "world_id": "world:synthetic",
+                  "branch_id": "branch:main",
+                  "schema_version": "0.1.0"
+                },
+                "id": "part:board1",
+                "revision": "0"
+              },
+              "basis": "volume_density",
+              "volume_m3": 0.004,
+              "density_kg_m3": 500,
+              "area_m2": null,
+              "areal_density_kg_m2": null,
+              "mass_kg": 2,
+              "centroid_local_m": {
+                "x_m": 0,
+                "y_m": 0,
+                "z_m": 0
+              },
+              "source_ref": {
+                "contract": "design:fixture",
+                "record_id": "source:nominal_mass",
+                "version": "0.1.0",
+                "revision": "0"
+              }
+            },
+            {
+              "term_id": "term:second",
+              "component_ref": {
+                "context": {
+                  "world_id": "world:synthetic",
+                  "branch_id": "branch:main",
+                  "schema_version": "0.1.0"
+                },
+                "id": "part:board1",
+                "revision": "0"
+              },
+              "basis": "known_mass",
+              "volume_m3": null,
+              "density_kg_m3": null,
+              "area_m2": null,
+              "areal_density_kg_m2": null,
+              "mass_kg": 1,
+              "centroid_local_m": {
+                "x_m": 0.6,
+                "y_m": 0,
+                "z_m": 0
+              },
+              "source_ref": {
+                "contract": "design:fixture",
+                "record_id": "source:nominal_mass",
+                "version": "0.1.0",
+                "revision": "0"
+              }
+            },
+            {
+              "term_id": "term:contents",
+              "component_ref": {
+                "context": {
+                  "world_id": "world:synthetic",
+                  "branch_id": "branch:main",
+                  "schema_version": "0.1.0"
+                },
+                "id": "obj:bag",
+                "revision": "0"
+              },
+              "basis": "known_mass",
+              "volume_m3": null,
+              "density_kg_m3": null,
+              "area_m2": null,
+              "areal_density_kg_m2": null,
+              "mass_kg": 1,
+              "centroid_local_m": {
+                "x_m": 0.2,
+                "y_m": 0,
+                "z_m": 0
+              },
+              "source_ref": {
+                "contract": "design:fixture",
+                "record_id": "source:nominal_mass",
+                "version": "0.1.0",
+                "revision": "0"
+              }
+            }
+          ],
+          "total_mass_kg": 4,
+          "center_of_mass_m": {
+            "x_m": 0.2,
+            "y_m": 0,
+            "z_m": 0
+          },
+          "inertia_ref": null,
+          "status": "complete_nominal",
+          "rule_ref": {
+            "contract": "design:fixture",
+            "record_id": "rule:mass",
+            "version": "0.1.0",
+            "revision": "0"
+          }
+        }
+      }
+    },
+    {
+      "id": "SEM-BAD-6",
+      "expected_shape": true,
+      "expected_semantic": false,
+      "explanation": "装着済みの部品欠落",
+      "value": {
+        "record_type": "PartInstallation",
+        "record": {
+          "context": {
+            "world_id": "world:synthetic",
+            "branch_id": "branch:main",
+            "schema_version": "0.1.0"
+          },
+          "body": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "id": "obj:chair",
+            "revision": "0"
+          },
+          "slot_id": "slot:leg1",
+          "part": null,
+          "connection_rule": {
+            "contract": "design:fixture",
+            "record_id": "rule:joint",
+            "version": "0.1.0",
+            "revision": "0"
+          },
+          "pose_ref": {
+            "contract": "design:fixture",
+            "record_id": "pose:leg1",
+            "version": "0.1.0",
+            "revision": "0"
+          },
+          "state": "installed",
+          "effective_from": {
+            "world_time_us": "0",
+            "world_min": "0",
+            "tick_id": "0"
+          },
+          "authority_commit": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "id": "event:assembly",
+            "revision": "0"
+          }
+        }
+      }
+    },
+    {
+      "id": "SEM-BAD-7",
+      "expected_shape": true,
+      "expected_semantic": false,
+      "explanation": "可動範囲超過",
+      "value": {
+        "record_type": "ArticulationState",
+        "record": {
+          "context": {
+            "world_id": "world:synthetic",
+            "branch_id": "branch:main",
+            "schema_version": "0.1.0"
+          },
+          "object": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "id": "obj:door",
+            "revision": "0"
+          },
+          "component": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "id": "part:leaf",
+            "revision": "0"
+          },
+          "joint_id": "joint:hinge",
+          "kind": "hinge",
+          "axis_rule_ref": {
+            "contract": "design:fixture",
+            "record_id": "rule:door_axis",
+            "version": "0.1.0",
+            "revision": "0"
+          },
+          "unit": "rad",
+          "minimum": 0,
+          "maximum": 1.5707963267948966,
+          "actual_value": 2,
+          "at": {
+            "world_time_us": "0",
+            "world_min": "0",
+            "tick_id": "0"
+          },
+          "lock_state": "unlocked",
+          "physical_state": "clear",
+          "scope": "civilian"
+        }
+      }
+    },
+    {
+      "id": "SEM-BAD-8",
+      "expected_shape": true,
+      "expected_semantic": false,
+      "explanation": "分離と負の距離矛盾",
+      "value": {
+        "record_type": "ContactAssessment",
+        "record": {
+          "context": {
+            "world_id": "world:synthetic",
+            "branch_id": "branch:main",
+            "schema_version": "0.1.0"
+          },
+          "object_a": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "id": "obj:box1",
+            "revision": "0"
+          },
+          "object_b": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "id": "obj:box2",
+            "revision": "0"
+          },
+          "geometry_a": {
+            "contract": "design:fixture",
+            "record_id": "geometry:box1",
+            "version": "0.1.0",
+            "revision": "0"
+          },
+          "geometry_b": {
+            "contract": "design:fixture",
+            "record_id": "geometry:box2",
+            "version": "0.1.0",
+            "revision": "0"
+          },
+          "pose_a": {
+            "contract": "design:fixture",
+            "record_id": "pose:box1",
+            "version": "0.1.0",
+            "revision": "0"
+          },
+          "pose_b": {
+            "contract": "design:fixture",
+            "record_id": "pose:box2",
+            "version": "0.1.0",
+            "revision": "0"
+          },
+          "query_kind": "swept",
+          "start": {
+            "world_time_us": "0",
+            "world_min": "0",
+            "tick_id": "0"
+          },
+          "end": {
+            "world_time_us": "1000000",
+            "world_min": "0",
+            "tick_id": "0"
+          },
+          "quality_ref": {
+            "contract": "design:fixture",
+            "record_id": "rule:artificial",
+            "version": "0.1.0",
+            "revision": "0"
+          },
+          "classification": "separated",
+          "signed_gap_m": -0.01,
+          "result_source_ref": {
+            "contract": "design:fixture",
+            "record_id": "result:illustrative",
+            "version": "0.1.0",
+            "revision": "0"
+          }
+        }
+      }
+    },
+    {
+      "id": "SEM-BAD-9",
+      "expected_shape": true,
+      "expected_semantic": false,
+      "explanation": "sweptの非正区間",
+      "value": {
+        "record_type": "ContactAssessment",
+        "record": {
+          "context": {
+            "world_id": "world:synthetic",
+            "branch_id": "branch:main",
+            "schema_version": "0.1.0"
+          },
+          "object_a": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "id": "obj:box1",
+            "revision": "0"
+          },
+          "object_b": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "id": "obj:box2",
+            "revision": "0"
+          },
+          "geometry_a": {
+            "contract": "design:fixture",
+            "record_id": "geometry:box1",
+            "version": "0.1.0",
+            "revision": "0"
+          },
+          "geometry_b": {
+            "contract": "design:fixture",
+            "record_id": "geometry:box2",
+            "version": "0.1.0",
+            "revision": "0"
+          },
+          "pose_a": {
+            "contract": "design:fixture",
+            "record_id": "pose:box1",
+            "version": "0.1.0",
+            "revision": "0"
+          },
+          "pose_b": {
+            "contract": "design:fixture",
+            "record_id": "pose:box2",
+            "version": "0.1.0",
+            "revision": "0"
+          },
+          "query_kind": "swept",
+          "start": {
+            "world_time_us": "0",
+            "world_min": "0",
+            "tick_id": "0"
+          },
+          "end": {
+            "world_time_us": "0",
+            "world_min": "0",
+            "tick_id": "0"
+          },
+          "quality_ref": {
+            "contract": "design:fixture",
+            "record_id": "rule:artificial",
+            "version": "0.1.0",
+            "revision": "0"
+          },
+          "classification": "separated",
+          "signed_gap_m": 0.05,
+          "result_source_ref": {
+            "contract": "design:fixture",
+            "record_id": "result:illustrative",
+            "version": "0.1.0",
+            "revision": "0"
+          }
+        }
+      }
+    },
+    {
+      "id": "SEM-BAD-10",
+      "expected_shape": true,
+      "expected_semantic": false,
+      "explanation": "開口不適合なのに適合",
+      "value": {
+        "record_type": "StorageAssessment",
+        "record": {
+          "context": {
+            "world_id": "world:synthetic",
+            "branch_id": "branch:main",
+            "schema_version": "0.1.0"
+          },
+          "item": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "id": "obj:book",
+            "revision": "0"
+          },
+          "container": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "id": "obj:shelf",
+            "revision": "0"
+          },
+          "oriented_item_extent_m": {
+            "x_m": 0.2,
+            "y_m": 0.03,
+            "z_m": 0.3
+          },
+          "internal_extent_m": {
+            "x_m": 0.4,
+            "y_m": 0.5,
+            "z_m": 0.4
+          },
+          "opening_profile_ref": {
+            "contract": "design:fixture",
+            "record_id": "profile:shelf",
+            "version": "0.1.0",
+            "revision": "0"
+          },
+          "opening_assessment": "blocked",
+          "current_payload_kg": 1,
+          "item_mass_kg": 0.5,
+          "max_payload_kg": 10,
+          "shape_assessment": "fits",
+          "result": "compatible_candidate",
+          "condition_ref": {
+            "contract": "design:fixture",
+            "record_id": "condition:nominal",
+            "version": "0.1.0",
+            "revision": "0"
+          }
+        }
+      }
+    },
+    {
+      "id": "SEM-BAD-11",
+      "expected_shape": true,
+      "expected_semantic": false,
+      "explanation": "荷重超過",
+      "value": {
+        "record_type": "StorageAssessment",
+        "record": {
+          "context": {
+            "world_id": "world:synthetic",
+            "branch_id": "branch:main",
+            "schema_version": "0.1.0"
+          },
+          "item": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "id": "obj:book",
+            "revision": "0"
+          },
+          "container": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "id": "obj:shelf",
+            "revision": "0"
+          },
+          "oriented_item_extent_m": {
+            "x_m": 0.2,
+            "y_m": 0.03,
+            "z_m": 0.3
+          },
+          "internal_extent_m": {
+            "x_m": 0.4,
+            "y_m": 0.5,
+            "z_m": 0.4
+          },
+          "opening_profile_ref": {
+            "contract": "design:fixture",
+            "record_id": "profile:shelf",
+            "version": "0.1.0",
+            "revision": "0"
+          },
+          "opening_assessment": "fits",
+          "current_payload_kg": 10,
+          "item_mass_kg": 0.5,
+          "max_payload_kg": 10,
+          "shape_assessment": "fits",
+          "result": "compatible_candidate",
+          "condition_ref": {
+            "contract": "design:fixture",
+            "record_id": "condition:nominal",
+            "version": "0.1.0",
+            "revision": "0"
+          }
+        }
+      }
+    },
+    {
+      "id": "SEM-BAD-12",
+      "expected_shape": true,
+      "expected_semantic": false,
+      "explanation": "0.6Lの容器に700mL",
+      "value": {
+        "record_type": "ContentState",
+        "record": {
+          "context": {
+            "world_id": "world:synthetic",
+            "branch_id": "branch:main",
+            "schema_version": "0.1.0"
+          },
+          "container": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "id": "obj:bottle",
+            "revision": "0"
+          },
+          "content_design": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "id": "blueprint:drink",
+            "revision": "0"
+          },
+          "quantity": 700,
+          "unit": "mL",
+          "usable_capacity": 0.6,
+          "capacity_unit": "L",
+          "quality_ref": {
+            "contract": "design:fixture",
+            "record_id": "quality:example",
+            "version": "0.1.0",
+            "revision": "0"
+          },
+          "at": {
+            "world_time_us": "0",
+            "world_min": "0",
+            "tick_id": "0"
+          },
+          "condition_ref": {
+            "contract": "design:fixture",
+            "record_id": "condition:nominal",
+            "version": "0.1.0",
+            "revision": "0"
+          }
+        }
+      }
+    },
+    {
+      "id": "SEM-BAD-13",
+      "expected_shape": true,
+      "expected_semantic": false,
+      "explanation": "同一部位の同一状態面競合",
+      "value": {
+        "record_type": "ObjectCondition",
+        "record": {
+          "context": {
+            "world_id": "world:synthetic",
+            "branch_id": "branch:main",
+            "schema_version": "0.1.0"
+          },
+          "object": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "id": "obj:desk",
+            "revision": "0"
+          },
+          "component": null,
+          "at": {
+            "world_time_us": "0",
+            "world_min": "0",
+            "tick_id": "0"
+          },
+          "facets": [
+            {
+              "facet": "surface",
+              "state": "affected",
+              "condition_ref": {
+                "contract": "design:fixture",
+                "record_id": "condition:dirty",
+                "version": "0.1.0",
+                "revision": "0"
+              },
+              "source_event": {
+                "context": {
+                  "world_id": "world:synthetic",
+                  "branch_id": "branch:main",
+                  "schema_version": "0.1.0"
+                },
+                "id": "event:use",
+                "revision": "0"
+              }
+            },
+            {
+              "facet": "surface",
+              "state": "normal",
+              "condition_ref": {
+                "contract": "design:fixture",
+                "record_id": "condition:dirty",
+                "version": "0.1.0",
+                "revision": "0"
+              },
+              "source_event": {
+                "context": {
+                  "world_id": "world:synthetic",
+                  "branch_id": "branch:main",
+                  "schema_version": "0.1.0"
+                },
+                "id": "event:use",
+                "revision": "0"
+              }
+            }
+          ],
+          "history_ref": {
+            "contract": "design:fixture",
+            "record_id": "history:desk",
+            "version": "0.1.0",
+            "revision": "0"
+          }
+        }
+      }
+    },
+    {
+      "id": "SEM-BAD-14",
+      "expected_shape": true,
+      "expected_semantic": false,
+      "explanation": "接続済みなのに接続参照なし",
+      "value": {
+        "record_type": "SupplyPort",
+        "record": {
+          "context": {
+            "world_id": "world:synthetic",
+            "branch_id": "branch:main",
+            "schema_version": "0.1.0"
+          },
+          "object": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "id": "obj:washbasin",
+            "revision": "0"
+          },
+          "port_id": "port:water_in",
+          "kind": "water_service",
+          "direction": "input",
+          "attachment_ref": {
+            "contract": "design:fixture",
+            "record_id": "point:basin",
+            "version": "0.1.0",
+            "revision": "0"
+          },
+          "capacity_ref": {
+            "contract": "design:fixture",
+            "record_id": "capacity:flow",
+            "version": "0.1.0",
+            "revision": "0"
+          },
+          "network_connection": null,
+          "state": "connected",
+          "function_condition_ref": {
+            "contract": "design:fixture",
+            "record_id": "rule:water_service",
+            "version": "0.1.0",
+            "revision": "0"
+          }
+        }
+      }
+    },
+    {
+      "id": "SEM-BAD-15",
+      "expected_shape": true,
+      "expected_semantic": false,
+      "explanation": "確定bundle/Receiptなし",
+      "value": {
+        "record_type": "ObjectOperationManifest",
+        "record": {
+          "context": {
+            "world_id": "world:synthetic",
+            "branch_id": "branch:main",
+            "schema_version": "0.1.0"
+          },
+          "operation_id": "operation:repair",
+          "object": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "id": "obj:chair",
+            "revision": "0"
+          },
+          "scope": "civilian",
+          "kind": "repair",
+          "expected_revisions": [
+            {
+              "context": {
+                "world_id": "world:synthetic",
+                "branch_id": "branch:main",
+                "schema_version": "0.1.0"
+              },
+              "id": "obj:chair",
+              "revision": "1"
+            },
+            {
+              "context": {
+                "world_id": "world:synthetic",
+                "branch_id": "branch:main",
+                "schema_version": "0.1.0"
+              },
+              "id": "part:leg1",
+              "revision": "0"
+            }
+          ],
+          "material_posting_refs": [],
+          "lifecycle_refs": [],
+          "condition_delta_refs": [],
+          "receipt": null,
+          "commit_bundle": null,
+          "placement_after": null,
+          "state": "committed"
+        }
+      }
+    },
+    {
+      "id": "SEM-BAD-16",
+      "expected_shape": true,
+      "expected_semantic": false,
+      "explanation": "抽象装備の実用構造工程を対象としない",
+      "value": {
+        "record_type": "ObjectOperationManifest",
+        "record": {
+          "context": {
+            "world_id": "world:synthetic",
+            "branch_id": "branch:main",
+            "schema_version": "0.1.0"
+          },
+          "operation_id": "operation:repair",
+          "object": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "id": "obj:chair",
+            "revision": "0"
+          },
+          "scope": "abstract_equipment",
+          "kind": "assemble",
+          "expected_revisions": [
+            {
+              "context": {
+                "world_id": "world:synthetic",
+                "branch_id": "branch:main",
+                "schema_version": "0.1.0"
+              },
+              "id": "obj:chair",
+              "revision": "1"
+            },
+            {
+              "context": {
+                "world_id": "world:synthetic",
+                "branch_id": "branch:main",
+                "schema_version": "0.1.0"
+              },
+              "id": "part:leg1",
+              "revision": "0"
+            }
+          ],
+          "material_posting_refs": [],
+          "lifecycle_refs": [],
+          "condition_delta_refs": [],
+          "receipt": null,
+          "commit_bundle": null,
+          "placement_after": null,
+          "state": "proposed"
+        }
+      }
+    }
+  ]
+}
