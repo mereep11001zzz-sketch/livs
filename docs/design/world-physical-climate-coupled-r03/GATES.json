@@ -1,0 +1,128 @@
+{
+  "all_8_periods_completed": true,
+  "world_days_simulated": 881,
+  "global_climate_qualified": false,
+  "production_authorization": false,
+  "food_supply_recomputed": false,
+  "gates": {
+    "thermal_ledger": {
+      "status": "PASS_LIMITED",
+      "threshold_J_m2": 0.01,
+      "max": 1.5260156942531466e-06,
+      "limitation": "includes R05 sensible/latent ledger only; excludes kinetic/potential/pressure work"
+    },
+    "water_ledger": {
+      "status": "PASS_LIMITED",
+      "threshold_mm": 1e-07,
+      "max": 7.275957614183426e-12
+    },
+    "salt_ledger": {
+      "status": "PASS_LIMITED",
+      "threshold_kg_m2": 1e-08,
+      "max": 1.0231815394945443e-12
+    },
+    "dry_air_ledger": {
+      "status": "PASS_LIMITED",
+      "max_kg_m2": 2.0954757928848266e-11
+    },
+    "brine_domain": {
+      "status": "PASS_LIMITED",
+      "max_psu": 36.416015310486124,
+      "threshold_psu": 80.001
+    },
+    "full_energy_momentum_stress_closed": {
+      "status": "FAIL_NOT_IMPLEMENTED",
+      "note": "independent total-energy and pair-exchange fixtures passed, not globally integrated"
+    },
+    "annual_TOA": {
+      "status": "FAIL",
+      "threshold_abs_W_m2": 1,
+      "observed_W_m2": 7.615321146319292
+    },
+    "year_5_6_air_RMS": {
+      "status": "NOT_VERIFIED",
+      "threshold_C": 0.2
+    },
+    "warm_cold_year6": {
+      "status": "NOT_VERIFIED",
+      "threshold_C": 0.5
+    },
+    "half_timestep_year2": {
+      "status": "NOT_VERIFIED",
+      "short_term_screen": {
+        "air_C": {
+          "rms": 0.09192855180211297,
+          "mean_delta": -0.08708980157453981
+        },
+        "sea_C": {
+          "rms": 0.014922922776709749,
+          "mean_delta": -0.007347436779075199
+        },
+        "rain_mm_grid": {
+          "rms": 1.077822843494858,
+          "mean_delta": -0.6084033465944231
+        },
+        "ice_m": {
+          "rms": 0.0005048811202753521,
+          "mean_delta": -0.0001436765905883577
+        },
+        "sea_wet_area_weighted_RMS_C": 0.01668813150451581,
+        "land_rain_mm_relative_percent": -4.497213693259228,
+        "land_runoff_mm_relative_percent": -0.549719658086718
+      }
+    },
+    "resolution_year2": {
+      "status": "NOT_VERIFIED",
+      "short_term_screen": {
+        "air_C": {
+          "rms": 0.28572734003385175,
+          "mean_delta": -0.15189963935977882
+        },
+        "sea_C": {
+          "rms": 3.3043069093764412,
+          "mean_delta": -0.8333764701936808
+        },
+        "rain_mm_grid": {
+          "rms": 2.9633828209652306,
+          "mean_delta": -1.2994813551241533
+        },
+        "ice_m": {
+          "rms": 0.03683915344923352,
+          "mean_delta": -0.0075651269054247275
+        },
+        "sea_wet_area_weighted_RMS_C": 0.46103892869231244,
+        "land_rain_mm_relative_percent": -9.605544608053828,
+        "land_runoff_mm_relative_percent": -2.212061377205729
+      },
+      "coast_velocity_resolution_sensitive": true,
+      "coarse_max_current": 0.4165489440893499,
+      "fine_max_current": 6.456098669852556,
+      "coarse_max_eta": 1.0029733034580601,
+      "fine_max_eta": 12.355936029191326
+    },
+    "ice_cycle_annual_balance": {
+      "status": "FAIL",
+      "freeze_minus_melt_proxy_kg_m2_ocean": 86.98644941987843,
+      "note": "phase change proxy; not a complete ice mass budget with exchange and transport. Year1 accumulates; no repeating annual cycle proven."
+    },
+    "south_nagi": {
+      "status": "FAIL",
+      "target_min_max_C": [
+        17.5,
+        28.5
+      ],
+      "target_rain_mm": 1700,
+      "actual_min_max_C": [
+        4.973962306976318,
+        16.805971145629883
+      ],
+      "actual_rain_mm": 724.8806419372559,
+      "resolution": "10x20 provisional regional screening"
+    },
+    "country_177": {
+      "status": "NOT_QUALIFIED",
+      "country_rows": 354,
+      "source_unchanged": true
+    }
+  }
+}
