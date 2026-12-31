@@ -1,0 +1,1306 @@
+{
+  "identity": "artificial-01",
+  "edition": "G2a.R01",
+  "seed": 121925,
+  "units": {
+    "length": "m",
+    "area": "m2",
+    "volume": "m3",
+    "mass": "kg",
+    "density": "kg/m3",
+    "inertia": "kg m2",
+    "angle": "rad"
+  },
+  "axes": [
+    "X right",
+    "Y anterior",
+    "Z up"
+  ],
+  "density_kg_m3": {
+    "bone": 1500,
+    "other": 1000,
+    "muscle": 1040,
+    "fat": 920
+  },
+  "neutral_tick": 0,
+  "input_sha": "416a3c60bdc7fcb3ab16a3cb5a5ac05ac84362c41ecf39aa36d309d2db504af7",
+  "joints": {
+    "ROOT": {
+      "xyz_m": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "parent": null,
+      "control_axes": []
+    },
+    "L5S1": {
+      "xyz_m": [
+        0.0,
+        -0.025,
+        1.08
+      ],
+      "parent": "ROOT",
+      "control_axes": [
+        {
+          "axis_parent": [
+            -1.0,
+            -0.0,
+            -0.0
+          ],
+          "limits_rad": [
+            -0.2617993877991494,
+            0.5235987755982988
+          ]
+        },
+        {
+          "axis_parent": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "limits_rad": [
+            -0.3490658503988659,
+            0.3490658503988659
+          ]
+        },
+        {
+          "axis_parent": [
+            -0.0,
+            -0.0,
+            -1.0
+          ],
+          "limits_rad": [
+            -0.3490658503988659,
+            0.3490658503988659
+          ]
+        }
+      ]
+    },
+    "T12": {
+      "xyz_m": [
+        0.0,
+        -0.04,
+        1.26
+      ],
+      "parent": "L5S1",
+      "control_axes": [
+        {
+          "axis_parent": [
+            -1.0,
+            -0.0,
+            -0.0
+          ],
+          "limits_rad": [
+            -0.2617993877991494,
+            0.5235987755982988
+          ]
+        },
+        {
+          "axis_parent": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "limits_rad": [
+            -0.3490658503988659,
+            0.3490658503988659
+          ]
+        },
+        {
+          "axis_parent": [
+            -0.0,
+            -0.0,
+            -1.0
+          ],
+          "limits_rad": [
+            -0.3490658503988659,
+            0.3490658503988659
+          ]
+        }
+      ]
+    },
+    "C7": {
+      "xyz_m": [
+        0.0,
+        -0.04,
+        1.48
+      ],
+      "parent": "T12",
+      "control_axes": [
+        {
+          "axis_parent": [
+            -1.0,
+            -0.0,
+            -0.0
+          ],
+          "limits_rad": [
+            -0.5235987755982988,
+            0.6981317007977318
+          ]
+        },
+        {
+          "axis_parent": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "limits_rad": [
+            -0.4363323129985824,
+            0.4363323129985824
+          ]
+        },
+        {
+          "axis_parent": [
+            -0.0,
+            -0.0,
+            -1.0
+          ],
+          "limits_rad": [
+            -0.7853981633974483,
+            0.7853981633974483
+          ]
+        }
+      ]
+    },
+    "AO": {
+      "xyz_m": [
+        0.0,
+        -0.012,
+        1.59
+      ],
+      "parent": "C7",
+      "control_axes": []
+    },
+    "TOP": {
+      "xyz_m": [
+        0.0,
+        0.0,
+        1.8
+      ],
+      "parent": "AO",
+      "control_axes": []
+    },
+    "GH.R": {
+      "xyz_m": [
+        0.2,
+        0.0,
+        1.44
+      ],
+      "parent": "T12",
+      "control_axes": [
+        {
+          "axis_parent": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "limits_rad": [
+            -0.6108652381980153,
+            2.0943951023931953
+          ]
+        },
+        {
+          "axis_parent": [
+            -0.0,
+            -1.0,
+            -0.0
+          ],
+          "limits_rad": [
+            -0.2617993877991494,
+            1.7453292519943295
+          ]
+        }
+      ]
+    },
+    "GH.L": {
+      "xyz_m": [
+        -0.2,
+        0.0,
+        1.44
+      ],
+      "parent": "T12",
+      "control_axes": [
+        {
+          "axis_parent": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "limits_rad": [
+            -0.6108652381980153,
+            2.0943951023931953
+          ]
+        },
+        {
+          "axis_parent": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "limits_rad": [
+            -0.2617993877991494,
+            1.7453292519943295
+          ]
+        }
+      ]
+    },
+    "EL.R": {
+      "xyz_m": [
+        0.28,
+        0.0,
+        1.15
+      ],
+      "parent": "GH.R",
+      "control_axes": [
+        {
+          "axis_parent": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "limits_rad": [
+            0.0,
+            2.181661564992912
+          ]
+        }
+      ]
+    },
+    "EL.L": {
+      "xyz_m": [
+        -0.28,
+        0.0,
+        1.15
+      ],
+      "parent": "GH.L",
+      "control_axes": [
+        {
+          "axis_parent": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "limits_rad": [
+            0.0,
+            2.181661564992912
+          ]
+        }
+      ]
+    },
+    "WR.R": {
+      "xyz_m": [
+        0.32,
+        0.0,
+        0.89
+      ],
+      "parent": "EL.R",
+      "control_axes": []
+    },
+    "WR.L": {
+      "xyz_m": [
+        -0.32,
+        0.0,
+        0.89
+      ],
+      "parent": "EL.L",
+      "control_axes": []
+    },
+    "HIP.R": {
+      "xyz_m": [
+        0.1,
+        0.0,
+        0.95
+      ],
+      "parent": "ROOT",
+      "control_axes": [
+        {
+          "axis_parent": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "limits_rad": [
+            -0.4363323129985824,
+            1.9198621771937625
+          ]
+        },
+        {
+          "axis_parent": [
+            -0.0,
+            -1.0,
+            -0.0
+          ],
+          "limits_rad": [
+            -0.3490658503988659,
+            0.6108652381980153
+          ]
+        },
+        {
+          "axis_parent": [
+            -0.0,
+            -0.0,
+            -1.0
+          ],
+          "limits_rad": [
+            -0.5235987755982988,
+            0.5235987755982988
+          ]
+        }
+      ]
+    },
+    "HIP.L": {
+      "xyz_m": [
+        -0.1,
+        0.0,
+        0.95
+      ],
+      "parent": "ROOT",
+      "control_axes": [
+        {
+          "axis_parent": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "limits_rad": [
+            -0.4363323129985824,
+            1.9198621771937625
+          ]
+        },
+        {
+          "axis_parent": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "limits_rad": [
+            -0.3490658503988659,
+            0.6108652381980153
+          ]
+        },
+        {
+          "axis_parent": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "limits_rad": [
+            -0.5235987755982988,
+            0.5235987755982988
+          ]
+        }
+      ]
+    },
+    "KNEE.R": {
+      "xyz_m": [
+        0.1,
+        0.0,
+        0.52
+      ],
+      "parent": "HIP.R",
+      "control_axes": [
+        {
+          "axis_parent": [
+            -1.0,
+            -0.0,
+            -0.0
+          ],
+          "limits_rad": [
+            0.0,
+            2.181661564992912
+          ]
+        }
+      ]
+    },
+    "KNEE.L": {
+      "xyz_m": [
+        -0.1,
+        0.0,
+        0.52
+      ],
+      "parent": "HIP.L",
+      "control_axes": [
+        {
+          "axis_parent": [
+            -1.0,
+            -0.0,
+            -0.0
+          ],
+          "limits_rad": [
+            0.0,
+            2.181661564992912
+          ]
+        }
+      ]
+    },
+    "ANK.R": {
+      "xyz_m": [
+        0.1,
+        0.0,
+        0.09
+      ],
+      "parent": "KNEE.R",
+      "control_axes": [
+        {
+          "axis_parent": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "limits_rad": [
+            -0.6108652381980153,
+            0.4363323129985824
+          ]
+        },
+        {
+          "axis_parent": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "limits_rad": [
+            -0.2617993877991494,
+            0.2617993877991494
+          ]
+        }
+      ]
+    },
+    "ANK.L": {
+      "xyz_m": [
+        -0.1,
+        0.0,
+        0.09
+      ],
+      "parent": "KNEE.L",
+      "control_axes": [
+        {
+          "axis_parent": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "limits_rad": [
+            -0.6108652381980153,
+            0.4363323129985824
+          ]
+        },
+        {
+          "axis_parent": [
+            -0.0,
+            -1.0,
+            -0.0
+          ],
+          "limits_rad": [
+            -0.2617993877991494,
+            0.2617993877991494
+          ]
+        }
+      ]
+    },
+    "HEEL.R": {
+      "xyz_m": [
+        0.1,
+        -0.07,
+        0.0
+      ],
+      "parent": "ANK.R",
+      "control_axes": []
+    },
+    "HEEL.L": {
+      "xyz_m": [
+        -0.1,
+        -0.07,
+        0.0
+      ],
+      "parent": "ANK.L",
+      "control_axes": []
+    },
+    "MTP.R": {
+      "xyz_m": [
+        0.1,
+        0.13,
+        0.015
+      ],
+      "parent": "ANK.R",
+      "control_axes": [
+        {
+          "axis_parent": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "limits_rad": [
+            -0.3490658503988659,
+            0.8726646259971648
+          ]
+        }
+      ]
+    },
+    "MTP.L": {
+      "xyz_m": [
+        -0.1,
+        0.13,
+        0.015
+      ],
+      "parent": "ANK.L",
+      "control_axes": [
+        {
+          "axis_parent": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "limits_rad": [
+            -0.3490658503988659,
+            0.8726646259971648
+          ]
+        }
+      ]
+    },
+    "TOE.R": {
+      "xyz_m": [
+        0.1,
+        0.19,
+        0.0
+      ],
+      "parent": "MTP.R",
+      "control_axes": []
+    },
+    "TOE.L": {
+      "xyz_m": [
+        -0.1,
+        0.19,
+        0.0
+      ],
+      "parent": "MTP.L",
+      "control_axes": []
+    }
+  },
+  "parts": {
+    "head": {
+      "side": "C",
+      "proxy": true,
+      "start": "C7",
+      "end": "AO",
+      "attachment": "IF03",
+      "muscle_ref": "proxy",
+      "support_ref": "proxy",
+      "origin_m": [
+        0.0,
+        -0.04,
+        1.48
+      ],
+      "frame_rows": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "structure_id": "structure/head",
+      "surface_id": "surface/head",
+      "rest_frame": "rest/head",
+      "edit_id": "control/head",
+      "tissue_ids": {
+        "bone": "head.bone",
+        "other": "head.other",
+        "muscle": "head.muscle",
+        "fat": "head.fat"
+      }
+    },
+    "thorax": {
+      "side": "C",
+      "proxy": false,
+      "start": "T12",
+      "end": "C7",
+      "attachment": "IF16/17",
+      "muscle_ref": "MU015-019",
+      "support_ref": "AD09-12/19",
+      "origin_m": [
+        0.0,
+        -0.04,
+        1.26
+      ],
+      "frame_rows": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "structure_id": "structure/thorax",
+      "surface_id": "surface/thorax",
+      "rest_frame": "rest/thorax",
+      "edit_id": "control/thorax",
+      "tissue_ids": {
+        "bone": "thorax.bone",
+        "other": "thorax.other",
+        "muscle": "thorax.muscle",
+        "fat": "thorax.fat"
+      }
+    },
+    "waist": {
+      "side": "C",
+      "proxy": false,
+      "start": "L5S1",
+      "end": "T12",
+      "attachment": "IF18",
+      "muscle_ref": "MU020-026",
+      "support_ref": "AD20-26",
+      "origin_m": [
+        0.0,
+        -0.025,
+        1.08
+      ],
+      "frame_rows": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "structure_id": "structure/waist",
+      "surface_id": "surface/waist",
+      "rest_frame": "rest/waist",
+      "edit_id": "control/waist",
+      "tissue_ids": {
+        "bone": "waist.bone",
+        "other": "waist.other",
+        "muscle": "waist.muscle",
+        "fat": "waist.fat"
+      }
+    },
+    "pelvis": {
+      "side": "C",
+      "proxy": false,
+      "start": "ROOT",
+      "end": "L5S1",
+      "attachment": "IF19/10/11",
+      "muscle_ref": "MU027/048-052",
+      "support_ref": "AD27-28",
+      "origin_m": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "frame_rows": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "structure_id": "structure/pelvis",
+      "surface_id": "surface/pelvis",
+      "rest_frame": "rest/pelvis",
+      "edit_id": "control/pelvis",
+      "tissue_ids": {
+        "bone": "pelvis.bone",
+        "other": "pelvis.other",
+        "muscle": "pelvis.muscle",
+        "fat": "pelvis.fat"
+      }
+    },
+    "upper.R": {
+      "side": "R",
+      "proxy": true,
+      "start": "GH.R",
+      "end": "EL.R",
+      "attachment": "IF04-09",
+      "muscle_ref": "proxy",
+      "support_ref": "proxy",
+      "origin_m": [
+        0.2,
+        0.0,
+        1.44
+      ],
+      "frame_rows": [
+        [
+          0.9639926182060737,
+          0.0,
+          0.26592899812581344
+        ],
+        [
+          0.0,
+          1.0,
+          -0.0
+        ],
+        [
+          -0.26592899812581344,
+          0.0,
+          0.9639926182060737
+        ]
+      ],
+      "structure_id": "structure/upper.R",
+      "surface_id": "surface/upper.R",
+      "rest_frame": "rest/upper.R",
+      "edit_id": "control/upper.R",
+      "tissue_ids": {
+        "bone": "upper.R.bone",
+        "other": "upper.R.other",
+        "muscle": "upper.R.muscle",
+        "fat": "upper.R.fat"
+      }
+    },
+    "upper.L": {
+      "side": "L",
+      "proxy": true,
+      "start": "GH.L",
+      "end": "EL.L",
+      "attachment": "IF04-09",
+      "muscle_ref": "proxy",
+      "support_ref": "proxy",
+      "origin_m": [
+        -0.2,
+        0.0,
+        1.44
+      ],
+      "frame_rows": [
+        [
+          0.9639926182060737,
+          0.0,
+          -0.26592899812581344
+        ],
+        [
+          -0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.26592899812581344,
+          0.0,
+          0.9639926182060737
+        ]
+      ],
+      "structure_id": "structure/upper.L",
+      "surface_id": "surface/upper.L",
+      "rest_frame": "rest/upper.L",
+      "edit_id": "control/upper.L",
+      "tissue_ids": {
+        "bone": "upper.L.bone",
+        "other": "upper.L.other",
+        "muscle": "upper.L.muscle",
+        "fat": "upper.L.fat"
+      }
+    },
+    "lower.R": {
+      "side": "R",
+      "proxy": true,
+      "start": "EL.R",
+      "end": "WR.R",
+      "attachment": "IF04-09",
+      "muscle_ref": "proxy",
+      "support_ref": "proxy",
+      "origin_m": [
+        0.28,
+        0.0,
+        1.15
+      ],
+      "frame_rows": [
+        [
+          0.9883716976506172,
+          0.0,
+          0.15205718425394105
+        ],
+        [
+          0.0,
+          0.9999999999999999,
+          -0.0
+        ],
+        [
+          -0.15205718425394107,
+          0.0,
+          0.988371697650617
+        ]
+      ],
+      "structure_id": "structure/lower.R",
+      "surface_id": "surface/lower.R",
+      "rest_frame": "rest/lower.R",
+      "edit_id": "control/lower.R",
+      "tissue_ids": {
+        "bone": "lower.R.bone",
+        "other": "lower.R.other",
+        "muscle": "lower.R.muscle",
+        "fat": "lower.R.fat"
+      }
+    },
+    "lower.L": {
+      "side": "L",
+      "proxy": true,
+      "start": "EL.L",
+      "end": "WR.L",
+      "attachment": "IF04-09",
+      "muscle_ref": "proxy",
+      "support_ref": "proxy",
+      "origin_m": [
+        -0.28,
+        0.0,
+        1.15
+      ],
+      "frame_rows": [
+        [
+          0.9883716976506172,
+          0.0,
+          -0.15205718425394105
+        ],
+        [
+          -0.0,
+          0.9999999999999999,
+          0.0
+        ],
+        [
+          0.15205718425394107,
+          0.0,
+          0.988371697650617
+        ]
+      ],
+      "structure_id": "structure/lower.L",
+      "surface_id": "surface/lower.L",
+      "rest_frame": "rest/lower.L",
+      "edit_id": "control/lower.L",
+      "tissue_ids": {
+        "bone": "lower.L.bone",
+        "other": "lower.L.other",
+        "muscle": "lower.L.muscle",
+        "fat": "lower.L.fat"
+      }
+    },
+    "hand.R": {
+      "side": "R",
+      "proxy": true,
+      "start": "WR.R",
+      "end": null,
+      "attachment": "IF04-09",
+      "muscle_ref": "proxy",
+      "support_ref": "proxy",
+      "origin_m": [
+        0.32,
+        0.0,
+        0.89
+      ],
+      "frame_rows": [
+        [
+          0.9883716976506172,
+          0.0,
+          0.15205718425394105
+        ],
+        [
+          0.0,
+          0.9999999999999999,
+          -0.0
+        ],
+        [
+          -0.15205718425394107,
+          0.0,
+          0.988371697650617
+        ]
+      ],
+      "structure_id": "structure/hand.R",
+      "surface_id": "surface/hand.R",
+      "rest_frame": "rest/hand.R",
+      "edit_id": "control/hand.R",
+      "tissue_ids": {
+        "bone": "hand.R.bone",
+        "other": "hand.R.other",
+        "muscle": "hand.R.muscle",
+        "fat": "hand.R.fat"
+      }
+    },
+    "hand.L": {
+      "side": "L",
+      "proxy": true,
+      "start": "WR.L",
+      "end": null,
+      "attachment": "IF04-09",
+      "muscle_ref": "proxy",
+      "support_ref": "proxy",
+      "origin_m": [
+        -0.32,
+        0.0,
+        0.89
+      ],
+      "frame_rows": [
+        [
+          0.9883716976506172,
+          0.0,
+          -0.15205718425394105
+        ],
+        [
+          -0.0,
+          0.9999999999999999,
+          0.0
+        ],
+        [
+          0.15205718425394107,
+          0.0,
+          0.988371697650617
+        ]
+      ],
+      "structure_id": "structure/hand.L",
+      "surface_id": "surface/hand.L",
+      "rest_frame": "rest/hand.L",
+      "edit_id": "control/hand.L",
+      "tissue_ids": {
+        "bone": "hand.L.bone",
+        "other": "hand.L.other",
+        "muscle": "hand.L.muscle",
+        "fat": "hand.L.fat"
+      }
+    },
+    "thigh.R": {
+      "side": "R",
+      "proxy": false,
+      "start": "HIP.R",
+      "end": "KNEE.R",
+      "attachment": "IF10-13",
+      "muscle_ref": "MU053-058",
+      "support_ref": "AD29-32",
+      "origin_m": [
+        0.1,
+        0.0,
+        0.95
+      ],
+      "frame_rows": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "structure_id": "structure/thigh.R",
+      "surface_id": "surface/thigh.R",
+      "rest_frame": "rest/thigh.R",
+      "edit_id": "control/thigh.R",
+      "tissue_ids": {
+        "bone": "thigh.R.bone",
+        "other": "thigh.R.other",
+        "muscle": "thigh.R.muscle",
+        "fat": "thigh.R.fat"
+      }
+    },
+    "thigh.L": {
+      "side": "L",
+      "proxy": false,
+      "start": "HIP.L",
+      "end": "KNEE.L",
+      "attachment": "IF10-13",
+      "muscle_ref": "MU053-058",
+      "support_ref": "AD29-32",
+      "origin_m": [
+        -0.1,
+        0.0,
+        0.95
+      ],
+      "frame_rows": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "structure_id": "structure/thigh.L",
+      "surface_id": "surface/thigh.L",
+      "rest_frame": "rest/thigh.L",
+      "edit_id": "control/thigh.L",
+      "tissue_ids": {
+        "bone": "thigh.L.bone",
+        "other": "thigh.L.other",
+        "muscle": "thigh.L.muscle",
+        "fat": "thigh.L.fat"
+      }
+    },
+    "shank.R": {
+      "side": "R",
+      "proxy": false,
+      "start": "KNEE.R",
+      "end": "ANK.R",
+      "attachment": "IF12-14",
+      "muscle_ref": "MU059-066",
+      "support_ref": "AD34-36",
+      "origin_m": [
+        0.1,
+        0.0,
+        0.52
+      ],
+      "frame_rows": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "structure_id": "structure/shank.R",
+      "surface_id": "surface/shank.R",
+      "rest_frame": "rest/shank.R",
+      "edit_id": "control/shank.R",
+      "tissue_ids": {
+        "bone": "shank.R.bone",
+        "other": "shank.R.other",
+        "muscle": "shank.R.muscle",
+        "fat": "shank.R.fat"
+      }
+    },
+    "shank.L": {
+      "side": "L",
+      "proxy": false,
+      "start": "KNEE.L",
+      "end": "ANK.L",
+      "attachment": "IF12-14",
+      "muscle_ref": "MU059-066",
+      "support_ref": "AD34-36",
+      "origin_m": [
+        -0.1,
+        0.0,
+        0.52
+      ],
+      "frame_rows": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "structure_id": "structure/shank.L",
+      "surface_id": "surface/shank.L",
+      "rest_frame": "rest/shank.L",
+      "edit_id": "control/shank.L",
+      "tissue_ids": {
+        "bone": "shank.L.bone",
+        "other": "shank.L.other",
+        "muscle": "shank.L.muscle",
+        "fat": "shank.L.fat"
+      }
+    },
+    "foot.R": {
+      "side": "R",
+      "proxy": false,
+      "start": "ANK.R",
+      "end": "MTP.R",
+      "attachment": "IF15",
+      "muscle_ref": "MU067-071",
+      "support_ref": "AD37-39",
+      "origin_m": [
+        0.1,
+        0.0,
+        0.09
+      ],
+      "frame_rows": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "structure_id": "structure/foot.R",
+      "surface_id": "surface/foot.R",
+      "rest_frame": "rest/foot.R",
+      "edit_id": "control/foot.R",
+      "tissue_ids": {
+        "bone": "foot.R.bone",
+        "other": "foot.R.other",
+        "muscle": "foot.R.muscle",
+        "fat": "foot.R.fat"
+      }
+    },
+    "foot.L": {
+      "side": "L",
+      "proxy": false,
+      "start": "ANK.L",
+      "end": "MTP.L",
+      "attachment": "IF15",
+      "muscle_ref": "MU067-071",
+      "support_ref": "AD37-39",
+      "origin_m": [
+        -0.1,
+        0.0,
+        0.09
+      ],
+      "frame_rows": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "structure_id": "structure/foot.L",
+      "surface_id": "surface/foot.L",
+      "rest_frame": "rest/foot.L",
+      "edit_id": "control/foot.L",
+      "tissue_ids": {
+        "bone": "foot.L.bone",
+        "other": "foot.L.other",
+        "muscle": "foot.L.muscle",
+        "fat": "foot.L.fat"
+      }
+    }
+  },
+  "interfaces": {
+    "cervical": [
+      "head",
+      "thorax"
+    ],
+    "waist_thorax": [
+      "thorax",
+      "waist"
+    ],
+    "pelvis_waist": [
+      "waist",
+      "pelvis"
+    ],
+    "hip.R": [
+      "pelvis",
+      "thigh.R"
+    ],
+    "hip.L": [
+      "pelvis",
+      "thigh.L"
+    ],
+    "elbow.R": [
+      "upper.R",
+      "lower.R"
+    ],
+    "shoulder.R": [
+      "upper.R"
+    ],
+    "elbow.L": [
+      "upper.L",
+      "lower.L"
+    ],
+    "shoulder.L": [
+      "upper.L"
+    ],
+    "wrist.R": [
+      "lower.R"
+    ],
+    "wrist.L": [
+      "lower.L"
+    ],
+    "knee.R": [
+      "thigh.R",
+      "shank.R"
+    ],
+    "knee.L": [
+      "thigh.L",
+      "shank.L"
+    ],
+    "ankle.R": [
+      "shank.R",
+      "foot.R"
+    ],
+    "ankle.L": [
+      "shank.L",
+      "foot.L"
+    ],
+    "sole.R": [
+      "foot.R"
+    ],
+    "sole.L": [
+      "foot.L"
+    ]
+  },
+  "method": "field",
+  "surface_rule": "shared-shoulder-clearance-02",
+  "body_revision": "e34179a9d054369baf8cffded243f5b5cc06d594dfba2893cdc2592930938d69",
+  "geometry_sha": "688605cf39ed47701dfea0076edb21ecc4d89b1fa16fccbcd526386d9a558b13",
+  "generator_sha": "629a6cdc1a0a996745915560459be29a13deda2e3d41dcd3178d51c4b5bc8301"
+}

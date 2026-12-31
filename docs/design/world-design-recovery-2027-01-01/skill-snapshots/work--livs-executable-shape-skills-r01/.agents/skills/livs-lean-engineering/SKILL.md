@@ -1,0 +1,10 @@
+---
+name: livs-lean-engineering
+description: Use when implementing or refactoring LIVS source, procedural generators or repeated test workflows where actual redundant structure or code size can be reduced without weakening required behavior or evidence. Keep the smallest complete design and measure against frozen contracts; do not use to shrink code merely for its own sake.
+---
+# LIVS lean engineering
+[Upstream technique and LIVS adaptations](../../../docs/design/livs-skill-architecture-r01/nano-code2video-r01/README.md) (NVlabs/nanolize, Apache-2.0).
+- Identify relevant inputs, implementations, consumers and tests before editing; do not read unrelated modules or add speculative capabilities. Keep existing engine boundaries and stable data/asset IDs. In new small fixtures use direct functions and one data schema, factoring repetition into meaningful shared functions or keyed tables.
+- Procedural generation: one stable parameter contract, units/coordinate systems and component-specific seeds. One execution/validation path per behavior; use native libraries and installed dependencies that are already authorized. Preserve deterministic order and exact input semantics, trust boundaries, error handling, atomic save/reload and relevant performance requirements.
+- Freeze the behavior and visual evidence before a rewrite. Compare same snapshot, tool version, settings and seed with independently held-out tests, actual data and rendered assets. Measure code bytes/lines or exact tokenizer if present, time/memory/output. Source reduction alone is not success; undo a reduction that changes required behavior or weakens quality or safety.
+- Required editable originals, node graphs, parameter ledgers, references, QA fixtures, review images, game public APIs and docs stay intact. Do not enforce upstream tiny file-count or minimal-test target on the game. No whole-repository auto-rewrite, no new paid/remote services, no indiscriminate dependency or skill installation. Use the separate work branch and fixed input/outputs; unverified is not accepted.

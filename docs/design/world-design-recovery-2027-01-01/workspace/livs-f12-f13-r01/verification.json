@@ -1,0 +1,719 @@
+{
+  "source_blob_hashes": {
+    "world-contract.schema.json": "a87c3b55caf084c3c4673dfc04279b43cf854605",
+    "f01-f02-supplement.schema.json": "c5a718f75d6f038a61ea9e2fefee249a3cca3af0",
+    "f03-f09-supplement.schema.json": "9a672f6dfe16d12ca3040606be083d894b1eb45e",
+    "f04-supplement.schema.json": "6448612ebf5e99bbbfdae0ccb4e8ba0ccee8364a",
+    "f05-f06-f10-supplement.schema.json": "1ad2cbd70adca6284fe98622a1f13e8d1d2ce105",
+    "f07-supplement.schema.json": "246370dbf221c2a109061965afd7e79996a075a8",
+    "f08-supplement.schema.json": "d2008d2acbb50268c9c5920e58ccb2b1b786f0dd",
+    "f11-f14-f17-supplement.schema.json": "d586245ed202de25594fdf4fbfd77b9672f93a50"
+  },
+  "requirements": 48,
+  "future_cases": 96,
+  "integration_future_cases": 12,
+  "product_tests_run": 0,
+  "core_types": 14,
+  "by_stage": {
+    "shape": 42,
+    "semantics": 57
+  },
+  "matches": 99,
+  "total": 99,
+  "scope": "artificial shapes and single-record local semantics; no actual manufacture, material balance across records, vehicle physics, traffic, real equipment, authorization, or Win/FPS test",
+  "results": [
+    {
+      "name": "ProductDesignVersionCore nominal",
+      "stage": "shape",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "name": "ProductDesignVersionCore missing event",
+      "stage": "shape",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "ProductDesignVersionCore extra field",
+      "stage": "shape",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "ProductDesignVersionCore local meaning",
+      "stage": "semantics",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "name": "ProductDesignVersionCore cross branch",
+      "stage": "semantics",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "MaterialRequirementCore nominal",
+      "stage": "shape",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "name": "MaterialRequirementCore missing event",
+      "stage": "shape",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "MaterialRequirementCore extra field",
+      "stage": "shape",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "MaterialRequirementCore local meaning",
+      "stage": "semantics",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "name": "MaterialRequirementCore cross branch",
+      "stage": "semantics",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "CompatibilityAssessmentCore nominal",
+      "stage": "shape",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "name": "CompatibilityAssessmentCore missing event",
+      "stage": "shape",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "CompatibilityAssessmentCore extra field",
+      "stage": "shape",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "CompatibilityAssessmentCore local meaning",
+      "stage": "semantics",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "name": "CompatibilityAssessmentCore cross branch",
+      "stage": "semantics",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "WorkProgressCore nominal",
+      "stage": "shape",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "name": "WorkProgressCore missing event",
+      "stage": "shape",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "WorkProgressCore extra field",
+      "stage": "shape",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "WorkProgressCore local meaning",
+      "stage": "semantics",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "name": "WorkProgressCore cross branch",
+      "stage": "semantics",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "ProductBirthCore nominal",
+      "stage": "shape",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "name": "ProductBirthCore missing event",
+      "stage": "shape",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "ProductBirthCore extra field",
+      "stage": "shape",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "ProductBirthCore local meaning",
+      "stage": "semantics",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "name": "ProductBirthCore cross branch",
+      "stage": "semantics",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "QualityAssessmentCore nominal",
+      "stage": "shape",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "name": "QualityAssessmentCore missing event",
+      "stage": "shape",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "QualityAssessmentCore extra field",
+      "stage": "shape",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "QualityAssessmentCore local meaning",
+      "stage": "semantics",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "name": "QualityAssessmentCore cross branch",
+      "stage": "semantics",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "RepairRecordCore nominal",
+      "stage": "shape",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "name": "RepairRecordCore missing event",
+      "stage": "shape",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "RepairRecordCore extra field",
+      "stage": "shape",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "RepairRecordCore local meaning",
+      "stage": "semantics",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "name": "RepairRecordCore cross branch",
+      "stage": "semantics",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "VehicleStateCore nominal",
+      "stage": "shape",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "name": "VehicleStateCore missing event",
+      "stage": "shape",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "VehicleStateCore extra field",
+      "stage": "shape",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "VehicleStateCore local meaning",
+      "stage": "semantics",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "name": "VehicleStateCore cross branch",
+      "stage": "semantics",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "OccupancyCore nominal",
+      "stage": "shape",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "name": "OccupancyCore missing event",
+      "stage": "shape",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "OccupancyCore extra field",
+      "stage": "shape",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "OccupancyCore local meaning",
+      "stage": "semantics",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "name": "OccupancyCore cross branch",
+      "stage": "semantics",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "TripProgressCore nominal",
+      "stage": "shape",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "name": "TripProgressCore missing event",
+      "stage": "shape",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "TripProgressCore extra field",
+      "stage": "shape",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "TripProgressCore local meaning",
+      "stage": "semantics",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "name": "TripProgressCore cross branch",
+      "stage": "semantics",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "ServiceRunCore nominal",
+      "stage": "shape",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "name": "ServiceRunCore missing event",
+      "stage": "shape",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "ServiceRunCore extra field",
+      "stage": "shape",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "ServiceRunCore local meaning",
+      "stage": "semantics",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "name": "ServiceRunCore cross branch",
+      "stage": "semantics",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "EnergyTransferCore nominal",
+      "stage": "shape",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "name": "EnergyTransferCore missing event",
+      "stage": "shape",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "EnergyTransferCore extra field",
+      "stage": "shape",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "EnergyTransferCore local meaning",
+      "stage": "semantics",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "name": "EnergyTransferCore cross branch",
+      "stage": "semantics",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "MobilityCompatibilityCore nominal",
+      "stage": "shape",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "name": "MobilityCompatibilityCore missing event",
+      "stage": "shape",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "MobilityCompatibilityCore extra field",
+      "stage": "shape",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "MobilityCompatibilityCore local meaning",
+      "stage": "semantics",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "name": "MobilityCompatibilityCore cross branch",
+      "stage": "semantics",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "TransportDeliveryCore nominal",
+      "stage": "shape",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "name": "TransportDeliveryCore missing event",
+      "stage": "shape",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "TransportDeliveryCore extra field",
+      "stage": "shape",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "TransportDeliveryCore local meaning",
+      "stage": "semantics",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "name": "TransportDeliveryCore cross branch",
+      "stage": "semantics",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "ProductDesignVersionCore negative licence",
+      "stage": "semantics",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "MaterialRequirementCore negative quantity",
+      "stage": "semantics",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "CompatibilityAssessmentCore negative interface",
+      "stage": "semantics",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "CompatibilityAssessmentCore negative permission",
+      "stage": "semantics",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "WorkProgressCore negative remaining_qty",
+      "stage": "semantics",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "WorkProgressCore negative state",
+      "stage": "semantics",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "ProductBirthCore negative quantity",
+      "stage": "semantics",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "QualityAssessmentCore negative evidence",
+      "stage": "semantics",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "RepairRecordCore negative installed",
+      "stage": "semantics",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "VehicleStateCore negative odometer_m",
+      "stage": "semantics",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "OccupancyCore negative allocation",
+      "stage": "semantics",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "OccupancyCore negative alight_event",
+      "stage": "semantics",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "TripProgressCore negative arrived",
+      "stage": "semantics",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "TripProgressCore negative arrived",
+      "stage": "semantics",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "ServiceRunCore negative state",
+      "stage": "semantics",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "ServiceRunCore negative actual_arrival",
+      "stage": "semantics",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "EnergyTransferCore negative actual_delivery",
+      "stage": "semantics",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "EnergyTransferCore negative receipt",
+      "stage": "semantics",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "MobilityCompatibilityCore negative interface",
+      "stage": "semantics",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "MobilityCompatibilityCore negative result",
+      "stage": "semantics",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "TransportDeliveryCore negative receipt",
+      "stage": "semantics",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "ProductDesignVersionCore alternate status",
+      "stage": "semantics",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "name": "CompatibilityAssessmentCore alternate dimensions",
+      "stage": "semantics",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "name": "WorkProgressCore alternate state",
+      "stage": "semantics",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "name": "RepairRecordCore alternate state",
+      "stage": "semantics",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "name": "OccupancyCore alternate state",
+      "stage": "semantics",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "name": "TripProgressCore alternate state",
+      "stage": "semantics",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "name": "EnergyTransferCore alternate state",
+      "stage": "semantics",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "name": "TransportDeliveryCore alternate state",
+      "stage": "semantics",
+      "expected": true,
+      "actual": true,
+      "match": true
+    }
+  ]
+}

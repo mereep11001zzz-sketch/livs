@@ -1,0 +1,2410 @@
+{
+  "base": "ee9915224f9f28dfdd195f54ce4dc89c84675bfe",
+  "provenance": {
+    "w130-assets/reference-examples.csv": {
+      "commit": "ee9915224f9f28dfdd195f54ce4dc89c84675bfe",
+      "path": "docs/design/world-production-inputs-r01/w130-assets/reference-examples.csv",
+      "git_blob": "208b2cdf5ee257249aeaf62330f03019d7b4e83f",
+      "sha256": "d892499898c67fe93e8f794edd3644e98d54f9a275295e4db93583db4136a225"
+    },
+    "w130-assets/production-inputs.csv": {
+      "commit": "ee9915224f9f28dfdd195f54ce4dc89c84675bfe",
+      "path": "docs/design/world-production-inputs-r01/w130-assets/production-inputs.csv",
+      "git_blob": "761a5fcc040e945b68553ef9022b0294149f40eb",
+      "sha256": "4dbc7cad2e70e58dc95bc0fbef84127c3fcf633a865552fc7d69106fead3419d"
+    },
+    "w130-human/scene-catalog.csv": {
+      "commit": "ee9915224f9f28dfdd195f54ce4dc89c84675bfe",
+      "path": "docs/design/world-production-inputs-r01/w130-human/scene-catalog.csv",
+      "git_blob": "8022a6bb22bda5a60538ebb2624a6698c77c5de1",
+      "sha256": "6ee8b71ae40de2a8df8c87d6219624d98ad91627f74a79aad7cca7aa74a5223a"
+    },
+    "w130-root/district-fixture.json": {
+      "commit": "ee9915224f9f28dfdd195f54ce4dc89c84675bfe",
+      "path": "docs/design/world-production-inputs-r01/w130-root/district-fixture.json",
+      "git_blob": "dfd13e4d585b90a8583f897aba9b7426722dfbca",
+      "sha256": "e7233ae8f7081109ee2fc5217d8834fc42a7d280de68256b5522c9652acba79e"
+    },
+    "w130-assets/brand-ledger-224.csv": {
+      "commit": "ee9915224f9f28dfdd195f54ce4dc89c84675bfe",
+      "path": "docs/design/world-production-inputs-r01/w130-assets/brand-ledger-224.csv",
+      "git_blob": "5ad9b3fe13287f84c96112b41d0f493ece9f31a1",
+      "sha256": "d5f573d0ba500f401d00b46e44f1fa0d377d6a7c0a41336059d544788e88f879"
+    }
+  },
+  "materials": {
+    "wood": {
+      "label": "木質板候補",
+      "density_kg_m3": 650,
+      "friction_dry": 0.45,
+      "friction_wet": 0.26,
+      "finish": "matte sealed",
+      "status": "design_nominal"
+    },
+    "steel": {
+      "label": "鋼材候補",
+      "density_kg_m3": 7850,
+      "friction_dry": 0.35,
+      "friction_wet": 0.2,
+      "finish": "powder coat",
+      "status": "design_nominal"
+    },
+    "polymer": {
+      "label": "樹脂候補",
+      "density_kg_m3": 950,
+      "friction_dry": 0.35,
+      "friction_wet": 0.22,
+      "finish": "matte",
+      "status": "design_nominal"
+    },
+    "foam": {
+      "label": "クッション候補",
+      "density_kg_m3": 38,
+      "friction_dry": 0.55,
+      "friction_wet": 0.3,
+      "finish": "fabric cover",
+      "status": "design_nominal"
+    },
+    "glass": {
+      "label": "透明板候補",
+      "density_kg_m3": 2500,
+      "friction_dry": 0.3,
+      "friction_wet": 0.15,
+      "finish": "transparent",
+      "status": "design_nominal"
+    },
+    "rubber": {
+      "label": "足裏ゴム候補",
+      "density_kg_m3": 1100,
+      "friction_dry": 0.7,
+      "friction_wet": 0.45,
+      "finish": "matte",
+      "status": "design_nominal"
+    },
+    "concrete": {
+      "label": "舗装・基礎候補",
+      "density_kg_m3": 2200,
+      "friction_dry": 0.65,
+      "friction_wet": 0.4,
+      "finish": "rough",
+      "status": "design_nominal"
+    }
+  },
+  "fixtures": [
+    {
+      "id": "FX01",
+      "label": "室内開き戸",
+      "places": [
+        "D-HOME",
+        "D-STORE",
+        "D-WORK",
+        "D-SCHOOL",
+        "D-CLINIC",
+        "D-SERVICE",
+        "D-SPORT"
+      ],
+      "parts": [
+        {
+          "id": "frame-left",
+          "origin": [
+            0,
+            0,
+            0
+          ],
+          "size": [
+            0.05,
+            0.15,
+            2.1
+          ],
+          "material": "wood",
+          "support": "ground",
+          "joint": "fixed",
+          "shape": "box",
+          "nominal_mass_kg": 10.2375
+        },
+        {
+          "id": "frame-right",
+          "origin": [
+            1.05,
+            0,
+            0
+          ],
+          "size": [
+            0.05,
+            0.15,
+            2.1
+          ],
+          "material": "wood",
+          "support": "ground",
+          "joint": "fixed",
+          "shape": "box",
+          "nominal_mass_kg": 10.2375
+        },
+        {
+          "id": "header",
+          "origin": [
+            0.05,
+            0,
+            2.05
+          ],
+          "size": [
+            1,
+            0.15,
+            0.05
+          ],
+          "material": "wood",
+          "support": "frame-left",
+          "joint": "screwed",
+          "shape": "box",
+          "supports": [
+            "frame-left",
+            "frame-right"
+          ],
+          "connection_axis": "face",
+          "nominal_mass_kg": 4.875
+        },
+        {
+          "id": "leaf",
+          "origin": [
+            0.05,
+            0.055,
+            0
+          ],
+          "size": [
+            0.95,
+            0.04,
+            2.02
+          ],
+          "material": "wood",
+          "support": "frame-left",
+          "joint": "hinge",
+          "shape": "box",
+          "connection_axis": "face",
+          "nominal_mass_kg": 49.894
+        }
+      ],
+      "dimensions_m": [
+        1.1,
+        0.15,
+        2.1
+      ],
+      "interaction": "開閉・施錠・通過",
+      "front_clearance_m": 1.2,
+      "capacity": {
+        "persons_through": 1,
+        "clear_width_m": 0.9,
+        "clear_height_m": 2.05
+      },
+      "reference_ids": [],
+      "status": "design_fixture_not_production",
+      "swing_radius_m": 0.95,
+      "hinge_xy": [
+        0.05,
+        0.075
+      ],
+      "rotation_deg": [
+        0,
+        90
+      ],
+      "state_fields": [
+        "open_deg",
+        "locked",
+        "owner_id",
+        "condition"
+      ],
+      "policy": "権限別; door lock, hinge sweep & body envelope separate",
+      "nominal_mass_kg": 75.244,
+      "references": [],
+      "local_frame": "x right/east, y depth/north, z up; m. At yaw=0 district EX01 (X,Y,Z) = (local x,local z,local y) + instance base (X,Y,Z); dimensions width,depth,height map to EX01 (width,height,depth). Yaw about vertical by district adapter; no global positions assigned.",
+      "front_access": "front is local negative y; clearance in front of envelope is candidate, not code certification",
+      "runtime_status": "UNTESTED"
+    },
+    {
+      "id": "FX02",
+      "label": "椅子",
+      "places": [
+        "D-HOME",
+        "D-STORE",
+        "D-WORK",
+        "D-SCHOOL",
+        "D-CLINIC",
+        "D-SERVICE",
+        "D-SPORT"
+      ],
+      "parts": [
+        {
+          "id": "leg0",
+          "origin": [
+            0,
+            0,
+            0
+          ],
+          "size": [
+            0.05,
+            0.05,
+            0.41000000000000003
+          ],
+          "material": "wood",
+          "support": "ground",
+          "joint": "fixed",
+          "shape": "box",
+          "nominal_mass_kg": 0.6663
+        },
+        {
+          "id": "leg1",
+          "origin": [
+            0.47000000000000003,
+            0,
+            0
+          ],
+          "size": [
+            0.05,
+            0.05,
+            0.41000000000000003
+          ],
+          "material": "wood",
+          "support": "ground",
+          "joint": "fixed",
+          "shape": "box",
+          "nominal_mass_kg": 0.6663
+        },
+        {
+          "id": "leg2",
+          "origin": [
+            0,
+            0.45,
+            0
+          ],
+          "size": [
+            0.05,
+            0.05,
+            0.41000000000000003
+          ],
+          "material": "wood",
+          "support": "ground",
+          "joint": "fixed",
+          "shape": "box",
+          "nominal_mass_kg": 0.6663
+        },
+        {
+          "id": "leg3",
+          "origin": [
+            0.47000000000000003,
+            0.45,
+            0
+          ],
+          "size": [
+            0.05,
+            0.05,
+            0.41000000000000003
+          ],
+          "material": "wood",
+          "support": "ground",
+          "joint": "fixed",
+          "shape": "box",
+          "nominal_mass_kg": 0.6663
+        },
+        {
+          "id": "top",
+          "origin": [
+            0,
+            0,
+            0.41000000000000003
+          ],
+          "size": [
+            0.52,
+            0.5,
+            0.04
+          ],
+          "material": "wood",
+          "support": "leg0",
+          "joint": "bolted",
+          "shape": "box",
+          "supports": [
+            "leg0",
+            "leg1",
+            "leg2",
+            "leg3"
+          ],
+          "nominal_mass_kg": 6.76
+        },
+        {
+          "id": "back-post-left",
+          "origin": [
+            0,
+            0.45,
+            0.45
+          ],
+          "size": [
+            0.05,
+            0.05,
+            0.45
+          ],
+          "material": "wood",
+          "support": "top",
+          "joint": "bolted",
+          "shape": "box",
+          "nominal_mass_kg": 0.7313
+        },
+        {
+          "id": "back-post-right",
+          "origin": [
+            0.47,
+            0.45,
+            0.45
+          ],
+          "size": [
+            0.05,
+            0.05,
+            0.45
+          ],
+          "material": "wood",
+          "support": "top",
+          "joint": "bolted",
+          "shape": "box",
+          "nominal_mass_kg": 0.7313
+        },
+        {
+          "id": "back",
+          "origin": [
+            0,
+            0.5,
+            0.65
+          ],
+          "size": [
+            0.52,
+            0.05,
+            0.25
+          ],
+          "material": "wood",
+          "support": "back-post-left",
+          "joint": "bolted",
+          "shape": "box",
+          "supports": [
+            "back-post-left",
+            "back-post-right"
+          ],
+          "connection_axis": "face",
+          "nominal_mass_kg": 4.225
+        }
+      ],
+      "dimensions_m": [
+        0.52,
+        0.55,
+        0.9
+      ],
+      "interaction": "座る/立つ/運ぶ",
+      "front_clearance_m": 1.2,
+      "capacity": {
+        "seat_count": 1,
+        "mass_limit_kg": 120,
+        "seat_height_m": 0.45
+      },
+      "reference_ids": [
+        "D-N18"
+      ],
+      "status": "design_fixture_not_production",
+      "state_fields": [
+        "occupant_id",
+        "wear",
+        "wetness"
+      ],
+      "nominal_mass_kg": 15.1128,
+      "references": [
+        {
+          "id": "D-N18",
+          "model": "IKEA IVAR shelf unit, pine",
+          "url": "https://www.ikea.com/us/en/p/ivar-shelf-unit-pine-00522330/",
+          "role": "functional comparison only; W130 source provenance, not measured dimensions"
+        }
+      ],
+      "local_frame": "x right/east, y depth/north, z up; m. At yaw=0 district EX01 (X,Y,Z) = (local x,local z,local y) + instance base (X,Y,Z); dimensions width,depth,height map to EX01 (width,height,depth). Yaw about vertical by district adapter; no global positions assigned.",
+      "front_access": "front is local negative y; clearance in front of envelope is candidate, not code certification",
+      "runtime_status": "UNTESTED"
+    },
+    {
+      "id": "FX03",
+      "label": "机",
+      "places": [
+        "D-HOME",
+        "D-STORE",
+        "D-WORK",
+        "D-SCHOOL",
+        "D-CLINIC",
+        "D-SERVICE"
+      ],
+      "parts": [
+        {
+          "id": "leg0",
+          "origin": [
+            0,
+            0,
+            0
+          ],
+          "size": [
+            0.06,
+            0.06,
+            0.7
+          ],
+          "material": "wood",
+          "support": "ground",
+          "joint": "fixed",
+          "shape": "box",
+          "nominal_mass_kg": 1.638
+        },
+        {
+          "id": "leg1",
+          "origin": [
+            1.14,
+            0,
+            0
+          ],
+          "size": [
+            0.06,
+            0.06,
+            0.7
+          ],
+          "material": "wood",
+          "support": "ground",
+          "joint": "fixed",
+          "shape": "box",
+          "nominal_mass_kg": 1.638
+        },
+        {
+          "id": "leg2",
+          "origin": [
+            0,
+            0.54,
+            0
+          ],
+          "size": [
+            0.06,
+            0.06,
+            0.7
+          ],
+          "material": "wood",
+          "support": "ground",
+          "joint": "fixed",
+          "shape": "box",
+          "nominal_mass_kg": 1.638
+        },
+        {
+          "id": "leg3",
+          "origin": [
+            1.14,
+            0.54,
+            0
+          ],
+          "size": [
+            0.06,
+            0.06,
+            0.7
+          ],
+          "material": "wood",
+          "support": "ground",
+          "joint": "fixed",
+          "shape": "box",
+          "nominal_mass_kg": 1.638
+        },
+        {
+          "id": "top",
+          "origin": [
+            0,
+            0,
+            0.7
+          ],
+          "size": [
+            1.2,
+            0.6,
+            0.04
+          ],
+          "material": "wood",
+          "support": "leg0",
+          "joint": "bolted",
+          "shape": "box",
+          "supports": [
+            "leg0",
+            "leg1",
+            "leg2",
+            "leg3"
+          ],
+          "nominal_mass_kg": 18.72
+        }
+      ],
+      "dimensions_m": [
+        1.2,
+        0.6,
+        0.74
+      ],
+      "interaction": "書く・道具を置く",
+      "front_clearance_m": 1.2,
+      "capacity": {
+        "top_load_kg": 40
+      },
+      "reference_ids": [
+        "D-N18"
+      ],
+      "status": "design_fixture_not_production",
+      "clear_knee_m": [
+        1.08,
+        0.48,
+        0.7
+      ],
+      "state_fields": [
+        "top_items",
+        "wear",
+        "cleanliness"
+      ],
+      "nominal_mass_kg": 25.272,
+      "references": [
+        {
+          "id": "D-N18",
+          "model": "IKEA IVAR shelf unit, pine",
+          "url": "https://www.ikea.com/us/en/p/ivar-shelf-unit-pine-00522330/",
+          "role": "functional comparison only; W130 source provenance, not measured dimensions"
+        }
+      ],
+      "local_frame": "x right/east, y depth/north, z up; m. At yaw=0 district EX01 (X,Y,Z) = (local x,local z,local y) + instance base (X,Y,Z); dimensions width,depth,height map to EX01 (width,height,depth). Yaw about vertical by district adapter; no global positions assigned.",
+      "front_access": "front is local negative y; clearance in front of envelope is candidate, not code certification",
+      "runtime_status": "UNTESTED",
+      "brand_reference": {
+        "model": "IKEA MICKE",
+        "url": "https://www.ikea.com/jp/en/p/micke-desk-white-40354278/",
+        "role": "W130 G13 candidate function only; not shape or exact dimensions"
+      }
+    },
+    {
+      "id": "FX04",
+      "label": "収納棚",
+      "places": [
+        "D-HOME",
+        "D-STORE",
+        "D-WORK",
+        "D-SCHOOL"
+      ],
+      "parts": [
+        {
+          "id": "left",
+          "origin": [
+            0,
+            0,
+            0
+          ],
+          "size": [
+            0.035,
+            0.45,
+            1.8
+          ],
+          "material": "wood",
+          "support": "ground",
+          "joint": "fixed",
+          "shape": "box",
+          "nominal_mass_kg": 18.4275
+        },
+        {
+          "id": "right",
+          "origin": [
+            0.965,
+            0,
+            0
+          ],
+          "size": [
+            0.035,
+            0.45,
+            1.8
+          ],
+          "material": "wood",
+          "support": "ground",
+          "joint": "fixed",
+          "shape": "box",
+          "nominal_mass_kg": 18.4275
+        },
+        {
+          "id": "back",
+          "origin": [
+            0.035,
+            0.425,
+            0
+          ],
+          "size": [
+            0.93,
+            0.025,
+            1.8
+          ],
+          "material": "wood",
+          "support": "ground",
+          "joint": "fixed",
+          "shape": "box",
+          "nominal_mass_kg": 27.2025
+        },
+        {
+          "id": "tray0",
+          "origin": [
+            0.035,
+            0,
+            0.1
+          ],
+          "size": [
+            0.93,
+            0.425,
+            0.035
+          ],
+          "material": "wood",
+          "support": "left",
+          "joint": "dowelled",
+          "shape": "box",
+          "supports": [
+            "left",
+            "right"
+          ],
+          "connection_axis": "face",
+          "nominal_mass_kg": 8.9919
+        },
+        {
+          "id": "tray1",
+          "origin": [
+            0.035,
+            0,
+            0.53
+          ],
+          "size": [
+            0.93,
+            0.425,
+            0.035
+          ],
+          "material": "wood",
+          "support": "left",
+          "joint": "dowelled",
+          "shape": "box",
+          "supports": [
+            "left",
+            "right"
+          ],
+          "connection_axis": "face",
+          "nominal_mass_kg": 8.9919
+        },
+        {
+          "id": "tray2",
+          "origin": [
+            0.035,
+            0,
+            0.96
+          ],
+          "size": [
+            0.93,
+            0.425,
+            0.035
+          ],
+          "material": "wood",
+          "support": "left",
+          "joint": "dowelled",
+          "shape": "box",
+          "supports": [
+            "left",
+            "right"
+          ],
+          "connection_axis": "face",
+          "nominal_mass_kg": 8.9919
+        },
+        {
+          "id": "tray3",
+          "origin": [
+            0.035,
+            0,
+            1.39
+          ],
+          "size": [
+            0.93,
+            0.425,
+            0.035
+          ],
+          "material": "wood",
+          "support": "left",
+          "joint": "dowelled",
+          "shape": "box",
+          "supports": [
+            "left",
+            "right"
+          ],
+          "connection_axis": "face",
+          "nominal_mass_kg": 8.9919
+        }
+      ],
+      "dimensions_m": [
+        1.0,
+        0.45,
+        1.8
+      ],
+      "interaction": "格納/取り出し",
+      "front_clearance_m": 1.2,
+      "capacity": {
+        "slot_count": 4,
+        "slot_inner_m": [
+          0.93,
+          0.425,
+          0.395
+        ],
+        "slot_load_kg": 15
+      },
+      "reference_ids": [
+        "D-N18"
+      ],
+      "status": "design_fixture_not_production",
+      "state_fields": [
+        "slots",
+        "anchor_condition",
+        "owner_id"
+      ],
+      "required_anchor": "wall",
+      "nominal_mass_kg": 100.0251,
+      "references": [
+        {
+          "id": "D-N18",
+          "model": "IKEA IVAR shelf unit, pine",
+          "url": "https://www.ikea.com/us/en/p/ivar-shelf-unit-pine-00522330/",
+          "role": "functional comparison only; W130 source provenance, not measured dimensions"
+        }
+      ],
+      "local_frame": "x right/east, y depth/north, z up; m. At yaw=0 district EX01 (X,Y,Z) = (local x,local z,local y) + instance base (X,Y,Z); dimensions width,depth,height map to EX01 (width,height,depth). Yaw about vertical by district adapter; no global positions assigned.",
+      "front_access": "front is local negative y; clearance in front of envelope is candidate, not code certification",
+      "runtime_status": "UNTESTED"
+    },
+    {
+      "id": "FX05",
+      "label": "寝台",
+      "places": [
+        "D-HOME"
+      ],
+      "parts": [
+        {
+          "id": "leg0",
+          "origin": [
+            0,
+            0,
+            0
+          ],
+          "size": [
+            0.08,
+            0.08,
+            0.36000000000000004
+          ],
+          "material": "wood",
+          "support": "ground",
+          "joint": "fixed",
+          "shape": "box",
+          "nominal_mass_kg": 1.4976
+        },
+        {
+          "id": "leg1",
+          "origin": [
+            0.87,
+            0,
+            0
+          ],
+          "size": [
+            0.08,
+            0.08,
+            0.36000000000000004
+          ],
+          "material": "wood",
+          "support": "ground",
+          "joint": "fixed",
+          "shape": "box",
+          "nominal_mass_kg": 1.4976
+        },
+        {
+          "id": "leg2",
+          "origin": [
+            0,
+            1.92,
+            0
+          ],
+          "size": [
+            0.08,
+            0.08,
+            0.36000000000000004
+          ],
+          "material": "wood",
+          "support": "ground",
+          "joint": "fixed",
+          "shape": "box",
+          "nominal_mass_kg": 1.4976
+        },
+        {
+          "id": "leg3",
+          "origin": [
+            0.87,
+            1.92,
+            0
+          ],
+          "size": [
+            0.08,
+            0.08,
+            0.36000000000000004
+          ],
+          "material": "wood",
+          "support": "ground",
+          "joint": "fixed",
+          "shape": "box",
+          "nominal_mass_kg": 1.4976
+        },
+        {
+          "id": "top",
+          "origin": [
+            0,
+            0,
+            0.36000000000000004
+          ],
+          "size": [
+            0.95,
+            2.0,
+            0.04
+          ],
+          "material": "wood",
+          "support": "leg0",
+          "joint": "bolted",
+          "shape": "box",
+          "supports": [
+            "leg0",
+            "leg1",
+            "leg2",
+            "leg3"
+          ],
+          "nominal_mass_kg": 49.4
+        },
+        {
+          "id": "pad",
+          "origin": [
+            0,
+            0,
+            0.4
+          ],
+          "size": [
+            0.95,
+            2.0,
+            0.12
+          ],
+          "material": "foam",
+          "support": "top",
+          "joint": "retained",
+          "shape": "box",
+          "nominal_mass_kg": 8.664
+        }
+      ],
+      "dimensions_m": [
+        0.95,
+        2.0,
+        0.52
+      ],
+      "interaction": "横になる/休む",
+      "front_clearance_m": 1.2,
+      "capacity": {
+        "seat_count": 1,
+        "mass_limit_kg": 120
+      },
+      "reference_ids": [],
+      "status": "design_fixture_not_production",
+      "state_fields": [
+        "occupant_id",
+        "linen_cleanliness",
+        "rest_state"
+      ],
+      "nominal_mass_kg": 64.0544,
+      "references": [],
+      "local_frame": "x right/east, y depth/north, z up; m. At yaw=0 district EX01 (X,Y,Z) = (local x,local z,local y) + instance base (X,Y,Z); dimensions width,depth,height map to EX01 (width,height,depth). Yaw about vertical by district adapter; no global positions assigned.",
+      "front_access": "front is local negative y; clearance in front of envelope is candidate, not code certification",
+      "runtime_status": "UNTESTED"
+    },
+    {
+      "id": "FX06",
+      "label": "調理作業台",
+      "places": [
+        "D-HOME"
+      ],
+      "parts": [
+        {
+          "id": "leg0",
+          "origin": [
+            0,
+            0,
+            0
+          ],
+          "size": [
+            0.07,
+            0.07,
+            0.8099999999999999
+          ],
+          "material": "wood",
+          "support": "ground",
+          "joint": "fixed",
+          "shape": "box",
+          "nominal_mass_kg": 2.5799
+        },
+        {
+          "id": "leg1",
+          "origin": [
+            1.53,
+            0,
+            0
+          ],
+          "size": [
+            0.07,
+            0.07,
+            0.8099999999999999
+          ],
+          "material": "wood",
+          "support": "ground",
+          "joint": "fixed",
+          "shape": "box",
+          "nominal_mass_kg": 2.5799
+        },
+        {
+          "id": "leg2",
+          "origin": [
+            0,
+            0.6299999999999999,
+            0
+          ],
+          "size": [
+            0.07,
+            0.07,
+            0.8099999999999999
+          ],
+          "material": "wood",
+          "support": "ground",
+          "joint": "fixed",
+          "shape": "box",
+          "nominal_mass_kg": 2.5799
+        },
+        {
+          "id": "leg3",
+          "origin": [
+            1.53,
+            0.6299999999999999,
+            0
+          ],
+          "size": [
+            0.07,
+            0.07,
+            0.8099999999999999
+          ],
+          "material": "wood",
+          "support": "ground",
+          "joint": "fixed",
+          "shape": "box",
+          "nominal_mass_kg": 2.5799
+        },
+        {
+          "id": "top",
+          "origin": [
+            0,
+            0,
+            0.8099999999999999
+          ],
+          "size": [
+            1.6,
+            0.7,
+            0.04
+          ],
+          "material": "polymer",
+          "support": "leg0",
+          "joint": "bolted",
+          "shape": "box",
+          "supports": [
+            "leg0",
+            "leg1",
+            "leg2",
+            "leg3"
+          ],
+          "nominal_mass_kg": 42.56
+        }
+      ],
+      "dimensions_m": [
+        1.6,
+        0.7,
+        0.85
+      ],
+      "interaction": "食材加工/片付け",
+      "front_clearance_m": 1.2,
+      "capacity": {
+        "top_load_kg": 40
+      },
+      "reference_ids": [],
+      "status": "design_fixture_not_production",
+      "state_fields": [
+        "top_items",
+        "cleanliness",
+        "food_contact_state"
+      ],
+      "nominal_mass_kg": 52.8796,
+      "references": [],
+      "local_frame": "x right/east, y depth/north, z up; m. At yaw=0 district EX01 (X,Y,Z) = (local x,local z,local y) + instance base (X,Y,Z); dimensions width,depth,height map to EX01 (width,height,depth). Yaw about vertical by district adapter; no global positions assigned.",
+      "front_access": "front is local negative y; clearance in front of envelope is candidate, not code certification",
+      "runtime_status": "UNTESTED"
+    },
+    {
+      "id": "FX07",
+      "label": "レジ台",
+      "places": [
+        "D-STORE"
+      ],
+      "parts": [
+        {
+          "id": "leg0",
+          "origin": [
+            0,
+            0,
+            0
+          ],
+          "size": [
+            0.07,
+            0.07,
+            0.85
+          ],
+          "material": "wood",
+          "support": "ground",
+          "joint": "fixed",
+          "shape": "box",
+          "nominal_mass_kg": 2.7073
+        },
+        {
+          "id": "leg1",
+          "origin": [
+            1.53,
+            0,
+            0
+          ],
+          "size": [
+            0.07,
+            0.07,
+            0.85
+          ],
+          "material": "wood",
+          "support": "ground",
+          "joint": "fixed",
+          "shape": "box",
+          "nominal_mass_kg": 2.7073
+        },
+        {
+          "id": "leg2",
+          "origin": [
+            0,
+            0.6299999999999999,
+            0
+          ],
+          "size": [
+            0.07,
+            0.07,
+            0.85
+          ],
+          "material": "wood",
+          "support": "ground",
+          "joint": "fixed",
+          "shape": "box",
+          "nominal_mass_kg": 2.7073
+        },
+        {
+          "id": "leg3",
+          "origin": [
+            1.53,
+            0.6299999999999999,
+            0
+          ],
+          "size": [
+            0.07,
+            0.07,
+            0.85
+          ],
+          "material": "wood",
+          "support": "ground",
+          "joint": "fixed",
+          "shape": "box",
+          "nominal_mass_kg": 2.7073
+        },
+        {
+          "id": "top",
+          "origin": [
+            0,
+            0,
+            0.85
+          ],
+          "size": [
+            1.6,
+            0.7,
+            0.05
+          ],
+          "material": "wood",
+          "support": "leg0",
+          "joint": "bolted",
+          "shape": "box",
+          "supports": [
+            "leg0",
+            "leg1",
+            "leg2",
+            "leg3"
+          ],
+          "nominal_mass_kg": 36.4
+        },
+        {
+          "id": "terminal",
+          "origin": [
+            0.1,
+            0.38,
+            0.9
+          ],
+          "size": [
+            0.35,
+            0.25,
+            0.1
+          ],
+          "material": "polymer",
+          "support": "top",
+          "joint": "removable",
+          "shape": "box",
+          "nominal_mass_kg": 8.3125
+        }
+      ],
+      "dimensions_m": [
+        1.6,
+        0.7,
+        1.0
+      ],
+      "interaction": "精算/引渡し",
+      "front_clearance_m": 1.2,
+      "capacity": {
+        "simultaneous_transactions": 1,
+        "top_load_kg": 35
+      },
+      "reference_ids": [
+        "G26"
+      ],
+      "status": "design_fixture_not_production",
+      "state_fields": [
+        "queue",
+        "transaction_id",
+        "power",
+        "stock_version"
+      ],
+      "nominal_mass_kg": 55.5417,
+      "references": [
+        {
+          "id": "G26",
+          "model": "Walmart Pickup and Delivery",
+          "url": "https://www.walmart.com/help/article/pickup-and-delivery/d0d02a5f54e54592930f110aaf6a2f50",
+          "role": "functional comparison only; W130 source provenance, not measured dimensions"
+        }
+      ],
+      "local_frame": "x right/east, y depth/north, z up; m. At yaw=0 district EX01 (X,Y,Z) = (local x,local z,local y) + instance base (X,Y,Z); dimensions width,depth,height map to EX01 (width,height,depth). Yaw about vertical by district adapter; no global positions assigned.",
+      "front_access": "front is local negative y; clearance in front of envelope is candidate, not code certification",
+      "runtime_status": "UNTESTED"
+    },
+    {
+      "id": "FX08",
+      "label": "作業ベンチ",
+      "places": [
+        "D-WORK"
+      ],
+      "parts": [
+        {
+          "id": "leg0",
+          "origin": [
+            0,
+            0,
+            0
+          ],
+          "size": [
+            0.09,
+            0.09,
+            0.8400000000000001
+          ],
+          "material": "wood",
+          "support": "ground",
+          "joint": "fixed",
+          "shape": "box",
+          "nominal_mass_kg": 4.4226
+        },
+        {
+          "id": "leg1",
+          "origin": [
+            1.51,
+            0,
+            0
+          ],
+          "size": [
+            0.09,
+            0.09,
+            0.8400000000000001
+          ],
+          "material": "wood",
+          "support": "ground",
+          "joint": "fixed",
+          "shape": "box",
+          "nominal_mass_kg": 4.4226
+        },
+        {
+          "id": "leg2",
+          "origin": [
+            0,
+            0.61,
+            0
+          ],
+          "size": [
+            0.09,
+            0.09,
+            0.8400000000000001
+          ],
+          "material": "wood",
+          "support": "ground",
+          "joint": "fixed",
+          "shape": "box",
+          "nominal_mass_kg": 4.4226
+        },
+        {
+          "id": "leg3",
+          "origin": [
+            1.51,
+            0.61,
+            0
+          ],
+          "size": [
+            0.09,
+            0.09,
+            0.8400000000000001
+          ],
+          "material": "wood",
+          "support": "ground",
+          "joint": "fixed",
+          "shape": "box",
+          "nominal_mass_kg": 4.4226
+        },
+        {
+          "id": "top",
+          "origin": [
+            0,
+            0,
+            0.8400000000000001
+          ],
+          "size": [
+            1.6,
+            0.7,
+            0.06
+          ],
+          "material": "wood",
+          "support": "leg0",
+          "joint": "bolted",
+          "shape": "box",
+          "supports": [
+            "leg0",
+            "leg1",
+            "leg2",
+            "leg3"
+          ],
+          "nominal_mass_kg": 43.68
+        }
+      ],
+      "dimensions_m": [
+        1.6,
+        0.7,
+        0.9
+      ],
+      "interaction": "組立/修理",
+      "front_clearance_m": 1.2,
+      "capacity": {
+        "top_load_kg": 80
+      },
+      "reference_ids": [
+        "D-N18"
+      ],
+      "status": "design_fixture_not_production",
+      "state_fields": [
+        "job_id",
+        "tool_items",
+        "condition"
+      ],
+      "nominal_mass_kg": 61.3704,
+      "references": [
+        {
+          "id": "D-N18",
+          "model": "IKEA IVAR shelf unit, pine",
+          "url": "https://www.ikea.com/us/en/p/ivar-shelf-unit-pine-00522330/",
+          "role": "functional comparison only; W130 source provenance, not measured dimensions"
+        }
+      ],
+      "local_frame": "x right/east, y depth/north, z up; m. At yaw=0 district EX01 (X,Y,Z) = (local x,local z,local y) + instance base (X,Y,Z); dimensions width,depth,height map to EX01 (width,height,depth). Yaw about vertical by district adapter; no global positions assigned.",
+      "front_access": "front is local negative y; clearance in front of envelope is candidate, not code certification",
+      "runtime_status": "UNTESTED"
+    },
+    {
+      "id": "FX09",
+      "label": "診察台",
+      "places": [
+        "D-CLINIC"
+      ],
+      "parts": [
+        {
+          "id": "leg0",
+          "origin": [
+            0,
+            0,
+            0
+          ],
+          "size": [
+            0.08,
+            0.08,
+            0.5599999999999999
+          ],
+          "material": "wood",
+          "support": "ground",
+          "joint": "fixed",
+          "shape": "box",
+          "nominal_mass_kg": 2.3296
+        },
+        {
+          "id": "leg1",
+          "origin": [
+            0.67,
+            0,
+            0
+          ],
+          "size": [
+            0.08,
+            0.08,
+            0.5599999999999999
+          ],
+          "material": "wood",
+          "support": "ground",
+          "joint": "fixed",
+          "shape": "box",
+          "nominal_mass_kg": 2.3296
+        },
+        {
+          "id": "leg2",
+          "origin": [
+            0,
+            1.92,
+            0
+          ],
+          "size": [
+            0.08,
+            0.08,
+            0.5599999999999999
+          ],
+          "material": "wood",
+          "support": "ground",
+          "joint": "fixed",
+          "shape": "box",
+          "nominal_mass_kg": 2.3296
+        },
+        {
+          "id": "leg3",
+          "origin": [
+            0.67,
+            1.92,
+            0
+          ],
+          "size": [
+            0.08,
+            0.08,
+            0.5599999999999999
+          ],
+          "material": "wood",
+          "support": "ground",
+          "joint": "fixed",
+          "shape": "box",
+          "nominal_mass_kg": 2.3296
+        },
+        {
+          "id": "top",
+          "origin": [
+            0,
+            0,
+            0.5599999999999999
+          ],
+          "size": [
+            0.75,
+            2.0,
+            0.04
+          ],
+          "material": "wood",
+          "support": "leg0",
+          "joint": "bolted",
+          "shape": "box",
+          "supports": [
+            "leg0",
+            "leg1",
+            "leg2",
+            "leg3"
+          ],
+          "nominal_mass_kg": 39.0
+        },
+        {
+          "id": "pad",
+          "origin": [
+            0,
+            0,
+            0.6
+          ],
+          "size": [
+            0.75,
+            2.0,
+            0.12
+          ],
+          "material": "foam",
+          "support": "top",
+          "joint": "retained",
+          "shape": "box",
+          "nominal_mass_kg": 6.84
+        }
+      ],
+      "dimensions_m": [
+        0.75,
+        2.0,
+        0.72
+      ],
+      "interaction": "乗降・診察枠の予約",
+      "front_clearance_m": 1.2,
+      "capacity": {
+        "seat_count": 1,
+        "mass_limit_kg": 120
+      },
+      "reference_ids": [
+        "N21-clinic",
+        "N08-CLINIC"
+      ],
+      "status": "design_fixture_not_production",
+      "state_fields": [
+        "patient_id",
+        "slot",
+        "cleanliness"
+      ],
+      "policy": "medical service capacity only, not clinical advice",
+      "nominal_mass_kg": 55.1584,
+      "references": [
+        {
+          "id": "N21-clinic",
+          "model": "Kaiser Skyline Medical Offices (Denver)",
+          "url": "https://healthy.kaiserpermanente.org/colorado/facilities/skyline-medical-offices-100514",
+          "role": "functional comparison only; W130 source provenance, not measured dimensions"
+        },
+        {
+          "id": "N08-CLINIC",
+          "model": "横浜市 急病時の相談／医療機関案内",
+          "url": "https://www.city.yokohama.lg.jp/kenko-iryo-fukushi/kenko-iryo/iryo/kyubyo/14248.html",
+          "role": "functional comparison only; W130 source provenance, not measured dimensions"
+        }
+      ],
+      "local_frame": "x right/east, y depth/north, z up; m. At yaw=0 district EX01 (X,Y,Z) = (local x,local z,local y) + instance base (X,Y,Z); dimensions width,depth,height map to EX01 (width,height,depth). Yaw about vertical by district adapter; no global positions assigned.",
+      "front_access": "front is local negative y; clearance in front of envelope is candidate, not code certification",
+      "runtime_status": "UNTESTED"
+    },
+    {
+      "id": "FX10",
+      "label": "窓口台",
+      "places": [
+        "D-SERVICE"
+      ],
+      "parts": [
+        {
+          "id": "leg0",
+          "origin": [
+            0,
+            0,
+            0
+          ],
+          "size": [
+            0.06,
+            0.06,
+            0.72
+          ],
+          "material": "wood",
+          "support": "ground",
+          "joint": "fixed",
+          "shape": "box",
+          "nominal_mass_kg": 1.6848
+        },
+        {
+          "id": "leg1",
+          "origin": [
+            1.54,
+            0,
+            0
+          ],
+          "size": [
+            0.06,
+            0.06,
+            0.72
+          ],
+          "material": "wood",
+          "support": "ground",
+          "joint": "fixed",
+          "shape": "box",
+          "nominal_mass_kg": 1.6848
+        },
+        {
+          "id": "leg2",
+          "origin": [
+            0,
+            0.6399999999999999,
+            0
+          ],
+          "size": [
+            0.06,
+            0.06,
+            0.72
+          ],
+          "material": "wood",
+          "support": "ground",
+          "joint": "fixed",
+          "shape": "box",
+          "nominal_mass_kg": 1.6848
+        },
+        {
+          "id": "leg3",
+          "origin": [
+            1.54,
+            0.6399999999999999,
+            0
+          ],
+          "size": [
+            0.06,
+            0.06,
+            0.72
+          ],
+          "material": "wood",
+          "support": "ground",
+          "joint": "fixed",
+          "shape": "box",
+          "nominal_mass_kg": 1.6848
+        },
+        {
+          "id": "top",
+          "origin": [
+            0,
+            0,
+            0.72
+          ],
+          "size": [
+            1.6,
+            0.7,
+            0.04
+          ],
+          "material": "wood",
+          "support": "leg0",
+          "joint": "bolted",
+          "shape": "box",
+          "supports": [
+            "leg0",
+            "leg1",
+            "leg2",
+            "leg3"
+          ],
+          "nominal_mass_kg": 29.12
+        }
+      ],
+      "dimensions_m": [
+        1.6,
+        0.7,
+        0.76
+      ],
+      "interaction": "相談/申請/案内",
+      "front_clearance_m": 1.2,
+      "capacity": {
+        "simultaneous_transactions": 1
+      },
+      "reference_ids": [
+        "N08-CLINIC"
+      ],
+      "status": "design_fixture_not_production",
+      "state_fields": [
+        "queue",
+        "staff_id",
+        "service_id"
+      ],
+      "nominal_mass_kg": 35.8592,
+      "references": [
+        {
+          "id": "N08-CLINIC",
+          "model": "横浜市 急病時の相談／医療機関案内",
+          "url": "https://www.city.yokohama.lg.jp/kenko-iryo-fukushi/kenko-iryo/iryo/kyubyo/14248.html",
+          "role": "functional comparison only; W130 source provenance, not measured dimensions"
+        }
+      ],
+      "local_frame": "x right/east, y depth/north, z up; m. At yaw=0 district EX01 (X,Y,Z) = (local x,local z,local y) + instance base (X,Y,Z); dimensions width,depth,height map to EX01 (width,height,depth). Yaw about vertical by district adapter; no global positions assigned.",
+      "front_access": "front is local negative y; clearance in front of envelope is candidate, not code certification",
+      "runtime_status": "UNTESTED"
+    },
+    {
+      "id": "FX11",
+      "label": "運動用ベンチ",
+      "places": [
+        "D-SPORT"
+      ],
+      "parts": [
+        {
+          "id": "leg0",
+          "origin": [
+            0,
+            0,
+            0
+          ],
+          "size": [
+            0.08,
+            0.08,
+            0.4
+          ],
+          "material": "wood",
+          "support": "ground",
+          "joint": "fixed",
+          "shape": "box",
+          "nominal_mass_kg": 1.664
+        },
+        {
+          "id": "leg1",
+          "origin": [
+            1.42,
+            0,
+            0
+          ],
+          "size": [
+            0.08,
+            0.08,
+            0.4
+          ],
+          "material": "wood",
+          "support": "ground",
+          "joint": "fixed",
+          "shape": "box",
+          "nominal_mass_kg": 1.664
+        },
+        {
+          "id": "leg2",
+          "origin": [
+            0,
+            0.47000000000000003,
+            0
+          ],
+          "size": [
+            0.08,
+            0.08,
+            0.4
+          ],
+          "material": "wood",
+          "support": "ground",
+          "joint": "fixed",
+          "shape": "box",
+          "nominal_mass_kg": 1.664
+        },
+        {
+          "id": "leg3",
+          "origin": [
+            1.42,
+            0.47000000000000003,
+            0
+          ],
+          "size": [
+            0.08,
+            0.08,
+            0.4
+          ],
+          "material": "wood",
+          "support": "ground",
+          "joint": "fixed",
+          "shape": "box",
+          "nominal_mass_kg": 1.664
+        },
+        {
+          "id": "top",
+          "origin": [
+            0,
+            0,
+            0.4
+          ],
+          "size": [
+            1.5,
+            0.55,
+            0.05
+          ],
+          "material": "wood",
+          "support": "leg0",
+          "joint": "bolted",
+          "shape": "box",
+          "supports": [
+            "leg0",
+            "leg1",
+            "leg2",
+            "leg3"
+          ],
+          "nominal_mass_kg": 26.8125
+        }
+      ],
+      "dimensions_m": [
+        1.5,
+        0.55,
+        0.45
+      ],
+      "interaction": "休息/荷物仮置き",
+      "front_clearance_m": 1.2,
+      "capacity": {
+        "seat_count": 2,
+        "mass_limit_kg": 240
+      },
+      "reference_ids": [],
+      "status": "design_fixture_not_production",
+      "state_fields": [
+        "occupants",
+        "wear",
+        "wetness"
+      ],
+      "nominal_mass_kg": 33.4685,
+      "references": [],
+      "local_frame": "x right/east, y depth/north, z up; m. At yaw=0 district EX01 (X,Y,Z) = (local x,local z,local y) + instance base (X,Y,Z); dimensions width,depth,height map to EX01 (width,height,depth). Yaw about vertical by district adapter; no global positions assigned.",
+      "front_access": "front is local negative y; clearance in front of envelope is candidate, not code certification",
+      "runtime_status": "UNTESTED"
+    },
+    {
+      "id": "FX12",
+      "label": "園路ベンチ",
+      "places": [
+        "D-NATURE"
+      ],
+      "parts": [
+        {
+          "id": "leg0",
+          "origin": [
+            0,
+            0,
+            0
+          ],
+          "size": [
+            0.09,
+            0.09,
+            0.38
+          ],
+          "material": "wood",
+          "support": "ground",
+          "joint": "fixed",
+          "shape": "box",
+          "nominal_mass_kg": 2.0007
+        },
+        {
+          "id": "leg1",
+          "origin": [
+            1.41,
+            0,
+            0
+          ],
+          "size": [
+            0.09,
+            0.09,
+            0.38
+          ],
+          "material": "wood",
+          "support": "ground",
+          "joint": "fixed",
+          "shape": "box",
+          "nominal_mass_kg": 2.0007
+        },
+        {
+          "id": "leg2",
+          "origin": [
+            0,
+            0.4600000000000001,
+            0
+          ],
+          "size": [
+            0.09,
+            0.09,
+            0.38
+          ],
+          "material": "wood",
+          "support": "ground",
+          "joint": "fixed",
+          "shape": "box",
+          "nominal_mass_kg": 2.0007
+        },
+        {
+          "id": "leg3",
+          "origin": [
+            1.41,
+            0.4600000000000001,
+            0
+          ],
+          "size": [
+            0.09,
+            0.09,
+            0.38
+          ],
+          "material": "wood",
+          "support": "ground",
+          "joint": "fixed",
+          "shape": "box",
+          "nominal_mass_kg": 2.0007
+        },
+        {
+          "id": "top",
+          "origin": [
+            0,
+            0,
+            0.38
+          ],
+          "size": [
+            1.5,
+            0.55,
+            0.07
+          ],
+          "material": "wood",
+          "support": "leg0",
+          "joint": "bolted",
+          "shape": "box",
+          "supports": [
+            "leg0",
+            "leg1",
+            "leg2",
+            "leg3"
+          ],
+          "nominal_mass_kg": 37.5375
+        }
+      ],
+      "dimensions_m": [
+        1.5,
+        0.55,
+        0.45
+      ],
+      "interaction": "座る/立つ",
+      "front_clearance_m": 1.2,
+      "capacity": {
+        "seat_count": 2,
+        "mass_limit_kg": 240
+      },
+      "reference_ids": [],
+      "status": "design_fixture_not_production",
+      "state_fields": [
+        "occupants",
+        "wear",
+        "wetness"
+      ],
+      "required_anchor": "ground_bolts",
+      "nominal_mass_kg": 45.5403,
+      "references": [],
+      "local_frame": "x right/east, y depth/north, z up; m. At yaw=0 district EX01 (X,Y,Z) = (local x,local z,local y) + instance base (X,Y,Z); dimensions width,depth,height map to EX01 (width,height,depth). Yaw about vertical by district adapter; no global positions assigned.",
+      "front_access": "front is local negative y; clearance in front of envelope is candidate, not code certification",
+      "runtime_status": "UNTESTED"
+    },
+    {
+      "id": "FX13",
+      "label": "500mL容器",
+      "places": [
+        "D-HOME",
+        "D-STORE",
+        "D-WORK",
+        "D-SCHOOL",
+        "D-SPORT",
+        "D-NATURE"
+      ],
+      "parts": [
+        {
+          "id": "body",
+          "origin": [
+            0,
+            0,
+            0
+          ],
+          "size": [
+            0.068,
+            0.068,
+            0.19
+          ],
+          "material": "polymer",
+          "support": "ground",
+          "joint": "fixed",
+          "shape": "cylinder_shell",
+          "outer_radius": 0.034,
+          "inner_radius": 0.031,
+          "inner_height": 0.17,
+          "nominal_mass_kg": 0.1679
+        },
+        {
+          "id": "cap",
+          "origin": [
+            0.019,
+            0.019,
+            0.19
+          ],
+          "size": [
+            0.03,
+            0.03,
+            0.02
+          ],
+          "material": "polymer",
+          "support": "body",
+          "joint": "thread",
+          "shape": "cylinder",
+          "outer_radius": 0.015,
+          "nominal_mass_kg": 0.0134
+        }
+      ],
+      "dimensions_m": [
+        0.068,
+        0.068,
+        0.21
+      ],
+      "interaction": "握る/開ける/注ぐ",
+      "front_clearance_m": 0.15,
+      "capacity": {
+        "nominal_liquid_ml": 500
+      },
+      "reference_ids": [
+        "L01"
+      ],
+      "status": "design_fixture_not_production",
+      "state_fields": [
+        "liquid_ml",
+        "cap_open",
+        "owner_id",
+        "temperature",
+        "cleanliness"
+      ],
+      "inner_cylinder": {
+        "diameter_m": 0.062,
+        "usable_height_m": 0.17
+      },
+      "policy": "握力・手幅・滑り・温度の物理は人体基盤で検証",
+      "nominal_mass_kg": 0.1813,
+      "references": [
+        {
+          "id": "L01",
+          "model": "伊藤園 お～いお茶 緑茶PET 600ml",
+          "url": "https://www.itoen.jp/products/45534/",
+          "role": "functional comparison only; W130 source provenance, not measured dimensions"
+        }
+      ],
+      "local_frame": "x right/east, y depth/north, z up; m. At yaw=0 district EX01 (X,Y,Z) = (local x,local z,local y) + instance base (X,Y,Z); dimensions width,depth,height map to EX01 (width,height,depth). Yaw about vertical by district adapter; no global positions assigned.",
+      "front_access": "front is local negative y; clearance in front of envelope is candidate, not code certification",
+      "runtime_status": "UNTESTED"
+    },
+    {
+      "id": "FX14",
+      "label": "手洗い台",
+      "places": [
+        "D-HOME",
+        "D-CLINIC",
+        "D-WORK",
+        "D-STORE",
+        "D-SCHOOL",
+        "D-SERVICE",
+        "D-SPORT"
+      ],
+      "parts": [
+        {
+          "id": "leg0",
+          "origin": [
+            0,
+            0,
+            0
+          ],
+          "size": [
+            0.06,
+            0.06,
+            0.76
+          ],
+          "material": "wood",
+          "support": "ground",
+          "joint": "fixed",
+          "shape": "box",
+          "nominal_mass_kg": 1.7784
+        },
+        {
+          "id": "leg1",
+          "origin": [
+            0.74,
+            0,
+            0
+          ],
+          "size": [
+            0.06,
+            0.06,
+            0.76
+          ],
+          "material": "wood",
+          "support": "ground",
+          "joint": "fixed",
+          "shape": "box",
+          "nominal_mass_kg": 1.7784
+        },
+        {
+          "id": "leg2",
+          "origin": [
+            0,
+            0.49000000000000005,
+            0
+          ],
+          "size": [
+            0.06,
+            0.06,
+            0.76
+          ],
+          "material": "wood",
+          "support": "ground",
+          "joint": "fixed",
+          "shape": "box",
+          "nominal_mass_kg": 1.7784
+        },
+        {
+          "id": "leg3",
+          "origin": [
+            0.74,
+            0.49000000000000005,
+            0
+          ],
+          "size": [
+            0.06,
+            0.06,
+            0.76
+          ],
+          "material": "wood",
+          "support": "ground",
+          "joint": "fixed",
+          "shape": "box",
+          "nominal_mass_kg": 1.7784
+        },
+        {
+          "id": "top",
+          "origin": [
+            0,
+            0,
+            0.76
+          ],
+          "size": [
+            0.8,
+            0.55,
+            0.04
+          ],
+          "material": "polymer",
+          "support": "leg0",
+          "joint": "bolted",
+          "shape": "box",
+          "supports": [
+            "leg0",
+            "leg1",
+            "leg2",
+            "leg3"
+          ],
+          "nominal_mass_kg": 16.72
+        },
+        {
+          "id": "basin-bottom",
+          "origin": [
+            0.05,
+            0.05,
+            0.8
+          ],
+          "size": [
+            0.7,
+            0.45,
+            0.02
+          ],
+          "material": "polymer",
+          "support": "top",
+          "joint": "gasket",
+          "shape": "box",
+          "nominal_mass_kg": 5.985
+        },
+        {
+          "id": "basin-left",
+          "origin": [
+            0.05,
+            0.05,
+            0.82
+          ],
+          "size": [
+            0.025,
+            0.45,
+            0.04
+          ],
+          "material": "polymer",
+          "support": "basin-bottom",
+          "joint": "formed",
+          "shape": "box",
+          "nominal_mass_kg": 0.4275
+        },
+        {
+          "id": "basin-right",
+          "origin": [
+            0.725,
+            0.05,
+            0.82
+          ],
+          "size": [
+            0.025,
+            0.45,
+            0.04
+          ],
+          "material": "polymer",
+          "support": "basin-bottom",
+          "joint": "formed",
+          "shape": "box",
+          "nominal_mass_kg": 0.4275
+        },
+        {
+          "id": "basin-front",
+          "origin": [
+            0.075,
+            0.05,
+            0.82
+          ],
+          "size": [
+            0.65,
+            0.025,
+            0.04
+          ],
+          "material": "polymer",
+          "support": "basin-bottom",
+          "joint": "formed",
+          "shape": "box",
+          "nominal_mass_kg": 0.6175
+        },
+        {
+          "id": "basin-rear",
+          "origin": [
+            0.075,
+            0.475,
+            0.82
+          ],
+          "size": [
+            0.65,
+            0.025,
+            0.04
+          ],
+          "material": "polymer",
+          "support": "basin-bottom",
+          "joint": "formed",
+          "shape": "box",
+          "nominal_mass_kg": 0.6175
+        },
+        {
+          "id": "tap",
+          "origin": [
+            0.34,
+            0.46,
+            0.86
+          ],
+          "size": [
+            0.12,
+            0.06,
+            0.16
+          ],
+          "material": "steel",
+          "support": "basin-rear",
+          "joint": "thread",
+          "shape": "box",
+          "nominal_mass_kg": 9.0432
+        }
+      ],
+      "dimensions_m": [
+        0.8,
+        0.55,
+        1.02
+      ],
+      "interaction": "手洗い/掃除",
+      "front_clearance_m": 1.2,
+      "capacity": {
+        "nominal_l_per_min": 4,
+        "basin_l": 5,
+        "basin_inner_m": [
+          0.65,
+          0.4,
+          0.04
+        ]
+      },
+      "reference_ids": [
+        "G21",
+        "N18-clinic"
+      ],
+      "status": "design_fixture_not_production",
+      "state_fields": [
+        "water_connected",
+        "drain_connected",
+        "tap_open",
+        "cleanliness"
+      ],
+      "ports": [
+        {
+          "kind": "water_in",
+          "local_m": [
+            0.4,
+            0.5,
+            0.68
+          ]
+        },
+        {
+          "kind": "drain_out",
+          "local_m": [
+            0.4,
+            0.28,
+            0.55
+          ]
+        }
+      ],
+      "nominal_mass_kg": 40.9518,
+      "references": [
+        {
+          "id": "G21",
+          "model": "Grundfos CR vertical multistage pump range",
+          "url": "https://www.grundfos.com/us/learn/ecademy/all-courses/cr-pumps-for-industry/introducing-the-cr-pump-range",
+          "role": "functional comparison only; W130 source provenance, not measured dimensions"
+        },
+        {
+          "id": "N18-clinic",
+          "model": "Health centres with water access",
+          "url": "https://www.unicef.org/drcongo/en/stories/making-water-available-healthcare-centres",
+          "role": "functional comparison only; W130 source provenance, not measured dimensions"
+        }
+      ],
+      "local_frame": "x right/east, y depth/north, z up; m. At yaw=0 district EX01 (X,Y,Z) = (local x,local z,local y) + instance base (X,Y,Z); dimensions width,depth,height map to EX01 (width,height,depth). Yaw about vertical by district adapter; no global positions assigned.",
+      "front_access": "front is local negative y; clearance in front of envelope is candidate, not code certification",
+      "runtime_status": "UNTESTED"
+    },
+    {
+      "id": "FX15",
+      "label": "持ち運び箱",
+      "places": [
+        "D-HOME",
+        "D-STORE",
+        "D-WORK"
+      ],
+      "parts": [
+        {
+          "id": "bottom",
+          "origin": [
+            0,
+            0,
+            0
+          ],
+          "size": [
+            0.4,
+            0.3,
+            0.005
+          ],
+          "material": "polymer",
+          "support": "ground",
+          "joint": "fixed",
+          "shape": "box",
+          "nominal_mass_kg": 0.57
+        },
+        {
+          "id": "wall-left",
+          "origin": [
+            0,
+            0,
+            0.005
+          ],
+          "size": [
+            0.005,
+            0.3,
+            0.245
+          ],
+          "material": "polymer",
+          "support": "bottom",
+          "joint": "moulded",
+          "shape": "box",
+          "nominal_mass_kg": 0.3491
+        },
+        {
+          "id": "wall-right",
+          "origin": [
+            0.395,
+            0,
+            0.005
+          ],
+          "size": [
+            0.005,
+            0.3,
+            0.245
+          ],
+          "material": "polymer",
+          "support": "bottom",
+          "joint": "moulded",
+          "shape": "box",
+          "nominal_mass_kg": 0.3491
+        },
+        {
+          "id": "wall-front",
+          "origin": [
+            0.005,
+            0,
+            0.005
+          ],
+          "size": [
+            0.39,
+            0.005,
+            0.245
+          ],
+          "material": "polymer",
+          "support": "bottom",
+          "joint": "moulded",
+          "shape": "box",
+          "nominal_mass_kg": 0.4539
+        },
+        {
+          "id": "wall-back",
+          "origin": [
+            0.005,
+            0.295,
+            0.005
+          ],
+          "size": [
+            0.39,
+            0.005,
+            0.245
+          ],
+          "material": "polymer",
+          "support": "bottom",
+          "joint": "moulded",
+          "shape": "box",
+          "nominal_mass_kg": 0.4539
+        }
+      ],
+      "dimensions_m": [
+        0.4,
+        0.3,
+        0.25
+      ],
+      "interaction": "格納/持上げ/運搬",
+      "front_clearance_m": 0.25,
+      "capacity": {
+        "inner_m": [
+          0.39,
+          0.29,
+          0.245
+        ],
+        "payload_kg": 12
+      },
+      "reference_ids": [
+        "G26"
+      ],
+      "status": "design_fixture_not_production",
+      "state_fields": [
+        "contents",
+        "owner_id",
+        "carried_by"
+      ],
+      "nominal_mass_kg": 2.176,
+      "references": [
+        {
+          "id": "G26",
+          "model": "Walmart Pickup and Delivery",
+          "url": "https://www.walmart.com/help/article/pickup-and-delivery/d0d02a5f54e54592930f110aaf6a2f50",
+          "role": "functional comparison only; W130 source provenance, not measured dimensions"
+        }
+      ],
+      "local_frame": "x right/east, y depth/north, z up; m. At yaw=0 district EX01 (X,Y,Z) = (local x,local z,local y) + instance base (X,Y,Z); dimensions width,depth,height map to EX01 (width,height,depth). Yaw about vertical by district adapter; no global positions assigned.",
+      "front_access": "front is local negative y; clearance in front of envelope is candidate, not code certification",
+      "runtime_status": "UNTESTED"
+    }
+  ],
+  "assumptions": [
+    "Dimension and nominal load/friction/density values are authored design candidates, not measured products or certified safety values.",
+    "Parts are diagnostic primitives, not approved render assets; no external asset copied.",
+    "Actual body ability, joint forces, fit/comfort, collision and material engineering remain unverified."
+  ]
+}

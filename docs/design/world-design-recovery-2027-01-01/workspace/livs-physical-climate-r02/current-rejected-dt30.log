@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/b46886e90ef6/livs-physical-climate-r02/current_fixture.py", line 47, in <module>
+    r=[run('rest30',30,0),run('wind30',30,.08),run('wind15',15,.08),run('reverse30',30,-.08),run('fnegative30',30,.08,-1)]
+       ^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/b46886e90ef6/livs-physical-climate-r02/current_fixture.py", line 26, in run
+    assert dt*np.sqrt(G*dep.max())*np.sqrt(dx**-2+dy**-2)<.6
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

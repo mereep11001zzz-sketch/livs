@@ -1,0 +1,16 @@
+type_id	label	dimension_local_xyz_m	part_count	materials	capacity_candidate	state_fields	interaction	nominal_mass_kg	needed	state
+FX01	室内開き戸	[1.1,0.15,2.1]	4	wood	"{""persons_through"":1,""clear_width_m"":0.9,""clear_height_m"":2.05}"	"[""open_deg"",""locked"",""owner_id"",""condition""]"	開閉・施錠・通過	75.244	支点・扉掃引・開閉/施錠・通行・状態版	型候補・実物/外観/動作未合格
+FX02	椅子	[0.52,0.55,0.9]	8	wood	"{""seat_count"":1,""mass_limit_kg"":120,""seat_height_m"":0.45}"	"[""occupant_id"",""wear"",""wetness""]"	座る/立つ/運ぶ	15.1128	人体J5/J6/I15・実座面適合・支持・座席予約/実着座	型候補・実物/外観/動作未合格
+FX03	机	[1.2,0.6,0.74]	5	wood	"{""top_load_kg"":40}"	"[""top_items"",""wear"",""cleanliness""]"	書く・道具を置く	25.272	天板/膝空間、支持・接触、食卓とは異型	型候補・実物/外観/動作未合格
+FX04	収納棚	[1.0,0.45,1.8]	7	wood	"{""slot_count"":4,""slot_inner_m"":[0.93,0.425,0.395],""slot_load_kg"":15}"	"[""slots"",""anchor_condition"",""owner_id""]"	格納/取り出し	100.0251	収納内寸/個体・棚荷重/支持・権限	型候補・実物/外観/動作未合格
+FX05	寝台	[0.95,2.0,0.52]	6	foam,wood	"{""seat_count"":1,""mass_limit_kg"":120}"	"[""occupant_id"",""linen_cleanliness"",""rest_state""]"	横になる/休む	64.0544	身体合致/寝台支持・寝姿勢と回復	型候補・実物/外観/動作未合格
+FX06	調理作業台	[1.6,0.7,0.85]	5	polymer,wood	"{""top_load_kg"":40}"	"[""top_items"",""cleanliness"",""food_contact_state""]"	食材加工/片付け	52.8796	食材・調理器具/接触・熱/電水・清掃	型候補・実物/外観/動作未合格
+FX07	レジ台	[1.6,0.7,1.0]	6	polymer,wood	"{""simultaneous_transactions"":1,""top_load_kg"":35}"	"[""queue"",""transaction_id"",""power"",""stock_version""]"	精算/引渡し	55.5417	レジUI/取引・在庫権威・電源	型候補・実物/外観/動作未合格
+FX08	作業ベンチ	[1.6,0.7,0.9]	5	wood	"{""top_load_kg"":80}"	"[""job_id"",""tool_items"",""condition""]"	組立/修理	61.3704	工具/材料/成果物形状・作業能力と支持	型候補・実物/外観/動作未合格
+FX09	診察台	[0.75,2.0,0.72]	6	foam,wood	"{""seat_count"":1,""mass_limit_kg"":120}"	"[""patient_id"",""slot"",""cleanliness""]"	乗降・診察枠の予約	55.1584	診療予約/抽象回復・身体支持/清潔	型候補・実物/外観/動作未合格
+FX10	窓口台	[1.6,0.7,0.76]	5	wood	"{""simultaneous_transactions"":1}"	"[""queue"",""staff_id"",""service_id""]"	相談/申請/案内	35.8592	利用権/担当者/窓口枠・実行状態	型候補・実物/外観/動作未合格
+FX11	運動用ベンチ	[1.5,0.55,0.45]	5	wood	"{""seat_count"":2,""mass_limit_kg"":240}"	"[""occupants"",""wear"",""wetness""]"	休息/荷物仮置き	33.4685	運動/支持・濡れ・実物配置	型候補・実物/外観/動作未合格
+FX12	園路ベンチ	[1.5,0.55,0.45]	5	wood	"{""seat_count"":2,""mass_limit_kg"":240}"	"[""occupants"",""wear"",""wetness""]"	座る/立つ	45.5403	庭・座席・濡れ/支持・屋外姿勢	型候補・実物/外観/動作未合格
+FX13	500mL容器	[0.068,0.068,0.21]	2	polymer	"{""nominal_liquid_ml"":500}"	"[""liquid_ml"",""cap_open"",""owner_id"",""temperature"",""cleanliness""]"	握る/開ける/注ぐ	0.1813	実内形/蓋・注水/飲用・収納/所持	型候補・実物/外観/動作未合格
+FX14	手洗い台	[0.8,0.55,1.02]	11	polymer,steel,wood	"{""nominal_l_per_min"":4,""basin_l"":5,""basin_inner_m"":[0.65,0.4,0.04]}"	"[""water_connected"",""drain_connected"",""tap_open"",""cleanliness""]"	手洗い/掃除	40.9518	給排水/容量・身長差/接触・清潔	型候補・実物/外観/動作未合格
+FX15	持ち運び箱	[0.4,0.3,0.25]	5	polymer	"{""inner_m"":[0.39,0.29,0.245],""payload_kg"":12}"	"[""contents"",""owner_id"",""carried_by""]"	格納/持上げ/運搬	2.176	実内寸/取手・重量/把持・配置と内容物	型候補・実物/外観/動作未合格

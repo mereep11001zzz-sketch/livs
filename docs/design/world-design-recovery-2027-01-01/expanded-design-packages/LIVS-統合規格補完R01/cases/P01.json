@@ -1,0 +1,161 @@
+[
+  {
+    "probe": "P01",
+    "name": "旧入力そのまま",
+    "input": {
+      "kind": "FulfillmentCore",
+      "record": {
+        "context": {
+          "world_id": "world:test",
+          "branch_id": "branch:test",
+          "schema_version": "0.1.0"
+        },
+        "self": {
+          "context": {
+            "world_id": "world:test",
+            "branch_id": "branch:test",
+            "schema_version": "0.1.0"
+          },
+          "id": "record:test",
+          "revision": "1"
+        },
+        "as_of": {
+          "world_time_us": "10",
+          "world_min": "0",
+          "tick_id": "1"
+        },
+        "event": {
+          "context": {
+            "world_id": "world:test",
+            "branch_id": "branch:test",
+            "schema_version": "0.1.0"
+          },
+          "id": "event:test",
+          "revision": "1"
+        },
+        "reservation": {
+          "context": {
+            "world_id": "world:test",
+            "branch_id": "branch:test",
+            "schema_version": "0.1.0"
+          },
+          "id": "reservation:a",
+          "revision": "1"
+        },
+        "target": 10,
+        "committed": 0,
+        "remaining": 10,
+        "unit": "item",
+        "state": "partial"
+      }
+    },
+    "evidence": {},
+    "expected": "PARTIAL_QUANTITY"
+  },
+  {
+    "probe": "P01",
+    "name": "4/10部分確定",
+    "input": {
+      "kind": "FulfillmentCore",
+      "record": {
+        "context": {
+          "world_id": "world:test",
+          "branch_id": "branch:test",
+          "schema_version": "0.1.0"
+        },
+        "self": {
+          "context": {
+            "world_id": "world:test",
+            "branch_id": "branch:test",
+            "schema_version": "0.1.0"
+          },
+          "id": "record:test",
+          "revision": "1"
+        },
+        "as_of": {
+          "world_time_us": "10",
+          "world_min": "0",
+          "tick_id": "1"
+        },
+        "event": {
+          "context": {
+            "world_id": "world:test",
+            "branch_id": "branch:test",
+            "schema_version": "0.1.0"
+          },
+          "id": "event:test",
+          "revision": "1"
+        },
+        "reservation": {
+          "context": {
+            "world_id": "world:test",
+            "branch_id": "branch:test",
+            "schema_version": "0.1.0"
+          },
+          "id": "reservation:a",
+          "revision": "1"
+        },
+        "target": 10,
+        "committed": 4,
+        "remaining": 6,
+        "unit": "item",
+        "state": "partial"
+      }
+    },
+    "evidence": {},
+    "expected": "OK"
+  },
+  {
+    "probe": "P01",
+    "name": "量保存違反",
+    "input": {
+      "kind": "FulfillmentCore",
+      "record": {
+        "context": {
+          "world_id": "world:test",
+          "branch_id": "branch:test",
+          "schema_version": "0.1.0"
+        },
+        "self": {
+          "context": {
+            "world_id": "world:test",
+            "branch_id": "branch:test",
+            "schema_version": "0.1.0"
+          },
+          "id": "record:test",
+          "revision": "1"
+        },
+        "as_of": {
+          "world_time_us": "10",
+          "world_min": "0",
+          "tick_id": "1"
+        },
+        "event": {
+          "context": {
+            "world_id": "world:test",
+            "branch_id": "branch:test",
+            "schema_version": "0.1.0"
+          },
+          "id": "event:test",
+          "revision": "1"
+        },
+        "reservation": {
+          "context": {
+            "world_id": "world:test",
+            "branch_id": "branch:test",
+            "schema_version": "0.1.0"
+          },
+          "id": "reservation:a",
+          "revision": "1"
+        },
+        "target": 10,
+        "committed": 4,
+        "remaining": 7,
+        "unit": "item",
+        "state": "partial"
+      }
+    },
+    "evidence": {},
+    "expected": "QUANTITY_BALANCE"
+  }
+]

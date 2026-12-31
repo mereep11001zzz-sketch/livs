@@ -1,0 +1,166 @@
+{
+  "id": "P10",
+  "package": "f15-f16-f18",
+  "record_type": "PopulationRepresentationCore pair",
+  "issue": "別地域集約に明示個体IDが同時に重複",
+  "shape_valid": true,
+  "local_accepted": true,
+  "full_contract_expected": "reject overlapping explicit identity",
+  "classification": "cross_record_test_required",
+  "input": [
+    {
+      "kind": "PopulationRepresentationCore",
+      "record": {
+        "context": {
+          "world_id": "world:test",
+          "branch_id": "branch:test",
+          "schema_version": "0.1.0"
+        },
+        "self": {
+          "context": {
+            "world_id": "world:test",
+            "branch_id": "branch:test",
+            "schema_version": "0.1.0"
+          },
+          "id": "record:test",
+          "revision": "1"
+        },
+        "as_of": {
+          "world_time_us": "30",
+          "world_min": "0",
+          "tick_id": "1"
+        },
+        "event": {
+          "context": {
+            "world_id": "world:test",
+            "branch_id": "branch:test",
+            "schema_version": "0.1.0"
+          },
+          "id": "event:test",
+          "revision": "1"
+        },
+        "region": {
+          "context": {
+            "world_id": "world:test",
+            "branch_id": "branch:test",
+            "schema_version": "0.1.0"
+          },
+          "id": "region:a",
+          "revision": "1"
+        },
+        "species": {
+          "contract": "fictional-fixture",
+          "record_id": "rule:test",
+          "version": "0.1.0",
+          "revision": "1"
+        },
+        "explicit_ids": [
+          {
+            "context": {
+              "world_id": "world:test",
+              "branch_id": "branch:test",
+              "schema_version": "0.1.0"
+            },
+            "id": "liv:a",
+            "revision": "1"
+          },
+          {
+            "context": {
+              "world_id": "world:test",
+              "branch_id": "branch:test",
+              "schema_version": "0.1.0"
+            },
+            "id": "liv:b",
+            "revision": "1"
+          }
+        ],
+        "explicit_count": "2",
+        "anonymous_count": "8",
+        "total_count": "10",
+        "source_ledger": {
+          "contract": "fictional-fixture",
+          "record_id": "rule:test",
+          "version": "0.1.0",
+          "revision": "1"
+        }
+      }
+    },
+    {
+      "kind": "PopulationRepresentationCore",
+      "record": {
+        "context": {
+          "world_id": "world:test",
+          "branch_id": "branch:test",
+          "schema_version": "0.1.0"
+        },
+        "self": {
+          "context": {
+            "world_id": "world:test",
+            "branch_id": "branch:test",
+            "schema_version": "0.1.0"
+          },
+          "id": "record:second",
+          "revision": "1"
+        },
+        "as_of": {
+          "world_time_us": "30",
+          "world_min": "0",
+          "tick_id": "1"
+        },
+        "event": {
+          "context": {
+            "world_id": "world:test",
+            "branch_id": "branch:test",
+            "schema_version": "0.1.0"
+          },
+          "id": "event:test",
+          "revision": "1"
+        },
+        "region": {
+          "context": {
+            "world_id": "world:test",
+            "branch_id": "branch:test",
+            "schema_version": "0.1.0"
+          },
+          "id": "region:other",
+          "revision": "1"
+        },
+        "species": {
+          "contract": "fictional-fixture",
+          "record_id": "rule:test",
+          "version": "0.1.0",
+          "revision": "1"
+        },
+        "explicit_ids": [
+          {
+            "context": {
+              "world_id": "world:test",
+              "branch_id": "branch:test",
+              "schema_version": "0.1.0"
+            },
+            "id": "liv:a",
+            "revision": "1"
+          },
+          {
+            "context": {
+              "world_id": "world:test",
+              "branch_id": "branch:test",
+              "schema_version": "0.1.0"
+            },
+            "id": "liv:b",
+            "revision": "1"
+          }
+        ],
+        "explicit_count": "2",
+        "anonymous_count": "8",
+        "total_count": "10",
+        "source_ledger": {
+          "contract": "fictional-fixture",
+          "record_id": "rule:test",
+          "version": "0.1.0",
+          "revision": "1"
+        }
+      }
+    }
+  ]
+}

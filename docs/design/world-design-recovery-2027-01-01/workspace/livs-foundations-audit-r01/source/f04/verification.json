@@ -1,0 +1,613 @@
+{
+  "scope": "design only; shapes and bounded local meaning, nominal arithmetic; not physics runtime/structural strength/Win64",
+  "base_git_blob": "a87c3b55caf084c3c4673dfc04279b43cf854605",
+  "f01_f02_git_blob": "c5a718f75d6f038a61ea9e2fefee249a3cca3af0",
+  "f03_f09_git_blob": "9a672f6dfe16d12ca3040606be083d894b1eb45e",
+  "f04_git_blob": "6448612ebf5e99bbbfdae0ccb4e8ba0ccee8364a",
+  "supplement_records": 13,
+  "shape_checks": 42,
+  "limited_semantic_checks": 29,
+  "arithmetic_probes": 14,
+  "pass": 85,
+  "fail": 0,
+  "requirements": 22,
+  "acceptance_candidates": 44,
+  "acceptance_candidates_executed": 0,
+  "checks": [
+    {
+      "id": "OK-MaterialDefinition",
+      "check": "schema_shape",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "id": "OK-MaterialDefinition",
+      "check": "limited_local_semantics",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "id": "OK-ObjectDesignBinding",
+      "check": "schema_shape",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "id": "OK-ObjectDesignBinding",
+      "check": "limited_local_semantics",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "id": "OK-MassBreakdown",
+      "check": "schema_shape",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "id": "OK-MassBreakdown",
+      "check": "limited_local_semantics",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "id": "OK-ComponentSlot",
+      "check": "schema_shape",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "id": "OK-ComponentSlot",
+      "check": "limited_local_semantics",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "id": "OK-PartInstallation",
+      "check": "schema_shape",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "id": "OK-PartInstallation",
+      "check": "limited_local_semantics",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "id": "OK-ArticulationState",
+      "check": "schema_shape",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "id": "OK-ArticulationState",
+      "check": "limited_local_semantics",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "id": "OK-ContactAssessment",
+      "check": "schema_shape",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "id": "OK-ContactAssessment",
+      "check": "limited_local_semantics",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "id": "OK-StorageAssessment",
+      "check": "schema_shape",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "id": "OK-StorageAssessment",
+      "check": "limited_local_semantics",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "id": "OK-ContentState",
+      "check": "schema_shape",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "id": "OK-ContentState",
+      "check": "limited_local_semantics",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "id": "OK-ObjectCondition",
+      "check": "schema_shape",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "id": "OK-ObjectCondition",
+      "check": "limited_local_semantics",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "id": "OK-AffordanceBoundary",
+      "check": "schema_shape",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "id": "OK-AffordanceBoundary",
+      "check": "limited_local_semantics",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "id": "OK-SupplyPort",
+      "check": "schema_shape",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "id": "OK-SupplyPort",
+      "check": "limited_local_semantics",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "id": "OK-ObjectOperationManifest",
+      "check": "schema_shape",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "id": "OK-ObjectOperationManifest",
+      "check": "limited_local_semantics",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "id": "SHAPE-BAD-MaterialDefinition",
+      "check": "schema_shape",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "id": "SHAPE-BAD-ObjectDesignBinding",
+      "check": "schema_shape",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "id": "SHAPE-BAD-MassBreakdown",
+      "check": "schema_shape",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "id": "SHAPE-BAD-ComponentSlot",
+      "check": "schema_shape",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "id": "SHAPE-BAD-PartInstallation",
+      "check": "schema_shape",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "id": "SHAPE-BAD-ArticulationState",
+      "check": "schema_shape",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "id": "SHAPE-BAD-ContactAssessment",
+      "check": "schema_shape",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "id": "SHAPE-BAD-StorageAssessment",
+      "check": "schema_shape",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "id": "SHAPE-BAD-ContentState",
+      "check": "schema_shape",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "id": "SHAPE-BAD-ObjectCondition",
+      "check": "schema_shape",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "id": "SHAPE-BAD-AffordanceBoundary",
+      "check": "schema_shape",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "id": "SHAPE-BAD-SupplyPort",
+      "check": "schema_shape",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "id": "SHAPE-BAD-ObjectOperationManifest",
+      "check": "schema_shape",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "id": "SEM-BAD-1",
+      "check": "schema_shape",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "id": "SEM-BAD-1",
+      "check": "limited_local_semantics",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "id": "SEM-BAD-2",
+      "check": "schema_shape",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "id": "SEM-BAD-2",
+      "check": "limited_local_semantics",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "id": "SEM-BAD-3",
+      "check": "schema_shape",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "id": "SEM-BAD-3",
+      "check": "limited_local_semantics",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "id": "SEM-BAD-4",
+      "check": "schema_shape",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "id": "SEM-BAD-4",
+      "check": "limited_local_semantics",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "id": "SEM-BAD-5",
+      "check": "schema_shape",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "id": "SEM-BAD-5",
+      "check": "limited_local_semantics",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "id": "SEM-BAD-6",
+      "check": "schema_shape",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "id": "SEM-BAD-6",
+      "check": "limited_local_semantics",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "id": "SEM-BAD-7",
+      "check": "schema_shape",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "id": "SEM-BAD-7",
+      "check": "limited_local_semantics",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "id": "SEM-BAD-8",
+      "check": "schema_shape",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "id": "SEM-BAD-8",
+      "check": "limited_local_semantics",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "id": "SEM-BAD-9",
+      "check": "schema_shape",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "id": "SEM-BAD-9",
+      "check": "limited_local_semantics",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "id": "SEM-BAD-10",
+      "check": "schema_shape",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "id": "SEM-BAD-10",
+      "check": "limited_local_semantics",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "id": "SEM-BAD-11",
+      "check": "schema_shape",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "id": "SEM-BAD-11",
+      "check": "limited_local_semantics",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "id": "SEM-BAD-12",
+      "check": "schema_shape",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "id": "SEM-BAD-12",
+      "check": "limited_local_semantics",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "id": "SEM-BAD-13",
+      "check": "schema_shape",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "id": "SEM-BAD-13",
+      "check": "limited_local_semantics",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "id": "SEM-BAD-14",
+      "check": "schema_shape",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "id": "SEM-BAD-14",
+      "check": "limited_local_semantics",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "id": "SEM-BAD-15",
+      "check": "schema_shape",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "id": "SEM-BAD-15",
+      "check": "limited_local_semantics",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "id": "SEM-BAD-16",
+      "check": "schema_shape",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "id": "SEM-BAD-16",
+      "check": "limited_local_semantics",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "id": "A01 nominal volume mass",
+      "check": "nominal_arithmetic",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "id": "A02 nominal thin sheet mass",
+      "check": "nominal_arithmetic",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "id": "A03 hollow envelope different material volume",
+      "check": "nominal_arithmetic",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "id": "A04 mass sum and horizontal centroid",
+      "check": "nominal_arithmetic",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "id": "A05 unit once",
+      "check": "nominal_arithmetic",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "id": "A06 static projection toy case",
+      "check": "nominal_arithmetic",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "id": "A07 1D endpoints not enough",
+      "check": "nominal_arithmetic",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "id": "A08 volume insufficient for specific oriented fit",
+      "check": "nominal_arithmetic",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "id": "A09 payload capacity",
+      "check": "nominal_arithmetic",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "id": "A10 liquid mL to L",
+      "check": "nominal_arithmetic",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "id": "A11 incompatible mass and volume absent density",
+      "check": "nominal_arithmetic",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "id": "A12 quantity transfer",
+      "check": "nominal_arithmetic",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "id": "A13 nominal material split",
+      "check": "nominal_arithmetic",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "id": "A14 no duplicated item count",
+      "check": "nominal_arithmetic",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    }
+  ]
+}

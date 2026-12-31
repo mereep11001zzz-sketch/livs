@@ -1,0 +1,347 @@
+[
+  {
+    "probe": "P02",
+    "name": "旧入力そのまま",
+    "input": {
+      "kind": "AllocationCore",
+      "record": {
+        "context": {
+          "world_id": "world:test",
+          "branch_id": "branch:test",
+          "schema_version": "0.1.0"
+        },
+        "self": {
+          "context": {
+            "world_id": "world:test",
+            "branch_id": "branch:test",
+            "schema_version": "0.1.0"
+          },
+          "id": "record:test",
+          "revision": "1"
+        },
+        "as_of": {
+          "world_time_us": "10",
+          "world_min": "0",
+          "tick_id": "1"
+        },
+        "event": {
+          "context": {
+            "world_id": "world:test",
+            "branch_id": "branch:test",
+            "schema_version": "0.1.0"
+          },
+          "id": "event:test",
+          "revision": "1"
+        },
+        "reservation": {
+          "context": {
+            "world_id": "world:test",
+            "branch_id": "branch:test",
+            "schema_version": "0.1.0"
+          },
+          "id": "reservation:a",
+          "revision": "1"
+        },
+        "claim": {
+          "resource": {
+            "context": {
+              "world_id": "world:test",
+              "branch_id": "branch:test",
+              "schema_version": "0.1.0"
+            },
+            "id": "resource:a",
+            "revision": "1"
+          },
+          "kind": "seat",
+          "start_us": "0",
+          "end_us": "10",
+          "quantity": 1,
+          "unit": "item",
+          "compatibility_rule": null
+        },
+        "allocated": 1,
+        "used": 0,
+        "released": 0,
+        "status": "consumed"
+      }
+    },
+    "evidence": {},
+    "expected": "CONSUMED_QUANTITY"
+  },
+  {
+    "probe": "P02",
+    "name": "全量消費",
+    "input": {
+      "kind": "AllocationCore",
+      "record": {
+        "context": {
+          "world_id": "world:test",
+          "branch_id": "branch:test",
+          "schema_version": "0.1.0"
+        },
+        "self": {
+          "context": {
+            "world_id": "world:test",
+            "branch_id": "branch:test",
+            "schema_version": "0.1.0"
+          },
+          "id": "record:test",
+          "revision": "1"
+        },
+        "as_of": {
+          "world_time_us": "10",
+          "world_min": "0",
+          "tick_id": "1"
+        },
+        "event": {
+          "context": {
+            "world_id": "world:test",
+            "branch_id": "branch:test",
+            "schema_version": "0.1.0"
+          },
+          "id": "event:test",
+          "revision": "1"
+        },
+        "reservation": {
+          "context": {
+            "world_id": "world:test",
+            "branch_id": "branch:test",
+            "schema_version": "0.1.0"
+          },
+          "id": "reservation:a",
+          "revision": "1"
+        },
+        "claim": {
+          "resource": {
+            "context": {
+              "world_id": "world:test",
+              "branch_id": "branch:test",
+              "schema_version": "0.1.0"
+            },
+            "id": "resource:a",
+            "revision": "1"
+          },
+          "kind": "seat",
+          "start_us": "0",
+          "end_us": "10",
+          "quantity": 1,
+          "unit": "item",
+          "compatibility_rule": null
+        },
+        "allocated": 1,
+        "used": 1,
+        "released": 0,
+        "status": "consumed"
+      }
+    },
+    "evidence": {},
+    "expected": "OK"
+  },
+  {
+    "probe": "P02",
+    "name": "一部消費・残量解放",
+    "input": {
+      "kind": "AllocationCore",
+      "record": {
+        "context": {
+          "world_id": "world:test",
+          "branch_id": "branch:test",
+          "schema_version": "0.1.0"
+        },
+        "self": {
+          "context": {
+            "world_id": "world:test",
+            "branch_id": "branch:test",
+            "schema_version": "0.1.0"
+          },
+          "id": "record:test",
+          "revision": "1"
+        },
+        "as_of": {
+          "world_time_us": "10",
+          "world_min": "0",
+          "tick_id": "1"
+        },
+        "event": {
+          "context": {
+            "world_id": "world:test",
+            "branch_id": "branch:test",
+            "schema_version": "0.1.0"
+          },
+          "id": "event:test",
+          "revision": "1"
+        },
+        "reservation": {
+          "context": {
+            "world_id": "world:test",
+            "branch_id": "branch:test",
+            "schema_version": "0.1.0"
+          },
+          "id": "reservation:a",
+          "revision": "1"
+        },
+        "claim": {
+          "resource": {
+            "context": {
+              "world_id": "world:test",
+              "branch_id": "branch:test",
+              "schema_version": "0.1.0"
+            },
+            "id": "resource:a",
+            "revision": "1"
+          },
+          "kind": "seat",
+          "start_us": "0",
+          "end_us": "10",
+          "quantity": 1,
+          "unit": "item",
+          "compatibility_rule": null
+        },
+        "allocated": 1,
+        "used": 0.5,
+        "released": 0.5,
+        "status": "consumed"
+      }
+    },
+    "evidence": {},
+    "expected": "OK"
+  },
+  {
+    "probe": "P02",
+    "name": "未使用解放",
+    "input": {
+      "kind": "AllocationCore",
+      "record": {
+        "context": {
+          "world_id": "world:test",
+          "branch_id": "branch:test",
+          "schema_version": "0.1.0"
+        },
+        "self": {
+          "context": {
+            "world_id": "world:test",
+            "branch_id": "branch:test",
+            "schema_version": "0.1.0"
+          },
+          "id": "record:test",
+          "revision": "1"
+        },
+        "as_of": {
+          "world_time_us": "10",
+          "world_min": "0",
+          "tick_id": "1"
+        },
+        "event": {
+          "context": {
+            "world_id": "world:test",
+            "branch_id": "branch:test",
+            "schema_version": "0.1.0"
+          },
+          "id": "event:test",
+          "revision": "1"
+        },
+        "reservation": {
+          "context": {
+            "world_id": "world:test",
+            "branch_id": "branch:test",
+            "schema_version": "0.1.0"
+          },
+          "id": "reservation:a",
+          "revision": "1"
+        },
+        "claim": {
+          "resource": {
+            "context": {
+              "world_id": "world:test",
+              "branch_id": "branch:test",
+              "schema_version": "0.1.0"
+            },
+            "id": "resource:a",
+            "revision": "1"
+          },
+          "kind": "seat",
+          "start_us": "0",
+          "end_us": "10",
+          "quantity": 1,
+          "unit": "item",
+          "compatibility_rule": null
+        },
+        "allocated": 1,
+        "used": 0,
+        "released": 1,
+        "status": "released"
+      }
+    },
+    "evidence": {},
+    "expected": "OK"
+  },
+  {
+    "probe": "P02",
+    "name": "二重消費",
+    "input": {
+      "kind": "AllocationCore",
+      "record": {
+        "context": {
+          "world_id": "world:test",
+          "branch_id": "branch:test",
+          "schema_version": "0.1.0"
+        },
+        "self": {
+          "context": {
+            "world_id": "world:test",
+            "branch_id": "branch:test",
+            "schema_version": "0.1.0"
+          },
+          "id": "record:test",
+          "revision": "1"
+        },
+        "as_of": {
+          "world_time_us": "10",
+          "world_min": "0",
+          "tick_id": "1"
+        },
+        "event": {
+          "context": {
+            "world_id": "world:test",
+            "branch_id": "branch:test",
+            "schema_version": "0.1.0"
+          },
+          "id": "event:test",
+          "revision": "1"
+        },
+        "reservation": {
+          "context": {
+            "world_id": "world:test",
+            "branch_id": "branch:test",
+            "schema_version": "0.1.0"
+          },
+          "id": "reservation:a",
+          "revision": "1"
+        },
+        "claim": {
+          "resource": {
+            "context": {
+              "world_id": "world:test",
+              "branch_id": "branch:test",
+              "schema_version": "0.1.0"
+            },
+            "id": "resource:a",
+            "revision": "1"
+          },
+          "kind": "seat",
+          "start_us": "0",
+          "end_us": "10",
+          "quantity": 1,
+          "unit": "item",
+          "compatibility_rule": null
+        },
+        "allocated": 1,
+        "used": 1,
+        "released": 1,
+        "status": "released"
+      }
+    },
+    "evidence": {},
+    "expected": "ALLOCATION_BALANCE"
+  }
+]

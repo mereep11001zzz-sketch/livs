@@ -1,0 +1,1533 @@
+[
+  {
+    "id": "P01",
+    "package": "f05-f06-f10",
+    "record_type": "FulfillmentCore",
+    "issue": "部分提供なのに確定量0",
+    "shape_valid": true,
+    "local_accepted": true,
+    "full_contract_expected": "reject or hold pending evidence",
+    "classification": "uncovered_by_local_checker",
+    "input": {
+      "kind": "FulfillmentCore",
+      "record": {
+        "context": {
+          "world_id": "world:test",
+          "branch_id": "branch:test",
+          "schema_version": "0.1.0"
+        },
+        "self": {
+          "context": {
+            "world_id": "world:test",
+            "branch_id": "branch:test",
+            "schema_version": "0.1.0"
+          },
+          "id": "record:test",
+          "revision": "1"
+        },
+        "as_of": {
+          "world_time_us": "10",
+          "world_min": "0",
+          "tick_id": "1"
+        },
+        "event": {
+          "context": {
+            "world_id": "world:test",
+            "branch_id": "branch:test",
+            "schema_version": "0.1.0"
+          },
+          "id": "event:test",
+          "revision": "1"
+        },
+        "reservation": {
+          "context": {
+            "world_id": "world:test",
+            "branch_id": "branch:test",
+            "schema_version": "0.1.0"
+          },
+          "id": "reservation:a",
+          "revision": "1"
+        },
+        "target": 10,
+        "committed": 0,
+        "remaining": 10,
+        "unit": "item",
+        "state": "partial"
+      }
+    }
+  },
+  {
+    "id": "P02",
+    "package": "f05-f06-f10",
+    "record_type": "AllocationCore",
+    "issue": "消費済みだが使用量0、終端状態と量の対応",
+    "shape_valid": true,
+    "local_accepted": true,
+    "full_contract_expected": "reject or hold pending evidence",
+    "classification": "uncovered_by_local_checker",
+    "input": {
+      "kind": "AllocationCore",
+      "record": {
+        "context": {
+          "world_id": "world:test",
+          "branch_id": "branch:test",
+          "schema_version": "0.1.0"
+        },
+        "self": {
+          "context": {
+            "world_id": "world:test",
+            "branch_id": "branch:test",
+            "schema_version": "0.1.0"
+          },
+          "id": "record:test",
+          "revision": "1"
+        },
+        "as_of": {
+          "world_time_us": "10",
+          "world_min": "0",
+          "tick_id": "1"
+        },
+        "event": {
+          "context": {
+            "world_id": "world:test",
+            "branch_id": "branch:test",
+            "schema_version": "0.1.0"
+          },
+          "id": "event:test",
+          "revision": "1"
+        },
+        "reservation": {
+          "context": {
+            "world_id": "world:test",
+            "branch_id": "branch:test",
+            "schema_version": "0.1.0"
+          },
+          "id": "reservation:a",
+          "revision": "1"
+        },
+        "claim": {
+          "resource": {
+            "context": {
+              "world_id": "world:test",
+              "branch_id": "branch:test",
+              "schema_version": "0.1.0"
+            },
+            "id": "resource:a",
+            "revision": "1"
+          },
+          "kind": "seat",
+          "start_us": "0",
+          "end_us": "10",
+          "quantity": 1,
+          "unit": "item",
+          "compatibility_rule": null
+        },
+        "allocated": 1,
+        "used": 0,
+        "released": 0,
+        "status": "consumed"
+      }
+    }
+  },
+  {
+    "id": "P03",
+    "package": "f07",
+    "record_type": "PresentationCore",
+    "issue": "silentだが断片・字幕を残した状態（無音表示/字幕許可の区別を明記必要）",
+    "shape_valid": true,
+    "local_accepted": true,
+    "full_contract_expected": "explicit applicability/scope/units or sequence semantics; reject if inconsistent with resolved contract",
+    "classification": "ambiguous_boundary_requires_resolution",
+    "input": {
+      "kind": "PresentationCore",
+      "record": {
+        "context": {
+          "world_id": "world:test",
+          "branch_id": "branch:test",
+          "schema_version": "0.1.0"
+        },
+        "self": {
+          "context": {
+            "world_id": "world:test",
+            "branch_id": "branch:test",
+            "schema_version": "0.1.0"
+          },
+          "id": "record:test",
+          "revision": "1"
+        },
+        "as_of": {
+          "world_time_us": "30",
+          "world_min": "0",
+          "tick_id": "1"
+        },
+        "event": {
+          "context": {
+            "world_id": "world:test",
+            "branch_id": "branch:test",
+            "schema_version": "0.1.0"
+          },
+          "id": "event:test",
+          "revision": "1"
+        },
+        "player": {
+          "context": {
+            "world_id": "world:test",
+            "branch_id": "branch:test",
+            "schema_version": "0.1.0"
+          },
+          "id": "player:a",
+          "revision": "1"
+        },
+        "utterance": {
+          "context": {
+            "world_id": "world:test",
+            "branch_id": "branch:test",
+            "schema_version": "0.1.0"
+          },
+          "id": "utterance:a",
+          "revision": "1"
+        },
+        "reception": {
+          "context": {
+            "world_id": "world:test",
+            "branch_id": "branch:test",
+            "schema_version": "0.1.0"
+          },
+          "id": "record:a",
+          "revision": "1"
+        },
+        "fragment": {
+          "contract": "fictional-fixture",
+          "record_id": "payload:test",
+          "version": "0.1.0",
+          "revision": "1"
+        },
+        "access": "allowed",
+        "locale": "ja",
+        "status": "silent",
+        "audio": null,
+        "subtitle": {
+          "contract": "fictional-fixture",
+          "record_id": "payload:test",
+          "version": "0.1.0",
+          "revision": "1"
+        },
+        "voice_profile": {
+          "contract": "fictional-fixture",
+          "record_id": "payload:test",
+          "version": "0.1.0",
+          "revision": "1"
+        }
+      }
+    }
+  },
+  {
+    "id": "P04",
+    "package": "f08",
+    "record_type": "ActionAttemptCore",
+    "issue": "未実行候補と開始済み時刻を混在",
+    "shape_valid": true,
+    "local_accepted": true,
+    "full_contract_expected": "reject or hold pending evidence",
+    "classification": "uncovered_by_local_checker",
+    "input": {
+      "kind": "ActionAttemptCore",
+      "record": {
+        "context": {
+          "world_id": "world:test",
+          "branch_id": "branch:test",
+          "schema_version": "0.1.0"
+        },
+        "self": {
+          "context": {
+            "world_id": "world:test",
+            "branch_id": "branch:test",
+            "schema_version": "0.1.0"
+          },
+          "id": "record:test",
+          "revision": "1"
+        },
+        "as_of": {
+          "world_time_us": "30",
+          "world_min": "0",
+          "tick_id": "1"
+        },
+        "event": {
+          "context": {
+            "world_id": "world:test",
+            "branch_id": "branch:test",
+            "schema_version": "0.1.0"
+          },
+          "id": "event:test",
+          "revision": "1"
+        },
+        "actor": {
+          "context": {
+            "world_id": "world:test",
+            "branch_id": "branch:test",
+            "schema_version": "0.1.0"
+          },
+          "id": "liv:a",
+          "revision": "1"
+        },
+        "intent": {
+          "context": {
+            "world_id": "world:test",
+            "branch_id": "branch:test",
+            "schema_version": "0.1.0"
+          },
+          "id": "intent:a",
+          "revision": "1"
+        },
+        "plan": {
+          "context": {
+            "world_id": "world:test",
+            "branch_id": "branch:test",
+            "schema_version": "0.1.0"
+          },
+          "id": "plan:a",
+          "revision": "1"
+        },
+        "command": {
+          "context": {
+            "world_id": "world:test",
+            "branch_id": "branch:test",
+            "schema_version": "0.1.0"
+          },
+          "command_id": "command:a",
+          "actor_id": "liv:a",
+          "controller_id": "controller:a",
+          "authority_region": "region:a",
+          "authority_epoch": "1",
+          "expected_revisions": [
+            {
+              "context": {
+                "world_id": "world:test",
+                "branch_id": "branch:test",
+                "schema_version": "0.1.0"
+              },
+              "id": "liv:a",
+              "revision": "1"
+            }
+          ],
+          "intent_ref": {
+            "contract": "fictional-fixture",
+            "record_id": "payload:test",
+            "version": "0.1.0",
+            "revision": "1"
+          },
+          "payload_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "submitted_at": {
+            "world_time_us": "3",
+            "world_min": "0",
+            "tick_id": "1"
+          }
+        },
+        "lease": {
+          "context": {
+            "world_id": "world:test",
+            "branch_id": "branch:test",
+            "schema_version": "0.1.0"
+          },
+          "lease_id": "lease:a",
+          "individual": {
+            "context": {
+              "world_id": "world:test",
+              "branch_id": "branch:test",
+              "schema_version": "0.1.0"
+            },
+            "id": "liv:a",
+            "revision": "1"
+          },
+          "controller_id": "controller:a",
+          "lease_epoch": "1",
+          "delegation_ref": null,
+          "effective_from": {
+            "world_time_us": "0",
+            "world_min": "0",
+            "tick_id": "1"
+          },
+          "effective_until": null,
+          "status": "active"
+        },
+        "target": {
+          "context": {
+            "world_id": "world:test",
+            "branch_id": "branch:test",
+            "schema_version": "0.1.0"
+          },
+          "id": "object:a",
+          "revision": "1"
+        },
+        "state": "proposed",
+        "reservations": [],
+        "start": {
+          "world_time_us": "5",
+          "world_min": "0",
+          "tick_id": "1"
+        },
+        "end": null
+      }
+    }
+  },
+  {
+    "id": "P05",
+    "package": "f11-f14-f17",
+    "record_type": "FacilityUseAssessmentCore",
+    "issue": "実空間の利用で物理条件が適用外、適用根拠未解決",
+    "shape_valid": true,
+    "local_accepted": true,
+    "full_contract_expected": "explicit applicability/scope/units or sequence semantics; reject if inconsistent with resolved contract",
+    "classification": "ambiguous_boundary_requires_resolution",
+    "input": {
+      "kind": "FacilityUseAssessmentCore",
+      "record": {
+        "context": {
+          "world_id": "world:test",
+          "branch_id": "branch:test",
+          "schema_version": "0.1.0"
+        },
+        "self": {
+          "context": {
+            "world_id": "world:test",
+            "branch_id": "branch:test",
+            "schema_version": "0.1.0"
+          },
+          "id": "record:test",
+          "revision": "1"
+        },
+        "as_of": {
+          "world_time_us": "30",
+          "world_min": "0",
+          "tick_id": "1"
+        },
+        "event": {
+          "context": {
+            "world_id": "world:test",
+            "branch_id": "branch:test",
+            "schema_version": "0.1.0"
+          },
+          "id": "event:test",
+          "revision": "1"
+        },
+        "actor": {
+          "context": {
+            "world_id": "world:test",
+            "branch_id": "branch:test",
+            "schema_version": "0.1.0"
+          },
+          "id": "liv:a",
+          "revision": "1"
+        },
+        "target": {
+          "context": {
+            "world_id": "world:test",
+            "branch_id": "branch:test",
+            "schema_version": "0.1.0"
+          },
+          "id": "space:a",
+          "revision": "1"
+        },
+        "purpose": {
+          "contract": "fictional-fixture",
+          "record_id": "payload:test",
+          "version": "0.1.0",
+          "revision": "1"
+        },
+        "physical": "not_applicable",
+        "rights": "allowed",
+        "reservation": "allowed",
+        "supply": "not_applicable",
+        "condition": "allowed",
+        "result": "eligible",
+        "basis": {
+          "contract": "fictional-fixture",
+          "record_id": "payload:test",
+          "version": "0.1.0",
+          "revision": "1"
+        }
+      }
+    }
+  },
+  {
+    "id": "P06",
+    "package": "f11-f14-f17",
+    "record_type": "RuntimeMeasurement",
+    "issue": "計測証拠refだけで目標120に対する1FPS passを許す（閾値・認定別）",
+    "shape_valid": true,
+    "local_accepted": true,
+    "full_contract_expected": "explicit applicability/scope/units or sequence semantics; reject if inconsistent with resolved contract",
+    "classification": "ambiguous_boundary_requires_resolution",
+    "input": {
+      "kind": "RuntimeMeasurement",
+      "record": {
+        "context": {
+          "world_id": "world:test",
+          "branch_id": "branch:test",
+          "schema_version": "0.1.0"
+        },
+        "self": {
+          "context": {
+            "world_id": "world:test",
+            "branch_id": "branch:test",
+            "schema_version": "0.1.0"
+          },
+          "id": "record:test",
+          "revision": "1"
+        },
+        "as_of": {
+          "world_time_us": "30",
+          "world_min": "0",
+          "tick_id": "1"
+        },
+        "event": {
+          "context": {
+            "world_id": "world:test",
+            "branch_id": "branch:test",
+            "schema_version": "0.1.0"
+          },
+          "id": "event:test",
+          "revision": "1"
+        },
+        "build": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "hardware": {
+          "contract": "fictional-fixture",
+          "record_id": "payload:test",
+          "version": "0.1.0",
+          "revision": "1"
+        },
+        "settings": {
+          "contract": "fictional-fixture",
+          "record_id": "payload:test",
+          "version": "0.1.0",
+          "revision": "1"
+        },
+        "snapshot": {
+          "context": {
+            "world_id": "world:test",
+            "branch_id": "branch:test",
+            "schema_version": "0.1.0"
+          },
+          "id": "snapshot:a",
+          "revision": "1"
+        },
+        "trace": {
+          "contract": "fictional-fixture",
+          "record_id": "payload:test",
+          "version": "0.1.0",
+          "revision": "1"
+        },
+        "kind": "product",
+        "platform": "linux",
+        "result": "pass",
+        "observed_fps": 1,
+        "target_fps": 120,
+        "proof": {
+          "contract": "fictional-fixture",
+          "record_id": "payload:test",
+          "version": "0.1.0",
+          "revision": "1"
+        }
+      }
+    }
+  },
+  {
+    "id": "P07",
+    "package": "f12-f13",
+    "record_type": "RepairRecordCore",
+    "issue": "同一取り外し部品が同じ配列に重複",
+    "shape_valid": true,
+    "local_accepted": true,
+    "full_contract_expected": "reject or hold pending evidence",
+    "classification": "uncovered_by_local_checker",
+    "input": {
+      "kind": "RepairRecordCore",
+      "record": {
+        "context": {
+          "world_id": "world:test",
+          "branch_id": "branch:test",
+          "schema_version": "0.1.0"
+        },
+        "self": {
+          "context": {
+            "world_id": "world:test",
+            "branch_id": "branch:test",
+            "schema_version": "0.1.0"
+          },
+          "id": "record:test",
+          "revision": "1"
+        },
+        "as_of": {
+          "world_time_us": "30",
+          "world_min": "0",
+          "tick_id": "1"
+        },
+        "event": {
+          "context": {
+            "world_id": "world:test",
+            "branch_id": "branch:test",
+            "schema_version": "0.1.0"
+          },
+          "id": "event:test",
+          "revision": "1"
+        },
+        "target": {
+          "context": {
+            "world_id": "world:test",
+            "branch_id": "branch:test",
+            "schema_version": "0.1.0"
+          },
+          "id": "object:a",
+          "revision": "1"
+        },
+        "before": {
+          "contract": "fictional-fixture",
+          "record_id": "rule:test",
+          "version": "0.1.0",
+          "revision": "1"
+        },
+        "after": {
+          "contract": "fictional-fixture",
+          "record_id": "rule:test",
+          "version": "0.1.0",
+          "revision": "1"
+        },
+        "outcome": {
+          "context": {
+            "world_id": "world:test",
+            "branch_id": "branch:test",
+            "schema_version": "0.1.0"
+          },
+          "id": "outcome:a",
+          "revision": "1"
+        },
+        "removed": [
+          {
+            "context": {
+              "world_id": "world:test",
+              "branch_id": "branch:test",
+              "schema_version": "0.1.0"
+            },
+            "id": "part:a",
+            "revision": "1"
+          },
+          {
+            "context": {
+              "world_id": "world:test",
+              "branch_id": "branch:test",
+              "schema_version": "0.1.0"
+            },
+            "id": "part:a",
+            "revision": "1"
+          }
+        ],
+        "installed": [
+          {
+            "context": {
+              "world_id": "world:test",
+              "branch_id": "branch:test",
+              "schema_version": "0.1.0"
+            },
+            "id": "part:b",
+            "revision": "1"
+          }
+        ],
+        "consumed": [
+          {
+            "contract": "fictional-fixture",
+            "record_id": "rule:test",
+            "version": "0.1.0",
+            "revision": "1"
+          }
+        ],
+        "state": "complete",
+        "remaining": null
+      }
+    }
+  },
+  {
+    "id": "P08",
+    "package": "f12-f13",
+    "record_type": "EnergyTransferCore",
+    "issue": "補給量に汎用item、エネルギー/燃料の種類・量単位の適合未解決",
+    "shape_valid": true,
+    "local_accepted": true,
+    "full_contract_expected": "explicit applicability/scope/units or sequence semantics; reject if inconsistent with resolved contract",
+    "classification": "ambiguous_boundary_requires_resolution",
+    "input": {
+      "kind": "EnergyTransferCore",
+      "record": {
+        "context": {
+          "world_id": "world:test",
+          "branch_id": "branch:test",
+          "schema_version": "0.1.0"
+        },
+        "self": {
+          "context": {
+            "world_id": "world:test",
+            "branch_id": "branch:test",
+            "schema_version": "0.1.0"
+          },
+          "id": "record:test",
+          "revision": "1"
+        },
+        "as_of": {
+          "world_time_us": "30",
+          "world_min": "0",
+          "tick_id": "1"
+        },
+        "event": {
+          "context": {
+            "world_id": "world:test",
+            "branch_id": "branch:test",
+            "schema_version": "0.1.0"
+          },
+          "id": "event:test",
+          "revision": "1"
+        },
+        "vehicle": {
+          "context": {
+            "world_id": "world:test",
+            "branch_id": "branch:test",
+            "schema_version": "0.1.0"
+          },
+          "id": "vehicle:a",
+          "revision": "1"
+        },
+        "source": {
+          "context": {
+            "world_id": "world:test",
+            "branch_id": "branch:test",
+            "schema_version": "0.1.0"
+          },
+          "id": "port:a",
+          "revision": "1"
+        },
+        "port": {
+          "contract": "fictional-fixture",
+          "record_id": "rule:test",
+          "version": "0.1.0",
+          "revision": "1"
+        },
+        "unit": "item",
+        "quantity": 3,
+        "allocation": {
+          "context": {
+            "world_id": "world:test",
+            "branch_id": "branch:test",
+            "schema_version": "0.1.0"
+          },
+          "id": "reservation:a",
+          "revision": "1"
+        },
+        "receipt": {
+          "context": {
+            "world_id": "world:test",
+            "branch_id": "branch:test",
+            "schema_version": "0.1.0"
+          },
+          "id": "receipt:a",
+          "revision": "1"
+        },
+        "actual_delivery": 2,
+        "state": "partial"
+      }
+    }
+  },
+  {
+    "id": "P09",
+    "package": "f15-f16-f18",
+    "record_type": "RegionalHandoffBundle",
+    "issue": "Transfer.commit_seqとbundle.commit_seqが不一致（意味・順序照合が必要）",
+    "shape_valid": true,
+    "local_accepted": true,
+    "full_contract_expected": "explicit applicability/scope/units or sequence semantics; reject if inconsistent with resolved contract",
+    "classification": "ambiguous_boundary_requires_resolution",
+    "input": {
+      "kind": "RegionalHandoffBundle",
+      "record": {
+        "context": {
+          "world_id": "world:test",
+          "branch_id": "branch:test",
+          "schema_version": "0.1.0"
+        },
+        "self": {
+          "context": {
+            "world_id": "world:test",
+            "branch_id": "branch:test",
+            "schema_version": "0.1.0"
+          },
+          "id": "record:test",
+          "revision": "1"
+        },
+        "as_of": {
+          "world_time_us": "30",
+          "world_min": "0",
+          "tick_id": "1"
+        },
+        "event": {
+          "context": {
+            "world_id": "world:test",
+            "branch_id": "branch:test",
+            "schema_version": "0.1.0"
+          },
+          "id": "event:test",
+          "revision": "1"
+        },
+        "transfer": {
+          "self": {
+            "context": {
+              "world_id": "world:test",
+              "branch_id": "branch:test",
+              "schema_version": "0.1.0"
+            },
+            "id": "transfer:a",
+            "revision": "1"
+          },
+          "entity": {
+            "context": {
+              "world_id": "world:test",
+              "branch_id": "branch:test",
+              "schema_version": "0.1.0"
+            },
+            "id": "liv:a",
+            "revision": "1"
+          },
+          "source_region": "region:a",
+          "destination_region": "region:b",
+          "old_epoch": "1",
+          "next_epoch": "2",
+          "status": "committed",
+          "commit_seq": "2"
+        },
+        "state": "committed",
+        "checkpoint": {
+          "contract": "fictional-fixture",
+          "record_id": "rule:test",
+          "version": "0.1.0",
+          "revision": "1"
+        },
+        "commit_seq": "3",
+        "receipt_refs": [
+          {
+            "context": {
+              "world_id": "world:test",
+              "branch_id": "branch:test",
+              "schema_version": "0.1.0"
+            },
+            "id": "receipt:a",
+            "revision": "1"
+          }
+        ],
+        "lease": {
+          "context": {
+            "world_id": "world:test",
+            "branch_id": "branch:test",
+            "schema_version": "0.1.0"
+          },
+          "id": "lease:a",
+          "revision": "1"
+        },
+        "remaining": {
+          "contract": "fictional-fixture",
+          "record_id": "rule:test",
+          "version": "0.1.0",
+          "revision": "1"
+        }
+      }
+    }
+  },
+  {
+    "id": "P10",
+    "package": "f15-f16-f18",
+    "record_type": "PopulationRepresentationCore pair",
+    "issue": "別地域集約に明示個体IDが同時に重複",
+    "shape_valid": true,
+    "local_accepted": true,
+    "full_contract_expected": "reject overlapping explicit identity",
+    "classification": "cross_record_test_required",
+    "input": [
+      {
+        "kind": "PopulationRepresentationCore",
+        "record": {
+          "context": {
+            "world_id": "world:test",
+            "branch_id": "branch:test",
+            "schema_version": "0.1.0"
+          },
+          "self": {
+            "context": {
+              "world_id": "world:test",
+              "branch_id": "branch:test",
+              "schema_version": "0.1.0"
+            },
+            "id": "record:test",
+            "revision": "1"
+          },
+          "as_of": {
+            "world_time_us": "30",
+            "world_min": "0",
+            "tick_id": "1"
+          },
+          "event": {
+            "context": {
+              "world_id": "world:test",
+              "branch_id": "branch:test",
+              "schema_version": "0.1.0"
+            },
+            "id": "event:test",
+            "revision": "1"
+          },
+          "region": {
+            "context": {
+              "world_id": "world:test",
+              "branch_id": "branch:test",
+              "schema_version": "0.1.0"
+            },
+            "id": "region:a",
+            "revision": "1"
+          },
+          "species": {
+            "contract": "fictional-fixture",
+            "record_id": "rule:test",
+            "version": "0.1.0",
+            "revision": "1"
+          },
+          "explicit_ids": [
+            {
+              "context": {
+                "world_id": "world:test",
+                "branch_id": "branch:test",
+                "schema_version": "0.1.0"
+              },
+              "id": "liv:a",
+              "revision": "1"
+            },
+            {
+              "context": {
+                "world_id": "world:test",
+                "branch_id": "branch:test",
+                "schema_version": "0.1.0"
+              },
+              "id": "liv:b",
+              "revision": "1"
+            }
+          ],
+          "explicit_count": "2",
+          "anonymous_count": "8",
+          "total_count": "10",
+          "source_ledger": {
+            "contract": "fictional-fixture",
+            "record_id": "rule:test",
+            "version": "0.1.0",
+            "revision": "1"
+          }
+        }
+      },
+      {
+        "kind": "PopulationRepresentationCore",
+        "record": {
+          "context": {
+            "world_id": "world:test",
+            "branch_id": "branch:test",
+            "schema_version": "0.1.0"
+          },
+          "self": {
+            "context": {
+              "world_id": "world:test",
+              "branch_id": "branch:test",
+              "schema_version": "0.1.0"
+            },
+            "id": "record:second",
+            "revision": "1"
+          },
+          "as_of": {
+            "world_time_us": "30",
+            "world_min": "0",
+            "tick_id": "1"
+          },
+          "event": {
+            "context": {
+              "world_id": "world:test",
+              "branch_id": "branch:test",
+              "schema_version": "0.1.0"
+            },
+            "id": "event:test",
+            "revision": "1"
+          },
+          "region": {
+            "context": {
+              "world_id": "world:test",
+              "branch_id": "branch:test",
+              "schema_version": "0.1.0"
+            },
+            "id": "region:other",
+            "revision": "1"
+          },
+          "species": {
+            "contract": "fictional-fixture",
+            "record_id": "rule:test",
+            "version": "0.1.0",
+            "revision": "1"
+          },
+          "explicit_ids": [
+            {
+              "context": {
+                "world_id": "world:test",
+                "branch_id": "branch:test",
+                "schema_version": "0.1.0"
+              },
+              "id": "liv:a",
+              "revision": "1"
+            },
+            {
+              "context": {
+                "world_id": "world:test",
+                "branch_id": "branch:test",
+                "schema_version": "0.1.0"
+              },
+              "id": "liv:b",
+              "revision": "1"
+            }
+          ],
+          "explicit_count": "2",
+          "anonymous_count": "8",
+          "total_count": "10",
+          "source_ledger": {
+            "contract": "fictional-fixture",
+            "record_id": "rule:test",
+            "version": "0.1.0",
+            "revision": "1"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "P11",
+    "package": "f05-f06-f10",
+    "record_type": "AllocationCore pair",
+    "issue": "同一資源・同一期間の二引当、人工capacity=1: 合計2",
+    "shape_valid": true,
+    "local_accepted": true,
+    "full_contract_expected": "reject overbooking at authority",
+    "classification": "cross_record_test_required",
+    "input": [
+      {
+        "kind": "AllocationCore",
+        "record": {
+          "context": {
+            "world_id": "world:test",
+            "branch_id": "branch:test",
+            "schema_version": "0.1.0"
+          },
+          "self": {
+            "context": {
+              "world_id": "world:test",
+              "branch_id": "branch:test",
+              "schema_version": "0.1.0"
+            },
+            "id": "record:test",
+            "revision": "1"
+          },
+          "as_of": {
+            "world_time_us": "10",
+            "world_min": "0",
+            "tick_id": "1"
+          },
+          "event": {
+            "context": {
+              "world_id": "world:test",
+              "branch_id": "branch:test",
+              "schema_version": "0.1.0"
+            },
+            "id": "event:test",
+            "revision": "1"
+          },
+          "reservation": {
+            "context": {
+              "world_id": "world:test",
+              "branch_id": "branch:test",
+              "schema_version": "0.1.0"
+            },
+            "id": "reservation:a",
+            "revision": "1"
+          },
+          "claim": {
+            "resource": {
+              "context": {
+                "world_id": "world:test",
+                "branch_id": "branch:test",
+                "schema_version": "0.1.0"
+              },
+              "id": "resource:a",
+              "revision": "1"
+            },
+            "kind": "seat",
+            "start_us": "0",
+            "end_us": "10",
+            "quantity": 1,
+            "unit": "item",
+            "compatibility_rule": null
+          },
+          "allocated": 1,
+          "used": 0,
+          "released": 0,
+          "status": "held"
+        }
+      },
+      {
+        "kind": "AllocationCore",
+        "record": {
+          "context": {
+            "world_id": "world:test",
+            "branch_id": "branch:test",
+            "schema_version": "0.1.0"
+          },
+          "self": {
+            "context": {
+              "world_id": "world:test",
+              "branch_id": "branch:test",
+              "schema_version": "0.1.0"
+            },
+            "id": "record:second",
+            "revision": "1"
+          },
+          "as_of": {
+            "world_time_us": "10",
+            "world_min": "0",
+            "tick_id": "1"
+          },
+          "event": {
+            "context": {
+              "world_id": "world:test",
+              "branch_id": "branch:test",
+              "schema_version": "0.1.0"
+            },
+            "id": "event:test",
+            "revision": "1"
+          },
+          "reservation": {
+            "context": {
+              "world_id": "world:test",
+              "branch_id": "branch:test",
+              "schema_version": "0.1.0"
+            },
+            "id": "reservation:second",
+            "revision": "1"
+          },
+          "claim": {
+            "resource": {
+              "context": {
+                "world_id": "world:test",
+                "branch_id": "branch:test",
+                "schema_version": "0.1.0"
+              },
+              "id": "resource:a",
+              "revision": "1"
+            },
+            "kind": "seat",
+            "start_us": "0",
+            "end_us": "10",
+            "quantity": 1,
+            "unit": "item",
+            "compatibility_rule": null
+          },
+          "allocated": 1,
+          "used": 0,
+          "released": 0,
+          "status": "held"
+        }
+      }
+    ]
+  },
+  {
+    "id": "P12",
+    "package": "f07",
+    "record_type": "ReceptionCore + PresentationCore",
+    "issue": "非許可受領を参照する許可済み投影",
+    "shape_valid": true,
+    "local_accepted": true,
+    "full_contract_expected": "reject unauthorized projection",
+    "classification": "cross_record_test_required",
+    "input": [
+      {
+        "kind": "ReceptionCore",
+        "record": {
+          "context": {
+            "world_id": "world:test",
+            "branch_id": "branch:test",
+            "schema_version": "0.1.0"
+          },
+          "self": {
+            "context": {
+              "world_id": "world:test",
+              "branch_id": "branch:test",
+              "schema_version": "0.1.0"
+            },
+            "id": "record:test",
+            "revision": "1"
+          },
+          "as_of": {
+            "world_time_us": "30",
+            "world_min": "0",
+            "tick_id": "1"
+          },
+          "event": {
+            "context": {
+              "world_id": "world:test",
+              "branch_id": "branch:test",
+              "schema_version": "0.1.0"
+            },
+            "id": "event:test",
+            "revision": "1"
+          },
+          "listener": {
+            "context": {
+              "world_id": "world:test",
+              "branch_id": "branch:test",
+              "schema_version": "0.1.0"
+            },
+            "id": "liv:b",
+            "revision": "1"
+          },
+          "utterance": {
+            "context": {
+              "world_id": "world:test",
+              "branch_id": "branch:test",
+              "schema_version": "0.1.0"
+            },
+            "id": "utterance:a",
+            "revision": "1"
+          },
+          "received_at": null,
+          "access": "denied",
+          "perception": "none",
+          "fragment": null,
+          "understanding": "none",
+          "observation": null
+        }
+      },
+      {
+        "kind": "PresentationCore",
+        "record": {
+          "context": {
+            "world_id": "world:test",
+            "branch_id": "branch:test",
+            "schema_version": "0.1.0"
+          },
+          "self": {
+            "context": {
+              "world_id": "world:test",
+              "branch_id": "branch:test",
+              "schema_version": "0.1.0"
+            },
+            "id": "record:projection",
+            "revision": "1"
+          },
+          "as_of": {
+            "world_time_us": "30",
+            "world_min": "0",
+            "tick_id": "1"
+          },
+          "event": {
+            "context": {
+              "world_id": "world:test",
+              "branch_id": "branch:test",
+              "schema_version": "0.1.0"
+            },
+            "id": "event:test",
+            "revision": "1"
+          },
+          "player": {
+            "context": {
+              "world_id": "world:test",
+              "branch_id": "branch:test",
+              "schema_version": "0.1.0"
+            },
+            "id": "player:a",
+            "revision": "1"
+          },
+          "utterance": {
+            "context": {
+              "world_id": "world:test",
+              "branch_id": "branch:test",
+              "schema_version": "0.1.0"
+            },
+            "id": "utterance:a",
+            "revision": "1"
+          },
+          "reception": {
+            "context": {
+              "world_id": "world:test",
+              "branch_id": "branch:test",
+              "schema_version": "0.1.0"
+            },
+            "id": "record:test",
+            "revision": "1"
+          },
+          "fragment": {
+            "contract": "fictional-fixture",
+            "record_id": "payload:test",
+            "version": "0.1.0",
+            "revision": "1"
+          },
+          "access": "allowed",
+          "locale": "ja",
+          "status": "voice_ready",
+          "audio": {
+            "contract": "fictional-fixture",
+            "record_id": "payload:test",
+            "version": "0.1.0",
+            "revision": "1"
+          },
+          "subtitle": {
+            "contract": "fictional-fixture",
+            "record_id": "payload:test",
+            "version": "0.1.0",
+            "revision": "1"
+          },
+          "voice_profile": {
+            "contract": "fictional-fixture",
+            "record_id": "payload:test",
+            "version": "0.1.0",
+            "revision": "1"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "P13",
+    "package": "f08",
+    "record_type": "ActionAttemptCore + OutcomeCore",
+    "issue": "同一actionを参照するoutcomeのreceiptが別command",
+    "shape_valid": true,
+    "local_accepted": true,
+    "full_contract_expected": "reject unrelated receipt",
+    "classification": "cross_record_test_required",
+    "input": [
+      {
+        "kind": "ActionAttemptCore",
+        "record": {
+          "context": {
+            "world_id": "world:test",
+            "branch_id": "branch:test",
+            "schema_version": "0.1.0"
+          },
+          "self": {
+            "context": {
+              "world_id": "world:test",
+              "branch_id": "branch:test",
+              "schema_version": "0.1.0"
+            },
+            "id": "action:a",
+            "revision": "1"
+          },
+          "as_of": {
+            "world_time_us": "30",
+            "world_min": "0",
+            "tick_id": "1"
+          },
+          "event": {
+            "context": {
+              "world_id": "world:test",
+              "branch_id": "branch:test",
+              "schema_version": "0.1.0"
+            },
+            "id": "event:test",
+            "revision": "1"
+          },
+          "actor": {
+            "context": {
+              "world_id": "world:test",
+              "branch_id": "branch:test",
+              "schema_version": "0.1.0"
+            },
+            "id": "liv:a",
+            "revision": "1"
+          },
+          "intent": {
+            "context": {
+              "world_id": "world:test",
+              "branch_id": "branch:test",
+              "schema_version": "0.1.0"
+            },
+            "id": "intent:a",
+            "revision": "1"
+          },
+          "plan": {
+            "context": {
+              "world_id": "world:test",
+              "branch_id": "branch:test",
+              "schema_version": "0.1.0"
+            },
+            "id": "plan:a",
+            "revision": "1"
+          },
+          "command": {
+            "context": {
+              "world_id": "world:test",
+              "branch_id": "branch:test",
+              "schema_version": "0.1.0"
+            },
+            "command_id": "command:a",
+            "actor_id": "liv:a",
+            "controller_id": "controller:a",
+            "authority_region": "region:a",
+            "authority_epoch": "1",
+            "expected_revisions": [
+              {
+                "context": {
+                  "world_id": "world:test",
+                  "branch_id": "branch:test",
+                  "schema_version": "0.1.0"
+                },
+                "id": "liv:a",
+                "revision": "1"
+              }
+            ],
+            "intent_ref": {
+              "contract": "fictional-fixture",
+              "record_id": "payload:test",
+              "version": "0.1.0",
+              "revision": "1"
+            },
+            "payload_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "submitted_at": {
+              "world_time_us": "3",
+              "world_min": "0",
+              "tick_id": "1"
+            }
+          },
+          "lease": {
+            "context": {
+              "world_id": "world:test",
+              "branch_id": "branch:test",
+              "schema_version": "0.1.0"
+            },
+            "lease_id": "lease:a",
+            "individual": {
+              "context": {
+                "world_id": "world:test",
+                "branch_id": "branch:test",
+                "schema_version": "0.1.0"
+              },
+              "id": "liv:a",
+              "revision": "1"
+            },
+            "controller_id": "controller:a",
+            "lease_epoch": "1",
+            "delegation_ref": null,
+            "effective_from": {
+              "world_time_us": "0",
+              "world_min": "0",
+              "tick_id": "1"
+            },
+            "effective_until": null,
+            "status": "active"
+          },
+          "target": {
+            "context": {
+              "world_id": "world:test",
+              "branch_id": "branch:test",
+              "schema_version": "0.1.0"
+            },
+            "id": "object:a",
+            "revision": "1"
+          },
+          "state": "executing",
+          "reservations": [],
+          "start": {
+            "world_time_us": "5",
+            "world_min": "0",
+            "tick_id": "1"
+          },
+          "end": null
+        }
+      },
+      {
+        "kind": "OutcomeCore",
+        "record": {
+          "context": {
+            "world_id": "world:test",
+            "branch_id": "branch:test",
+            "schema_version": "0.1.0"
+          },
+          "self": {
+            "context": {
+              "world_id": "world:test",
+              "branch_id": "branch:test",
+              "schema_version": "0.1.0"
+            },
+            "id": "record:test",
+            "revision": "1"
+          },
+          "as_of": {
+            "world_time_us": "30",
+            "world_min": "0",
+            "tick_id": "1"
+          },
+          "event": {
+            "context": {
+              "world_id": "world:test",
+              "branch_id": "branch:test",
+              "schema_version": "0.1.0"
+            },
+            "id": "event:test",
+            "revision": "1"
+          },
+          "attempt": {
+            "context": {
+              "world_id": "world:test",
+              "branch_id": "branch:test",
+              "schema_version": "0.1.0"
+            },
+            "id": "action:a",
+            "revision": "1"
+          },
+          "state": "success",
+          "actual_refs": [
+            {
+              "contract": "fictional-fixture",
+              "record_id": "payload:test",
+              "version": "0.1.0",
+              "revision": "1"
+            }
+          ],
+          "progress": [
+            {
+              "context": {
+                "world_id": "world:test",
+                "branch_id": "branch:test",
+                "schema_version": "0.1.0"
+              },
+              "id": "progress:a",
+              "revision": "1"
+            }
+          ],
+          "remaining": null,
+          "reason": null,
+          "receipt": {
+            "context": {
+              "world_id": "world:test",
+              "branch_id": "branch:test",
+              "schema_version": "0.1.0"
+            },
+            "command_id": "command:other",
+            "payload_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "status": "committed",
+            "commit_seq": "1",
+            "outcome_ref": {
+              "contract": "fictional-fixture",
+              "record_id": "payload:test",
+              "version": "0.1.0",
+              "revision": "1"
+            },
+            "reason": null
+          }
+        }
+      }
+    ]
+  }
+]

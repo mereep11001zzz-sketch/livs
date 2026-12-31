@@ -1,0 +1,818 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:livs:f05-f06-f10:design-supplement:0.1.0",
+  "title": "LIVS S05 limited envelope contracts, not full runtime implementation",
+  "$defs": {
+    "BodyStateCore": {
+      "type": "object",
+      "properties": {
+        "context": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/WorldContext"
+        },
+        "self": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+        },
+        "as_of": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/TimeRef"
+        },
+        "event": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+        },
+        "individual": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+        },
+        "anatomy": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/PayloadRef"
+        },
+        "regions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveID"
+              },
+              "mass_kg": {
+                "anyOf": [
+                  {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "fatigue": {
+                "anyOf": [
+                  {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "id",
+              "mass_kg",
+              "fatigue"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "systemic_ref": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/PayloadRef"
+        },
+        "bio_clock": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/BioClock"
+        },
+        "status": {
+          "enum": [
+            "alive",
+            "incapacitated",
+            "recovery_pending",
+            "recovering",
+            "deceased"
+          ]
+        }
+      },
+      "required": [
+        "context",
+        "self",
+        "as_of",
+        "event",
+        "individual",
+        "anatomy",
+        "regions",
+        "systemic_ref",
+        "bio_clock",
+        "status"
+      ],
+      "additionalProperties": false
+    },
+    "DerivedBodyCore": {
+      "type": "object",
+      "properties": {
+        "context": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/WorldContext"
+        },
+        "self": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+        },
+        "as_of": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/TimeRef"
+        },
+        "event": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+        },
+        "body": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+        },
+        "geometry": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/PayloadRef"
+        },
+        "contact": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/PayloadRef"
+        },
+        "mass_projection": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/PayloadRef"
+        },
+        "capability": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/PayloadRef"
+        },
+        "render": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/PayloadRef"
+        },
+        "evidence": {
+          "enum": [
+            "unknown",
+            "candidate",
+            "limited_verified",
+            "accepted"
+          ]
+        }
+      },
+      "required": [
+        "context",
+        "self",
+        "as_of",
+        "event",
+        "body",
+        "geometry",
+        "contact",
+        "mass_projection",
+        "capability",
+        "render",
+        "evidence"
+      ],
+      "additionalProperties": false
+    },
+    "HealthEpisodeCore": {
+      "type": "object",
+      "properties": {
+        "context": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/WorldContext"
+        },
+        "self": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+        },
+        "as_of": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/TimeRef"
+        },
+        "event": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+        },
+        "individual": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+        },
+        "baseline_function": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/PayloadRef"
+        },
+        "progress": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "clinician": {
+          "anyOf": [
+            {
+              "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "skill_snapshot": {
+          "anyOf": [
+            {
+              "$ref": "urn:livs:world101:contract:0.1.0#/$defs/PayloadRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "service_event": {
+          "anyOf": [
+            {
+              "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "status": {
+          "enum": [
+            "pending",
+            "recovering",
+            "complete",
+            "interrupted"
+          ]
+        },
+        "rate_rule": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/PayloadRef"
+        }
+      },
+      "required": [
+        "context",
+        "self",
+        "as_of",
+        "event",
+        "individual",
+        "baseline_function",
+        "progress",
+        "clinician",
+        "skill_snapshot",
+        "service_event",
+        "status",
+        "rate_rule"
+      ],
+      "additionalProperties": false
+    },
+    "EnvironmentSnapshotCore": {
+      "type": "object",
+      "properties": {
+        "context": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/WorldContext"
+        },
+        "self": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+        },
+        "as_of": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/TimeRef"
+        },
+        "event": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+        },
+        "region": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+        },
+        "clock_rule": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/PayloadRef"
+        },
+        "temperature_K": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "water_kg": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "origin": {
+          "enum": [
+            "computed",
+            "estimated",
+            "observed",
+            "unknown"
+          ]
+        },
+        "quality_ref": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/PayloadRef"
+        }
+      },
+      "required": [
+        "context",
+        "self",
+        "as_of",
+        "event",
+        "region",
+        "clock_rule",
+        "temperature_K",
+        "water_kg",
+        "origin",
+        "quality_ref"
+      ],
+      "additionalProperties": false
+    },
+    "NaturalStockCore": {
+      "type": "object",
+      "properties": {
+        "context": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/WorldContext"
+        },
+        "self": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+        },
+        "as_of": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/TimeRef"
+        },
+        "event": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+        },
+        "region": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+        },
+        "material": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/PayloadRef"
+        },
+        "total": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "extractable": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "unit": {
+          "enum": [
+            "kg",
+            "m3",
+            "item"
+          ]
+        },
+        "renewal_rule": {
+          "anyOf": [
+            {
+              "$ref": "urn:livs:world101:contract:0.1.0#/$defs/PayloadRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "context",
+        "self",
+        "as_of",
+        "event",
+        "region",
+        "material",
+        "total",
+        "extractable",
+        "unit",
+        "renewal_rule"
+      ],
+      "additionalProperties": false
+    },
+    "EnvironmentalFluxCore": {
+      "type": "object",
+      "properties": {
+        "context": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/WorldContext"
+        },
+        "self": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+        },
+        "as_of": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/TimeRef"
+        },
+        "event": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "sink": {
+          "anyOf": [
+            {
+              "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "amount": {
+          "type": "number",
+          "minimum": 0
+        },
+        "unit": {
+          "enum": [
+            "kg",
+            "m3",
+            "J",
+            "item"
+          ]
+        },
+        "start": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/TimeRef"
+        },
+        "end": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/TimeRef"
+        },
+        "boundary": {
+          "enum": [
+            "internal",
+            "external_in",
+            "external_out"
+          ]
+        },
+        "basis": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/PayloadRef"
+        }
+      },
+      "required": [
+        "context",
+        "self",
+        "as_of",
+        "event",
+        "source",
+        "sink",
+        "amount",
+        "unit",
+        "start",
+        "end",
+        "boundary",
+        "basis"
+      ],
+      "additionalProperties": false
+    },
+    "AllocationCore": {
+      "type": "object",
+      "properties": {
+        "context": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/WorldContext"
+        },
+        "self": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+        },
+        "as_of": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/TimeRef"
+        },
+        "event": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+        },
+        "reservation": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+        },
+        "claim": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/Claim"
+        },
+        "allocated": {
+          "type": "number",
+          "minimum": 0
+        },
+        "used": {
+          "type": "number",
+          "minimum": 0
+        },
+        "released": {
+          "type": "number",
+          "minimum": 0
+        },
+        "status": {
+          "enum": [
+            "held",
+            "active",
+            "consumed",
+            "released",
+            "expired"
+          ]
+        }
+      },
+      "required": [
+        "context",
+        "self",
+        "as_of",
+        "event",
+        "reservation",
+        "claim",
+        "allocated",
+        "used",
+        "released",
+        "status"
+      ],
+      "additionalProperties": false
+    },
+    "FulfillmentCore": {
+      "type": "object",
+      "properties": {
+        "context": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/WorldContext"
+        },
+        "self": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+        },
+        "as_of": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/TimeRef"
+        },
+        "event": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+        },
+        "reservation": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+        },
+        "target": {
+          "type": "number",
+          "minimum": 0
+        },
+        "committed": {
+          "type": "number",
+          "minimum": 0
+        },
+        "remaining": {
+          "type": "number",
+          "minimum": 0
+        },
+        "unit": {
+          "enum": [
+            "item",
+            "kg",
+            "L",
+            "m",
+            "J",
+            "kWh",
+            "service"
+          ]
+        },
+        "state": {
+          "enum": [
+            "pending",
+            "partial",
+            "complete",
+            "cancelled",
+            "failed",
+            "interrupted"
+          ]
+        }
+      },
+      "required": [
+        "context",
+        "self",
+        "as_of",
+        "event",
+        "reservation",
+        "target",
+        "committed",
+        "remaining",
+        "unit",
+        "state"
+      ],
+      "additionalProperties": false
+    },
+    "SupplyReceiptCore": {
+      "type": "object",
+      "properties": {
+        "context": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/WorldContext"
+        },
+        "self": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+        },
+        "as_of": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/TimeRef"
+        },
+        "event": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+        },
+        "source_port": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+        },
+        "sink_port": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+        },
+        "start": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/TimeRef"
+        },
+        "end": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/TimeRef"
+        },
+        "unit": {
+          "enum": [
+            "kg",
+            "L",
+            "m3",
+            "J",
+            "kWh",
+            "data_unit"
+          ]
+        },
+        "requested": {
+          "type": "number",
+          "minimum": 0
+        },
+        "allocated": {
+          "type": "number",
+          "minimum": 0
+        },
+        "delivered": {
+          "type": "number",
+          "minimum": 0
+        },
+        "loss": {
+          "type": "number",
+          "minimum": 0
+        },
+        "returned": {
+          "type": "number",
+          "minimum": 0
+        },
+        "unused": {
+          "type": "number",
+          "minimum": 0
+        },
+        "limit": {
+          "type": "number",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "context",
+        "self",
+        "as_of",
+        "event",
+        "source_port",
+        "sink_port",
+        "start",
+        "end",
+        "unit",
+        "requested",
+        "allocated",
+        "delivered",
+        "loss",
+        "returned",
+        "unused",
+        "limit"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "BodyStateCore"
+        },
+        "record": {
+          "$ref": "#/$defs/BodyStateCore"
+        }
+      },
+      "required": [
+        "kind",
+        "record"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "DerivedBodyCore"
+        },
+        "record": {
+          "$ref": "#/$defs/DerivedBodyCore"
+        }
+      },
+      "required": [
+        "kind",
+        "record"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "HealthEpisodeCore"
+        },
+        "record": {
+          "$ref": "#/$defs/HealthEpisodeCore"
+        }
+      },
+      "required": [
+        "kind",
+        "record"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "EnvironmentSnapshotCore"
+        },
+        "record": {
+          "$ref": "#/$defs/EnvironmentSnapshotCore"
+        }
+      },
+      "required": [
+        "kind",
+        "record"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "NaturalStockCore"
+        },
+        "record": {
+          "$ref": "#/$defs/NaturalStockCore"
+        }
+      },
+      "required": [
+        "kind",
+        "record"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "EnvironmentalFluxCore"
+        },
+        "record": {
+          "$ref": "#/$defs/EnvironmentalFluxCore"
+        }
+      },
+      "required": [
+        "kind",
+        "record"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "AllocationCore"
+        },
+        "record": {
+          "$ref": "#/$defs/AllocationCore"
+        }
+      },
+      "required": [
+        "kind",
+        "record"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "FulfillmentCore"
+        },
+        "record": {
+          "$ref": "#/$defs/FulfillmentCore"
+        }
+      },
+      "required": [
+        "kind",
+        "record"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "SupplyReceiptCore"
+        },
+        "record": {
+          "$ref": "#/$defs/SupplyReceiptCore"
+        }
+      },
+      "required": [
+        "kind",
+        "record"
+      ],
+      "additionalProperties": false
+    }
+  ]
+}

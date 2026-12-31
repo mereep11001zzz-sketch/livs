@@ -1,0 +1,739 @@
+{
+  "source_blob_hashes": {
+    "world-contract.schema.json": "a87c3b55caf084c3c4673dfc04279b43cf854605",
+    "f01-f02-supplement.schema.json": "c5a718f75d6f038a61ea9e2fefee249a3cca3af0",
+    "f03-f09-supplement.schema.json": "9a672f6dfe16d12ca3040606be083d894b1eb45e",
+    "f04-supplement.schema.json": "6448612ebf5e99bbbfdae0ccb4e8ba0ccee8364a",
+    "f05-f06-f10-supplement.schema.json": "1ad2cbd70adca6284fe98622a1f13e8d1d2ce105",
+    "f07-supplement.schema.json": "246370dbf221c2a109061965afd7e79996a075a8",
+    "f08-supplement.schema.json": "d2008d2acbb50268c9c5920e58ccb2b1b786f0dd"
+  },
+  "requirements": 68,
+  "future_cases": 136,
+  "integration_future_cases": 12,
+  "product_tests_run": 0,
+  "core_types": 15,
+  "by_stage": {
+    "shape": 45,
+    "semantics": 57
+  },
+  "matches": 102,
+  "total": 102,
+  "scope": "artificial shapes and single-record local semantics only; not physical building, society, law, permission resolution, actual input/render/audio/Win/FPS or cross-record tests",
+  "results": [
+    {
+      "name": "FacilitySpaceCore nominal",
+      "stage": "shape",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "name": "FacilitySpaceCore missing event",
+      "stage": "shape",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "FacilitySpaceCore extra field",
+      "stage": "shape",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "FacilitySpaceCore local meaning",
+      "stage": "semantics",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "name": "FacilitySpaceCore cross branch",
+      "stage": "semantics",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "PhysicalPortalCore nominal",
+      "stage": "shape",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "name": "PhysicalPortalCore missing event",
+      "stage": "shape",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "PhysicalPortalCore extra field",
+      "stage": "shape",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "PhysicalPortalCore local meaning",
+      "stage": "semantics",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "name": "PhysicalPortalCore cross branch",
+      "stage": "semantics",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "FacilityUseAssessmentCore nominal",
+      "stage": "shape",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "name": "FacilityUseAssessmentCore missing event",
+      "stage": "shape",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "FacilityUseAssessmentCore extra field",
+      "stage": "shape",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "FacilityUseAssessmentCore local meaning",
+      "stage": "semantics",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "name": "FacilityUseAssessmentCore cross branch",
+      "stage": "semantics",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "ConstructionProgressCore nominal",
+      "stage": "shape",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "name": "ConstructionProgressCore missing event",
+      "stage": "shape",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "ConstructionProgressCore extra field",
+      "stage": "shape",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "ConstructionProgressCore local meaning",
+      "stage": "semantics",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "name": "ConstructionProgressCore cross branch",
+      "stage": "semantics",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "SpaceEnvironmentCore nominal",
+      "stage": "shape",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "name": "SpaceEnvironmentCore missing event",
+      "stage": "shape",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "SpaceEnvironmentCore extra field",
+      "stage": "shape",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "SpaceEnvironmentCore local meaning",
+      "stage": "semantics",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "name": "SpaceEnvironmentCore cross branch",
+      "stage": "semantics",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "RelationshipLink nominal",
+      "stage": "shape",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "name": "RelationshipLink missing event",
+      "stage": "shape",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "RelationshipLink extra field",
+      "stage": "shape",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "RelationshipLink local meaning",
+      "stage": "semantics",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "name": "RelationshipLink cross branch",
+      "stage": "semantics",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "ConsentDecision nominal",
+      "stage": "shape",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "name": "ConsentDecision missing event",
+      "stage": "shape",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "ConsentDecision extra field",
+      "stage": "shape",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "ConsentDecision local meaning",
+      "stage": "semantics",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "name": "ConsentDecision cross branch",
+      "stage": "semantics",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "PolicyImplementation nominal",
+      "stage": "shape",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "name": "PolicyImplementation missing event",
+      "stage": "shape",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "PolicyImplementation extra field",
+      "stage": "shape",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "PolicyImplementation local meaning",
+      "stage": "semantics",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "name": "PolicyImplementation cross branch",
+      "stage": "semantics",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "CompensationCase nominal",
+      "stage": "shape",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "name": "CompensationCase missing event",
+      "stage": "shape",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "CompensationCase extra field",
+      "stage": "shape",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "CompensationCase local meaning",
+      "stage": "semantics",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "name": "CompensationCase cross branch",
+      "stage": "semantics",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "FictionalRestriction nominal",
+      "stage": "shape",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "name": "FictionalRestriction missing event",
+      "stage": "shape",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "FictionalRestriction extra field",
+      "stage": "shape",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "FictionalRestriction local meaning",
+      "stage": "semantics",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "name": "FictionalRestriction cross branch",
+      "stage": "semantics",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "UIProjection nominal",
+      "stage": "shape",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "name": "UIProjection missing event",
+      "stage": "shape",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "UIProjection extra field",
+      "stage": "shape",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "UIProjection local meaning",
+      "stage": "semantics",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "name": "UIProjection cross branch",
+      "stage": "semantics",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "RenderProjection nominal",
+      "stage": "shape",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "name": "RenderProjection missing event",
+      "stage": "shape",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "RenderProjection extra field",
+      "stage": "shape",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "RenderProjection local meaning",
+      "stage": "semantics",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "name": "RenderProjection cross branch",
+      "stage": "semantics",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "AssetImportManifest nominal",
+      "stage": "shape",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "name": "AssetImportManifest missing event",
+      "stage": "shape",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "AssetImportManifest extra field",
+      "stage": "shape",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "AssetImportManifest local meaning",
+      "stage": "semantics",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "name": "AssetImportManifest cross branch",
+      "stage": "semantics",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "VoiceRenderManifest nominal",
+      "stage": "shape",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "name": "VoiceRenderManifest missing event",
+      "stage": "shape",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "VoiceRenderManifest extra field",
+      "stage": "shape",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "VoiceRenderManifest local meaning",
+      "stage": "semantics",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "name": "VoiceRenderManifest cross branch",
+      "stage": "semantics",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "RuntimeMeasurement nominal",
+      "stage": "shape",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "name": "RuntimeMeasurement missing event",
+      "stage": "shape",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "RuntimeMeasurement extra field",
+      "stage": "shape",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "RuntimeMeasurement local meaning",
+      "stage": "semantics",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "name": "RuntimeMeasurement cross branch",
+      "stage": "semantics",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "FacilitySpaceCore negative parent",
+      "stage": "semantics",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "PhysicalPortalCore negative endpoint_B",
+      "stage": "semantics",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "FacilityUseAssessmentCore negative rights",
+      "stage": "semantics",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "FacilityUseAssessmentCore negative supply",
+      "stage": "semantics",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "ConstructionProgressCore negative remaining",
+      "stage": "semantics",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "SpaceEnvironmentCore negative data_status",
+      "stage": "semantics",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "RelationshipLink negative person_B",
+      "stage": "semantics",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "ConsentDecision negative effective_until",
+      "stage": "semantics",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "PolicyImplementation negative actual_service_refs",
+      "stage": "semantics",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "CompensationCase negative state",
+      "stage": "semantics",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "CompensationCase negative remaining_obligation",
+      "stage": "semantics",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "FictionalRestriction negative release_event",
+      "stage": "semantics",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "UIProjection negative access",
+      "stage": "semantics",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "UIProjection negative receipt",
+      "stage": "semantics",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "RenderProjection negative presentation_only",
+      "stage": "semantics",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "AssetImportManifest negative licence",
+      "stage": "semantics",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "VoiceRenderManifest negative access",
+      "stage": "semantics",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "VoiceRenderManifest negative audio",
+      "stage": "semantics",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "RuntimeMeasurement negative result",
+      "stage": "semantics",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "FacilityUseAssessmentCore alternate physical",
+      "stage": "semantics",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "name": "ConstructionProgressCore alternate state",
+      "stage": "semantics",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "name": "ConsentDecision alternate state",
+      "stage": "semantics",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "name": "CompensationCase alternate state",
+      "stage": "semantics",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "name": "UIProjection alternate state",
+      "stage": "semantics",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "name": "RenderProjection alternate lod",
+      "stage": "semantics",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "name": "AssetImportManifest alternate state",
+      "stage": "semantics",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "name": "VoiceRenderManifest alternate state",
+      "stage": "semantics",
+      "expected": true,
+      "actual": true,
+      "match": true
+    }
+  ]
+}

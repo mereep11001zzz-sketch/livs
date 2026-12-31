@@ -1,0 +1,215 @@
+{
+  "anchor": {
+    "currency_unit": "比較リン相当（LIVS内部比較単位、現地法貨・為替ではない）",
+    "standard_monthly_wage": 240000,
+    "drink": 150,
+    "prepared_meal": 800,
+    "world_days": 365,
+    "months": 12
+  },
+  "sectors": {
+    "AGR": {
+      "name": "農林水産",
+      "base_weight_urban": 4,
+      "base_weight_rural": 28,
+      "wage_bp": 8200,
+      "labor_share_bp": 6100,
+      "depreciation_bp": 900,
+      "public_bp": 0,
+      "ops_bp": 1500,
+      "jobs": "栽培・畜産・森林・水産・集荷"
+    },
+    "FOOD": {
+      "name": "食品・地域素材加工",
+      "base_weight_urban": 6,
+      "base_weight_rural": 8,
+      "wage_bp": 9200,
+      "labor_share_bp": 6150,
+      "depreciation_bp": 800,
+      "public_bp": 0,
+      "ops_bp": 1500,
+      "jobs": "食品加工・製材・包装・品質検査"
+    },
+    "MFG": {
+      "name": "一般製造・工芸",
+      "base_weight_urban": 8,
+      "base_weight_rural": 5,
+      "wage_bp": 10600,
+      "labor_share_bp": 5700,
+      "depreciation_bp": 1000,
+      "public_bp": 0,
+      "ops_bp": 1500,
+      "jobs": "加工・組立・機械・工芸・整備"
+    },
+    "ADV": {
+      "name": "精密・電子・先端産業",
+      "base_weight_urban": 4,
+      "base_weight_rural": 1,
+      "wage_bp": 13300,
+      "labor_share_bp": 5400,
+      "depreciation_bp": 1200,
+      "public_bp": 0,
+      "ops_bp": 1500,
+      "jobs": "精密機械・電子・医薬・研究開発製造"
+    },
+    "BLD": {
+      "name": "建設・住宅改修",
+      "base_weight_urban": 8,
+      "base_weight_rural": 8,
+      "wage_bp": 10200,
+      "labor_share_bp": 6400,
+      "depreciation_bp": 850,
+      "public_bp": 0,
+      "ops_bp": 1500,
+      "jobs": "設計・施工・改修・設備・住宅管理"
+    },
+    "UTL": {
+      "name": "水・電力・資源調査",
+      "base_weight_urban": 4,
+      "base_weight_rural": 5,
+      "wage_bp": 11300,
+      "labor_share_bp": 5500,
+      "depreciation_bp": 1400,
+      "public_bp": 1500,
+      "ops_bp": 3000,
+      "jobs": "給水・電力・廃棄物・環境観測・資源調査"
+    },
+    "LOG": {
+      "name": "交通・物流・倉庫",
+      "base_weight_urban": 8,
+      "base_weight_rural": 7,
+      "wage_bp": 10200,
+      "labor_share_bp": 6000,
+      "depreciation_bp": 1000,
+      "public_bp": 1000,
+      "ops_bp": 3000,
+      "jobs": "旅客輸送・集配送・倉庫・車両管理"
+    },
+    "RET": {
+      "name": "商業・飲食・宿泊",
+      "base_weight_urban": 17,
+      "base_weight_rural": 12,
+      "wage_bp": 8500,
+      "labor_share_bp": 6600,
+      "depreciation_bp": 650,
+      "public_bp": 0,
+      "ops_bp": 1500,
+      "jobs": "販売・調理・宿泊・観光・接客"
+    },
+    "DIG": {
+      "name": "情報・金融・創作",
+      "base_weight_urban": 8,
+      "base_weight_rural": 2,
+      "wage_bp": 12800,
+      "labor_share_bp": 6000,
+      "depreciation_bp": 800,
+      "public_bp": 0,
+      "ops_bp": 1500,
+      "jobs": "IT・通信・金融・映像・デザイン"
+    },
+    "EDU": {
+      "name": "学校・職業教育・研究",
+      "base_weight_urban": 6,
+      "base_weight_rural": 6,
+      "wage_bp": 11000,
+      "labor_share_bp": 7200,
+      "depreciation_bp": 550,
+      "public_bp": 7000,
+      "ops_bp": 2600,
+      "jobs": "教員・訓練・学術・研究所・図書館"
+    },
+    "HLT": {
+      "name": "医療・福祉・ケア",
+      "base_weight_urban": 6,
+      "base_weight_rural": 6,
+      "wage_bp": 11400,
+      "labor_share_bp": 7000,
+      "depreciation_bp": 750,
+      "public_bp": 6500,
+      "ops_bp": 3500,
+      "jobs": "医療・看護・相談・介護・救助支援"
+    },
+    "GOV": {
+      "name": "行政・司法・公共安全",
+      "base_weight_urban": 5,
+      "base_weight_rural": 5,
+      "wage_bp": 10400,
+      "labor_share_bp": 10000,
+      "depreciation_bp": 0,
+      "public_bp": 10000,
+      "ops_bp": 2400,
+      "jobs": "行政・司法・警察・消防・公共事務"
+    },
+    "PER": {
+      "name": "生活サービス・修理・文化",
+      "base_weight_urban": 9,
+      "base_weight_rural": 10,
+      "wage_bp": 8800,
+      "labor_share_bp": 6900,
+      "depreciation_bp": 550,
+      "public_bp": 0,
+      "ops_bp": 1500,
+      "jobs": "修理・美容・家事・スポーツ・地域文化"
+    }
+  },
+  "grades": [
+    {
+      "id": "entry",
+      "share_bp": 2500,
+      "wage_bp": 7200
+    },
+    {
+      "id": "regular",
+      "share_bp": 5000,
+      "wage_bp": 10000
+    },
+    {
+      "id": "specialist",
+      "share_bp": 2000,
+      "wage_bp": 15500
+    },
+    {
+      "id": "senior_or_manager",
+      "share_bp": 500,
+      "wage_bp": 28000
+    }
+  ],
+  "scenario": {
+    "LOW": {
+      "employment_pop_bp": 4000,
+      "school_pop_bp": 2200,
+      "elder_pop_bp": 1900,
+      "labor_participation_age_bp": 8000,
+      "wage_factor_bp": 9500,
+      "consumption_propensity_bp": 6800,
+      "cost_factor_bp": 11200,
+      "productivity_bp": 9000,
+      "unemployment_incidence_bp": 800,
+      "food_yield_bp": 7500
+    },
+    "BASE": {
+      "employment_pop_bp": 4900,
+      "school_pop_bp": 2000,
+      "elder_pop_bp": 1500,
+      "labor_participation_age_bp": 8000,
+      "wage_factor_bp": 10000,
+      "consumption_propensity_bp": 7400,
+      "cost_factor_bp": 10000,
+      "productivity_bp": 10000,
+      "unemployment_incidence_bp": 400,
+      "food_yield_bp": 10000
+    },
+    "HIGH": {
+      "employment_pop_bp": 5500,
+      "school_pop_bp": 1800,
+      "elder_pop_bp": 1200,
+      "labor_participation_age_bp": 8300,
+      "wage_factor_bp": 10500,
+      "consumption_propensity_bp": 7800,
+      "cost_factor_bp": 9500,
+      "productivity_bp": 11000,
+      "unemployment_incidence_bp": 200,
+      "food_yield_bp": 12500
+    }
+  }
+}

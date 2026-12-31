@@ -1,0 +1,518 @@
+{
+  "asset_links": {
+    "checkout_design": "FX07",
+    "object:w131-chair-01": "FX02",
+    "reusable_container_design": "FX13",
+    "tote_design": "FX15"
+  },
+  "branch_id": "branch:main",
+  "clock": {
+    "day_index": 0,
+    "day_minutes": 1440,
+    "days_per_month": 14,
+    "days_per_week": 7,
+    "months_per_year": 4,
+    "real_seconds_per_game_day": 7200
+  },
+  "initial": {
+    "drink_price_lyn": 150,
+    "home_raw": 3,
+    "home_ready": 3,
+    "home_water_reserve_l": 6,
+    "meal_price_lyn": 800,
+    "packed_lunch": {
+      "aya": 1,
+      "mio": 1
+    },
+    "ride_fare_lyn": 80,
+    "service_balance_lyn": 1000,
+    "store_balance_lyn": 10000,
+    "store_drink": 4,
+    "store_meal": 5,
+    "utility_power_budget_wh": 2500,
+    "utility_water_budget_l": 200,
+    "work_balance_lyn": 50000,
+    "work_wage_lyn_min": 8
+  },
+  "people": [
+    {
+      "age_y": 34,
+      "balance_lyn": 6000,
+      "household_id": "household:w131-01",
+      "id": "liv:w131-aya",
+      "name": "綾瀬アヤ",
+      "speed_m_s": 1.15,
+      "start_place": "D-HOME"
+    },
+    {
+      "age_y": 36,
+      "balance_lyn": 5000,
+      "household_id": "household:w131-01",
+      "id": "liv:w131-ren",
+      "name": "綾瀬レン",
+      "speed_m_s": 1.25,
+      "start_place": "D-HOME"
+    },
+    {
+      "age_y": 10,
+      "balance_lyn": 500,
+      "household_id": "household:w131-01",
+      "id": "liv:w131-mio",
+      "name": "綾瀬ミオ",
+      "speed_m_s": 0.9,
+      "start_place": "D-HOME"
+    },
+    {
+      "age_y": 29,
+      "balance_lyn": 2000,
+      "household_id": "household:external-01",
+      "id": "liv:w131-sora",
+      "name": "篠原ソラ",
+      "speed_m_s": 1.1,
+      "start_place": "D-SERVICE"
+    },
+    {
+      "age_y": 41,
+      "balance_lyn": 2000,
+      "household_id": "household:external-02",
+      "id": "liv:w131-nagi",
+      "name": "水瀬ナギ",
+      "speed_m_s": 1.2,
+      "start_place": "D-SERVICE"
+    },
+    {
+      "age_y": 45,
+      "balance_lyn": 2000,
+      "household_id": "household:external-03",
+      "id": "liv:w131-emi",
+      "name": "森エミ",
+      "speed_m_s": 1.1,
+      "start_place": "D-SERVICE"
+    },
+    {
+      "age_y": 31,
+      "balance_lyn": 2000,
+      "household_id": "household:external-04",
+      "id": "liv:w131-kai",
+      "name": "菅原カイ",
+      "speed_m_s": 1.1,
+      "start_place": "D-SERVICE"
+    },
+    {
+      "age_y": 23,
+      "balance_lyn": 1000,
+      "household_id": "household:external-05",
+      "id": "liv:w131-tomo",
+      "name": "崎山トモ",
+      "speed_m_s": 1.1,
+      "start_place": "D-SERVICE"
+    }
+  ],
+  "places": {
+    "D-CLINIC": "C",
+    "D-HOME": "H",
+    "D-NATURE": "N",
+    "D-SCHOOL": "E",
+    "D-SERVICE": "A",
+    "D-SPORT": "P",
+    "D-STORE": "S",
+    "D-WORK": "W"
+  },
+  "plans": [
+    {
+      "action": "meal",
+      "actor_id": "liv:w131-aya",
+      "args": {},
+      "duration_min": 15,
+      "place_id": "D-HOME",
+      "start_min": 390
+    },
+    {
+      "action": "wash",
+      "actor_id": "liv:w131-aya",
+      "args": {},
+      "duration_min": 5,
+      "place_id": "D-HOME",
+      "start_min": 415
+    },
+    {
+      "action": "meal",
+      "actor_id": "liv:w131-ren",
+      "args": {},
+      "duration_min": 15,
+      "place_id": "D-HOME",
+      "start_min": 390
+    },
+    {
+      "action": "wash",
+      "actor_id": "liv:w131-ren",
+      "args": {},
+      "duration_min": 5,
+      "place_id": "D-HOME",
+      "start_min": 420
+    },
+    {
+      "action": "meal",
+      "actor_id": "liv:w131-mio",
+      "args": {},
+      "duration_min": 15,
+      "place_id": "D-HOME",
+      "start_min": 390
+    },
+    {
+      "action": "wash",
+      "actor_id": "liv:w131-mio",
+      "args": {},
+      "duration_min": 5,
+      "place_id": "D-HOME",
+      "start_min": 425
+    },
+    {
+      "action": "work",
+      "actor_id": "liv:w131-aya",
+      "args": {
+        "role": "workshop"
+      },
+      "duration_min": 240,
+      "place_id": "D-WORK",
+      "start_min": 480
+    },
+    {
+      "action": "lunch_packed",
+      "actor_id": "liv:w131-aya",
+      "args": {},
+      "duration_min": 20,
+      "place_id": "D-WORK",
+      "start_min": 720
+    },
+    {
+      "action": "work",
+      "actor_id": "liv:w131-aya",
+      "args": {
+        "role": "workshop"
+      },
+      "duration_min": 180,
+      "place_id": "D-WORK",
+      "start_min": 750
+    },
+    {
+      "action": "purchase",
+      "actor_id": "liv:w131-aya",
+      "args": {
+        "drink": 3,
+        "meal": 3
+      },
+      "duration_min": 5,
+      "place_id": "D-STORE",
+      "start_min": 960
+    },
+    {
+      "action": "cook",
+      "actor_id": "liv:w131-aya",
+      "args": {},
+      "duration_min": 20,
+      "place_id": "D-HOME",
+      "start_min": 1095
+    },
+    {
+      "action": "rest_minigame",
+      "actor_id": "liv:w131-aya",
+      "args": {
+        "score": 0.8
+      },
+      "duration_min": 10,
+      "place_id": "D-HOME",
+      "start_min": 1200
+    },
+    {
+      "action": "rest_minigame",
+      "actor_id": "liv:w131-aya",
+      "args": {
+        "score": 1.0
+      },
+      "duration_min": 10,
+      "place_id": "D-HOME",
+      "start_min": 1212
+    },
+    {
+      "action": "rest_plain",
+      "actor_id": "liv:w131-aya",
+      "args": {},
+      "duration_min": 30,
+      "place_id": "D-HOME",
+      "start_min": 1260
+    },
+    {
+      "action": "consult",
+      "actor_id": "liv:w131-ren",
+      "args": {
+        "required_staff": "emi"
+      },
+      "duration_min": 15,
+      "place_id": "D-CLINIC",
+      "start_min": 510
+    },
+    {
+      "action": "ride",
+      "actor_id": "liv:w131-ren",
+      "args": {
+        "seat": "seat:van-1"
+      },
+      "duration_min": 10,
+      "place_id": "D-SERVICE",
+      "start_min": 600
+    },
+    {
+      "action": "school",
+      "actor_id": "liv:w131-mio",
+      "args": {
+        "required_staff": "nagi"
+      },
+      "duration_min": 180,
+      "place_id": "D-SCHOOL",
+      "start_min": 495
+    },
+    {
+      "action": "lunch_packed",
+      "actor_id": "liv:w131-mio",
+      "args": {},
+      "duration_min": 20,
+      "place_id": "D-SCHOOL",
+      "start_min": 675
+    },
+    {
+      "action": "school",
+      "actor_id": "liv:w131-mio",
+      "args": {
+        "required_staff": "nagi"
+      },
+      "duration_min": 180,
+      "place_id": "D-SCHOOL",
+      "start_min": 720
+    },
+    {
+      "action": "exercise",
+      "actor_id": "liv:w131-mio",
+      "args": {},
+      "duration_min": 25,
+      "place_id": "D-SPORT",
+      "start_min": 975
+    },
+    {
+      "action": "leisure",
+      "actor_id": "liv:w131-ren",
+      "args": {},
+      "duration_min": 20,
+      "place_id": "D-NATURE",
+      "start_min": 990
+    },
+    {
+      "action": "meal",
+      "actor_id": "liv:w131-aya",
+      "args": {},
+      "duration_min": 15,
+      "place_id": "D-HOME",
+      "start_min": 1125
+    },
+    {
+      "action": "meal",
+      "actor_id": "liv:w131-ren",
+      "args": {},
+      "duration_min": 15,
+      "place_id": "D-HOME",
+      "start_min": 1125
+    },
+    {
+      "action": "meal",
+      "actor_id": "liv:w131-mio",
+      "args": {},
+      "duration_min": 15,
+      "place_id": "D-HOME",
+      "start_min": 1125
+    },
+    {
+      "action": "leisure",
+      "actor_id": "liv:w131-ren",
+      "args": {},
+      "duration_min": 20,
+      "place_id": "D-NATURE",
+      "start_min": 1320
+    },
+    {
+      "action": "rest_plain",
+      "actor_id": "liv:w131-aya",
+      "args": {},
+      "duration_min": 60,
+      "place_id": "D-HOME",
+      "start_min": 1380
+    },
+    {
+      "action": "rest_plain",
+      "actor_id": "liv:w131-ren",
+      "args": {},
+      "duration_min": 60,
+      "place_id": "D-HOME",
+      "start_min": 1380
+    },
+    {
+      "action": "rest_plain",
+      "actor_id": "liv:w131-mio",
+      "args": {},
+      "duration_min": 60,
+      "place_id": "D-HOME",
+      "start_min": 1380
+    },
+    {
+      "action": "shift",
+      "actor_id": "liv:w131-sora",
+      "args": {
+        "role": "clerk"
+      },
+      "duration_min": 540,
+      "place_id": "D-STORE",
+      "start_min": 465
+    },
+    {
+      "action": "shift",
+      "actor_id": "liv:w131-nagi",
+      "args": {
+        "role": "teacher"
+      },
+      "duration_min": 480,
+      "place_id": "D-SCHOOL",
+      "start_min": 465
+    },
+    {
+      "action": "shift",
+      "actor_id": "liv:w131-emi",
+      "args": {
+        "role": "clinician"
+      },
+      "duration_min": 480,
+      "place_id": "D-CLINIC",
+      "start_min": 465
+    },
+    {
+      "action": "shift",
+      "actor_id": "liv:w131-kai",
+      "args": {
+        "role": "driver"
+      },
+      "duration_min": 480,
+      "place_id": "D-SERVICE",
+      "start_min": 465
+    },
+    {
+      "action": "ride",
+      "actor_id": "liv:w131-ren",
+      "args": {
+        "seat": "seat:van-1"
+      },
+      "duration_min": 10,
+      "place_id": "D-SERVICE",
+      "start_min": 620
+    },
+    {
+      "action": "ride",
+      "actor_id": "liv:w131-tomo",
+      "args": {
+        "seat": "seat:van-1"
+      },
+      "duration_min": 10,
+      "place_id": "D-SERVICE",
+      "start_min": 600
+    },
+    {
+      "action": "leisure",
+      "actor_id": "liv:w131-tomo",
+      "args": {},
+      "duration_min": 5,
+      "place_id": "D-SERVICE",
+      "start_min": 611
+    },
+    {
+      "action": "purchase",
+      "actor_id": "liv:w131-tomo",
+      "args": {
+        "drink": 1,
+        "meal": 3
+      },
+      "duration_min": 5,
+      "place_id": "D-STORE",
+      "start_min": 965
+    },
+    {
+      "action": "leisure",
+      "actor_id": "liv:w131-tomo",
+      "args": {},
+      "duration_min": 20,
+      "place_id": "D-SERVICE",
+      "start_min": 1320
+    },
+    {
+      "action": "leisure",
+      "actor_id": "liv:w131-sora",
+      "args": {},
+      "duration_min": 10,
+      "place_id": "D-SERVICE",
+      "start_min": 1020
+    },
+    {
+      "action": "leisure",
+      "actor_id": "liv:w131-nagi",
+      "args": {},
+      "duration_min": 10,
+      "place_id": "D-SERVICE",
+      "start_min": 960
+    },
+    {
+      "action": "leisure",
+      "actor_id": "liv:w131-emi",
+      "args": {},
+      "duration_min": 10,
+      "place_id": "D-SERVICE",
+      "start_min": 960
+    },
+    {
+      "action": "leisure",
+      "actor_id": "liv:w131-kai",
+      "args": {},
+      "duration_min": 10,
+      "place_id": "D-SERVICE",
+      "start_min": 960
+    }
+  ],
+  "region_id": "region:w131-test-not-national",
+  "scenarios": {
+    "crossing": {
+      "closed_crossings": [
+        "X1n",
+        "X2n"
+      ]
+    },
+    "funds": {
+      "store_drink": 10,
+      "store_meal": 10
+    },
+    "normal": {},
+    "power": {
+      "power_out": [
+        1050,
+        1200
+      ]
+    },
+    "stock": {
+      "store_drink": 1,
+      "store_meal": 1
+    },
+    "water": {
+      "water_out": [
+        360,
+        1200
+      ]
+    }
+  },
+  "schema_version": "w131-life-fixture-1",
+  "status": "design-test-only",
+  "world_id": "world:w131-fixture"
+}

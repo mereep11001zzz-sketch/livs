@@ -1,0 +1,28 @@
+group	case	actual	expected	passed
+event	same window/island but no corroboration	"{""claims"": 2, ""events_asserted"": 0, ""rights"": false, ""status"": ""separate_candidates""}"	"{""claims"": 2, ""events_asserted"": 0, ""rights"": false, ""status"": ""separate_candidates""}"	True
+event	corroboration and compatible claims	"{""claims"": 2, ""events_asserted"": 1, ""rights"": false, ""status"": ""shared_candidate""}"	"{""claims"": 2, ""events_asserted"": 1, ""rights"": false, ""status"": ""shared_candidate""}"	True
+event	identified same claim but incompatible participants	"{""claims"": 2, ""events_asserted"": 0, ""rights"": false, ""status"": ""disputed_candidate""}"	"{""claims"": 2, ""events_asserted"": 0, ""rights"": false, ""status"": ""disputed_candidate""}"	True
+event	incompatible separate claims	"{""claims"": 2, ""events_asserted"": 0, ""rights"": false, ""status"": ""separate_candidates""}"	"{""claims"": 2, ""events_asserted"": 0, ""rights"": false, ""status"": ""separate_candidates""}"	True
+event	half-open disjoint windows	"{""claims"": 2, ""events_asserted"": 0, ""rights"": false, ""status"": ""disputed_candidate""}"	"{""claims"": 2, ""events_asserted"": 0, ""rights"": false, ""status"": ""disputed_candidate""}"	True
+ordering	equal year no order	"""unresolved"""	"""unresolved"""	True
+ordering	explicit before within same year	"""asserted_order_within_window"""	"""asserted_order_within_window"""	True
+ordering	asserted order impossible	"""contradiction"""	"""contradiction"""	True
+ordering	mutual trade not causal cycle	true	true	True
+ordering	causal cycle rejected	false	false	True
+jurisdiction	999	"{""birth_cell"": 52, ""birth_jurisdiction"": ""synthetic-old"", ""birth_tick"": 100, ""citizenship"": ""synthetic-old"", ""current_jurisdiction"": ""synthetic-old"", ""family"": [""synthetic-L2""], ""home_cell"": 52, ""person_id"": ""synthetic-L1"", ""present_country_label"": ""synthetic-new"", ""property_id"": ""synthetic-prop"", ""property_owner"": ""synthetic-L1"", ""works_at"": ""synthetic-shop""}"	"{""birth_cell"": 52, ""birth_jurisdiction"": ""synthetic-old"", ""birth_tick"": 100, ""citizenship"": ""synthetic-old"", ""current_jurisdiction"": ""synthetic-old"", ""family"": [""synthetic-L2""], ""home_cell"": 52, ""person_id"": ""synthetic-L1"", ""present_country_label"": ""synthetic-new"", ""property_id"": ""synthetic-prop"", ""property_owner"": ""synthetic-L1"", ""works_at"": ""synthetic-shop""}"	True
+jurisdiction	1000	"{""birth_cell"": 52, ""birth_jurisdiction"": ""synthetic-old"", ""birth_tick"": 100, ""citizenship"": ""synthetic-old"", ""current_jurisdiction"": ""synthetic-new"", ""family"": [""synthetic-L2""], ""home_cell"": 52, ""person_id"": ""synthetic-L1"", ""present_country_label"": ""synthetic-new"", ""property_id"": ""synthetic-prop"", ""property_owner"": ""synthetic-L1"", ""works_at"": ""synthetic-shop""}"	"{""birth_cell"": 52, ""birth_jurisdiction"": ""synthetic-old"", ""birth_tick"": 100, ""citizenship"": ""synthetic-old"", ""current_jurisdiction"": ""synthetic-new"", ""family"": [""synthetic-L2""], ""home_cell"": 52, ""person_id"": ""synthetic-L1"", ""present_country_label"": ""synthetic-new"", ""property_id"": ""synthetic-prop"", ""property_owner"": ""synthetic-L1"", ""works_at"": ""synthetic-shop""}"	True
+jurisdiction	1001	"{""birth_cell"": 52, ""birth_jurisdiction"": ""synthetic-old"", ""birth_tick"": 100, ""citizenship"": ""synthetic-old"", ""current_jurisdiction"": ""synthetic-new"", ""family"": [""synthetic-L2""], ""home_cell"": 52, ""person_id"": ""synthetic-L1"", ""present_country_label"": ""synthetic-new"", ""property_id"": ""synthetic-prop"", ""property_owner"": ""synthetic-L1"", ""works_at"": ""synthetic-shop""}"	"{""birth_cell"": 52, ""birth_jurisdiction"": ""synthetic-old"", ""birth_tick"": 100, ""citizenship"": ""synthetic-old"", ""current_jurisdiction"": ""synthetic-new"", ""family"": [""synthetic-L2""], ""home_cell"": 52, ""person_id"": ""synthetic-L1"", ""present_country_label"": ""synthetic-new"", ""property_id"": ""synthetic-prop"", ""property_owner"": ""synthetic-L1"", ""works_at"": ""synthetic-shop""}"	True
+jurisdiction	explicit and eligible transition	"""synthetic-new"""	"""synthetic-new"""	True
+jurisdiction	conditional rule without eligibility	"""synthetic-old"""	"""synthetic-old"""	True
+jurisdiction	rule before effective date	"""synthetic-old"""	"""synthetic-old"""	True
+jurisdiction	outside interval does not label	"{""error"": ""missing_or_overlapping_jurisdiction""}"	"{""error"": ""missing_or_overlapping_jurisdiction""}"	True
+treaty	shared event without instrument	false	false	True
+treaty	before effective	false	false	True
+treaty	effective exact boundary	true	true	True
+treaty	other right never implied	false	false	True
+treaty	one party has not ratified	false	false	True
+treaty	expiry exact boundary	false	false	True
+state	reform	"{""current"": ""A"", ""outcome"": ""new_version""}"	"{""current"": ""A"", ""outcome"": ""new_version""}"	True
+state	foundation	"{""current"": ""B"", ""outcome"": ""successor""}"	"{""current"": ""B"", ""outcome"": ""successor""}"	True
+state	ambiguous proposal	"{""current"": ""A"", ""outcome"": ""unconfirmed""}"	"{""current"": ""A"", ""outcome"": ""unconfirmed""}"	True
+state	foundation cannot silently reuse predecessor	"{""current"": ""A"", ""outcome"": ""invalid""}"	"{""current"": ""A"", ""outcome"": ""invalid""}"	True

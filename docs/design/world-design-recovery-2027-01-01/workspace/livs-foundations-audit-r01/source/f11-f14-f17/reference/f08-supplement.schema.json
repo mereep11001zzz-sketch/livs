@@ -1,0 +1,1090 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:livs:f08:design-supplement:0.1.0",
+  "title": "F08 limited supplement envelopes, not executable product",
+  "$defs": {
+    "IntentCore": {
+      "type": "object",
+      "properties": {
+        "context": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/WorldContext"
+        },
+        "self": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+        },
+        "as_of": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/TimeRef"
+        },
+        "event": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+        },
+        "actor": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+        },
+        "controller": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveID"
+        },
+        "mode": {
+          "enum": [
+            "direct",
+            "goal",
+            "autonomous",
+            "delegated"
+          ]
+        },
+        "goal": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/PayloadRef"
+        },
+        "priority": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "basis": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/PayloadRef"
+        },
+        "importance": {
+          "enum": [
+            "ordinary",
+            "major"
+          ]
+        },
+        "delegation": {
+          "anyOf": [
+            {
+              "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "proposed_at": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/TimeRef"
+        },
+        "deadline": {
+          "anyOf": [
+            {
+              "$ref": "urn:livs:world101:contract:0.1.0#/$defs/TimeRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "context",
+        "self",
+        "as_of",
+        "event",
+        "actor",
+        "controller",
+        "mode",
+        "goal",
+        "priority",
+        "basis",
+        "importance",
+        "delegation",
+        "proposed_at",
+        "deadline"
+      ],
+      "additionalProperties": false
+    },
+    "InputSampleCore": {
+      "type": "object",
+      "properties": {
+        "context": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/WorldContext"
+        },
+        "self": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+        },
+        "as_of": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/TimeRef"
+        },
+        "event": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+        },
+        "actor": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+        },
+        "lease": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+        },
+        "lease_epoch": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/Counter"
+        },
+        "device": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/PayloadRef"
+        },
+        "channel": {
+          "enum": [
+            "move",
+            "look",
+            "posture",
+            "interaction",
+            "safe_other"
+          ]
+        },
+        "profile": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/PayloadRef"
+        },
+        "sequence": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/Counter"
+        },
+        "phase": {
+          "enum": [
+            "press",
+            "hold",
+            "release",
+            "axis",
+            "reset"
+          ]
+        },
+        "value": {
+          "type": "number",
+          "minimum": -1,
+          "maximum": 1
+        },
+        "sample_time_us": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/Counter"
+        },
+        "ingested_at": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/TimeRef"
+        }
+      },
+      "required": [
+        "context",
+        "self",
+        "as_of",
+        "event",
+        "actor",
+        "lease",
+        "lease_epoch",
+        "device",
+        "channel",
+        "profile",
+        "sequence",
+        "phase",
+        "value",
+        "sample_time_us",
+        "ingested_at"
+      ],
+      "additionalProperties": false
+    },
+    "AffordanceCore": {
+      "type": "object",
+      "properties": {
+        "context": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/WorldContext"
+        },
+        "self": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+        },
+        "as_of": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/TimeRef"
+        },
+        "event": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+        },
+        "actor": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+        },
+        "target": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+        },
+        "function": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/PayloadRef"
+        },
+        "conditions": {
+          "type": "array",
+          "items": {
+            "$ref": "urn:livs:world101:contract:0.1.0#/$defs/PayloadRef"
+          }
+        },
+        "status": {
+          "enum": [
+            "candidate",
+            "eligible",
+            "blocked",
+            "unknown"
+          ]
+        },
+        "basis": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/PayloadRef"
+        }
+      },
+      "required": [
+        "context",
+        "self",
+        "as_of",
+        "event",
+        "actor",
+        "target",
+        "function",
+        "conditions",
+        "status",
+        "basis"
+      ],
+      "additionalProperties": false
+    },
+    "ConstraintCore": {
+      "type": "object",
+      "properties": {
+        "context": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/WorldContext"
+        },
+        "self": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+        },
+        "as_of": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/TimeRef"
+        },
+        "event": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+        },
+        "actor": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+        },
+        "target": {
+          "anyOf": [
+            {
+              "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "kind": {
+          "enum": [
+            "physical",
+            "body",
+            "knowledge",
+            "permission",
+            "consent",
+            "time",
+            "resource"
+          ]
+        },
+        "state": {
+          "enum": [
+            "allowed",
+            "blocked",
+            "unknown"
+          ]
+        },
+        "basis": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/PayloadRef"
+        }
+      },
+      "required": [
+        "context",
+        "self",
+        "as_of",
+        "event",
+        "actor",
+        "target",
+        "kind",
+        "state",
+        "basis"
+      ],
+      "additionalProperties": false
+    },
+    "PlanCore": {
+      "type": "object",
+      "properties": {
+        "context": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/WorldContext"
+        },
+        "self": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+        },
+        "as_of": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/TimeRef"
+        },
+        "event": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+        },
+        "intent": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+        },
+        "actor": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+        },
+        "steps": {
+          "type": "array",
+          "items": {
+            "$ref": "urn:livs:world101:contract:0.1.0#/$defs/PayloadRef"
+          }
+        },
+        "status": {
+          "enum": [
+            "proposed",
+            "ready",
+            "blocked",
+            "cancelled"
+          ]
+        },
+        "requirements": {
+          "type": "array",
+          "items": {
+            "$ref": "urn:livs:world101:contract:0.1.0#/$defs/PayloadRef"
+          }
+        },
+        "alternatives": {
+          "type": "array",
+          "items": {
+            "$ref": "urn:livs:world101:contract:0.1.0#/$defs/PayloadRef"
+          }
+        },
+        "review_at": {
+          "anyOf": [
+            {
+              "$ref": "urn:livs:world101:contract:0.1.0#/$defs/TimeRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "context",
+        "self",
+        "as_of",
+        "event",
+        "intent",
+        "actor",
+        "steps",
+        "status",
+        "requirements",
+        "alternatives",
+        "review_at"
+      ],
+      "additionalProperties": false
+    },
+    "DelegationCore": {
+      "type": "object",
+      "properties": {
+        "context": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/WorldContext"
+        },
+        "self": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+        },
+        "as_of": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/TimeRef"
+        },
+        "event": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+        },
+        "author": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+        },
+        "individual": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+        },
+        "scope": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/PayloadRef"
+        },
+        "budget_rule": {
+          "anyOf": [
+            {
+              "$ref": "urn:livs:world101:contract:0.1.0#/$defs/PayloadRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "major_policy": {
+          "enum": [
+            "hold",
+            "explicit_scope"
+          ]
+        },
+        "start": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/TimeRef"
+        },
+        "end": {
+          "anyOf": [
+            {
+              "$ref": "urn:livs:world101:contract:0.1.0#/$defs/TimeRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "status": {
+          "enum": [
+            "active",
+            "revoked",
+            "expired"
+          ]
+        }
+      },
+      "required": [
+        "context",
+        "self",
+        "as_of",
+        "event",
+        "author",
+        "individual",
+        "scope",
+        "budget_rule",
+        "major_policy",
+        "start",
+        "end",
+        "status"
+      ],
+      "additionalProperties": false
+    },
+    "ActionAttemptCore": {
+      "type": "object",
+      "properties": {
+        "context": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/WorldContext"
+        },
+        "self": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+        },
+        "as_of": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/TimeRef"
+        },
+        "event": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+        },
+        "actor": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+        },
+        "intent": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+        },
+        "plan": {
+          "anyOf": [
+            {
+              "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "command": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/Command"
+        },
+        "lease": {
+          "$ref": "urn:livs:f01-f02:design-supplement:0.1.0#/$defs/ControlLease"
+        },
+        "target": {
+          "anyOf": [
+            {
+              "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "state": {
+          "enum": [
+            "proposed",
+            "admitted",
+            "executing",
+            "completed",
+            "failed",
+            "interrupted",
+            "cancelled"
+          ]
+        },
+        "reservations": {
+          "type": "array",
+          "items": {
+            "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+          }
+        },
+        "start": {
+          "anyOf": [
+            {
+              "$ref": "urn:livs:world101:contract:0.1.0#/$defs/TimeRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "end": {
+          "anyOf": [
+            {
+              "$ref": "urn:livs:world101:contract:0.1.0#/$defs/TimeRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "context",
+        "self",
+        "as_of",
+        "event",
+        "actor",
+        "intent",
+        "plan",
+        "command",
+        "lease",
+        "target",
+        "state",
+        "reservations",
+        "start",
+        "end"
+      ],
+      "additionalProperties": false
+    },
+    "ActionProgressCore": {
+      "type": "object",
+      "properties": {
+        "context": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/WorldContext"
+        },
+        "self": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+        },
+        "as_of": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/TimeRef"
+        },
+        "event": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+        },
+        "attempt": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+        },
+        "elapsed_action_seconds": {
+          "type": "number",
+          "minimum": 0
+        },
+        "step_start": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/TimeRef"
+        },
+        "step_end": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/TimeRef"
+        },
+        "effect_index": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/Counter"
+        },
+        "committed_event": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+        },
+        "effect_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "urn:livs:world101:contract:0.1.0#/$defs/PayloadRef"
+          }
+        },
+        "fraction": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      },
+      "required": [
+        "context",
+        "self",
+        "as_of",
+        "event",
+        "attempt",
+        "elapsed_action_seconds",
+        "step_start",
+        "step_end",
+        "effect_index",
+        "committed_event",
+        "effect_refs",
+        "fraction"
+      ],
+      "additionalProperties": false
+    },
+    "OutcomeCore": {
+      "type": "object",
+      "properties": {
+        "context": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/WorldContext"
+        },
+        "self": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+        },
+        "as_of": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/TimeRef"
+        },
+        "event": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+        },
+        "attempt": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+        },
+        "state": {
+          "enum": [
+            "success",
+            "partial",
+            "failed",
+            "interrupted",
+            "cancelled"
+          ]
+        },
+        "actual_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "urn:livs:world101:contract:0.1.0#/$defs/PayloadRef"
+          }
+        },
+        "progress": {
+          "type": "array",
+          "items": {
+            "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+          }
+        },
+        "remaining": {
+          "anyOf": [
+            {
+              "$ref": "urn:livs:world101:contract:0.1.0#/$defs/PayloadRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "receipt": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/Receipt"
+        }
+      },
+      "required": [
+        "context",
+        "self",
+        "as_of",
+        "event",
+        "attempt",
+        "state",
+        "actual_refs",
+        "progress",
+        "remaining",
+        "reason",
+        "receipt"
+      ],
+      "additionalProperties": false
+    },
+    "ExperienceCore": {
+      "type": "object",
+      "properties": {
+        "context": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/WorldContext"
+        },
+        "self": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+        },
+        "as_of": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/TimeRef"
+        },
+        "event": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+        },
+        "actor": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+        },
+        "attempt": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+        },
+        "outcome": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+        },
+        "executed_seconds": {
+          "type": "number",
+          "minimum": 0
+        },
+        "experience": {
+          "anyOf": [
+            {
+              "$ref": "urn:livs:world101:contract:0.1.0#/$defs/PayloadRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "context",
+        "self",
+        "as_of",
+        "event",
+        "actor",
+        "attempt",
+        "outcome",
+        "executed_seconds",
+        "experience"
+      ],
+      "additionalProperties": false
+    },
+    "HandoffCore": {
+      "type": "object",
+      "properties": {
+        "context": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/WorldContext"
+        },
+        "self": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+        },
+        "as_of": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/TimeRef"
+        },
+        "event": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+        },
+        "individual": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+        },
+        "from_mode": {
+          "enum": [
+            "direct",
+            "goal",
+            "autonomous",
+            "delegated"
+          ]
+        },
+        "to_mode": {
+          "enum": [
+            "direct",
+            "goal",
+            "autonomous",
+            "delegated"
+          ]
+        },
+        "old_lease": {
+          "$ref": "urn:livs:f01-f02:design-supplement:0.1.0#/$defs/ControlLease"
+        },
+        "new_lease": {
+          "$ref": "urn:livs:f01-f02:design-supplement:0.1.0#/$defs/ControlLease"
+        },
+        "location": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/PayloadRef"
+        },
+        "body": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/PayloadRef"
+        },
+        "progress": {
+          "anyOf": [
+            {
+              "$ref": "urn:livs:world101:contract:0.1.0#/$defs/PayloadRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "effective_at": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/TimeRef"
+        }
+      },
+      "required": [
+        "context",
+        "self",
+        "as_of",
+        "event",
+        "individual",
+        "from_mode",
+        "to_mode",
+        "old_lease",
+        "new_lease",
+        "location",
+        "body",
+        "progress",
+        "effective_at"
+      ],
+      "additionalProperties": false
+    },
+    "AutonomyProposalCore": {
+      "type": "object",
+      "properties": {
+        "context": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/WorldContext"
+        },
+        "self": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+        },
+        "as_of": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/TimeRef"
+        },
+        "event": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+        },
+        "individual": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+        },
+        "context_basis": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/PayloadRef"
+        },
+        "knowledge_basis": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/PayloadRef"
+        },
+        "values_basis": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/PayloadRef"
+        },
+        "candidates": {
+          "type": "array",
+          "items": {
+            "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+          }
+        },
+        "chosen": {
+          "anyOf": [
+            {
+              "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "status": {
+          "enum": [
+            "proposed",
+            "selected",
+            "held",
+            "rejected"
+          ]
+        },
+        "pending": {
+          "anyOf": [
+            {
+              "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "context",
+        "self",
+        "as_of",
+        "event",
+        "individual",
+        "context_basis",
+        "knowledge_basis",
+        "values_basis",
+        "candidates",
+        "chosen",
+        "status",
+        "pending"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "IntentCore"
+        },
+        "record": {
+          "$ref": "#/$defs/IntentCore"
+        }
+      },
+      "required": [
+        "kind",
+        "record"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "InputSampleCore"
+        },
+        "record": {
+          "$ref": "#/$defs/InputSampleCore"
+        }
+      },
+      "required": [
+        "kind",
+        "record"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "AffordanceCore"
+        },
+        "record": {
+          "$ref": "#/$defs/AffordanceCore"
+        }
+      },
+      "required": [
+        "kind",
+        "record"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "ConstraintCore"
+        },
+        "record": {
+          "$ref": "#/$defs/ConstraintCore"
+        }
+      },
+      "required": [
+        "kind",
+        "record"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "PlanCore"
+        },
+        "record": {
+          "$ref": "#/$defs/PlanCore"
+        }
+      },
+      "required": [
+        "kind",
+        "record"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "DelegationCore"
+        },
+        "record": {
+          "$ref": "#/$defs/DelegationCore"
+        }
+      },
+      "required": [
+        "kind",
+        "record"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "ActionAttemptCore"
+        },
+        "record": {
+          "$ref": "#/$defs/ActionAttemptCore"
+        }
+      },
+      "required": [
+        "kind",
+        "record"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "ActionProgressCore"
+        },
+        "record": {
+          "$ref": "#/$defs/ActionProgressCore"
+        }
+      },
+      "required": [
+        "kind",
+        "record"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "OutcomeCore"
+        },
+        "record": {
+          "$ref": "#/$defs/OutcomeCore"
+        }
+      },
+      "required": [
+        "kind",
+        "record"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "ExperienceCore"
+        },
+        "record": {
+          "$ref": "#/$defs/ExperienceCore"
+        }
+      },
+      "required": [
+        "kind",
+        "record"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "HandoffCore"
+        },
+        "record": {
+          "$ref": "#/$defs/HandoffCore"
+        }
+      },
+      "required": [
+        "kind",
+        "record"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "AutonomyProposalCore"
+        },
+        "record": {
+          "$ref": "#/$defs/AutonomyProposalCore"
+        }
+      },
+      "required": [
+        "kind",
+        "record"
+      ],
+      "additionalProperties": false
+    }
+  ]
+}

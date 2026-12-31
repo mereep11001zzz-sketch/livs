@@ -1,0 +1,1444 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:livs:f12-f13:design-supplement:0.1.0",
+  "title": "S09 limited core supplement envelopes; not executable product",
+  "$defs": {
+    "ProductDesignVersionCore": {
+      "type": "object",
+      "properties": {
+        "context": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/WorldContext"
+        },
+        "self": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+        },
+        "as_of": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/TimeRef"
+        },
+        "event": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+        },
+        "design": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/PayloadRef"
+        },
+        "prior": {
+          "anyOf": [
+            {
+              "$ref": "urn:livs:world101:contract:0.1.0#/$defs/PayloadRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "purpose": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/PayloadRef"
+        },
+        "shape": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/PayloadRef"
+        },
+        "material": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/PayloadRef"
+        },
+        "function": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/PayloadRef"
+        },
+        "provenance": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/PayloadRef"
+        },
+        "licence": {
+          "enum": [
+            "verified",
+            "unknown",
+            "restricted"
+          ]
+        },
+        "status": {
+          "enum": [
+            "candidate",
+            "approved",
+            "retired"
+          ]
+        }
+      },
+      "required": [
+        "context",
+        "self",
+        "as_of",
+        "event",
+        "design",
+        "prior",
+        "purpose",
+        "shape",
+        "material",
+        "function",
+        "provenance",
+        "licence",
+        "status"
+      ],
+      "additionalProperties": false
+    },
+    "MaterialRequirementCore": {
+      "type": "object",
+      "properties": {
+        "context": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/WorldContext"
+        },
+        "self": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+        },
+        "as_of": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/TimeRef"
+        },
+        "event": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+        },
+        "design": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/PayloadRef"
+        },
+        "material": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/PayloadRef"
+        },
+        "quantity": {
+          "type": "number",
+          "minimum": 0
+        },
+        "unit": {
+          "enum": [
+            "item",
+            "kg",
+            "L",
+            "m",
+            "m3",
+            "J",
+            "kWh"
+          ]
+        },
+        "kind": {
+          "enum": [
+            "required",
+            "substitute"
+          ]
+        },
+        "basis": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/PayloadRef"
+        },
+        "state": {
+          "enum": [
+            "estimate",
+            "confirmed_need"
+          ]
+        }
+      },
+      "required": [
+        "context",
+        "self",
+        "as_of",
+        "event",
+        "design",
+        "material",
+        "quantity",
+        "unit",
+        "kind",
+        "basis",
+        "state"
+      ],
+      "additionalProperties": false
+    },
+    "CompatibilityAssessmentCore": {
+      "type": "object",
+      "properties": {
+        "context": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/WorldContext"
+        },
+        "self": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+        },
+        "as_of": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/TimeRef"
+        },
+        "event": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+        },
+        "host": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+        },
+        "part": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+        },
+        "basis": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/PayloadRef"
+        },
+        "dimensions": {
+          "enum": [
+            "allowed",
+            "blocked",
+            "unknown",
+            "not_applicable"
+          ]
+        },
+        "interface": {
+          "enum": [
+            "allowed",
+            "blocked",
+            "unknown",
+            "not_applicable"
+          ]
+        },
+        "function": {
+          "enum": [
+            "allowed",
+            "blocked",
+            "unknown",
+            "not_applicable"
+          ]
+        },
+        "condition": {
+          "enum": [
+            "allowed",
+            "blocked",
+            "unknown",
+            "not_applicable"
+          ]
+        },
+        "permission": {
+          "enum": [
+            "allowed",
+            "blocked",
+            "unknown",
+            "not_applicable"
+          ]
+        },
+        "result": {
+          "enum": [
+            "eligible",
+            "blocked",
+            "unknown"
+          ]
+        }
+      },
+      "required": [
+        "context",
+        "self",
+        "as_of",
+        "event",
+        "host",
+        "part",
+        "basis",
+        "dimensions",
+        "interface",
+        "function",
+        "condition",
+        "permission",
+        "result"
+      ],
+      "additionalProperties": false
+    },
+    "WorkProgressCore": {
+      "type": "object",
+      "properties": {
+        "context": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/WorldContext"
+        },
+        "self": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+        },
+        "as_of": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/TimeRef"
+        },
+        "event": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+        },
+        "order": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+        },
+        "stage": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/PayloadRef"
+        },
+        "outcome": {
+          "anyOf": [
+            {
+              "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "actual_inputs": {
+          "type": "array",
+          "items": {
+            "$ref": "urn:livs:world101:contract:0.1.0#/$defs/PayloadRef"
+          }
+        },
+        "actual_outputs": {
+          "type": "array",
+          "items": {
+            "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+          }
+        },
+        "loss_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "urn:livs:world101:contract:0.1.0#/$defs/PayloadRef"
+          }
+        },
+        "committed_qty": {
+          "type": "number",
+          "minimum": 0
+        },
+        "remaining_qty": {
+          "type": "number",
+          "minimum": 0
+        },
+        "unit": {
+          "enum": [
+            "item",
+            "kg",
+            "L",
+            "m",
+            "m3",
+            "J",
+            "kWh"
+          ]
+        },
+        "state": {
+          "enum": [
+            "pending",
+            "working",
+            "partial",
+            "complete",
+            "interrupted"
+          ]
+        }
+      },
+      "required": [
+        "context",
+        "self",
+        "as_of",
+        "event",
+        "order",
+        "stage",
+        "outcome",
+        "actual_inputs",
+        "actual_outputs",
+        "loss_refs",
+        "committed_qty",
+        "remaining_qty",
+        "unit",
+        "state"
+      ],
+      "additionalProperties": false
+    },
+    "ProductBirthCore": {
+      "type": "object",
+      "properties": {
+        "context": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/WorldContext"
+        },
+        "self": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+        },
+        "as_of": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/TimeRef"
+        },
+        "event": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+        },
+        "product": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+        },
+        "design": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/PayloadRef"
+        },
+        "origin_inputs": {
+          "type": "array",
+          "items": {
+            "$ref": "urn:livs:world101:contract:0.1.0#/$defs/PayloadRef"
+          }
+        },
+        "outcome": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+        },
+        "quantity": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "scope": {
+          "enum": [
+            "individual",
+            "lot"
+          ]
+        },
+        "unit": {
+          "enum": [
+            "item",
+            "kg",
+            "L",
+            "m",
+            "m3",
+            "J",
+            "kWh"
+          ]
+        },
+        "condition": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/PayloadRef"
+        }
+      },
+      "required": [
+        "context",
+        "self",
+        "as_of",
+        "event",
+        "product",
+        "design",
+        "origin_inputs",
+        "outcome",
+        "quantity",
+        "scope",
+        "unit",
+        "condition"
+      ],
+      "additionalProperties": false
+    },
+    "QualityAssessmentCore": {
+      "type": "object",
+      "properties": {
+        "context": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/WorldContext"
+        },
+        "self": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+        },
+        "as_of": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/TimeRef"
+        },
+        "event": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+        },
+        "subject": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+        },
+        "design": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/PayloadRef"
+        },
+        "criterion": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/PayloadRef"
+        },
+        "aspect": {
+          "enum": [
+            "appearance",
+            "dimension",
+            "fit",
+            "function",
+            "durability",
+            "use",
+            "other"
+          ]
+        },
+        "evidence": {
+          "anyOf": [
+            {
+              "$ref": "urn:livs:world101:contract:0.1.0#/$defs/PayloadRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "verdict": {
+          "enum": [
+            "unknown",
+            "limited",
+            "pass",
+            "fail"
+          ]
+        }
+      },
+      "required": [
+        "context",
+        "self",
+        "as_of",
+        "event",
+        "subject",
+        "design",
+        "criterion",
+        "aspect",
+        "evidence",
+        "verdict"
+      ],
+      "additionalProperties": false
+    },
+    "RepairRecordCore": {
+      "type": "object",
+      "properties": {
+        "context": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/WorldContext"
+        },
+        "self": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+        },
+        "as_of": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/TimeRef"
+        },
+        "event": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+        },
+        "target": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+        },
+        "before": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/PayloadRef"
+        },
+        "after": {
+          "anyOf": [
+            {
+              "$ref": "urn:livs:world101:contract:0.1.0#/$defs/PayloadRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "outcome": {
+          "anyOf": [
+            {
+              "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "removed": {
+          "type": "array",
+          "items": {
+            "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+          }
+        },
+        "installed": {
+          "type": "array",
+          "items": {
+            "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+          }
+        },
+        "consumed": {
+          "type": "array",
+          "items": {
+            "$ref": "urn:livs:world101:contract:0.1.0#/$defs/PayloadRef"
+          }
+        },
+        "state": {
+          "enum": [
+            "pending",
+            "partial",
+            "complete",
+            "failed",
+            "interrupted"
+          ]
+        },
+        "remaining": {
+          "anyOf": [
+            {
+              "$ref": "urn:livs:world101:contract:0.1.0#/$defs/PayloadRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "context",
+        "self",
+        "as_of",
+        "event",
+        "target",
+        "before",
+        "after",
+        "outcome",
+        "removed",
+        "installed",
+        "consumed",
+        "state",
+        "remaining"
+      ],
+      "additionalProperties": false
+    },
+    "VehicleStateCore": {
+      "type": "object",
+      "properties": {
+        "context": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/WorldContext"
+        },
+        "self": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+        },
+        "as_of": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/TimeRef"
+        },
+        "event": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+        },
+        "vehicle": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+        },
+        "model": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/PayloadRef"
+        },
+        "parts": {
+          "type": "array",
+          "items": {
+            "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+          }
+        },
+        "position": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/PayloadRef"
+        },
+        "condition": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/PayloadRef"
+        },
+        "energy": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/PayloadRef"
+        },
+        "state": {
+          "enum": [
+            "ready",
+            "stored",
+            "operating",
+            "maintenance",
+            "unavailable",
+            "retired"
+          ]
+        },
+        "odometer_m": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "context",
+        "self",
+        "as_of",
+        "event",
+        "vehicle",
+        "model",
+        "parts",
+        "position",
+        "condition",
+        "energy",
+        "state",
+        "odometer_m"
+      ],
+      "additionalProperties": false
+    },
+    "OccupancyCore": {
+      "type": "object",
+      "properties": {
+        "context": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/WorldContext"
+        },
+        "self": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+        },
+        "as_of": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/TimeRef"
+        },
+        "event": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+        },
+        "vehicle": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+        },
+        "occupant": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+        },
+        "role": {
+          "enum": [
+            "driver",
+            "passenger",
+            "cargo",
+            "crew"
+          ]
+        },
+        "position": {
+          "anyOf": [
+            {
+              "$ref": "urn:livs:world101:contract:0.1.0#/$defs/PayloadRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "allocation": {
+          "anyOf": [
+            {
+              "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "state": {
+          "enum": [
+            "proposed",
+            "boarded",
+            "in_transit",
+            "alighted"
+          ]
+        },
+        "board_event": {
+          "anyOf": [
+            {
+              "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "alight_event": {
+          "anyOf": [
+            {
+              "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "context",
+        "self",
+        "as_of",
+        "event",
+        "vehicle",
+        "occupant",
+        "role",
+        "position",
+        "allocation",
+        "state",
+        "board_event",
+        "alight_event"
+      ],
+      "additionalProperties": false
+    },
+    "TripProgressCore": {
+      "type": "object",
+      "properties": {
+        "context": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/WorldContext"
+        },
+        "self": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+        },
+        "as_of": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/TimeRef"
+        },
+        "event": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+        },
+        "actor": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+        },
+        "journey": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+        },
+        "vehicle": {
+          "anyOf": [
+            {
+              "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "departed": {
+          "anyOf": [
+            {
+              "$ref": "urn:livs:world101:contract:0.1.0#/$defs/TimeRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "arrived": {
+          "anyOf": [
+            {
+              "$ref": "urn:livs:world101:contract:0.1.0#/$defs/TimeRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "location": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/PayloadRef"
+        },
+        "distance_m": {
+          "type": "number",
+          "minimum": 0
+        },
+        "elapsed_world_us": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/Counter"
+        },
+        "state": {
+          "enum": [
+            "proposed",
+            "in_progress",
+            "partial",
+            "arrived",
+            "interrupted",
+            "cancelled"
+          ]
+        },
+        "outcomes": {
+          "type": "array",
+          "items": {
+            "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+          }
+        },
+        "remaining": {
+          "anyOf": [
+            {
+              "$ref": "urn:livs:world101:contract:0.1.0#/$defs/PayloadRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "context",
+        "self",
+        "as_of",
+        "event",
+        "actor",
+        "journey",
+        "vehicle",
+        "departed",
+        "arrived",
+        "location",
+        "distance_m",
+        "elapsed_world_us",
+        "state",
+        "outcomes",
+        "remaining"
+      ],
+      "additionalProperties": false
+    },
+    "ServiceRunCore": {
+      "type": "object",
+      "properties": {
+        "context": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/WorldContext"
+        },
+        "self": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+        },
+        "as_of": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/TimeRef"
+        },
+        "event": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+        },
+        "operator": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+        },
+        "route": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/PayloadRef"
+        },
+        "timetable": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/PayloadRef"
+        },
+        "vehicle": {
+          "anyOf": [
+            {
+              "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "crew_allocations": {
+          "type": "array",
+          "items": {
+            "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+          }
+        },
+        "forecast_arrival": {
+          "anyOf": [
+            {
+              "$ref": "urn:livs:world101:contract:0.1.0#/$defs/TimeRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "actual_arrival": {
+          "anyOf": [
+            {
+              "$ref": "urn:livs:world101:contract:0.1.0#/$defs/TimeRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "dispatch": {
+          "anyOf": [
+            {
+              "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "actual_result": {
+          "anyOf": [
+            {
+              "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "state": {
+          "enum": [
+            "planned",
+            "held",
+            "dispatched",
+            "in_service",
+            "partial",
+            "complete",
+            "interrupted",
+            "cancelled"
+          ]
+        }
+      },
+      "required": [
+        "context",
+        "self",
+        "as_of",
+        "event",
+        "operator",
+        "route",
+        "timetable",
+        "vehicle",
+        "crew_allocations",
+        "forecast_arrival",
+        "actual_arrival",
+        "dispatch",
+        "actual_result",
+        "state"
+      ],
+      "additionalProperties": false
+    },
+    "EnergyTransferCore": {
+      "type": "object",
+      "properties": {
+        "context": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/WorldContext"
+        },
+        "self": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+        },
+        "as_of": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/TimeRef"
+        },
+        "event": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+        },
+        "vehicle": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+        },
+        "source": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+        },
+        "port": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/PayloadRef"
+        },
+        "unit": {
+          "enum": [
+            "item",
+            "kg",
+            "L",
+            "m",
+            "m3",
+            "J",
+            "kWh"
+          ]
+        },
+        "quantity": {
+          "type": "number",
+          "minimum": 0
+        },
+        "allocation": {
+          "anyOf": [
+            {
+              "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "receipt": {
+          "anyOf": [
+            {
+              "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "actual_delivery": {
+          "type": "number",
+          "minimum": 0
+        },
+        "state": {
+          "enum": [
+            "held",
+            "partial",
+            "delivered",
+            "interrupted"
+          ]
+        }
+      },
+      "required": [
+        "context",
+        "self",
+        "as_of",
+        "event",
+        "vehicle",
+        "source",
+        "port",
+        "unit",
+        "quantity",
+        "allocation",
+        "receipt",
+        "actual_delivery",
+        "state"
+      ],
+      "additionalProperties": false
+    },
+    "MobilityCompatibilityCore": {
+      "type": "object",
+      "properties": {
+        "context": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/WorldContext"
+        },
+        "self": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+        },
+        "as_of": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/TimeRef"
+        },
+        "event": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+        },
+        "vehicle": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+        },
+        "candidate_part": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+        },
+        "basis": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/PayloadRef"
+        },
+        "dimensions": {
+          "enum": [
+            "allowed",
+            "blocked",
+            "unknown",
+            "not_applicable"
+          ]
+        },
+        "interface": {
+          "enum": [
+            "allowed",
+            "blocked",
+            "unknown",
+            "not_applicable"
+          ]
+        },
+        "function": {
+          "enum": [
+            "allowed",
+            "blocked",
+            "unknown",
+            "not_applicable"
+          ]
+        },
+        "condition": {
+          "enum": [
+            "allowed",
+            "blocked",
+            "unknown",
+            "not_applicable"
+          ]
+        },
+        "result": {
+          "enum": [
+            "compatible",
+            "blocked",
+            "unknown"
+          ]
+        },
+        "install_event": {
+          "anyOf": [
+            {
+              "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "context",
+        "self",
+        "as_of",
+        "event",
+        "vehicle",
+        "candidate_part",
+        "basis",
+        "dimensions",
+        "interface",
+        "function",
+        "condition",
+        "result",
+        "install_event"
+      ],
+      "additionalProperties": false
+    },
+    "TransportDeliveryCore": {
+      "type": "object",
+      "properties": {
+        "context": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/WorldContext"
+        },
+        "self": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+        },
+        "as_of": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/TimeRef"
+        },
+        "event": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+        },
+        "journey": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+        },
+        "vehicle": {
+          "anyOf": [
+            {
+              "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "cargo": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+        },
+        "source": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+        },
+        "destination": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+        },
+        "movement": {
+          "anyOf": [
+            {
+              "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "receipt": {
+          "anyOf": [
+            {
+              "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "state": {
+          "enum": [
+            "planned",
+            "in_transit",
+            "partial",
+            "received",
+            "interrupted"
+          ]
+        }
+      },
+      "required": [
+        "context",
+        "self",
+        "as_of",
+        "event",
+        "journey",
+        "vehicle",
+        "cargo",
+        "source",
+        "destination",
+        "movement",
+        "receipt",
+        "state"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "ProductDesignVersionCore"
+        },
+        "record": {
+          "$ref": "#/$defs/ProductDesignVersionCore"
+        }
+      },
+      "required": [
+        "kind",
+        "record"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "MaterialRequirementCore"
+        },
+        "record": {
+          "$ref": "#/$defs/MaterialRequirementCore"
+        }
+      },
+      "required": [
+        "kind",
+        "record"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "CompatibilityAssessmentCore"
+        },
+        "record": {
+          "$ref": "#/$defs/CompatibilityAssessmentCore"
+        }
+      },
+      "required": [
+        "kind",
+        "record"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "WorkProgressCore"
+        },
+        "record": {
+          "$ref": "#/$defs/WorkProgressCore"
+        }
+      },
+      "required": [
+        "kind",
+        "record"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "ProductBirthCore"
+        },
+        "record": {
+          "$ref": "#/$defs/ProductBirthCore"
+        }
+      },
+      "required": [
+        "kind",
+        "record"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "QualityAssessmentCore"
+        },
+        "record": {
+          "$ref": "#/$defs/QualityAssessmentCore"
+        }
+      },
+      "required": [
+        "kind",
+        "record"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "RepairRecordCore"
+        },
+        "record": {
+          "$ref": "#/$defs/RepairRecordCore"
+        }
+      },
+      "required": [
+        "kind",
+        "record"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "VehicleStateCore"
+        },
+        "record": {
+          "$ref": "#/$defs/VehicleStateCore"
+        }
+      },
+      "required": [
+        "kind",
+        "record"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "OccupancyCore"
+        },
+        "record": {
+          "$ref": "#/$defs/OccupancyCore"
+        }
+      },
+      "required": [
+        "kind",
+        "record"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "TripProgressCore"
+        },
+        "record": {
+          "$ref": "#/$defs/TripProgressCore"
+        }
+      },
+      "required": [
+        "kind",
+        "record"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "ServiceRunCore"
+        },
+        "record": {
+          "$ref": "#/$defs/ServiceRunCore"
+        }
+      },
+      "required": [
+        "kind",
+        "record"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "EnergyTransferCore"
+        },
+        "record": {
+          "$ref": "#/$defs/EnergyTransferCore"
+        }
+      },
+      "required": [
+        "kind",
+        "record"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "MobilityCompatibilityCore"
+        },
+        "record": {
+          "$ref": "#/$defs/MobilityCompatibilityCore"
+        }
+      },
+      "required": [
+        "kind",
+        "record"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "TransportDeliveryCore"
+        },
+        "record": {
+          "$ref": "#/$defs/TransportDeliveryCore"
+        }
+      },
+      "required": [
+        "kind",
+        "record"
+      ],
+      "additionalProperties": false
+    }
+  ]
+}

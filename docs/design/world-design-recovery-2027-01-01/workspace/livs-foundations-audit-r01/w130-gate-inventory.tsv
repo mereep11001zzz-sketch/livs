@@ -1,0 +1,23 @@
+id	state	depend	evidence	scope
+I-BASE	review		fixed original SHA + manifests and 99 gap routing; no loss of old decisions	design
+I-COUNTRY	review	I-BASE	177 identifiers, population conservation, unresolved values explicit, common version bridge; 397 hub/source links	design
+I-CONTRACT	review	I-BASE	shared schema + positive/negative design test, original contract preservation	design
+I-REF	incomplete	I-BASE	source/rights and required visual/reconstruction input coverage for all chapter families	design
+I-GATES	incomplete	I-BASE,I-CONTRACT,I-REF	all chapter gates and 115 HL-G mapped to executable test inputs, expected/negative/threshold; approval of remaining design choices	design
+I-SLICE	candidate	I-CONTRACT,I-GATES	independent representative small district, exact dimensions, all required assets and input data, separate environmental fixtures	design
+AUTH	not_authorized	I-COUNTRY,I-SLICE,I-REF	director explicitly authorizes production restart, after design review	approval
+G1	recovery_done_prior_not_human_pass	AUTH	only recovered verified references, artificial technical proof with hashes; don't recreate proven skills	production
+G2a-P0	blocked_visual	G1	fixed-section closed volume, mass center, same input and independent visual acceptance of pelvis/thigh connection	production
+G2a-variant	not_started	G2a-P0	multiple physique/age/held-out and editing cases, visual + quantitative	production
+G2b	not_started	G2a-variant	joint/forces/physiology, actual source mesh, regressions	production
+G3	not_started	G2b	walking/posture/grasp/fatigue/life motion, autonomy and intervention	production
+G4	not_started	G3	face/hair/skin/clothing/age same identity, approved style, visual acceptance	production
+P-NATURE	candidate	AUTH,I-CONTRACT	small representative nature, moisture/pressure convergence and relevant ecology; no full world claim	production
+P-THINGS	not_started	AUTH,I-CONTRACT	actual assets and functional physics including clothing/furniture, places/vehicles; independent visuals	production
+P-LIFE	candidate	AUTH,I-CONTRACT	daily/organization/social/family/finance/service transactions and outcomes, shared clock	production
+P-RUNTIME	limited_artificial_pass_prior	AUTH,I-CONTRACT	independent engine real C++ build and rendering/input/physics/save, UI and accessibility	production
+G5	not_started	G4,P-NATURE,P-THINGS,P-LIFE,P-RUNTIME	same approved test district, full 115 HL-G and all applicable cross-chapter representative tests; failure/regression evidence	production
+WIN	not_started	G5	actual Windows exe, fresh start/controls/reload, actual frame profile/settings, independent rerun; 120FPS target	release_gate
+PLAY	not_started	WIN	director plays and explicitly accepts	release_gate
+WORLD-SCALE	incomplete	AUTH,I-COUNTRY,I-CONTRACT	177-country full world actual global climate/supply/transport, complete content, region handoff, 100 clients, 500M persistent identities and budgets measured separately	wide_world_expansion
+WORLD-FINAL	not_started	PLAY,WORLD-SCALE	full planned world scope, regression across versions and deployment/operation/rights approvals	release_gate

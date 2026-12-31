@@ -1,0 +1,17 @@
+{
+  "base":"ee9915224f9f28dfdd195f54ce4dc89c84675bfe",
+  "status":"design_candidate_only",
+  "integration_id":"LIVS-W131-DISTRICT-R02",
+  "scope":{"district":"200x160m W130 geometry candidate","country":"177 candidate territory IDs","time":"same shared world clock; 2 real hours/world-day; 56 world-days/year","no_runtime":true,"formal_adoption":false,"production_authorized":false},
+  "stages":[
+    {"id":"EX-START","domain":"生活開始","place":["D-HOME"],"scenario":"S01/S04; I01/I03/I07","inputs":["同じ個体ID・世帯・家の位置・個人のお金","新規/既存の開始を分ける"],"expected":"同じリヴの生活・予定・家計に接続","blockers":["開始年齢・候補生成・UI未確定","正式モデル未合格"],"gap":["GAP-E01","GAP-E02","GAP-E05","GAP-L12","GAP-A06"]},
+    {"id":"EX-BODY","domain":"身体・物の接触","place":["D-HOME","D-SPORT","D-NATURE"],"scenario":"S02/S03; I02/I05","inputs":["EX01原本","平地・段差・坂・座/持ち物の寸法・接地・力","G2a P0外観再検証"],"expected":"実寸と同一体格から成立・不成立が説明可能","blockers":["G2a P0外観不合格","筋肉/疲労/接触は実装未着手"],"gap":["GAP-L03","GAP-L04","GAP-L07","GAP-L08","GAP-L16","GAP-O04"]},
+    {"id":"EX-LIFE","domain":"生活と回復","place":["D-HOME","D-STORE","D-WORK","D-SCHOOL","D-CLINIC","D-SERVICE"],"scenario":"S01/S06/S07; I01/I06/I07","inputs":["住宅・店・在庫・職員・施設予定と定員","食事・普通休息とミニゲームの比較","夜間と不足条件"],"expected":"予定/食事/仕事/支払/在庫/回復を同じ時計で処理、夜や他プレイヤーの時計を飛ばさない","blockers":["人工条件のみ","実操作/生理モデル/価格経済/施設運用の合格なし"],"gap":["GAP-A01","GAP-A03","GAP-A04","GAP-A07","GAP-A11","GAP-L09","GAP-O05","GAP-O11","GAP-S09","GAP-S14"]},
+    {"id":"EX-ROUTE","domain":"移動と共有場所","place":["D-HOME","D-STORE","D-WORK","D-SCHOOL","D-CLINIC","D-SERVICE","D-SPORT","D-NATURE"],"scenario":"S02/S09; I02/I07","inputs":["同一の建物出入口と歩行路・横断","職員の到着・定員・乗車/通行権・代替"],"expected":"閉鎖・待ち・体格で到着・代替が変わる","blockers":["道路/室内/交通設備の実装・体格物理・実交通の未検証"],"gap":["GAP-A02","GAP-O07","GAP-O08","GAP-U10"]},
+    {"id":"EX-SOCIAL","domain":"関係と知識","place":["D-HOME","D-SCHOOL","D-SERVICE"],"scenario":"S05; I04/I07","inputs":["双方の予定と知識・関係・同意","実際に知られた情報と世界事実を分離"],"expected":"合意した予定のみ成立、未受信者は知らない","blockers":["会話・感覚・情報共有・法制度・UIが未実装"],"gap":["GAP-W06","GAP-S03","GAP-S04","GAP-S05","GAP-L11"]},
+    {"id":"EX-PERSIST","domain":"保存・複数人","place":["all"],"scenario":"S08; I08","inputs":["個体ID・所有ID・世界と版・座標・tick","保存前後の状態と競合/再接続"],"expected":"同じ世界の同じ個体へ戻る、重大選択保留、別分岐を保存","blockers":["人工契約検証≠実サーバー","100人規模/5億個体性能未測定"],"gap":["GAP-W01","GAP-W02","GAP-W05","GAP-T01","GAP-T02","GAP-T03","GAP-T04","GAP-T06"]},
+    {"id":"EX-WORLD","domain":"国・地域の成立","place":["regional_candidate_not_district"],"scenario":"W108/130/131; 177 IDs","inputs":["自然版/国境版/人口版/社会版区別","新5国の候補配分・居住適地・水/供給/交通","6拠点座標診断のみ"],"expected":"実人口と候補を混同せず、需要と実容量を別に判定し、一国の修正で世界合計を壊さない","blockers":["実人口/供給容量・177全土の検証未完","697境域セルは未確定","気候/地形・港・交通・自治制度未確定"],"gap":["GAP-N01","GAP-N02","GAP-N05","GAP-N09","GAP-S01"]}
+  ],
+  "out_of_scope":["正式な地図・国・ブランド・人体・建物モデル採用","ゲーム実装再開・Windows試遊・120 FPS","本編全域の制作・実人口/社会容量の確定"],
+  "acceptance_policy":"このファイルは入力・証拠接続の差分。W130の99不足、115人体ゲーム番号、202章ゲートは未合格を維持。制作は別途承認。"
+}

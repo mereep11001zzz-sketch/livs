@@ -1,0 +1,91 @@
+from check import *
+tests=[]; cases=[]
+def probe(n): return load(ROOT/'probes'/f'P{n:02}.json')
+def data(n): return copy.deepcopy(probe(n)['input'])
+def add(n,name,inp,e,expect,detail=None):
+    cases.append(dict(probe=f'P{n:02}',name=name,input=copy.deepcopy(inp),evidence=copy.deepcopy(e),expected=expect))
+    out=check(probe(n)['package'],inp,e)
+    ok=out['code']==expect and (detail is None or detail(out))
+    tests.append(dict(probe=f'P{n:02}',name=name,expected=expect,actual=out,pass_=ok))
+    if not ok: print('FAIL',n,name,out)
+    return out
+baseline=['PARTIAL_QUANTITY','CONSUMED_QUANTITY','SILENT_SCOPE_UNRESOLVED','PREEXEC_ACTUAL_TIME','APPLICABILITY_UNRESOLVED','CRITERION_UNRESOLVED','DUPLICATE_PART','UNIT_UNRESOLVED','SEQUENCE_UNRESOLVED','POPULATION_DUPLICATE','POOL_UNRESOLVED','ACCESS_DENIED','COMMAND_RECEIPT_MISMATCH']
+for n,reason in enumerate(baseline,1): add(n,'旧入力そのまま',data(n),{},reason)
+x=data(1);x['record'].update(committed=4,remaining=6);add(1,'4/10部分確定',x,{},'OK')
+x['record']['remaining']=7;add(1,'量保存違反',x,{},'QUANTITY_BALANCE')
+x=data(2);x['record'].update(used=1);add(2,'全量消費',x,{},'OK')
+x['record'].update(allocated=1,used=.5,released=.5);add(2,'一部消費・残量解放',x,{},'OK')
+x['record'].update(status='released',used=0,released=1);add(2,'未使用解放',x,{},'OK')
+x['record']['used']=1;add(2,'二重消費',x,{},'ALLOCATION_BALANCE')
+def speech():
+    x=data(12);r,p=[z['record'] for z in x]
+    r.update(access='allowed',perception='available',fragment=copy.deepcopy(p['fragment']),received_at=r['as_of'],understanding='partial')
+    e=dict(player_ref=p['player'],listener_ref=r['listener'],access_revision='1',current_access_revision='1',render_sources={k:dict(output=p[k],fragment=r['fragment']) for k in ('audio','subtitle','voice_profile')},audio_mode='enabled')
+    return x,e
+x,e=speech();add(12,'許可受領の翻訳音声',x,e,'OK',lambda o:o['full_voice'])
+y=copy.deepcopy(x);y[0]['record'].update(access='denied',fragment=None,received_at=None,perception='none',understanding='none');add(12,'同一受領だが非許可',y,e,'ACCESS_DENIED')
+y=copy.deepcopy(e);y['current_access_revision']='2';add(12,'許可更新後のキャッシュ',x,y,'ACCESS_STALE')
+y=copy.deepcopy(x);y[1]['record']['reception']['revision']='2';add(12,'別版受領',y,e,'RECEPTION_REF')
+y=copy.deepcopy(x);y[1]['record']['fragment']['revision']='2';add(12,'別断片',y,e,'FRAGMENT_MISMATCH')
+y=copy.deepcopy(x);y[1]['record'].update(audio=None,status='silent');r=y[0]['record'];en=copy.deepcopy(e);en.update(audio_mode='disabled',reception=r);add(3,'音声OFF・許可字幕',y[1],en,'OK',lambda o:not o['full_voice'])
+en['audio_mode']='enabled';add(3,'無音の理由不一致',y[1],en,'SILENT_SCOPE')
+en['reception']=None;add(3,'受領未解決',y[1],en,'RECEPTION_UNRESOLVED')
+x=data(4);x['record']['start']=None;add(4,'候補に実開始なし',x,{},'OK')
+x['record'].update(state='executing',start={'world_time_us':'5','world_min':'0','tick_id':'1'});add(4,'実行開始',x,{},'OK')
+x['record']['start']['world_time_us']='31';add(4,'未来の実開始',x,{},'TIME_ORDER')
+x=data(5);r=x['record'];e=dict(purpose_ref=r['purpose'],mode='in_person',required=['rights','reservation','condition'],na_reasons={'supply':'no utility needed','physical':'remote'})
+add(5,'実空間で物理適用外',x,e,'REQUIRED_CONDITION')
+y=copy.deepcopy(x);y['record']['physical']='allowed';add(5,'物理条件成立',y,e,'OK')
+e['mode']='remote';add(5,'情報サービスのみ',x,e,'OK')
+x=data(6);r=x['record'];e=dict(criterion=dict(metric='fps_min',threshold=120),proof_ref=r['proof'],build=r['build'],platform=r['platform'])
+add(6,'120基準で1FPS',x,e,'FPS_THRESHOLD')
+y=copy.deepcopy(x);y['record']['observed_fps']=120;add(6,'合成120閾値',y,e,'OK')
+e['criterion']=dict(metric='functional',assertion_passed=True);add(6,'機能限定判定',x,e,'OK')
+x=data(7);r=x['record'];r['removed']=r['removed'][:1];r['after']['revision']='2'
+e=dict(before_ref=r['before'],after_ref=r['after'],before_parts=[list(ident(r['removed'][0]))],after_parts=[list(ident(r['installed'][0]))])
+add(7,'異なる部品一個ずつ交換',x,e,'OK')
+y=copy.deepcopy(x);y['record']['removed'].append(copy.deepcopy(y['record']['removed'][0]));y['record']['removed'][1]['revision']='2';add(7,'版違いでも同一物体',y,e,'DUPLICATE_PART')
+y=copy.deepcopy(e);y['after_parts']=[];add(7,'実物台帳欠落',x,y,'PART_LEDGER_EFFECT')
+x=data(8);r=x['record'];e=dict(commodity='electric_energy',port_ref=r['port'],quantity_kind='amount',unit='item')
+add(8,'エネルギーを個数扱い',x,e,'UNIT_DIMENSION')
+r['unit']=e['unit']='kWh';add(8,'量単位が適合',x,e,'OK')
+e['quantity_kind']='rate';add(8,'率を量に使用',x,e,'UNIT_DIMENSION')
+x=data(9);r=x['record'];e=dict(checkpoint_ref=r['checkpoint'],checkpoint_watermark=3,source_active=False,destination_active=True)
+add(9,'同一確定番号のずれ',x,e,'COMMIT_SEQUENCE')
+r['commit_seq']='2';add(9,'確定2・保存水位3',x,e,'OK')
+en=copy.deepcopy(e);en['source_active']=True;add(9,'二重権威',x,en,'DUAL_OR_MISSING_AUTHORITY')
+en=copy.deepcopy(e);en['checkpoint_watermark']=1;add(9,'保存水位不足',x,en,'CHECKPOINT_ORDER')
+x=data(10);a,b=[z['record'] for z in x]
+e=dict(snapshot_time=30,world_total=20,regions=[a['region']['id'],b['region']['id']],ledger_refs={z['region']['id']:z['source_ledger'] for z in (a,b)})
+y=copy.deepcopy(x);y[1]['record']['explicit_ids'][0]['id']='liv:c';y[1]['record']['explicit_ids'][1]['id']='liv:d'
+add(10,'同時点の排他的所属',y,e,'OK',lambda o:o['total']==20 and o['explicit']==4)
+add(10,'同時点二重所属',x,e,'POPULATION_DUPLICATE')
+z=copy.deepcopy(y);z[0]['record'].update(explicit_ids=[],explicit_count='0',anonymous_count='8',total_count='8');z[1]['record'].update(explicit_ids=y[0]['record']['explicit_ids']+y[1]['record']['explicit_ids'],explicit_count='4',total_count='12'); 
+for r in z:r['record']['as_of']['world_time_us']='31'
+en=copy.deepcopy(e);en['snapshot_time']=31;add(10,'次の時点で移管後・総数保存',z,en,'OK',lambda o:o['total']==20 and o['explicit']==4)
+z[1]['record']['total_count']='13';add(10,'集約数の不整合',z,en,'POPULATION_BALANCE')
+x=data(11);a,b=[z['record'] for z in x];b['event']['id']='event:second'
+pool=dict(resource=a['claim']['resource'],capacity=1,unit='item',basis='time_slot',authority=dict(region='region:a',epoch='1'))
+req=[dict(reservation=r['reservation'],event=r['event'],allocation=r['self'],command_id=f'command:{i}',order=i,authority=pool['authority']) for i,r in enumerate((a,b))]
+e=dict(pool=pool,requests=req)
+out=add(11,'最終1席・独立2要求',x,e,'CAPACITY_DENIED',lambda o:len(o['ledger']['holds'])==1 and o['ledger']['receipts']['command:0']['code']=='HELD' and o['ledger']['receipts']['command:1']['code']=='CAPACITY_DENIED' and o['ledger']['charge']==o['ledger']['fulfillment']==0)
+en=copy.deepcopy(e);en['pool']['capacity']=2;add(11,'容量だけ2へ変更',x,en,'OK',lambda o:len(o['ledger']['holds'])==2)
+en=copy.deepcopy(e);en['checkpoint']=json.loads(json.dumps(out['ledger']));add(11,'保存再読込・同じ要求再送',x,en,'CAPACITY_DENIED',lambda o:o['ledger']==out['ledger'])
+y=copy.deepcopy(x);y[1]['record']['claim'].update(start_us='10',end_us='20');add(11,'隣接する半開区間',y,e,'OK',lambda o:len(o['ledger']['holds'])==2)
+en=copy.deepcopy(e);en.pop('pool');add(11,'プール欠落は容量否認ではない',x,en,'POOL_UNRESOLVED')
+y=copy.deepcopy(x);y[1]['record']['claim']['quantity']=2;y[1]['record']['allocated']=2;en=copy.deepcopy(e);en['checkpoint']=out['ledger'];add(11,'同ID異なる要求内容',y,en,'RETRY_PAYLOAD_MISMATCH')
+x=data(13);a,o=[z['record'] for z in x];other=copy.deepcopy(o['receipt']);a.update(state='completed',end=a['as_of']);o['receipt']['command_id']=a['command']['command_id']
+e=dict(authority=dict(region=a['command']['authority_region'],epoch=a['command']['authority_epoch']),commits=[dict(receipt=o['receipt'],event=o['event'],attempt=a['self'],outcome=o['self'],outcome_ref=o['receipt']['outcome_ref'],effect_id='effect:a')])
+en=copy.deepcopy(e);foreign=copy.deepcopy(en['commits'][0]);foreign.update(receipt=other,effect_id='effect:other');foreign['attempt']['id']='action:other';en['commits'].append(foreign)
+add(13,'正しいコマンドの確定結果',x,e,'OK',lambda out:out['effect_count']==1)
+y=copy.deepcopy(x);y[0]['record'].update(state='executing',end=None);add(13,'完了前に成功確定',y,e,'OUTCOME_STAGE')
+y=copy.deepcopy(x);y[1]['record']['receipt']=other;add(13,'実在する別コマンドの確定結果',y,en,'COMMAND_RECEIPT_MISMATCH')
+y=copy.deepcopy(x);y[1]['record']['receipt']['payload_hash']='b'*64;add(13,'同ID異なる内容',y,e,'COMMAND_RECEIPT_MISMATCH')
+en=copy.deepcopy(e);en['commits'][0]['event']['id']='event:other';add(13,'別因果イベント',x,en,'COMMIT_CAUSALITY')
+en=copy.deepcopy(e);en['authority']['epoch']='2';add(13,'旧権威',x,en,'AUTHORITY_EPOCH')
+(ROOT/'verification.json').write_text(json.dumps(dict(count=len(tests),passed=sum(t['pass_'] for t in tests),old_input_count=13,product_tests=0,tests=tests),indent=2,ensure_ascii=False)+'\n')
+(ROOT/'cases').mkdir(exist_ok=True)
+for n in range(1,14):
+    (ROOT/'cases'/f'P{n:02}.json').write_text(json.dumps([c for c in cases if c['probe']==f'P{n:02}'],ensure_ascii=False,indent=2)+'\n')
+print('PASS',sum(t['pass_'] for t in tests),'/',len(tests))
+assert all(t['pass_'] for t in tests)

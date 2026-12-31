@@ -1,0 +1,353 @@
+[
+  {
+    "probe": "P05",
+    "name": "旧入力そのまま",
+    "input": {
+      "kind": "FacilityUseAssessmentCore",
+      "record": {
+        "context": {
+          "world_id": "world:test",
+          "branch_id": "branch:test",
+          "schema_version": "0.1.0"
+        },
+        "self": {
+          "context": {
+            "world_id": "world:test",
+            "branch_id": "branch:test",
+            "schema_version": "0.1.0"
+          },
+          "id": "record:test",
+          "revision": "1"
+        },
+        "as_of": {
+          "world_time_us": "30",
+          "world_min": "0",
+          "tick_id": "1"
+        },
+        "event": {
+          "context": {
+            "world_id": "world:test",
+            "branch_id": "branch:test",
+            "schema_version": "0.1.0"
+          },
+          "id": "event:test",
+          "revision": "1"
+        },
+        "actor": {
+          "context": {
+            "world_id": "world:test",
+            "branch_id": "branch:test",
+            "schema_version": "0.1.0"
+          },
+          "id": "liv:a",
+          "revision": "1"
+        },
+        "target": {
+          "context": {
+            "world_id": "world:test",
+            "branch_id": "branch:test",
+            "schema_version": "0.1.0"
+          },
+          "id": "space:a",
+          "revision": "1"
+        },
+        "purpose": {
+          "contract": "fictional-fixture",
+          "record_id": "payload:test",
+          "version": "0.1.0",
+          "revision": "1"
+        },
+        "physical": "not_applicable",
+        "rights": "allowed",
+        "reservation": "allowed",
+        "supply": "not_applicable",
+        "condition": "allowed",
+        "result": "eligible",
+        "basis": {
+          "contract": "fictional-fixture",
+          "record_id": "payload:test",
+          "version": "0.1.0",
+          "revision": "1"
+        }
+      }
+    },
+    "evidence": {},
+    "expected": "APPLICABILITY_UNRESOLVED"
+  },
+  {
+    "probe": "P05",
+    "name": "実空間で物理適用外",
+    "input": {
+      "kind": "FacilityUseAssessmentCore",
+      "record": {
+        "context": {
+          "world_id": "world:test",
+          "branch_id": "branch:test",
+          "schema_version": "0.1.0"
+        },
+        "self": {
+          "context": {
+            "world_id": "world:test",
+            "branch_id": "branch:test",
+            "schema_version": "0.1.0"
+          },
+          "id": "record:test",
+          "revision": "1"
+        },
+        "as_of": {
+          "world_time_us": "30",
+          "world_min": "0",
+          "tick_id": "1"
+        },
+        "event": {
+          "context": {
+            "world_id": "world:test",
+            "branch_id": "branch:test",
+            "schema_version": "0.1.0"
+          },
+          "id": "event:test",
+          "revision": "1"
+        },
+        "actor": {
+          "context": {
+            "world_id": "world:test",
+            "branch_id": "branch:test",
+            "schema_version": "0.1.0"
+          },
+          "id": "liv:a",
+          "revision": "1"
+        },
+        "target": {
+          "context": {
+            "world_id": "world:test",
+            "branch_id": "branch:test",
+            "schema_version": "0.1.0"
+          },
+          "id": "space:a",
+          "revision": "1"
+        },
+        "purpose": {
+          "contract": "fictional-fixture",
+          "record_id": "payload:test",
+          "version": "0.1.0",
+          "revision": "1"
+        },
+        "physical": "not_applicable",
+        "rights": "allowed",
+        "reservation": "allowed",
+        "supply": "not_applicable",
+        "condition": "allowed",
+        "result": "eligible",
+        "basis": {
+          "contract": "fictional-fixture",
+          "record_id": "payload:test",
+          "version": "0.1.0",
+          "revision": "1"
+        }
+      }
+    },
+    "evidence": {
+      "purpose_ref": {
+        "contract": "fictional-fixture",
+        "record_id": "payload:test",
+        "version": "0.1.0",
+        "revision": "1"
+      },
+      "mode": "in_person",
+      "required": [
+        "rights",
+        "reservation",
+        "condition"
+      ],
+      "na_reasons": {
+        "supply": "no utility needed",
+        "physical": "remote"
+      }
+    },
+    "expected": "REQUIRED_CONDITION"
+  },
+  {
+    "probe": "P05",
+    "name": "物理条件成立",
+    "input": {
+      "kind": "FacilityUseAssessmentCore",
+      "record": {
+        "context": {
+          "world_id": "world:test",
+          "branch_id": "branch:test",
+          "schema_version": "0.1.0"
+        },
+        "self": {
+          "context": {
+            "world_id": "world:test",
+            "branch_id": "branch:test",
+            "schema_version": "0.1.0"
+          },
+          "id": "record:test",
+          "revision": "1"
+        },
+        "as_of": {
+          "world_time_us": "30",
+          "world_min": "0",
+          "tick_id": "1"
+        },
+        "event": {
+          "context": {
+            "world_id": "world:test",
+            "branch_id": "branch:test",
+            "schema_version": "0.1.0"
+          },
+          "id": "event:test",
+          "revision": "1"
+        },
+        "actor": {
+          "context": {
+            "world_id": "world:test",
+            "branch_id": "branch:test",
+            "schema_version": "0.1.0"
+          },
+          "id": "liv:a",
+          "revision": "1"
+        },
+        "target": {
+          "context": {
+            "world_id": "world:test",
+            "branch_id": "branch:test",
+            "schema_version": "0.1.0"
+          },
+          "id": "space:a",
+          "revision": "1"
+        },
+        "purpose": {
+          "contract": "fictional-fixture",
+          "record_id": "payload:test",
+          "version": "0.1.0",
+          "revision": "1"
+        },
+        "physical": "allowed",
+        "rights": "allowed",
+        "reservation": "allowed",
+        "supply": "not_applicable",
+        "condition": "allowed",
+        "result": "eligible",
+        "basis": {
+          "contract": "fictional-fixture",
+          "record_id": "payload:test",
+          "version": "0.1.0",
+          "revision": "1"
+        }
+      }
+    },
+    "evidence": {
+      "purpose_ref": {
+        "contract": "fictional-fixture",
+        "record_id": "payload:test",
+        "version": "0.1.0",
+        "revision": "1"
+      },
+      "mode": "in_person",
+      "required": [
+        "rights",
+        "reservation",
+        "condition"
+      ],
+      "na_reasons": {
+        "supply": "no utility needed",
+        "physical": "remote"
+      }
+    },
+    "expected": "OK"
+  },
+  {
+    "probe": "P05",
+    "name": "情報サービスのみ",
+    "input": {
+      "kind": "FacilityUseAssessmentCore",
+      "record": {
+        "context": {
+          "world_id": "world:test",
+          "branch_id": "branch:test",
+          "schema_version": "0.1.0"
+        },
+        "self": {
+          "context": {
+            "world_id": "world:test",
+            "branch_id": "branch:test",
+            "schema_version": "0.1.0"
+          },
+          "id": "record:test",
+          "revision": "1"
+        },
+        "as_of": {
+          "world_time_us": "30",
+          "world_min": "0",
+          "tick_id": "1"
+        },
+        "event": {
+          "context": {
+            "world_id": "world:test",
+            "branch_id": "branch:test",
+            "schema_version": "0.1.0"
+          },
+          "id": "event:test",
+          "revision": "1"
+        },
+        "actor": {
+          "context": {
+            "world_id": "world:test",
+            "branch_id": "branch:test",
+            "schema_version": "0.1.0"
+          },
+          "id": "liv:a",
+          "revision": "1"
+        },
+        "target": {
+          "context": {
+            "world_id": "world:test",
+            "branch_id": "branch:test",
+            "schema_version": "0.1.0"
+          },
+          "id": "space:a",
+          "revision": "1"
+        },
+        "purpose": {
+          "contract": "fictional-fixture",
+          "record_id": "payload:test",
+          "version": "0.1.0",
+          "revision": "1"
+        },
+        "physical": "not_applicable",
+        "rights": "allowed",
+        "reservation": "allowed",
+        "supply": "not_applicable",
+        "condition": "allowed",
+        "result": "eligible",
+        "basis": {
+          "contract": "fictional-fixture",
+          "record_id": "payload:test",
+          "version": "0.1.0",
+          "revision": "1"
+        }
+      }
+    },
+    "evidence": {
+      "purpose_ref": {
+        "contract": "fictional-fixture",
+        "record_id": "payload:test",
+        "version": "0.1.0",
+        "revision": "1"
+      },
+      "mode": "remote",
+      "required": [
+        "rights",
+        "reservation",
+        "condition"
+      ],
+      "na_reasons": {
+        "supply": "no utility needed",
+        "physical": "remote"
+      }
+    },
+    "expected": "OK"
+  }
+]

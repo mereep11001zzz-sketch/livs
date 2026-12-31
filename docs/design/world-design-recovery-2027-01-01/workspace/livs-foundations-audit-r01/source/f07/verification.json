@@ -1,0 +1,576 @@
+{
+  "source_blob_hashes": {
+    "world-contract.schema.json": "a87c3b55caf084c3c4673dfc04279b43cf854605",
+    "f01-f02-supplement.schema.json": "c5a718f75d6f038a61ea9e2fefee249a3cca3af0",
+    "f03-f09-supplement.schema.json": "9a672f6dfe16d12ca3040606be083d894b1eb45e",
+    "f04-supplement.schema.json": "6448612ebf5e99bbbfdae0ccb4e8ba0ccee8364a",
+    "f05-f06-f10-supplement.schema.json": "1ad2cbd70adca6284fe98622a1f13e8d1d2ce105"
+  },
+  "requirements": 26,
+  "future_cases": 56,
+  "integration_future_cases": 10,
+  "product_tests_run": 0,
+  "core_types": 12,
+  "by_stage": {
+    "shape": 36,
+    "semantics": 43
+  },
+  "matches": 79,
+  "total": 79,
+  "scope": "artificial schema shapes and single-record local semantics; no actual audio, speech, cognition, permissions resolution, cross-record delivery, rendering, or product test",
+  "results": [
+    {
+      "name": "ObservationCore nominal",
+      "stage": "shape",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "name": "ObservationCore missing event",
+      "stage": "shape",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "ObservationCore extra field",
+      "stage": "shape",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "ObservationCore local contract",
+      "stage": "semantics",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "name": "ObservationCore cross branch",
+      "stage": "semantics",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "BeliefCore nominal",
+      "stage": "shape",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "name": "BeliefCore missing event",
+      "stage": "shape",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "BeliefCore extra field",
+      "stage": "shape",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "BeliefCore local contract",
+      "stage": "semantics",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "name": "BeliefCore cross branch",
+      "stage": "semantics",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "MemoryCore nominal",
+      "stage": "shape",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "name": "MemoryCore missing event",
+      "stage": "shape",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "MemoryCore extra field",
+      "stage": "shape",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "MemoryCore local contract",
+      "stage": "semantics",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "name": "MemoryCore cross branch",
+      "stage": "semantics",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "UtteranceCore nominal",
+      "stage": "shape",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "name": "UtteranceCore missing event",
+      "stage": "shape",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "UtteranceCore extra field",
+      "stage": "shape",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "UtteranceCore local contract",
+      "stage": "semantics",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "name": "UtteranceCore cross branch",
+      "stage": "semantics",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "ReceptionCore nominal",
+      "stage": "shape",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "name": "ReceptionCore missing event",
+      "stage": "shape",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "ReceptionCore extra field",
+      "stage": "shape",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "ReceptionCore local contract",
+      "stage": "semantics",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "name": "ReceptionCore cross branch",
+      "stage": "semantics",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "LanguageAbilityCore nominal",
+      "stage": "shape",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "name": "LanguageAbilityCore missing event",
+      "stage": "shape",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "LanguageAbilityCore extra field",
+      "stage": "shape",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "LanguageAbilityCore local contract",
+      "stage": "semantics",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "name": "LanguageAbilityCore cross branch",
+      "stage": "semantics",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "VoiceProfileCore nominal",
+      "stage": "shape",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "name": "VoiceProfileCore missing event",
+      "stage": "shape",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "VoiceProfileCore extra field",
+      "stage": "shape",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "VoiceProfileCore local contract",
+      "stage": "semantics",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "name": "VoiceProfileCore cross branch",
+      "stage": "semantics",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "InformationPublicationCore nominal",
+      "stage": "shape",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "name": "InformationPublicationCore missing event",
+      "stage": "shape",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "InformationPublicationCore extra field",
+      "stage": "shape",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "InformationPublicationCore local contract",
+      "stage": "semantics",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "name": "InformationPublicationCore cross branch",
+      "stage": "semantics",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "InformationDeliveryCore nominal",
+      "stage": "shape",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "name": "InformationDeliveryCore missing event",
+      "stage": "shape",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "InformationDeliveryCore extra field",
+      "stage": "shape",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "InformationDeliveryCore local contract",
+      "stage": "semantics",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "name": "InformationDeliveryCore cross branch",
+      "stage": "semantics",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "PresentationCore nominal",
+      "stage": "shape",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "name": "PresentationCore missing event",
+      "stage": "shape",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "PresentationCore extra field",
+      "stage": "shape",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "PresentationCore local contract",
+      "stage": "semantics",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "name": "PresentationCore cross branch",
+      "stage": "semantics",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "PlayerVoiceConsentCore nominal",
+      "stage": "shape",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "name": "PlayerVoiceConsentCore missing event",
+      "stage": "shape",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "PlayerVoiceConsentCore extra field",
+      "stage": "shape",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "PlayerVoiceConsentCore local contract",
+      "stage": "semantics",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "name": "PlayerVoiceConsentCore cross branch",
+      "stage": "semantics",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "GameIdentificationCore nominal",
+      "stage": "shape",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "name": "GameIdentificationCore missing event",
+      "stage": "shape",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "GameIdentificationCore extra field",
+      "stage": "shape",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "GameIdentificationCore local contract",
+      "stage": "semantics",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "name": "GameIdentificationCore cross branch",
+      "stage": "semantics",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "ObservationCore negative result",
+      "stage": "semantics",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "ObservationCore negative observed_at",
+      "stage": "semantics",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "BeliefCore negative evidence",
+      "stage": "semantics",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "MemoryCore negative formed_at",
+      "stage": "semantics",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "UtteranceCore negative channel",
+      "stage": "semantics",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "ReceptionCore negative access",
+      "stage": "semantics",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "ReceptionCore negative perception",
+      "stage": "semantics",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "InformationDeliveryCore negative viewed_at",
+      "stage": "semantics",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "InformationDeliveryCore negative state",
+      "stage": "semantics",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "PresentationCore negative access",
+      "stage": "semantics",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "PresentationCore negative audio",
+      "stage": "semantics",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "PlayerVoiceConsentCore negative effective_at",
+      "stage": "semantics",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "GameIdentificationCore negative authorized",
+      "stage": "semantics",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "GameIdentificationCore negative state",
+      "stage": "semantics",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "ObservationCore alternate result",
+      "stage": "semantics",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "name": "ReceptionCore alternate access",
+      "stage": "semantics",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "name": "PresentationCore alternate status",
+      "stage": "semantics",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "name": "PresentationCore alternate access",
+      "stage": "semantics",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "name": "GameIdentificationCore alternate authorized",
+      "stage": "semantics",
+      "expected": true,
+      "actual": true,
+      "match": true
+    }
+  ]
+}

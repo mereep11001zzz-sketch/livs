@@ -1,0 +1,57 @@
+{
+  "id": "P01",
+  "package": "f05-f06-f10",
+  "record_type": "FulfillmentCore",
+  "issue": "部分提供なのに確定量0",
+  "shape_valid": true,
+  "local_accepted": true,
+  "full_contract_expected": "reject or hold pending evidence",
+  "classification": "uncovered_by_local_checker",
+  "input": {
+    "kind": "FulfillmentCore",
+    "record": {
+      "context": {
+        "world_id": "world:test",
+        "branch_id": "branch:test",
+        "schema_version": "0.1.0"
+      },
+      "self": {
+        "context": {
+          "world_id": "world:test",
+          "branch_id": "branch:test",
+          "schema_version": "0.1.0"
+        },
+        "id": "record:test",
+        "revision": "1"
+      },
+      "as_of": {
+        "world_time_us": "10",
+        "world_min": "0",
+        "tick_id": "1"
+      },
+      "event": {
+        "context": {
+          "world_id": "world:test",
+          "branch_id": "branch:test",
+          "schema_version": "0.1.0"
+        },
+        "id": "event:test",
+        "revision": "1"
+      },
+      "reservation": {
+        "context": {
+          "world_id": "world:test",
+          "branch_id": "branch:test",
+          "schema_version": "0.1.0"
+        },
+        "id": "reservation:a",
+        "revision": "1"
+      },
+      "target": 10,
+      "committed": 0,
+      "remaining": 10,
+      "unit": "item",
+      "state": "partial"
+    }
+  }
+}

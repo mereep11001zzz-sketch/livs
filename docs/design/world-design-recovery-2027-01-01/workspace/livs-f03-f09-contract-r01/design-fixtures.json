@@ -1,0 +1,3376 @@
+{
+  "scope": "独立した人工形状/限定意味検査のみ。候補値・例示参照、実地図/金融/法律/物理/永続化の証明ではない。",
+  "fixtures": [
+    {
+      "id": "OK-PlanetGeometry",
+      "expected_shape": true,
+      "expected_semantic": true,
+      "explanation": "独立人工形状例。参照実体・数値・法制度の正式採用なし。",
+      "value": {
+        "record_type": "PlanetGeometry",
+        "record": {
+          "context": {
+            "world_id": "world:synthetic",
+            "branch_id": "branch:main",
+            "schema_version": "0.1.0"
+          },
+          "planet_id": "planet:synthetic",
+          "planet_model": "0.1.0",
+          "geometry_kind": "sphere_candidate",
+          "radius_m": 1250000,
+          "standard_world_ref": {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "synthetic-example-not-source.csv",
+            "raw_key": "U-N01-U01",
+            "catalog_version": "0.1.0",
+            "status": "candidate",
+            "blob_sha": null
+          },
+          "coordinate_policy_ref": {
+            "contract": "design:fixture",
+            "record_id": "rule:coords",
+            "version": "0.1.0",
+            "revision": "0"
+          },
+          "gravity_rule_ref": {
+            "contract": "design:fixture",
+            "record_id": "rule:gravity",
+            "version": "0.1.0",
+            "revision": "0"
+          },
+          "atmosphere_rule_ref": {
+            "contract": "design:fixture",
+            "record_id": "rule:atmosphere",
+            "version": "0.1.0",
+            "revision": "0"
+          },
+          "status": "candidate"
+        }
+      }
+    },
+    {
+      "id": "OK-FramePose",
+      "expected_shape": true,
+      "expected_semantic": true,
+      "explanation": "独立人工形状例。参照実体・数値・法制度の正式採用なし。",
+      "value": {
+        "record_type": "FramePose",
+        "record": {
+          "context": {
+            "world_id": "world:synthetic",
+            "branch_id": "branch:main",
+            "schema_version": "0.1.0"
+          },
+          "frame_record": {
+            "frame_id": "frame:car",
+            "version": "0.1.0",
+            "orientation": "production_xyz",
+            "parent_frame": {
+              "context": {
+                "world_id": "world:synthetic",
+                "branch_id": "branch:main",
+                "schema_version": "0.1.0"
+              },
+              "id": "frame:enu",
+              "revision": "0"
+            },
+            "basis_row_major": [
+              0,
+              -1,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1
+            ]
+          },
+          "parent_frame": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "id": "frame:enu",
+            "revision": "0"
+          },
+          "translation_in_parent_m": {
+            "x_m": 10,
+            "y_m": 20,
+            "z_m": 0
+          },
+          "rotation_parent_from_child_row_major": [
+            0,
+            -1,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "applied_at": {
+            "world_time_us": "0",
+            "world_min": "0",
+            "tick_id": "0"
+          },
+          "source_rule": {
+            "contract": "design:fixture",
+            "record_id": "rule:pose",
+            "version": "0.1.0",
+            "revision": "0"
+          },
+          "pose_version": "0"
+        }
+      }
+    },
+    {
+      "id": "OK-SpatialPlacement",
+      "expected_shape": true,
+      "expected_semantic": true,
+      "explanation": "独立人工形状例。参照実体・数値・法制度の正式採用なし。",
+      "value": {
+        "record_type": "SpatialPlacement",
+        "record": {
+          "context": {
+            "world_id": "world:synthetic",
+            "branch_id": "branch:main",
+            "schema_version": "0.1.0"
+          },
+          "entity": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "id": "obj:bag1",
+            "revision": "0"
+          },
+          "physical_status": "placed",
+          "location": {
+            "frame": {
+              "frame_id": "frame:car",
+              "version": "0.1.0",
+              "orientation": "production_xyz",
+              "parent_frame": {
+                "context": {
+                  "world_id": "world:synthetic",
+                  "branch_id": "branch:main",
+                  "schema_version": "0.1.0"
+                },
+                "id": "frame:enu",
+                "revision": "0"
+              },
+              "basis_row_major": [
+                0,
+                -1,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                1
+              ]
+            },
+            "position": {
+              "x_m": 2,
+              "y_m": 0,
+              "z_m": 1
+            }
+          },
+          "container": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "id": "obj:car",
+            "revision": "0"
+          },
+          "attach_slot": "trunk",
+          "location_reason": null,
+          "pose_ref": {
+            "contract": "design:fixture",
+            "record_id": "pose:car",
+            "version": "0.1.0",
+            "revision": "0"
+          },
+          "placement_version": "0"
+        }
+      }
+    },
+    {
+      "id": "OK-BoundaryLayer",
+      "expected_shape": true,
+      "expected_semantic": true,
+      "explanation": "独立人工形状例。参照実体・数値・法制度の正式採用なし。",
+      "value": {
+        "record_type": "BoundaryLayer",
+        "record": {
+          "context": {
+            "world_id": "world:synthetic",
+            "branch_id": "branch:main",
+            "schema_version": "0.1.0"
+          },
+          "layer_id": "layer:parcel",
+          "layer_kind": "cadastral",
+          "partition_rule": "exclusive",
+          "geometry_ref": {
+            "contract": "design:fixture",
+            "record_id": "geometry:parcel",
+            "version": "0.1.0",
+            "revision": "0"
+          },
+          "geometry_version": "0",
+          "anchor_frame": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "id": "frame:enu",
+            "revision": "0"
+          },
+          "effective_from": {
+            "world_time_us": "0",
+            "world_min": "0",
+            "tick_id": "0"
+          },
+          "effective_to": null,
+          "status": "effective",
+          "authority_ref": {
+            "contract": "design:fixture",
+            "record_id": "rule:survey",
+            "version": "0.1.0",
+            "revision": "0"
+          }
+        }
+      }
+    },
+    {
+      "id": "OK-ParcelChange",
+      "expected_shape": true,
+      "expected_semantic": true,
+      "explanation": "独立人工形状例。参照実体・数値・法制度の正式採用なし。",
+      "value": {
+        "record_type": "ParcelChange",
+        "record": {
+          "context": {
+            "world_id": "world:synthetic",
+            "branch_id": "branch:main",
+            "schema_version": "0.1.0"
+          },
+          "operation": "split",
+          "previous_parcels": [
+            {
+              "context": {
+                "world_id": "world:synthetic",
+                "branch_id": "branch:main",
+                "schema_version": "0.1.0"
+              },
+              "id": "place:parcel",
+              "revision": "0"
+            }
+          ],
+          "new_parcels": [
+            {
+              "context": {
+                "world_id": "world:synthetic",
+                "branch_id": "branch:main",
+                "schema_version": "0.1.0"
+              },
+              "id": "place:part1",
+              "revision": "0"
+            },
+            {
+              "context": {
+                "world_id": "world:synthetic",
+                "branch_id": "branch:main",
+                "schema_version": "0.1.0"
+              },
+              "id": "place:part2",
+              "revision": "0"
+            }
+          ],
+          "area_basis_ref": {
+            "contract": "design:fixture",
+            "record_id": "rule:area",
+            "version": "0.1.0",
+            "revision": "0"
+          },
+          "parent_area_m2": 1000,
+          "new_area_m2": [
+            600,
+            400
+          ],
+          "survey_tolerance_m2": 0,
+          "boundary_rule": {
+            "contract": "design:fixture",
+            "record_id": "rule:boundary",
+            "version": "0.1.0",
+            "revision": "0"
+          },
+          "rights_mapping_ref": {
+            "contract": "design:fixture",
+            "record_id": "rights:mapping",
+            "version": "0.1.0",
+            "revision": "0"
+          },
+          "commit_ref": null,
+          "status": "proposed"
+        }
+      }
+    },
+    {
+      "id": "OK-SpatialEdge",
+      "expected_shape": true,
+      "expected_semantic": true,
+      "explanation": "独立人工形状例。参照実体・数値・法制度の正式採用なし。",
+      "value": {
+        "record_type": "SpatialEdge",
+        "record": {
+          "context": {
+            "world_id": "world:synthetic",
+            "branch_id": "branch:main",
+            "schema_version": "0.1.0"
+          },
+          "edge_id": "edge:door",
+          "from_place": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "id": "place:roomA",
+            "revision": "0"
+          },
+          "to_place": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "id": "place:roomB",
+            "revision": "0"
+          },
+          "from_entry": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "id": "entry:a",
+            "revision": "0"
+          },
+          "to_entry": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "id": "entry:b",
+            "revision": "0"
+          },
+          "geometry_ref": {
+            "contract": "design:fixture",
+            "record_id": "geometry:door",
+            "version": "0.1.0",
+            "revision": "0"
+          },
+          "width_m": 0.9,
+          "clearance_m": 2,
+          "max_abs_grade": 0,
+          "mode_ref": {
+            "contract": "design:fixture",
+            "record_id": "mode:walk",
+            "version": "0.1.0",
+            "revision": "0"
+          },
+          "physical_state": "open",
+          "effective_from": {
+            "world_time_us": "0",
+            "world_min": "0",
+            "tick_id": "0"
+          },
+          "effective_to": null,
+          "rule_ref": {
+            "contract": "design:fixture",
+            "record_id": "rule:edge",
+            "version": "0.1.0",
+            "revision": "0"
+          }
+        }
+      }
+    },
+    {
+      "id": "OK-RightTerms",
+      "expected_shape": true,
+      "expected_semantic": true,
+      "explanation": "独立人工形状例。参照実体・数値・法制度の正式採用なし。",
+      "value": {
+        "record_type": "RightTerms",
+        "record": {
+          "context": {
+            "world_id": "world:synthetic",
+            "branch_id": "branch:main",
+            "schema_version": "0.1.0"
+          },
+          "right": {
+            "self": {
+              "context": {
+                "world_id": "world:synthetic",
+                "branch_id": "branch:main",
+                "schema_version": "0.1.0"
+              },
+              "id": "right:share1",
+              "revision": "0"
+            },
+            "asset": {
+              "context": {
+                "world_id": "world:synthetic",
+                "branch_id": "branch:main",
+                "schema_version": "0.1.0"
+              },
+              "id": "place:parcel",
+              "revision": "0"
+            },
+            "holder": {
+              "context": {
+                "world_id": "world:synthetic",
+                "branch_id": "branch:main",
+                "schema_version": "0.1.0"
+              },
+              "id": "liv:alice",
+              "revision": "0"
+            },
+            "kind": "share",
+            "effective_from": {
+              "world_time_us": "0",
+              "world_min": "0",
+              "tick_id": "0"
+            },
+            "effective_to": null,
+            "authority_ref": {
+              "contract": "design:fixture",
+              "record_id": "rule:land",
+              "version": "0.1.0",
+              "revision": "0"
+            }
+          },
+          "right_class": "coownership",
+          "share_fraction": {
+            "numerator": "1",
+            "denominator": "2"
+          },
+          "scope_rule": {
+            "contract": "design:fixture",
+            "record_id": "rule:scope",
+            "version": "0.1.0",
+            "revision": "0"
+          },
+          "issuer": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "id": "org:registry",
+            "revision": "0"
+          },
+          "parent_grant": null,
+          "delegation_policy": null,
+          "status": "active",
+          "rule_ref": {
+            "contract": "design:fixture",
+            "record_id": "rule:rights",
+            "version": "0.1.0",
+            "revision": "0"
+          }
+        }
+      }
+    },
+    {
+      "id": "OK-OrgRoleGrant",
+      "expected_shape": true,
+      "expected_semantic": true,
+      "explanation": "独立人工形状例。参照実体・数値・法制度の正式採用なし。",
+      "value": {
+        "record_type": "OrgRoleGrant",
+        "record": {
+          "context": {
+            "world_id": "world:synthetic",
+            "branch_id": "branch:main",
+            "schema_version": "0.1.0"
+          },
+          "grant_id": "grant:ceo",
+          "organization": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "id": "org:company",
+            "revision": "0"
+          },
+          "member": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "id": "liv:alice",
+            "revision": "0"
+          },
+          "membership_ref": {
+            "contract": "design:fixture",
+            "record_id": "membership:alice",
+            "version": "0.1.0",
+            "revision": "0"
+          },
+          "role_id": "role:director",
+          "role_definition": {
+            "contract": "design:fixture",
+            "record_id": "roledef:director",
+            "version": "0.1.0",
+            "revision": "0"
+          },
+          "scope_rule": {
+            "contract": "design:fixture",
+            "record_id": "rule:scope",
+            "version": "0.1.0",
+            "revision": "0"
+          },
+          "decision_ref": {
+            "contract": "design:fixture",
+            "record_id": "decision:appointment",
+            "version": "0.1.0",
+            "revision": "0"
+          },
+          "effective_from": {
+            "world_time_us": "0",
+            "world_min": "0",
+            "tick_id": "0"
+          },
+          "effective_to": {
+            "world_time_us": "60000000",
+            "world_min": "1",
+            "tick_id": "0"
+          },
+          "state": "effective"
+        }
+      }
+    },
+    {
+      "id": "OK-AuthorityDecision",
+      "expected_shape": true,
+      "expected_semantic": true,
+      "explanation": "独立人工形状例。参照実体・数値・法制度の正式採用なし。",
+      "value": {
+        "record_type": "AuthorityDecision",
+        "record": {
+          "context": {
+            "world_id": "world:synthetic",
+            "branch_id": "branch:main",
+            "schema_version": "0.1.0"
+          },
+          "decision_id": "decision:appointment",
+          "organization": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "id": "org:company",
+            "revision": "0"
+          },
+          "policy_ref": {
+            "contract": "design:fixture",
+            "record_id": "rule:org",
+            "version": "0.1.0",
+            "revision": "0"
+          },
+          "proposal_ref": {
+            "contract": "design:fixture",
+            "record_id": "proposal:director",
+            "version": "0.1.0",
+            "revision": "0"
+          },
+          "approval_set_ref": {
+            "contract": "design:fixture",
+            "record_id": "approval:example",
+            "version": "0.1.0",
+            "revision": "0"
+          },
+          "outcome": "approved",
+          "effective_from": {
+            "world_time_us": "0",
+            "world_min": "0",
+            "tick_id": "0"
+          },
+          "valid_until": null,
+          "result_commit_ref": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "id": "event:appointment",
+            "revision": "0"
+          }
+        }
+      }
+    },
+    {
+      "id": "OK-ContractRevision",
+      "expected_shape": true,
+      "expected_semantic": true,
+      "explanation": "独立人工形状例。参照実体・数値・法制度の正式採用なし。",
+      "value": {
+        "record_type": "ContractRevision",
+        "record": {
+          "context": {
+            "world_id": "world:synthetic",
+            "branch_id": "branch:main",
+            "schema_version": "0.1.0"
+          },
+          "contract": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "id": "contract:sale",
+            "revision": "1"
+          },
+          "terms_ref": {
+            "contract": "design:fixture",
+            "record_id": "terms:sale",
+            "version": "0.1.0",
+            "revision": "1"
+          },
+          "party_refs": [
+            {
+              "context": {
+                "world_id": "world:synthetic",
+                "branch_id": "branch:main",
+                "schema_version": "0.1.0"
+              },
+              "id": "liv:alice",
+              "revision": "0"
+            },
+            {
+              "context": {
+                "world_id": "world:synthetic",
+                "branch_id": "branch:main",
+                "schema_version": "0.1.0"
+              },
+              "id": "org:store",
+              "revision": "0"
+            }
+          ],
+          "consent_refs": [
+            {
+              "context": {
+                "world_id": "world:synthetic",
+                "branch_id": "branch:main",
+                "schema_version": "0.1.0"
+              },
+              "id": "consent:alice",
+              "revision": "0"
+            },
+            {
+              "context": {
+                "world_id": "world:synthetic",
+                "branch_id": "branch:main",
+                "schema_version": "0.1.0"
+              },
+              "id": "consent:store",
+              "revision": "0"
+            }
+          ],
+          "obligations_ref": {
+            "contract": "design:fixture",
+            "record_id": "oblig:sale",
+            "version": "0.1.0",
+            "revision": "0"
+          },
+          "law_rule_ref": {
+            "contract": "design:fixture",
+            "record_id": "law:fictional",
+            "version": "0.1.0",
+            "revision": "0"
+          },
+          "proposed_at": {
+            "world_time_us": "0",
+            "world_min": "0",
+            "tick_id": "0"
+          },
+          "effective_from": {
+            "world_time_us": "60000000",
+            "world_min": "1",
+            "tick_id": "0"
+          },
+          "effective_to": null,
+          "status": "effective",
+          "previous_revision": "0",
+          "effective_commit_ref": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "id": "event:sale",
+            "revision": "0"
+          }
+        }
+      }
+    },
+    {
+      "id": "OK-CurrencyDefinition",
+      "expected_shape": true,
+      "expected_semantic": true,
+      "explanation": "独立人工形状例。参照実体・数値・法制度の正式採用なし。",
+      "value": {
+        "record_type": "CurrencyDefinition",
+        "record": {
+          "context": {
+            "world_id": "world:synthetic",
+            "branch_id": "branch:main",
+            "schema_version": "0.1.0"
+          },
+          "currency": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "id": "currency:MNR",
+            "revision": "0"
+          },
+          "display_code": "MNR",
+          "minor_exponent": 0,
+          "issuer": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "id": "org:mint",
+            "revision": "0"
+          },
+          "rule_ref": {
+            "contract": "design:fixture",
+            "record_id": "rule:money",
+            "version": "0.1.0",
+            "revision": "0"
+          },
+          "legal_scope_ref": {
+            "contract": "design:fixture",
+            "record_id": "scope:example",
+            "version": "0.1.0",
+            "revision": "0"
+          },
+          "effective_from": {
+            "world_time_us": "0",
+            "world_min": "0",
+            "tick_id": "0"
+          },
+          "effective_to": null,
+          "status": "candidate"
+        }
+      }
+    },
+    {
+      "id": "OK-AccountBalanceView",
+      "expected_shape": true,
+      "expected_semantic": true,
+      "explanation": "独立人工形状例。参照実体・数値・法制度の正式採用なし。",
+      "value": {
+        "record_type": "AccountBalanceView",
+        "record": {
+          "context": {
+            "world_id": "world:synthetic",
+            "branch_id": "branch:main",
+            "schema_version": "0.1.0"
+          },
+          "account": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "id": "account:alice",
+            "revision": "0"
+          },
+          "holder": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "id": "liv:alice",
+            "revision": "0"
+          },
+          "currency": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "id": "currency:MNR",
+            "revision": "0"
+          },
+          "posted_minor": "1000",
+          "held_minor": "800",
+          "approved_credit_remaining_minor": "0",
+          "authorized_negative_balance": false,
+          "as_of_seq": "1",
+          "posting_manifest_ref": {
+            "contract": "design:fixture",
+            "record_id": "manifest:postings",
+            "version": "0.1.0",
+            "revision": "0"
+          }
+        }
+      }
+    },
+    {
+      "id": "OK-FundsHold",
+      "expected_shape": true,
+      "expected_semantic": true,
+      "explanation": "独立人工形状例。参照実体・数値・法制度の正式採用なし。",
+      "value": {
+        "record_type": "FundsHold",
+        "record": {
+          "context": {
+            "world_id": "world:synthetic",
+            "branch_id": "branch:main",
+            "schema_version": "0.1.0"
+          },
+          "hold_id": "hold:purchase",
+          "account": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "id": "account:alice",
+            "revision": "0"
+          },
+          "currency": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "id": "currency:MNR",
+            "revision": "0"
+          },
+          "amount_minor": "800",
+          "captured_minor": "0",
+          "expires_at": {
+            "world_time_us": "60000000",
+            "world_min": "1",
+            "tick_id": "0"
+          },
+          "purpose_ref": {
+            "contract": "design:fixture",
+            "record_id": "purpose:purchase",
+            "version": "0.1.0",
+            "revision": "0"
+          },
+          "created_command_id": "command:hold",
+          "state": "held"
+        }
+      }
+    },
+    {
+      "id": "OK-FXQuote",
+      "expected_shape": true,
+      "expected_semantic": true,
+      "explanation": "独立人工形状例。参照実体・数値・法制度の正式採用なし。",
+      "value": {
+        "record_type": "FXQuote",
+        "record": {
+          "context": {
+            "world_id": "world:synthetic",
+            "branch_id": "branch:main",
+            "schema_version": "0.1.0"
+          },
+          "quote": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "id": "quote:fx",
+            "revision": "0"
+          },
+          "source_currency": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "id": "currency:MNR",
+            "revision": "0"
+          },
+          "destination_currency": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "id": "currency:ELC",
+            "revision": "0"
+          },
+          "provider": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "id": "org:fx",
+            "revision": "0"
+          },
+          "rate_numerator": "5",
+          "rate_denominator": "4",
+          "fee_minor": "30",
+          "fee_currency": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "id": "currency:MNR",
+            "revision": "0"
+          },
+          "issued_at": {
+            "world_time_us": "0",
+            "world_min": "0",
+            "tick_id": "0"
+          },
+          "expires_at": {
+            "world_time_us": "60000000",
+            "world_min": "1",
+            "tick_id": "0"
+          },
+          "rounding_rule": {
+            "contract": "design:fixture",
+            "record_id": "rule:round",
+            "version": "0.1.0",
+            "revision": "0"
+          }
+        }
+      }
+    },
+    {
+      "id": "OK-SettlementManifest",
+      "expected_shape": true,
+      "expected_semantic": true,
+      "explanation": "独立人工形状例。参照実体・数値・法制度の正式採用なし。",
+      "value": {
+        "record_type": "SettlementManifest",
+        "record": {
+          "context": {
+            "world_id": "world:synthetic",
+            "branch_id": "branch:main",
+            "schema_version": "0.1.0"
+          },
+          "settlement_id": "settlement:purchase",
+          "command_id": "command:x",
+          "quote_ref": null,
+          "contract_ref": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "id": "contract:purchase",
+            "revision": "0"
+          },
+          "posting_records": [
+            {
+              "self": {
+                "context": {
+                  "world_id": "world:synthetic",
+                  "branch_id": "branch:main",
+                  "schema_version": "0.1.0"
+                },
+                "id": "posting:x",
+                "revision": "0"
+              },
+              "command_id": "command:x",
+              "lines": [
+                {
+                  "account": {
+                    "context": {
+                      "world_id": "world:synthetic",
+                      "branch_id": "branch:main",
+                      "schema_version": "0.1.0"
+                    },
+                    "id": "account:a0",
+                    "revision": "0"
+                  },
+                  "domain": "money",
+                  "unit": "currency:RIN",
+                  "signed_minor": "-500",
+                  "signed_si": null
+                },
+                {
+                  "account": {
+                    "context": {
+                      "world_id": "world:synthetic",
+                      "branch_id": "branch:main",
+                      "schema_version": "0.1.0"
+                    },
+                    "id": "account:a1",
+                    "revision": "0"
+                  },
+                  "domain": "money",
+                  "unit": "currency:RIN",
+                  "signed_minor": "500",
+                  "signed_si": null
+                }
+              ],
+              "rule_ref": null
+            }
+          ],
+          "hold_refs": [
+            {
+              "context": {
+                "world_id": "world:synthetic",
+                "branch_id": "branch:main",
+                "schema_version": "0.1.0"
+              },
+              "id": "hold:purchase",
+              "revision": "0"
+            }
+          ],
+          "rights_delta_refs": [
+            {
+              "context": {
+                "world_id": "world:synthetic",
+                "branch_id": "branch:main",
+                "schema_version": "0.1.0"
+              },
+              "id": "right:purchase",
+              "revision": "0"
+            }
+          ],
+          "inventory_delta_refs": [
+            {
+              "context": {
+                "world_id": "world:synthetic",
+                "branch_id": "branch:main",
+                "schema_version": "0.1.0"
+              },
+              "id": "inventory:store",
+              "revision": "0"
+            }
+          ],
+          "commit_ref": null,
+          "receipt": null,
+          "parent_commit_bundle": null,
+          "state": "proposed"
+        }
+      }
+    },
+    {
+      "id": "SHAPE-BAD-PlanetGeometry",
+      "expected_shape": false,
+      "explanation": "非正の半径",
+      "value": {
+        "record_type": "PlanetGeometry",
+        "record": {
+          "context": {
+            "world_id": "world:synthetic",
+            "branch_id": "branch:main",
+            "schema_version": "0.1.0"
+          },
+          "planet_id": "planet:synthetic",
+          "planet_model": "0.1.0",
+          "geometry_kind": "sphere_candidate",
+          "radius_m": 0,
+          "standard_world_ref": {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "synthetic-example-not-source.csv",
+            "raw_key": "U-N01-U01",
+            "catalog_version": "0.1.0",
+            "status": "candidate",
+            "blob_sha": null
+          },
+          "coordinate_policy_ref": {
+            "contract": "design:fixture",
+            "record_id": "rule:coords",
+            "version": "0.1.0",
+            "revision": "0"
+          },
+          "gravity_rule_ref": {
+            "contract": "design:fixture",
+            "record_id": "rule:gravity",
+            "version": "0.1.0",
+            "revision": "0"
+          },
+          "atmosphere_rule_ref": {
+            "contract": "design:fixture",
+            "record_id": "rule:atmosphere",
+            "version": "0.1.0",
+            "revision": "0"
+          },
+          "status": "candidate"
+        }
+      }
+    },
+    {
+      "id": "SHAPE-BAD-FramePose",
+      "expected_shape": false,
+      "explanation": "行列の列数",
+      "value": {
+        "record_type": "FramePose",
+        "record": {
+          "context": {
+            "world_id": "world:synthetic",
+            "branch_id": "branch:main",
+            "schema_version": "0.1.0"
+          },
+          "frame_record": {
+            "frame_id": "frame:car",
+            "version": "0.1.0",
+            "orientation": "production_xyz",
+            "parent_frame": {
+              "context": {
+                "world_id": "world:synthetic",
+                "branch_id": "branch:main",
+                "schema_version": "0.1.0"
+              },
+              "id": "frame:enu",
+              "revision": "0"
+            },
+            "basis_row_major": [
+              0,
+              -1,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1
+            ]
+          },
+          "parent_frame": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "id": "frame:enu",
+            "revision": "0"
+          },
+          "translation_in_parent_m": {
+            "x_m": 10,
+            "y_m": 20,
+            "z_m": 0
+          },
+          "rotation_parent_from_child_row_major": [
+            1,
+            0
+          ],
+          "applied_at": {
+            "world_time_us": "0",
+            "world_min": "0",
+            "tick_id": "0"
+          },
+          "source_rule": {
+            "contract": "design:fixture",
+            "record_id": "rule:pose",
+            "version": "0.1.0",
+            "revision": "0"
+          },
+          "pose_version": "0"
+        }
+      }
+    },
+    {
+      "id": "SHAPE-BAD-SpatialPlacement",
+      "expected_shape": false,
+      "explanation": "所在状態未定義",
+      "value": {
+        "record_type": "SpatialPlacement",
+        "record": {
+          "context": {
+            "world_id": "world:synthetic",
+            "branch_id": "branch:main",
+            "schema_version": "0.1.0"
+          },
+          "entity": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "id": "obj:bag1",
+            "revision": "0"
+          },
+          "physical_status": "inventory_magic",
+          "location": {
+            "frame": {
+              "frame_id": "frame:car",
+              "version": "0.1.0",
+              "orientation": "production_xyz",
+              "parent_frame": {
+                "context": {
+                  "world_id": "world:synthetic",
+                  "branch_id": "branch:main",
+                  "schema_version": "0.1.0"
+                },
+                "id": "frame:enu",
+                "revision": "0"
+              },
+              "basis_row_major": [
+                0,
+                -1,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                1
+              ]
+            },
+            "position": {
+              "x_m": 2,
+              "y_m": 0,
+              "z_m": 1
+            }
+          },
+          "container": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "id": "obj:car",
+            "revision": "0"
+          },
+          "attach_slot": "trunk",
+          "location_reason": null,
+          "pose_ref": {
+            "contract": "design:fixture",
+            "record_id": "pose:car",
+            "version": "0.1.0",
+            "revision": "0"
+          },
+          "placement_version": "0"
+        }
+      }
+    },
+    {
+      "id": "SHAPE-BAD-BoundaryLayer",
+      "expected_shape": false,
+      "explanation": "排他/重複規則未定義",
+      "value": {
+        "record_type": "BoundaryLayer",
+        "record": {
+          "context": {
+            "world_id": "world:synthetic",
+            "branch_id": "branch:main",
+            "schema_version": "0.1.0"
+          },
+          "layer_id": "layer:parcel",
+          "layer_kind": "cadastral",
+          "partition_rule": "unknown_overlap",
+          "geometry_ref": {
+            "contract": "design:fixture",
+            "record_id": "geometry:parcel",
+            "version": "0.1.0",
+            "revision": "0"
+          },
+          "geometry_version": "0",
+          "anchor_frame": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "id": "frame:enu",
+            "revision": "0"
+          },
+          "effective_from": {
+            "world_time_us": "0",
+            "world_min": "0",
+            "tick_id": "0"
+          },
+          "effective_to": null,
+          "status": "effective",
+          "authority_ref": {
+            "contract": "design:fixture",
+            "record_id": "rule:survey",
+            "version": "0.1.0",
+            "revision": "0"
+          }
+        }
+      }
+    },
+    {
+      "id": "SHAPE-BAD-ParcelChange",
+      "expected_shape": false,
+      "explanation": "前区画なし",
+      "value": {
+        "record_type": "ParcelChange",
+        "record": {
+          "context": {
+            "world_id": "world:synthetic",
+            "branch_id": "branch:main",
+            "schema_version": "0.1.0"
+          },
+          "operation": "split",
+          "previous_parcels": [],
+          "new_parcels": [
+            {
+              "context": {
+                "world_id": "world:synthetic",
+                "branch_id": "branch:main",
+                "schema_version": "0.1.0"
+              },
+              "id": "place:part1",
+              "revision": "0"
+            },
+            {
+              "context": {
+                "world_id": "world:synthetic",
+                "branch_id": "branch:main",
+                "schema_version": "0.1.0"
+              },
+              "id": "place:part2",
+              "revision": "0"
+            }
+          ],
+          "area_basis_ref": {
+            "contract": "design:fixture",
+            "record_id": "rule:area",
+            "version": "0.1.0",
+            "revision": "0"
+          },
+          "parent_area_m2": 1000,
+          "new_area_m2": [
+            600,
+            400
+          ],
+          "survey_tolerance_m2": 0,
+          "boundary_rule": {
+            "contract": "design:fixture",
+            "record_id": "rule:boundary",
+            "version": "0.1.0",
+            "revision": "0"
+          },
+          "rights_mapping_ref": {
+            "contract": "design:fixture",
+            "record_id": "rights:mapping",
+            "version": "0.1.0",
+            "revision": "0"
+          },
+          "commit_ref": null,
+          "status": "proposed"
+        }
+      }
+    },
+    {
+      "id": "SHAPE-BAD-SpatialEdge",
+      "expected_shape": false,
+      "explanation": "負の幅",
+      "value": {
+        "record_type": "SpatialEdge",
+        "record": {
+          "context": {
+            "world_id": "world:synthetic",
+            "branch_id": "branch:main",
+            "schema_version": "0.1.0"
+          },
+          "edge_id": "edge:door",
+          "from_place": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "id": "place:roomA",
+            "revision": "0"
+          },
+          "to_place": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "id": "place:roomB",
+            "revision": "0"
+          },
+          "from_entry": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "id": "entry:a",
+            "revision": "0"
+          },
+          "to_entry": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "id": "entry:b",
+            "revision": "0"
+          },
+          "geometry_ref": {
+            "contract": "design:fixture",
+            "record_id": "geometry:door",
+            "version": "0.1.0",
+            "revision": "0"
+          },
+          "width_m": -1,
+          "clearance_m": 2,
+          "max_abs_grade": 0,
+          "mode_ref": {
+            "contract": "design:fixture",
+            "record_id": "mode:walk",
+            "version": "0.1.0",
+            "revision": "0"
+          },
+          "physical_state": "open",
+          "effective_from": {
+            "world_time_us": "0",
+            "world_min": "0",
+            "tick_id": "0"
+          },
+          "effective_to": null,
+          "rule_ref": {
+            "contract": "design:fixture",
+            "record_id": "rule:edge",
+            "version": "0.1.0",
+            "revision": "0"
+          }
+        }
+      }
+    },
+    {
+      "id": "SHAPE-BAD-RightTerms",
+      "expected_shape": false,
+      "explanation": "未定義の権利",
+      "value": {
+        "record_type": "RightTerms",
+        "record": {
+          "context": {
+            "world_id": "world:synthetic",
+            "branch_id": "branch:main",
+            "schema_version": "0.1.0"
+          },
+          "right": {
+            "self": {
+              "context": {
+                "world_id": "world:synthetic",
+                "branch_id": "branch:main",
+                "schema_version": "0.1.0"
+              },
+              "id": "right:share1",
+              "revision": "0"
+            },
+            "asset": {
+              "context": {
+                "world_id": "world:synthetic",
+                "branch_id": "branch:main",
+                "schema_version": "0.1.0"
+              },
+              "id": "place:parcel",
+              "revision": "0"
+            },
+            "holder": {
+              "context": {
+                "world_id": "world:synthetic",
+                "branch_id": "branch:main",
+                "schema_version": "0.1.0"
+              },
+              "id": "liv:alice",
+              "revision": "0"
+            },
+            "kind": "share",
+            "effective_from": {
+              "world_time_us": "0",
+              "world_min": "0",
+              "tick_id": "0"
+            },
+            "effective_to": null,
+            "authority_ref": {
+              "contract": "design:fixture",
+              "record_id": "rule:land",
+              "version": "0.1.0",
+              "revision": "0"
+            }
+          },
+          "right_class": "owns_everything",
+          "share_fraction": {
+            "numerator": "1",
+            "denominator": "2"
+          },
+          "scope_rule": {
+            "contract": "design:fixture",
+            "record_id": "rule:scope",
+            "version": "0.1.0",
+            "revision": "0"
+          },
+          "issuer": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "id": "org:registry",
+            "revision": "0"
+          },
+          "parent_grant": null,
+          "delegation_policy": null,
+          "status": "active",
+          "rule_ref": {
+            "contract": "design:fixture",
+            "record_id": "rule:rights",
+            "version": "0.1.0",
+            "revision": "0"
+          }
+        }
+      }
+    },
+    {
+      "id": "SHAPE-BAD-OrgRoleGrant",
+      "expected_shape": false,
+      "explanation": "時刻必須項目不足",
+      "value": {
+        "record_type": "OrgRoleGrant",
+        "record": {
+          "context": {
+            "world_id": "world:synthetic",
+            "branch_id": "branch:main",
+            "schema_version": "0.1.0"
+          },
+          "grant_id": "grant:ceo",
+          "organization": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "id": "org:company",
+            "revision": "0"
+          },
+          "member": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "id": "liv:alice",
+            "revision": "0"
+          },
+          "membership_ref": {
+            "contract": "design:fixture",
+            "record_id": "membership:alice",
+            "version": "0.1.0",
+            "revision": "0"
+          },
+          "role_id": "role:director",
+          "role_definition": {
+            "contract": "design:fixture",
+            "record_id": "roledef:director",
+            "version": "0.1.0",
+            "revision": "0"
+          },
+          "scope_rule": {
+            "contract": "design:fixture",
+            "record_id": "rule:scope",
+            "version": "0.1.0",
+            "revision": "0"
+          },
+          "decision_ref": {
+            "contract": "design:fixture",
+            "record_id": "decision:appointment",
+            "version": "0.1.0",
+            "revision": "0"
+          },
+          "effective_from": {
+            "tick_id": "1"
+          },
+          "effective_to": {
+            "world_time_us": "60000000",
+            "world_min": "1",
+            "tick_id": "0"
+          },
+          "state": "effective"
+        }
+      }
+    },
+    {
+      "id": "SHAPE-BAD-AuthorityDecision",
+      "expected_shape": false,
+      "explanation": "未定義の決定状態",
+      "value": {
+        "record_type": "AuthorityDecision",
+        "record": {
+          "context": {
+            "world_id": "world:synthetic",
+            "branch_id": "branch:main",
+            "schema_version": "0.1.0"
+          },
+          "decision_id": "decision:appointment",
+          "organization": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "id": "org:company",
+            "revision": "0"
+          },
+          "policy_ref": {
+            "contract": "design:fixture",
+            "record_id": "rule:org",
+            "version": "0.1.0",
+            "revision": "0"
+          },
+          "proposal_ref": {
+            "contract": "design:fixture",
+            "record_id": "proposal:director",
+            "version": "0.1.0",
+            "revision": "0"
+          },
+          "approval_set_ref": {
+            "contract": "design:fixture",
+            "record_id": "approval:example",
+            "version": "0.1.0",
+            "revision": "0"
+          },
+          "outcome": "automatically_funded",
+          "effective_from": {
+            "world_time_us": "0",
+            "world_min": "0",
+            "tick_id": "0"
+          },
+          "valid_until": null,
+          "result_commit_ref": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "id": "event:appointment",
+            "revision": "0"
+          }
+        }
+      }
+    },
+    {
+      "id": "SHAPE-BAD-ContractRevision",
+      "expected_shape": false,
+      "explanation": "当事者不足",
+      "value": {
+        "record_type": "ContractRevision",
+        "record": {
+          "context": {
+            "world_id": "world:synthetic",
+            "branch_id": "branch:main",
+            "schema_version": "0.1.0"
+          },
+          "contract": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "id": "contract:sale",
+            "revision": "1"
+          },
+          "terms_ref": {
+            "contract": "design:fixture",
+            "record_id": "terms:sale",
+            "version": "0.1.0",
+            "revision": "1"
+          },
+          "party_refs": [
+            {
+              "context": {
+                "world_id": "world:synthetic",
+                "branch_id": "branch:main",
+                "schema_version": "0.1.0"
+              },
+              "id": "liv:alice",
+              "revision": "0"
+            }
+          ],
+          "consent_refs": [
+            {
+              "context": {
+                "world_id": "world:synthetic",
+                "branch_id": "branch:main",
+                "schema_version": "0.1.0"
+              },
+              "id": "consent:alice",
+              "revision": "0"
+            },
+            {
+              "context": {
+                "world_id": "world:synthetic",
+                "branch_id": "branch:main",
+                "schema_version": "0.1.0"
+              },
+              "id": "consent:store",
+              "revision": "0"
+            }
+          ],
+          "obligations_ref": {
+            "contract": "design:fixture",
+            "record_id": "oblig:sale",
+            "version": "0.1.0",
+            "revision": "0"
+          },
+          "law_rule_ref": {
+            "contract": "design:fixture",
+            "record_id": "law:fictional",
+            "version": "0.1.0",
+            "revision": "0"
+          },
+          "proposed_at": {
+            "world_time_us": "0",
+            "world_min": "0",
+            "tick_id": "0"
+          },
+          "effective_from": {
+            "world_time_us": "60000000",
+            "world_min": "1",
+            "tick_id": "0"
+          },
+          "effective_to": null,
+          "status": "effective",
+          "previous_revision": "0",
+          "effective_commit_ref": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "id": "event:sale",
+            "revision": "0"
+          }
+        }
+      }
+    },
+    {
+      "id": "SHAPE-BAD-CurrencyDefinition",
+      "expected_shape": false,
+      "explanation": "負の桁",
+      "value": {
+        "record_type": "CurrencyDefinition",
+        "record": {
+          "context": {
+            "world_id": "world:synthetic",
+            "branch_id": "branch:main",
+            "schema_version": "0.1.0"
+          },
+          "currency": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "id": "currency:MNR",
+            "revision": "0"
+          },
+          "display_code": "MNR",
+          "minor_exponent": -1,
+          "issuer": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "id": "org:mint",
+            "revision": "0"
+          },
+          "rule_ref": {
+            "contract": "design:fixture",
+            "record_id": "rule:money",
+            "version": "0.1.0",
+            "revision": "0"
+          },
+          "legal_scope_ref": {
+            "contract": "design:fixture",
+            "record_id": "scope:example",
+            "version": "0.1.0",
+            "revision": "0"
+          },
+          "effective_from": {
+            "world_time_us": "0",
+            "world_min": "0",
+            "tick_id": "0"
+          },
+          "effective_to": null,
+          "status": "candidate"
+        }
+      }
+    },
+    {
+      "id": "SHAPE-BAD-AccountBalanceView",
+      "expected_shape": false,
+      "explanation": "金額が数値型",
+      "value": {
+        "record_type": "AccountBalanceView",
+        "record": {
+          "context": {
+            "world_id": "world:synthetic",
+            "branch_id": "branch:main",
+            "schema_version": "0.1.0"
+          },
+          "account": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "id": "account:alice",
+            "revision": "0"
+          },
+          "holder": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "id": "liv:alice",
+            "revision": "0"
+          },
+          "currency": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "id": "currency:MNR",
+            "revision": "0"
+          },
+          "posted_minor": 1000,
+          "held_minor": "800",
+          "approved_credit_remaining_minor": "0",
+          "authorized_negative_balance": false,
+          "as_of_seq": "1",
+          "posting_manifest_ref": {
+            "contract": "design:fixture",
+            "record_id": "manifest:postings",
+            "version": "0.1.0",
+            "revision": "0"
+          }
+        }
+      }
+    },
+    {
+      "id": "SHAPE-BAD-FundsHold",
+      "expected_shape": false,
+      "explanation": "負の拘束額",
+      "value": {
+        "record_type": "FundsHold",
+        "record": {
+          "context": {
+            "world_id": "world:synthetic",
+            "branch_id": "branch:main",
+            "schema_version": "0.1.0"
+          },
+          "hold_id": "hold:purchase",
+          "account": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "id": "account:alice",
+            "revision": "0"
+          },
+          "currency": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "id": "currency:MNR",
+            "revision": "0"
+          },
+          "amount_minor": "-1",
+          "captured_minor": "0",
+          "expires_at": {
+            "world_time_us": "60000000",
+            "world_min": "1",
+            "tick_id": "0"
+          },
+          "purpose_ref": {
+            "contract": "design:fixture",
+            "record_id": "purpose:purchase",
+            "version": "0.1.0",
+            "revision": "0"
+          },
+          "created_command_id": "command:hold",
+          "state": "held"
+        }
+      }
+    },
+    {
+      "id": "SHAPE-BAD-FXQuote",
+      "expected_shape": false,
+      "explanation": "有理数の非文字列",
+      "value": {
+        "record_type": "FXQuote",
+        "record": {
+          "context": {
+            "world_id": "world:synthetic",
+            "branch_id": "branch:main",
+            "schema_version": "0.1.0"
+          },
+          "quote": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "id": "quote:fx",
+            "revision": "0"
+          },
+          "source_currency": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "id": "currency:MNR",
+            "revision": "0"
+          },
+          "destination_currency": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "id": "currency:ELC",
+            "revision": "0"
+          },
+          "provider": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "id": "org:fx",
+            "revision": "0"
+          },
+          "rate_numerator": 5,
+          "rate_denominator": "4",
+          "fee_minor": "30",
+          "fee_currency": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "id": "currency:MNR",
+            "revision": "0"
+          },
+          "issued_at": {
+            "world_time_us": "0",
+            "world_min": "0",
+            "tick_id": "0"
+          },
+          "expires_at": {
+            "world_time_us": "60000000",
+            "world_min": "1",
+            "tick_id": "0"
+          },
+          "rounding_rule": {
+            "contract": "design:fixture",
+            "record_id": "rule:round",
+            "version": "0.1.0",
+            "revision": "0"
+          }
+        }
+      }
+    },
+    {
+      "id": "SHAPE-BAD-SettlementManifest",
+      "expected_shape": false,
+      "explanation": "仕訳候補なし",
+      "value": {
+        "record_type": "SettlementManifest",
+        "record": {
+          "context": {
+            "world_id": "world:synthetic",
+            "branch_id": "branch:main",
+            "schema_version": "0.1.0"
+          },
+          "settlement_id": "settlement:purchase",
+          "command_id": "command:x",
+          "quote_ref": null,
+          "contract_ref": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "id": "contract:purchase",
+            "revision": "0"
+          },
+          "posting_records": [],
+          "hold_refs": [
+            {
+              "context": {
+                "world_id": "world:synthetic",
+                "branch_id": "branch:main",
+                "schema_version": "0.1.0"
+              },
+              "id": "hold:purchase",
+              "revision": "0"
+            }
+          ],
+          "rights_delta_refs": [
+            {
+              "context": {
+                "world_id": "world:synthetic",
+                "branch_id": "branch:main",
+                "schema_version": "0.1.0"
+              },
+              "id": "right:purchase",
+              "revision": "0"
+            }
+          ],
+          "inventory_delta_refs": [
+            {
+              "context": {
+                "world_id": "world:synthetic",
+                "branch_id": "branch:main",
+                "schema_version": "0.1.0"
+              },
+              "id": "inventory:store",
+              "revision": "0"
+            }
+          ],
+          "commit_ref": null,
+          "receipt": null,
+          "parent_commit_bundle": null,
+          "state": "proposed"
+        }
+      }
+    },
+    {
+      "id": "SEM-BAD-1",
+      "expected_shape": true,
+      "expected_semantic": false,
+      "explanation": "候補原本がverified_designでない",
+      "value": {
+        "record_type": "PlanetGeometry",
+        "record": {
+          "context": {
+            "world_id": "world:synthetic",
+            "branch_id": "branch:main",
+            "schema_version": "0.1.0"
+          },
+          "planet_id": "planet:synthetic",
+          "planet_model": "0.1.0",
+          "geometry_kind": "sphere_candidate",
+          "radius_m": 1250000,
+          "standard_world_ref": {
+            "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+            "path": "synthetic-example-not-source.csv",
+            "raw_key": "U-N01-U01",
+            "catalog_version": "0.1.0",
+            "status": "candidate",
+            "blob_sha": null
+          },
+          "coordinate_policy_ref": {
+            "contract": "design:fixture",
+            "record_id": "rule:coords",
+            "version": "0.1.0",
+            "revision": "0"
+          },
+          "gravity_rule_ref": {
+            "contract": "design:fixture",
+            "record_id": "rule:gravity",
+            "version": "0.1.0",
+            "revision": "0"
+          },
+          "atmosphere_rule_ref": {
+            "contract": "design:fixture",
+            "record_id": "rule:atmosphere",
+            "version": "0.1.0",
+            "revision": "0"
+          },
+          "status": "approved_reference"
+        }
+      }
+    },
+    {
+      "id": "SEM-BAD-2",
+      "expected_shape": true,
+      "expected_semantic": false,
+      "explanation": "det−1の物理回転",
+      "value": {
+        "record_type": "FramePose",
+        "record": {
+          "context": {
+            "world_id": "world:synthetic",
+            "branch_id": "branch:main",
+            "schema_version": "0.1.0"
+          },
+          "frame_record": {
+            "frame_id": "frame:car",
+            "version": "0.1.0",
+            "orientation": "production_xyz",
+            "parent_frame": {
+              "context": {
+                "world_id": "world:synthetic",
+                "branch_id": "branch:main",
+                "schema_version": "0.1.0"
+              },
+              "id": "frame:enu",
+              "revision": "0"
+            },
+            "basis_row_major": [
+              0,
+              -1,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1
+            ]
+          },
+          "parent_frame": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "id": "frame:enu",
+            "revision": "0"
+          },
+          "translation_in_parent_m": {
+            "x_m": 10,
+            "y_m": 20,
+            "z_m": 0
+          },
+          "rotation_parent_from_child_row_major": [
+            -1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          "applied_at": {
+            "world_time_us": "0",
+            "world_min": "0",
+            "tick_id": "0"
+          },
+          "source_rule": {
+            "contract": "design:fixture",
+            "record_id": "rule:pose",
+            "version": "0.1.0",
+            "revision": "0"
+          },
+          "pose_version": "0"
+        }
+      }
+    },
+    {
+      "id": "SEM-BAD-3",
+      "expected_shape": true,
+      "expected_semantic": false,
+      "explanation": "自己親および元FrameRef親との不一致",
+      "value": {
+        "record_type": "FramePose",
+        "record": {
+          "context": {
+            "world_id": "world:synthetic",
+            "branch_id": "branch:main",
+            "schema_version": "0.1.0"
+          },
+          "frame_record": {
+            "frame_id": "frame:car",
+            "version": "0.1.0",
+            "orientation": "production_xyz",
+            "parent_frame": {
+              "context": {
+                "world_id": "world:synthetic",
+                "branch_id": "branch:main",
+                "schema_version": "0.1.0"
+              },
+              "id": "frame:enu",
+              "revision": "0"
+            },
+            "basis_row_major": [
+              0,
+              -1,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1
+            ]
+          },
+          "parent_frame": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "id": "frame:car",
+            "revision": "0"
+          },
+          "translation_in_parent_m": {
+            "x_m": 10,
+            "y_m": 20,
+            "z_m": 0
+          },
+          "rotation_parent_from_child_row_major": [
+            0,
+            -1,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "applied_at": {
+            "world_time_us": "0",
+            "world_min": "0",
+            "tick_id": "0"
+          },
+          "source_rule": {
+            "contract": "design:fixture",
+            "record_id": "rule:pose",
+            "version": "0.1.0",
+            "revision": "0"
+          },
+          "pose_version": "0"
+        }
+      }
+    },
+    {
+      "id": "SEM-BAD-4",
+      "expected_shape": true,
+      "expected_semantic": false,
+      "explanation": "非物理位置に実座標がある",
+      "value": {
+        "record_type": "SpatialPlacement",
+        "record": {
+          "context": {
+            "world_id": "world:synthetic",
+            "branch_id": "branch:main",
+            "schema_version": "0.1.0"
+          },
+          "entity": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "id": "obj:bag1",
+            "revision": "0"
+          },
+          "physical_status": "nonphysical",
+          "location": {
+            "frame": {
+              "frame_id": "frame:car",
+              "version": "0.1.0",
+              "orientation": "production_xyz",
+              "parent_frame": {
+                "context": {
+                  "world_id": "world:synthetic",
+                  "branch_id": "branch:main",
+                  "schema_version": "0.1.0"
+                },
+                "id": "frame:enu",
+                "revision": "0"
+              },
+              "basis_row_major": [
+                0,
+                -1,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                1
+              ]
+            },
+            "position": {
+              "x_m": 2,
+              "y_m": 0,
+              "z_m": 1
+            }
+          },
+          "container": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "id": "obj:car",
+            "revision": "0"
+          },
+          "attach_slot": "trunk",
+          "location_reason": null,
+          "pose_ref": {
+            "contract": "design:fixture",
+            "record_id": "pose:car",
+            "version": "0.1.0",
+            "revision": "0"
+          },
+          "placement_version": "0"
+        }
+      }
+    },
+    {
+      "id": "SEM-BAD-5",
+      "expected_shape": true,
+      "expected_semantic": false,
+      "explanation": "期間の空区間",
+      "value": {
+        "record_type": "BoundaryLayer",
+        "record": {
+          "context": {
+            "world_id": "world:synthetic",
+            "branch_id": "branch:main",
+            "schema_version": "0.1.0"
+          },
+          "layer_id": "layer:parcel",
+          "layer_kind": "cadastral",
+          "partition_rule": "exclusive",
+          "geometry_ref": {
+            "contract": "design:fixture",
+            "record_id": "geometry:parcel",
+            "version": "0.1.0",
+            "revision": "0"
+          },
+          "geometry_version": "0",
+          "anchor_frame": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "id": "frame:enu",
+            "revision": "0"
+          },
+          "effective_from": {
+            "world_time_us": "0",
+            "world_min": "0",
+            "tick_id": "0"
+          },
+          "effective_to": {
+            "world_time_us": "0",
+            "world_min": "0",
+            "tick_id": "0"
+          },
+          "status": "effective",
+          "authority_ref": {
+            "contract": "design:fixture",
+            "record_id": "rule:survey",
+            "version": "0.1.0",
+            "revision": "0"
+          }
+        }
+      }
+    },
+    {
+      "id": "SEM-BAD-6",
+      "expected_shape": true,
+      "expected_semantic": false,
+      "explanation": "面積保存違反",
+      "value": {
+        "record_type": "ParcelChange",
+        "record": {
+          "context": {
+            "world_id": "world:synthetic",
+            "branch_id": "branch:main",
+            "schema_version": "0.1.0"
+          },
+          "operation": "split",
+          "previous_parcels": [
+            {
+              "context": {
+                "world_id": "world:synthetic",
+                "branch_id": "branch:main",
+                "schema_version": "0.1.0"
+              },
+              "id": "place:parcel",
+              "revision": "0"
+            }
+          ],
+          "new_parcels": [
+            {
+              "context": {
+                "world_id": "world:synthetic",
+                "branch_id": "branch:main",
+                "schema_version": "0.1.0"
+              },
+              "id": "place:part1",
+              "revision": "0"
+            },
+            {
+              "context": {
+                "world_id": "world:synthetic",
+                "branch_id": "branch:main",
+                "schema_version": "0.1.0"
+              },
+              "id": "place:part2",
+              "revision": "0"
+            }
+          ],
+          "area_basis_ref": {
+            "contract": "design:fixture",
+            "record_id": "rule:area",
+            "version": "0.1.0",
+            "revision": "0"
+          },
+          "parent_area_m2": 1000,
+          "new_area_m2": [
+            600,
+            450
+          ],
+          "survey_tolerance_m2": 0,
+          "boundary_rule": {
+            "contract": "design:fixture",
+            "record_id": "rule:boundary",
+            "version": "0.1.0",
+            "revision": "0"
+          },
+          "rights_mapping_ref": {
+            "contract": "design:fixture",
+            "record_id": "rights:mapping",
+            "version": "0.1.0",
+            "revision": "0"
+          },
+          "commit_ref": null,
+          "status": "proposed"
+        }
+      }
+    },
+    {
+      "id": "SEM-BAD-7",
+      "expected_shape": true,
+      "expected_semantic": false,
+      "explanation": "同一場所の誤接続（この部屋間edgeの例）",
+      "value": {
+        "record_type": "SpatialEdge",
+        "record": {
+          "context": {
+            "world_id": "world:synthetic",
+            "branch_id": "branch:main",
+            "schema_version": "0.1.0"
+          },
+          "edge_id": "edge:door",
+          "from_place": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "id": "place:roomB",
+            "revision": "0"
+          },
+          "to_place": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "id": "place:roomB",
+            "revision": "0"
+          },
+          "from_entry": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "id": "entry:a",
+            "revision": "0"
+          },
+          "to_entry": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "id": "entry:b",
+            "revision": "0"
+          },
+          "geometry_ref": {
+            "contract": "design:fixture",
+            "record_id": "geometry:door",
+            "version": "0.1.0",
+            "revision": "0"
+          },
+          "width_m": 0.9,
+          "clearance_m": 2,
+          "max_abs_grade": 0,
+          "mode_ref": {
+            "contract": "design:fixture",
+            "record_id": "mode:walk",
+            "version": "0.1.0",
+            "revision": "0"
+          },
+          "physical_state": "open",
+          "effective_from": {
+            "world_time_us": "0",
+            "world_min": "0",
+            "tick_id": "0"
+          },
+          "effective_to": null,
+          "rule_ref": {
+            "contract": "design:fixture",
+            "record_id": "rule:edge",
+            "version": "0.1.0",
+            "revision": "0"
+          }
+        }
+      }
+    },
+    {
+      "id": "SEM-BAD-8",
+      "expected_shape": true,
+      "expected_semantic": false,
+      "explanation": "持分>1",
+      "value": {
+        "record_type": "RightTerms",
+        "record": {
+          "context": {
+            "world_id": "world:synthetic",
+            "branch_id": "branch:main",
+            "schema_version": "0.1.0"
+          },
+          "right": {
+            "self": {
+              "context": {
+                "world_id": "world:synthetic",
+                "branch_id": "branch:main",
+                "schema_version": "0.1.0"
+              },
+              "id": "right:share1",
+              "revision": "0"
+            },
+            "asset": {
+              "context": {
+                "world_id": "world:synthetic",
+                "branch_id": "branch:main",
+                "schema_version": "0.1.0"
+              },
+              "id": "place:parcel",
+              "revision": "0"
+            },
+            "holder": {
+              "context": {
+                "world_id": "world:synthetic",
+                "branch_id": "branch:main",
+                "schema_version": "0.1.0"
+              },
+              "id": "liv:alice",
+              "revision": "0"
+            },
+            "kind": "share",
+            "effective_from": {
+              "world_time_us": "0",
+              "world_min": "0",
+              "tick_id": "0"
+            },
+            "effective_to": null,
+            "authority_ref": {
+              "contract": "design:fixture",
+              "record_id": "rule:land",
+              "version": "0.1.0",
+              "revision": "0"
+            }
+          },
+          "right_class": "coownership",
+          "share_fraction": {
+            "numerator": "2",
+            "denominator": "1"
+          },
+          "scope_rule": {
+            "contract": "design:fixture",
+            "record_id": "rule:scope",
+            "version": "0.1.0",
+            "revision": "0"
+          },
+          "issuer": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "id": "org:registry",
+            "revision": "0"
+          },
+          "parent_grant": null,
+          "delegation_policy": null,
+          "status": "active",
+          "rule_ref": {
+            "contract": "design:fixture",
+            "record_id": "rule:rights",
+            "version": "0.1.0",
+            "revision": "0"
+          }
+        }
+      }
+    },
+    {
+      "id": "SEM-BAD-9",
+      "expected_shape": true,
+      "expected_semantic": false,
+      "explanation": "共有持分欠落",
+      "value": {
+        "record_type": "RightTerms",
+        "record": {
+          "context": {
+            "world_id": "world:synthetic",
+            "branch_id": "branch:main",
+            "schema_version": "0.1.0"
+          },
+          "right": {
+            "self": {
+              "context": {
+                "world_id": "world:synthetic",
+                "branch_id": "branch:main",
+                "schema_version": "0.1.0"
+              },
+              "id": "right:share1",
+              "revision": "0"
+            },
+            "asset": {
+              "context": {
+                "world_id": "world:synthetic",
+                "branch_id": "branch:main",
+                "schema_version": "0.1.0"
+              },
+              "id": "place:parcel",
+              "revision": "0"
+            },
+            "holder": {
+              "context": {
+                "world_id": "world:synthetic",
+                "branch_id": "branch:main",
+                "schema_version": "0.1.0"
+              },
+              "id": "liv:alice",
+              "revision": "0"
+            },
+            "kind": "share",
+            "effective_from": {
+              "world_time_us": "0",
+              "world_min": "0",
+              "tick_id": "0"
+            },
+            "effective_to": null,
+            "authority_ref": {
+              "contract": "design:fixture",
+              "record_id": "rule:land",
+              "version": "0.1.0",
+              "revision": "0"
+            }
+          },
+          "right_class": "coownership",
+          "share_fraction": null,
+          "scope_rule": {
+            "contract": "design:fixture",
+            "record_id": "rule:scope",
+            "version": "0.1.0",
+            "revision": "0"
+          },
+          "issuer": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "id": "org:registry",
+            "revision": "0"
+          },
+          "parent_grant": null,
+          "delegation_policy": null,
+          "status": "active",
+          "rule_ref": {
+            "contract": "design:fixture",
+            "record_id": "rule:rights",
+            "version": "0.1.0",
+            "revision": "0"
+          }
+        }
+      }
+    },
+    {
+      "id": "SEM-BAD-10",
+      "expected_shape": true,
+      "expected_semantic": false,
+      "explanation": "任期空区間",
+      "value": {
+        "record_type": "OrgRoleGrant",
+        "record": {
+          "context": {
+            "world_id": "world:synthetic",
+            "branch_id": "branch:main",
+            "schema_version": "0.1.0"
+          },
+          "grant_id": "grant:ceo",
+          "organization": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "id": "org:company",
+            "revision": "0"
+          },
+          "member": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "id": "liv:alice",
+            "revision": "0"
+          },
+          "membership_ref": {
+            "contract": "design:fixture",
+            "record_id": "membership:alice",
+            "version": "0.1.0",
+            "revision": "0"
+          },
+          "role_id": "role:director",
+          "role_definition": {
+            "contract": "design:fixture",
+            "record_id": "roledef:director",
+            "version": "0.1.0",
+            "revision": "0"
+          },
+          "scope_rule": {
+            "contract": "design:fixture",
+            "record_id": "rule:scope",
+            "version": "0.1.0",
+            "revision": "0"
+          },
+          "decision_ref": {
+            "contract": "design:fixture",
+            "record_id": "decision:appointment",
+            "version": "0.1.0",
+            "revision": "0"
+          },
+          "effective_from": {
+            "world_time_us": "0",
+            "world_min": "0",
+            "tick_id": "0"
+          },
+          "effective_to": {
+            "world_time_us": "0",
+            "world_min": "0",
+            "tick_id": "0"
+          },
+          "state": "effective"
+        }
+      }
+    },
+    {
+      "id": "SEM-BAD-11",
+      "expected_shape": true,
+      "expected_semantic": false,
+      "explanation": "承認根拠欠落",
+      "value": {
+        "record_type": "AuthorityDecision",
+        "record": {
+          "context": {
+            "world_id": "world:synthetic",
+            "branch_id": "branch:main",
+            "schema_version": "0.1.0"
+          },
+          "decision_id": "decision:appointment",
+          "organization": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "id": "org:company",
+            "revision": "0"
+          },
+          "policy_ref": {
+            "contract": "design:fixture",
+            "record_id": "rule:org",
+            "version": "0.1.0",
+            "revision": "0"
+          },
+          "proposal_ref": {
+            "contract": "design:fixture",
+            "record_id": "proposal:director",
+            "version": "0.1.0",
+            "revision": "0"
+          },
+          "approval_set_ref": null,
+          "outcome": "approved",
+          "effective_from": {
+            "world_time_us": "0",
+            "world_min": "0",
+            "tick_id": "0"
+          },
+          "valid_until": null,
+          "result_commit_ref": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "id": "event:appointment",
+            "revision": "0"
+          }
+        }
+      }
+    },
+    {
+      "id": "SEM-BAD-12",
+      "expected_shape": true,
+      "expected_semantic": false,
+      "explanation": "有効な契約に同意参照がない",
+      "value": {
+        "record_type": "ContractRevision",
+        "record": {
+          "context": {
+            "world_id": "world:synthetic",
+            "branch_id": "branch:main",
+            "schema_version": "0.1.0"
+          },
+          "contract": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "id": "contract:sale",
+            "revision": "1"
+          },
+          "terms_ref": {
+            "contract": "design:fixture",
+            "record_id": "terms:sale",
+            "version": "0.1.0",
+            "revision": "1"
+          },
+          "party_refs": [
+            {
+              "context": {
+                "world_id": "world:synthetic",
+                "branch_id": "branch:main",
+                "schema_version": "0.1.0"
+              },
+              "id": "liv:alice",
+              "revision": "0"
+            },
+            {
+              "context": {
+                "world_id": "world:synthetic",
+                "branch_id": "branch:main",
+                "schema_version": "0.1.0"
+              },
+              "id": "org:store",
+              "revision": "0"
+            }
+          ],
+          "consent_refs": [],
+          "obligations_ref": {
+            "contract": "design:fixture",
+            "record_id": "oblig:sale",
+            "version": "0.1.0",
+            "revision": "0"
+          },
+          "law_rule_ref": {
+            "contract": "design:fixture",
+            "record_id": "law:fictional",
+            "version": "0.1.0",
+            "revision": "0"
+          },
+          "proposed_at": {
+            "world_time_us": "0",
+            "world_min": "0",
+            "tick_id": "0"
+          },
+          "effective_from": {
+            "world_time_us": "60000000",
+            "world_min": "1",
+            "tick_id": "0"
+          },
+          "effective_to": null,
+          "status": "effective",
+          "previous_revision": "0",
+          "effective_commit_ref": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "id": "event:sale",
+            "revision": "0"
+          }
+        }
+      }
+    },
+    {
+      "id": "SEM-BAD-13",
+      "expected_shape": true,
+      "expected_semantic": false,
+      "explanation": "有効期間矛盾",
+      "value": {
+        "record_type": "CurrencyDefinition",
+        "record": {
+          "context": {
+            "world_id": "world:synthetic",
+            "branch_id": "branch:main",
+            "schema_version": "0.1.0"
+          },
+          "currency": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "id": "currency:MNR",
+            "revision": "0"
+          },
+          "display_code": "MNR",
+          "minor_exponent": 0,
+          "issuer": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "id": "org:mint",
+            "revision": "0"
+          },
+          "rule_ref": {
+            "contract": "design:fixture",
+            "record_id": "rule:money",
+            "version": "0.1.0",
+            "revision": "0"
+          },
+          "legal_scope_ref": {
+            "contract": "design:fixture",
+            "record_id": "scope:example",
+            "version": "0.1.0",
+            "revision": "0"
+          },
+          "effective_from": {
+            "world_time_us": "0",
+            "world_min": "0",
+            "tick_id": "0"
+          },
+          "effective_to": {
+            "world_time_us": "0",
+            "world_min": "0",
+            "tick_id": "0"
+          },
+          "status": "effective"
+        }
+      }
+    },
+    {
+      "id": "SEM-BAD-14",
+      "expected_shape": true,
+      "expected_semantic": false,
+      "explanation": "残高+承認信用枠より大きい保留",
+      "value": {
+        "record_type": "AccountBalanceView",
+        "record": {
+          "context": {
+            "world_id": "world:synthetic",
+            "branch_id": "branch:main",
+            "schema_version": "0.1.0"
+          },
+          "account": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "id": "account:alice",
+            "revision": "0"
+          },
+          "holder": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "id": "liv:alice",
+            "revision": "0"
+          },
+          "currency": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "id": "currency:MNR",
+            "revision": "0"
+          },
+          "posted_minor": "1000",
+          "held_minor": "1200",
+          "approved_credit_remaining_minor": "0",
+          "authorized_negative_balance": false,
+          "as_of_seq": "1",
+          "posting_manifest_ref": {
+            "contract": "design:fixture",
+            "record_id": "manifest:postings",
+            "version": "0.1.0",
+            "revision": "0"
+          }
+        }
+      }
+    },
+    {
+      "id": "SEM-BAD-15",
+      "expected_shape": true,
+      "expected_semantic": false,
+      "explanation": "捕捉額>拘束額",
+      "value": {
+        "record_type": "FundsHold",
+        "record": {
+          "context": {
+            "world_id": "world:synthetic",
+            "branch_id": "branch:main",
+            "schema_version": "0.1.0"
+          },
+          "hold_id": "hold:purchase",
+          "account": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "id": "account:alice",
+            "revision": "0"
+          },
+          "currency": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "id": "currency:MNR",
+            "revision": "0"
+          },
+          "amount_minor": "800",
+          "captured_minor": "900",
+          "expires_at": {
+            "world_time_us": "60000000",
+            "world_min": "1",
+            "tick_id": "0"
+          },
+          "purpose_ref": {
+            "contract": "design:fixture",
+            "record_id": "purpose:purchase",
+            "version": "0.1.0",
+            "revision": "0"
+          },
+          "created_command_id": "command:hold",
+          "state": "held"
+        }
+      }
+    },
+    {
+      "id": "SEM-BAD-16",
+      "expected_shape": true,
+      "expected_semantic": false,
+      "explanation": "分母0",
+      "value": {
+        "record_type": "FXQuote",
+        "record": {
+          "context": {
+            "world_id": "world:synthetic",
+            "branch_id": "branch:main",
+            "schema_version": "0.1.0"
+          },
+          "quote": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "id": "quote:fx",
+            "revision": "0"
+          },
+          "source_currency": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "id": "currency:MNR",
+            "revision": "0"
+          },
+          "destination_currency": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "id": "currency:ELC",
+            "revision": "0"
+          },
+          "provider": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "id": "org:fx",
+            "revision": "0"
+          },
+          "rate_numerator": "5",
+          "rate_denominator": "0",
+          "fee_minor": "30",
+          "fee_currency": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "id": "currency:MNR",
+            "revision": "0"
+          },
+          "issued_at": {
+            "world_time_us": "0",
+            "world_min": "0",
+            "tick_id": "0"
+          },
+          "expires_at": {
+            "world_time_us": "60000000",
+            "world_min": "1",
+            "tick_id": "0"
+          },
+          "rounding_rule": {
+            "contract": "design:fixture",
+            "record_id": "rule:round",
+            "version": "0.1.0",
+            "revision": "0"
+          }
+        }
+      }
+    },
+    {
+      "id": "SEM-BAD-17",
+      "expected_shape": true,
+      "expected_semantic": false,
+      "explanation": "同一通貨を為替とする",
+      "value": {
+        "record_type": "FXQuote",
+        "record": {
+          "context": {
+            "world_id": "world:synthetic",
+            "branch_id": "branch:main",
+            "schema_version": "0.1.0"
+          },
+          "quote": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "id": "quote:fx",
+            "revision": "0"
+          },
+          "source_currency": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "id": "currency:MNR",
+            "revision": "0"
+          },
+          "destination_currency": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "id": "currency:MNR",
+            "revision": "0"
+          },
+          "provider": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "id": "org:fx",
+            "revision": "0"
+          },
+          "rate_numerator": "5",
+          "rate_denominator": "4",
+          "fee_minor": "30",
+          "fee_currency": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "id": "currency:MNR",
+            "revision": "0"
+          },
+          "issued_at": {
+            "world_time_us": "0",
+            "world_min": "0",
+            "tick_id": "0"
+          },
+          "expires_at": {
+            "world_time_us": "60000000",
+            "world_min": "1",
+            "tick_id": "0"
+          },
+          "rounding_rule": {
+            "contract": "design:fixture",
+            "record_id": "rule:round",
+            "version": "0.1.0",
+            "revision": "0"
+          }
+        }
+      }
+    },
+    {
+      "id": "SEM-BAD-18",
+      "expected_shape": true,
+      "expected_semantic": false,
+      "explanation": "CommitBundle/Receipt未確定",
+      "value": {
+        "record_type": "SettlementManifest",
+        "record": {
+          "context": {
+            "world_id": "world:synthetic",
+            "branch_id": "branch:main",
+            "schema_version": "0.1.0"
+          },
+          "settlement_id": "settlement:purchase",
+          "command_id": "command:x",
+          "quote_ref": null,
+          "contract_ref": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "id": "contract:purchase",
+            "revision": "0"
+          },
+          "posting_records": [
+            {
+              "self": {
+                "context": {
+                  "world_id": "world:synthetic",
+                  "branch_id": "branch:main",
+                  "schema_version": "0.1.0"
+                },
+                "id": "posting:x",
+                "revision": "0"
+              },
+              "command_id": "command:x",
+              "lines": [
+                {
+                  "account": {
+                    "context": {
+                      "world_id": "world:synthetic",
+                      "branch_id": "branch:main",
+                      "schema_version": "0.1.0"
+                    },
+                    "id": "account:a0",
+                    "revision": "0"
+                  },
+                  "domain": "money",
+                  "unit": "currency:RIN",
+                  "signed_minor": "-500",
+                  "signed_si": null
+                },
+                {
+                  "account": {
+                    "context": {
+                      "world_id": "world:synthetic",
+                      "branch_id": "branch:main",
+                      "schema_version": "0.1.0"
+                    },
+                    "id": "account:a1",
+                    "revision": "0"
+                  },
+                  "domain": "money",
+                  "unit": "currency:RIN",
+                  "signed_minor": "500",
+                  "signed_si": null
+                }
+              ],
+              "rule_ref": null
+            }
+          ],
+          "hold_refs": [
+            {
+              "context": {
+                "world_id": "world:synthetic",
+                "branch_id": "branch:main",
+                "schema_version": "0.1.0"
+              },
+              "id": "hold:purchase",
+              "revision": "0"
+            }
+          ],
+          "rights_delta_refs": [
+            {
+              "context": {
+                "world_id": "world:synthetic",
+                "branch_id": "branch:main",
+                "schema_version": "0.1.0"
+              },
+              "id": "right:purchase",
+              "revision": "0"
+            }
+          ],
+          "inventory_delta_refs": [
+            {
+              "context": {
+                "world_id": "world:synthetic",
+                "branch_id": "branch:main",
+                "schema_version": "0.1.0"
+              },
+              "id": "inventory:store",
+              "revision": "0"
+            }
+          ],
+          "commit_ref": null,
+          "receipt": null,
+          "parent_commit_bundle": null,
+          "state": "committed"
+        }
+      }
+    }
+  ]
+}

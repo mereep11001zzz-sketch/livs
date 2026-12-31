@@ -1,0 +1,36 @@
+from PIL import Image,ImageDraw,ImageFont
+from pathlib import Path
+import json,collections,csv
+p=Path(__file__).resolve().parent
+a=json.loads((p/'audit.json').read_text())
+im=Image.new('RGB',(1440,1170),'#f3f6fa');d=ImageDraw.Draw(im)
+font='/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc';bold='/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc'
+def t(x,y,s,n=27,c='#17283a',b=False):
+ d.text((x,y),s,font=ImageFont.truetype(bold if b else font,n,index=0),fill=c)
+def panel(x,y,w,h):d.rounded_rectangle((x,y,x+w,y+h),radius=22,fill='white')
+t(45,22,'LIVS  177国の成立と政体の継承',47,b=True)
+t(48,89,'現在の国家IDを保持し、前身政体の時代と区別する',28,'#52677b')
+panel(45,143,1350,148)
+d.rounded_rectangle((77,163,77+610,272),radius=18,fill='#dcefea');d.rounded_rectangle((706,163,1362,272),radius=18,fill='#e9e9fc')
+t(98,172,'A  84国',42,'#08776a',True);t(98,231,'新国家の成立候補',26)
+t(728,172,'B  93国',42,'#6252a1',True);t(728,231,'同じ国家の制度改革候補',26)
+panel(45,316,1350,306)
+t(78,333,'A｜ヴァルスェン　別の先行主体 → 新連邦',33,b=True)
+t(79,382,'1436年',29,'#08776a',True);t(803,382,'1987年',29,'#08776a',True)
+d.rounded_rectangle((80,433,609,522),radius=14,fill='#e2edef');d.rounded_rectangle((802,433,1356,522),radius=14,fill='#dcefea')
+t(101,444,'北森・草原通行同盟',29,b=True);t(103,480,'前身候補・主権や地区の帰属未決',22,'#52677b')
+t(824,444,'ヴァルスェン連邦',29,b=True);t(824,480,'新国家ID候補：STATE-N01',22,'#52677b')
+t(673,446,'→',43,'#08776a',True)
+t(80,544,'同盟の解散や資産の移転は自動で発生しない。',25,'#52677b')
+panel(45,645,1350,306)
+t(78,662,'B｜ミナシロ　同じ国家IDで体制版を変更',33,b=True)
+t(79,712,'1538年：成立案',28,'#6252a1',True);t(803,712,'1876年：立憲化案',28,'#6252a1',True)
+d.rounded_rectangle((80,764,609,853),radius=14,fill='#e9e9fc');d.rounded_rectangle((802,764,1356,853),radius=14,fill='#e9e9fc')
+t(101,775,'ミナシロ列島共同国',29,b=True);t(103,813,'STATE-N08 / 旧体制版',22,'#6252a1')
+t(824,775,'ミナシロ立憲議会',29,b=True);t(824,813,'STATE-N08 / 現体制版',22,'#6252a1')
+t(674,777,'→',43,'#6252a1',True)
+t(80,877,'建国年とは別の改革年。家系・所有・世界履歴は維持。',25,'#52677b')
+panel(45,975,1350,132);t(78,990,'177国の個別原稿 → 354候補イベント → 年順照合894/894',31,b=True)
+t(80,1043,'前身領域・発効日・実際の承継は未確定（創作された年の候補）。',26,'#52677b')
+t(48,1123,'設計候補の構造監査。正式国史・国境・ゲーム実機の合格ではない。',23,'#52677b')
+im.save(p/'LIVS-177-lineage-r02.png')

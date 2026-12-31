@@ -1,0 +1,885 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:livs:f01-f02:design-supplement:0.1.0",
+  "title": "LIVS F01/F02 companion design schema (not production)",
+  "$defs": {
+    "WorldBaseline": {
+      "type": "object",
+      "required": [
+        "context",
+        "lineage_id",
+        "baseline_release_id",
+        "baseline_sources",
+        "standard_world_hash",
+        "initial_state_bundle_hash",
+        "history_manifest_hash",
+        "calendar_rule",
+        "baseline_approval_ref",
+        "status"
+      ],
+      "properties": {
+        "context": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/WorldContext"
+        },
+        "lineage_id": {
+          "type": "string",
+          "pattern": "^lineage:[A-Za-z0-9_-]+$"
+        },
+        "baseline_release_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "baseline_sources": {
+          "type": "array",
+          "items": {
+            "$ref": "urn:livs:world101:contract:0.1.0#/$defs/DesignRef"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "standard_world_hash": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/Hash"
+        },
+        "initial_state_bundle_hash": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/Hash"
+        },
+        "history_manifest_hash": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/Hash"
+        },
+        "calendar_rule": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/PayloadRef"
+        },
+        "baseline_approval_ref": {
+          "anyOf": [
+            {
+              "$ref": "urn:livs:world101:contract:0.1.0#/$defs/PayloadRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "status": {
+          "enum": [
+            "draft",
+            "active"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "EntityLifecycle": {
+      "type": "object",
+      "required": [
+        "context",
+        "entity_id",
+        "change_kind",
+        "before_revision",
+        "after_revision",
+        "source_ref",
+        "origin",
+        "cause_command_id",
+        "commit_seq",
+        "payload_hash"
+      ],
+      "properties": {
+        "context": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/WorldContext"
+        },
+        "entity_id": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveID"
+        },
+        "change_kind": {
+          "enum": [
+            "mint",
+            "retire",
+            "materialize",
+            "simplify"
+          ]
+        },
+        "before_revision": {
+          "anyOf": [
+            {
+              "$ref": "urn:livs:world101:contract:0.1.0#/$defs/Counter"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "after_revision": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/Counter"
+        },
+        "source_ref": {
+          "anyOf": [
+            {
+              "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "origin": {
+          "enum": [
+            "initialization",
+            "birth",
+            "production",
+            "import",
+            "other_current_event",
+            "existing_detail_change",
+            "archive"
+          ]
+        },
+        "cause_command_id": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveID"
+        },
+        "commit_seq": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/Counter"
+        },
+        "payload_hash": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/Hash"
+        }
+      },
+      "additionalProperties": false
+    },
+    "HistoryInterval": {
+      "type": "object",
+      "required": [
+        "precision",
+        "earliest_us",
+        "latest_exclusive_us",
+        "unknown_reason",
+        "calendar_rule"
+      ],
+      "properties": {
+        "precision": {
+          "enum": [
+            "exact",
+            "day",
+            "month",
+            "year",
+            "range",
+            "unknown"
+          ]
+        },
+        "earliest_us": {
+          "anyOf": [
+            {
+              "$ref": "urn:livs:world101:contract:0.1.0#/$defs/SignedInt"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "latest_exclusive_us": {
+          "anyOf": [
+            {
+              "$ref": "urn:livs:world101:contract:0.1.0#/$defs/SignedInt"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "unknown_reason": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "calendar_rule": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/PayloadRef"
+        }
+      },
+      "additionalProperties": false
+    },
+    "HistoryFactLink": {
+      "type": "object",
+      "required": [
+        "context",
+        "fact_id",
+        "subject",
+        "related",
+        "fact_kind",
+        "occurrence",
+        "effect_start_us",
+        "effect_end_us",
+        "source",
+        "certainty",
+        "owner_foundation"
+      ],
+      "properties": {
+        "context": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/WorldContext"
+        },
+        "fact_id": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveID"
+        },
+        "subject": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+        },
+        "related": {
+          "anyOf": [
+            {
+              "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "fact_kind": {
+          "enum": [
+            "birth",
+            "death",
+            "biological_parent",
+            "adoptive_parent",
+            "marriage",
+            "cohabitation",
+            "residence",
+            "education",
+            "employment",
+            "organization_founded",
+            "role",
+            "transfer",
+            "inheritance",
+            "other"
+          ]
+        },
+        "occurrence": {
+          "$ref": "#/$defs/HistoryInterval"
+        },
+        "effect_start_us": {
+          "anyOf": [
+            {
+              "$ref": "urn:livs:world101:contract:0.1.0#/$defs/SignedInt"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "effect_end_us": {
+          "anyOf": [
+            {
+              "$ref": "urn:livs:world101:contract:0.1.0#/$defs/SignedInt"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "source": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/PayloadRef"
+        },
+        "certainty": {
+          "enum": [
+            "confirmed",
+            "partial",
+            "unknown"
+          ]
+        },
+        "owner_foundation": {
+          "enum": [
+            "F05",
+            "F09",
+            "F14",
+            "F15"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "EntryProposal": {
+      "type": "object",
+      "required": [
+        "context",
+        "proposal_id",
+        "participant_id",
+        "mode",
+        "target_ref",
+        "candidate_design_ref",
+        "expected_revisions",
+        "absolute_requirements_ref",
+        "preferences_ref",
+        "history_validation_ref",
+        "reserved_until",
+        "status",
+        "assignment_ref"
+      ],
+      "properties": {
+        "context": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/WorldContext"
+        },
+        "proposal_id": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveID"
+        },
+        "participant_id": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveID"
+        },
+        "mode": {
+          "enum": [
+            "prestart_new",
+            "existing",
+            "random_existing",
+            "detail_existing",
+            "current_new"
+          ]
+        },
+        "target_ref": {
+          "anyOf": [
+            {
+              "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "candidate_design_ref": {
+          "anyOf": [
+            {
+              "$ref": "urn:livs:world101:contract:0.1.0#/$defs/DesignRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "expected_revisions": {
+          "type": "array",
+          "items": {
+            "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "absolute_requirements_ref": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/PayloadRef"
+        },
+        "preferences_ref": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/PayloadRef"
+        },
+        "history_validation_ref": {
+          "anyOf": [
+            {
+              "$ref": "urn:livs:world101:contract:0.1.0#/$defs/PayloadRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reserved_until": {
+          "anyOf": [
+            {
+              "$ref": "urn:livs:world101:contract:0.1.0#/$defs/TimeRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "status": {
+          "enum": [
+            "draft",
+            "reserved",
+            "committed",
+            "rejected",
+            "expired"
+          ]
+        },
+        "assignment_ref": {
+          "anyOf": [
+            {
+              "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "ControlLease": {
+      "type": "object",
+      "required": [
+        "context",
+        "lease_id",
+        "individual",
+        "controller_id",
+        "lease_epoch",
+        "delegation_ref",
+        "effective_from",
+        "effective_until",
+        "status"
+      ],
+      "properties": {
+        "context": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/WorldContext"
+        },
+        "lease_id": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveID"
+        },
+        "individual": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+        },
+        "controller_id": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveID"
+        },
+        "lease_epoch": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/Counter"
+        },
+        "delegation_ref": {
+          "anyOf": [
+            {
+              "$ref": "urn:livs:world101:contract:0.1.0#/$defs/PayloadRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "effective_from": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/TimeRef"
+        },
+        "effective_until": {
+          "anyOf": [
+            {
+              "$ref": "urn:livs:world101:contract:0.1.0#/$defs/TimeRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "status": {
+          "enum": [
+            "reserved",
+            "active",
+            "released",
+            "expired"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "ClockState": {
+      "type": "object",
+      "required": [
+        "context",
+        "time",
+        "offline_policy",
+        "presence_count",
+        "run_state",
+        "rate_numerator",
+        "rate_denominator",
+        "remainder",
+        "rule_ref"
+      ],
+      "properties": {
+        "context": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/WorldContext"
+        },
+        "time": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/TimeRef"
+        },
+        "offline_policy": {
+          "enum": [
+            "stop",
+            "continue"
+          ]
+        },
+        "presence_count": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/Counter"
+        },
+        "run_state": {
+          "enum": [
+            "running",
+            "stopped",
+            "paused",
+            "offline_continuing"
+          ]
+        },
+        "rate_numerator": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/Counter"
+        },
+        "rate_denominator": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/Counter"
+        },
+        "remainder": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/Counter"
+        },
+        "rule_ref": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/PayloadRef"
+        }
+      },
+      "additionalProperties": false
+    },
+    "PendingDecision": {
+      "type": "object",
+      "required": [
+        "context",
+        "decision_id",
+        "individual",
+        "proposed_at",
+        "deadline",
+        "scope_ref",
+        "expected_revisions",
+        "delegation_ref",
+        "status",
+        "resolution_receipt"
+      ],
+      "properties": {
+        "context": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/WorldContext"
+        },
+        "decision_id": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveID"
+        },
+        "individual": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+        },
+        "proposed_at": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/TimeRef"
+        },
+        "deadline": {
+          "anyOf": [
+            {
+              "$ref": "urn:livs:world101:contract:0.1.0#/$defs/TimeRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "scope_ref": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/PayloadRef"
+        },
+        "expected_revisions": {
+          "type": "array",
+          "items": {
+            "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "delegation_ref": {
+          "anyOf": [
+            {
+              "$ref": "urn:livs:world101:contract:0.1.0#/$defs/PayloadRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "status": {
+          "enum": [
+            "pending",
+            "accepted",
+            "declined",
+            "expired",
+            "invalidated"
+          ]
+        },
+        "resolution_receipt": {
+          "anyOf": [
+            {
+              "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "CommitBundleManifest": {
+      "type": "object",
+      "required": [
+        "context",
+        "commit_event",
+        "receipt",
+        "lifecycle_refs",
+        "state_payload_manifest_hash",
+        "companion_manifest_hash",
+        "predecessor_digest",
+        "canonical_profile_ref"
+      ],
+      "properties": {
+        "context": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/WorldContext"
+        },
+        "commit_event": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/CommitEvent"
+        },
+        "receipt": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/Receipt"
+        },
+        "lifecycle_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "state_payload_manifest_hash": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/Hash"
+        },
+        "companion_manifest_hash": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/Hash"
+        },
+        "predecessor_digest": {
+          "anyOf": [
+            {
+              "$ref": "urn:livs:world101:contract:0.1.0#/$defs/Hash"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "canonical_profile_ref": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/PayloadRef"
+        }
+      },
+      "additionalProperties": false
+    },
+    "CheckpointManifest": {
+      "type": "object",
+      "required": [
+        "context",
+        "checkpoint_id",
+        "snapshot",
+        "base_checkpoint_id",
+        "components",
+        "canonical_profile_ref",
+        "manifest_hash"
+      ],
+      "properties": {
+        "context": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/WorldContext"
+        },
+        "checkpoint_id": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveID"
+        },
+        "snapshot": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/Snapshot"
+        },
+        "base_checkpoint_id": {
+          "anyOf": [
+            {
+              "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveID"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "components": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "kind",
+              "payload_ref",
+              "content_hash"
+            ],
+            "properties": {
+              "kind": {
+                "enum": [
+                  "entities",
+                  "identity_registry",
+                  "history",
+                  "receipts",
+                  "authority",
+                  "clock",
+                  "active_reservations",
+                  "inflight_actions",
+                  "pending_decisions",
+                  "rule_bundle",
+                  "data_bundle",
+                  "knowledge_projection_refs",
+                  "other"
+                ]
+              },
+              "payload_ref": {
+                "$ref": "urn:livs:world101:contract:0.1.0#/$defs/PayloadRef"
+              },
+              "content_hash": {
+                "$ref": "urn:livs:world101:contract:0.1.0#/$defs/Hash"
+              }
+            },
+            "additionalProperties": false
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "canonical_profile_ref": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/PayloadRef"
+        },
+        "manifest_hash": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/Hash"
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "oneOf": [
+    {
+      "type": "object",
+      "required": [
+        "record_type",
+        "record"
+      ],
+      "properties": {
+        "record_type": {
+          "const": "WorldBaseline"
+        },
+        "record": {
+          "$ref": "#/$defs/WorldBaseline"
+        }
+      },
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "required": [
+        "record_type",
+        "record"
+      ],
+      "properties": {
+        "record_type": {
+          "const": "EntityLifecycle"
+        },
+        "record": {
+          "$ref": "#/$defs/EntityLifecycle"
+        }
+      },
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "required": [
+        "record_type",
+        "record"
+      ],
+      "properties": {
+        "record_type": {
+          "const": "HistoryFactLink"
+        },
+        "record": {
+          "$ref": "#/$defs/HistoryFactLink"
+        }
+      },
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "required": [
+        "record_type",
+        "record"
+      ],
+      "properties": {
+        "record_type": {
+          "const": "EntryProposal"
+        },
+        "record": {
+          "$ref": "#/$defs/EntryProposal"
+        }
+      },
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "required": [
+        "record_type",
+        "record"
+      ],
+      "properties": {
+        "record_type": {
+          "const": "ControlLease"
+        },
+        "record": {
+          "$ref": "#/$defs/ControlLease"
+        }
+      },
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "required": [
+        "record_type",
+        "record"
+      ],
+      "properties": {
+        "record_type": {
+          "const": "ClockState"
+        },
+        "record": {
+          "$ref": "#/$defs/ClockState"
+        }
+      },
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "required": [
+        "record_type",
+        "record"
+      ],
+      "properties": {
+        "record_type": {
+          "const": "PendingDecision"
+        },
+        "record": {
+          "$ref": "#/$defs/PendingDecision"
+        }
+      },
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "required": [
+        "record_type",
+        "record"
+      ],
+      "properties": {
+        "record_type": {
+          "const": "CommitBundleManifest"
+        },
+        "record": {
+          "$ref": "#/$defs/CommitBundleManifest"
+        }
+      },
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "required": [
+        "record_type",
+        "record"
+      ],
+      "properties": {
+        "record_type": {
+          "const": "CheckpointManifest"
+        },
+        "record": {
+          "$ref": "#/$defs/CheckpointManifest"
+        }
+      },
+      "additionalProperties": false
+    }
+  ]
+}

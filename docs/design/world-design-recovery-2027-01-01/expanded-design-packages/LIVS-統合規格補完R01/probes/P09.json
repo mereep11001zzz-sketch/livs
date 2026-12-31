@@ -1,0 +1,103 @@
+{
+  "id": "P09",
+  "package": "f15-f16-f18",
+  "record_type": "RegionalHandoffBundle",
+  "issue": "Transfer.commit_seqとbundle.commit_seqが不一致（意味・順序照合が必要）",
+  "shape_valid": true,
+  "local_accepted": true,
+  "full_contract_expected": "explicit applicability/scope/units or sequence semantics; reject if inconsistent with resolved contract",
+  "classification": "ambiguous_boundary_requires_resolution",
+  "input": {
+    "kind": "RegionalHandoffBundle",
+    "record": {
+      "context": {
+        "world_id": "world:test",
+        "branch_id": "branch:test",
+        "schema_version": "0.1.0"
+      },
+      "self": {
+        "context": {
+          "world_id": "world:test",
+          "branch_id": "branch:test",
+          "schema_version": "0.1.0"
+        },
+        "id": "record:test",
+        "revision": "1"
+      },
+      "as_of": {
+        "world_time_us": "30",
+        "world_min": "0",
+        "tick_id": "1"
+      },
+      "event": {
+        "context": {
+          "world_id": "world:test",
+          "branch_id": "branch:test",
+          "schema_version": "0.1.0"
+        },
+        "id": "event:test",
+        "revision": "1"
+      },
+      "transfer": {
+        "self": {
+          "context": {
+            "world_id": "world:test",
+            "branch_id": "branch:test",
+            "schema_version": "0.1.0"
+          },
+          "id": "transfer:a",
+          "revision": "1"
+        },
+        "entity": {
+          "context": {
+            "world_id": "world:test",
+            "branch_id": "branch:test",
+            "schema_version": "0.1.0"
+          },
+          "id": "liv:a",
+          "revision": "1"
+        },
+        "source_region": "region:a",
+        "destination_region": "region:b",
+        "old_epoch": "1",
+        "next_epoch": "2",
+        "status": "committed",
+        "commit_seq": "2"
+      },
+      "state": "committed",
+      "checkpoint": {
+        "contract": "fictional-fixture",
+        "record_id": "rule:test",
+        "version": "0.1.0",
+        "revision": "1"
+      },
+      "commit_seq": "3",
+      "receipt_refs": [
+        {
+          "context": {
+            "world_id": "world:test",
+            "branch_id": "branch:test",
+            "schema_version": "0.1.0"
+          },
+          "id": "receipt:a",
+          "revision": "1"
+        }
+      ],
+      "lease": {
+        "context": {
+          "world_id": "world:test",
+          "branch_id": "branch:test",
+          "schema_version": "0.1.0"
+        },
+        "id": "lease:a",
+        "revision": "1"
+      },
+      "remaining": {
+        "contract": "fictional-fixture",
+        "record_id": "rule:test",
+        "version": "0.1.0",
+        "revision": "1"
+      }
+    }
+  }
+}

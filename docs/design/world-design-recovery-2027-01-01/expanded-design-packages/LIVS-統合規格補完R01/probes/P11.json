@@ -1,0 +1,138 @@
+{
+  "id": "P11",
+  "package": "f05-f06-f10",
+  "record_type": "AllocationCore pair",
+  "issue": "同一資源・同一期間の二引当、人工capacity=1: 合計2",
+  "shape_valid": true,
+  "local_accepted": true,
+  "full_contract_expected": "reject overbooking at authority",
+  "classification": "cross_record_test_required",
+  "input": [
+    {
+      "kind": "AllocationCore",
+      "record": {
+        "context": {
+          "world_id": "world:test",
+          "branch_id": "branch:test",
+          "schema_version": "0.1.0"
+        },
+        "self": {
+          "context": {
+            "world_id": "world:test",
+            "branch_id": "branch:test",
+            "schema_version": "0.1.0"
+          },
+          "id": "record:test",
+          "revision": "1"
+        },
+        "as_of": {
+          "world_time_us": "10",
+          "world_min": "0",
+          "tick_id": "1"
+        },
+        "event": {
+          "context": {
+            "world_id": "world:test",
+            "branch_id": "branch:test",
+            "schema_version": "0.1.0"
+          },
+          "id": "event:test",
+          "revision": "1"
+        },
+        "reservation": {
+          "context": {
+            "world_id": "world:test",
+            "branch_id": "branch:test",
+            "schema_version": "0.1.0"
+          },
+          "id": "reservation:a",
+          "revision": "1"
+        },
+        "claim": {
+          "resource": {
+            "context": {
+              "world_id": "world:test",
+              "branch_id": "branch:test",
+              "schema_version": "0.1.0"
+            },
+            "id": "resource:a",
+            "revision": "1"
+          },
+          "kind": "seat",
+          "start_us": "0",
+          "end_us": "10",
+          "quantity": 1,
+          "unit": "item",
+          "compatibility_rule": null
+        },
+        "allocated": 1,
+        "used": 0,
+        "released": 0,
+        "status": "held"
+      }
+    },
+    {
+      "kind": "AllocationCore",
+      "record": {
+        "context": {
+          "world_id": "world:test",
+          "branch_id": "branch:test",
+          "schema_version": "0.1.0"
+        },
+        "self": {
+          "context": {
+            "world_id": "world:test",
+            "branch_id": "branch:test",
+            "schema_version": "0.1.0"
+          },
+          "id": "record:second",
+          "revision": "1"
+        },
+        "as_of": {
+          "world_time_us": "10",
+          "world_min": "0",
+          "tick_id": "1"
+        },
+        "event": {
+          "context": {
+            "world_id": "world:test",
+            "branch_id": "branch:test",
+            "schema_version": "0.1.0"
+          },
+          "id": "event:test",
+          "revision": "1"
+        },
+        "reservation": {
+          "context": {
+            "world_id": "world:test",
+            "branch_id": "branch:test",
+            "schema_version": "0.1.0"
+          },
+          "id": "reservation:second",
+          "revision": "1"
+        },
+        "claim": {
+          "resource": {
+            "context": {
+              "world_id": "world:test",
+              "branch_id": "branch:test",
+              "schema_version": "0.1.0"
+            },
+            "id": "resource:a",
+            "revision": "1"
+          },
+          "kind": "seat",
+          "start_us": "0",
+          "end_us": "10",
+          "quantity": 1,
+          "unit": "item",
+          "compatibility_rule": null
+        },
+        "allocated": 1,
+        "used": 0,
+        "released": 0,
+        "status": "held"
+      }
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "id": "P08",
+  "package": "f12-f13",
+  "record_type": "EnergyTransferCore",
+  "issue": "補給量に汎用item、エネルギー/燃料の種類・量単位の適合未解決",
+  "shape_valid": true,
+  "local_accepted": true,
+  "full_contract_expected": "explicit applicability/scope/units or sequence semantics; reject if inconsistent with resolved contract",
+  "classification": "ambiguous_boundary_requires_resolution",
+  "input": {
+    "kind": "EnergyTransferCore",
+    "record": {
+      "context": {
+        "world_id": "world:test",
+        "branch_id": "branch:test",
+        "schema_version": "0.1.0"
+      },
+      "self": {
+        "context": {
+          "world_id": "world:test",
+          "branch_id": "branch:test",
+          "schema_version": "0.1.0"
+        },
+        "id": "record:test",
+        "revision": "1"
+      },
+      "as_of": {
+        "world_time_us": "30",
+        "world_min": "0",
+        "tick_id": "1"
+      },
+      "event": {
+        "context": {
+          "world_id": "world:test",
+          "branch_id": "branch:test",
+          "schema_version": "0.1.0"
+        },
+        "id": "event:test",
+        "revision": "1"
+      },
+      "vehicle": {
+        "context": {
+          "world_id": "world:test",
+          "branch_id": "branch:test",
+          "schema_version": "0.1.0"
+        },
+        "id": "vehicle:a",
+        "revision": "1"
+      },
+      "source": {
+        "context": {
+          "world_id": "world:test",
+          "branch_id": "branch:test",
+          "schema_version": "0.1.0"
+        },
+        "id": "port:a",
+        "revision": "1"
+      },
+      "port": {
+        "contract": "fictional-fixture",
+        "record_id": "rule:test",
+        "version": "0.1.0",
+        "revision": "1"
+      },
+      "unit": "item",
+      "quantity": 3,
+      "allocation": {
+        "context": {
+          "world_id": "world:test",
+          "branch_id": "branch:test",
+          "schema_version": "0.1.0"
+        },
+        "id": "reservation:a",
+        "revision": "1"
+      },
+      "receipt": {
+        "context": {
+          "world_id": "world:test",
+          "branch_id": "branch:test",
+          "schema_version": "0.1.0"
+        },
+        "id": "receipt:a",
+        "revision": "1"
+      },
+      "actual_delivery": 2,
+      "state": "partial"
+    }
+  }
+}

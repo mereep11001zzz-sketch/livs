@@ -1,0 +1,591 @@
+{
+  "source_blob_hashes": {
+    "world-contract.schema.json": "a87c3b55caf084c3c4673dfc04279b43cf854605",
+    "f01-f02-supplement.schema.json": "c5a718f75d6f038a61ea9e2fefee249a3cca3af0",
+    "f03-f09-supplement.schema.json": "9a672f6dfe16d12ca3040606be083d894b1eb45e",
+    "f04-supplement.schema.json": "6448612ebf5e99bbbfdae0ccb4e8ba0ccee8364a",
+    "f05-f06-f10-supplement.schema.json": "1ad2cbd70adca6284fe98622a1f13e8d1d2ce105",
+    "f07-supplement.schema.json": "246370dbf221c2a109061965afd7e79996a075a8"
+  },
+  "requirements": 28,
+  "future_cases": 62,
+  "integration_future_cases": 10,
+  "product_tests_run": 0,
+  "core_types": 12,
+  "by_stage": {
+    "shape": 36,
+    "semantics": 45
+  },
+  "matches": 81,
+  "total": 81,
+  "scope": "artificial schema shapes and single-record local semantics only; not actual real-time input, autonomy, physical motion, cross-record authority, permissions, replay or game test",
+  "results": [
+    {
+      "name": "IntentCore nominal",
+      "stage": "shape",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "name": "IntentCore missing event",
+      "stage": "shape",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "IntentCore extra field",
+      "stage": "shape",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "IntentCore local meaning",
+      "stage": "semantics",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "name": "IntentCore cross branch",
+      "stage": "semantics",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "InputSampleCore nominal",
+      "stage": "shape",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "name": "InputSampleCore missing event",
+      "stage": "shape",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "InputSampleCore extra field",
+      "stage": "shape",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "InputSampleCore local meaning",
+      "stage": "semantics",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "name": "InputSampleCore cross branch",
+      "stage": "semantics",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "AffordanceCore nominal",
+      "stage": "shape",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "name": "AffordanceCore missing event",
+      "stage": "shape",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "AffordanceCore extra field",
+      "stage": "shape",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "AffordanceCore local meaning",
+      "stage": "semantics",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "name": "AffordanceCore cross branch",
+      "stage": "semantics",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "ConstraintCore nominal",
+      "stage": "shape",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "name": "ConstraintCore missing event",
+      "stage": "shape",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "ConstraintCore extra field",
+      "stage": "shape",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "ConstraintCore local meaning",
+      "stage": "semantics",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "name": "ConstraintCore cross branch",
+      "stage": "semantics",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "PlanCore nominal",
+      "stage": "shape",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "name": "PlanCore missing event",
+      "stage": "shape",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "PlanCore extra field",
+      "stage": "shape",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "PlanCore local meaning",
+      "stage": "semantics",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "name": "PlanCore cross branch",
+      "stage": "semantics",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "DelegationCore nominal",
+      "stage": "shape",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "name": "DelegationCore missing event",
+      "stage": "shape",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "DelegationCore extra field",
+      "stage": "shape",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "DelegationCore local meaning",
+      "stage": "semantics",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "name": "DelegationCore cross branch",
+      "stage": "semantics",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "ActionAttemptCore nominal",
+      "stage": "shape",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "name": "ActionAttemptCore missing event",
+      "stage": "shape",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "ActionAttemptCore extra field",
+      "stage": "shape",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "ActionAttemptCore local meaning",
+      "stage": "semantics",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "name": "ActionAttemptCore cross branch",
+      "stage": "semantics",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "ActionProgressCore nominal",
+      "stage": "shape",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "name": "ActionProgressCore missing event",
+      "stage": "shape",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "ActionProgressCore extra field",
+      "stage": "shape",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "ActionProgressCore local meaning",
+      "stage": "semantics",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "name": "ActionProgressCore cross branch",
+      "stage": "semantics",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "OutcomeCore nominal",
+      "stage": "shape",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "name": "OutcomeCore missing event",
+      "stage": "shape",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "OutcomeCore extra field",
+      "stage": "shape",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "OutcomeCore local meaning",
+      "stage": "semantics",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "name": "OutcomeCore cross branch",
+      "stage": "semantics",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "ExperienceCore nominal",
+      "stage": "shape",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "name": "ExperienceCore missing event",
+      "stage": "shape",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "ExperienceCore extra field",
+      "stage": "shape",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "ExperienceCore local meaning",
+      "stage": "semantics",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "name": "ExperienceCore cross branch",
+      "stage": "semantics",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "HandoffCore nominal",
+      "stage": "shape",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "name": "HandoffCore missing event",
+      "stage": "shape",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "HandoffCore extra field",
+      "stage": "shape",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "HandoffCore local meaning",
+      "stage": "semantics",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "name": "HandoffCore cross branch",
+      "stage": "semantics",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "AutonomyProposalCore nominal",
+      "stage": "shape",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "name": "AutonomyProposalCore missing event",
+      "stage": "shape",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "AutonomyProposalCore extra field",
+      "stage": "shape",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "AutonomyProposalCore local meaning",
+      "stage": "semantics",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "name": "AutonomyProposalCore cross branch",
+      "stage": "semantics",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "IntentCore negative mode",
+      "stage": "semantics",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "IntentCore negative deadline",
+      "stage": "semantics",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "InputSampleCore negative phase",
+      "stage": "semantics",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "AffordanceCore negative status",
+      "stage": "semantics",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "PlanCore negative steps",
+      "stage": "semantics",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "DelegationCore negative end",
+      "stage": "semantics",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "ActionAttemptCore negative actor",
+      "stage": "semantics",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "ActionAttemptCore negative lease",
+      "stage": "semantics",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "ActionProgressCore negative step_end",
+      "stage": "semantics",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "OutcomeCore negative remaining",
+      "stage": "semantics",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "OutcomeCore negative receipt",
+      "stage": "semantics",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "ExperienceCore negative executed_seconds",
+      "stage": "semantics",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "HandoffCore negative new_lease",
+      "stage": "semantics",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "HandoffCore negative old_lease",
+      "stage": "semantics",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "AutonomyProposalCore negative chosen",
+      "stage": "semantics",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "name": "InputSampleCore alternate phase",
+      "stage": "semantics",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "name": "IntentCore alternate mode",
+      "stage": "semantics",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "name": "ActionAttemptCore alternate state",
+      "stage": "semantics",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "name": "OutcomeCore alternate state",
+      "stage": "semantics",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "name": "ExperienceCore alternate executed_seconds",
+      "stage": "semantics",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "name": "AutonomyProposalCore alternate status",
+      "stage": "semantics",
+      "expected": true,
+      "actual": true,
+      "match": true
+    }
+  ]
+}

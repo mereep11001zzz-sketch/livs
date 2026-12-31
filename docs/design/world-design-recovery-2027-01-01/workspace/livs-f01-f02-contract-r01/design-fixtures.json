@@ -1,0 +1,1366 @@
+{
+  "scope": "人工独立例、スキーマ形状検証と限定意味チェックのみ。ハッシュ値は既存fixtureの例示値。実機の状態・永続化・ハッシュの実コンテンツ照合ではない。",
+  "fixtures": [
+    {
+      "id": "SHAPE-OK-WorldBaseline",
+      "expected_shape": true,
+      "explanation": "独立した人工の形状例。参照先・ハッシュ・世界全体の実状態は実証しない。",
+      "value": {
+        "record_type": "WorldBaseline",
+        "record": {
+          "context": {
+            "world_id": "world:synthetic",
+            "branch_id": "branch:main",
+            "schema_version": "0.1.0"
+          },
+          "lineage_id": "lineage:synthetic",
+          "baseline_release_id": "synthetic-not-approved",
+          "baseline_sources": [
+            {
+              "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+              "path": "synthetic-example-not-source.csv",
+              "raw_key": "U-N01-U01",
+              "catalog_version": "0.1.0",
+              "status": "candidate",
+              "blob_sha": null
+            }
+          ],
+          "standard_world_hash": "519b3ed503c6a825347f28dfd269c0a422e3b923858410e3abbab2d2a99837f2",
+          "initial_state_bundle_hash": "5ad6e4509c71ed28dee6eb8f92c7b53ab2f0fbe266b0ba6ed512d0764dfc5f43",
+          "history_manifest_hash": "28e8136b91e19bd8c99a2b38860924f5a74c5ae98218e4cb0c4ac5ca6abc3160",
+          "calendar_rule": {
+            "contract": "design:fixture",
+            "record_id": "rule:calendar",
+            "version": "0.1.0",
+            "revision": "0"
+          },
+          "baseline_approval_ref": null,
+          "status": "draft"
+        }
+      }
+    },
+    {
+      "id": "SHAPE-OK-EntityLifecycle",
+      "expected_shape": true,
+      "explanation": "独立した人工の形状例。参照先・ハッシュ・世界全体の実状態は実証しない。",
+      "value": {
+        "record_type": "EntityLifecycle",
+        "record": {
+          "context": {
+            "world_id": "world:synthetic",
+            "branch_id": "branch:main",
+            "schema_version": "0.1.0"
+          },
+          "entity_id": "obj:chair_1",
+          "change_kind": "mint",
+          "before_revision": null,
+          "after_revision": "0",
+          "source_ref": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "id": "blueprint:chair",
+            "revision": "0"
+          },
+          "origin": "production",
+          "cause_command_id": "command:mint_chair",
+          "commit_seq": "1",
+          "payload_hash": "5ad6e4509c71ed28dee6eb8f92c7b53ab2f0fbe266b0ba6ed512d0764dfc5f43"
+        }
+      }
+    },
+    {
+      "id": "SHAPE-OK-HistoryFactLink",
+      "expected_shape": true,
+      "explanation": "独立した人工の形状例。参照先・ハッシュ・世界全体の実状態は実証しない。",
+      "value": {
+        "record_type": "HistoryFactLink",
+        "record": {
+          "context": {
+            "world_id": "world:synthetic",
+            "branch_id": "branch:main",
+            "schema_version": "0.1.0"
+          },
+          "fact_id": "fact:parent1",
+          "subject": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "id": "liv:parent",
+            "revision": "0"
+          },
+          "related": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "id": "liv:child",
+            "revision": "0"
+          },
+          "fact_kind": "biological_parent",
+          "occurrence": {
+            "precision": "year",
+            "earliest_us": "-4838400000000",
+            "latest_exclusive_us": "0",
+            "unknown_reason": null,
+            "calendar_rule": {
+              "contract": "design:fixture",
+              "record_id": "rule:calendar",
+              "version": "0.1.0",
+              "revision": "0"
+            }
+          },
+          "effect_start_us": null,
+          "effect_end_us": null,
+          "source": {
+            "contract": "design:fixture",
+            "record_id": "history:parent_child",
+            "version": "0.1.0",
+            "revision": "0"
+          },
+          "certainty": "partial",
+          "owner_foundation": "F14"
+        }
+      }
+    },
+    {
+      "id": "SHAPE-OK-EntryProposal",
+      "expected_shape": true,
+      "explanation": "独立した人工の形状例。参照先・ハッシュ・世界全体の実状態は実証しない。",
+      "value": {
+        "record_type": "EntryProposal",
+        "record": {
+          "context": {
+            "world_id": "world:synthetic",
+            "branch_id": "branch:main",
+            "schema_version": "0.1.0"
+          },
+          "proposal_id": "proposal:select_alice",
+          "participant_id": "controller:x",
+          "mode": "existing",
+          "target_ref": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "id": "liv:alice",
+            "revision": "0"
+          },
+          "candidate_design_ref": null,
+          "expected_revisions": [
+            {
+              "context": {
+                "world_id": "world:synthetic",
+                "branch_id": "branch:main",
+                "schema_version": "0.1.0"
+              },
+              "id": "liv:alice",
+              "revision": "0"
+            }
+          ],
+          "absolute_requirements_ref": {
+            "contract": "design:fixture",
+            "record_id": "requirements:absolute",
+            "version": "0.1.0",
+            "revision": "0"
+          },
+          "preferences_ref": {
+            "contract": "design:fixture",
+            "record_id": "preferences:preferred",
+            "version": "0.1.0",
+            "revision": "0"
+          },
+          "history_validation_ref": {
+            "contract": "design:fixture",
+            "record_id": "validation:entry",
+            "version": "0.1.0",
+            "revision": "0"
+          },
+          "reserved_until": {
+            "world_time_us": "600000000",
+            "world_min": "10",
+            "tick_id": "0"
+          },
+          "status": "reserved",
+          "assignment_ref": null
+        }
+      }
+    },
+    {
+      "id": "SHAPE-OK-ControlLease",
+      "expected_shape": true,
+      "explanation": "独立した人工の形状例。参照先・ハッシュ・世界全体の実状態は実証しない。",
+      "value": {
+        "record_type": "ControlLease",
+        "record": {
+          "context": {
+            "world_id": "world:synthetic",
+            "branch_id": "branch:main",
+            "schema_version": "0.1.0"
+          },
+          "lease_id": "lease:alice_1",
+          "individual": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "id": "liv:alice",
+            "revision": "0"
+          },
+          "controller_id": "controller:x",
+          "lease_epoch": "1",
+          "delegation_ref": null,
+          "effective_from": {
+            "world_time_us": "0",
+            "world_min": "0",
+            "tick_id": "0"
+          },
+          "effective_until": null,
+          "status": "active"
+        }
+      }
+    },
+    {
+      "id": "SHAPE-OK-ClockState",
+      "expected_shape": true,
+      "explanation": "独立した人工の形状例。参照先・ハッシュ・世界全体の実状態は実証しない。",
+      "value": {
+        "record_type": "ClockState",
+        "record": {
+          "context": {
+            "world_id": "world:synthetic",
+            "branch_id": "branch:main",
+            "schema_version": "0.1.0"
+          },
+          "time": {
+            "world_time_us": "60000001",
+            "world_min": "1",
+            "tick_id": "1"
+          },
+          "offline_policy": "stop",
+          "presence_count": "2",
+          "run_state": "running",
+          "rate_numerator": "12",
+          "rate_denominator": "1",
+          "remainder": "0",
+          "rule_ref": {
+            "contract": "design:fixture",
+            "record_id": "rule:time",
+            "version": "0.1.0",
+            "revision": "0"
+          }
+        }
+      }
+    },
+    {
+      "id": "SHAPE-OK-PendingDecision",
+      "expected_shape": true,
+      "explanation": "独立した人工の形状例。参照先・ハッシュ・世界全体の実状態は実証しない。",
+      "value": {
+        "record_type": "PendingDecision",
+        "record": {
+          "context": {
+            "world_id": "world:synthetic",
+            "branch_id": "branch:main",
+            "schema_version": "0.1.0"
+          },
+          "decision_id": "decision:offer",
+          "individual": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "id": "liv:alice",
+            "revision": "0"
+          },
+          "proposed_at": {
+            "world_time_us": "0",
+            "world_min": "0",
+            "tick_id": "0"
+          },
+          "deadline": {
+            "world_time_us": "60000000",
+            "world_min": "1",
+            "tick_id": "0"
+          },
+          "scope_ref": {
+            "contract": "design:fixture",
+            "record_id": "proposal:job",
+            "version": "0.1.0",
+            "revision": "0"
+          },
+          "expected_revisions": [
+            {
+              "context": {
+                "world_id": "world:synthetic",
+                "branch_id": "branch:main",
+                "schema_version": "0.1.0"
+              },
+              "id": "liv:alice",
+              "revision": "0"
+            }
+          ],
+          "delegation_ref": null,
+          "status": "pending",
+          "resolution_receipt": null
+        }
+      }
+    },
+    {
+      "id": "SHAPE-OK-CommitBundleManifest",
+      "expected_shape": true,
+      "explanation": "独立した人工の形状例。参照先・ハッシュ・世界全体の実状態は実証しない。",
+      "value": {
+        "record_type": "CommitBundleManifest",
+        "record": {
+          "context": {
+            "world_id": "world:synthetic",
+            "branch_id": "branch:main",
+            "schema_version": "0.1.0"
+          },
+          "commit_event": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "commit_seq": "1",
+            "command_id": "command:x",
+            "time": {
+              "world_time_us": "100",
+              "world_min": "0",
+              "tick_id": "0"
+            },
+            "deltas": [
+              {
+                "id": "liv:alice",
+                "before_revision": "0",
+                "after_revision": "1",
+                "content_hash": "55af5b1d18b0d9ddda33273d987fd0579ef9b07af3a077c79d0accb6c8f17127"
+              }
+            ],
+            "causes": [],
+            "receipt_ref": "receipt:x",
+            "posting_refs": [],
+            "rule_bundle_hash": "13c43d05388c2dbb11d5f4bd9bd7bd68e4afc7eee78ed27ec5a040df6c92b344"
+          },
+          "receipt": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "command_id": "command:x",
+            "payload_hash": "4039511016be9fd409b027671e524636a2b973c15ce85d89465092155f92c9f2",
+            "status": "committed",
+            "commit_seq": "1",
+            "outcome_ref": {
+              "contract": "existing:action",
+              "record_id": "outcome:x",
+              "version": "1.0.0",
+              "revision": "0"
+            },
+            "reason": null
+          },
+          "lifecycle_refs": [],
+          "state_payload_manifest_hash": "5ad6e4509c71ed28dee6eb8f92c7b53ab2f0fbe266b0ba6ed512d0764dfc5f43",
+          "companion_manifest_hash": "519b3ed503c6a825347f28dfd269c0a422e3b923858410e3abbab2d2a99837f2",
+          "predecessor_digest": null,
+          "canonical_profile_ref": {
+            "contract": "design:fixture",
+            "record_id": "profile:fixture",
+            "version": "0.1.0",
+            "revision": "0"
+          }
+        }
+      }
+    },
+    {
+      "id": "SHAPE-OK-CheckpointManifest",
+      "expected_shape": true,
+      "explanation": "独立した人工の形状例。参照先・ハッシュ・世界全体の実状態は実証しない。",
+      "value": {
+        "record_type": "CheckpointManifest",
+        "record": {
+          "context": {
+            "world_id": "world:synthetic",
+            "branch_id": "branch:main",
+            "schema_version": "0.1.0"
+          },
+          "checkpoint_id": "snapshot:x",
+          "snapshot": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "commit_seq": "1",
+            "time": {
+              "world_time_us": "100",
+              "world_min": "0",
+              "tick_id": "0"
+            },
+            "data_bundle_hash": "519b3ed503c6a825347f28dfd269c0a422e3b923858410e3abbab2d2a99837f2",
+            "rule_bundle_hash": "13c43d05388c2dbb11d5f4bd9bd7bd68e4afc7eee78ed27ec5a040df6c92b344",
+            "state_hash": "5ad6e4509c71ed28dee6eb8f92c7b53ab2f0fbe266b0ba6ed512d0764dfc5f43",
+            "receipt_hash": "28e8136b91e19bd8c99a2b38860924f5a74c5ae98218e4cb0c4ac5ca6abc3160"
+          },
+          "base_checkpoint_id": null,
+          "components": [
+            {
+              "kind": "entities",
+              "payload_ref": {
+                "contract": "design:fixture",
+                "record_id": "manifest:entities",
+                "version": "0.1.0",
+                "revision": "0"
+              },
+              "content_hash": "5ad6e4509c71ed28dee6eb8f92c7b53ab2f0fbe266b0ba6ed512d0764dfc5f43"
+            },
+            {
+              "kind": "identity_registry",
+              "payload_ref": {
+                "contract": "design:fixture",
+                "record_id": "manifest:identity_registry",
+                "version": "0.1.0",
+                "revision": "0"
+              },
+              "content_hash": "5ad6e4509c71ed28dee6eb8f92c7b53ab2f0fbe266b0ba6ed512d0764dfc5f43"
+            },
+            {
+              "kind": "history",
+              "payload_ref": {
+                "contract": "design:fixture",
+                "record_id": "manifest:history",
+                "version": "0.1.0",
+                "revision": "0"
+              },
+              "content_hash": "5ad6e4509c71ed28dee6eb8f92c7b53ab2f0fbe266b0ba6ed512d0764dfc5f43"
+            },
+            {
+              "kind": "receipts",
+              "payload_ref": {
+                "contract": "design:fixture",
+                "record_id": "manifest:receipts",
+                "version": "0.1.0",
+                "revision": "0"
+              },
+              "content_hash": "5ad6e4509c71ed28dee6eb8f92c7b53ab2f0fbe266b0ba6ed512d0764dfc5f43"
+            },
+            {
+              "kind": "authority",
+              "payload_ref": {
+                "contract": "design:fixture",
+                "record_id": "manifest:authority",
+                "version": "0.1.0",
+                "revision": "0"
+              },
+              "content_hash": "5ad6e4509c71ed28dee6eb8f92c7b53ab2f0fbe266b0ba6ed512d0764dfc5f43"
+            },
+            {
+              "kind": "clock",
+              "payload_ref": {
+                "contract": "design:fixture",
+                "record_id": "manifest:clock",
+                "version": "0.1.0",
+                "revision": "0"
+              },
+              "content_hash": "5ad6e4509c71ed28dee6eb8f92c7b53ab2f0fbe266b0ba6ed512d0764dfc5f43"
+            },
+            {
+              "kind": "active_reservations",
+              "payload_ref": {
+                "contract": "design:fixture",
+                "record_id": "manifest:active_reservations",
+                "version": "0.1.0",
+                "revision": "0"
+              },
+              "content_hash": "5ad6e4509c71ed28dee6eb8f92c7b53ab2f0fbe266b0ba6ed512d0764dfc5f43"
+            },
+            {
+              "kind": "inflight_actions",
+              "payload_ref": {
+                "contract": "design:fixture",
+                "record_id": "manifest:inflight_actions",
+                "version": "0.1.0",
+                "revision": "0"
+              },
+              "content_hash": "5ad6e4509c71ed28dee6eb8f92c7b53ab2f0fbe266b0ba6ed512d0764dfc5f43"
+            },
+            {
+              "kind": "pending_decisions",
+              "payload_ref": {
+                "contract": "design:fixture",
+                "record_id": "manifest:pending_decisions",
+                "version": "0.1.0",
+                "revision": "0"
+              },
+              "content_hash": "5ad6e4509c71ed28dee6eb8f92c7b53ab2f0fbe266b0ba6ed512d0764dfc5f43"
+            },
+            {
+              "kind": "rule_bundle",
+              "payload_ref": {
+                "contract": "design:fixture",
+                "record_id": "manifest:rule_bundle",
+                "version": "0.1.0",
+                "revision": "0"
+              },
+              "content_hash": "5ad6e4509c71ed28dee6eb8f92c7b53ab2f0fbe266b0ba6ed512d0764dfc5f43"
+            },
+            {
+              "kind": "data_bundle",
+              "payload_ref": {
+                "contract": "design:fixture",
+                "record_id": "manifest:data_bundle",
+                "version": "0.1.0",
+                "revision": "0"
+              },
+              "content_hash": "5ad6e4509c71ed28dee6eb8f92c7b53ab2f0fbe266b0ba6ed512d0764dfc5f43"
+            },
+            {
+              "kind": "knowledge_projection_refs",
+              "payload_ref": {
+                "contract": "design:fixture",
+                "record_id": "manifest:knowledge_projection_refs",
+                "version": "0.1.0",
+                "revision": "0"
+              },
+              "content_hash": "5ad6e4509c71ed28dee6eb8f92c7b53ab2f0fbe266b0ba6ed512d0764dfc5f43"
+            }
+          ],
+          "canonical_profile_ref": {
+            "contract": "design:fixture",
+            "record_id": "profile:fixture",
+            "version": "0.1.0",
+            "revision": "0"
+          },
+          "manifest_hash": "519b3ed503c6a825347f28dfd269c0a422e3b923858410e3abbab2d2a99837f2"
+        }
+      }
+    },
+    {
+      "id": "SHAPE-BAD-WorldBaseline",
+      "expected_shape": false,
+      "explanation": "未定義の状態",
+      "value": {
+        "record_type": "WorldBaseline",
+        "record": {
+          "context": {
+            "world_id": "world:synthetic",
+            "branch_id": "branch:main",
+            "schema_version": "0.1.0"
+          },
+          "lineage_id": "lineage:synthetic",
+          "baseline_release_id": "synthetic-not-approved",
+          "baseline_sources": [
+            {
+              "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+              "path": "synthetic-example-not-source.csv",
+              "raw_key": "U-N01-U01",
+              "catalog_version": "0.1.0",
+              "status": "candidate",
+              "blob_sha": null
+            }
+          ],
+          "standard_world_hash": "519b3ed503c6a825347f28dfd269c0a422e3b923858410e3abbab2d2a99837f2",
+          "initial_state_bundle_hash": "5ad6e4509c71ed28dee6eb8f92c7b53ab2f0fbe266b0ba6ed512d0764dfc5f43",
+          "history_manifest_hash": "28e8136b91e19bd8c99a2b38860924f5a74c5ae98218e4cb0c4ac5ca6abc3160",
+          "calendar_rule": {
+            "contract": "design:fixture",
+            "record_id": "rule:calendar",
+            "version": "0.1.0",
+            "revision": "0"
+          },
+          "baseline_approval_ref": null,
+          "status": "published"
+        }
+      }
+    },
+    {
+      "id": "SHAPE-BAD-EntityLifecycle",
+      "expected_shape": false,
+      "explanation": "旧Counterとnull以外",
+      "value": {
+        "record_type": "EntityLifecycle",
+        "record": {
+          "context": {
+            "world_id": "world:synthetic",
+            "branch_id": "branch:main",
+            "schema_version": "0.1.0"
+          },
+          "entity_id": "obj:chair_1",
+          "change_kind": "mint",
+          "before_revision": 0,
+          "after_revision": "0",
+          "source_ref": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "id": "blueprint:chair",
+            "revision": "0"
+          },
+          "origin": "production",
+          "cause_command_id": "command:mint_chair",
+          "commit_seq": "1",
+          "payload_hash": "5ad6e4509c71ed28dee6eb8f92c7b53ab2f0fbe266b0ba6ed512d0764dfc5f43"
+        }
+      }
+    },
+    {
+      "id": "SHAPE-BAD-HistoryFactLink",
+      "expected_shape": false,
+      "explanation": "符号付き時刻は整数文字列",
+      "value": {
+        "record_type": "HistoryFactLink",
+        "record": {
+          "context": {
+            "world_id": "world:synthetic",
+            "branch_id": "branch:main",
+            "schema_version": "0.1.0"
+          },
+          "fact_id": "fact:parent1",
+          "subject": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "id": "liv:parent",
+            "revision": "0"
+          },
+          "related": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "id": "liv:child",
+            "revision": "0"
+          },
+          "fact_kind": "biological_parent",
+          "occurrence": {
+            "precision": "year",
+            "earliest_us": 12,
+            "latest_exclusive_us": "0",
+            "unknown_reason": null,
+            "calendar_rule": {
+              "contract": "design:fixture",
+              "record_id": "rule:calendar",
+              "version": "0.1.0",
+              "revision": "0"
+            }
+          },
+          "effect_start_us": null,
+          "effect_end_us": null,
+          "source": {
+            "contract": "design:fixture",
+            "record_id": "history:parent_child",
+            "version": "0.1.0",
+            "revision": "0"
+          },
+          "certainty": "partial",
+          "owner_foundation": "F14"
+        }
+      }
+    },
+    {
+      "id": "SHAPE-BAD-EntryProposal",
+      "expected_shape": false,
+      "explanation": "採用外の作成方式",
+      "value": {
+        "record_type": "EntryProposal",
+        "record": {
+          "context": {
+            "world_id": "world:synthetic",
+            "branch_id": "branch:main",
+            "schema_version": "0.1.0"
+          },
+          "proposal_id": "proposal:select_alice",
+          "participant_id": "controller:x",
+          "mode": "retroactive_ceo",
+          "target_ref": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "id": "liv:alice",
+            "revision": "0"
+          },
+          "candidate_design_ref": null,
+          "expected_revisions": [
+            {
+              "context": {
+                "world_id": "world:synthetic",
+                "branch_id": "branch:main",
+                "schema_version": "0.1.0"
+              },
+              "id": "liv:alice",
+              "revision": "0"
+            }
+          ],
+          "absolute_requirements_ref": {
+            "contract": "design:fixture",
+            "record_id": "requirements:absolute",
+            "version": "0.1.0",
+            "revision": "0"
+          },
+          "preferences_ref": {
+            "contract": "design:fixture",
+            "record_id": "preferences:preferred",
+            "version": "0.1.0",
+            "revision": "0"
+          },
+          "history_validation_ref": {
+            "contract": "design:fixture",
+            "record_id": "validation:entry",
+            "version": "0.1.0",
+            "revision": "0"
+          },
+          "reserved_until": {
+            "world_time_us": "600000000",
+            "world_min": "10",
+            "tick_id": "0"
+          },
+          "status": "reserved",
+          "assignment_ref": null
+        }
+      }
+    },
+    {
+      "id": "SHAPE-BAD-ControlLease",
+      "expected_shape": false,
+      "explanation": "負の版",
+      "value": {
+        "record_type": "ControlLease",
+        "record": {
+          "context": {
+            "world_id": "world:synthetic",
+            "branch_id": "branch:main",
+            "schema_version": "0.1.0"
+          },
+          "lease_id": "lease:alice_1",
+          "individual": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "id": "liv:alice",
+            "revision": "0"
+          },
+          "controller_id": "controller:x",
+          "lease_epoch": "-1",
+          "delegation_ref": null,
+          "effective_from": {
+            "world_time_us": "0",
+            "world_min": "0",
+            "tick_id": "0"
+          },
+          "effective_until": null,
+          "status": "active"
+        }
+      }
+    },
+    {
+      "id": "SHAPE-BAD-ClockState",
+      "expected_shape": false,
+      "explanation": "倍率をJSON浮動数として渡さない",
+      "value": {
+        "record_type": "ClockState",
+        "record": {
+          "context": {
+            "world_id": "world:synthetic",
+            "branch_id": "branch:main",
+            "schema_version": "0.1.0"
+          },
+          "time": {
+            "world_time_us": "60000001",
+            "world_min": "1",
+            "tick_id": "1"
+          },
+          "offline_policy": "stop",
+          "presence_count": "2",
+          "run_state": "running",
+          "rate_numerator": 12,
+          "rate_denominator": "1",
+          "remainder": "0",
+          "rule_ref": {
+            "contract": "design:fixture",
+            "record_id": "rule:time",
+            "version": "0.1.0",
+            "revision": "0"
+          }
+        }
+      }
+    },
+    {
+      "id": "SHAPE-BAD-PendingDecision",
+      "expected_shape": false,
+      "explanation": "TimeRef必須列欠落",
+      "value": {
+        "record_type": "PendingDecision",
+        "record": {
+          "context": {
+            "world_id": "world:synthetic",
+            "branch_id": "branch:main",
+            "schema_version": "0.1.0"
+          },
+          "decision_id": "decision:offer",
+          "individual": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "id": "liv:alice",
+            "revision": "0"
+          },
+          "proposed_at": {
+            "world_time_us": "0",
+            "world_min": "0",
+            "tick_id": "0"
+          },
+          "deadline": {
+            "world_time_us": "60000000"
+          },
+          "scope_ref": {
+            "contract": "design:fixture",
+            "record_id": "proposal:job",
+            "version": "0.1.0",
+            "revision": "0"
+          },
+          "expected_revisions": [
+            {
+              "context": {
+                "world_id": "world:synthetic",
+                "branch_id": "branch:main",
+                "schema_version": "0.1.0"
+              },
+              "id": "liv:alice",
+              "revision": "0"
+            }
+          ],
+          "delegation_ref": null,
+          "status": "pending",
+          "resolution_receipt": null
+        }
+      }
+    },
+    {
+      "id": "SHAPE-BAD-CommitBundleManifest",
+      "expected_shape": false,
+      "explanation": "旧Receipt列挙にない状態",
+      "value": {
+        "record_type": "CommitBundleManifest",
+        "record": {
+          "context": {
+            "world_id": "world:synthetic",
+            "branch_id": "branch:main",
+            "schema_version": "0.1.0"
+          },
+          "commit_event": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "commit_seq": "1",
+            "command_id": "command:x",
+            "time": {
+              "world_time_us": "100",
+              "world_min": "0",
+              "tick_id": "0"
+            },
+            "deltas": [
+              {
+                "id": "liv:alice",
+                "before_revision": "0",
+                "after_revision": "1",
+                "content_hash": "55af5b1d18b0d9ddda33273d987fd0579ef9b07af3a077c79d0accb6c8f17127"
+              }
+            ],
+            "causes": [],
+            "receipt_ref": "receipt:x",
+            "posting_refs": [],
+            "rule_bundle_hash": "13c43d05388c2dbb11d5f4bd9bd7bd68e4afc7eee78ed27ec5a040df6c92b344"
+          },
+          "receipt": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "command_id": "command:x",
+            "payload_hash": "4039511016be9fd409b027671e524636a2b973c15ce85d89465092155f92c9f2",
+            "status": "success",
+            "commit_seq": "1",
+            "outcome_ref": {
+              "contract": "existing:action",
+              "record_id": "outcome:x",
+              "version": "1.0.0",
+              "revision": "0"
+            },
+            "reason": null
+          },
+          "lifecycle_refs": [],
+          "state_payload_manifest_hash": "5ad6e4509c71ed28dee6eb8f92c7b53ab2f0fbe266b0ba6ed512d0764dfc5f43",
+          "companion_manifest_hash": "519b3ed503c6a825347f28dfd269c0a422e3b923858410e3abbab2d2a99837f2",
+          "predecessor_digest": null,
+          "canonical_profile_ref": {
+            "contract": "design:fixture",
+            "record_id": "profile:fixture",
+            "version": "0.1.0",
+            "revision": "0"
+          }
+        }
+      }
+    },
+    {
+      "id": "SHAPE-BAD-CheckpointManifest",
+      "expected_shape": false,
+      "explanation": "保存内容索引の欠落",
+      "value": {
+        "record_type": "CheckpointManifest",
+        "record": {
+          "context": {
+            "world_id": "world:synthetic",
+            "branch_id": "branch:main",
+            "schema_version": "0.1.0"
+          },
+          "checkpoint_id": "snapshot:x",
+          "snapshot": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "commit_seq": "1",
+            "time": {
+              "world_time_us": "100",
+              "world_min": "0",
+              "tick_id": "0"
+            },
+            "data_bundle_hash": "519b3ed503c6a825347f28dfd269c0a422e3b923858410e3abbab2d2a99837f2",
+            "rule_bundle_hash": "13c43d05388c2dbb11d5f4bd9bd7bd68e4afc7eee78ed27ec5a040df6c92b344",
+            "state_hash": "5ad6e4509c71ed28dee6eb8f92c7b53ab2f0fbe266b0ba6ed512d0764dfc5f43",
+            "receipt_hash": "28e8136b91e19bd8c99a2b38860924f5a74c5ae98218e4cb0c4ac5ca6abc3160"
+          },
+          "base_checkpoint_id": null,
+          "components": [],
+          "canonical_profile_ref": {
+            "contract": "design:fixture",
+            "record_id": "profile:fixture",
+            "version": "0.1.0",
+            "revision": "0"
+          },
+          "manifest_hash": "519b3ed503c6a825347f28dfd269c0a422e3b923858410e3abbab2d2a99837f2"
+        }
+      }
+    },
+    {
+      "id": "SEM-BAD-1",
+      "expected_shape": true,
+      "expected_semantic": false,
+      "explanation": "未承認の標準世界をactiveとする。形状は合うがF01-05で拒否",
+      "value": {
+        "record_type": "WorldBaseline",
+        "record": {
+          "context": {
+            "world_id": "world:synthetic",
+            "branch_id": "branch:main",
+            "schema_version": "0.1.0"
+          },
+          "lineage_id": "lineage:synthetic",
+          "baseline_release_id": "synthetic-not-approved",
+          "baseline_sources": [
+            {
+              "commit": "72b30f8fbf833685b3a2dd630f00b53fa539b0ac",
+              "path": "synthetic-example-not-source.csv",
+              "raw_key": "U-N01-U01",
+              "catalog_version": "0.1.0",
+              "status": "candidate",
+              "blob_sha": null
+            }
+          ],
+          "standard_world_hash": "519b3ed503c6a825347f28dfd269c0a422e3b923858410e3abbab2d2a99837f2",
+          "initial_state_bundle_hash": "5ad6e4509c71ed28dee6eb8f92c7b53ab2f0fbe266b0ba6ed512d0764dfc5f43",
+          "history_manifest_hash": "28e8136b91e19bd8c99a2b38860924f5a74c5ae98218e4cb0c4ac5ca6abc3160",
+          "calendar_rule": {
+            "contract": "design:fixture",
+            "record_id": "rule:calendar",
+            "version": "0.1.0",
+            "revision": "0"
+          },
+          "baseline_approval_ref": null,
+          "status": "active"
+        }
+      }
+    },
+    {
+      "id": "SEM-BAD-2",
+      "expected_shape": true,
+      "expected_semantic": false,
+      "explanation": "mintに既存revision0を使う。形状は合うがF01-04で拒否",
+      "value": {
+        "record_type": "EntityLifecycle",
+        "record": {
+          "context": {
+            "world_id": "world:synthetic",
+            "branch_id": "branch:main",
+            "schema_version": "0.1.0"
+          },
+          "entity_id": "obj:chair_1",
+          "change_kind": "mint",
+          "before_revision": "0",
+          "after_revision": "0",
+          "source_ref": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "id": "blueprint:chair",
+            "revision": "0"
+          },
+          "origin": "production",
+          "cause_command_id": "command:mint_chair",
+          "commit_seq": "1",
+          "payload_hash": "5ad6e4509c71ed28dee6eb8f92c7b53ab2f0fbe266b0ba6ed512d0764dfc5f43"
+        }
+      }
+    },
+    {
+      "id": "SEM-BAD-3",
+      "expected_shape": true,
+      "expected_semantic": false,
+      "explanation": "自分自身が親。F01-06で拒否",
+      "value": {
+        "record_type": "HistoryFactLink",
+        "record": {
+          "context": {
+            "world_id": "world:synthetic",
+            "branch_id": "branch:main",
+            "schema_version": "0.1.0"
+          },
+          "fact_id": "fact:parent1",
+          "subject": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "id": "liv:child",
+            "revision": "0"
+          },
+          "related": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "id": "liv:child",
+            "revision": "0"
+          },
+          "fact_kind": "biological_parent",
+          "occurrence": {
+            "precision": "year",
+            "earliest_us": "-4838400000000",
+            "latest_exclusive_us": "0",
+            "unknown_reason": null,
+            "calendar_rule": {
+              "contract": "design:fixture",
+              "record_id": "rule:calendar",
+              "version": "0.1.0",
+              "revision": "0"
+            }
+          },
+          "effect_start_us": null,
+          "effect_end_us": null,
+          "source": {
+            "contract": "design:fixture",
+            "record_id": "history:parent_child",
+            "version": "0.1.0",
+            "revision": "0"
+          },
+          "certainty": "partial",
+          "owner_foundation": "F14"
+        }
+      }
+    },
+    {
+      "id": "SEM-BAD-4",
+      "expected_shape": true,
+      "expected_semantic": false,
+      "explanation": "時刻商不一致、F02-01で拒否",
+      "value": {
+        "record_type": "ClockState",
+        "record": {
+          "context": {
+            "world_id": "world:synthetic",
+            "branch_id": "branch:main",
+            "schema_version": "0.1.0"
+          },
+          "time": {
+            "world_time_us": "60000001",
+            "world_min": "999",
+            "tick_id": "1"
+          },
+          "offline_policy": "stop",
+          "presence_count": "2",
+          "run_state": "running",
+          "rate_numerator": "12",
+          "rate_denominator": "1",
+          "remainder": "0",
+          "rule_ref": {
+            "contract": "design:fixture",
+            "record_id": "rule:time",
+            "version": "0.1.0",
+            "revision": "0"
+          }
+        }
+      }
+    },
+    {
+      "id": "SEM-BAD-5",
+      "expected_shape": true,
+      "expected_semantic": false,
+      "explanation": "分母0、F02-03で拒否",
+      "value": {
+        "record_type": "ClockState",
+        "record": {
+          "context": {
+            "world_id": "world:synthetic",
+            "branch_id": "branch:main",
+            "schema_version": "0.1.0"
+          },
+          "time": {
+            "world_time_us": "60000001",
+            "world_min": "1",
+            "tick_id": "1"
+          },
+          "offline_policy": "stop",
+          "presence_count": "2",
+          "run_state": "running",
+          "rate_numerator": "12",
+          "rate_denominator": "0",
+          "remainder": "0",
+          "rule_ref": {
+            "contract": "design:fixture",
+            "record_id": "rule:time",
+            "version": "0.1.0",
+            "revision": "0"
+          }
+        }
+      }
+    },
+    {
+      "id": "SEM-BAD-6",
+      "expected_shape": true,
+      "expected_semantic": false,
+      "explanation": "同一キー異なる期待版、F02-08で拒否",
+      "value": {
+        "record_type": "EntryProposal",
+        "record": {
+          "context": {
+            "world_id": "world:synthetic",
+            "branch_id": "branch:main",
+            "schema_version": "0.1.0"
+          },
+          "proposal_id": "proposal:select_alice",
+          "participant_id": "controller:x",
+          "mode": "existing",
+          "target_ref": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "id": "liv:alice",
+            "revision": "0"
+          },
+          "candidate_design_ref": null,
+          "expected_revisions": [
+            {
+              "context": {
+                "world_id": "world:synthetic",
+                "branch_id": "branch:main",
+                "schema_version": "0.1.0"
+              },
+              "id": "liv:alice",
+              "revision": "0"
+            },
+            {
+              "context": {
+                "world_id": "world:synthetic",
+                "branch_id": "branch:main",
+                "schema_version": "0.1.0"
+              },
+              "id": "liv:alice",
+              "revision": "1"
+            }
+          ],
+          "absolute_requirements_ref": {
+            "contract": "design:fixture",
+            "record_id": "requirements:absolute",
+            "version": "0.1.0",
+            "revision": "0"
+          },
+          "preferences_ref": {
+            "contract": "design:fixture",
+            "record_id": "preferences:preferred",
+            "version": "0.1.0",
+            "revision": "0"
+          },
+          "history_validation_ref": {
+            "contract": "design:fixture",
+            "record_id": "validation:entry",
+            "version": "0.1.0",
+            "revision": "0"
+          },
+          "reserved_until": {
+            "world_time_us": "600000000",
+            "world_min": "10",
+            "tick_id": "0"
+          },
+          "status": "reserved",
+          "assignment_ref": null
+        }
+      }
+    },
+    {
+      "id": "SEM-BAD-7",
+      "expected_shape": true,
+      "expected_semantic": false,
+      "explanation": "イベントとreceiptのID不一致、F02-10で拒否",
+      "value": {
+        "record_type": "CommitBundleManifest",
+        "record": {
+          "context": {
+            "world_id": "world:synthetic",
+            "branch_id": "branch:main",
+            "schema_version": "0.1.0"
+          },
+          "commit_event": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "commit_seq": "1",
+            "command_id": "command:x",
+            "time": {
+              "world_time_us": "100",
+              "world_min": "0",
+              "tick_id": "0"
+            },
+            "deltas": [
+              {
+                "id": "liv:alice",
+                "before_revision": "0",
+                "after_revision": "1",
+                "content_hash": "55af5b1d18b0d9ddda33273d987fd0579ef9b07af3a077c79d0accb6c8f17127"
+              }
+            ],
+            "causes": [],
+            "receipt_ref": "receipt:x",
+            "posting_refs": [],
+            "rule_bundle_hash": "13c43d05388c2dbb11d5f4bd9bd7bd68e4afc7eee78ed27ec5a040df6c92b344"
+          },
+          "receipt": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "command_id": "command:other",
+            "payload_hash": "4039511016be9fd409b027671e524636a2b973c15ce85d89465092155f92c9f2",
+            "status": "committed",
+            "commit_seq": "1",
+            "outcome_ref": {
+              "contract": "existing:action",
+              "record_id": "outcome:x",
+              "version": "1.0.0",
+              "revision": "0"
+            },
+            "reason": null
+          },
+          "lifecycle_refs": [],
+          "state_payload_manifest_hash": "5ad6e4509c71ed28dee6eb8f92c7b53ab2f0fbe266b0ba6ed512d0764dfc5f43",
+          "companion_manifest_hash": "519b3ed503c6a825347f28dfd269c0a422e3b923858410e3abbab2d2a99837f2",
+          "predecessor_digest": null,
+          "canonical_profile_ref": {
+            "contract": "design:fixture",
+            "record_id": "profile:fixture",
+            "version": "0.1.0",
+            "revision": "0"
+          }
+        }
+      }
+    },
+    {
+      "id": "SEM-BAD-8",
+      "expected_shape": true,
+      "expected_semantic": false,
+      "explanation": "必要要素の欠落、F02-12で拒否",
+      "value": {
+        "record_type": "CheckpointManifest",
+        "record": {
+          "context": {
+            "world_id": "world:synthetic",
+            "branch_id": "branch:main",
+            "schema_version": "0.1.0"
+          },
+          "checkpoint_id": "snapshot:x",
+          "snapshot": {
+            "context": {
+              "world_id": "world:synthetic",
+              "branch_id": "branch:main",
+              "schema_version": "0.1.0"
+            },
+            "commit_seq": "1",
+            "time": {
+              "world_time_us": "100",
+              "world_min": "0",
+              "tick_id": "0"
+            },
+            "data_bundle_hash": "519b3ed503c6a825347f28dfd269c0a422e3b923858410e3abbab2d2a99837f2",
+            "rule_bundle_hash": "13c43d05388c2dbb11d5f4bd9bd7bd68e4afc7eee78ed27ec5a040df6c92b344",
+            "state_hash": "5ad6e4509c71ed28dee6eb8f92c7b53ab2f0fbe266b0ba6ed512d0764dfc5f43",
+            "receipt_hash": "28e8136b91e19bd8c99a2b38860924f5a74c5ae98218e4cb0c4ac5ca6abc3160"
+          },
+          "base_checkpoint_id": null,
+          "components": [
+            {
+              "kind": "entities",
+              "payload_ref": {
+                "contract": "design:fixture",
+                "record_id": "manifest:entities",
+                "version": "0.1.0",
+                "revision": "0"
+              },
+              "content_hash": "5ad6e4509c71ed28dee6eb8f92c7b53ab2f0fbe266b0ba6ed512d0764dfc5f43"
+            }
+          ],
+          "canonical_profile_ref": {
+            "contract": "design:fixture",
+            "record_id": "profile:fixture",
+            "version": "0.1.0",
+            "revision": "0"
+          },
+          "manifest_hash": "519b3ed503c6a825347f28dfd269c0a422e3b923858410e3abbab2d2a99837f2"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,1280 @@
+[
+  {
+    "probe": "P12",
+    "name": "旧入力そのまま",
+    "input": [
+      {
+        "kind": "ReceptionCore",
+        "record": {
+          "context": {
+            "world_id": "world:test",
+            "branch_id": "branch:test",
+            "schema_version": "0.1.0"
+          },
+          "self": {
+            "context": {
+              "world_id": "world:test",
+              "branch_id": "branch:test",
+              "schema_version": "0.1.0"
+            },
+            "id": "record:test",
+            "revision": "1"
+          },
+          "as_of": {
+            "world_time_us": "30",
+            "world_min": "0",
+            "tick_id": "1"
+          },
+          "event": {
+            "context": {
+              "world_id": "world:test",
+              "branch_id": "branch:test",
+              "schema_version": "0.1.0"
+            },
+            "id": "event:test",
+            "revision": "1"
+          },
+          "listener": {
+            "context": {
+              "world_id": "world:test",
+              "branch_id": "branch:test",
+              "schema_version": "0.1.0"
+            },
+            "id": "liv:b",
+            "revision": "1"
+          },
+          "utterance": {
+            "context": {
+              "world_id": "world:test",
+              "branch_id": "branch:test",
+              "schema_version": "0.1.0"
+            },
+            "id": "utterance:a",
+            "revision": "1"
+          },
+          "received_at": null,
+          "access": "denied",
+          "perception": "none",
+          "fragment": null,
+          "understanding": "none",
+          "observation": null
+        }
+      },
+      {
+        "kind": "PresentationCore",
+        "record": {
+          "context": {
+            "world_id": "world:test",
+            "branch_id": "branch:test",
+            "schema_version": "0.1.0"
+          },
+          "self": {
+            "context": {
+              "world_id": "world:test",
+              "branch_id": "branch:test",
+              "schema_version": "0.1.0"
+            },
+            "id": "record:projection",
+            "revision": "1"
+          },
+          "as_of": {
+            "world_time_us": "30",
+            "world_min": "0",
+            "tick_id": "1"
+          },
+          "event": {
+            "context": {
+              "world_id": "world:test",
+              "branch_id": "branch:test",
+              "schema_version": "0.1.0"
+            },
+            "id": "event:test",
+            "revision": "1"
+          },
+          "player": {
+            "context": {
+              "world_id": "world:test",
+              "branch_id": "branch:test",
+              "schema_version": "0.1.0"
+            },
+            "id": "player:a",
+            "revision": "1"
+          },
+          "utterance": {
+            "context": {
+              "world_id": "world:test",
+              "branch_id": "branch:test",
+              "schema_version": "0.1.0"
+            },
+            "id": "utterance:a",
+            "revision": "1"
+          },
+          "reception": {
+            "context": {
+              "world_id": "world:test",
+              "branch_id": "branch:test",
+              "schema_version": "0.1.0"
+            },
+            "id": "record:test",
+            "revision": "1"
+          },
+          "fragment": {
+            "contract": "fictional-fixture",
+            "record_id": "payload:test",
+            "version": "0.1.0",
+            "revision": "1"
+          },
+          "access": "allowed",
+          "locale": "ja",
+          "status": "voice_ready",
+          "audio": {
+            "contract": "fictional-fixture",
+            "record_id": "payload:test",
+            "version": "0.1.0",
+            "revision": "1"
+          },
+          "subtitle": {
+            "contract": "fictional-fixture",
+            "record_id": "payload:test",
+            "version": "0.1.0",
+            "revision": "1"
+          },
+          "voice_profile": {
+            "contract": "fictional-fixture",
+            "record_id": "payload:test",
+            "version": "0.1.0",
+            "revision": "1"
+          }
+        }
+      }
+    ],
+    "evidence": {},
+    "expected": "ACCESS_DENIED"
+  },
+  {
+    "probe": "P12",
+    "name": "許可受領の翻訳音声",
+    "input": [
+      {
+        "kind": "ReceptionCore",
+        "record": {
+          "context": {
+            "world_id": "world:test",
+            "branch_id": "branch:test",
+            "schema_version": "0.1.0"
+          },
+          "self": {
+            "context": {
+              "world_id": "world:test",
+              "branch_id": "branch:test",
+              "schema_version": "0.1.0"
+            },
+            "id": "record:test",
+            "revision": "1"
+          },
+          "as_of": {
+            "world_time_us": "30",
+            "world_min": "0",
+            "tick_id": "1"
+          },
+          "event": {
+            "context": {
+              "world_id": "world:test",
+              "branch_id": "branch:test",
+              "schema_version": "0.1.0"
+            },
+            "id": "event:test",
+            "revision": "1"
+          },
+          "listener": {
+            "context": {
+              "world_id": "world:test",
+              "branch_id": "branch:test",
+              "schema_version": "0.1.0"
+            },
+            "id": "liv:b",
+            "revision": "1"
+          },
+          "utterance": {
+            "context": {
+              "world_id": "world:test",
+              "branch_id": "branch:test",
+              "schema_version": "0.1.0"
+            },
+            "id": "utterance:a",
+            "revision": "1"
+          },
+          "received_at": {
+            "world_time_us": "30",
+            "world_min": "0",
+            "tick_id": "1"
+          },
+          "access": "allowed",
+          "perception": "available",
+          "fragment": {
+            "contract": "fictional-fixture",
+            "record_id": "payload:test",
+            "version": "0.1.0",
+            "revision": "1"
+          },
+          "understanding": "partial",
+          "observation": null
+        }
+      },
+      {
+        "kind": "PresentationCore",
+        "record": {
+          "context": {
+            "world_id": "world:test",
+            "branch_id": "branch:test",
+            "schema_version": "0.1.0"
+          },
+          "self": {
+            "context": {
+              "world_id": "world:test",
+              "branch_id": "branch:test",
+              "schema_version": "0.1.0"
+            },
+            "id": "record:projection",
+            "revision": "1"
+          },
+          "as_of": {
+            "world_time_us": "30",
+            "world_min": "0",
+            "tick_id": "1"
+          },
+          "event": {
+            "context": {
+              "world_id": "world:test",
+              "branch_id": "branch:test",
+              "schema_version": "0.1.0"
+            },
+            "id": "event:test",
+            "revision": "1"
+          },
+          "player": {
+            "context": {
+              "world_id": "world:test",
+              "branch_id": "branch:test",
+              "schema_version": "0.1.0"
+            },
+            "id": "player:a",
+            "revision": "1"
+          },
+          "utterance": {
+            "context": {
+              "world_id": "world:test",
+              "branch_id": "branch:test",
+              "schema_version": "0.1.0"
+            },
+            "id": "utterance:a",
+            "revision": "1"
+          },
+          "reception": {
+            "context": {
+              "world_id": "world:test",
+              "branch_id": "branch:test",
+              "schema_version": "0.1.0"
+            },
+            "id": "record:test",
+            "revision": "1"
+          },
+          "fragment": {
+            "contract": "fictional-fixture",
+            "record_id": "payload:test",
+            "version": "0.1.0",
+            "revision": "1"
+          },
+          "access": "allowed",
+          "locale": "ja",
+          "status": "voice_ready",
+          "audio": {
+            "contract": "fictional-fixture",
+            "record_id": "payload:test",
+            "version": "0.1.0",
+            "revision": "1"
+          },
+          "subtitle": {
+            "contract": "fictional-fixture",
+            "record_id": "payload:test",
+            "version": "0.1.0",
+            "revision": "1"
+          },
+          "voice_profile": {
+            "contract": "fictional-fixture",
+            "record_id": "payload:test",
+            "version": "0.1.0",
+            "revision": "1"
+          }
+        }
+      }
+    ],
+    "evidence": {
+      "player_ref": {
+        "context": {
+          "world_id": "world:test",
+          "branch_id": "branch:test",
+          "schema_version": "0.1.0"
+        },
+        "id": "player:a",
+        "revision": "1"
+      },
+      "listener_ref": {
+        "context": {
+          "world_id": "world:test",
+          "branch_id": "branch:test",
+          "schema_version": "0.1.0"
+        },
+        "id": "liv:b",
+        "revision": "1"
+      },
+      "access_revision": "1",
+      "current_access_revision": "1",
+      "render_sources": {
+        "audio": {
+          "output": {
+            "contract": "fictional-fixture",
+            "record_id": "payload:test",
+            "version": "0.1.0",
+            "revision": "1"
+          },
+          "fragment": {
+            "contract": "fictional-fixture",
+            "record_id": "payload:test",
+            "version": "0.1.0",
+            "revision": "1"
+          }
+        },
+        "subtitle": {
+          "output": {
+            "contract": "fictional-fixture",
+            "record_id": "payload:test",
+            "version": "0.1.0",
+            "revision": "1"
+          },
+          "fragment": {
+            "contract": "fictional-fixture",
+            "record_id": "payload:test",
+            "version": "0.1.0",
+            "revision": "1"
+          }
+        },
+        "voice_profile": {
+          "output": {
+            "contract": "fictional-fixture",
+            "record_id": "payload:test",
+            "version": "0.1.0",
+            "revision": "1"
+          },
+          "fragment": {
+            "contract": "fictional-fixture",
+            "record_id": "payload:test",
+            "version": "0.1.0",
+            "revision": "1"
+          }
+        }
+      },
+      "audio_mode": "enabled"
+    },
+    "expected": "OK"
+  },
+  {
+    "probe": "P12",
+    "name": "同一受領だが非許可",
+    "input": [
+      {
+        "kind": "ReceptionCore",
+        "record": {
+          "context": {
+            "world_id": "world:test",
+            "branch_id": "branch:test",
+            "schema_version": "0.1.0"
+          },
+          "self": {
+            "context": {
+              "world_id": "world:test",
+              "branch_id": "branch:test",
+              "schema_version": "0.1.0"
+            },
+            "id": "record:test",
+            "revision": "1"
+          },
+          "as_of": {
+            "world_time_us": "30",
+            "world_min": "0",
+            "tick_id": "1"
+          },
+          "event": {
+            "context": {
+              "world_id": "world:test",
+              "branch_id": "branch:test",
+              "schema_version": "0.1.0"
+            },
+            "id": "event:test",
+            "revision": "1"
+          },
+          "listener": {
+            "context": {
+              "world_id": "world:test",
+              "branch_id": "branch:test",
+              "schema_version": "0.1.0"
+            },
+            "id": "liv:b",
+            "revision": "1"
+          },
+          "utterance": {
+            "context": {
+              "world_id": "world:test",
+              "branch_id": "branch:test",
+              "schema_version": "0.1.0"
+            },
+            "id": "utterance:a",
+            "revision": "1"
+          },
+          "received_at": null,
+          "access": "denied",
+          "perception": "none",
+          "fragment": null,
+          "understanding": "none",
+          "observation": null
+        }
+      },
+      {
+        "kind": "PresentationCore",
+        "record": {
+          "context": {
+            "world_id": "world:test",
+            "branch_id": "branch:test",
+            "schema_version": "0.1.0"
+          },
+          "self": {
+            "context": {
+              "world_id": "world:test",
+              "branch_id": "branch:test",
+              "schema_version": "0.1.0"
+            },
+            "id": "record:projection",
+            "revision": "1"
+          },
+          "as_of": {
+            "world_time_us": "30",
+            "world_min": "0",
+            "tick_id": "1"
+          },
+          "event": {
+            "context": {
+              "world_id": "world:test",
+              "branch_id": "branch:test",
+              "schema_version": "0.1.0"
+            },
+            "id": "event:test",
+            "revision": "1"
+          },
+          "player": {
+            "context": {
+              "world_id": "world:test",
+              "branch_id": "branch:test",
+              "schema_version": "0.1.0"
+            },
+            "id": "player:a",
+            "revision": "1"
+          },
+          "utterance": {
+            "context": {
+              "world_id": "world:test",
+              "branch_id": "branch:test",
+              "schema_version": "0.1.0"
+            },
+            "id": "utterance:a",
+            "revision": "1"
+          },
+          "reception": {
+            "context": {
+              "world_id": "world:test",
+              "branch_id": "branch:test",
+              "schema_version": "0.1.0"
+            },
+            "id": "record:test",
+            "revision": "1"
+          },
+          "fragment": {
+            "contract": "fictional-fixture",
+            "record_id": "payload:test",
+            "version": "0.1.0",
+            "revision": "1"
+          },
+          "access": "allowed",
+          "locale": "ja",
+          "status": "voice_ready",
+          "audio": {
+            "contract": "fictional-fixture",
+            "record_id": "payload:test",
+            "version": "0.1.0",
+            "revision": "1"
+          },
+          "subtitle": {
+            "contract": "fictional-fixture",
+            "record_id": "payload:test",
+            "version": "0.1.0",
+            "revision": "1"
+          },
+          "voice_profile": {
+            "contract": "fictional-fixture",
+            "record_id": "payload:test",
+            "version": "0.1.0",
+            "revision": "1"
+          }
+        }
+      }
+    ],
+    "evidence": {
+      "player_ref": {
+        "context": {
+          "world_id": "world:test",
+          "branch_id": "branch:test",
+          "schema_version": "0.1.0"
+        },
+        "id": "player:a",
+        "revision": "1"
+      },
+      "listener_ref": {
+        "context": {
+          "world_id": "world:test",
+          "branch_id": "branch:test",
+          "schema_version": "0.1.0"
+        },
+        "id": "liv:b",
+        "revision": "1"
+      },
+      "access_revision": "1",
+      "current_access_revision": "1",
+      "render_sources": {
+        "audio": {
+          "output": {
+            "contract": "fictional-fixture",
+            "record_id": "payload:test",
+            "version": "0.1.0",
+            "revision": "1"
+          },
+          "fragment": {
+            "contract": "fictional-fixture",
+            "record_id": "payload:test",
+            "version": "0.1.0",
+            "revision": "1"
+          }
+        },
+        "subtitle": {
+          "output": {
+            "contract": "fictional-fixture",
+            "record_id": "payload:test",
+            "version": "0.1.0",
+            "revision": "1"
+          },
+          "fragment": {
+            "contract": "fictional-fixture",
+            "record_id": "payload:test",
+            "version": "0.1.0",
+            "revision": "1"
+          }
+        },
+        "voice_profile": {
+          "output": {
+            "contract": "fictional-fixture",
+            "record_id": "payload:test",
+            "version": "0.1.0",
+            "revision": "1"
+          },
+          "fragment": {
+            "contract": "fictional-fixture",
+            "record_id": "payload:test",
+            "version": "0.1.0",
+            "revision": "1"
+          }
+        }
+      },
+      "audio_mode": "enabled"
+    },
+    "expected": "ACCESS_DENIED"
+  },
+  {
+    "probe": "P12",
+    "name": "許可更新後のキャッシュ",
+    "input": [
+      {
+        "kind": "ReceptionCore",
+        "record": {
+          "context": {
+            "world_id": "world:test",
+            "branch_id": "branch:test",
+            "schema_version": "0.1.0"
+          },
+          "self": {
+            "context": {
+              "world_id": "world:test",
+              "branch_id": "branch:test",
+              "schema_version": "0.1.0"
+            },
+            "id": "record:test",
+            "revision": "1"
+          },
+          "as_of": {
+            "world_time_us": "30",
+            "world_min": "0",
+            "tick_id": "1"
+          },
+          "event": {
+            "context": {
+              "world_id": "world:test",
+              "branch_id": "branch:test",
+              "schema_version": "0.1.0"
+            },
+            "id": "event:test",
+            "revision": "1"
+          },
+          "listener": {
+            "context": {
+              "world_id": "world:test",
+              "branch_id": "branch:test",
+              "schema_version": "0.1.0"
+            },
+            "id": "liv:b",
+            "revision": "1"
+          },
+          "utterance": {
+            "context": {
+              "world_id": "world:test",
+              "branch_id": "branch:test",
+              "schema_version": "0.1.0"
+            },
+            "id": "utterance:a",
+            "revision": "1"
+          },
+          "received_at": {
+            "world_time_us": "30",
+            "world_min": "0",
+            "tick_id": "1"
+          },
+          "access": "allowed",
+          "perception": "available",
+          "fragment": {
+            "contract": "fictional-fixture",
+            "record_id": "payload:test",
+            "version": "0.1.0",
+            "revision": "1"
+          },
+          "understanding": "partial",
+          "observation": null
+        }
+      },
+      {
+        "kind": "PresentationCore",
+        "record": {
+          "context": {
+            "world_id": "world:test",
+            "branch_id": "branch:test",
+            "schema_version": "0.1.0"
+          },
+          "self": {
+            "context": {
+              "world_id": "world:test",
+              "branch_id": "branch:test",
+              "schema_version": "0.1.0"
+            },
+            "id": "record:projection",
+            "revision": "1"
+          },
+          "as_of": {
+            "world_time_us": "30",
+            "world_min": "0",
+            "tick_id": "1"
+          },
+          "event": {
+            "context": {
+              "world_id": "world:test",
+              "branch_id": "branch:test",
+              "schema_version": "0.1.0"
+            },
+            "id": "event:test",
+            "revision": "1"
+          },
+          "player": {
+            "context": {
+              "world_id": "world:test",
+              "branch_id": "branch:test",
+              "schema_version": "0.1.0"
+            },
+            "id": "player:a",
+            "revision": "1"
+          },
+          "utterance": {
+            "context": {
+              "world_id": "world:test",
+              "branch_id": "branch:test",
+              "schema_version": "0.1.0"
+            },
+            "id": "utterance:a",
+            "revision": "1"
+          },
+          "reception": {
+            "context": {
+              "world_id": "world:test",
+              "branch_id": "branch:test",
+              "schema_version": "0.1.0"
+            },
+            "id": "record:test",
+            "revision": "1"
+          },
+          "fragment": {
+            "contract": "fictional-fixture",
+            "record_id": "payload:test",
+            "version": "0.1.0",
+            "revision": "1"
+          },
+          "access": "allowed",
+          "locale": "ja",
+          "status": "voice_ready",
+          "audio": {
+            "contract": "fictional-fixture",
+            "record_id": "payload:test",
+            "version": "0.1.0",
+            "revision": "1"
+          },
+          "subtitle": {
+            "contract": "fictional-fixture",
+            "record_id": "payload:test",
+            "version": "0.1.0",
+            "revision": "1"
+          },
+          "voice_profile": {
+            "contract": "fictional-fixture",
+            "record_id": "payload:test",
+            "version": "0.1.0",
+            "revision": "1"
+          }
+        }
+      }
+    ],
+    "evidence": {
+      "player_ref": {
+        "context": {
+          "world_id": "world:test",
+          "branch_id": "branch:test",
+          "schema_version": "0.1.0"
+        },
+        "id": "player:a",
+        "revision": "1"
+      },
+      "listener_ref": {
+        "context": {
+          "world_id": "world:test",
+          "branch_id": "branch:test",
+          "schema_version": "0.1.0"
+        },
+        "id": "liv:b",
+        "revision": "1"
+      },
+      "access_revision": "1",
+      "current_access_revision": "2",
+      "render_sources": {
+        "audio": {
+          "output": {
+            "contract": "fictional-fixture",
+            "record_id": "payload:test",
+            "version": "0.1.0",
+            "revision": "1"
+          },
+          "fragment": {
+            "contract": "fictional-fixture",
+            "record_id": "payload:test",
+            "version": "0.1.0",
+            "revision": "1"
+          }
+        },
+        "subtitle": {
+          "output": {
+            "contract": "fictional-fixture",
+            "record_id": "payload:test",
+            "version": "0.1.0",
+            "revision": "1"
+          },
+          "fragment": {
+            "contract": "fictional-fixture",
+            "record_id": "payload:test",
+            "version": "0.1.0",
+            "revision": "1"
+          }
+        },
+        "voice_profile": {
+          "output": {
+            "contract": "fictional-fixture",
+            "record_id": "payload:test",
+            "version": "0.1.0",
+            "revision": "1"
+          },
+          "fragment": {
+            "contract": "fictional-fixture",
+            "record_id": "payload:test",
+            "version": "0.1.0",
+            "revision": "1"
+          }
+        }
+      },
+      "audio_mode": "enabled"
+    },
+    "expected": "ACCESS_STALE"
+  },
+  {
+    "probe": "P12",
+    "name": "別版受領",
+    "input": [
+      {
+        "kind": "ReceptionCore",
+        "record": {
+          "context": {
+            "world_id": "world:test",
+            "branch_id": "branch:test",
+            "schema_version": "0.1.0"
+          },
+          "self": {
+            "context": {
+              "world_id": "world:test",
+              "branch_id": "branch:test",
+              "schema_version": "0.1.0"
+            },
+            "id": "record:test",
+            "revision": "1"
+          },
+          "as_of": {
+            "world_time_us": "30",
+            "world_min": "0",
+            "tick_id": "1"
+          },
+          "event": {
+            "context": {
+              "world_id": "world:test",
+              "branch_id": "branch:test",
+              "schema_version": "0.1.0"
+            },
+            "id": "event:test",
+            "revision": "1"
+          },
+          "listener": {
+            "context": {
+              "world_id": "world:test",
+              "branch_id": "branch:test",
+              "schema_version": "0.1.0"
+            },
+            "id": "liv:b",
+            "revision": "1"
+          },
+          "utterance": {
+            "context": {
+              "world_id": "world:test",
+              "branch_id": "branch:test",
+              "schema_version": "0.1.0"
+            },
+            "id": "utterance:a",
+            "revision": "1"
+          },
+          "received_at": {
+            "world_time_us": "30",
+            "world_min": "0",
+            "tick_id": "1"
+          },
+          "access": "allowed",
+          "perception": "available",
+          "fragment": {
+            "contract": "fictional-fixture",
+            "record_id": "payload:test",
+            "version": "0.1.0",
+            "revision": "1"
+          },
+          "understanding": "partial",
+          "observation": null
+        }
+      },
+      {
+        "kind": "PresentationCore",
+        "record": {
+          "context": {
+            "world_id": "world:test",
+            "branch_id": "branch:test",
+            "schema_version": "0.1.0"
+          },
+          "self": {
+            "context": {
+              "world_id": "world:test",
+              "branch_id": "branch:test",
+              "schema_version": "0.1.0"
+            },
+            "id": "record:projection",
+            "revision": "1"
+          },
+          "as_of": {
+            "world_time_us": "30",
+            "world_min": "0",
+            "tick_id": "1"
+          },
+          "event": {
+            "context": {
+              "world_id": "world:test",
+              "branch_id": "branch:test",
+              "schema_version": "0.1.0"
+            },
+            "id": "event:test",
+            "revision": "1"
+          },
+          "player": {
+            "context": {
+              "world_id": "world:test",
+              "branch_id": "branch:test",
+              "schema_version": "0.1.0"
+            },
+            "id": "player:a",
+            "revision": "1"
+          },
+          "utterance": {
+            "context": {
+              "world_id": "world:test",
+              "branch_id": "branch:test",
+              "schema_version": "0.1.0"
+            },
+            "id": "utterance:a",
+            "revision": "1"
+          },
+          "reception": {
+            "context": {
+              "world_id": "world:test",
+              "branch_id": "branch:test",
+              "schema_version": "0.1.0"
+            },
+            "id": "record:test",
+            "revision": "2"
+          },
+          "fragment": {
+            "contract": "fictional-fixture",
+            "record_id": "payload:test",
+            "version": "0.1.0",
+            "revision": "1"
+          },
+          "access": "allowed",
+          "locale": "ja",
+          "status": "voice_ready",
+          "audio": {
+            "contract": "fictional-fixture",
+            "record_id": "payload:test",
+            "version": "0.1.0",
+            "revision": "1"
+          },
+          "subtitle": {
+            "contract": "fictional-fixture",
+            "record_id": "payload:test",
+            "version": "0.1.0",
+            "revision": "1"
+          },
+          "voice_profile": {
+            "contract": "fictional-fixture",
+            "record_id": "payload:test",
+            "version": "0.1.0",
+            "revision": "1"
+          }
+        }
+      }
+    ],
+    "evidence": {
+      "player_ref": {
+        "context": {
+          "world_id": "world:test",
+          "branch_id": "branch:test",
+          "schema_version": "0.1.0"
+        },
+        "id": "player:a",
+        "revision": "1"
+      },
+      "listener_ref": {
+        "context": {
+          "world_id": "world:test",
+          "branch_id": "branch:test",
+          "schema_version": "0.1.0"
+        },
+        "id": "liv:b",
+        "revision": "1"
+      },
+      "access_revision": "1",
+      "current_access_revision": "1",
+      "render_sources": {
+        "audio": {
+          "output": {
+            "contract": "fictional-fixture",
+            "record_id": "payload:test",
+            "version": "0.1.0",
+            "revision": "1"
+          },
+          "fragment": {
+            "contract": "fictional-fixture",
+            "record_id": "payload:test",
+            "version": "0.1.0",
+            "revision": "1"
+          }
+        },
+        "subtitle": {
+          "output": {
+            "contract": "fictional-fixture",
+            "record_id": "payload:test",
+            "version": "0.1.0",
+            "revision": "1"
+          },
+          "fragment": {
+            "contract": "fictional-fixture",
+            "record_id": "payload:test",
+            "version": "0.1.0",
+            "revision": "1"
+          }
+        },
+        "voice_profile": {
+          "output": {
+            "contract": "fictional-fixture",
+            "record_id": "payload:test",
+            "version": "0.1.0",
+            "revision": "1"
+          },
+          "fragment": {
+            "contract": "fictional-fixture",
+            "record_id": "payload:test",
+            "version": "0.1.0",
+            "revision": "1"
+          }
+        }
+      },
+      "audio_mode": "enabled"
+    },
+    "expected": "RECEPTION_REF"
+  },
+  {
+    "probe": "P12",
+    "name": "別断片",
+    "input": [
+      {
+        "kind": "ReceptionCore",
+        "record": {
+          "context": {
+            "world_id": "world:test",
+            "branch_id": "branch:test",
+            "schema_version": "0.1.0"
+          },
+          "self": {
+            "context": {
+              "world_id": "world:test",
+              "branch_id": "branch:test",
+              "schema_version": "0.1.0"
+            },
+            "id": "record:test",
+            "revision": "1"
+          },
+          "as_of": {
+            "world_time_us": "30",
+            "world_min": "0",
+            "tick_id": "1"
+          },
+          "event": {
+            "context": {
+              "world_id": "world:test",
+              "branch_id": "branch:test",
+              "schema_version": "0.1.0"
+            },
+            "id": "event:test",
+            "revision": "1"
+          },
+          "listener": {
+            "context": {
+              "world_id": "world:test",
+              "branch_id": "branch:test",
+              "schema_version": "0.1.0"
+            },
+            "id": "liv:b",
+            "revision": "1"
+          },
+          "utterance": {
+            "context": {
+              "world_id": "world:test",
+              "branch_id": "branch:test",
+              "schema_version": "0.1.0"
+            },
+            "id": "utterance:a",
+            "revision": "1"
+          },
+          "received_at": {
+            "world_time_us": "30",
+            "world_min": "0",
+            "tick_id": "1"
+          },
+          "access": "allowed",
+          "perception": "available",
+          "fragment": {
+            "contract": "fictional-fixture",
+            "record_id": "payload:test",
+            "version": "0.1.0",
+            "revision": "1"
+          },
+          "understanding": "partial",
+          "observation": null
+        }
+      },
+      {
+        "kind": "PresentationCore",
+        "record": {
+          "context": {
+            "world_id": "world:test",
+            "branch_id": "branch:test",
+            "schema_version": "0.1.0"
+          },
+          "self": {
+            "context": {
+              "world_id": "world:test",
+              "branch_id": "branch:test",
+              "schema_version": "0.1.0"
+            },
+            "id": "record:projection",
+            "revision": "1"
+          },
+          "as_of": {
+            "world_time_us": "30",
+            "world_min": "0",
+            "tick_id": "1"
+          },
+          "event": {
+            "context": {
+              "world_id": "world:test",
+              "branch_id": "branch:test",
+              "schema_version": "0.1.0"
+            },
+            "id": "event:test",
+            "revision": "1"
+          },
+          "player": {
+            "context": {
+              "world_id": "world:test",
+              "branch_id": "branch:test",
+              "schema_version": "0.1.0"
+            },
+            "id": "player:a",
+            "revision": "1"
+          },
+          "utterance": {
+            "context": {
+              "world_id": "world:test",
+              "branch_id": "branch:test",
+              "schema_version": "0.1.0"
+            },
+            "id": "utterance:a",
+            "revision": "1"
+          },
+          "reception": {
+            "context": {
+              "world_id": "world:test",
+              "branch_id": "branch:test",
+              "schema_version": "0.1.0"
+            },
+            "id": "record:test",
+            "revision": "1"
+          },
+          "fragment": {
+            "contract": "fictional-fixture",
+            "record_id": "payload:test",
+            "version": "0.1.0",
+            "revision": "2"
+          },
+          "access": "allowed",
+          "locale": "ja",
+          "status": "voice_ready",
+          "audio": {
+            "contract": "fictional-fixture",
+            "record_id": "payload:test",
+            "version": "0.1.0",
+            "revision": "1"
+          },
+          "subtitle": {
+            "contract": "fictional-fixture",
+            "record_id": "payload:test",
+            "version": "0.1.0",
+            "revision": "1"
+          },
+          "voice_profile": {
+            "contract": "fictional-fixture",
+            "record_id": "payload:test",
+            "version": "0.1.0",
+            "revision": "1"
+          }
+        }
+      }
+    ],
+    "evidence": {
+      "player_ref": {
+        "context": {
+          "world_id": "world:test",
+          "branch_id": "branch:test",
+          "schema_version": "0.1.0"
+        },
+        "id": "player:a",
+        "revision": "1"
+      },
+      "listener_ref": {
+        "context": {
+          "world_id": "world:test",
+          "branch_id": "branch:test",
+          "schema_version": "0.1.0"
+        },
+        "id": "liv:b",
+        "revision": "1"
+      },
+      "access_revision": "1",
+      "current_access_revision": "1",
+      "render_sources": {
+        "audio": {
+          "output": {
+            "contract": "fictional-fixture",
+            "record_id": "payload:test",
+            "version": "0.1.0",
+            "revision": "1"
+          },
+          "fragment": {
+            "contract": "fictional-fixture",
+            "record_id": "payload:test",
+            "version": "0.1.0",
+            "revision": "1"
+          }
+        },
+        "subtitle": {
+          "output": {
+            "contract": "fictional-fixture",
+            "record_id": "payload:test",
+            "version": "0.1.0",
+            "revision": "1"
+          },
+          "fragment": {
+            "contract": "fictional-fixture",
+            "record_id": "payload:test",
+            "version": "0.1.0",
+            "revision": "1"
+          }
+        },
+        "voice_profile": {
+          "output": {
+            "contract": "fictional-fixture",
+            "record_id": "payload:test",
+            "version": "0.1.0",
+            "revision": "1"
+          },
+          "fragment": {
+            "contract": "fictional-fixture",
+            "record_id": "payload:test",
+            "version": "0.1.0",
+            "revision": "1"
+          }
+        }
+      },
+      "audio_mode": "enabled"
+    },
+    "expected": "FRAGMENT_MISMATCH"
+  }
+]

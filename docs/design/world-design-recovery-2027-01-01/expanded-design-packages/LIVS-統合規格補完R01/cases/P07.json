@@ -1,0 +1,499 @@
+[
+  {
+    "probe": "P07",
+    "name": "旧入力そのまま",
+    "input": {
+      "kind": "RepairRecordCore",
+      "record": {
+        "context": {
+          "world_id": "world:test",
+          "branch_id": "branch:test",
+          "schema_version": "0.1.0"
+        },
+        "self": {
+          "context": {
+            "world_id": "world:test",
+            "branch_id": "branch:test",
+            "schema_version": "0.1.0"
+          },
+          "id": "record:test",
+          "revision": "1"
+        },
+        "as_of": {
+          "world_time_us": "30",
+          "world_min": "0",
+          "tick_id": "1"
+        },
+        "event": {
+          "context": {
+            "world_id": "world:test",
+            "branch_id": "branch:test",
+            "schema_version": "0.1.0"
+          },
+          "id": "event:test",
+          "revision": "1"
+        },
+        "target": {
+          "context": {
+            "world_id": "world:test",
+            "branch_id": "branch:test",
+            "schema_version": "0.1.0"
+          },
+          "id": "object:a",
+          "revision": "1"
+        },
+        "before": {
+          "contract": "fictional-fixture",
+          "record_id": "rule:test",
+          "version": "0.1.0",
+          "revision": "1"
+        },
+        "after": {
+          "contract": "fictional-fixture",
+          "record_id": "rule:test",
+          "version": "0.1.0",
+          "revision": "1"
+        },
+        "outcome": {
+          "context": {
+            "world_id": "world:test",
+            "branch_id": "branch:test",
+            "schema_version": "0.1.0"
+          },
+          "id": "outcome:a",
+          "revision": "1"
+        },
+        "removed": [
+          {
+            "context": {
+              "world_id": "world:test",
+              "branch_id": "branch:test",
+              "schema_version": "0.1.0"
+            },
+            "id": "part:a",
+            "revision": "1"
+          },
+          {
+            "context": {
+              "world_id": "world:test",
+              "branch_id": "branch:test",
+              "schema_version": "0.1.0"
+            },
+            "id": "part:a",
+            "revision": "1"
+          }
+        ],
+        "installed": [
+          {
+            "context": {
+              "world_id": "world:test",
+              "branch_id": "branch:test",
+              "schema_version": "0.1.0"
+            },
+            "id": "part:b",
+            "revision": "1"
+          }
+        ],
+        "consumed": [
+          {
+            "contract": "fictional-fixture",
+            "record_id": "rule:test",
+            "version": "0.1.0",
+            "revision": "1"
+          }
+        ],
+        "state": "complete",
+        "remaining": null
+      }
+    },
+    "evidence": {},
+    "expected": "DUPLICATE_PART"
+  },
+  {
+    "probe": "P07",
+    "name": "異なる部品一個ずつ交換",
+    "input": {
+      "kind": "RepairRecordCore",
+      "record": {
+        "context": {
+          "world_id": "world:test",
+          "branch_id": "branch:test",
+          "schema_version": "0.1.0"
+        },
+        "self": {
+          "context": {
+            "world_id": "world:test",
+            "branch_id": "branch:test",
+            "schema_version": "0.1.0"
+          },
+          "id": "record:test",
+          "revision": "1"
+        },
+        "as_of": {
+          "world_time_us": "30",
+          "world_min": "0",
+          "tick_id": "1"
+        },
+        "event": {
+          "context": {
+            "world_id": "world:test",
+            "branch_id": "branch:test",
+            "schema_version": "0.1.0"
+          },
+          "id": "event:test",
+          "revision": "1"
+        },
+        "target": {
+          "context": {
+            "world_id": "world:test",
+            "branch_id": "branch:test",
+            "schema_version": "0.1.0"
+          },
+          "id": "object:a",
+          "revision": "1"
+        },
+        "before": {
+          "contract": "fictional-fixture",
+          "record_id": "rule:test",
+          "version": "0.1.0",
+          "revision": "1"
+        },
+        "after": {
+          "contract": "fictional-fixture",
+          "record_id": "rule:test",
+          "version": "0.1.0",
+          "revision": "2"
+        },
+        "outcome": {
+          "context": {
+            "world_id": "world:test",
+            "branch_id": "branch:test",
+            "schema_version": "0.1.0"
+          },
+          "id": "outcome:a",
+          "revision": "1"
+        },
+        "removed": [
+          {
+            "context": {
+              "world_id": "world:test",
+              "branch_id": "branch:test",
+              "schema_version": "0.1.0"
+            },
+            "id": "part:a",
+            "revision": "1"
+          }
+        ],
+        "installed": [
+          {
+            "context": {
+              "world_id": "world:test",
+              "branch_id": "branch:test",
+              "schema_version": "0.1.0"
+            },
+            "id": "part:b",
+            "revision": "1"
+          }
+        ],
+        "consumed": [
+          {
+            "contract": "fictional-fixture",
+            "record_id": "rule:test",
+            "version": "0.1.0",
+            "revision": "1"
+          }
+        ],
+        "state": "complete",
+        "remaining": null
+      }
+    },
+    "evidence": {
+      "before_ref": {
+        "contract": "fictional-fixture",
+        "record_id": "rule:test",
+        "version": "0.1.0",
+        "revision": "1"
+      },
+      "after_ref": {
+        "contract": "fictional-fixture",
+        "record_id": "rule:test",
+        "version": "0.1.0",
+        "revision": "2"
+      },
+      "before_parts": [
+        [
+          "world:test",
+          "branch:test",
+          "part:a"
+        ]
+      ],
+      "after_parts": [
+        [
+          "world:test",
+          "branch:test",
+          "part:b"
+        ]
+      ]
+    },
+    "expected": "OK"
+  },
+  {
+    "probe": "P07",
+    "name": "版違いでも同一物体",
+    "input": {
+      "kind": "RepairRecordCore",
+      "record": {
+        "context": {
+          "world_id": "world:test",
+          "branch_id": "branch:test",
+          "schema_version": "0.1.0"
+        },
+        "self": {
+          "context": {
+            "world_id": "world:test",
+            "branch_id": "branch:test",
+            "schema_version": "0.1.0"
+          },
+          "id": "record:test",
+          "revision": "1"
+        },
+        "as_of": {
+          "world_time_us": "30",
+          "world_min": "0",
+          "tick_id": "1"
+        },
+        "event": {
+          "context": {
+            "world_id": "world:test",
+            "branch_id": "branch:test",
+            "schema_version": "0.1.0"
+          },
+          "id": "event:test",
+          "revision": "1"
+        },
+        "target": {
+          "context": {
+            "world_id": "world:test",
+            "branch_id": "branch:test",
+            "schema_version": "0.1.0"
+          },
+          "id": "object:a",
+          "revision": "1"
+        },
+        "before": {
+          "contract": "fictional-fixture",
+          "record_id": "rule:test",
+          "version": "0.1.0",
+          "revision": "1"
+        },
+        "after": {
+          "contract": "fictional-fixture",
+          "record_id": "rule:test",
+          "version": "0.1.0",
+          "revision": "2"
+        },
+        "outcome": {
+          "context": {
+            "world_id": "world:test",
+            "branch_id": "branch:test",
+            "schema_version": "0.1.0"
+          },
+          "id": "outcome:a",
+          "revision": "1"
+        },
+        "removed": [
+          {
+            "context": {
+              "world_id": "world:test",
+              "branch_id": "branch:test",
+              "schema_version": "0.1.0"
+            },
+            "id": "part:a",
+            "revision": "1"
+          },
+          {
+            "context": {
+              "world_id": "world:test",
+              "branch_id": "branch:test",
+              "schema_version": "0.1.0"
+            },
+            "id": "part:a",
+            "revision": "2"
+          }
+        ],
+        "installed": [
+          {
+            "context": {
+              "world_id": "world:test",
+              "branch_id": "branch:test",
+              "schema_version": "0.1.0"
+            },
+            "id": "part:b",
+            "revision": "1"
+          }
+        ],
+        "consumed": [
+          {
+            "contract": "fictional-fixture",
+            "record_id": "rule:test",
+            "version": "0.1.0",
+            "revision": "1"
+          }
+        ],
+        "state": "complete",
+        "remaining": null
+      }
+    },
+    "evidence": {
+      "before_ref": {
+        "contract": "fictional-fixture",
+        "record_id": "rule:test",
+        "version": "0.1.0",
+        "revision": "1"
+      },
+      "after_ref": {
+        "contract": "fictional-fixture",
+        "record_id": "rule:test",
+        "version": "0.1.0",
+        "revision": "2"
+      },
+      "before_parts": [
+        [
+          "world:test",
+          "branch:test",
+          "part:a"
+        ]
+      ],
+      "after_parts": [
+        [
+          "world:test",
+          "branch:test",
+          "part:b"
+        ]
+      ]
+    },
+    "expected": "DUPLICATE_PART"
+  },
+  {
+    "probe": "P07",
+    "name": "実物台帳欠落",
+    "input": {
+      "kind": "RepairRecordCore",
+      "record": {
+        "context": {
+          "world_id": "world:test",
+          "branch_id": "branch:test",
+          "schema_version": "0.1.0"
+        },
+        "self": {
+          "context": {
+            "world_id": "world:test",
+            "branch_id": "branch:test",
+            "schema_version": "0.1.0"
+          },
+          "id": "record:test",
+          "revision": "1"
+        },
+        "as_of": {
+          "world_time_us": "30",
+          "world_min": "0",
+          "tick_id": "1"
+        },
+        "event": {
+          "context": {
+            "world_id": "world:test",
+            "branch_id": "branch:test",
+            "schema_version": "0.1.0"
+          },
+          "id": "event:test",
+          "revision": "1"
+        },
+        "target": {
+          "context": {
+            "world_id": "world:test",
+            "branch_id": "branch:test",
+            "schema_version": "0.1.0"
+          },
+          "id": "object:a",
+          "revision": "1"
+        },
+        "before": {
+          "contract": "fictional-fixture",
+          "record_id": "rule:test",
+          "version": "0.1.0",
+          "revision": "1"
+        },
+        "after": {
+          "contract": "fictional-fixture",
+          "record_id": "rule:test",
+          "version": "0.1.0",
+          "revision": "2"
+        },
+        "outcome": {
+          "context": {
+            "world_id": "world:test",
+            "branch_id": "branch:test",
+            "schema_version": "0.1.0"
+          },
+          "id": "outcome:a",
+          "revision": "1"
+        },
+        "removed": [
+          {
+            "context": {
+              "world_id": "world:test",
+              "branch_id": "branch:test",
+              "schema_version": "0.1.0"
+            },
+            "id": "part:a",
+            "revision": "1"
+          }
+        ],
+        "installed": [
+          {
+            "context": {
+              "world_id": "world:test",
+              "branch_id": "branch:test",
+              "schema_version": "0.1.0"
+            },
+            "id": "part:b",
+            "revision": "1"
+          }
+        ],
+        "consumed": [
+          {
+            "contract": "fictional-fixture",
+            "record_id": "rule:test",
+            "version": "0.1.0",
+            "revision": "1"
+          }
+        ],
+        "state": "complete",
+        "remaining": null
+      }
+    },
+    "evidence": {
+      "before_ref": {
+        "contract": "fictional-fixture",
+        "record_id": "rule:test",
+        "version": "0.1.0",
+        "revision": "1"
+      },
+      "after_ref": {
+        "contract": "fictional-fixture",
+        "record_id": "rule:test",
+        "version": "0.1.0",
+        "revision": "2"
+      },
+      "before_parts": [
+        [
+          "world:test",
+          "branch:test",
+          "part:a"
+        ]
+      ],
+      "after_parts": []
+    },
+    "expected": "PART_LEDGER_EFFECT"
+  }
+]

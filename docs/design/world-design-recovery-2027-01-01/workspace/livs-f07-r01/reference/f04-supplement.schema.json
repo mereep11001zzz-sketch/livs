@@ -1,0 +1,1511 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:livs:f04:design-supplement:0.1.0",
+  "title": "F04 object material contact design companion (not production)",
+  "$defs": {
+    "MaterialProperty": {
+      "type": "object",
+      "required": [
+        "kind",
+        "unit",
+        "value",
+        "minimum_valid",
+        "maximum_valid",
+        "condition_ref",
+        "method_ref",
+        "source_ref",
+        "evidence",
+        "unknown_reason"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "density",
+            "areal_density",
+            "thickness",
+            "friction_coefficient",
+            "elastic_modulus",
+            "hardness",
+            "thermal_conductivity",
+            "moisture_fraction",
+            "other"
+          ]
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "minimum_valid": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "maximum_valid": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "condition_ref": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/PayloadRef"
+        },
+        "method_ref": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/PayloadRef"
+        },
+        "source_ref": {
+          "anyOf": [
+            {
+              "$ref": "urn:livs:world101:contract:0.1.0#/$defs/DesignRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "evidence": {
+          "enum": [
+            "measured",
+            "published_reference",
+            "nominal_design",
+            "game_proxy",
+            "unknown"
+          ]
+        },
+        "unknown_reason": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "MaterialDefinition": {
+      "type": "object",
+      "required": [
+        "context",
+        "material",
+        "material_version",
+        "category",
+        "properties",
+        "appearance_ref",
+        "composition_ref",
+        "application_ref",
+        "source_refs"
+      ],
+      "properties": {
+        "context": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/WorldContext"
+        },
+        "material": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+        },
+        "material_version": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/Version"
+        },
+        "category": {
+          "enum": [
+            "solid",
+            "flexible",
+            "liquid",
+            "powder",
+            "composite",
+            "abstract_game_prop"
+          ]
+        },
+        "properties": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/MaterialProperty"
+          },
+          "minItems": 1
+        },
+        "appearance_ref": {
+          "anyOf": [
+            {
+              "$ref": "urn:livs:world101:contract:0.1.0#/$defs/PayloadRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "composition_ref": {
+          "anyOf": [
+            {
+              "$ref": "urn:livs:world101:contract:0.1.0#/$defs/PayloadRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "application_ref": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/PayloadRef"
+        },
+        "source_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "urn:livs:world101:contract:0.1.0#/$defs/DesignRef"
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        }
+      },
+      "additionalProperties": false
+    },
+    "ObjectDesignBinding": {
+      "type": "object",
+      "required": [
+        "context",
+        "blueprint",
+        "scope",
+        "design_source",
+        "editor_original_hash",
+        "render_asset_hash",
+        "collision_asset_hash",
+        "physical_geometry_ref",
+        "coordinate_policy_ref",
+        "dimensions_m",
+        "binding_status",
+        "physical_model_scope"
+      ],
+      "properties": {
+        "context": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/WorldContext"
+        },
+        "blueprint": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+        },
+        "scope": {
+          "enum": [
+            "civilian",
+            "abstract_equipment"
+          ]
+        },
+        "design_source": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/DesignRef"
+        },
+        "editor_original_hash": {
+          "anyOf": [
+            {
+              "$ref": "urn:livs:world101:contract:0.1.0#/$defs/Hash"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "render_asset_hash": {
+          "anyOf": [
+            {
+              "$ref": "urn:livs:world101:contract:0.1.0#/$defs/Hash"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "collision_asset_hash": {
+          "anyOf": [
+            {
+              "$ref": "urn:livs:world101:contract:0.1.0#/$defs/Hash"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "physical_geometry_ref": {
+          "anyOf": [
+            {
+              "$ref": "urn:livs:world101:contract:0.1.0#/$defs/PayloadRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "coordinate_policy_ref": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/PayloadRef"
+        },
+        "dimensions_m": {
+          "type": "object",
+          "required": [
+            "x_m",
+            "y_m",
+            "z_m"
+          ],
+          "properties": {
+            "x_m": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "y_m": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "z_m": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            }
+          },
+          "additionalProperties": false
+        },
+        "binding_status": {
+          "enum": [
+            "candidate",
+            "verified_subset",
+            "approved_reference"
+          ]
+        },
+        "physical_model_scope": {
+          "enum": [
+            "civilian_geometry",
+            "external_envelope_only"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "MassTerm": {
+      "type": "object",
+      "required": [
+        "term_id",
+        "component_ref",
+        "basis",
+        "volume_m3",
+        "density_kg_m3",
+        "area_m2",
+        "areal_density_kg_m2",
+        "mass_kg",
+        "centroid_local_m",
+        "source_ref"
+      ],
+      "properties": {
+        "term_id": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveID"
+        },
+        "component_ref": {
+          "anyOf": [
+            {
+              "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "basis": {
+          "enum": [
+            "volume_density",
+            "area_density",
+            "known_mass",
+            "unknown"
+          ]
+        },
+        "volume_m3": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "density_kg_m3": {
+          "anyOf": [
+            {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "area_m2": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "areal_density_kg_m2": {
+          "anyOf": [
+            {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "mass_kg": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "centroid_local_m": {
+          "anyOf": [
+            {
+              "$ref": "urn:livs:world101:contract:0.1.0#/$defs/Coordinates"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "source_ref": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/PayloadRef"
+        }
+      },
+      "additionalProperties": false
+    },
+    "MassBreakdown": {
+      "type": "object",
+      "required": [
+        "context",
+        "object",
+        "geometry_ref",
+        "frame",
+        "terms",
+        "total_mass_kg",
+        "center_of_mass_m",
+        "inertia_ref",
+        "status",
+        "rule_ref"
+      ],
+      "properties": {
+        "context": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/WorldContext"
+        },
+        "object": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+        },
+        "geometry_ref": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/PayloadRef"
+        },
+        "frame": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+        },
+        "terms": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/MassTerm"
+          },
+          "minItems": 1
+        },
+        "total_mass_kg": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "center_of_mass_m": {
+          "anyOf": [
+            {
+              "$ref": "urn:livs:world101:contract:0.1.0#/$defs/Coordinates"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "inertia_ref": {
+          "anyOf": [
+            {
+              "$ref": "urn:livs:world101:contract:0.1.0#/$defs/PayloadRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "status": {
+          "enum": [
+            "complete_nominal",
+            "incomplete"
+          ]
+        },
+        "rule_ref": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/PayloadRef"
+        }
+      },
+      "additionalProperties": false
+    },
+    "ComponentSlot": {
+      "type": "object",
+      "required": [
+        "context",
+        "blueprint",
+        "slot_id",
+        "design_part_ref",
+        "frame",
+        "connection_profile_ref",
+        "fit_rule_ref",
+        "nonhazardous_scope"
+      ],
+      "properties": {
+        "context": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/WorldContext"
+        },
+        "blueprint": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+        },
+        "slot_id": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveID"
+        },
+        "design_part_ref": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/PayloadRef"
+        },
+        "frame": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+        },
+        "connection_profile_ref": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/PayloadRef"
+        },
+        "fit_rule_ref": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/PayloadRef"
+        },
+        "nonhazardous_scope": {
+          "enum": [
+            "civilian"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "PartInstallation": {
+      "type": "object",
+      "required": [
+        "context",
+        "body",
+        "slot_id",
+        "part",
+        "connection_rule",
+        "pose_ref",
+        "state",
+        "effective_from",
+        "authority_commit"
+      ],
+      "properties": {
+        "context": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/WorldContext"
+        },
+        "body": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+        },
+        "slot_id": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveID"
+        },
+        "part": {
+          "anyOf": [
+            {
+              "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "connection_rule": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/PayloadRef"
+        },
+        "pose_ref": {
+          "anyOf": [
+            {
+              "$ref": "urn:livs:world101:contract:0.1.0#/$defs/PayloadRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "state": {
+          "enum": [
+            "empty",
+            "installed",
+            "detaching",
+            "detached"
+          ]
+        },
+        "effective_from": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/TimeRef"
+        },
+        "authority_commit": {
+          "anyOf": [
+            {
+              "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "ArticulationState": {
+      "type": "object",
+      "required": [
+        "context",
+        "object",
+        "component",
+        "joint_id",
+        "kind",
+        "axis_rule_ref",
+        "unit",
+        "minimum",
+        "maximum",
+        "actual_value",
+        "at",
+        "lock_state",
+        "physical_state",
+        "scope"
+      ],
+      "properties": {
+        "context": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/WorldContext"
+        },
+        "object": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+        },
+        "component": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+        },
+        "joint_id": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveID"
+        },
+        "kind": {
+          "enum": [
+            "fixed",
+            "hinge",
+            "slider",
+            "compliant"
+          ]
+        },
+        "axis_rule_ref": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/PayloadRef"
+        },
+        "unit": {
+          "enum": [
+            "rad",
+            "m",
+            "normalized"
+          ]
+        },
+        "minimum": {
+          "type": "number"
+        },
+        "maximum": {
+          "type": "number"
+        },
+        "actual_value": {
+          "type": "number"
+        },
+        "at": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/TimeRef"
+        },
+        "lock_state": {
+          "enum": [
+            "locked",
+            "unlocked",
+            "not_applicable"
+          ]
+        },
+        "physical_state": {
+          "enum": [
+            "clear",
+            "obstructed",
+            "unknown"
+          ]
+        },
+        "scope": {
+          "enum": [
+            "civilian"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "ContactAssessment": {
+      "type": "object",
+      "required": [
+        "context",
+        "object_a",
+        "object_b",
+        "geometry_a",
+        "geometry_b",
+        "pose_a",
+        "pose_b",
+        "query_kind",
+        "start",
+        "end",
+        "quality_ref",
+        "classification",
+        "signed_gap_m",
+        "result_source_ref"
+      ],
+      "properties": {
+        "context": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/WorldContext"
+        },
+        "object_a": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+        },
+        "object_b": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+        },
+        "geometry_a": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/PayloadRef"
+        },
+        "geometry_b": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/PayloadRef"
+        },
+        "pose_a": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/PayloadRef"
+        },
+        "pose_b": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/PayloadRef"
+        },
+        "query_kind": {
+          "enum": [
+            "discrete",
+            "swept",
+            "support"
+          ]
+        },
+        "start": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/TimeRef"
+        },
+        "end": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/TimeRef"
+        },
+        "quality_ref": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/PayloadRef"
+        },
+        "classification": {
+          "enum": [
+            "separated",
+            "touching",
+            "penetrating",
+            "unknown"
+          ]
+        },
+        "signed_gap_m": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "result_source_ref": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/PayloadRef"
+        }
+      },
+      "additionalProperties": false
+    },
+    "StorageAssessment": {
+      "type": "object",
+      "required": [
+        "context",
+        "item",
+        "container",
+        "oriented_item_extent_m",
+        "internal_extent_m",
+        "opening_profile_ref",
+        "opening_assessment",
+        "current_payload_kg",
+        "item_mass_kg",
+        "max_payload_kg",
+        "shape_assessment",
+        "result",
+        "condition_ref"
+      ],
+      "properties": {
+        "context": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/WorldContext"
+        },
+        "item": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+        },
+        "container": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+        },
+        "oriented_item_extent_m": {
+          "type": "object",
+          "required": [
+            "x_m",
+            "y_m",
+            "z_m"
+          ],
+          "properties": {
+            "x_m": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "y_m": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "z_m": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            }
+          },
+          "additionalProperties": false
+        },
+        "internal_extent_m": {
+          "type": "object",
+          "required": [
+            "x_m",
+            "y_m",
+            "z_m"
+          ],
+          "properties": {
+            "x_m": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "y_m": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "z_m": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            }
+          },
+          "additionalProperties": false
+        },
+        "opening_profile_ref": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/PayloadRef"
+        },
+        "opening_assessment": {
+          "enum": [
+            "fits",
+            "blocked",
+            "unknown"
+          ]
+        },
+        "current_payload_kg": {
+          "type": "number",
+          "minimum": 0
+        },
+        "item_mass_kg": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "max_payload_kg": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "shape_assessment": {
+          "enum": [
+            "fits",
+            "blocked",
+            "unknown"
+          ]
+        },
+        "result": {
+          "enum": [
+            "compatible_candidate",
+            "blocked",
+            "unknown"
+          ]
+        },
+        "condition_ref": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/PayloadRef"
+        }
+      },
+      "additionalProperties": false
+    },
+    "ContentState": {
+      "type": "object",
+      "required": [
+        "context",
+        "container",
+        "content_design",
+        "quantity",
+        "unit",
+        "usable_capacity",
+        "capacity_unit",
+        "quality_ref",
+        "at",
+        "condition_ref"
+      ],
+      "properties": {
+        "context": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/WorldContext"
+        },
+        "container": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+        },
+        "content_design": {
+          "anyOf": [
+            {
+              "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "quantity": {
+          "type": "number",
+          "minimum": 0
+        },
+        "unit": {
+          "enum": [
+            "mL",
+            "L",
+            "kg",
+            "item"
+          ]
+        },
+        "usable_capacity": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "capacity_unit": {
+          "enum": [
+            "mL",
+            "L",
+            "kg",
+            "item"
+          ]
+        },
+        "quality_ref": {
+          "anyOf": [
+            {
+              "$ref": "urn:livs:world101:contract:0.1.0#/$defs/PayloadRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "at": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/TimeRef"
+        },
+        "condition_ref": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/PayloadRef"
+        }
+      },
+      "additionalProperties": false
+    },
+    "ConditionFacet": {
+      "type": "object",
+      "required": [
+        "facet",
+        "state",
+        "condition_ref",
+        "source_event"
+      ],
+      "properties": {
+        "facet": {
+          "enum": [
+            "surface",
+            "structure",
+            "function",
+            "moisture",
+            "quality"
+          ]
+        },
+        "state": {
+          "enum": [
+            "normal",
+            "affected",
+            "failed",
+            "unknown"
+          ]
+        },
+        "condition_ref": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/PayloadRef"
+        },
+        "source_event": {
+          "anyOf": [
+            {
+              "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "ObjectCondition": {
+      "type": "object",
+      "required": [
+        "context",
+        "object",
+        "component",
+        "at",
+        "facets",
+        "history_ref"
+      ],
+      "properties": {
+        "context": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/WorldContext"
+        },
+        "object": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+        },
+        "component": {
+          "anyOf": [
+            {
+              "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "at": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/TimeRef"
+        },
+        "facets": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ConditionFacet"
+          },
+          "minItems": 1
+        },
+        "history_ref": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/PayloadRef"
+        }
+      },
+      "additionalProperties": false
+    },
+    "AffordanceBoundary": {
+      "type": "object",
+      "required": [
+        "context",
+        "object",
+        "interaction_id",
+        "meaning_ref",
+        "contact_geometry_ref",
+        "anchor_pose_ref",
+        "body_condition_ref",
+        "space_condition_ref",
+        "permission_condition_ref",
+        "consumable_condition_ref",
+        "device_condition_ref",
+        "state"
+      ],
+      "properties": {
+        "context": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/WorldContext"
+        },
+        "object": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+        },
+        "interaction_id": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveID"
+        },
+        "meaning_ref": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/PayloadRef"
+        },
+        "contact_geometry_ref": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/PayloadRef"
+        },
+        "anchor_pose_ref": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/PayloadRef"
+        },
+        "body_condition_ref": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/PayloadRef"
+        },
+        "space_condition_ref": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/PayloadRef"
+        },
+        "permission_condition_ref": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/PayloadRef"
+        },
+        "consumable_condition_ref": {
+          "anyOf": [
+            {
+              "$ref": "urn:livs:world101:contract:0.1.0#/$defs/PayloadRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "device_condition_ref": {
+          "anyOf": [
+            {
+              "$ref": "urn:livs:world101:contract:0.1.0#/$defs/PayloadRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "state": {
+          "enum": [
+            "candidate",
+            "available_if_conditions",
+            "unavailable",
+            "unknown"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "SupplyPort": {
+      "type": "object",
+      "required": [
+        "context",
+        "object",
+        "port_id",
+        "kind",
+        "direction",
+        "attachment_ref",
+        "capacity_ref",
+        "network_connection",
+        "state",
+        "function_condition_ref"
+      ],
+      "properties": {
+        "context": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/WorldContext"
+        },
+        "object": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+        },
+        "port_id": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveID"
+        },
+        "kind": {
+          "enum": [
+            "electricity_service",
+            "water_service",
+            "data_service",
+            "other_safe_service"
+          ]
+        },
+        "direction": {
+          "enum": [
+            "input",
+            "output",
+            "bidirectional"
+          ]
+        },
+        "attachment_ref": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/PayloadRef"
+        },
+        "capacity_ref": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/PayloadRef"
+        },
+        "network_connection": {
+          "anyOf": [
+            {
+              "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "state": {
+          "enum": [
+            "connected",
+            "disconnected",
+            "faulted",
+            "unknown"
+          ]
+        },
+        "function_condition_ref": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/PayloadRef"
+        }
+      },
+      "additionalProperties": false
+    },
+    "ObjectOperationManifest": {
+      "type": "object",
+      "required": [
+        "context",
+        "operation_id",
+        "object",
+        "scope",
+        "kind",
+        "expected_revisions",
+        "material_posting_refs",
+        "lifecycle_refs",
+        "condition_delta_refs",
+        "receipt",
+        "commit_bundle",
+        "placement_after",
+        "state"
+      ],
+      "properties": {
+        "context": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/WorldContext"
+        },
+        "operation_id": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveID"
+        },
+        "object": {
+          "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+        },
+        "scope": {
+          "enum": [
+            "civilian",
+            "abstract_equipment"
+          ]
+        },
+        "kind": {
+          "enum": [
+            "move",
+            "attach",
+            "detach",
+            "clean",
+            "repair",
+            "assemble",
+            "disassemble",
+            "transform",
+            "dispose",
+            "recover",
+            "abstract_game_state"
+          ]
+        },
+        "expected_revisions": {
+          "type": "array",
+          "items": {
+            "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "material_posting_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "lifecycle_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "condition_delta_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "urn:livs:world101:contract:0.1.0#/$defs/LiveRef"
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "receipt": {
+          "anyOf": [
+            {
+              "$ref": "urn:livs:world101:contract:0.1.0#/$defs/Receipt"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "commit_bundle": {
+          "anyOf": [
+            {
+              "$ref": "urn:livs:f01-f02:design-supplement:0.1.0#/$defs/CommitBundleManifest"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "placement_after": {
+          "anyOf": [
+            {
+              "$ref": "urn:livs:f03-f09:design-supplement:0.1.0#/$defs/SpatialPlacement"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "state": {
+          "enum": [
+            "proposed",
+            "committed",
+            "interrupted",
+            "rejected"
+          ]
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "oneOf": [
+    {
+      "type": "object",
+      "required": [
+        "record_type",
+        "record"
+      ],
+      "properties": {
+        "record_type": {
+          "const": "MaterialDefinition"
+        },
+        "record": {
+          "$ref": "#/$defs/MaterialDefinition"
+        }
+      },
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "required": [
+        "record_type",
+        "record"
+      ],
+      "properties": {
+        "record_type": {
+          "const": "ObjectDesignBinding"
+        },
+        "record": {
+          "$ref": "#/$defs/ObjectDesignBinding"
+        }
+      },
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "required": [
+        "record_type",
+        "record"
+      ],
+      "properties": {
+        "record_type": {
+          "const": "MassBreakdown"
+        },
+        "record": {
+          "$ref": "#/$defs/MassBreakdown"
+        }
+      },
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "required": [
+        "record_type",
+        "record"
+      ],
+      "properties": {
+        "record_type": {
+          "const": "ComponentSlot"
+        },
+        "record": {
+          "$ref": "#/$defs/ComponentSlot"
+        }
+      },
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "required": [
+        "record_type",
+        "record"
+      ],
+      "properties": {
+        "record_type": {
+          "const": "PartInstallation"
+        },
+        "record": {
+          "$ref": "#/$defs/PartInstallation"
+        }
+      },
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "required": [
+        "record_type",
+        "record"
+      ],
+      "properties": {
+        "record_type": {
+          "const": "ArticulationState"
+        },
+        "record": {
+          "$ref": "#/$defs/ArticulationState"
+        }
+      },
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "required": [
+        "record_type",
+        "record"
+      ],
+      "properties": {
+        "record_type": {
+          "const": "ContactAssessment"
+        },
+        "record": {
+          "$ref": "#/$defs/ContactAssessment"
+        }
+      },
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "required": [
+        "record_type",
+        "record"
+      ],
+      "properties": {
+        "record_type": {
+          "const": "StorageAssessment"
+        },
+        "record": {
+          "$ref": "#/$defs/StorageAssessment"
+        }
+      },
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "required": [
+        "record_type",
+        "record"
+      ],
+      "properties": {
+        "record_type": {
+          "const": "ContentState"
+        },
+        "record": {
+          "$ref": "#/$defs/ContentState"
+        }
+      },
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "required": [
+        "record_type",
+        "record"
+      ],
+      "properties": {
+        "record_type": {
+          "const": "ObjectCondition"
+        },
+        "record": {
+          "$ref": "#/$defs/ObjectCondition"
+        }
+      },
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "required": [
+        "record_type",
+        "record"
+      ],
+      "properties": {
+        "record_type": {
+          "const": "AffordanceBoundary"
+        },
+        "record": {
+          "$ref": "#/$defs/AffordanceBoundary"
+        }
+      },
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "required": [
+        "record_type",
+        "record"
+      ],
+      "properties": {
+        "record_type": {
+          "const": "SupplyPort"
+        },
+        "record": {
+          "$ref": "#/$defs/SupplyPort"
+        }
+      },
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "required": [
+        "record_type",
+        "record"
+      ],
+      "properties": {
+        "record_type": {
+          "const": "ObjectOperationManifest"
+        },
+        "record": {
+          "$ref": "#/$defs/ObjectOperationManifest"
+        }
+      },
+      "additionalProperties": false
+    }
+  ]
+}

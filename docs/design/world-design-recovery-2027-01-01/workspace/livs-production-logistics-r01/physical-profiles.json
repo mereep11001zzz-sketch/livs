@@ -1,0 +1,351 @@
+{
+  "food": {
+    "staple": {
+      "name": "主食穀物・いも等（乾燥換算）",
+      "kg_per_meal": 0.11,
+      "kcal_per_kg": 3500,
+      "yield_kg_ha": [
+        2300,
+        3500,
+        5000
+      ],
+      "crop_water_mm": 450,
+      "storage_days": 30,
+      "bulk_kg_m3": 700,
+      "transport_loss_bp": 200
+    },
+    "produce": {
+      "name": "野菜・果実（生鮮）",
+      "kg_per_meal": 0.16,
+      "kcal_per_kg": 500,
+      "yield_kg_ha": [
+        10000,
+        16000,
+        25000
+      ],
+      "crop_water_mm": 550,
+      "storage_days": 7,
+      "bulk_kg_m3": 350,
+      "transport_loss_bp": 800
+    },
+    "pulse": {
+      "name": "豆・植物性たんぱく源（乾燥）",
+      "kg_per_meal": 0.025,
+      "kcal_per_kg": 3400,
+      "yield_kg_ha": [
+        1000,
+        1600,
+        2400
+      ],
+      "crop_water_mm": 380,
+      "storage_days": 30,
+      "bulk_kg_m3": 650,
+      "transport_loss_bp": 200
+    },
+    "animal": {
+      "name": "畜産・動物性たんぱく源（可食部換算）",
+      "kg_per_meal": 0.045,
+      "kcal_per_kg": 1800,
+      "yield_kg_ha": [
+        180,
+        350,
+        500
+      ],
+      "crop_water_mm": 400,
+      "storage_days": 10,
+      "bulk_kg_m3": 450,
+      "transport_loss_bp": 500
+    },
+    "oil": {
+      "name": "食用油（精製製品換算）",
+      "kg_per_meal": 0.008,
+      "kcal_per_kg": 8800,
+      "yield_kg_ha": [
+        450,
+        700,
+        1100
+      ],
+      "crop_water_mm": 500,
+      "storage_days": 30,
+      "bulk_kg_m3": 800,
+      "transport_loss_bp": 200
+    }
+  },
+  "meal": {
+    "field_and_storage_loss_bp": 1500,
+    "feed_staple_kg_per_kg_animal": 2.5,
+    "animal_direct_water_L_per_kg": 60,
+    "diet_reference": "1日3食の合成質量かご、約701.4 kcal/食。実食栄養設計ではない。"
+  },
+  "scenarios": {
+    "LOW": {
+      "index": 0,
+      "gross_meals_per_food_worker": 16500,
+      "rain_mm": 300,
+      "capture_bp": 400,
+      "rain_effective_bp": 5000,
+      "irrigation_efficiency_bp": 6500,
+      "municipal_loss_bp": 2500,
+      "agri_priority_land_bp": 1000,
+      "agri_nonpriority_land_bp": 300,
+      "industrial_load_bp": 8500,
+      "water_efficiency_bp": 9000,
+      "grid_loss_bp": 1200
+    },
+    "BASE": {
+      "index": 1,
+      "gross_meals_per_food_worker": 36000,
+      "rain_mm": 650,
+      "capture_bp": 800,
+      "rain_effective_bp": 5000,
+      "irrigation_efficiency_bp": 7500,
+      "municipal_loss_bp": 2000,
+      "agri_priority_land_bp": 2200,
+      "agri_nonpriority_land_bp": 700,
+      "industrial_load_bp": 10000,
+      "water_efficiency_bp": 10000,
+      "grid_loss_bp": 1000
+    },
+    "HIGH": {
+      "index": 2,
+      "gross_meals_per_food_worker": 45000,
+      "rain_mm": 1000,
+      "capture_bp": 1200,
+      "rain_effective_bp": 5000,
+      "irrigation_efficiency_bp": 8500,
+      "municipal_loss_bp": 1500,
+      "agri_priority_land_bp": 3500,
+      "agri_nonpriority_land_bp": 1200,
+      "industrial_load_bp": 11500,
+      "water_efficiency_bp": 11000,
+      "grid_loss_bp": 800
+    }
+  },
+  "industry_utility_per_worker_world_day": {
+    "AGR": [
+      15,
+      3
+    ],
+    "FOOD": [
+      80,
+      13
+    ],
+    "MFG": [
+      65,
+      18
+    ],
+    "ADV": [
+      45,
+      22
+    ],
+    "BLD": [
+      25,
+      6
+    ],
+    "UTL": [
+      30,
+      8
+    ],
+    "LOG": [
+      15,
+      8
+    ],
+    "RET": [
+      20,
+      5
+    ],
+    "DIG": [
+      15,
+      7
+    ],
+    "EDU": [
+      10,
+      3
+    ],
+    "HLT": [
+      40,
+      8
+    ],
+    "GOV": [
+      15,
+      3
+    ],
+    "PER": [
+      20,
+      5
+    ]
+  },
+  "materials_t_per_worker_year": {
+    "steel": {
+      "MFG": 1.2,
+      "ADV": 0.35,
+      "BLD": 1.5,
+      "UTL": 0.6,
+      "LOG": 0.15
+    },
+    "cement": {
+      "BLD": 8,
+      "UTL": 1.1
+    },
+    "timber": {
+      "BLD": 0.8,
+      "MFG": 0.35,
+      "PER": 0.1
+    },
+    "glass": {
+      "BLD": 0.4,
+      "MFG": 0.2,
+      "ADV": 0.08
+    },
+    "packaging": {
+      "FOOD": 0.2,
+      "RET": 0.1,
+      "LOG": 0.08
+    }
+  },
+  "recovery_design_fraction_bp": {
+    "steel": 2500,
+    "cement": 1000,
+    "timber": 1500,
+    "glass": 2500,
+    "packaging": 3000
+  },
+  "generation": {
+    "solar_share_bp": 4500,
+    "wind_share_bp": 2500,
+    "firm_share_bp": 3000,
+    "solar_capacity_factor_bp": 1800,
+    "wind_capacity_factor_bp": 3000,
+    "firm_capacity_factor_bp": 7000,
+    "solar_MW_per_km2": 20,
+    "wind_MW_per_km2": 3,
+    "reserve_margin_bp": 1500,
+    "peak_factor_bp": 16000,
+    "battery_hours": 12,
+    "desal_energy_kWh_m3": 4,
+    "irrigation_pump_kWh_m3": 0.35
+  },
+  "logistics": {
+    "food_priority": [
+      "staple",
+      "pulse",
+      "oil",
+      "animal",
+      "produce"
+    ],
+    "scenarios": [
+      {
+        "id": "BASE_LIMITED",
+        "production": "BASE",
+        "grade": "grade06",
+        "min_depth": 30,
+        "trucks_day": 200,
+        "truck_t": 20,
+        "ships_day": 1,
+        "ship_t": 4000,
+        "availability_bp": 7500,
+        "terminal_workers_bp": 1500,
+        "terminal_t_worker_year": 600,
+        "exclude_unresolved_seats": true
+      },
+      {
+        "id": "BASE_GEOMETRY_CEILING",
+        "production": "BASE",
+        "grade": "grade06",
+        "min_depth": 0,
+        "unlimited": true,
+        "exclude_unresolved_seats": true
+      },
+      {
+        "id": "HIGH_EXPANDED",
+        "production": "HIGH",
+        "grade": "grade12",
+        "min_depth": 30,
+        "trucks_day": 1000,
+        "truck_t": 20,
+        "ships_day": 2,
+        "ship_t": 15000,
+        "availability_bp": 8500,
+        "terminal_workers_bp": 2000,
+        "terminal_t_worker_year": 1500,
+        "exclude_unresolved_seats": true
+      },
+      {
+        "id": "HIGH_GEOMETRY_CEILING",
+        "production": "HIGH",
+        "grade": "grade12",
+        "min_depth": 0,
+        "unlimited": true,
+        "exclude_unresolved_seats": true
+      },
+      {
+        "id": "TARGET_SHARED_FREIGHT",
+        "production": "TARGET",
+        "grade": "grade12",
+        "min_depth": 30,
+        "trucks_day": 1000,
+        "truck_t": 20,
+        "ships_day": 2,
+        "ship_t": 15000,
+        "availability_bp": 8500,
+        "food_capacity_share_bp": 6000,
+        "terminal_workers_bp": 2000,
+        "terminal_t_worker_year": 1500,
+        "exclude_unresolved_seats": true
+      },
+      {
+        "id": "TARGET_GEOMETRY_CEILING",
+        "production": "TARGET",
+        "grade": "grade12",
+        "min_depth": 0,
+        "unlimited": true,
+        "exclude_unresolved_seats": true
+      }
+    ]
+  },
+  "material_inputs": {
+    "steel": {
+      "virgin_input": "鉱石等の含鉄原料換算",
+      "virgin_input_kg_per_product_kg": 1.6,
+      "recovery_yield_bp": 8500,
+      "process_kWh_per_t": 650,
+      "storage_days": 30
+    },
+    "cement": {
+      "virgin_input": "石灰質・混合原料換算",
+      "virgin_input_kg_per_product_kg": 1.35,
+      "recovery_yield_bp": 7000,
+      "process_kWh_per_t": 110,
+      "storage_days": 20
+    },
+    "timber": {
+      "virgin_input": "原木・木質原料換算",
+      "virgin_input_kg_per_product_kg": 1.6,
+      "recovery_yield_bp": 7500,
+      "process_kWh_per_t": 120,
+      "storage_days": 30
+    },
+    "glass": {
+      "virgin_input": "ガラス用砂・混合原料換算",
+      "virgin_input_kg_per_product_kg": 1.15,
+      "recovery_yield_bp": 8500,
+      "process_kWh_per_t": 850,
+      "storage_days": 20
+    },
+    "packaging": {
+      "virgin_input": "パルプ・包装用原料換算",
+      "virgin_input_kg_per_product_kg": 1.2,
+      "recovery_yield_bp": 8000,
+      "process_kWh_per_t": 450,
+      "storage_days": 20
+    }
+  },
+  "target_sensitivity": {
+    "parent_scenario": "HIGH",
+    "joint_worker_productivity_and_yield_step_bp": 100,
+    "max_multiplier_bp": 16000,
+    "aggregate_required_net_margin_bp": 10500,
+    "unresolved_operating_output_excluded": true,
+    "no_increase_in_farmland_ratio": true
+  }
+}

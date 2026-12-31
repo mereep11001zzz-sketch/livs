@@ -1,0 +1,156 @@
+{
+  "id": "P12",
+  "package": "f07",
+  "record_type": "ReceptionCore + PresentationCore",
+  "issue": "非許可受領を参照する許可済み投影",
+  "shape_valid": true,
+  "local_accepted": true,
+  "full_contract_expected": "reject unauthorized projection",
+  "classification": "cross_record_test_required",
+  "input": [
+    {
+      "kind": "ReceptionCore",
+      "record": {
+        "context": {
+          "world_id": "world:test",
+          "branch_id": "branch:test",
+          "schema_version": "0.1.0"
+        },
+        "self": {
+          "context": {
+            "world_id": "world:test",
+            "branch_id": "branch:test",
+            "schema_version": "0.1.0"
+          },
+          "id": "record:test",
+          "revision": "1"
+        },
+        "as_of": {
+          "world_time_us": "30",
+          "world_min": "0",
+          "tick_id": "1"
+        },
+        "event": {
+          "context": {
+            "world_id": "world:test",
+            "branch_id": "branch:test",
+            "schema_version": "0.1.0"
+          },
+          "id": "event:test",
+          "revision": "1"
+        },
+        "listener": {
+          "context": {
+            "world_id": "world:test",
+            "branch_id": "branch:test",
+            "schema_version": "0.1.0"
+          },
+          "id": "liv:b",
+          "revision": "1"
+        },
+        "utterance": {
+          "context": {
+            "world_id": "world:test",
+            "branch_id": "branch:test",
+            "schema_version": "0.1.0"
+          },
+          "id": "utterance:a",
+          "revision": "1"
+        },
+        "received_at": null,
+        "access": "denied",
+        "perception": "none",
+        "fragment": null,
+        "understanding": "none",
+        "observation": null
+      }
+    },
+    {
+      "kind": "PresentationCore",
+      "record": {
+        "context": {
+          "world_id": "world:test",
+          "branch_id": "branch:test",
+          "schema_version": "0.1.0"
+        },
+        "self": {
+          "context": {
+            "world_id": "world:test",
+            "branch_id": "branch:test",
+            "schema_version": "0.1.0"
+          },
+          "id": "record:projection",
+          "revision": "1"
+        },
+        "as_of": {
+          "world_time_us": "30",
+          "world_min": "0",
+          "tick_id": "1"
+        },
+        "event": {
+          "context": {
+            "world_id": "world:test",
+            "branch_id": "branch:test",
+            "schema_version": "0.1.0"
+          },
+          "id": "event:test",
+          "revision": "1"
+        },
+        "player": {
+          "context": {
+            "world_id": "world:test",
+            "branch_id": "branch:test",
+            "schema_version": "0.1.0"
+          },
+          "id": "player:a",
+          "revision": "1"
+        },
+        "utterance": {
+          "context": {
+            "world_id": "world:test",
+            "branch_id": "branch:test",
+            "schema_version": "0.1.0"
+          },
+          "id": "utterance:a",
+          "revision": "1"
+        },
+        "reception": {
+          "context": {
+            "world_id": "world:test",
+            "branch_id": "branch:test",
+            "schema_version": "0.1.0"
+          },
+          "id": "record:test",
+          "revision": "1"
+        },
+        "fragment": {
+          "contract": "fictional-fixture",
+          "record_id": "payload:test",
+          "version": "0.1.0",
+          "revision": "1"
+        },
+        "access": "allowed",
+        "locale": "ja",
+        "status": "voice_ready",
+        "audio": {
+          "contract": "fictional-fixture",
+          "record_id": "payload:test",
+          "version": "0.1.0",
+          "revision": "1"
+        },
+        "subtitle": {
+          "contract": "fictional-fixture",
+          "record_id": "payload:test",
+          "version": "0.1.0",
+          "revision": "1"
+        },
+        "voice_profile": {
+          "contract": "fictional-fixture",
+          "record_id": "payload:test",
+          "version": "0.1.0",
+          "revision": "1"
+        }
+      }
+    }
+  ]
+}

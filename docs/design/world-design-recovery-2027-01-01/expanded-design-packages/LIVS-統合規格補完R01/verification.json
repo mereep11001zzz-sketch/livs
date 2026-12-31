@@ -1,0 +1,673 @@
+{
+  "count": 62,
+  "passed": 62,
+  "old_input_count": 13,
+  "product_tests": 0,
+  "tests": [
+    {
+      "probe": "P01",
+      "name": "旧入力そのまま",
+      "expected": "PARTIAL_QUANTITY",
+      "actual": {
+        "code": "PARTIAL_QUANTITY"
+      },
+      "pass_": true
+    },
+    {
+      "probe": "P02",
+      "name": "旧入力そのまま",
+      "expected": "CONSUMED_QUANTITY",
+      "actual": {
+        "code": "CONSUMED_QUANTITY"
+      },
+      "pass_": true
+    },
+    {
+      "probe": "P03",
+      "name": "旧入力そのまま",
+      "expected": "SILENT_SCOPE_UNRESOLVED",
+      "actual": {
+        "code": "SILENT_SCOPE_UNRESOLVED"
+      },
+      "pass_": true
+    },
+    {
+      "probe": "P04",
+      "name": "旧入力そのまま",
+      "expected": "PREEXEC_ACTUAL_TIME",
+      "actual": {
+        "code": "PREEXEC_ACTUAL_TIME"
+      },
+      "pass_": true
+    },
+    {
+      "probe": "P05",
+      "name": "旧入力そのまま",
+      "expected": "APPLICABILITY_UNRESOLVED",
+      "actual": {
+        "code": "APPLICABILITY_UNRESOLVED"
+      },
+      "pass_": true
+    },
+    {
+      "probe": "P06",
+      "name": "旧入力そのまま",
+      "expected": "CRITERION_UNRESOLVED",
+      "actual": {
+        "code": "CRITERION_UNRESOLVED"
+      },
+      "pass_": true
+    },
+    {
+      "probe": "P07",
+      "name": "旧入力そのまま",
+      "expected": "DUPLICATE_PART",
+      "actual": {
+        "code": "DUPLICATE_PART"
+      },
+      "pass_": true
+    },
+    {
+      "probe": "P08",
+      "name": "旧入力そのまま",
+      "expected": "UNIT_UNRESOLVED",
+      "actual": {
+        "code": "UNIT_UNRESOLVED"
+      },
+      "pass_": true
+    },
+    {
+      "probe": "P09",
+      "name": "旧入力そのまま",
+      "expected": "SEQUENCE_UNRESOLVED",
+      "actual": {
+        "code": "SEQUENCE_UNRESOLVED"
+      },
+      "pass_": true
+    },
+    {
+      "probe": "P10",
+      "name": "旧入力そのまま",
+      "expected": "POPULATION_DUPLICATE",
+      "actual": {
+        "code": "POPULATION_DUPLICATE"
+      },
+      "pass_": true
+    },
+    {
+      "probe": "P11",
+      "name": "旧入力そのまま",
+      "expected": "POOL_UNRESOLVED",
+      "actual": {
+        "code": "POOL_UNRESOLVED"
+      },
+      "pass_": true
+    },
+    {
+      "probe": "P12",
+      "name": "旧入力そのまま",
+      "expected": "ACCESS_DENIED",
+      "actual": {
+        "code": "ACCESS_DENIED"
+      },
+      "pass_": true
+    },
+    {
+      "probe": "P13",
+      "name": "旧入力そのまま",
+      "expected": "COMMAND_RECEIPT_MISMATCH",
+      "actual": {
+        "code": "COMMAND_RECEIPT_MISMATCH"
+      },
+      "pass_": true
+    },
+    {
+      "probe": "P01",
+      "name": "4/10部分確定",
+      "expected": "OK",
+      "actual": {
+        "code": "OK"
+      },
+      "pass_": true
+    },
+    {
+      "probe": "P01",
+      "name": "量保存違反",
+      "expected": "QUANTITY_BALANCE",
+      "actual": {
+        "code": "QUANTITY_BALANCE"
+      },
+      "pass_": true
+    },
+    {
+      "probe": "P02",
+      "name": "全量消費",
+      "expected": "OK",
+      "actual": {
+        "code": "OK"
+      },
+      "pass_": true
+    },
+    {
+      "probe": "P02",
+      "name": "一部消費・残量解放",
+      "expected": "OK",
+      "actual": {
+        "code": "OK"
+      },
+      "pass_": true
+    },
+    {
+      "probe": "P02",
+      "name": "未使用解放",
+      "expected": "OK",
+      "actual": {
+        "code": "OK"
+      },
+      "pass_": true
+    },
+    {
+      "probe": "P02",
+      "name": "二重消費",
+      "expected": "ALLOCATION_BALANCE",
+      "actual": {
+        "code": "ALLOCATION_BALANCE"
+      },
+      "pass_": true
+    },
+    {
+      "probe": "P12",
+      "name": "許可受領の翻訳音声",
+      "expected": "OK",
+      "actual": {
+        "code": "OK",
+        "full_voice": true
+      },
+      "pass_": true
+    },
+    {
+      "probe": "P12",
+      "name": "同一受領だが非許可",
+      "expected": "ACCESS_DENIED",
+      "actual": {
+        "code": "ACCESS_DENIED"
+      },
+      "pass_": true
+    },
+    {
+      "probe": "P12",
+      "name": "許可更新後のキャッシュ",
+      "expected": "ACCESS_STALE",
+      "actual": {
+        "code": "ACCESS_STALE"
+      },
+      "pass_": true
+    },
+    {
+      "probe": "P12",
+      "name": "別版受領",
+      "expected": "RECEPTION_REF",
+      "actual": {
+        "code": "RECEPTION_REF"
+      },
+      "pass_": true
+    },
+    {
+      "probe": "P12",
+      "name": "別断片",
+      "expected": "FRAGMENT_MISMATCH",
+      "actual": {
+        "code": "FRAGMENT_MISMATCH"
+      },
+      "pass_": true
+    },
+    {
+      "probe": "P03",
+      "name": "音声OFF・許可字幕",
+      "expected": "OK",
+      "actual": {
+        "code": "OK",
+        "full_voice": false
+      },
+      "pass_": true
+    },
+    {
+      "probe": "P03",
+      "name": "無音の理由不一致",
+      "expected": "SILENT_SCOPE",
+      "actual": {
+        "code": "SILENT_SCOPE"
+      },
+      "pass_": true
+    },
+    {
+      "probe": "P03",
+      "name": "受領未解決",
+      "expected": "RECEPTION_UNRESOLVED",
+      "actual": {
+        "code": "RECEPTION_UNRESOLVED"
+      },
+      "pass_": true
+    },
+    {
+      "probe": "P04",
+      "name": "候補に実開始なし",
+      "expected": "OK",
+      "actual": {
+        "code": "OK"
+      },
+      "pass_": true
+    },
+    {
+      "probe": "P04",
+      "name": "実行開始",
+      "expected": "OK",
+      "actual": {
+        "code": "OK"
+      },
+      "pass_": true
+    },
+    {
+      "probe": "P04",
+      "name": "未来の実開始",
+      "expected": "TIME_ORDER",
+      "actual": {
+        "code": "TIME_ORDER"
+      },
+      "pass_": true
+    },
+    {
+      "probe": "P05",
+      "name": "実空間で物理適用外",
+      "expected": "REQUIRED_CONDITION",
+      "actual": {
+        "code": "REQUIRED_CONDITION"
+      },
+      "pass_": true
+    },
+    {
+      "probe": "P05",
+      "name": "物理条件成立",
+      "expected": "OK",
+      "actual": {
+        "code": "OK"
+      },
+      "pass_": true
+    },
+    {
+      "probe": "P05",
+      "name": "情報サービスのみ",
+      "expected": "OK",
+      "actual": {
+        "code": "OK"
+      },
+      "pass_": true
+    },
+    {
+      "probe": "P06",
+      "name": "120基準で1FPS",
+      "expected": "FPS_THRESHOLD",
+      "actual": {
+        "code": "FPS_THRESHOLD"
+      },
+      "pass_": true
+    },
+    {
+      "probe": "P06",
+      "name": "合成120閾値",
+      "expected": "OK",
+      "actual": {
+        "code": "OK"
+      },
+      "pass_": true
+    },
+    {
+      "probe": "P06",
+      "name": "機能限定判定",
+      "expected": "OK",
+      "actual": {
+        "code": "OK"
+      },
+      "pass_": true
+    },
+    {
+      "probe": "P07",
+      "name": "異なる部品一個ずつ交換",
+      "expected": "OK",
+      "actual": {
+        "code": "OK"
+      },
+      "pass_": true
+    },
+    {
+      "probe": "P07",
+      "name": "版違いでも同一物体",
+      "expected": "DUPLICATE_PART",
+      "actual": {
+        "code": "DUPLICATE_PART"
+      },
+      "pass_": true
+    },
+    {
+      "probe": "P07",
+      "name": "実物台帳欠落",
+      "expected": "PART_LEDGER_EFFECT",
+      "actual": {
+        "code": "PART_LEDGER_EFFECT"
+      },
+      "pass_": true
+    },
+    {
+      "probe": "P08",
+      "name": "エネルギーを個数扱い",
+      "expected": "UNIT_DIMENSION",
+      "actual": {
+        "code": "UNIT_DIMENSION"
+      },
+      "pass_": true
+    },
+    {
+      "probe": "P08",
+      "name": "量単位が適合",
+      "expected": "OK",
+      "actual": {
+        "code": "OK"
+      },
+      "pass_": true
+    },
+    {
+      "probe": "P08",
+      "name": "率を量に使用",
+      "expected": "UNIT_DIMENSION",
+      "actual": {
+        "code": "UNIT_DIMENSION"
+      },
+      "pass_": true
+    },
+    {
+      "probe": "P09",
+      "name": "同一確定番号のずれ",
+      "expected": "COMMIT_SEQUENCE",
+      "actual": {
+        "code": "COMMIT_SEQUENCE"
+      },
+      "pass_": true
+    },
+    {
+      "probe": "P09",
+      "name": "確定2・保存水位3",
+      "expected": "OK",
+      "actual": {
+        "code": "OK"
+      },
+      "pass_": true
+    },
+    {
+      "probe": "P09",
+      "name": "二重権威",
+      "expected": "DUAL_OR_MISSING_AUTHORITY",
+      "actual": {
+        "code": "DUAL_OR_MISSING_AUTHORITY"
+      },
+      "pass_": true
+    },
+    {
+      "probe": "P09",
+      "name": "保存水位不足",
+      "expected": "CHECKPOINT_ORDER",
+      "actual": {
+        "code": "CHECKPOINT_ORDER"
+      },
+      "pass_": true
+    },
+    {
+      "probe": "P10",
+      "name": "同時点の排他的所属",
+      "expected": "OK",
+      "actual": {
+        "code": "OK",
+        "total": 20,
+        "explicit": 4
+      },
+      "pass_": true
+    },
+    {
+      "probe": "P10",
+      "name": "同時点二重所属",
+      "expected": "POPULATION_DUPLICATE",
+      "actual": {
+        "code": "POPULATION_DUPLICATE"
+      },
+      "pass_": true
+    },
+    {
+      "probe": "P10",
+      "name": "次の時点で移管後・総数保存",
+      "expected": "OK",
+      "actual": {
+        "code": "OK",
+        "total": 20,
+        "explicit": 4
+      },
+      "pass_": true
+    },
+    {
+      "probe": "P10",
+      "name": "集約数の不整合",
+      "expected": "POPULATION_BALANCE",
+      "actual": {
+        "code": "POPULATION_BALANCE"
+      },
+      "pass_": true
+    },
+    {
+      "probe": "P11",
+      "name": "最終1席・独立2要求",
+      "expected": "CAPACITY_DENIED",
+      "actual": {
+        "code": "CAPACITY_DENIED",
+        "ledger": {
+          "holds": [
+            {
+              "start": 0,
+              "end": 10,
+              "quantity": "1",
+              "command": "command:0"
+            }
+          ],
+          "receipts": {
+            "command:0": {
+              "code": "HELD",
+              "hash": "6dc092f26560d2c345abba6730450bedebf17df409c7c9c373e8264a92d60598"
+            },
+            "command:1": {
+              "code": "CAPACITY_DENIED",
+              "hash": "8bb34cc966056bbb73f23d54b21a9948318066e7521100e3770e016a40999e1b"
+            }
+          },
+          "charge": 0,
+          "fulfillment": 0
+        }
+      },
+      "pass_": true
+    },
+    {
+      "probe": "P11",
+      "name": "容量だけ2へ変更",
+      "expected": "OK",
+      "actual": {
+        "code": "OK",
+        "ledger": {
+          "holds": [
+            {
+              "start": 0,
+              "end": 10,
+              "quantity": "1",
+              "command": "command:0"
+            },
+            {
+              "start": 0,
+              "end": 10,
+              "quantity": "1",
+              "command": "command:1"
+            }
+          ],
+          "receipts": {
+            "command:0": {
+              "code": "HELD",
+              "hash": "6dc092f26560d2c345abba6730450bedebf17df409c7c9c373e8264a92d60598"
+            },
+            "command:1": {
+              "code": "HELD",
+              "hash": "8bb34cc966056bbb73f23d54b21a9948318066e7521100e3770e016a40999e1b"
+            }
+          },
+          "charge": 0,
+          "fulfillment": 0
+        }
+      },
+      "pass_": true
+    },
+    {
+      "probe": "P11",
+      "name": "保存再読込・同じ要求再送",
+      "expected": "CAPACITY_DENIED",
+      "actual": {
+        "code": "CAPACITY_DENIED",
+        "ledger": {
+          "holds": [
+            {
+              "start": 0,
+              "end": 10,
+              "quantity": "1",
+              "command": "command:0"
+            }
+          ],
+          "receipts": {
+            "command:0": {
+              "code": "HELD",
+              "hash": "6dc092f26560d2c345abba6730450bedebf17df409c7c9c373e8264a92d60598"
+            },
+            "command:1": {
+              "code": "CAPACITY_DENIED",
+              "hash": "8bb34cc966056bbb73f23d54b21a9948318066e7521100e3770e016a40999e1b"
+            }
+          },
+          "charge": 0,
+          "fulfillment": 0
+        }
+      },
+      "pass_": true
+    },
+    {
+      "probe": "P11",
+      "name": "隣接する半開区間",
+      "expected": "OK",
+      "actual": {
+        "code": "OK",
+        "ledger": {
+          "holds": [
+            {
+              "start": 0,
+              "end": 10,
+              "quantity": "1",
+              "command": "command:0"
+            },
+            {
+              "start": 10,
+              "end": 20,
+              "quantity": "1",
+              "command": "command:1"
+            }
+          ],
+          "receipts": {
+            "command:0": {
+              "code": "HELD",
+              "hash": "6dc092f26560d2c345abba6730450bedebf17df409c7c9c373e8264a92d60598"
+            },
+            "command:1": {
+              "code": "HELD",
+              "hash": "6749e4604ec2a3534fa78e7611474a0cef93354666b40c3029c6353798669d9d"
+            }
+          },
+          "charge": 0,
+          "fulfillment": 0
+        }
+      },
+      "pass_": true
+    },
+    {
+      "probe": "P11",
+      "name": "プール欠落は容量否認ではない",
+      "expected": "POOL_UNRESOLVED",
+      "actual": {
+        "code": "POOL_UNRESOLVED"
+      },
+      "pass_": true
+    },
+    {
+      "probe": "P11",
+      "name": "同ID異なる要求内容",
+      "expected": "RETRY_PAYLOAD_MISMATCH",
+      "actual": {
+        "code": "RETRY_PAYLOAD_MISMATCH"
+      },
+      "pass_": true
+    },
+    {
+      "probe": "P13",
+      "name": "正しいコマンドの確定結果",
+      "expected": "OK",
+      "actual": {
+        "code": "OK",
+        "effect_count": 1
+      },
+      "pass_": true
+    },
+    {
+      "probe": "P13",
+      "name": "完了前に成功確定",
+      "expected": "OUTCOME_STAGE",
+      "actual": {
+        "code": "OUTCOME_STAGE"
+      },
+      "pass_": true
+    },
+    {
+      "probe": "P13",
+      "name": "実在する別コマンドの確定結果",
+      "expected": "COMMAND_RECEIPT_MISMATCH",
+      "actual": {
+        "code": "COMMAND_RECEIPT_MISMATCH"
+      },
+      "pass_": true
+    },
+    {
+      "probe": "P13",
+      "name": "同ID異なる内容",
+      "expected": "COMMAND_RECEIPT_MISMATCH",
+      "actual": {
+        "code": "COMMAND_RECEIPT_MISMATCH"
+      },
+      "pass_": true
+    },
+    {
+      "probe": "P13",
+      "name": "別因果イベント",
+      "expected": "COMMIT_CAUSALITY",
+      "actual": {
+        "code": "COMMIT_CAUSALITY"
+      },
+      "pass_": true
+    },
+    {
+      "probe": "P13",
+      "name": "旧権威",
+      "expected": "AUTHORITY_EPOCH",
+      "actual": {
+        "code": "AUTHORITY_EPOCH"
+      },
+      "pass_": true
+    }
+  ]
+}

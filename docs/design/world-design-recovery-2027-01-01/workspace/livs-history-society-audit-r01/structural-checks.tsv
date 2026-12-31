@@ -1,0 +1,24 @@
+test	pass_count	total	status	scope
+country_identity_and_grid	177	177	PASS	candidate identity only
+population_P0_and_urban	177	177	PASS	P0 compared with W130 migration candidate, not census
+policy_index_preserved	177	177	PASS	same candidate profiles
+new_cards_policy_preserved	140	140	PASS	policy labels only
+territorial_cell_count	177	177	PASS	candidate W108 counts
+hub_country_grid	397	397	PASS	W105 candidate point on own territory
+seat_id_references	172	172	PASS	only records with existing candidate seat IDs
+event_intervals_365	626	626	PASS	year intervals only; no actual dates
+country_three_milestone_coverage	177	177	PASS	3 narrative candidates per country
+causal_parent_reference	463	463	PASS	references resolve
+causal_acyclic	1	1	PASS	graph acyclic only
+causal_strict_order	462	463	REVIEW	same-year/overlap needs resolution, not necessarily contradictions
+festival_occurrences	980	980	PASS	proposed date recurrence only, no actual festival
+festival_7_year_coverage	140	140	PASS	not a public holiday
+legacy_govern.tsv	172	172	PASS	original policy codes preserved
+legacy_fiscal.tsv	172	172	PASS	original policy codes preserved
+legacy_justice.tsv	172	172	PASS	original policy codes preserved
+legacy_services.tsv	172	172	PASS	original policy codes preserved
+international_candidate_legacy	172	172	PASS	invitation status only
+formal_status_not_promoted	177	177	PASS	no adoption asserted
+currency_code_identity	143	143	PASS	duplicate shared codes are coherent, not proof of adopted unions
+world_exchange_graph_context	1	1	PASS	proposed links not navigability / ratification
+prior_R05_input_hashes	24	24	PASS	intersection with original R05 manifest

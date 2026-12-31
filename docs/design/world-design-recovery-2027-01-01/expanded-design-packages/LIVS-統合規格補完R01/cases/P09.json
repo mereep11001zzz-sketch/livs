@@ -1,0 +1,537 @@
+[
+  {
+    "probe": "P09",
+    "name": "旧入力そのまま",
+    "input": {
+      "kind": "RegionalHandoffBundle",
+      "record": {
+        "context": {
+          "world_id": "world:test",
+          "branch_id": "branch:test",
+          "schema_version": "0.1.0"
+        },
+        "self": {
+          "context": {
+            "world_id": "world:test",
+            "branch_id": "branch:test",
+            "schema_version": "0.1.0"
+          },
+          "id": "record:test",
+          "revision": "1"
+        },
+        "as_of": {
+          "world_time_us": "30",
+          "world_min": "0",
+          "tick_id": "1"
+        },
+        "event": {
+          "context": {
+            "world_id": "world:test",
+            "branch_id": "branch:test",
+            "schema_version": "0.1.0"
+          },
+          "id": "event:test",
+          "revision": "1"
+        },
+        "transfer": {
+          "self": {
+            "context": {
+              "world_id": "world:test",
+              "branch_id": "branch:test",
+              "schema_version": "0.1.0"
+            },
+            "id": "transfer:a",
+            "revision": "1"
+          },
+          "entity": {
+            "context": {
+              "world_id": "world:test",
+              "branch_id": "branch:test",
+              "schema_version": "0.1.0"
+            },
+            "id": "liv:a",
+            "revision": "1"
+          },
+          "source_region": "region:a",
+          "destination_region": "region:b",
+          "old_epoch": "1",
+          "next_epoch": "2",
+          "status": "committed",
+          "commit_seq": "2"
+        },
+        "state": "committed",
+        "checkpoint": {
+          "contract": "fictional-fixture",
+          "record_id": "rule:test",
+          "version": "0.1.0",
+          "revision": "1"
+        },
+        "commit_seq": "3",
+        "receipt_refs": [
+          {
+            "context": {
+              "world_id": "world:test",
+              "branch_id": "branch:test",
+              "schema_version": "0.1.0"
+            },
+            "id": "receipt:a",
+            "revision": "1"
+          }
+        ],
+        "lease": {
+          "context": {
+            "world_id": "world:test",
+            "branch_id": "branch:test",
+            "schema_version": "0.1.0"
+          },
+          "id": "lease:a",
+          "revision": "1"
+        },
+        "remaining": {
+          "contract": "fictional-fixture",
+          "record_id": "rule:test",
+          "version": "0.1.0",
+          "revision": "1"
+        }
+      }
+    },
+    "evidence": {},
+    "expected": "SEQUENCE_UNRESOLVED"
+  },
+  {
+    "probe": "P09",
+    "name": "同一確定番号のずれ",
+    "input": {
+      "kind": "RegionalHandoffBundle",
+      "record": {
+        "context": {
+          "world_id": "world:test",
+          "branch_id": "branch:test",
+          "schema_version": "0.1.0"
+        },
+        "self": {
+          "context": {
+            "world_id": "world:test",
+            "branch_id": "branch:test",
+            "schema_version": "0.1.0"
+          },
+          "id": "record:test",
+          "revision": "1"
+        },
+        "as_of": {
+          "world_time_us": "30",
+          "world_min": "0",
+          "tick_id": "1"
+        },
+        "event": {
+          "context": {
+            "world_id": "world:test",
+            "branch_id": "branch:test",
+            "schema_version": "0.1.0"
+          },
+          "id": "event:test",
+          "revision": "1"
+        },
+        "transfer": {
+          "self": {
+            "context": {
+              "world_id": "world:test",
+              "branch_id": "branch:test",
+              "schema_version": "0.1.0"
+            },
+            "id": "transfer:a",
+            "revision": "1"
+          },
+          "entity": {
+            "context": {
+              "world_id": "world:test",
+              "branch_id": "branch:test",
+              "schema_version": "0.1.0"
+            },
+            "id": "liv:a",
+            "revision": "1"
+          },
+          "source_region": "region:a",
+          "destination_region": "region:b",
+          "old_epoch": "1",
+          "next_epoch": "2",
+          "status": "committed",
+          "commit_seq": "2"
+        },
+        "state": "committed",
+        "checkpoint": {
+          "contract": "fictional-fixture",
+          "record_id": "rule:test",
+          "version": "0.1.0",
+          "revision": "1"
+        },
+        "commit_seq": "3",
+        "receipt_refs": [
+          {
+            "context": {
+              "world_id": "world:test",
+              "branch_id": "branch:test",
+              "schema_version": "0.1.0"
+            },
+            "id": "receipt:a",
+            "revision": "1"
+          }
+        ],
+        "lease": {
+          "context": {
+            "world_id": "world:test",
+            "branch_id": "branch:test",
+            "schema_version": "0.1.0"
+          },
+          "id": "lease:a",
+          "revision": "1"
+        },
+        "remaining": {
+          "contract": "fictional-fixture",
+          "record_id": "rule:test",
+          "version": "0.1.0",
+          "revision": "1"
+        }
+      }
+    },
+    "evidence": {
+      "checkpoint_ref": {
+        "contract": "fictional-fixture",
+        "record_id": "rule:test",
+        "version": "0.1.0",
+        "revision": "1"
+      },
+      "checkpoint_watermark": 3,
+      "source_active": false,
+      "destination_active": true
+    },
+    "expected": "COMMIT_SEQUENCE"
+  },
+  {
+    "probe": "P09",
+    "name": "確定2・保存水位3",
+    "input": {
+      "kind": "RegionalHandoffBundle",
+      "record": {
+        "context": {
+          "world_id": "world:test",
+          "branch_id": "branch:test",
+          "schema_version": "0.1.0"
+        },
+        "self": {
+          "context": {
+            "world_id": "world:test",
+            "branch_id": "branch:test",
+            "schema_version": "0.1.0"
+          },
+          "id": "record:test",
+          "revision": "1"
+        },
+        "as_of": {
+          "world_time_us": "30",
+          "world_min": "0",
+          "tick_id": "1"
+        },
+        "event": {
+          "context": {
+            "world_id": "world:test",
+            "branch_id": "branch:test",
+            "schema_version": "0.1.0"
+          },
+          "id": "event:test",
+          "revision": "1"
+        },
+        "transfer": {
+          "self": {
+            "context": {
+              "world_id": "world:test",
+              "branch_id": "branch:test",
+              "schema_version": "0.1.0"
+            },
+            "id": "transfer:a",
+            "revision": "1"
+          },
+          "entity": {
+            "context": {
+              "world_id": "world:test",
+              "branch_id": "branch:test",
+              "schema_version": "0.1.0"
+            },
+            "id": "liv:a",
+            "revision": "1"
+          },
+          "source_region": "region:a",
+          "destination_region": "region:b",
+          "old_epoch": "1",
+          "next_epoch": "2",
+          "status": "committed",
+          "commit_seq": "2"
+        },
+        "state": "committed",
+        "checkpoint": {
+          "contract": "fictional-fixture",
+          "record_id": "rule:test",
+          "version": "0.1.0",
+          "revision": "1"
+        },
+        "commit_seq": "2",
+        "receipt_refs": [
+          {
+            "context": {
+              "world_id": "world:test",
+              "branch_id": "branch:test",
+              "schema_version": "0.1.0"
+            },
+            "id": "receipt:a",
+            "revision": "1"
+          }
+        ],
+        "lease": {
+          "context": {
+            "world_id": "world:test",
+            "branch_id": "branch:test",
+            "schema_version": "0.1.0"
+          },
+          "id": "lease:a",
+          "revision": "1"
+        },
+        "remaining": {
+          "contract": "fictional-fixture",
+          "record_id": "rule:test",
+          "version": "0.1.0",
+          "revision": "1"
+        }
+      }
+    },
+    "evidence": {
+      "checkpoint_ref": {
+        "contract": "fictional-fixture",
+        "record_id": "rule:test",
+        "version": "0.1.0",
+        "revision": "1"
+      },
+      "checkpoint_watermark": 3,
+      "source_active": false,
+      "destination_active": true
+    },
+    "expected": "OK"
+  },
+  {
+    "probe": "P09",
+    "name": "二重権威",
+    "input": {
+      "kind": "RegionalHandoffBundle",
+      "record": {
+        "context": {
+          "world_id": "world:test",
+          "branch_id": "branch:test",
+          "schema_version": "0.1.0"
+        },
+        "self": {
+          "context": {
+            "world_id": "world:test",
+            "branch_id": "branch:test",
+            "schema_version": "0.1.0"
+          },
+          "id": "record:test",
+          "revision": "1"
+        },
+        "as_of": {
+          "world_time_us": "30",
+          "world_min": "0",
+          "tick_id": "1"
+        },
+        "event": {
+          "context": {
+            "world_id": "world:test",
+            "branch_id": "branch:test",
+            "schema_version": "0.1.0"
+          },
+          "id": "event:test",
+          "revision": "1"
+        },
+        "transfer": {
+          "self": {
+            "context": {
+              "world_id": "world:test",
+              "branch_id": "branch:test",
+              "schema_version": "0.1.0"
+            },
+            "id": "transfer:a",
+            "revision": "1"
+          },
+          "entity": {
+            "context": {
+              "world_id": "world:test",
+              "branch_id": "branch:test",
+              "schema_version": "0.1.0"
+            },
+            "id": "liv:a",
+            "revision": "1"
+          },
+          "source_region": "region:a",
+          "destination_region": "region:b",
+          "old_epoch": "1",
+          "next_epoch": "2",
+          "status": "committed",
+          "commit_seq": "2"
+        },
+        "state": "committed",
+        "checkpoint": {
+          "contract": "fictional-fixture",
+          "record_id": "rule:test",
+          "version": "0.1.0",
+          "revision": "1"
+        },
+        "commit_seq": "2",
+        "receipt_refs": [
+          {
+            "context": {
+              "world_id": "world:test",
+              "branch_id": "branch:test",
+              "schema_version": "0.1.0"
+            },
+            "id": "receipt:a",
+            "revision": "1"
+          }
+        ],
+        "lease": {
+          "context": {
+            "world_id": "world:test",
+            "branch_id": "branch:test",
+            "schema_version": "0.1.0"
+          },
+          "id": "lease:a",
+          "revision": "1"
+        },
+        "remaining": {
+          "contract": "fictional-fixture",
+          "record_id": "rule:test",
+          "version": "0.1.0",
+          "revision": "1"
+        }
+      }
+    },
+    "evidence": {
+      "checkpoint_ref": {
+        "contract": "fictional-fixture",
+        "record_id": "rule:test",
+        "version": "0.1.0",
+        "revision": "1"
+      },
+      "checkpoint_watermark": 3,
+      "source_active": true,
+      "destination_active": true
+    },
+    "expected": "DUAL_OR_MISSING_AUTHORITY"
+  },
+  {
+    "probe": "P09",
+    "name": "保存水位不足",
+    "input": {
+      "kind": "RegionalHandoffBundle",
+      "record": {
+        "context": {
+          "world_id": "world:test",
+          "branch_id": "branch:test",
+          "schema_version": "0.1.0"
+        },
+        "self": {
+          "context": {
+            "world_id": "world:test",
+            "branch_id": "branch:test",
+            "schema_version": "0.1.0"
+          },
+          "id": "record:test",
+          "revision": "1"
+        },
+        "as_of": {
+          "world_time_us": "30",
+          "world_min": "0",
+          "tick_id": "1"
+        },
+        "event": {
+          "context": {
+            "world_id": "world:test",
+            "branch_id": "branch:test",
+            "schema_version": "0.1.0"
+          },
+          "id": "event:test",
+          "revision": "1"
+        },
+        "transfer": {
+          "self": {
+            "context": {
+              "world_id": "world:test",
+              "branch_id": "branch:test",
+              "schema_version": "0.1.0"
+            },
+            "id": "transfer:a",
+            "revision": "1"
+          },
+          "entity": {
+            "context": {
+              "world_id": "world:test",
+              "branch_id": "branch:test",
+              "schema_version": "0.1.0"
+            },
+            "id": "liv:a",
+            "revision": "1"
+          },
+          "source_region": "region:a",
+          "destination_region": "region:b",
+          "old_epoch": "1",
+          "next_epoch": "2",
+          "status": "committed",
+          "commit_seq": "2"
+        },
+        "state": "committed",
+        "checkpoint": {
+          "contract": "fictional-fixture",
+          "record_id": "rule:test",
+          "version": "0.1.0",
+          "revision": "1"
+        },
+        "commit_seq": "2",
+        "receipt_refs": [
+          {
+            "context": {
+              "world_id": "world:test",
+              "branch_id": "branch:test",
+              "schema_version": "0.1.0"
+            },
+            "id": "receipt:a",
+            "revision": "1"
+          }
+        ],
+        "lease": {
+          "context": {
+            "world_id": "world:test",
+            "branch_id": "branch:test",
+            "schema_version": "0.1.0"
+          },
+          "id": "lease:a",
+          "revision": "1"
+        },
+        "remaining": {
+          "contract": "fictional-fixture",
+          "record_id": "rule:test",
+          "version": "0.1.0",
+          "revision": "1"
+        }
+      }
+    },
+    "evidence": {
+      "checkpoint_ref": {
+        "contract": "fictional-fixture",
+        "record_id": "rule:test",
+        "version": "0.1.0",
+        "revision": "1"
+      },
+      "checkpoint_watermark": 1,
+      "source_active": false,
+      "destination_active": true
+    },
+    "expected": "CHECKPOINT_ORDER"
+  }
+]
