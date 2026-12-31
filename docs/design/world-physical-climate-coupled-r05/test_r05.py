@@ -36,4 +36,4 @@ def ocean(H,dt,kind):
  return {'H':H,'dt':dt,'fixture':kind,'max_total_energy_error_Jm2':emax,'max_water_error':mmax,'max_salt_error':smax,'max_surface':t.max_surface_current,'max_deep':t.max_deep_current,'max_ice':t.max_ice_current,'max_ice_fraction':t.max_ice_face_fraction,'max_wave_energy_error':t.max_wave_energy_error,'max_pair_error':t.max_stress_impulse_error,'max_phase_error':t.max_repartition_impulse_error,'heat_atm_ice':t.heat_atm_ice,'heat_water_ice':t.heat_water_ice,'heat_water_deep':t.heat_water_deep,'max_eta':t.max_height,'pass':bool(passes)}
 r={'pair':pair_test(),'phase':partition_test(),'ocean':[ocean(H,dt,c) for H,dt in [(15,60),(30,25),(30,12.5)] for c in ['rest','wave','wind','ice']]}
 r['all_limited_pass']=bool(r['pair']['pass'] and r['phase']['pass'] and all(x['pass'] for x in r['ocean']))
-Path('test-r05.json').write_text(json.dumps(r,indent=2)+'\n');print(json.dumps(r,indent=2))
+Path('test-r05.json').write_text(json.dumps(r,indent=2,default=lambda x:x.item())+'\n');print(json.dumps(r,indent=2,default=lambda x:x.item()))
