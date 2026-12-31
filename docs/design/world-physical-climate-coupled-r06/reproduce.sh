@@ -9,3 +9,9 @@ for job in "TEST15 15 1 4 warm 45 1 1 160000 band" "WARM15 15 30 4 warm 60 1 1 1
  python -u coupled.py "$@" > "$1.log" 2>&1 || echo "$1 failed; retained log"
 done
 python compare.py;python country_screen.py;python diagnose_annual.py;python plot.py;python finalize.py
+python diffusion_contrast.py
+for job in "BUDGET_HIGH10 10 30 4 warm 100 1 1 160000 band" "BUDGET_SMALL10 10 30 4 warm 100 1 1 $KLOW band" "BUDGET_GREY10 10 30 4 warm 100 1 1 160000 grey"; do
+ set -- $job
+ python -u budget_probe.py "$@" > "$1.log" 2>&1
+done
+python budget_diagnostics.py
