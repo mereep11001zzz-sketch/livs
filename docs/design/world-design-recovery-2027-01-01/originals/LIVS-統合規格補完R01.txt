@@ -1,0 +1,154 @@
+LIVS 統合規格補完R01（設計・人工検証限定）
+固定保存 b3306e2b2edfc446d1996b9176c3b200bcbc3f21
+Git変更31ファイルの内容一致確認済み。通常ブランチは未変更。
+
+# LIVS 18共通基盤・統合境界補完 R01
+2026-12-31 / 設計・人工検証のみ。実装・制作開始承認ではない。
+
+前回の固定版 [統合監査](https://github.com/mereep11001zzz-sketch/livs/blob/0f35b822f35175f9df60f2f538e6560a990ed49f/docs/design/world-foundations-integration-audit-r01/README.md) を親とする追加契約。32章、280詳細度、311範囲、既存18基盤・10設計波・W130 22ゲートを変更しない。旧9補遺と旧検査結果も上書きしない。
+
+## 何を補ったか
+- P01〜P13：局所不変条件4件、適用範囲曖昧5件、複数記録境界4件。
+- 原本13件をそのまま入力。理由別拒否または証拠待ちを確認。曖昧な5件は、成立する正例と成立しない反例を別にした。
+- 追加人工検査は `verification.json`。実際のゲーム、ネットワーク競合、Windows、身体動作、描画、音声、5億規模は未実施。旧760件は独立コピーで再現し全9報告一致。
+- これは全I-CONTRACT合格の宣言ではない。検査器は限定境界の設計オラクルであり、全種類・全参照・永続化・並行実行を実装していない。
+
+## 正本と再現
+- [統合ルール](integration-rules.md)：新規設計規約と適用条件、責任主体、失敗の扱い。
+- [境界結果](boundary-results.md)：13件の結果と確認範囲。詳細は verification.json。
+- `probes/` と `schemas/`：前回の人工入力と9補遺＋W101スキーマをそのまま保存。スキーマは型検査用で、旧規格の意味を書き換えない。
+- `check.py` / `verify.py`：Python 3・jsonschema・referencing を利用。ディレクトリ内で `python verify.py`。入力は cases/ に生成される（ケースは規格の実世界の物理値ではない）。
+- `source-manifest.tsv`：参照原本とハッシュ。欠落参照を自動補完して通過させない。
+- `remaining.md`：残課題と設計順。AUTH は未承認。
+
+
+# 統合規格（補完契約）
+識別子 urn:livs:foundation-boundary-supplement:0.1.0。既存9補遺と W101 の record shape を維持し、意味・横断条件を追加する。製品実装時は権威ある状態・台帳を参照して判定する。人工検査用 companion evidence は実際のサービスや権限を証明するものではない。
+
+## 共通契約
+1. **同一性と版**：物体・個体の永続識別は world_id/branch_id/entity_id。revision は更新前後の参照照合に必須だが物理個体IDには含めない。schema_version は形式の版であり新個体を生成しない。PayloadRef は contract URN / record_id / version / revision の全項目、解決先の世界・枝、型、アクセス範囲、権威と元イベントを照合する。異なる schema_version は明示変換表と原本保持が必要。既存コードの同じ文字列というだけで異型・異枝を合わせない。実装では解決できない参照は保留し、参照なしをゼロ・許可・消費済み・成功に変換しない。
+2. **確定権威**：一つの対象に書込権威は一つ。F02 のコマンド、期待revision、controller lease、region/epoch を確認して権威側で確定。command_id と正規化 payload_hash の組で再送を認識し、同ID異内容は拒否。確定時の効果・台帳・受領票は一つの原子的境界。未確定は実際に所有・取得・支払済みとみなさない。保存再開も同じ結果。実行順は承認済み権威の順序キーで決め、通信到着や描画順を規準にしない。
+3. **時刻**：世界時間と tick、commit sequence、および保存 watermark は別概念。予定開始は実開始に書かない。同一枝の確定順は単調に維持。過去分岐は別枝、元世界は残す。
+4. **数値**：量・率、物理次元、単位、対象と計測範囲を明示。有限・非負、離散個数は整数、有効桁・丸めは項目別に先に採用する。異単位の合計は変換根拠なしでは不可。設計例では Decimal 比較、単位同一の限定範囲のみ。実取引の量、在庫、エネルギーの残量と評価表示を別に保持。
+5. **判定粒度**：SHAPE は旧形式違反、*_UNRESOLVED は資料・参照不足、その他の理由コードは限定した不変条件違反。拒否理由だけで別条件の正常性を証明しない。権限なしと未確認を区別し、変更を終えるまで利用者側に架空の結果を表示しない。
+6. **移行**：既存記録は不変。R01補完の追加証拠記録を元の完全参照に結びつけて保存し、過去の正常な値を推定で書き換えない。不足は未解決状態で保持。原本から再取得できないなら再取得しないまま合格扱いにしない。互換変換は新旧入力・変換版・元ハッシュ・欠損・逆変換可否を台帳化する。既存記録の元版と新しい判定状態は別。
+7. **証拠の封筒**：版、world/branch、対象の完全参照、参照種別/期待型、出典とハッシュ、判断権威/epoch、適用期間、元イベント/確定番号を持つ。投影は同意・許可の版と対象断片を、計測はビルド・HW/設定・場面・計測窓・測定法・判定閾値版を付加。検査器の evidence はこれらの必要項目を境界ごとに抜き出した人工データで、全封筒のスキーマ／実参照解決は次段階。
+
+## 13境界の必須条件
+|ID|担当|補完規定|成立・不成立|
+|---|---|---|---|
+|P01|F10|数量型Fulfillment：target=committed+remaining。partialは0<committed<target、completeは全量確定、pendingは実確定なし。serviceは計数可能な提供単位に限定、非数量進行は別状態＋成果参照。|10のうち4なら部分、0は未提供|
+|P02|F10|Allocation: allocated≤claim、used+released≤allocated。heldは未使用、activeは残り拘束あり、consumedはused>0かつ残り解放済み、未使用の終了はreleased/expired。途中使用→残量解放でも消費履歴は残す。消費と解放を合算しても変化は一度だけ。|1→1消費、0消費は不成立|
+|P03|F07/F17|silentは原因を明示。許可受領・音声OFFなら許可断片の字幕可。欠落/拒否の場合は断片も音声・字幕も出さない。temporary_textは全音声合格ではない。|音声OFFで許可字幕可、受領未解決なら保留|
+|P04|F08|proposed/admitted は実開始/実終了なし。executingは開始済/終了未。completed/failed/interrupted（実行後）は開始/終了と時間順必須。事前中止はcancelled、理由を別に保持。予定時刻は計画のフィールド。|候補に実開始があれば不成立|
+|P05|F11|実空間は身体・物体・空間の物理適合を必須とする。遠隔情報サービスなら適用外を理由付きで許す。必要な権利・容量・供給・状態は目的別に宣言。unknown/blockedをeligibleにしない。|現地座席と遠隔情報の判定は別|
+|P06|F17|120FPS目標と機能合格を分離。測定種類・場面・指標・閾値版・ビルド/HW/設定/証拠を同一範囲で比較。性能未達でも独立機能試験は合格可、性能・製品全体の合格にしない。|1FPSを120基準でpass不可|
+|P07|F12/F04|removed/installedの物理ID重複禁止、両集合の重なり禁止。同部品再装着は交換とは別の修理履歴。交換前後の部品/所有場所/取付位置/版を権威台帳で照合。旧履歴は維持。|同じ部品のrevision違いでも二重 removal 不可|
+|P08|F13/F10|供給品種・量/率・適合単位・量の保存。有効な単位例は電気量J/kWh、液体量L/m3、質量kg。交換式の物品個数はF04/F10の物品移転であって、供給量と同一視しない。|itemを直接エネルギー量にしない|
+|P09|F18/F02|Transferの確定番号とbundleの同一イベント確定番号は一致。checkpoint watermarkは別項目で確定番号以上、後続保存状態の意味を明示。移管時に権威epoch+1、旧と新を同時書込させない。prepared/abortedは別状態で実移管なし。|commit2、watermark3は成立; commit2/3は不成立|
+|P10|F18/F03|同一snapshot/種コホート・地域区画で個体の明示所属は1つ。explicit+anonymous=total、個体化/集約の差分は総数保存。出生死亡は別の事実。全領域集合と元台帳を照合。|同時点二重所属不可、移管前後の別snapshotは可|
+|P11|F10/F02|容量は実在する権威poolの種類/区間/単位に従う。区間型は半開区間[start,end)、重複期間内の全予約を合算。個数在庫型は残高方式で別契約。新規予約は受領票と同じ原子的確定、敗者に引当/課金/提供なし。同一再送で追加効果なし。|最後の1席は1人、容量2なら2人、隣接なら2人|
+|P12|F07/F17/F09|Receptionの完全参照、発話、聞き手とプレイヤーの明示対応、権限の現行版、受領済み断片。字幕/音声の出力は許可断片からのみ生成。本人の言語知識と翻訳表示は別。権限変更時キャッシュを失効。|同一発話でも非許可者に音声/字幕を流さない|
+|P13|F08/F02|Outcome→Attempt→Command→Receipt→確定イベントと効果。command_id/payload_hash/世界枝/authority/actor/controller/lease、outcome参照を照合。成功は実完了、途中結果はpartial＋残り。別commandの受領票で完了できない。|実在する別受領票でも拒否|
+
+## 検証設計と未検証
+共通参照解決・証拠封筒は製品の横断要件。check.py は13対象に必要な形状と意味の一部のみ、現物資料・署名・権威台帳・永続DB・全116種類の実参照・完全な状態遷移を検証しない。P10の別時点は人口スナップショットの整合のみで、移管イベントの原子的確定までは証明しない。P11は権威poolと独立した人工要求を与えた決定論的逐次試験、JSON再読込はDBクラッシュや並行クライアントの試験ではない。P12の権利は人工入力であり実際の音は生成・再生していない。P13のcommit台帳は人工入力でありW101全レコード・保存実装の検証ではない。すべて将来の製品ケースに接続し、同じ合格判定を二重計上しない。
+
+
+# 再監査結果
+
+新規限定人工検査：62/62、旧入力13/13理由一致。旧760/760（9件の報告JSON一致）を隔離コピーで再実行。製品試験0。
+
+|境界|旧入力の判定|ケース数|合格件数|
+|---|---|---:|---:|
+|P01|PARTIAL_QUANTITY|3|3|
+|P02|CONSUMED_QUANTITY|5|5|
+|P03|SILENT_SCOPE_UNRESOLVED|4|4|
+|P04|PREEXEC_ACTUAL_TIME|4|4|
+|P05|APPLICABILITY_UNRESOLVED|4|4|
+|P06|CRITERION_UNRESOLVED|4|4|
+|P07|DUPLICATE_PART|4|4|
+|P08|UNIT_UNRESOLVED|4|4|
+|P09|SEQUENCE_UNRESOLVED|5|5|
+|P10|POPULATION_DUPLICATE|5|5|
+|P11|POOL_UNRESOLVED|7|7|
+|P12|ACCESS_DENIED|6|6|
+|P13|COMMAND_RECEIPT_MISMATCH|7|7|
+
+最終1席：独立2要求、1件HELD・1件CAPACITY_DENIED、課金0・提供0。容量だけ2に変更→2件HELD。JSON保存再読込後に同じ要求→同じ受領票・台帳。プール欠落はPOOL_UNRESOLVED、容量不足の証明と数えない。
+
+すべての検査名・期待・実際の出力は以下。
+- P01 旧入力そのまま: PARTIAL_QUANTITY → PARTIAL_QUANTITY 一致
+- P02 旧入力そのまま: CONSUMED_QUANTITY → CONSUMED_QUANTITY 一致
+- P03 旧入力そのまま: SILENT_SCOPE_UNRESOLVED → SILENT_SCOPE_UNRESOLVED 一致
+- P04 旧入力そのまま: PREEXEC_ACTUAL_TIME → PREEXEC_ACTUAL_TIME 一致
+- P05 旧入力そのまま: APPLICABILITY_UNRESOLVED → APPLICABILITY_UNRESOLVED 一致
+- P06 旧入力そのまま: CRITERION_UNRESOLVED → CRITERION_UNRESOLVED 一致
+- P07 旧入力そのまま: DUPLICATE_PART → DUPLICATE_PART 一致
+- P08 旧入力そのまま: UNIT_UNRESOLVED → UNIT_UNRESOLVED 一致
+- P09 旧入力そのまま: SEQUENCE_UNRESOLVED → SEQUENCE_UNRESOLVED 一致
+- P10 旧入力そのまま: POPULATION_DUPLICATE → POPULATION_DUPLICATE 一致
+- P11 旧入力そのまま: POOL_UNRESOLVED → POOL_UNRESOLVED 一致
+- P12 旧入力そのまま: ACCESS_DENIED → ACCESS_DENIED 一致
+- P13 旧入力そのまま: COMMAND_RECEIPT_MISMATCH → COMMAND_RECEIPT_MISMATCH 一致
+- P01 4/10部分確定: OK → OK 一致
+- P01 量保存違反: QUANTITY_BALANCE → QUANTITY_BALANCE 一致
+- P02 全量消費: OK → OK 一致
+- P02 一部消費・残量解放: OK → OK 一致
+- P02 未使用解放: OK → OK 一致
+- P02 二重消費: ALLOCATION_BALANCE → ALLOCATION_BALANCE 一致
+- P12 許可受領の翻訳音声: OK → OK 一致
+- P12 同一受領だが非許可: ACCESS_DENIED → ACCESS_DENIED 一致
+- P12 許可更新後のキャッシュ: ACCESS_STALE → ACCESS_STALE 一致
+- P12 別版受領: RECEPTION_REF → RECEPTION_REF 一致
+- P12 別断片: FRAGMENT_MISMATCH → FRAGMENT_MISMATCH 一致
+- P03 音声OFF・許可字幕: OK → OK 一致
+- P03 無音の理由不一致: SILENT_SCOPE → SILENT_SCOPE 一致
+- P03 受領未解決: RECEPTION_UNRESOLVED → RECEPTION_UNRESOLVED 一致
+- P04 候補に実開始なし: OK → OK 一致
+- P04 実行開始: OK → OK 一致
+- P04 未来の実開始: TIME_ORDER → TIME_ORDER 一致
+- P05 実空間で物理適用外: REQUIRED_CONDITION → REQUIRED_CONDITION 一致
+- P05 物理条件成立: OK → OK 一致
+- P05 情報サービスのみ: OK → OK 一致
+- P06 120基準で1FPS: FPS_THRESHOLD → FPS_THRESHOLD 一致
+- P06 合成120閾値: OK → OK 一致
+- P06 機能限定判定: OK → OK 一致
+- P07 異なる部品一個ずつ交換: OK → OK 一致
+- P07 版違いでも同一物体: DUPLICATE_PART → DUPLICATE_PART 一致
+- P07 実物台帳欠落: PART_LEDGER_EFFECT → PART_LEDGER_EFFECT 一致
+- P08 エネルギーを個数扱い: UNIT_DIMENSION → UNIT_DIMENSION 一致
+- P08 量単位が適合: OK → OK 一致
+- P08 率を量に使用: UNIT_DIMENSION → UNIT_DIMENSION 一致
+- P09 同一確定番号のずれ: COMMIT_SEQUENCE → COMMIT_SEQUENCE 一致
+- P09 確定2・保存水位3: OK → OK 一致
+- P09 二重権威: DUAL_OR_MISSING_AUTHORITY → DUAL_OR_MISSING_AUTHORITY 一致
+- P09 保存水位不足: CHECKPOINT_ORDER → CHECKPOINT_ORDER 一致
+- P10 同時点の排他的所属: OK → OK 一致
+- P10 同時点二重所属: POPULATION_DUPLICATE → POPULATION_DUPLICATE 一致
+- P10 次の時点で移管後・総数保存: OK → OK 一致
+- P10 集約数の不整合: POPULATION_BALANCE → POPULATION_BALANCE 一致
+- P11 最終1席・独立2要求: CAPACITY_DENIED → CAPACITY_DENIED 一致
+- P11 容量だけ2へ変更: OK → OK 一致
+- P11 保存再読込・同じ要求再送: CAPACITY_DENIED → CAPACITY_DENIED 一致
+- P11 隣接する半開区間: OK → OK 一致
+- P11 プール欠落は容量否認ではない: POOL_UNRESOLVED → POOL_UNRESOLVED 一致
+- P11 同ID異なる要求内容: RETRY_PAYLOAD_MISMATCH → RETRY_PAYLOAD_MISMATCH 一致
+- P13 正しいコマンドの確定結果: OK → OK 一致
+- P13 完了前に成功確定: OUTCOME_STAGE → OUTCOME_STAGE 一致
+- P13 実在する別コマンドの確定結果: COMMAND_RECEIPT_MISMATCH → COMMAND_RECEIPT_MISMATCH 一致
+- P13 同ID異なる内容: COMMAND_RECEIPT_MISMATCH → COMMAND_RECEIPT_MISMATCH 一致
+- P13 別因果イベント: COMMIT_CAUSALITY → COMMIT_CAUSALITY 一致
+- P13 旧権威: AUTHORITY_EPOCH → AUTHORITY_EPOCH 一致
+
+
+# 残件・順序
+前回B01〜B14は消さない。P01–13の具体的な補完契約と限定人工検査が完成しても、ゲートは未合格。
+
+- B01: 全116種類の完全参照の解決表、版移行、実権威、実CommitEventの接続未検証。
+- B02/B03/B04/B09/B10/B11: 13例の規定と限定試験は補完。全状態、実台帳、異枝・複数人、保存失敗、実知覚/実物/性能は未確認。
+- B05/B06/B07: 世界基準・国/地理/歴史・物理暦、人体原画、代表地区と素材/参照原本の正本採用不足。W133座位のJ5とJ6を別入力として根拠・来歴を整理。F17の静止外観と動作・接触は別試験。
+- B08/B12/B13: 32章の行動別入力・代表ケース・閾値、制度/文化/実作品の根拠と条件、気候・人口予算。既存826候補を実装証明としない。
+- B14: AUTH未承認。W130 22段階の依存関係・制作開始要件を変更しない。
+
+推奨順：次は PRE-2（固定世界の基準設定・参照原本・候補整合）を整理し、PRE-3（代表実証と個別合格条件）を具体化。I-CONTRACTの残る実参照仕様と検証を並行設計として保持し、I-COUNTRY/I-REF/I-SLICEを根拠付きで満たしてから制作開始について明示確認。既存のW141/W142限定検証・人体外観不合格・気候課題を保存し、Windows実機や全体採用を推定しない。
