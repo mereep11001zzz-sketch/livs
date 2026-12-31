@@ -2,7 +2,7 @@
 from pathlib import Path
 import json,csv,numpy as np
 P=Path(__file__).resolve().parent;B=P.parent
-cases=['TEST15','WARM15','HALF15','COLD15','OFF15','FINE30','ANNUAL10']
+cases=['TEST15','WARM15','HALF15','COLD15','OFF15','FINE30','ANNUAL10','ANNUAL_OFF10']
 rec={}; fields={}
 for label in cases:
     f=P/f'{label}-audit.json'
@@ -13,7 +13,7 @@ for label in cases:
     rec[label]={'status':'completed','days':a['days_per_run_year'],'H':a['H'],'W':a['W'],'dt_rad':a['physical_dt_seconds'],'dt_transport':a['transport_dtmax'],'init':a['init'],'transport':a['transport_enabled'],'thermal_ledger_pass':a['max_step_heat_residual_Jm2']<.01,'water_ledger_pass':a['max_step_water_residual_mm']<1e-7,'salt_ledger_pass':a['max_salt_residual_kg_m2']<1e-8,'dry_mass_ledger_pass':t['max_dry_error']<1e-7,'brine_domain_pass':a['max_salinity_psu']<=80.001,'annual_TOA_pass':abs(p['net_TOA_Wm2'])<=1 if a['days_per_run_year']==365 else None,'global_climate_qualified':False,'period':p,'transport_metrics':t}
     fields[label]=np.load(P/f'{label}-year1.npz')
 comp={}
-for name,a,b in [('transport_effect','OFF15','WARM15'),('half_time','WARM15','HALF15'),('warm_cold','WARM15','COLD15'),('resolution','WARM15','FINE30')]:
+for name,a,b in [('transport_effect','OFF15','WARM15'),('half_time','WARM15','HALF15'),('warm_cold','WARM15','COLD15'),('resolution','WARM15','FINE30'),('annual_transport_effect','ANNUAL_OFF10','ANNUAL10')]:
     if a not in fields or b not in fields:continue
     q={}
     for key in fields[a].files:
