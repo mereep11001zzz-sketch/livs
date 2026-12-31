@@ -15,3 +15,4 @@ for job in "BUDGET_HIGH10 10 30 4 warm 100 1 1 160000 band" "BUDGET_SMALL10 10 3
  python -u budget_probe.py "$@" > "$1.log" 2>&1
 done
 python budget_diagnostics.py
+python finalize_extra.py
