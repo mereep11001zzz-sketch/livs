@@ -20,6 +20,16 @@ for name,a,b in [('transport_effect','OFF15','WARM15'),('half_time','WARM15','HA
         x=fields[a][key].astype(float);y=fields[b][key].astype(float)
         if y.shape[0]==2*x.shape[0]:y=y.reshape(x.shape[0],2,x.shape[1],2).mean((1,3))
         q[key]={'rms':float(np.sqrt(np.mean((x-y)**2))),'mean_delta':float((y-x).mean())}
+    # Retain unweighted masked comparison above; a physical wet-area comparison separately
+    # aggregates the finer grid with its actual fractional surface area.
+    wa=np.load(P/f'{a}-monthly.npz')['sea'];wb=np.load(P/f'{b}-monthly.npz')['sea']
+    xa=fields[a]['sea_C'].astype(float);yb=fields[b]['sea_C'].astype(float)
+    if wb.shape[0]==2*wa.shape[0]:
+        weights=wb.reshape(wa.shape[0],2,wa.shape[1],2).sum((1,3))
+        weighted=(yb*wb).reshape(wa.shape[0],2,wa.shape[1],2).sum((1,3))
+        yb=np.divide(weighted,weights,out=np.zeros_like(weighted),where=weights>0);wb=weights/4
+    common=np.minimum(wa,wb)
+    q['sea_wet_area_weighted_RMS_C']=float(np.sqrt(np.sum((xa-yb)**2*common)/common.sum()))
     for key in ['land_rain_mm','land_runoff_mm']:
         x=rec[a]['period'][key];y=rec[b]['period'][key]
         q[key+'_relative_percent']=100*(y-x)/max(abs(x),1e-12)
