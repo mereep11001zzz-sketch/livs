@@ -2,6 +2,7 @@
 import json,csv,pathlib,sys
 P=pathlib.Path(__file__).resolve().parent
 r=json.loads((P/'comparison.json').read_text()); c=r['cases'];m=r['matched_comparisons']
+assert all(x['status']=='completed' for x in c.values()), 'Not all original cases completed; do not regenerate completed report.'
 rows=list(csv.DictReader((P/'island-screening.tsv').open(),delimiter='\t'))
 def region(name):
  rr=[i for i in rows if i['case']==name and i['island']=='南凪本島']
