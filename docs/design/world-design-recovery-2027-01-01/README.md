@@ -19,3 +19,6 @@
 3. コミット後にリモートrefのSHAとファイル一覧・内容ハッシュを確認し、固定リンクを渡す。ブランチ更新未成立なら未反映と明記し、完了扱いにしない。
 4. 次の設計・開発へ進む前に採用・検証・未達を更新。設計候補の採用範囲と製品実装/Windows実機・本人受入は分離。
 5. 現在の次工程は湿潤大気・海流・海氷の連成と365日全球気候再検証。先に今回のGitHub復旧・欠落監査を終える。
+
+## 復旧結果の照合
+[PUBLICATION_STATUS.md](PUBLICATION_STATUS.md)、[DECISION-COVERAGE-AUDIT.json](DECISION-COVERAGE-AUDIT.json)、[REMOTE_VERIFICATION.json](REMOTE_VERIFICATION.json)、[PUSH-GROUPS.tsv](PUSH-GROUPS.tsv) から確認できる。GitHubで開発する際は必要な作業範囲だけを部分クローン/疎チェックアウトすることもできる（履歴・アーカイブは保持、巨大原本を毎回ダウンロードする必要はない）。
