@@ -381,3 +381,6 @@
 
 ### 外部技術・スキル横断調査 R01（2027-01-02 JST）
 - [13資料・全32章と18基盤への適用](external-tech-review-2027-01-02/README.md)／[90リポジトリの一次メタデータ台帳](external-tech-review-2027-01-02/REPOSITORY-REGISTER.json)。CPU Cloud、分離した制作環境、別GPU実行環境、Windows実機を区別。候補調査のみ、導入・認定・不足閉鎖・製品採用0。
+
+### CPU Cloud技術原本取得 R01（2027-01-02 JST）
+- [99候補の技術原本・CPU環境と実証](oss-acquisition-r01/README.md)／[固定ロック](oss-acquisition-r01/SOURCE-LOCK.json)／[全32章・18基盤適用](oss-acquisition-r01/COVERAGE.json)／[進捗図](oss-acquisition-r01/LIVS-OSS-acquisition-R01.png)。97候補取得、2権利保留。Blender 5.3.1 CPU家具66、Jolt CPU、meshoptimizer、数値・形状・台帳の限定試験。外部GPUサービスなし、物理GPUなし。本番許可・不足閉鎖・新規スキル認定0。

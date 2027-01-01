@@ -1,0 +1,93 @@
+{
+  "versions": {
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "trimesh": "5.2.6",
+    "scikit-fem": "13.1.0",
+    "networkx": "3.7",
+    "pint": "0.26.2",
+    "shapely": "2.2.0",
+    "simpy": "4.1.2",
+    "xarray": "2026.12.0",
+    "meshio": "5.3.5"
+  },
+  "checks": [
+    {
+      "name": "SciPy analytic integral",
+      "pass": true,
+      "observed": 0.33333333333333337
+    },
+    {
+      "name": "NumPy matrix",
+      "pass": true,
+      "observed": [
+        [
+          7.0,
+          10.0
+        ],
+        [
+          15.0,
+          22.0
+        ]
+      ]
+    },
+    {
+      "name": "scikit-fem constant nullspace",
+      "pass": true,
+      "observed": 0.0
+    },
+    {
+      "name": "trimesh box volume",
+      "pass": true,
+      "observed": 6.0
+    },
+    {
+      "name": "Shapely overlap",
+      "pass": true,
+      "observed": 0.25
+    },
+    {
+      "name": "NetworkX directed route",
+      "pass": true,
+      "observed": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    {
+      "name": "Pint units",
+      "pass": true,
+      "observed": 300.0
+    },
+    {
+      "name": "xarray temporal sum",
+      "pass": true,
+      "observed": 9
+    },
+    {
+      "name": "SimPy finite supply",
+      "pass": true,
+      "observed": 1
+    },
+    {
+      "name": "meshio triangle",
+      "pass": true,
+      "observed": [
+        [
+          0,
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "name": "SQLite prevents negative stock",
+      "pass": true,
+      "observed": 2
+    }
+  ],
+  "passed": 11,
+  "actual_gpu": false,
+  "production_authorization": false
+}
