@@ -308,3 +308,8 @@
 
 - [粒径・凝集・着氷・雨雪放射](world-physical-climate-qualification-r11/README.md)：52柱（30完走・22有効径外停止）、局所57、落下36、独立Mie60、粒径積分144、氷形状100、放射40＋R10スナップショット96。質量・熱保存は限定成立、冷雪の別速度は改善、混相と暖層・粒径分布・雪形状・全球は未採用。
 - [再取得照合](world-physical-climate-qualification-r11/FINAL-VERIFICATION.json)：固定3d07258、48原本・10分割・44直接パス一致、19合格/5不合格を完全再現。
+
+### 世界物理資格試験 R12（2027-01-01）
+
+- [粒径分布・凝集・着氷・破砕](world-physical-climate-qualification-r12/README.md)：64柱＋有限初期分布9柱、局所・落下・PySDM独立実行。混相・均質凍結は完走、雪の上限外・破砕閉鎖・降水・収束は未合格。固定ピボット64/96区間のみ定数核二次モーメント合格。物理・全球採用無し。
+- [再取得照合](world-physical-climate-qualification-r12/FINAL-VERIFICATION.json)：固定1e7d607、63原本・32分割・76直接パス完全一致、35監査26限定合格/9不合格を再現。
