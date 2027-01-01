@@ -339,3 +339,8 @@
 - [R18固定原本・19条件・判定](world-physical-climate-qualification-r18/README.md)／[再取得照合結果](world-physical-climate-qualification-r18/FINAL-VERIFICATION.json)。
 - 全19条件完走、259判定中236限定合格・23不合格。5保存台帳・適応誤差制御・無衝突同一性合格。混相柱の許容値収束4比較中1合格、固定細分・相互比較不合格。
 - 30分割、78取得パス、87原本のSHA256照合、監査の再実行一致を確認。局所積分適格性と全球物理・本番採用を区別。
+
+### 全球気候物理適格性 R19（再衝突・粒径再集約・積分分離）
+- [R19固定原本・245解析箱・11降水柱](world-physical-climate-qualification-r19/README.md)／[再取得照合結果](world-physical-climate-qualification-r19/FINAL-VERIFICATION.json)。
+- 全256条件実行、1697判定中1472限定合格・225不合格。5保存台帳合格。解析箱では二次モーメント保持と保存二段階積分の改善、実柱では内部時間刻み・区分内代表群感度未収束。
+- 23分割、83取得パス、88原本のSHA256照合、監査再実行一致。見やすい固定刻み表示の[レビュー図](world-physical-climate-qualification-r19/column-integration-review.png)は同じ数値からの再描画。全球物理・本番採用未成立。
