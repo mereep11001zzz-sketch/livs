@@ -1,0 +1,338 @@
+{
+  "checks": {
+    "80_column_cases": true,
+    "water": true,
+    "enthalpy_water_PE": true,
+    "nonnegative": true,
+    "seeded_WBF": true,
+    "supercooled_liquid_persists": true,
+    "local_H": true,
+    "local_water": true,
+    "clear_no_precip": true,
+    "cold_snow_sublimates": true,
+    "cold_snow_ground": true,
+    "warm_nose_melt": true,
+    "homogeneous_freeze": true,
+    "actual_WSM6_40": true,
+    "moment_quadrature_54": true,
+    "R09_unchanged_4": true,
+    "official_allsky_7008": true,
+    "radiation_heating_ledger": true,
+    "micro_to_radiation_24": true,
+    "cloud_comparison_48": true,
+    "latent_36": true,
+    "fixed_screen_moment": true
+  },
+  "passed": 22,
+  "total": 22,
+  "moment_convergence": [
+    {
+      "case": "clear",
+      "dt_abs": 0.0,
+      "grid_abs": 0.0,
+      "pass_screen": true
+    },
+    {
+      "case": "cold_snow",
+      "dt_abs": 0.00040927504184740116,
+      "grid_abs": 0.007579239257455406,
+      "pass_screen": true
+    },
+    {
+      "case": "dry_snow",
+      "dt_abs": 0.0,
+      "grid_abs": 0.0,
+      "pass_screen": true
+    },
+    {
+      "case": "homogeneous_cold",
+      "dt_abs": 0.0,
+      "grid_abs": 0.0,
+      "pass_screen": true
+    },
+    {
+      "case": "mixed_seeded",
+      "dt_abs": 0.0,
+      "grid_abs": 0.0,
+      "pass_screen": true
+    },
+    {
+      "case": "supercooled_unseeded",
+      "dt_abs": 0.0,
+      "grid_abs": 0.0,
+      "pass_screen": true
+    },
+    {
+      "case": "warm_cloud",
+      "dt_abs": 0.0,
+      "grid_abs": 0.0,
+      "pass_screen": true
+    },
+    {
+      "case": "warm_nose_snow",
+      "dt_abs": 8.19063646950724e-05,
+      "grid_abs": 0.0028646664160436597,
+      "pass_screen": true
+    }
+  ],
+  "constant_convergence": [
+    {
+      "case": "clear",
+      "dt_abs": 0.0,
+      "grid_abs": 0.0,
+      "pass_screen": true
+    },
+    {
+      "case": "cold_snow",
+      "dt_abs": 0.0002083044116049093,
+      "grid_abs": 0.002246860951289509,
+      "pass_screen": true
+    },
+    {
+      "case": "dry_snow",
+      "dt_abs": 0.0,
+      "grid_abs": 0.0,
+      "pass_screen": true
+    },
+    {
+      "case": "homogeneous_cold",
+      "dt_abs": 0.00032184749797631307,
+      "grid_abs": 0.0012362083705815957,
+      "pass_screen": true
+    },
+    {
+      "case": "mixed_seeded",
+      "dt_abs": 0.0,
+      "grid_abs": 0.0,
+      "pass_screen": true
+    },
+    {
+      "case": "supercooled_unseeded",
+      "dt_abs": 0.0,
+      "grid_abs": 0.0,
+      "pass_screen": true
+    },
+    {
+      "case": "warm_cloud",
+      "dt_abs": 0.0,
+      "grid_abs": 0.0,
+      "pass_screen": true
+    },
+    {
+      "case": "warm_nose_snow",
+      "dt_abs": 0.0001936324823836877,
+      "grid_abs": 0.0006949594705520923,
+      "pass_screen": true
+    }
+  ],
+  "allsky_screen": [
+    {
+      "key": "lw256-72",
+      "rmse": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "max_abs": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mean_absorption_bias": 0.0,
+      "closure": 0.0,
+      "passes": true
+    },
+    {
+      "key": "sw224-72",
+      "rmse": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "max_abs": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mean_absorption_bias": 0.0,
+      "closure": 0.0,
+      "passes": true
+    },
+    {
+      "key": "lw128-72",
+      "rmse": [
+        0.1538510013625972,
+        0.04166767461686506,
+        0.12492717231168109
+      ],
+      "max_abs": [
+        0.2138529789160657,
+        0.07075051823903777,
+        0.2193163368328328
+      ],
+      "mean_absorption_bias": 0.11231881922239732,
+      "closure": 0.0,
+      "passes": true
+    },
+    {
+      "key": "sw112-72",
+      "rmse": [
+        0.09363466642876357,
+        0.2941226874244135,
+        0.3617453589678919
+      ],
+      "max_abs": [
+        0.16696518529852256,
+        0.4384588895338766,
+        0.508336924715195
+      ],
+      "mean_absorption_bias": 0.3466388411313724,
+      "closure": 0.0,
+      "passes": true
+    },
+    {
+      "key": "lw128-36",
+      "rmse": [
+        3.595815676336515,
+        1.2462335232773973,
+        4.179658849063408
+      ],
+      "max_abs": [
+        5.890104346111826,
+        3.1198413032981307,
+        6.224612743389599
+      ],
+      "mean_absorption_bias": 2.271766673048726,
+      "closure": 0.0,
+      "passes": false
+    },
+    {
+      "key": "sw112-12",
+      "rmse": [
+        8.895129948634878,
+        1.5398776212400072,
+        9.328094833822963
+      ],
+      "max_abs": [
+        20.060076197661147,
+        4.915018457486255,
+        24.205509164743546
+      ],
+      "mean_absorption_bias": -0.8866033790293321,
+      "closure": 0.0,
+      "passes": false
+    },
+    {
+      "key": "sw112-6",
+      "rmse": [
+        9.777192204506473,
+        2.2207898873581127,
+        10.092275084124479
+      ],
+      "max_abs": [
+        24.854308462105337,
+        6.197708756587147,
+        24.337957765225212
+      ],
+      "mean_absorption_bias": -6.038513862472018,
+      "closure": 0.0,
+      "passes": false
+    },
+    {
+      "key": "lw128-36-adaptive",
+      "rmse": [
+        0.5125572688107248,
+        0.32226331664411384,
+        0.8183609690924109
+      ],
+      "max_abs": [
+        0.8325000221099117,
+        0.42824548289945596,
+        1.252128532288566
+      ],
+      "mean_absorption_bias": 0.7993247528682298,
+      "passes": true
+    },
+    {
+      "key": "lw128-24-adaptive",
+      "rmse": [
+        1.0918786253172914,
+        0.808906915144434,
+        1.8112845316549233
+      ],
+      "max_abs": [
+        1.7176149597367498,
+        0.9921198481185911,
+        2.6587528395645563
+      ],
+      "mean_absorption_bias": 1.7875267305403924,
+      "passes": false
+    },
+    {
+      "key": "lw128-12-adaptive",
+      "rmse": [
+        4.097534994929962,
+        3.105276533870825,
+        6.956789730189572
+      ],
+      "max_abs": [
+        6.325381445288656,
+        3.7925738040289048,
+        10.041840693168353
+      ],
+      "mean_absorption_bias": 6.860229887141799,
+      "passes": false
+    },
+    {
+      "key": "sw112-24-adaptive",
+      "rmse": [
+        0.1176093940203903,
+        0.24089780674094693,
+        0.33084272465659204
+      ],
+      "max_abs": [
+        0.24610643936046017,
+        0.3430571948991883,
+        0.4361539336051692
+      ],
+      "mean_absorption_bias": 0.3230933124326807,
+      "passes": true
+    },
+    {
+      "key": "sw112-12-adaptive",
+      "rmse": [
+        0.2075946956832797,
+        0.13284800454901172,
+        0.23057020579639342
+      ],
+      "max_abs": [
+        0.47812844742895777,
+        0.3634173604808666,
+        0.44099422523612475
+      ],
+      "mean_absorption_bias": -0.20163603813884082,
+      "passes": true
+    },
+    {
+      "key": "sw112-6-adaptive",
+      "rmse": [
+        0.95450168279178,
+        1.2488408048867832,
+        1.730557790943381
+      ],
+      "max_abs": [
+        2.4725406544029056,
+        2.4674347606478477,
+        2.4774103361400535
+      ],
+      "mean_absorption_bias": -1.6557011080263866,
+      "passes": false
+    }
+  ],
+  "max_water": 6.881311338930819e-16,
+  "max_energy": 5.379019914105777e-16,
+  "max_WSM6_water_residual": 0.0025964389471454965,
+  "max_micro_radiation_H": 1.723933561015906e-17,
+  "production_authorized": false,
+  "global_climate": "NOT_RETESTED / previous FAIL"
+}
