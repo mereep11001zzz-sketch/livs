@@ -4,6 +4,7 @@ export OPENBLAS_NUM_THREADS=1 NUMBA_NUM_THREADS=1
 python box_factorial.py
 python pivot_box.py
 python compare_projection.py
+python moment2_box.py
 python rk_controls.py
 python run_matrix.py
 python run_cohort.py

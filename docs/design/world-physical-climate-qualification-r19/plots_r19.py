@@ -15,10 +15,13 @@ for m in range(5):
 for a,title in zip(ax,['総粒数誤差','質量分布L1誤差']):
  a.set_xscale('log');a.set_yscale('log');a.invert_xaxis();a.set_xticks(steps,[str(x) for x in steps]);a.set_xlabel('時間刻み（小さいほど厳密 →）');a.set_ylabel('解析解からの誤差（%）');a.set_title(title);a.legend(fontsize=9);a.grid(True,alpha=.15)
 fig.suptitle('R19｜整数質量格子で積分と生成物の再衝突を比較',fontsize=15);finish(fig,'box-integration')
-fig,ax=plt.subplots(1,2,figsize=(10,4.5),layout='constrained');g=[16,32,64,128];i=np.arange(4);w=.35
-for z,label,col,off in [(b,'移動平均','#215da3',-w/2),(p,'固定ピボット','#b56a2b',w/2)]:
+fig,ax=plt.subplots(1,2,figsize=(10,4.5),layout='constrained');g=[16,32,64,128];i=np.arange(4);w=.25
+for z,label,col,off in [(b,'移動平均','#215da3',-w),(p,'固定ピボット','#b56a2b',0.)]:
  a=[r(z,gg,4,.0625) for gg in g];ax[0].bar(i+off,[x['M2_error']*100 for x in a],w,label=label,color=col)
  a2=[next(x for x in pr if x['key']==a0['key']) for a0 in a];ax[1].bar(i+off,[x['mass_CDF_W1_over_mass_weighted_mean']*100 for x in a2],w,label=label,color=col)
+m2=json.load(open('moment2-results.json'));a=[next(x for x in m2 if x['grid']==gg and x['dt']==.0625) for gg in g]
+ax[0].bar(i+w,[x['M2_error']*100 for x in a],w,label='二次モーメント保持',color='#3b8c73')
+ax[1].bar(i+w,[x['mass_CDF_W1_over_mass_weighted_mean']*100 for x in a],w,label='二次モーメント保持',color='#3b8c73')
 for a,title in zip(ax,['質量二次モーメント誤差','共通質量軸CDF距離']):
  a.set_xticks(i,[str(x) for x in g]);a.set_xlabel('粒径区分数');a.set_ylabel('正規化誤差（%）');a.set_title(title);a.legend();a.grid(True,axis='y',alpha=.2)
 fig.suptitle('R19｜時間刻みを同じにした粒径集約の比較（SSPRK2・0.0625）',fontsize=14);finish(fig,'box-aggregation')
