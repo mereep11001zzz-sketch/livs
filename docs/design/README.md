@@ -329,3 +329,8 @@
 ### 世界物理気候 R16｜粒径分布・消失粒数・刻み収束
 - [R16検証原本](world-physical-climate-qualification-r16/README.md)・[監査](world-physical-climate-qualification-r16/audit-results.json)・[独立再取得照合](world-physical-climate-qualification-r16/FINAL-VERIFICATION.json)。
 - 66条件取得・65柱完走・1件は初期域外停止。区分内4群の局所消失個数誤差6.568→1.725%、混相粒子の同時交換局所10秒刻み110.774→0.0592%。衝突なしの混相柱刻み収束、衝突ありの未収束、個数と熱の制限順序の実ルーチン6反例を保存。682判定610限定合格・72不合格、7条件の累積台帳基準超過。途中56・65条件の原本も固定保存し、全66条件を再構成・監査する。全球・本番採用なし。
+
+### 全球気候物理適格性 R17（衝突予算・時間積分）
+- [R17固定原本・全30降水柱・局所比較・判定](world-physical-climate-qualification-r17/README.md)／[再取得照合結果](world-physical-climate-qualification-r17/FINAL-VERIFICATION.json)。
+- 30/30完走、418判定中363限定合格・55不合格。保存5台帳は全条件合格。外側刻みの依存は縮小、衝突内部刻みは6組全て不合格。
+- 52分割原本（中間46＋最終6）、計110取得パス、69＋65復元原本、30柱統合配列と監査再実行の一致を確認。正式採用・全球成立・本番実装を意味しない。
