@@ -317,3 +317,7 @@
 ### 世界物理気候 R13｜氷粒形状・着氷履歴・破砕
 - [R13検証原本](world-physical-climate-qualification-r13/README.md)・[監査](world-physical-climate-qualification-r13/audit-results.json)・[独立再取得照合](world-physical-climate-qualification-r13/FINAL-VERIFICATION.json)。
 - R12の粒径上限直前の誤判定を再現し、同一限界で実質量保持コホートの20局所条件を照合。降雪柱3条件の元停止は再現。8形状、1,504保留点評価、HW10 144条件、P3 180条件＋12履歴、破砕実験9件を比較。36判定中25限定合格・11不合格。全62原本・56直接パス一致。全球、本番採用は未成立。
+
+### 世界物理気候 R14｜氷粒状態・降雪柱連成
+- [R14検証原本](world-physical-climate-qualification-r14/README.md)・[監査](world-physical-climate-qualification-r14/audit-results.json)・[再取得照合](world-physical-climate-qualification-r14/FINAL-VERIFICATION.json)。
+- 粒数・実質量・着氷質量・着氷体積を別々に保持。旧4版の実行失敗も保存し、v5は57柱中50完走7物理域外停止。有限分布の基準冷雪・暖層雪・乾燥雪3条件で完走を確認、降水量差と混相の刻み収束、板状集合冷雪、幾何参照・破砕・全球は未合格。93局所対照＋独立対照、70判定51限定合格・19不合格。全75原本・143直接パス・88分割の照合結果は上記参照。本番採用なし。
