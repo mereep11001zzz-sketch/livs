@@ -1,0 +1,24 @@
+{
+  "status": "exploratory local integration, not production",
+  "parent": "d1631d4cb34314ca8c7f3d6f22221e12d0fe820f",
+  "run_world_seconds": 1800,
+  "original_R12_gates": "GATES-FROZEN.json unchanged",
+  "physical_mass_max_kg": 0.00041887902047863917,
+  "lower_embryo_policy": "actual means below min retained in first interval, reported, not clamped",
+  "state": [
+    "number",
+    "mass",
+    "rime_mass",
+    "rime_volume"
+  ],
+  "initial_rime": "zero: R10 initial input has no measured rime properties",
+  "mode_A": "moving mean + R12 proxy fall and collision, no ice fragmentation, exact finite interval mass means",
+  "mode_B": "moving mean + Yang dry shape, HW10 fall, rime density P3, same R12 kernels, no ice fragmentation",
+  "mode_C": "mode B plus R13 exploratory chipping with A=1e6 m^-2, C=38600 J^-1, work=0.05 J/m2, efficiency 0.1, fragment mass fraction .001; uncalibrated; 20% of ice-pair collision events chip and 80% aggregate (sensitivity, not fit)",
+  "unmatched_geometry": "R12 proxy dry size with rime pore-fill approximation, record mass fraction; not qualified",
+  "sublimation_melting": "proportional loss of dry/rime mass/rime volume; locally conserved; physically unvalidated partition",
+  "shape": "column_8elements baseline, plate_10elements sensitivity",
+  "numerical_tolerance": 1e-10,
+  "physical_acceptance_requires": "R12 ground difference <=0.05 kg/m2; grid convergence <=10% using .03 kg/m2 absolute floor; no unresolved domain mass above R12 frozen threshold; observed rimed geometry and fragment validation beyond R14",
+  "machine_trace": "per-cell per-phase reservoir for all four representable components below 1e-200 absolute; distinct from physical overflow; number/mass/rime/volume included in ledger; no positive material deletion, no dynamics at trace scale; invalid orphan state with an exactly zero mass/count component can be put in trace only if all four components <1e-30, otherwise stop. Valid positive particles are not subject to that broader threshold. Full evaporation is exact; per-particle growth, gather before scatter."
+}

@@ -1,0 +1,640 @@
+{
+  "passed": 51,
+  "failed": 19,
+  "gates": [
+    {
+      "name": "matrix attempted and recorded",
+      "status": "PASS",
+      "actual": {
+        "expected": 57,
+        "recorded": 57
+      },
+      "criteria": "all matrix cases accounted for; not necessarily complete"
+    },
+    {
+      "name": "chipping work capped at 10% of collision energy",
+      "status": "PASS",
+      "actual": 0.0009164236475269111,
+      "criteria": "exploratory R13 energy cap, not experimental validation"
+    },
+    {
+      "name": "all columns ran full 1800 s",
+      "status": "FAIL",
+      "actual": 50,
+      "criteria": "R12 1800s criterion, genuine initial overflow stops kept"
+    },
+    {
+      "name": "ledger water_relative",
+      "status": "PASS",
+      "actual": 7.27799570881936e-15,
+      "criteria": "frozen R12 1e-10 (rime mass/volume use same tolerance), recorded steps"
+    },
+    {
+      "name": "ledger energy_relative",
+      "status": "PASS",
+      "actual": 1.2871140942530114e-15,
+      "criteria": "frozen R12 1e-10 (rime mass/volume use same tolerance), recorded steps"
+    },
+    {
+      "name": "ledger number_relative",
+      "status": "PASS",
+      "actual": 3.401389123771349e-11,
+      "criteria": "frozen R12 1e-10 (rime mass/volume use same tolerance), recorded steps"
+    },
+    {
+      "name": "ledger rime_relative",
+      "status": "PASS",
+      "actual": 1.7538746303957344e-11,
+      "criteria": "frozen R12 1e-10 (rime mass/volume use same tolerance), recorded steps"
+    },
+    {
+      "name": "ledger rime_volume_relative",
+      "status": "PASS",
+      "actual": 2.1514577891728302e-11,
+      "criteria": "frozen R12 1e-10 (rime mass/volume use same tolerance), recorded steps"
+    },
+    {
+      "name": "numerical trace mass negligible",
+      "status": "PASS",
+      "actual": 9.502562882571513e-200,
+      "criteria": "machine-scale residual not physical overflow; numerical criterion"
+    },
+    {
+      "name": "numerical trace number negligible",
+      "status": "PASS",
+      "actual": 1.2226192057605308e-195,
+      "criteria": "machine trace count (absolute m^-2)"
+    },
+    {
+      "name": "local edge",
+      "status": "PASS",
+      "actual": 9.71445146547012e-17,
+      "criteria": "frozen R12 1e-10 for exact arithmetic local checks"
+    },
+    {
+      "name": "local fallout",
+      "status": "PASS",
+      "actual": 0.0,
+      "criteria": "frozen R12 1e-10 for exact arithmetic local checks"
+    },
+    {
+      "name": "local phase",
+      "status": "PASS",
+      "actual": 5.2939559203393765e-17,
+      "criteria": "frozen R12 1e-10 for exact arithmetic local checks"
+    },
+    {
+      "name": "local riming_pair",
+      "status": "PASS",
+      "actual": 1.1820647777315122e-16,
+      "criteria": "frozen R12 1e-10 for exact arithmetic local checks"
+    },
+    {
+      "name": "local vapor_state",
+      "status": "PASS",
+      "actual": 0.0,
+      "criteria": "frozen R12 1e-10 for exact arithmetic local checks"
+    },
+    {
+      "name": "local geometry",
+      "status": "PASS",
+      "actual": 3.3306690738754696e-16,
+      "criteria": "frozen R12 1e-10 for exact arithmetic local checks"
+    },
+    {
+      "name": "within-bin second moment B32",
+      "status": "FAIL",
+      "actual": 0.19514221974137191,
+      "criteria": "R12 3% moment tolerance, manufactured near-edge unequal/equal mixtures"
+    },
+    {
+      "name": "within-bin second moment B48",
+      "status": "FAIL",
+      "actual": 0.0877853320407247,
+      "criteria": "R12 3% moment tolerance, manufactured near-edge unequal/equal mixtures"
+    },
+    {
+      "name": "within-bin second moment B64",
+      "status": "FAIL",
+      "actual": 0.050178096604849176,
+      "criteria": "R12 3% moment tolerance, manufactured near-edge unequal/equal mixtures"
+    },
+    {
+      "name": "within-bin second moment B96",
+      "status": "PASS",
+      "actual": 0.02315549908584269,
+      "criteria": "R12 3% moment tolerance, manufactured near-edge unequal/equal mixtures"
+    },
+    {
+      "name": "gather before scatter exact trace preservation",
+      "status": "PASS",
+      "actual": [
+        [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "criteria": "paired original/fixed manufactured cancellation; preserve every component"
+    },
+    {
+      "name": "machine trace never masks real overflow",
+      "status": "PASS",
+      "actual": {
+        "kind": "tiny_true_overflow",
+        "trace_number": 0.0,
+        "physical_overflow": 4.6076692252650305e-214,
+        "physical_number": 1e-210
+      },
+      "criteria": "even tiny above physical mass limit classified separately"
+    },
+    {
+      "name": "orphan count remains in trace ledger",
+      "status": "PASS",
+      "actual": {
+        "kind": "orphan_v4",
+        "valid": true,
+        "retained_count": 2.6564536258496465e-195,
+        "live_count": 0.0,
+        "mass": 0.0
+      },
+      "criteria": "exact-zero mass count residue stays accounted"
+    },
+    {
+      "name": "inconsistent tiny orphan preserved and non-negligible invalid state refused",
+      "status": "PASS",
+      "actual": [
+        {
+          "input_mass": 1e-100,
+          "valid": true,
+          "live": 0.0,
+          "trace": 1e-100
+        },
+        {
+          "input_mass": 1e-20,
+          "valid": false,
+          "live": 1e-20,
+          "trace": 0.0
+        }
+      ],
+      "criteria": "no positive water deletion; only explicitly machine-scale orphan allowed"
+    },
+    {
+      "name": "exact full evaporation",
+      "status": "PASS",
+      "actual": {
+        "kind": "exact_full_evaporation",
+        "mass": 0.0,
+        "count": 0.0,
+        "dissolved": 1.0,
+        "rime_removed": 2e-09,
+        "volume_removed": 6.666666666666667e-12,
+        "transfer": -1e-08
+      },
+      "criteria": "complete loss of particle mass tracked as vapor and count dissolution"
+    },
+    {
+      "name": "saved state interval and rime consistency",
+      "status": "PASS",
+      "actual": {
+        "bad": [],
+        "max_bin_violation": 0.0,
+        "min_rime_density": 159.4999999999777,
+        "max_rime_density": 900.0000000000036
+      },
+      "criteria": "mass/number interval, nonnegative, rime subset and density range"
+    },
+    {
+      "name": "ground reference clear",
+      "status": "PASS",
+      "actual": {
+        "WRF": 0.0,
+        "R14": 0.0,
+        "complete": true
+      },
+      "criteria": "R12 absolute surface precipitation difference <=0.05 kg/m\u00b2; stopped output never treated as full ground value"
+    },
+    {
+      "name": "ground reference warm_cloud",
+      "status": "FAIL",
+      "actual": {
+        "WRF": 0.10323943199029399,
+        "R14": 2.8712898943690604e-13,
+        "complete": true
+      },
+      "criteria": "R12 absolute surface precipitation difference <=0.05 kg/m\u00b2; stopped output never treated as full ground value"
+    },
+    {
+      "name": "ground reference supercooled_unseeded",
+      "status": "FAIL",
+      "actual": {
+        "WRF": 0.20310013485421394,
+        "R14": 0.0031703749459161645,
+        "complete": true
+      },
+      "criteria": "R12 absolute surface precipitation difference <=0.05 kg/m\u00b2; stopped output never treated as full ground value"
+    },
+    {
+      "name": "ground reference mixed_seeded",
+      "status": "FAIL",
+      "actual": {
+        "WRF": 0.2089657438553759,
+        "R14": 0.022705464787647164,
+        "complete": true
+      },
+      "criteria": "R12 absolute surface precipitation difference <=0.05 kg/m\u00b2; stopped output never treated as full ground value"
+    },
+    {
+      "name": "dry geometry supported mixed_seeded",
+      "status": "FAIL",
+      "actual": 2.099877816601649e-09,
+      "criteria": "any unsupported proxy mass means no pure reference closure qualification"
+    },
+    {
+      "name": "ground reference cold_snow",
+      "status": "FAIL",
+      "actual": {
+        "WRF": 0.9032114357241768,
+        "R14": 1.418713314636694,
+        "complete": true
+      },
+      "criteria": "R12 absolute surface precipitation difference <=0.05 kg/m\u00b2; stopped output never treated as full ground value"
+    },
+    {
+      "name": "bounded snow full run cold_snow",
+      "status": "PASS",
+      "actual": 1800.0,
+      "criteria": "1800 world seconds, unchanged upper mass guard"
+    },
+    {
+      "name": "dry geometry supported cold_snow",
+      "status": "FAIL",
+      "actual": 0.000490120642625401,
+      "criteria": "any unsupported proxy mass means no pure reference closure qualification"
+    },
+    {
+      "name": "ground reference warm_nose_snow",
+      "status": "FAIL",
+      "actual": {
+        "WRF": 1.320808143864443,
+        "R14": 1.4026530339646461,
+        "complete": true
+      },
+      "criteria": "R12 absolute surface precipitation difference <=0.05 kg/m\u00b2; stopped output never treated as full ground value"
+    },
+    {
+      "name": "bounded snow full run warm_nose_snow",
+      "status": "PASS",
+      "actual": 1800.0,
+      "criteria": "1800 world seconds, unchanged upper mass guard"
+    },
+    {
+      "name": "dry geometry supported warm_nose_snow",
+      "status": "FAIL",
+      "actual": 0.00032643559668548626,
+      "criteria": "any unsupported proxy mass means no pure reference closure qualification"
+    },
+    {
+      "name": "ground reference dry_snow",
+      "status": "FAIL",
+      "actual": {
+        "WRF": 0.04501766354793779,
+        "R14": 1.2489889784154484,
+        "complete": true
+      },
+      "criteria": "R12 absolute surface precipitation difference <=0.05 kg/m\u00b2; stopped output never treated as full ground value"
+    },
+    {
+      "name": "bounded snow full run dry_snow",
+      "status": "PASS",
+      "actual": 1800.0,
+      "criteria": "1800 world seconds, unchanged upper mass guard"
+    },
+    {
+      "name": "dry geometry supported dry_snow",
+      "status": "FAIL",
+      "actual": 0.0007471899646358236,
+      "criteria": "any unsupported proxy mass means no pure reference closure qualification"
+    },
+    {
+      "name": "ground reference homogeneous_cold",
+      "status": "PASS",
+      "actual": {
+        "WRF": 0.00047050573188793515,
+        "R14": 0.004001045263605853,
+        "complete": true
+      },
+      "criteria": "R12 absolute surface precipitation difference <=0.05 kg/m\u00b2; stopped output never treated as full ground value"
+    },
+    {
+      "name": "dry geometry supported homogeneous_cold",
+      "status": "FAIL",
+      "actual": 9.10313127353532e-08,
+      "criteria": "any unsupported proxy mass means no pure reference closure qualification"
+    },
+    {
+      "name": "ground convergence cold_snow n40",
+      "status": "PASS",
+      "actual": {
+        "error": 0.0005089587364501824,
+        "tolerance": 0.1418713314636694,
+        "base_time": 1800.0,
+        "time": 1800.0
+      },
+      "criteria": "frozen R12 10% relative / .03 kg/m\u00b2 absolute floor, both complete"
+    },
+    {
+      "name": "ground convergence cold_snow n160",
+      "status": "PASS",
+      "actual": {
+        "error": 0.000237607231746928,
+        "tolerance": 0.1418713314636694,
+        "base_time": 1800.0,
+        "time": 1800.0
+      },
+      "criteria": "frozen R12 10% relative / .03 kg/m\u00b2 absolute floor, both complete"
+    },
+    {
+      "name": "ground convergence cold_snow B32",
+      "status": "PASS",
+      "actual": {
+        "error": 0.00018074900282227802,
+        "tolerance": 0.1418713314636694,
+        "base_time": 1800.0,
+        "time": 1800.0
+      },
+      "criteria": "frozen R12 10% relative / .03 kg/m\u00b2 absolute floor, both complete"
+    },
+    {
+      "name": "ground convergence cold_snow B64",
+      "status": "PASS",
+      "actual": {
+        "error": 4.773681144243369e-05,
+        "tolerance": 0.1418713314636694,
+        "base_time": 1800.0,
+        "time": 1800.0
+      },
+      "criteria": "frozen R12 10% relative / .03 kg/m\u00b2 absolute floor, both complete"
+    },
+    {
+      "name": "ground convergence cold_snow B96",
+      "status": "PASS",
+      "actual": {
+        "error": 3.60558076368811e-05,
+        "tolerance": 0.1418713314636694,
+        "base_time": 1800.0,
+        "time": 1800.0
+      },
+      "criteria": "frozen R12 10% relative / .03 kg/m\u00b2 absolute floor, both complete"
+    },
+    {
+      "name": "ground convergence cold_snow dt1.25",
+      "status": "PASS",
+      "actual": {
+        "error": 0.0005794119674404907,
+        "tolerance": 0.1418713314636694,
+        "base_time": 1800.0,
+        "time": 1800.0
+      },
+      "criteria": "frozen R12 10% relative / .03 kg/m\u00b2 absolute floor, both complete"
+    },
+    {
+      "name": "ground convergence warm_nose_snow n40",
+      "status": "PASS",
+      "actual": {
+        "error": 0.00046222915029447975,
+        "tolerance": 0.14026530339646462,
+        "base_time": 1800.0,
+        "time": 1800.0
+      },
+      "criteria": "frozen R12 10% relative / .03 kg/m\u00b2 absolute floor, both complete"
+    },
+    {
+      "name": "ground convergence warm_nose_snow n160",
+      "status": "PASS",
+      "actual": {
+        "error": 0.0002516950109878735,
+        "tolerance": 0.14026530339646462,
+        "base_time": 1800.0,
+        "time": 1800.0
+      },
+      "criteria": "frozen R12 10% relative / .03 kg/m\u00b2 absolute floor, both complete"
+    },
+    {
+      "name": "ground convergence warm_nose_snow B32",
+      "status": "PASS",
+      "actual": {
+        "error": 1.1368842946835045e-05,
+        "tolerance": 0.14026530339646462,
+        "base_time": 1800.0,
+        "time": 1800.0
+      },
+      "criteria": "frozen R12 10% relative / .03 kg/m\u00b2 absolute floor, both complete"
+    },
+    {
+      "name": "ground convergence warm_nose_snow B64",
+      "status": "PASS",
+      "actual": {
+        "error": 3.789643473650628e-05,
+        "tolerance": 0.14026530339646462,
+        "base_time": 1800.0,
+        "time": 1800.0
+      },
+      "criteria": "frozen R12 10% relative / .03 kg/m\u00b2 absolute floor, both complete"
+    },
+    {
+      "name": "ground convergence warm_nose_snow B96",
+      "status": "PASS",
+      "actual": {
+        "error": 2.476014252406067e-05,
+        "tolerance": 0.14026530339646462,
+        "base_time": 1800.0,
+        "time": 1800.0
+      },
+      "criteria": "frozen R12 10% relative / .03 kg/m\u00b2 absolute floor, both complete"
+    },
+    {
+      "name": "ground convergence warm_nose_snow dt1.25",
+      "status": "PASS",
+      "actual": {
+        "error": 0.0002996249072342305,
+        "tolerance": 0.14026530339646462,
+        "base_time": 1800.0,
+        "time": 1800.0
+      },
+      "criteria": "frozen R12 10% relative / .03 kg/m\u00b2 absolute floor, both complete"
+    },
+    {
+      "name": "ground convergence dry_snow n40",
+      "status": "PASS",
+      "actual": {
+        "error": 0.00023531972815304947,
+        "tolerance": 0.12489889784154484,
+        "base_time": 1800.0,
+        "time": 1800.0
+      },
+      "criteria": "frozen R12 10% relative / .03 kg/m\u00b2 absolute floor, both complete"
+    },
+    {
+      "name": "ground convergence dry_snow n160",
+      "status": "PASS",
+      "actual": {
+        "error": 2.3437936436554452e-05,
+        "tolerance": 0.12489889784154484,
+        "base_time": 1800.0,
+        "time": 1800.0
+      },
+      "criteria": "frozen R12 10% relative / .03 kg/m\u00b2 absolute floor, both complete"
+    },
+    {
+      "name": "ground convergence dry_snow B32",
+      "status": "PASS",
+      "actual": {
+        "error": 0.0009348949319285538,
+        "tolerance": 0.12489889784154484,
+        "base_time": 1800.0,
+        "time": 1800.0
+      },
+      "criteria": "frozen R12 10% relative / .03 kg/m\u00b2 absolute floor, both complete"
+    },
+    {
+      "name": "ground convergence dry_snow B64",
+      "status": "PASS",
+      "actual": {
+        "error": 2.074867927492896e-05,
+        "tolerance": 0.12489889784154484,
+        "base_time": 1800.0,
+        "time": 1800.0
+      },
+      "criteria": "frozen R12 10% relative / .03 kg/m\u00b2 absolute floor, both complete"
+    },
+    {
+      "name": "ground convergence dry_snow B96",
+      "status": "PASS",
+      "actual": {
+        "error": 0.0002943696927468764,
+        "tolerance": 0.12489889784154484,
+        "base_time": 1800.0,
+        "time": 1800.0
+      },
+      "criteria": "frozen R12 10% relative / .03 kg/m\u00b2 absolute floor, both complete"
+    },
+    {
+      "name": "ground convergence dry_snow dt1.25",
+      "status": "PASS",
+      "actual": {
+        "error": 0.003767911002886981,
+        "tolerance": 0.12489889784154484,
+        "base_time": 1800.0,
+        "time": 1800.0
+      },
+      "criteria": "frozen R12 10% relative / .03 kg/m\u00b2 absolute floor, both complete"
+    },
+    {
+      "name": "ground convergence mixed_seeded n40",
+      "status": "PASS",
+      "actual": {
+        "error": 0.0030834432946550312,
+        "tolerance": 0.03,
+        "base_time": 1800.0,
+        "time": 1800.0
+      },
+      "criteria": "frozen R12 10% relative / .03 kg/m\u00b2 absolute floor, both complete"
+    },
+    {
+      "name": "ground convergence mixed_seeded n160",
+      "status": "PASS",
+      "actual": {
+        "error": 0.0010912492305117927,
+        "tolerance": 0.03,
+        "base_time": 1800.0,
+        "time": 1800.0
+      },
+      "criteria": "frozen R12 10% relative / .03 kg/m\u00b2 absolute floor, both complete"
+    },
+    {
+      "name": "ground convergence mixed_seeded B32",
+      "status": "PASS",
+      "actual": {
+        "error": 0.0029139526743863498,
+        "tolerance": 0.03,
+        "base_time": 1800.0,
+        "time": 1800.0
+      },
+      "criteria": "frozen R12 10% relative / .03 kg/m\u00b2 absolute floor, both complete"
+    },
+    {
+      "name": "ground convergence mixed_seeded B64",
+      "status": "PASS",
+      "actual": {
+        "error": 0.005201766922609496,
+        "tolerance": 0.03,
+        "base_time": 1800.0,
+        "time": 1800.0
+      },
+      "criteria": "frozen R12 10% relative / .03 kg/m\u00b2 absolute floor, both complete"
+    },
+    {
+      "name": "ground convergence mixed_seeded B96",
+      "status": "PASS",
+      "actual": {
+        "error": 0.009687398262625997,
+        "tolerance": 0.03,
+        "base_time": 1800.0,
+        "time": 1800.0
+      },
+      "criteria": "frozen R12 10% relative / .03 kg/m\u00b2 absolute floor, both complete"
+    },
+    {
+      "name": "ground convergence mixed_seeded dt1.25",
+      "status": "FAIL",
+      "actual": {
+        "error": 0.04025175902058378,
+        "tolerance": 0.03,
+        "base_time": 1800.0,
+        "time": 1800.0
+      },
+      "criteria": "frozen R12 10% relative / .03 kg/m\u00b2 absolute floor, both complete"
+    },
+    {
+      "name": "alternate habit full-column cold_snow",
+      "status": "FAIL",
+      "actual": {
+        "time": 487.5,
+        "ground": 0.19661303970139118,
+        "overflow": 7.899658466220955e-09
+      },
+      "criteria": "same limit and 1800s, no claim shape equivalence"
+    },
+    {
+      "name": "alternate habit full-column mixed_seeded",
+      "status": "PASS",
+      "actual": {
+        "time": 1800.0,
+        "ground": 0.014580661689647454,
+        "overflow": 1.0066518040607419e-215
+      },
+      "criteria": "same limit and 1800s, no claim shape equivalence"
+    },
+    {
+      "name": "actual rimed geometry, chip branching, mass distribution observations",
+      "status": "FAIL",
+      "actual": "still exploratory closures",
+      "criteria": "independent compatible observation and fragment distribution required"
+    },
+    {
+      "name": "coupled radiation and global climate",
+      "status": "FAIL",
+      "actual": "not rerun; R06 global failures remain",
+      "criteria": "not claimed"
+    }
+  ],
+  "production_authorization": false
+}

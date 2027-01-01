@@ -1,0 +1,315 @@
+"""R14 stateful interval mean column. Not a full spectral solver:
+within-interval variance discarded on mixing; explicit convergence tests.
+Same R10/R12 fixture, pressure, dry-air mass, latent enthalpy & water PE.
+All arrays [phase,cell,interval, (count,mass,rime mass,rime volume)] (m^-2,kg/m2,kg/m2,m3/m2).
+"""
+import json,math,numpy as np
+from scipy.special import roots_genlaguerre,gamma,roots_legendre
+from scipy.optimize import brentq
+from numba import njit
+from sectional import setup,MIN,MAX,MRAIN,MSNOW,P
+from mixed_column import fixture,F,K,G,TR,CPD,CPV,CPL,CPI,IOFF,LOFF,LF,EPS,RD,RV,ent,temp,cp,sat,vapor_transfer
+from pathlib import Path
+TABLE=json.load(open('yang-geometry.json'))
+@njit
+def add(x,ov,n,m,r,vol,b,discard):
+ if n<=0:return
+ if m<=0:
+  discard[0]+=n;return
+ if m>MAX*(1+1e-14):
+  ov[0]+=n;ov[1]+=n*m;ov[2]+=n*r;ov[3]+=n*vol
+  return
+ j=np.searchsorted(b,m)
+ if j>=len(x):j=len(x)-1
+ x[j,0]+=n;x[j,1]+=n*m;x[j,2]+=n*r;x[j,3]+=n*vol
+def edges(B):
+ p,*_=setup(B)
+ # Final upper endpoint MAX; add exact cloud/rain and ice/snow division edges.
+ # Threshold inserts increase actual bin count by <=2, recorded in results.
+ b=np.unique(np.r_[np.sqrt(p[:-1]*p[1:]),MRAIN,MSNOW,MAX])
+ return b
+def seed(f,B,shape):
+ p,*_=setup(B);b=edges(B);X=np.zeros((2,len(f['md']),len(b),4));ov=np.zeros((2,len(f['md']),4));discard=np.zeros(1)
+ W,T,dz=f['w'],f['T'],f['dz'];u,aa=roots_legendre(48);u=(u+1)/2;aa=aa/2
+ for j in range(1,5):
+  phase=0 if j<3 else 1
+  for k in range(len(T)):
+   q=W[j,k]
+   if q<=0:continue
+   if j==1:count=P['activation_ccn_m3']*dz;alpha=12.
+   elif j==3:count=P['seed_ice_m3']*dz;alpha=4.
+   else:
+    rho=1000. if j==2 else 100.;n0=8e6 if j==2 else 2e6*np.clip(np.exp(.12*(TR-T[k])),1,1e11/2e6)
+    L=(q/(dz*np.pi*rho*n0))**.25;count=n0*L*dz;alpha=1.
+   if shape=='bounded' and j in (2,4):
+    rhoj=1000. if j==2 else 100.;dmin=(6*p[0]/(np.pi*rhoj))**(1/3);dmax=(6*p[-1]/(np.pi*rhoj))**(1/3);target=q/count
+    if target<=p[0]:add(X[phase,k],ov[phase,k],count,target,0.,0.,b,discard)
+    else:
+     def samples(s):return dmin-s*np.log1p(-u*(-np.expm1(-(dmax-dmin)/s)))
+     def mean(s):return np.dot(aa,np.pi/6*rhoj*samples(s)**3)
+     lo=dmin*1e-8;hi=dmax*1e5
+     if target>=mean(hi):ov[phase,k,0]+=count;ov[phase,k,1]+=q
+     else:
+      ss=brentq(lambda x:(mean(x)-target)/target,lo,hi,xtol=1e-16,rtol=1e-12)
+      masses=np.pi/6*rhoj*samples(ss)**3
+      assert abs(np.dot(aa,masses)-target)/target<1e-8
+      for nn,mm in zip(count*aa,masses):add(X[phase,k],ov[phase,k],nn,mm,0.,0.,b,discard)
+   else:
+    a,ww=roots_genlaguerre(20,alpha-1);ww=ww/gamma(alpha);m=q/count*a**3/np.dot(ww,a**3)
+    for nn,mm in zip(count*ww,m):add(X[phase,k],ov[phase,k],nn,mm,0.,0.,b,discard)
+ return X,ov,b
+@njit
+def group(X,ov,v):
+ w=np.zeros((5,X.shape[1]));w[0]=v
+ for q in range(2):
+  for k in range(X.shape[1]):
+   for j in range(X.shape[2]):
+    n,m,_,_=X[q,k,j]
+    if n<=0:continue
+    c=MRAIN if q==0 else MSNOW
+    w[1+2*q+(1 if m/n>=c else 0),k]+=m
+   w[2+2*q,k]+=ov[q,k,1]
+ return w
+@njit
+def proxy(m,q):
+ if q==0:
+  d=(6*m/(np.pi*1000))**(1/3)
+  v=min(.25,1000*G*d*d/(18*1.8e-5)) if m<MRAIN else 841.9*d**.8
+ else:
+  f=1/(1+(m/MSNOW)**-2);rho=917*(1-f)+100*f
+  d=(6*m/(np.pi*rho))**(1/3);v=(1-f)*min(1.,200*d**.7)+f*11.72*d**.41
+ return d,v
+@njit
+def shape_interp(m,tm,td,ta):
+ i=np.searchsorted(tm,m)
+ if i==0:return td[0],ta[0]
+ if i==len(tm):return td[-1],ta[-1]
+ f=(np.log(m)-np.log(tm[i-1]))/(np.log(tm[i])-np.log(tm[i-1]))
+ return np.exp(np.log(td[i-1])+f*(np.log(td[i])-np.log(td[i-1]))),np.exp(np.log(ta[i-1])+f*(np.log(ta[i])-np.log(ta[i-1])))
+@njit
+def geo(n,m,r,vol,q,T,p,rhoair,mode,tm,td,ta):
+ mm=m/n;rr=r/n;vv=vol/n;dry=mm-rr;d,v=proxy(mm,q)
+ if mode==0 or q==0:return d,v*np.sqrt(1.225/rhoair),np.pi*d*d/4,False
+ # dry ice geometric support; explicit fallback (not a reference qualification).
+ outside=False
+ if dry<=0:d0=0.;ar0=1.
+ elif dry<tm[0] or dry>tm[-1]:
+  d0,_=proxy(dry,1);ar0=1.;outside=True
+ else:
+  d0,a=shape_interp(dry,tm,td,ta);ar0=a/(np.pi*d0*d0/4)
+ V0=np.pi/6*d0**3;envelope=max(V0,dry/917+vv)
+ d=(6*envelope/np.pi)**(1/3);f=min(1.,vv/max(V0-dry/917,1e-60));ar=ar0+(1-ar0)*f
+ # HW10 same reference relation, local density and viscosity.
+ mu=1.72e-5*393/(T+120)*(T/273.)**1.5;rho=p/(287.05*T)
+ best=8*rho*mm*G/(np.pi*mu**2*np.sqrt(ar));y=4*np.sqrt(best/.35)/64;z=y/(np.sqrt(1+y)+1)
+ v=16*z*z*mu/(rho*d)
+ return d,v,np.pi*d*d/4*ar,outside
+@njit
+def geometry(X,T,p,rho,mode,tm,td,ta):
+ D=np.zeros(X.shape[:3]);V=D.copy();A=D.copy();outside=0.;low=0.;solid=0.
+ for q in range(2):
+  for k in range(X.shape[1]):
+   for j in range(X.shape[2]):
+    n,m,r,vol=X[q,k,j]
+    if n<=0 or m<=0:continue
+    d,v,a,u=geo(n,m,r,vol,q,T[k],p[k],rho[k],mode,tm,td,ta);D[q,k,j]=d;V[q,k,j]=v;A[q,k,j]=a
+    if u:outside+=m
+    if m/n<MIN:low+=m
+    if q==1:solid+=m
+ return D,V,A,outside,low,solid
+@njit
+def grow(X,ov,b,D,q,large,delta,ledger):
+ B=X.shape[2];actual=np.zeros(X.shape[1])
+ for k in range(X.shape[1]):
+  a=delta[k]
+  if a==0:continue
+  old=X[q,k].copy();mask=np.zeros(B,np.bool_);wt=0.;avail=0.
+  cut=MRAIN if q==0 else MSNOW
+  for j in range(B):
+   n,m,r,v=old[j]
+   if n>0 and (m/n>=cut)==large:mask[j]=True;wt+=n*D[q,k,j];avail+=m
+  if wt<=0:continue
+  scale=a/wt
+  if a<0:
+   target=min(-a,avail)
+   # monotone root valid even if shape makes m/D nonmonotone; 55 binary steps.
+   lo=0.;hi=0.
+   for j in range(B):
+    if mask[j]:hi=max(hi,old[j,1]/(old[j,0]*D[q,k,j]))
+   for it in range(55):
+    mid=(lo+hi)/2;s=0.
+    for j in range(B):
+     if mask[j]:s+=min(old[j,1],old[j,0]*D[q,k,j]*mid)
+    if s<target:lo=mid
+    else:hi=mid
+   scale=-(lo+hi)/2
+  for j in range(B):
+   if not mask[j]:continue
+   n,m,r,v=old[j];nm=max(0.,m+n*D[q,k,j]*scale)
+   X[q,k,j]-=old[j]
+   nr,nv=r,v
+   if nm<m:
+    frac=nm/m;nr*=frac;nv*=frac;ledger[8]+=r-nr;ledger[9]+=v-nv
+   # vapor deposition is dry ice (no new rime)
+   actual[k]+=nm-m
+   add(X[q,k],ov[q,k],n,nm/n,nr/n,nv/n,b,ledger[1:2])
+ return actual
+@njit
+def drop_density(T,D,v):
+ Ri=max(1.,min(12.,.5e6*D*v/max(.001,TR-T)))
+ return 1000*(.051+.114*Ri-.0055*Ri*Ri) if Ri<=8 else 611+72.25*(Ri-8)
+@njit
+def phase(X,ov,b,T,md,w,dt,L):
+ for k in range(X.shape[1]):
+  fr=1-np.exp(-dt/10) if T[k]<235.15 else 0.
+  if fr>0:
+   old=X[0,k].copy()
+   for j in range(X.shape[2]):
+    n,m,r,v=old[j]
+    if n<=0:continue
+    X[0,k,j]-=old[j]*fr
+    # frozen water is dry compact ice as material; no observed habit. 
+    add(X[1,k],ov[1,k],n*fr,m/n,0.,0.,b,L[1:2]);L[10]+=m*fr
+  elif T[k]>TR:
+   cap=CPD*md[k]+CPV*w[0,k]+CPL*(w[1,k]+w[2,k])+CPI*(w[3,k]+w[4,k]);solid=X[1,k,:,1].sum()
+   f=min(1-np.exp(-dt*(T[k]-TR)/180.),max(T[k]-TR,0)*cap/(LF*solid)) if solid>0 else 0.
+   old=X[1,k].copy()
+   for j in range(X.shape[2]):
+    n,m,r,v=old[j]
+    if n<=0:continue
+    X[1,k,j]-=old[j]*f;add(X[0,k],ov[0,k],n*f,m/n,0.,0.,b,L[1:2])
+    L[11]+=m*f;L[8]+=r*f;L[9]+=v*f
+@njit
+def collisions(X,ov,b,D,V,T,md,w,dt,dz,mode,L,collision_mode=0):
+ B=X.shape[2]
+ for k in range(X.shape[1]):
+  old=X[:,k].copy()
+  dr=np.zeros((2,B));ev=np.zeros((2,2,B,B));cross=0.
+  for q in range(2):
+   for r in range(q,2):
+    if q!=r and (T[k]>=TR or collision_mode==1):continue
+    if q==r and collision_mode==2:continue
+    for i in range(B):
+     ni=old[q,i,0]
+     if ni<=0:continue
+     for j in range(i if q==r else 0,B):
+      nj=old[r,j,0]
+      if nj<=0:continue
+      vi=V[q,k,i];vj=V[r,k,j];spread=.2*max(vi,vj) if q==r else 0.
+      rel=np.sqrt((vi-vj)**2+spread*spread);E=.5 if q==0 else .3
+      if q!=r:E=.5
+      rate=np.pi/4*(D[q,k,i]+D[r,k,j])**2*rel*E
+      e=rate*ni*nj*dt/dz
+      if q==r and i==j:e*=.5
+      ev[q,r,i,j]=e;dr[q,i]+=e;dr[r,j]+=e
+      if q!=r:cross+=e*old[q,i,1]/ni
+  sc=np.ones((2,B))
+  for q in range(2):
+   for i in range(B):
+    if dr[q,i]>0:sc[q,i]=min(1.,.2*old[q,i,0]/dr[q,i])
+  ct=CPD*md[k]+CPV*w[0,k]+CPL*(w[1,k]+w[2,k])+CPI*(w[3,k]+w[4,k])
+  rimscale=1. if cross<=0 else min(1.,max(TR-T[k],0)*ct/(LF*cross))
+  for q in range(2):
+   for r in range(q,2):
+    for i in range(B):
+     for j in range(i if q==r else 0,B):
+      raw=ev[q,r,i,j]
+      if raw<=0:continue
+      e=raw*min(sc[q,i],sc[r,j])
+      if q!=r:e*=rimscale
+      L[12]+=raw-e
+      if e<=0:continue
+      a=old[q,i]/old[q,i,0];c=old[r,j]/old[r,j,0];X[q,k,i]-=e*a;X[r,k,j]-=e*c
+      m=a[1]+c[1];mr=a[2]+c[2];vr=a[3]+c[3]
+      vrel=abs(V[q,k,i]-V[r,k,j]);dsmall=min(D[q,k,i],D[r,k,j])
+      if q!=r:
+       rho=drop_density(T[k],D[q,k,i],vrel);mr+=a[1];vr+=a[1]/rho;L[4]+=e*a[1];L[5]+=e*a[1]/rho
+       add(X[1,k],ov[1,k],e,m,mr,vr,b,L[1:2]);L[2]-=e
+      elif q==0:
+       we=1000*vrel*vrel*dsmall/.072;f=min(1.,max(0.,(we-12)/24))
+       add(X[0,k],ov[0,k],e*(1-f),m,0.,0.,b,L[1:2]);add(X[0,k],ov[0,k],3*e*f,m/3,0.,0.,b,L[1:2])
+       L[2]+=e*(-1+2*f);L[13]+=e*f
+      elif mode==2 and vrel>0:
+       # R13 candidate chipping branch; no arbitrary 2->3 snow equal split.
+       small=a if a[1]<=c[1] else c
+       big=c if a[1]<=c[1] else a
+       ds=D[q,k,i] if a[1]<=c[1] else D[r,k,j]
+       energy=.5*a[1]*c[1]/m*vrel*vrel;cap=np.pi*ds*ds*1e6
+       gamma=.5-.25*small[2]/small[1]
+       expected=-cap*np.expm1(-(38600*energy/cap)**gamma)
+       fm=.001*small[1];deq=(6*fm/(np.pi*917))**(1/3);work=.05*np.pi*deq*deq/2
+       count=min(expected,.5*small[1]/fm,.1*energy/work)
+       frac=1-count*.001
+       # chipping vs coagulation candidate: all nonzero relative speed ice events chip
+       # and retain two parents, explicit sensitivity not physical branching probability.
+       add(X[1,k],ov[1,k],e,small[1]*frac,small[2]*frac,small[3]*frac,b,L[1:2])
+       add(X[1,k],ov[1,k],e,big[1],big[2],big[3],b,L[1:2])
+       add(X[1,k],ov[1,k],e*count,fm,small[2]*.001,small[3]*.001,b,L[1:2])
+       L[2]+=e*count;L[14]+=e*count;L[15]+=e*count*work;L[16]+=e*energy
+      else:
+       add(X[1,k],ov[1,k],e,m,mr,vr,b,L[1:2]);L[2]-=e;L[6]+=e
+      L[3]+=e
+@njit
+def fallout(X,V,H,T,z,dz,dt,ground):
+ a=X*(V*dt/dz)[:,:,:,None];dm=a[:,:,:,1];en=np.zeros(len(T))
+ for k in range(len(T)):
+  en[k]=dm[0,k].sum()*CPL*T[k]+dm[1,k].sum()*(CPI*T[k]+IOFF)
+ H-=en;H[:-1]+=en[1:]+G*dz*dm[:,1:,:].sum(0).sum(1)
+ ground+=a[:,0].sum(1)
+ eground=en[0]+G*z[0]*dm[:,0].sum()
+ X-=a;X[:,:-1]+=a[:,1:]
+ return eground
+def table(h):
+ a=TABLE[h];tm=np.array(a['V_um3'])*1e-18*917;td=np.array(a['D_um'])*1e-6;ta=np.array(a['A_um2'])*1e-12
+ assert np.all(np.diff(tm)>0)
+ return tm,td,ta
+def simulate(case,n,B,dtcap,mode=0,shape='bounded',habit='column_8elements',collision_mode=0,duration=1800.):
+ f=fixture(n,case);X,ov,b=seed(f,B,shape);md,z,dz,p,rho=f['md'],f['z'],f['dz'],f['p'],f['rho'];v=f['w'][0].copy();H=f['H'].copy()
+ tm,td,ta=table(habit);ini=f['w'].sum();w=group(X,ov,v);initialN=X[:,:,:,0].sum()+ov[:,:,0].sum();initialE=(H+G*z*w.sum(0)).sum();initialov=ov[:,:,1].sum()
+ assert abs(w.sum()-ini)/ini<1e-10
+ ground=np.zeros((2,4));L=np.zeros(17);eg=0.;t=0.;nextout=60.;hist=[];profs=[];maxerr=np.zeros(5);outmax=lowmax=0.;steps=0;stop=None
+ def record():
+  nonlocal outmax,lowmax
+  w=group(X,ov,v);T=temp(md,w,H);_,_,_,out,low,solid=geometry(X,T,p,rho,mode,tm,td,ta)
+  outmax=max(outmax,out/max(solid,1e-30));lowmax=max(lowmax,low/max(ini,1e-30))
+  hist.append([t,*w.sum(1),*ground[:,1],ground[:,0].sum(),X[1,:,:,2].sum(),X[1,:,:,3].sum(),ov[:,:,1].sum(),out,low,solid,*L])
+  profs.append(np.vstack((T,w/md,X[1,:,:,2].sum(1)/md,X[1,:,:,3].sum(1)/md)))
+ record()
+ if initialov>P['overflow_mass_relative_max']*ini:stop='initial unresolved mass'
+ while stop is None and t<duration-1e-9:
+  dt=min(dtcap,duration-t,nextout-t)
+  w=group(X,ov,v);T=temp(md,w,H)
+  target=v-md*sat(T,p,False)
+  for k in np.flatnonzero((w[1]<=0)&(target>0)):
+   em=np.pi/6*1000*1e-18;a=min(target[k],P['activation_ccn_m3']*dz*em)
+   if a>0:add(X[0,k],ov[0,k],a/em,em,0.,0.,b,L[1:2]);v[k]-=a;L[0]+=a/em
+  for j,q,large,tau in [(1,0,False,20.),(3,1,False,90.),(4,1,True,240.),(2,0,True,120.)]:
+   w=group(X,ov,v);T=temp(md,w,H);D,V,A,_,_,_=geometry(X,T,p,rho,mode,tm,td,ta)
+   proposed=vapor_transfer(md,w.copy(),H,p,j,tau,dt,False)
+   ns=X[q,:,:,0];ms=X[q,:,:,1];means=np.divide(ms,ns,out=np.zeros_like(ms),where=ns>0);mask=(means>=(MRAIN if q==0 else MSNOW))==large
+   pop=ns*mask;amt=(ms*mask).sum(1);proposed=np.clip(proposed,-amt,v)
+   bound=2*np.pi*P['diffusivity_m2_s']*P['diffusional_thermal_factor']*rho*(v/md-sat(T,p,q==1))*dt*(pop*D[q]).sum(1)
+   proposed=np.where(proposed>0,np.minimum(proposed,np.maximum(bound,0)),np.maximum(proposed,np.minimum(bound,0)))
+   proposed=np.where(pop.sum(1)>0,proposed,0)
+   actual=grow(X,ov,b,D,q,large,proposed,L);v-=actual;L[7]+=actual.sum()
+  w=group(X,ov,v);T=temp(md,w,H);phase(X,ov,b,T,md,w,dt,L)
+  w=group(X,ov,v);T=temp(md,w,H);D,V,A,out,low,solid=geometry(X,T,p,rho,mode,tm,td,ta)
+  if collision_mode!=3:collisions(X,ov,b,D,V,T,md,w,dt,dz,mode,L,collision_mode)
+  w=group(X,ov,v);T=temp(md,w,H);D,V,A,out,low,solid=geometry(X,T,p,rho,mode,tm,td,ta)
+  outmax=max(outmax,out/max(solid,1e-30));lowmax=max(lowmax,low/max(ini,1e-30))
+  sub=max(1,int(np.ceil(V.max()*dt/dz/.4)))
+  for _ in range(sub):
+   w=group(X,ov,v);T=temp(md,w,H);D,V,A,out,low,solid=geometry(X,T,p,rho,mode,tm,td,ta)
+   eg+=fallout(X,V,H,T,z,dz,dt/sub,ground)
+  t+=dt;steps+=1;w=group(X,ov,v)
+  W=w.sum()+ground[:,1].sum();E=(H+G*z*w.sum(0)).sum()+eg
+  N=X[:,:,:,0].sum()+ov[:,:,0].sum()+ground[:,0].sum()
+  rime=X[:,:,:,2].sum()+ov[:,:,2].sum()+ground[:,2].sum();vol=X[:,:,:,3].sum()+ov[:,:,3].sum()+ground[:,3].sum()
+  errs=[abs(W-ini)/ini,abs(E-initialE)/abs(initialE),abs(N-(initialN+L[0]-L[1]+L[2]))/max(initialN+L[0],1.),abs(rime-(L[4]-L[8]))/max(L[4],1e-30),abs(vol-(L[5]-L[9]))/max(L[5],1e-30)]
+  maxerr=np.maximum(maxerr,errs)
+  if not np.isfinite(X).all() or X.min()<-1e-10 or v.min()<-1e-10 or np.any(X[:,:,:,2]>X[:,:,:,1]+1e-13):stop='invalid state'
+  if ov[:,:,1].sum()>P['overflow_mass_relative_max']*ini:stop='out-of-domain unresolved mass above frozen threshold'
+  if stop:record()
+  elif t>=nextout-1e-9 or t>=duration-1e-9:record();nextout+=60
+ row=dict(case=case,n=n,B=B,actual_intervals=len(b),dtcap=dtcap,mode=mode,shape=shape,habit=habit,collision_mode=collision_mode,completed=stop is None,reason=stop,time_s=t,steps=steps,initial_water=float(ini),initial_number=float(initialN),initial_overflow=float(initialov),ground_total=float(ground[:,1].sum()),ground_liquid=float(ground[0,1]),ground_ice=float(ground[1,1]),ground_rime=float(ground[:,2].sum()),ground_rime_volume=float(ground[:,3].sum()),ground_number=float(ground[:,0].sum()),overflow_kg=float(ov[:,:,1].sum()),overflow_number=float(ov[:,:,0].sum()),max_unsupported_ice_mass_fraction=float(outmax),max_below_min_mass_fraction=float(lowmax),water_relative=float(maxerr[0]),energy_relative=float(maxerr[1]),number_relative=float(maxerr[2]),rime_relative=float(maxerr[3]),rime_volume_relative=float(maxerr[4]),ledger=L.tolist())
+ return row,np.array(hist),np.array(profs),X,ov,b
