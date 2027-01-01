@@ -388,3 +388,7 @@
 ### 世界成立・代表実証 R08 + CPU共通技術（2027-01-02 JST）
 - [7系統の実行原本・検証入口](world-parallel-readiness-r08/README.md)／[全体現在地](world-parallel-readiness-r08/status/LIVS-R08-roadmap.png)／[再取得照合](world-parallel-readiness-r08/FINAL-VERIFICATION.json)。4系統＋CPU AI/描画/物理を並行実行。外部GPUなし。
 - 2562セル移動高さ誤差2.7034→0.7038%、20,680セル流路独立照合（水源資格0/60）、7剛体逆動力学17,424サンプル、W142共通Scene回帰175/175。AI25万個体限定、描画134フレーム画素・深度一致、Jolt CPU164/164。各候補の統合・実ゲーム・Windows/FPS・全球資格は未成立。99不足束閉鎖0、AUTH無し。
+
+### 世界成立・代表実証 R09 ＋ CPU共通基盤接続（2027-01-02 JST）
+- [7系統の実行原本](world-parallel-readiness-r09/README.md)／[現在地](world-parallel-readiness-r09/status/LIVS-R09-roadmap.png)／[nativeシーン](world-parallel-readiness-r09/status/R09-native-scene.png)／[再取得照合](world-parallel-readiness-r09/FINAL-VERIFICATION.json)。
+- R08に続くCPU限定候補。学習提案1回・直接Joltリンク・扉/家具/自律リヴ同一時刻、native250/250、3地点復元。描画は同じ実ledgerを別入口で評価。気候39ケース、水流20,680セル、順動力学、CPU AI多目的目標比較。全世界、実身体、正式採用、Windows/FPSは未成立。99不足束正式閉鎖0、AUTH無し。

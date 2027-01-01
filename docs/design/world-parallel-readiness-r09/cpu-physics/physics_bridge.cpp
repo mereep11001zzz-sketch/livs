@@ -1,0 +1,89 @@
+// LIVS R09 diagnostic household physical object. Jolt sample API conventions (CC0).
+#include "physics_bridge.h"
+#include <mutex>
+#include <cmath>
+#include <cstring>
+#include <Jolt/Jolt.h>
+#include <Jolt/RegisterTypes.h>
+#include <Jolt/Core/Factory.h>
+#include <Jolt/Core/TempAllocator.h>
+#include <Jolt/Core/JobSystemThreadPool.h>
+#include <Jolt/Physics/PhysicsSystem.h>
+#include <Jolt/Physics/StateRecorderImpl.h>
+#include <Jolt/Physics/Collision/Shape/BoxShape.h>
+#include <Jolt/Physics/Body/BodyCreationSettings.h>
+#include <chrono>
+#include <cstdarg>
+#include <cstdio>
+#include <iomanip>
+#include <iostream>
+#include <string>
+#include <vector>
+using namespace JPH;
+struct PairFilter: ObjectLayerPairFilter {
+ bool ShouldCollide(ObjectLayer a,ObjectLayer b) const override {return a||b;}
+};
+struct BroadLayers: BroadPhaseLayerInterface {
+ uint GetNumBroadPhaseLayers() const override {return 2;}
+ BroadPhaseLayer GetBroadPhaseLayer(ObjectLayer l) const override {return BroadPhaseLayer(uint8(l));}
+#if defined(JPH_EXTERNAL_PROFILE) || defined(JPH_PROFILE_ENABLED)
+ const char *GetBroadPhaseLayerName(BroadPhaseLayer l) const override {return uint8(l)?"moving":"static";}
+#endif
+};
+struct BroadFilter: ObjectVsBroadPhaseLayerFilter {
+ bool ShouldCollide(ObjectLayer a,BroadPhaseLayer b) const override {return a||uint8(b);}
+};
+struct Scene {
+ TempAllocatorMalloc temp;
+ JobSystemThreadPool jobs;
+ BroadLayers layers; PairFilter pair; BroadFilter broad; PhysicsSystem world;
+ std::vector<BodyID> ids;
+ Scene(int threads):jobs(cMaxPhysicsJobs,cMaxPhysicsBarriers,threads){
+  world.Init(32,0,128,128,layers,broad,pair);
+  world.SetGravity(Vec3(0,-9.81f,0));
+ }
+ BodyID add(Vec3 half,RVec3 pos,bool moving,float friction,Vec3 v=Vec3::sZero(),bool sleep=true){
+  BodyCreationSettings s(new BoxShape(half),pos,Quat::sIdentity(),moving?EMotionType::Dynamic:EMotionType::Static,moving?1:0);
+  s.mAllowSleeping=sleep; s.mFriction=friction; if(moving){s.mOverrideMassProperties=EOverrideMassProperties::CalculateInertia;s.mMassPropertiesOverride.mMass=12.0f;} s.mRestitution=0; s.mLinearDamping=0; s.mAngularDamping=0;
+  auto &bi=world.GetBodyInterface();
+  auto id=bi.CreateAndAddBody(s,moving?EActivation::Activate:EActivation::DontActivate);
+  if(moving){bi.SetLinearVelocity(id,v);ids.push_back(id);}return id;
+ }
+ int step(int n,float dt){for(int k=0;k<n;k++) {auto e=world.Update(dt,1,&temp,&jobs);if(e!=EPhysicsUpdateError::None)return 1;}return 0;}
+};
+
+static std::once_flag startup;
+static void trace(const char* fmt,...){va_list a;va_start(a,fmt);vfprintf(stderr,fmt,a);fprintf(stderr,"\n");va_end(a);}
+static void start(){RegisterDefaultAllocator();Trace=trace;Factory::sInstance=new Factory;RegisterTypes();}
+extern "C" void* livs_jolt_create(){
+ std::call_once(startup,start);auto* s=new Scene(0);
+ // Floor spans native FX01 and intersection of both actual R07 furniture-room floors.
+ s->add(Vec3(3.25f,.5f,2.25f),RVec3(1.75,-.5,.25),false,.5f);
+ s->add(Vec3(3.10f,.5f,1.425f),RVec3(8.10,-.5,1.425),false,.5f);
+ s->add(Vec3(.25f,.4f,.25f),RVec3(6.0,.4,1.0),true,.5f,Vec3(.4f,0,0),true);
+ s->world.OptimizeBroadPhase();return s;
+}
+extern "C" void livs_jolt_destroy(void* p){delete static_cast<Scene*>(p);}
+extern "C" int livs_jolt_step(void* p){return p?static_cast<Scene*>(p)->step(2,1.f/120):1;}
+extern "C" int livs_jolt_pose(void* p,double out[7]){
+ if(!p||!out)return 1;auto &s=*static_cast<Scene*>(p);auto id=s.ids[0];auto &bi=s.world.GetBodyInterface();
+ auto pos=bi.GetPosition(id);auto q=bi.GetRotation(id);
+ out[0]=1000.0*pos.GetX();out[1]=1000.0*pos.GetY();out[2]=1000.0*pos.GetZ();out[3]=q.GetX();out[4]=q.GetY();out[5]=q.GetZ();out[6]=q.GetW();
+ for(int i=0;i<7;i++)if(!std::isfinite(out[i]))return 2;return 0;
+}
+extern "C" int livs_jolt_velocity(void* p,double out[6]){
+ if(!p||!out)return 1;auto &s=*static_cast<Scene*>(p);auto &bi=s.world.GetBodyInterface();auto id=s.ids[0];
+ auto v=bi.GetLinearVelocity(id);auto a=bi.GetAngularVelocity(id);
+ out[0]=1000.0*v.GetX();out[1]=1000.0*v.GetY();out[2]=1000.0*v.GetZ();out[3]=a.GetX();out[4]=a.GetY();out[5]=a.GetZ();
+ for(int i=0;i<6;i++)if(!std::isfinite(out[i]))return 2;return 0;
+}
+extern "C" size_t livs_jolt_save(void* p,char* dst,size_t capacity){
+ if(!p)return 0;auto &s=*static_cast<Scene*>(p);StateRecorderImpl st;s.world.SaveState(st);auto data=st.GetData();
+ if(dst&&capacity>=data.size())std::memcpy(dst,data.data(),data.size());return data.size();
+}
+extern "C" int livs_jolt_load(void* p,const char* src,size_t size){
+ // This is a trusted diagnostic checkpoint; callers must use exact SHA, length, version, topology.
+ if(!p||!src||!size||size>1024*1024)return 1;
+ auto &s=*static_cast<Scene*>(p);StateRecorderImpl st;st.WriteBytes(src,size);st.Rewind();
+ return (!s.world.RestoreState(st)||st.IsFailed())?2:0;
+}

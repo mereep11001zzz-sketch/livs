@@ -1,0 +1,44 @@
+[
+  {
+    "name": "single reach constant inflow analytic",
+    "expected_storage_m3": 0.9999999999999656,
+    "computed_storage_m3": 0.9999999999999656,
+    "error": 0.0,
+    "passed": true
+  },
+  {
+    "name": "blocked ledger separate from boundary",
+    "expected_boundary": 1,
+    "expected_blocked": 2,
+    "boundary": 1.0,
+    "blocked": 2.0,
+    "passed": true
+  },
+  {
+    "name": "two serial reservoirs analytical transient",
+    "expected_storage_m3": 17.70249067792855,
+    "refinements": [
+      {
+        "dt_h": 24.0,
+        "observed_storage_m3": 17.701326518873742,
+        "absolute_error_m3": 0.0011641590548094882
+      },
+      {
+        "dt_h": 12.0,
+        "observed_storage_m3": 17.70219971091678,
+        "absolute_error_m3": 0.00029096701177167006
+      },
+      {
+        "dt_h": 6.0,
+        "observed_storage_m3": 17.70241794072181,
+        "absolute_error_m3": 7.27372067430565e-05
+      },
+      {
+        "dt_h": 3.0,
+        "observed_storage_m3": 17.702472493911024,
+        "absolute_error_m3": 1.8184017527289598e-05
+      }
+    ],
+    "passed": true
+  }
+]

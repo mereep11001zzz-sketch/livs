@@ -1,0 +1,80 @@
+{
+  "scope": "Independent axisymmetric nonlinear spherical shallow-water reference vs unchanged R08 moment and R07 baseline; benchmark newly defined, not published case reproduction",
+  "world_radii_m": [
+    1250000,
+    6371220
+  ],
+  "horizon": 2,
+  "gravity": 9.81,
+  "planet_equatorial_speed": 40,
+  "levels": [
+    2,
+    3,
+    4
+  ],
+  "reference_orders": [
+    48,
+    72,
+    96
+  ],
+  "reference_time_rtol": 1e-10,
+  "reference_tight_rtol": 1e-12,
+  "reference_atol": 1e-11,
+  "reference_max_step": 0.02,
+  "cases": [
+    {
+      "name": "zonal_wave",
+      "U0": 26,
+      "U2": 12,
+      "h_perturb_m": 45,
+      "V_perturb_m_s": 3
+    },
+    {
+      "name": "heldout_wave",
+      "U0": 18,
+      "U2": -9,
+      "h_perturb_m": 70,
+      "V_perturb_m_s": -5
+    }
+  ],
+  "gate_policy": "R08 thresholds fixed; level4 h/u/PV thresholds and conservation; convergence min .5; independent reference discrepancy reported separate, no post-run fit or production qualification",
+  "negative": "no_coriolis and no_relative_vorticity on level3; true reference same",
+  "additional_diagnostic": {
+    "scope": "azimuthal leakage separation and mesh-axis rotation covariance; fixed level4 and both physical candidates; no new acceptance threshold",
+    "axis_variants": [
+      [
+        0.3,
+        0.86,
+        -0.42
+      ],
+      [
+        0.68,
+        0.19,
+        0.7
+      ]
+    ],
+    "case": "zonal_wave",
+    "fit_degree": 16
+  },
+  "refined_geometry": {
+    "scope": "increase geometry LSMR cap 300 to 1200 only; identical physical RHS, objective, damping and thresholds; no reference-fit",
+    "case": [
+      "zonal_wave",
+      "heldout_wave"
+    ],
+    "level": 4,
+    "radius_m": 1250000,
+    "extension_before_run": {
+      "levels": [
+        2,
+        3,
+        4
+      ],
+      "radii": [
+        1250000,
+        6371220
+      ],
+      "scope": "complete matched space convergence at LIVS and both finest Earth reference cases; same fixed cap"
+    }
+  }
+}
