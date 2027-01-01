@@ -1,0 +1,389 @@
+{
+  "checks": [
+    {
+      "name": "guarded planned cases",
+      "status": "PASS",
+      "actual": 52,
+      "criterion": 52
+    },
+    {
+      "name": "water closure executed complete",
+      "status": "PASS",
+      "actual": 4.1287868033584916e-16,
+      "criterion": 1e-10
+    },
+    {
+      "name": "energy closure executed complete",
+      "status": "PASS",
+      "actual": 3.9631774566353937e-16,
+      "criterion": 1e-10
+    },
+    {
+      "name": "all mean size-domain cases complete",
+      "status": "FAIL",
+      "actual": 22,
+      "criterion": 0
+    },
+    {
+      "name": "saved mass/number finite nonnegative",
+      "status": "PASS",
+      "actual": 52,
+      "criterion": "all"
+    },
+    {
+      "name": "failure states preserved",
+      "status": "PASS",
+      "actual": 22,
+      "criterion": "every failed case"
+    },
+    {
+      "name": "constant kernel analytic",
+      "status": "PASS",
+      "actual": 0.0,
+      "criterion": 1e-10
+    },
+    {
+      "name": "constant kernel independent ODE",
+      "status": "PASS",
+      "actual": 8.727610111236573e-13,
+      "criterion": 1e-10
+    },
+    {
+      "name": "riming temperature latent",
+      "status": "PASS",
+      "actual": 5.684341886080802e-14,
+      "criterion": 1e-08
+    },
+    {
+      "name": "riming mass",
+      "status": "PASS",
+      "actual": 1.734723475976807e-18,
+      "criterion": 1e-12
+    },
+    {
+      "name": "riming collector count unchanged",
+      "status": "PASS",
+      "actual": 0,
+      "criterion": 1e-12
+    },
+    {
+      "name": "ballistic sectional mass absolute",
+      "status": "PASS",
+      "actual": 2.7623430098877577e-06,
+      "criterion": 0.0001
+    },
+    {
+      "name": "ballistic sectional number absolute",
+      "status": "PASS",
+      "actual": 6.2846330959071e-05,
+      "criterion": 0.0001
+    },
+    {
+      "name": "same-speed number transport physical",
+      "status": "FAIL",
+      "actual": 0.513584896386976,
+      "criterion": 0.01
+    },
+    {
+      "name": "Mie independent SciPy",
+      "status": "PASS",
+      "actual": 2.1713031348261935e-10,
+      "criterion": 1e-06
+    },
+    {
+      "name": "PSD mass extinction 64/128 convergence",
+      "status": "PASS",
+      "actual": 0.022900479550020853,
+      "criterion": 0.03
+    },
+    {
+      "name": "Mie scattering <= extinction",
+      "status": "PASS",
+      "actual": 144,
+      "criterion": "all"
+    },
+    {
+      "name": "R10 cloud-only flux reproduced",
+      "status": "PASS",
+      "actual": 0.0,
+      "criterion": 1e-08
+    },
+    {
+      "name": "imposed radiative flux-divergence closure",
+      "status": "PASS",
+      "actual": 0.0,
+      "criterion": 1e-08
+    },
+    {
+      "name": "clear no added radiation",
+      "status": "PASS",
+      "actual": 0.0,
+      "criterion": 1e-08
+    },
+    {
+      "name": "no unsupported mass in porous area mapping",
+      "status": "PASS",
+      "actual": 0,
+      "criterion": 0
+    },
+    {
+      "name": "geometric radius mapping full coverage",
+      "status": "FAIL",
+      "actual": 18,
+      "criterion": 0
+    },
+    {
+      "name": "all reference cases agree",
+      "status": "FAIL",
+      "actual": 10,
+      "criterion": 0
+    },
+    {
+      "name": "all grid comparison cases",
+      "status": "FAIL",
+      "actual": 4,
+      "criterion": 0
+    }
+  ],
+  "complete": 30,
+  "failed": 22,
+  "reference_compare": [
+    {
+      "case": "clear",
+      "method": "mono",
+      "R10_constant": 0.0,
+      "R10_moment": 0.0,
+      "WRF": 0.0,
+      "R11": 0.0,
+      "time_s": 1800.0,
+      "ground_error": 0.0,
+      "pass_ref": true
+    },
+    {
+      "case": "warm_cloud",
+      "method": "mono",
+      "R10_constant": 0.0,
+      "R10_moment": 0.0,
+      "WRF": 0.10323943199029399,
+      "R11": 0.0,
+      "time_s": 1800.0,
+      "ground_error": 0.10323943199029399,
+      "pass_ref": false
+    },
+    {
+      "case": "supercooled_unseeded",
+      "method": "mono",
+      "R10_constant": 0.0,
+      "R10_moment": 0.0,
+      "WRF": 0.20310013485421394,
+      "R11": 0.0,
+      "time_s": 1800.0,
+      "ground_error": 0.20310013485421394,
+      "pass_ref": false
+    },
+    {
+      "case": "mixed_seeded",
+      "method": "mono",
+      "R10_constant": 0.0,
+      "R10_moment": 0.0,
+      "WRF": 0.2089657438553759,
+      "R11": null,
+      "time_s": 377.5,
+      "ground_error": null,
+      "pass_ref": false
+    },
+    {
+      "case": "cold_snow",
+      "method": "mono",
+      "R10_constant": 0.11833176540114212,
+      "R10_moment": 0.7114861452365963,
+      "WRF": 0.9032114357241768,
+      "R11": 0.09811158646460452,
+      "time_s": 1800.0,
+      "ground_error": 0.8050998492595723,
+      "pass_ref": false
+    },
+    {
+      "case": "warm_nose_snow",
+      "method": "mono",
+      "R10_constant": 1.0604974584637286,
+      "R10_moment": 1.1173163377637292,
+      "WRF": 1.320808143864443,
+      "R11": null,
+      "time_s": 425.0,
+      "ground_error": null,
+      "pass_ref": false
+    },
+    {
+      "case": "dry_snow",
+      "method": "mono",
+      "R10_constant": 0.0,
+      "R10_moment": 0.0,
+      "WRF": 0.04501766354793779,
+      "R11": 0.0,
+      "time_s": 1800.0,
+      "ground_error": 0.04501766354793779,
+      "pass_ref": true
+    },
+    {
+      "case": "homogeneous_cold",
+      "method": "mono",
+      "R10_constant": 0.05226923401092876,
+      "R10_moment": 0.0,
+      "WRF": 0.00047050573188793515,
+      "R11": null,
+      "time_s": 10.0,
+      "ground_error": null,
+      "pass_ref": false
+    },
+    {
+      "case": "mixed_seeded",
+      "method": "same",
+      "R10_constant": 0.0,
+      "R10_moment": 0.0,
+      "WRF": 0.2089657438553759,
+      "R11": null,
+      "time_s": 352.5,
+      "ground_error": null,
+      "pass_ref": false
+    },
+    {
+      "case": "mixed_seeded",
+      "method": "separate",
+      "R10_constant": 0.0,
+      "R10_moment": 0.0,
+      "WRF": 0.2089657438553759,
+      "R11": null,
+      "time_s": 652.5,
+      "ground_error": null,
+      "pass_ref": false
+    },
+    {
+      "case": "cold_snow",
+      "method": "same",
+      "R10_constant": 0.11833176540114212,
+      "R10_moment": 0.7114861452365963,
+      "WRF": 0.9032114357241768,
+      "R11": 0.8884730651014148,
+      "time_s": 1800.0,
+      "ground_error": 0.014738370622762065,
+      "pass_ref": true
+    },
+    {
+      "case": "cold_snow",
+      "method": "separate",
+      "R10_constant": 0.11833176540114212,
+      "R10_moment": 0.7114861452365963,
+      "WRF": 0.9032114357241768,
+      "R11": 0.9154884522779743,
+      "time_s": 1800.0,
+      "ground_error": 0.012277016553797426,
+      "pass_ref": true
+    },
+    {
+      "case": "warm_nose_snow",
+      "method": "same",
+      "R10_constant": 1.0604974584637286,
+      "R10_moment": 1.1173163377637292,
+      "WRF": 1.320808143864443,
+      "R11": null,
+      "time_s": 315.0,
+      "ground_error": null,
+      "pass_ref": false
+    },
+    {
+      "case": "warm_nose_snow",
+      "method": "separate",
+      "R10_constant": 1.0604974584637286,
+      "R10_moment": 1.1173163377637292,
+      "WRF": 1.320808143864443,
+      "R11": null,
+      "time_s": 606.6440856400361,
+      "ground_error": null,
+      "pass_ref": false
+    },
+    {
+      "case": "dry_snow",
+      "method": "same",
+      "R10_constant": 0.0,
+      "R10_moment": 0.0,
+      "WRF": 0.04501766354793779,
+      "R11": 0.0,
+      "time_s": 1800.0,
+      "ground_error": 0.04501766354793779,
+      "pass_ref": true
+    },
+    {
+      "case": "dry_snow",
+      "method": "separate",
+      "R10_constant": 0.0,
+      "R10_moment": 0.0,
+      "WRF": 0.04501766354793779,
+      "R11": 0.0,
+      "time_s": 1800.0,
+      "ground_error": 0.04501766354793779,
+      "pass_ref": true
+    }
+  ],
+  "grid": [
+    {
+      "case": "clear",
+      "complete": true,
+      "delta": 0.0,
+      "tolerance": 0.03,
+      "passed": true
+    },
+    {
+      "case": "cold_snow",
+      "complete": true,
+      "delta": 0.0501602839015257,
+      "tolerance": 0.03,
+      "passed": false
+    },
+    {
+      "case": "dry_snow",
+      "complete": true,
+      "delta": 0.0,
+      "tolerance": 0.03,
+      "passed": true
+    },
+    {
+      "case": "homogeneous_cold",
+      "complete": false,
+      "delta": null,
+      "tolerance": 0.03,
+      "passed": false
+    },
+    {
+      "case": "mixed_seeded",
+      "complete": false,
+      "delta": null,
+      "tolerance": 0.03,
+      "passed": false
+    },
+    {
+      "case": "supercooled_unseeded",
+      "complete": true,
+      "delta": 0.0,
+      "tolerance": 0.03,
+      "passed": true
+    },
+    {
+      "case": "warm_cloud",
+      "complete": true,
+      "delta": 0.0,
+      "tolerance": 0.03,
+      "passed": true
+    },
+    {
+      "case": "warm_nose_snow",
+      "complete": false,
+      "delta": null,
+      "tolerance": 0.03,
+      "passed": false
+    }
+  ],
+  "passed": 19,
+  "failed_gates": 5,
+  "global_status": "FAIL inherited R06; no global run"
+}
