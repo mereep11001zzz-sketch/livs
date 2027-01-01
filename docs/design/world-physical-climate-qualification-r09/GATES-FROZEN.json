@@ -1,0 +1,8 @@
+{
+ "scope":"R09 isolated warm-cloud and parcel physics; no global climate or full moist dynamics adoption",
+ "lcl":{"matched_Romps_constants_abs_m":1e-6,"R08_constants_comparison_abs_m_screen":20,"actual_reference":"David Romps 2017 author lcl.py, exact formula with same p/T/RHl"},
+ "parcel":{"same_R08_700hPa_loaded_sign":true,"reversible_entropy_abs_K":1e-7,"halved_step_abs_K":1e-5,"relative_first_law_error":1e-9,"water_ledger_abs_kg_per_kg_dry":1e-12,"liquid_only_min_T_K":250},
+ "rain":{"relative_water_ledger_error":1e-10,"relative_reduced_energy_ledger_error":1e-10,"negative_mass_allowed":false,"no_condensate_counted_as_ground_rain_before_outflow":true,"sedimentation_CFL_max":0.45,"dry_undercloud_evaporates_more_than_humid":true,"no_rain_no_source_zero_precipitation":true,"constant_velocity_transport_mass_error":1e-10},
+ "comparisons":{"WRF_Kessler":"actual unmodified module if build succeeds; distinguish model physics/different split from numerical agreement; no forced match or coefficient tuning","BOMEX_RICO":"initial profiles and prescribed parcel comparison only, full LES/SCM forcing not simulated; observed rainfall not a target for artificial rain column"},
+ "cloud_ice":"not qualified in R09; warm liquid only, rain not snow"
+}
