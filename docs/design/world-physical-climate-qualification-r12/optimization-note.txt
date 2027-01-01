@@ -1,0 +1,2 @@
+v0 stopped after checkpointed results (SIGINT 130); v1 decouples microphysics time step from bin fall CFL (fall is subcycled) and uses exact piecewise linear evaporation root; no changes to collision rates or thresholds.
+v1 sequential run interrupted after saved checkpoints to parallelize remaining independent numerical cases; resume_sectional.py verifies prior arrays and runs remaining jobs only. Default forced_fragment=-1 unchanged.
