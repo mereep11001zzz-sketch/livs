@@ -17,3 +17,5 @@ python plots.py
 python pack_archive.py
 python verify_remote.py <fixed_commit>
 ```
+
+クラウド接続への備えとして29本の個別生データを固定途中保存 f1e36cc に記録、別取得で49パス・65原本完全一致。最終アーカイブは残るcase-029の個別原本と全設計・分析を収録し、verify_remote.py は checkpoint29 の原本と結合し、全30条件の統合NPZ SHA256と監査JSON一致を検証する。途中保存は完了・採用ではない。
