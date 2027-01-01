@@ -1,0 +1,11 @@
+{
+ "case":"case-001",
+ "scope":"R20 streaming, 80 layers, B=48, duration 1800 world seconds, collision step 0.3125 seconds",
+ "state":"interrupted_no_completed_result",
+ "last_observed_running_jst":"2027-01-02T01:20:01+09:00",
+ "environment_unavailable_then_reattached_jst":"2027-01-02T01:20:54+09:00",
+ "completed_json_present":false,
+ "completed_npz_present":false,
+ "reason":"Cloud execution environment became unavailable; original running command session disappeared. Reattachment retained other files but no output from this case.",
+ "decision":"Do not infer a stopping time or synthesize a result. The separate R20-B 0.3125-second full column completed and its 0.625/0.3125 comparison is already nonconverged. Preserve all 14 completed results and this unavailable case; do not claim streaming fine-step convergence."
+}
