@@ -1,0 +1,43 @@
+{
+  "scope": "R08-A diagnostic, fixed R07 geometry, horizon=2, thresholds unchanged",
+  "candidates": [
+    "baseline_adj_f05",
+    "curl_LS_half",
+    "curl_LS_full"
+  ],
+  "level3_screen": "all candidates, moving/steady",
+  "level4_test": "all candidates, moving/steady; no threshold tuning",
+  "controls": "sign-disabled force, half dt, resting case; reference source comparison not executable counterpart",
+  "policy": "No adopted climate result, F06 row, runtime qualification or skill recognition",
+  "additional_candidate": {
+    "name": "moment_geometry",
+    "mechanism": "geometry-only sparse least squares, preserve row constant and tangent first moments; match tangent moment of adjoint gradient; fixed maxiter 300 damping 0.01; no analytical solution inputs",
+    "levels": [
+      3,
+      4
+    ],
+    "radii": [
+      1250000,
+      6371220
+    ]
+  },
+  "held_out": {
+    "axis": [
+      0.71,
+      -0.31,
+      0.63
+    ],
+    "tilt": [
+      0.66,
+      0.2,
+      -0.51
+    ],
+    "speeds_m_s": [
+      47,
+      19
+    ],
+    "horizon": 2.0,
+    "level": 4,
+    "radius_m": 1250000
+  }
+}

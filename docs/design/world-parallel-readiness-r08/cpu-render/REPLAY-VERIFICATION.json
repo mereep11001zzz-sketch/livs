@@ -1,0 +1,601 @@
+{
+  "scope": "R07 previous manifests and separated local rebuild/replay, no remote claim",
+  "input_checks": [
+    {
+      "group": "contract",
+      "path": "evidence/A-alt78-walk/render-first.ppm",
+      "prior_manifest_match": true
+    },
+    {
+      "group": "contract",
+      "path": "evidence/A-alt78-walk/render-last.ppm",
+      "prior_manifest_match": true
+    },
+    {
+      "group": "contract",
+      "path": "evidence/A-alt78-walk/trace.jsonl",
+      "prior_manifest_match": true
+    },
+    {
+      "group": "contract",
+      "path": "evidence/B-full-test-room-walk/render-first.ppm",
+      "prior_manifest_match": true
+    },
+    {
+      "group": "contract",
+      "path": "evidence/B-full-test-room-walk/render-last.ppm",
+      "prior_manifest_match": true
+    },
+    {
+      "group": "contract",
+      "path": "evidence/B-full-test-room-walk/trace.jsonl",
+      "prior_manifest_match": true
+    },
+    {
+      "group": "contract",
+      "path": "input/A-alt78-fixture.tsv",
+      "prior_manifest_match": true
+    },
+    {
+      "group": "contract",
+      "path": "input/A-alt78.glb",
+      "prior_manifest_match": true
+    },
+    {
+      "group": "contract",
+      "path": "input/B-full-test-room-fixture.tsv",
+      "prior_manifest_match": true
+    },
+    {
+      "group": "contract",
+      "path": "input/B-full-test-room.glb",
+      "prior_manifest_match": true
+    },
+    {
+      "group": "contract",
+      "path": "w142-candidate/prior/engine/src/asset.cpp",
+      "prior_manifest_match": true
+    },
+    {
+      "group": "contract",
+      "path": "w142-candidate/prior/engine/src/asset.hpp",
+      "prior_manifest_match": true
+    },
+    {
+      "group": "contract",
+      "path": "w142-candidate/prior/engine/src/renderer.cpp",
+      "prior_manifest_match": true
+    },
+    {
+      "group": "contract",
+      "path": "w142-candidate/prior/engine/src/renderer.hpp",
+      "prior_manifest_match": true
+    },
+    {
+      "group": "contract",
+      "path": "w142-candidate/prior/engine/src/world.hpp",
+      "prior_manifest_match": true
+    },
+    {
+      "group": "contract",
+      "path": "w142-candidate/src/main.cpp",
+      "prior_manifest_match": true
+    },
+    {
+      "group": "contract",
+      "path": "w142-candidate/src/raster.hpp",
+      "prior_manifest_match": true
+    },
+    {
+      "group": "contract",
+      "path": "w142-candidate/src/static_registry.hpp",
+      "prior_manifest_match": true
+    },
+    {
+      "group": "meshoptimizer",
+      "path": "LICENSE.md",
+      "prior_manifest_match": true
+    },
+    {
+      "group": "meshoptimizer",
+      "path": "src/allocator.cpp",
+      "prior_manifest_match": true
+    },
+    {
+      "group": "meshoptimizer",
+      "path": "src/indexanalyzer.cpp",
+      "prior_manifest_match": true
+    },
+    {
+      "group": "meshoptimizer",
+      "path": "src/meshoptimizer.h",
+      "prior_manifest_match": true
+    },
+    {
+      "group": "meshoptimizer",
+      "path": "src/vfetchoptimizer.cpp",
+      "prior_manifest_match": true
+    }
+  ],
+  "deterministic_checks": [
+    {
+      "layout": "A-alt78",
+      "file": "frames.csv",
+      "sha256": "0376023fffd84d21f2b440aff10a21afced0d467ae4a3c7753e35aceead32b7d",
+      "match": true
+    },
+    {
+      "layout": "A-alt78",
+      "file": "first-native.ppm",
+      "sha256": "95a36c131e793136a1845f250cc14ce0f3f0f38b0f41fb28eddf8414ca58e78f",
+      "match": true
+    },
+    {
+      "layout": "A-alt78",
+      "file": "last-native.ppm",
+      "sha256": "04b5e47f7d1989a7088b9f2777ce5d98c740e22e164b12a70b8140db69b083a6",
+      "match": true
+    },
+    {
+      "layout": "A-alt78",
+      "file": "first-cached.ppm",
+      "sha256": "95a36c131e793136a1845f250cc14ce0f3f0f38b0f41fb28eddf8414ca58e78f",
+      "match": true
+    },
+    {
+      "layout": "A-alt78",
+      "file": "last-cached.ppm",
+      "sha256": "04b5e47f7d1989a7088b9f2777ce5d98c740e22e164b12a70b8140db69b083a6",
+      "match": true
+    },
+    {
+      "layout": "A-alt78",
+      "metric": "layout",
+      "match": true
+    },
+    {
+      "layout": "A-alt78",
+      "metric": "asset_sha256",
+      "match": true
+    },
+    {
+      "layout": "A-alt78",
+      "metric": "manifest_sha256",
+      "match": true
+    },
+    {
+      "layout": "A-alt78",
+      "metric": "frame_size",
+      "match": true
+    },
+    {
+      "layout": "A-alt78",
+      "metric": "frames",
+      "match": true
+    },
+    {
+      "layout": "A-alt78",
+      "metric": "trace_frames",
+      "match": true
+    },
+    {
+      "layout": "A-alt78",
+      "metric": "heldout_collision_free_samples",
+      "match": true
+    },
+    {
+      "layout": "A-alt78",
+      "metric": "parts",
+      "match": true
+    },
+    {
+      "layout": "A-alt78",
+      "metric": "triangles",
+      "match": true
+    },
+    {
+      "layout": "A-alt78",
+      "metric": "vertices",
+      "match": true
+    },
+    {
+      "layout": "A-alt78",
+      "metric": "used_vertices",
+      "match": true
+    },
+    {
+      "layout": "A-alt78",
+      "metric": "corners",
+      "match": true
+    },
+    {
+      "layout": "A-alt78",
+      "metric": "fetch_before_bytes_model",
+      "match": true
+    },
+    {
+      "layout": "A-alt78",
+      "metric": "fetch_after_bytes_model",
+      "match": true
+    },
+    {
+      "layout": "A-alt78",
+      "metric": "pixel_diff",
+      "match": true
+    },
+    {
+      "layout": "A-alt78",
+      "metric": "depth_diff",
+      "match": true
+    },
+    {
+      "layout": "A-alt78",
+      "metric": "reference_depth_path_pixel_diff",
+      "match": true
+    },
+    {
+      "layout": "A-alt78",
+      "metric": "zoom_diff",
+      "match": true
+    },
+    {
+      "layout": "A-alt78",
+      "metric": "stale_identity_rejected",
+      "match": true
+    },
+    {
+      "layout": "A-alt78",
+      "metric": "stale_zoom_rejected",
+      "match": true
+    },
+    {
+      "layout": "A-alt78",
+      "metric": "changed_material_pixels",
+      "match": true
+    },
+    {
+      "layout": "A-alt78",
+      "metric": "cache_bytes",
+      "match": true
+    },
+    {
+      "layout": "B-full-test-room",
+      "file": "frames.csv",
+      "sha256": "a78c2ce621a27ef188c9457a1a7458a99b65f9972a9bdf9cb1bb0421b58bf0c1",
+      "match": true
+    },
+    {
+      "layout": "B-full-test-room",
+      "file": "first-native.ppm",
+      "sha256": "c2dd6e7c6fa7f18097eee78a484f79b111ee62709d0ae2e4174a12b2e6e982da",
+      "match": true
+    },
+    {
+      "layout": "B-full-test-room",
+      "file": "last-native.ppm",
+      "sha256": "afcf96cf79d8877d999bd9dcc0f64ff1faf9fb94d4cca88f09afd97ec252397f",
+      "match": true
+    },
+    {
+      "layout": "B-full-test-room",
+      "file": "first-cached.ppm",
+      "sha256": "c2dd6e7c6fa7f18097eee78a484f79b111ee62709d0ae2e4174a12b2e6e982da",
+      "match": true
+    },
+    {
+      "layout": "B-full-test-room",
+      "file": "last-cached.ppm",
+      "sha256": "afcf96cf79d8877d999bd9dcc0f64ff1faf9fb94d4cca88f09afd97ec252397f",
+      "match": true
+    },
+    {
+      "layout": "B-full-test-room",
+      "metric": "layout",
+      "match": true
+    },
+    {
+      "layout": "B-full-test-room",
+      "metric": "asset_sha256",
+      "match": true
+    },
+    {
+      "layout": "B-full-test-room",
+      "metric": "manifest_sha256",
+      "match": true
+    },
+    {
+      "layout": "B-full-test-room",
+      "metric": "frame_size",
+      "match": true
+    },
+    {
+      "layout": "B-full-test-room",
+      "metric": "frames",
+      "match": true
+    },
+    {
+      "layout": "B-full-test-room",
+      "metric": "trace_frames",
+      "match": true
+    },
+    {
+      "layout": "B-full-test-room",
+      "metric": "heldout_collision_free_samples",
+      "match": true
+    },
+    {
+      "layout": "B-full-test-room",
+      "metric": "parts",
+      "match": true
+    },
+    {
+      "layout": "B-full-test-room",
+      "metric": "triangles",
+      "match": true
+    },
+    {
+      "layout": "B-full-test-room",
+      "metric": "vertices",
+      "match": true
+    },
+    {
+      "layout": "B-full-test-room",
+      "metric": "used_vertices",
+      "match": true
+    },
+    {
+      "layout": "B-full-test-room",
+      "metric": "corners",
+      "match": true
+    },
+    {
+      "layout": "B-full-test-room",
+      "metric": "fetch_before_bytes_model",
+      "match": true
+    },
+    {
+      "layout": "B-full-test-room",
+      "metric": "fetch_after_bytes_model",
+      "match": true
+    },
+    {
+      "layout": "B-full-test-room",
+      "metric": "pixel_diff",
+      "match": true
+    },
+    {
+      "layout": "B-full-test-room",
+      "metric": "depth_diff",
+      "match": true
+    },
+    {
+      "layout": "B-full-test-room",
+      "metric": "reference_depth_path_pixel_diff",
+      "match": true
+    },
+    {
+      "layout": "B-full-test-room",
+      "metric": "zoom_diff",
+      "match": true
+    },
+    {
+      "layout": "B-full-test-room",
+      "metric": "stale_identity_rejected",
+      "match": true
+    },
+    {
+      "layout": "B-full-test-room",
+      "metric": "stale_zoom_rejected",
+      "match": true
+    },
+    {
+      "layout": "B-full-test-room",
+      "metric": "changed_material_pixels",
+      "match": true
+    },
+    {
+      "layout": "B-full-test-room",
+      "metric": "cache_bytes",
+      "match": true
+    }
+  ],
+  "initial_results": [
+    {
+      "layout": "A-alt78",
+      "metrics": {
+        "layout": "A-alt78",
+        "asset_sha256": "41461a7337e15101493a70c41f55a3b73271a90a1d944e0003131d74fe469b75",
+        "manifest_sha256": "9eb608f0bd6fd90ad4479609ae597428b27dee333c3087e1cdf72fecfead2d16",
+        "frame_size": [
+          640,
+          400
+        ],
+        "frames": 22,
+        "trace_frames": 14,
+        "heldout_collision_free_samples": 8,
+        "parts": 33,
+        "triangles": 396,
+        "vertices": 792,
+        "used_vertices": 792,
+        "corners": 1188,
+        "fetch_before_bytes_model": 19008,
+        "fetch_after_bytes_model": 19008,
+        "pixel_diff": 0,
+        "depth_diff": 0,
+        "reference_depth_path_pixel_diff": 0,
+        "zoom_diff": 0,
+        "stale_identity_rejected": 3,
+        "stale_zoom_rejected": true,
+        "changed_material_pixels": 5797,
+        "remap_ms": 0.179097,
+        "cache_setup_ms": 1.83389,
+        "cache_bytes": 3072000
+      },
+      "timing_median": {
+        "native": {
+          "cpu_ms_per_frame": 2.45014,
+          "wall_ms_per_frame": 2.60061
+        },
+        "cache": {
+          "cpu_ms_per_frame": 0.162045,
+          "wall_ms_per_frame": 0.162152
+        }
+      },
+      "cpu_speedup": 15.120120954055974
+    },
+    {
+      "layout": "B-full-test-room",
+      "metrics": {
+        "layout": "B-full-test-room",
+        "asset_sha256": "9cd891f83aeabacb38d459587689fc0c54c46dfed6391b756e164db4947e97c3",
+        "manifest_sha256": "5195ca2793770e52106e2e3b8c6cd3f41637bde1b2f33c8f8d7c98b3cc2ce036",
+        "frame_size": [
+          640,
+          400
+        ],
+        "frames": 112,
+        "trace_frames": 64,
+        "heldout_collision_free_samples": 48,
+        "parts": 33,
+        "triangles": 396,
+        "vertices": 792,
+        "used_vertices": 792,
+        "corners": 1188,
+        "fetch_before_bytes_model": 19008,
+        "fetch_after_bytes_model": 19008,
+        "pixel_diff": 0,
+        "depth_diff": 0,
+        "reference_depth_path_pixel_diff": 0,
+        "zoom_diff": 0,
+        "stale_identity_rejected": 3,
+        "stale_zoom_rejected": true,
+        "changed_material_pixels": 5738,
+        "remap_ms": 0.054712,
+        "cache_setup_ms": 1.751677,
+        "cache_bytes": 3072000
+      },
+      "timing_median": {
+        "native": {
+          "cpu_ms_per_frame": 2.51537,
+          "wall_ms_per_frame": 3.00595
+        },
+        "cache": {
+          "cpu_ms_per_frame": 0.128241,
+          "wall_ms_per_frame": 0.130843
+        }
+      },
+      "cpu_speedup": 19.614397891469967
+    }
+  ],
+  "replay_summary": {
+    "candidate": "static geometry color/depth cache + triangle-stable vertex fetch remap",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+    "external_compute": false,
+    "gpu_used": false,
+    "results": [
+      {
+        "layout": "A-alt78",
+        "invariants": {
+          "layout": "A-alt78",
+          "asset_sha256": "41461a7337e15101493a70c41f55a3b73271a90a1d944e0003131d74fe469b75",
+          "manifest_sha256": "9eb608f0bd6fd90ad4479609ae597428b27dee333c3087e1cdf72fecfead2d16",
+          "frame_size": [
+            640,
+            400
+          ],
+          "frames": 22,
+          "trace_frames": 14,
+          "heldout_collision_free_samples": 8,
+          "parts": 33,
+          "triangles": 396,
+          "vertices": 792,
+          "used_vertices": 792,
+          "corners": 1188,
+          "fetch_before_bytes_model": 19008,
+          "fetch_after_bytes_model": 19008,
+          "pixel_diff": 0,
+          "depth_diff": 0,
+          "reference_depth_path_pixel_diff": 0,
+          "zoom_diff": 0,
+          "stale_identity_rejected": 3,
+          "stale_zoom_rejected": true,
+          "changed_material_pixels": 5797,
+          "cache_bytes": 3072000
+        },
+        "setup_timing_ms": {
+          "remap_ms": 0.094842,
+          "cache_setup_ms": 2.404964
+        },
+        "timing_median": {
+          "native": {
+            "cpu_ms_per_frame": 2.30309,
+            "wall_ms_per_frame": 2.30376
+          },
+          "cache": {
+            "cpu_ms_per_frame": 0.189182,
+            "wall_ms_per_frame": 0.18925
+          }
+        },
+        "cpu_speedup": 12.173938323942025,
+        "frames_csv_sha256": "0376023fffd84d21f2b440aff10a21afced0d467ae4a3c7753e35aceead32b7d",
+        "prior_ppm_match": {
+          "first": "95a36c131e793136a1845f250cc14ce0f3f0f38b0f41fb28eddf8414ca58e78f",
+          "last": "04b5e47f7d1989a7088b9f2777ce5d98c740e22e164b12a70b8140db69b083a6"
+        }
+      },
+      {
+        "layout": "B-full-test-room",
+        "invariants": {
+          "layout": "B-full-test-room",
+          "asset_sha256": "9cd891f83aeabacb38d459587689fc0c54c46dfed6391b756e164db4947e97c3",
+          "manifest_sha256": "5195ca2793770e52106e2e3b8c6cd3f41637bde1b2f33c8f8d7c98b3cc2ce036",
+          "frame_size": [
+            640,
+            400
+          ],
+          "frames": 112,
+          "trace_frames": 64,
+          "heldout_collision_free_samples": 48,
+          "parts": 33,
+          "triangles": 396,
+          "vertices": 792,
+          "used_vertices": 792,
+          "corners": 1188,
+          "fetch_before_bytes_model": 19008,
+          "fetch_after_bytes_model": 19008,
+          "pixel_diff": 0,
+          "depth_diff": 0,
+          "reference_depth_path_pixel_diff": 0,
+          "zoom_diff": 0,
+          "stale_identity_rejected": 3,
+          "stale_zoom_rejected": true,
+          "changed_material_pixels": 5738,
+          "cache_bytes": 3072000
+        },
+        "setup_timing_ms": {
+          "remap_ms": 0.064937,
+          "cache_setup_ms": 1.784537
+        },
+        "timing_median": {
+          "native": {
+            "cpu_ms_per_frame": 2.72134,
+            "wall_ms_per_frame": 2.72138
+          },
+          "cache": {
+            "cpu_ms_per_frame": 0.137446,
+            "wall_ms_per_frame": 0.137569
+          }
+        },
+        "cpu_speedup": 19.799339376918933,
+        "frames_csv_sha256": "a78c2ce621a27ef188c9457a1a7458a99b65f9972a9bdf9cb1bb0421b58bf0c1",
+        "prior_ppm_match": {
+          "first": "c2dd6e7c6fa7f18097eee78a484f79b111ee62709d0ae2e4174a12b2e6e982da",
+          "last": "afcf96cf79d8877d999bd9dcc0f64ff1faf9fb94d4cca88f09afd97ec252397f"
+        }
+      }
+    ]
+  },
+  "timing_excluded_from_exact_replay": true,
+  "all_pass": true
+}

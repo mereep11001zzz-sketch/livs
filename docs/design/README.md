@@ -384,3 +384,7 @@
 
 ### CPU Cloud技術原本取得 R01（2027-01-02 JST）
 - [99候補の技術原本・CPU環境と実証](oss-acquisition-r01/README.md)／[固定ロック](oss-acquisition-r01/SOURCE-LOCK.json)／[全32章・18基盤適用](oss-acquisition-r01/COVERAGE.json)／[進捗図](oss-acquisition-r01/LIVS-OSS-acquisition-R01.png)。97候補取得、2権利保留。Blender 5.3.1 CPU家具66、Jolt CPU、meshoptimizer、数値・形状・台帳の限定試験。外部GPUサービスなし、物理GPUなし。本番許可・不足閉鎖・新規スキル認定0。
+
+### 世界成立・代表実証 R08 + CPU共通技術（2027-01-02 JST）
+- [7系統の実行原本・検証入口](world-parallel-readiness-r08/README.md)／[全体現在地](world-parallel-readiness-r08/status/LIVS-R08-roadmap.png)／[再取得照合](world-parallel-readiness-r08/FINAL-VERIFICATION.json)。4系統＋CPU AI/描画/物理を並行実行。外部GPUなし。
+- 2562セル移動高さ誤差2.7034→0.7038%、20,680セル流路独立照合（水源資格0/60）、7剛体逆動力学17,424サンプル、W142共通Scene回帰175/175。AI25万個体限定、描画134フレーム画素・深度一致、Jolt CPU164/164。各候補の統合・実ゲーム・Windows/FPS・全球資格は未成立。99不足束閉鎖0、AUTH無し。

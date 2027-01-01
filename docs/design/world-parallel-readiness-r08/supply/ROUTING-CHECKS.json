@@ -1,0 +1,113 @@
+{
+  "networkx": "3.7",
+  "scipy": "1.17.0",
+  "method": "topological accumulation vs sparse linear conservation A=I-downstream, instantaneous diagnostic; boundary outlets do not certify intake or route capacity",
+  "groups": [
+    {
+      "group": "N06-U01",
+      "fine_cells": 2564,
+      "internal_edges": 2563,
+      "boundary_outlets": 1,
+      "actual_source": false
+    },
+    {
+      "group": "N06-U03",
+      "fine_cells": 5,
+      "internal_edges": 4,
+      "boundary_outlets": 1,
+      "actual_source": false
+    },
+    {
+      "group": "N06-SOUTH-30",
+      "fine_cells": 26,
+      "internal_edges": 25,
+      "boundary_outlets": 1,
+      "actual_source": false
+    },
+    {
+      "group": "N06-SOUTH-60",
+      "fine_cells": 44,
+      "internal_edges": 43,
+      "boundary_outlets": 1,
+      "actual_source": false
+    },
+    {
+      "group": "N03-LOCAL-UNION",
+      "fine_cells": 18041,
+      "internal_edges": 18027,
+      "boundary_outlets": 14,
+      "actual_source": false
+    }
+  ],
+  "pairwise_overlap": [
+    {
+      "a": "N06-U01",
+      "b": "N06-U03",
+      "overlap_cells": 0,
+      "summation_eligible": false
+    },
+    {
+      "a": "N06-U01",
+      "b": "N06-SOUTH-30",
+      "overlap_cells": 0,
+      "summation_eligible": false
+    },
+    {
+      "a": "N06-U01",
+      "b": "N06-SOUTH-60",
+      "overlap_cells": 0,
+      "summation_eligible": false
+    },
+    {
+      "a": "N06-U01",
+      "b": "N03-LOCAL-UNION",
+      "overlap_cells": 0,
+      "summation_eligible": false
+    },
+    {
+      "a": "N06-U03",
+      "b": "N06-SOUTH-30",
+      "overlap_cells": 0,
+      "summation_eligible": false
+    },
+    {
+      "a": "N06-U03",
+      "b": "N06-SOUTH-60",
+      "overlap_cells": 0,
+      "summation_eligible": false
+    },
+    {
+      "a": "N06-U03",
+      "b": "N03-LOCAL-UNION",
+      "overlap_cells": 0,
+      "summation_eligible": false
+    },
+    {
+      "a": "N06-SOUTH-30",
+      "b": "N06-SOUTH-60",
+      "overlap_cells": 0,
+      "summation_eligible": false
+    },
+    {
+      "a": "N06-SOUTH-30",
+      "b": "N03-LOCAL-UNION",
+      "overlap_cells": 0,
+      "summation_eligible": false
+    },
+    {
+      "a": "N06-SOUTH-60",
+      "b": "N03-LOCAL-UNION",
+      "overlap_cells": 0,
+      "summation_eligible": false
+    }
+  ],
+  "rows": 120,
+  "maximum_mass_rel": 5.958602614534389e-16,
+  "maximum_solver_rel": 1.390340610058024e-15,
+  "cycle_rejected": true,
+  "missing_discharge_negative_rows": 79,
+  "missing_discharge_rejected": true,
+  "acquired_synthetic_4cell_reproduced": true,
+  "maximum_monthly_bridge_rel": 5.732915647805622e-16,
+  "actual_eligible_m3": 0
+}

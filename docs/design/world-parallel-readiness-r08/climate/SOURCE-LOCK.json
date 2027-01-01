@@ -1,0 +1,127 @@
+{
+  "prior": [
+    {
+      "source": "parallel-r07/climate/base_r04.py",
+      "sha256": "9f1868b02119f33ae90b076d422ebbb2449d98e85c30f05352c065ce852bc44b",
+      "bytes": 7632,
+      "copy": true
+    },
+    {
+      "source": "parallel-r07/climate/run.py",
+      "sha256": "45862ba2a848cfa31dc0ca03c98d020a27c8adaeb395d4f6ba2e8ece0fa1b2a9",
+      "bytes": 9970,
+      "copy": true
+    },
+    {
+      "source": "parallel-r07/climate/local.py",
+      "sha256": "07d92bbcff364e8fb23274986d5341dbab5bb34a5557035bbf04885e38b61081",
+      "bytes": 3523,
+      "copy": true
+    },
+    {
+      "source": "parallel-r07/climate/local_adjoint.py",
+      "sha256": "1bc1a77053a83d1b2d73e939daa4e976ab4e7c546f838b97f5adb4ad7dcc153a",
+      "bytes": 2207,
+      "copy": true
+    },
+    {
+      "source": "parallel-r07/climate/DYNAMIC-GATES.json",
+      "sha256": "32e88c1ff33b58d655b3a355105daeb379608d0fa10aee338525ba6b36c23d61",
+      "bytes": 490,
+      "copy": true
+    },
+    {
+      "source": "parallel-r07/climate/GATES-FROZEN.json",
+      "sha256": "2bab038327e4a94c42fe06f38a2be9ad12ad03361848dda2cdf29db44ca4b4e2",
+      "bytes": 947,
+      "copy": true
+    },
+    {
+      "source": "parallel-r07/climate/TRACK-SUMMARY.json",
+      "sha256": "f6fa663573557701118c0e9bfa72a0a3a2472e9b1d295a40febd1a74a9a90f62",
+      "bytes": 35708,
+      "copy": false
+    },
+    {
+      "source": "parallel-r07/climate/HIGH-RESULTS.json",
+      "sha256": "06dc93b7d1bfa1eadcf086039aed67bb327a0864633fe3897814c91b6c9657a4",
+      "bytes": 3828,
+      "copy": false
+    },
+    {
+      "source": "parallel-r07/climate/LOCAL-IMPROVEMENT-RESULTS.json",
+      "sha256": "f5da5f757701dabcba9b9de235e68960b5fc5c3b65f5a80130863e803c866722",
+      "bytes": 9616,
+      "copy": false
+    },
+    {
+      "source": "parallel-r07/climate/INDEPENDENT-RESULTS.json",
+      "sha256": "402269206db935942b02bb9b8c25c72ae2c3cf36c2560ca8691a799eebb4d86c",
+      "bytes": 4981,
+      "copy": false
+    }
+  ],
+  "external": [
+    {
+      "repo": "CliMA/Oceananigans.jl",
+      "source_commit": "8b3d3ef8e2bbe345694807ac6215d6672e523bda",
+      "manifest_sha256": "5e6b8fa32cb1fc5677d307beb1dcf7fc366845fa2472b7dae09b77976515c61a",
+      "files": [
+        {
+          "path": "docs/src/physics/shallow_water_model.md",
+          "sha256": "7a72b0ac00e40f31dec1798f7cb9cf098d14e5b9064f139badfd125d3eacf5da",
+          "bytes": 2677
+        },
+        {
+          "path": "validation/shallow_water_model/shallow_water_Bickley_jet.jl",
+          "sha256": "f15bdb5b1bd3dd06988410a2479bbe59e7f2770d6676477377b320dd30df33a9",
+          "bytes": 6683
+        }
+      ],
+      "state": "source_only_verified",
+      "built": false,
+      "executed": false,
+      "adopted": false,
+      "note": "Identifies vector-invariant equations and comparison of stencil families. Bickley jet is rectangular GPU case, NOT run or numerically reproduced here."
+    },
+    {
+      "repo": "CliMA/ClimaAtmos.jl",
+      "source_commit": "a4c22906c8e85903e15d9bf1ff1ef7fb987542c5",
+      "manifest_sha256": "22f937abd8f2cdfec1add14044bfe295818701fed9b6e2e2b076dba20f384ae0",
+      "files": [
+        {
+          "path": "config/model_configs/held_suarez.yml",
+          "sha256": "d803aee2aac6c89eabfc363aacc30260130242e7beead867f762aa610e3680d5",
+          "bytes": 138
+        },
+        {
+          "path": "config/model_configs/baroclinic_wave_conservation.yml",
+          "sha256": "2f64930575b747d62f2200b670a0998534a0ccadc1dd313f0959b49176f38bad",
+          "bytes": 227
+        }
+      ],
+      "state": "source_only_verified",
+      "built": false,
+      "executed": false,
+      "adopted": false,
+      "note": "Future dry 3D Held-Suarez and baroclinic wave conservation comparisons; current one-layer test is not equivalent."
+    },
+    {
+      "repo": "MITgcm/MITgcm",
+      "source_commit": "ad2021c8d0efac8c64cf357eebf8179f295c8a88",
+      "manifest_sha256": "9928257e44b9948c1bb58f6cd37f7198787339e3bf6732fc7c9c4c6563bf2f5b",
+      "files": [
+        {
+          "path": "verification/tutorial_held_suarez_cs/code/apply_forcing.F",
+          "sha256": "6e19a48169501ef6a6c814f9e8e575131885d9e304b7d5b625cf7c83e906396e",
+          "bytes": 11439
+        }
+      ],
+      "state": "source_only_verified",
+      "built": false,
+      "executed": false,
+      "adopted": false,
+      "note": "Alternative atmosphere benchmark forcing source only, no execution."
+    }
+  ]
+}
