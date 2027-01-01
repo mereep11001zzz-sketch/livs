@@ -313,3 +313,7 @@
 
 - [粒径分布・凝集・着氷・破砕](world-physical-climate-qualification-r12/README.md)：64柱＋有限初期分布9柱、局所・落下・PySDM独立実行。混相・均質凍結は完走、雪の上限外・破砕閉鎖・降水・収束は未合格。固定ピボット64/96区間のみ定数核二次モーメント合格。物理・全球採用無し。
 - [再取得照合](world-physical-climate-qualification-r12/FINAL-VERIFICATION.json)：固定1e7d607、63原本・32分割・76直接パス完全一致、35監査26限定合格/9不合格を再現。
+
+### 世界物理気候 R13｜氷粒形状・着氷履歴・破砕
+- [R13検証原本](world-physical-climate-qualification-r13/README.md)・[監査](world-physical-climate-qualification-r13/audit-results.json)・[独立再取得照合](world-physical-climate-qualification-r13/FINAL-VERIFICATION.json)。
+- R12の粒径上限直前の誤判定を再現し、同一限界で実質量保持コホートの20局所条件を照合。降雪柱3条件の元停止は再現。8形状、1,504保留点評価、HW10 144条件、P3 180条件＋12履歴、破砕実験9件を比較。36判定中25限定合格・11不合格。全62原本・56直接パス一致。全球、本番採用は未成立。
