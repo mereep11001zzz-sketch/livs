@@ -1,0 +1,38 @@
+{
+  "date_JST": "2027-01-01",
+  "scope": "R08 isolated thermodynamic columns and external radiation reproduction; no coupled/global acceptance",
+  "dry": {
+    "analytic_hydrostatic_identity_relative_max": 1e-12,
+    "stable_neutral_no_exchange_relative_max": 1e-12,
+    "unstable_adjusted_theta_non_decreasing_tolerance_K": 1e-10,
+    "dry_adjustment_H_relative_max": 1e-12,
+    "mass_error_kg_m2": 1e-10,
+    "same_R07_12_profiles_expected_sign": true
+  },
+  "liquid_vapor": {
+    "phase_water_abs_kg_m2_max": 1e-10,
+    "energy_relative_max": 1e-12,
+    "equilibrium_saturation_ratio_tolerance": 1e-08,
+    "water_nonnegative": true,
+    "no_ice_or_precipitation": true
+  },
+  "radiation": {
+    "full_256_LW_224_SW": {
+      "atol_W_m2": 0.0007,
+      "rtol": 1e-05,
+      "source": "https://github.com/earth-system-radiation/pyRTE-RRTMGP/blob/2fcb4eb306708c8a38974f34371c4206a505ce9f/pyrte_rrtmgp/tests/__init__.py",
+      "criteria": "all flux values all 18 x 100 x 61, separate LW up/down SW up/down; exact test source test_rfmip_clear_sky.py"
+    },
+    "independent_LBL_PD_global_flux_abs_error_screen_W_m2": 1.0,
+    "coarsening": "diagnostic, not adoption; preserve profile integral and original surface boundary; no tuning",
+    "no_global_claim": true,
+    "reduced_research_screen": {
+      "scope": "all 18 scenarios 100 columns, same full executed RRTMGP 60 layer benchmark; no future/product qualification",
+      "endpoint_weighted_rmse_max_W_m2": 5.0,
+      "endpoint_max_abs_W_m2": 15.0,
+      "lw_4xCO2_global_OLR_delta_error_abs_max_W_m2": 0.5,
+      "coarse_layer_net_heating_weighted_rmse_max_W_m2": 3.0
+    }
+  },
+  "scope_limit": "No resolved vertical momentum, saturated convection, clouds, sea ice or global integration. Failed checks retained; no threshold changed based on outcome."
+}
