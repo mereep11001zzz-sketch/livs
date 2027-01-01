@@ -18,3 +18,4 @@ python plots.py
 
 ## 中断復旧と再取得
 接続中断前56条件は checkpoint56 固定コミット 99d24a8 に生の各JSON/NPZを保存し、別取得先で125原本を照合。残10条件は resume_after_disconnect.py で再開。最終アーカイブには残10条件の個別原本と設計・実験・監査を保存し、検証時にcheckpoint56の個別原本を結合して finalize.py と audit.py を再実行する。全時系列と状態は再構成された all-column-profiles.npz のSHA256で照合する。途中保存は正式採用・全試験合格ではない。
+最終処理は残10条件が完了後に finalize.py、limiter_diagnostics.py、ledger_diagnostics.py、audit.py、plots.py、final_report.py、pack_archive.py を順に実行する。collision_limit_witness.py は実衝突ルーチンの局所反例、performance_control.py は短時間の稼働比較（moving_column_fast.py は全柱には使用していない）。
