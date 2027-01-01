@@ -1,0 +1,55 @@
+{
+  "source": "179052e4992d5fa68ed3f3736615f0819a7cd3b7",
+  "scope": "multivariate bounded two-node closure in physical column; comparisons fixed Euler collision; no physical kernel changes",
+  "world": {
+    "year_days": 365,
+    "months": 12,
+    "weekdays": 7,
+    "day_real_minutes": 185,
+    "radius_km": 1250,
+    "countries": 177,
+    "initial_population": 500000000
+  },
+  "physical_constraints": "0<=rime mass<=particle mass, rime volume between mass/917 and mass/100; actual input primary support; all 4 extensive sums; preserve primary variance and cross-covariances when feasible, record reduction",
+  "frozen_gates": {
+    "five_ledgers": 1e-10,
+    "overflow_fraction": 1e-09,
+    "ground_abs_floor": 0.03,
+    "ground_rel": 0.1,
+    "reference_abs": 0.05
+  },
+  "local_checks": {
+    "extensive": 1e-10,
+    "physical_nonnegative": true,
+    "moment_relative_to_raw": 1e-10,
+    "no_infeasible_fallback": true
+  },
+  "status": "candidate_not_adopted",
+  "column_plan": {
+    "full_two_cohort": {
+      "n": 80,
+      "B": 48,
+      "duration": 1800,
+      "collision_dt": [
+        0.625,
+        0.3125
+      ]
+    },
+    "matched_representative_controls": {
+      "n": 40,
+      "B": 32,
+      "duration": 600,
+      "cases": [
+        "mixed_seeded",
+        "dry_snow",
+        "warm_cloud",
+        "homogeneous_cold",
+        "mixed_seeded_no_collision"
+      ],
+      "representations": [
+        0,
+        1
+      ]
+    }
+  }
+}

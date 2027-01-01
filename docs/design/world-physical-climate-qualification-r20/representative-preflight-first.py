@@ -1,0 +1,135 @@
+"""Bounded two-node multivariate closure; candidate R20.
+Coordinates: particle mass m, rime mass r, rime volume u=100*volume.
+Primary variance and conditional cross-covariances retained if feasible.
+No protection of independent conditional r/u variance claimed.
+"""
+import math,numpy as np
+from numba import njit
+Q=100./917.
+@njit
+def interval(mu,sl,center,lo,hi):
+ # m >= 0; r >= 0; m-r >=0; u-Q*r>=0; r-u>=0
+ ys=np.array([mu[0],mu[1],mu[0]-mu[1],mu[2]-Q*mu[1],mu[1]-mu[2]])
+ bs=np.array([sl[0],sl[1],sl[0]-sl[1],sl[2]-Q*sl[1],sl[1]-sl[2]])
+ for k in range(5):
+  y=ys[k];b=bs[k]
+  if y< -2e-14:return lo,hi,False
+  y=max(y,0.)
+  if b>0:lo=max(lo,center-y/b)
+  elif b<0:hi=min(hi,center-y/b)
+ return lo,hi,hi>=center and lo<=center
+@njit
+def moments(A):
+ # extensive state N,M,R,V; second/cross moments in dimensional units
+ z=np.zeros(10)
+ for j in range(A.shape[0]):
+  n,m,r,v=A[j]
+  if n<=0:continue
+  z[:4]+=A[j]
+  z[4]+=m*(m/n);z[5]+=r*(m/n);z[6]+=v*(m/n)
+  z[7]+=r*(r/n);z[8]+=v*(v/n);z[9]+=v*(r/n)
+ return z
+@njit
+def reduce_three(A):
+ """Return two states, primary (0 mass,1 rime,2 scaled volume,3 point),
+ covariance retention parameter, valid, normalized extensive mismatch.
+ The inputs are 3 active extensive populations, not arbitrary PSD samples.
+ """
+ out=np.zeros((2,4));N=A[:,0].sum()
+ if N<=0:return out,3,1.,True,0.
+ # Local normalized mass and weights avoid products underflow.
+ s=0.
+ for i in range(3):
+  if A[i,0]>0:s=max(s,A[i,1]/A[i,0])
+ if s<=0 or not math.isfinite(s):return out,3,0.,False,1.
+ Y=np.zeros((3,3));p=A[:,0]/N
+ for i in range(3):
+  n=A[i,0]
+  if n<=0:continue
+  Y[i,0]=(A[i,1]/n)/s;Y[i,1]=(A[i,2]/n)/s;Y[i,2]=100.*(A[i,3]/n)/s
+  a,r,u=Y[i]
+  if a<=0 or r < -2e-13 or r>a+2e-13 or u<Q*r-2e-13 or u>r+2e-13:return out,3,0.,False,1.
+ mu=np.zeros(3)
+ for i in range(3):mu+=p[i]*Y[i]
+ vars=np.zeros(3)
+ for i in range(3):vars+=p[i]*(Y[i]-mu)**2
+ primary=0
+ if vars[0]<=1e-28:
+  primary=1
+  if vars[1]<=1e-28:primary=2
+ if vars[primary]<=1e-28:
+  out[0]=A.sum(0)
+  return out,3,1.,True,0.
+ c=mu[primary];var=vars[primary];lo=c;hi=c;cov=np.zeros(3)
+ for i in range(3):
+  if p[i]<=0:continue
+  lo=min(lo,Y[i,primary]);hi=max(hi,Y[i,primary]);cov+=p[i]*(Y[i,primary]-c)*(Y[i]-mu)
+ sl=cov/var;sl[primary]=1.
+ baseline=np.zeros(3);baseline[primary]=1.
+ if primary==0:
+  baseline[1]=mu[1]/mu[0];baseline[2]=mu[2]/mu[0]
+ elif primary==1 and mu[1]>0:baseline[2]=mu[2]/mu[1]
+ # Allowed interval from actual input support; all inequalities affine.
+ L,H,valid=interval(mu,sl,c,lo,hi)
+ def capacity(l,h):
+  return max(0.,c-l)*max(0.,h-c)
+ alpha=1.
+ # If tolerance is the only difference, use exact source interval, and
+ # validate reconstruction after generating the nodes.
+ if not valid or capacity(L,H)<var*(1-2e-12):
+  L0,H0,v0=interval(mu,baseline,c,lo,hi)
+  if not v0 or capacity(L0,H0)<var*(1-2e-12):return out,primary,0.,False,1.
+  a=0.;b=1.
+  for _ in range(24):
+   mid=(a+b)*.5;z=baseline+mid*(sl-baseline);ll,hh,ok=interval(mu,z,c,lo,hi)
+   if ok and capacity(ll,hh)>=var*(1-2e-12):a=mid
+   else:b=mid
+  alpha=a;sl=baseline+alpha*(sl-baseline);L,H,valid=interval(mu,sl,c,lo,hi)
+ dl=c-L;dr=H-c
+ if not valid or dl<=0 or dr<=0:return out,primary,alpha,False,1.
+ u=min(dl,max(var/dr,math.sqrt(var)));v=var/u
+ if u<=0 or v<=0:return out,primary,alpha,False,1.
+ # use complementary weights for exact N; compute second extensive
+ # by subtraction to preserve the original conserved total.
+ y1=mu-u*sl;y2=mu+v*sl;f=v/(u+v);g=u/(u+v)
+ total=A.sum(0)
+ # Calculate the small node directly, and the dominant one as residual.
+ # Avoid losing an exceedingly small but representable second population.
+ small=0 if f<=g else 1;big=1-small
+ y=y1 if small==0 else y2
+ out[small,0]=N*(f if small==0 else g);out[big,0]=N-out[small,0]
+ if out[small,0]<=0 or out[big,0]<=0:return out,primary,alpha,False,1.
+ for j in range(3):
+  fac=s if j<2 else s/100.
+  out[small,j+1]=out[small,0]*(y[j]*fac)
+  out[big,j+1]=total[j+1]-out[small,j+1]
+  if out[0,j+1]<0 and abs(out[0,j+1])<=2e-13*max(total[j+1],1e-300):
+   out[0,j+1]=0.;out[1,j+1]=total[j+1]
+  elif out[1,j+1]<0 and abs(out[1,j+1])<=2e-13*max(total[j+1],1e-300):
+   out[1,j+1]=0.;out[0,j+1]=total[j+1]
+  if out[0,j+1]<0 or out[1,j+1]<0:return out,primary,alpha,False,1.
+ for i in range(2):
+  nn,mm,rr,vv=out[i]
+  if mm<=0 or rr>mm*(1+1e-12) or vv*917<rr*(1-1e-12) or vv*100>rr*(1+1e-12):return out,primary,alpha,False,1.
+ err=0.
+ for j in range(4):err=max(err,abs(out[:,j].sum()-total[j])/max(total[j],1e-300))
+ return out,primary,alpha,True,err
+@njit
+def insert_two(x,incoming,ov):
+ # Maintain two distinct samples where possible, then compress all three.
+ if x[0,0]<=0:x[0]=incoming;return True
+ if x[1,0]<=0:x[1]=incoming;return True
+ A=np.empty((3,4));A[:2]=x;A[2]=incoming
+ before=moments(A)
+ out,pri,alpha,ok,err=reduce_three(A)
+ ov[8]+=1.;ov[10]+=before[1]
+ if not ok:
+  ov[24]+=1.;ov[25]+=before[1];return False
+ ov[9]+=float(alpha<1.-1e-10);ov[11]+=before[1]*float(alpha<1.-1e-10)
+ after=moments(out)
+ for j in range(6):
+  ov[12+2*j]+=abs(after[4+j]-before[4+j]);ov[13+2*j]+=abs(before[4+j])
+ ov[26]+=float(pri!=0);ov[27]=max(ov[27],err)
+ # each compression stores exactly two states, both inside the source mass span
+ # up to floating point validation.
+ x[:]=out;return True

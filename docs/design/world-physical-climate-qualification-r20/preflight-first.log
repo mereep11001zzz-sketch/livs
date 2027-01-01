@@ -1,0 +1,55 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/b46886e90ef6/r20/work/preflight.py", line 5, in <module>
+    t=time.monotonic();r,*_=simulate(case,40,32,2.5,1,shape='bounded' if case=='dry_snow' else 'gamma',duration=duration,collision_scheme=2,collision_dt=.625,cohorts=2,representation=1)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/b46886e90ef6/r20/work/moving_column.py", line 509, in simulate
+    f=fixture(n,case);X,ov,b=seed(f,B,shape,cohorts,representation);md,z,dz,p,rho=f['md'],f['z'],f['dz'],f['p'],f['rho'];v=f['w'][0].copy();H=f['H'].copy()
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/b46886e90ef6/r20/work/moving_column.py", line 105, in seed
+    for nn,mm in zip(count*ww,m):add(X[phase,k],ov[phase,k],nn,mm,0.,0.,b,discard)
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/b46886e90ef6/r18/deps-exact/numba/core/dispatcher.py", line 422, in _compile_for_args
+    error_rewrite(e, 'typing')
+  File "/workspace/scratch/b46886e90ef6/r18/deps-exact/numba/core/dispatcher.py", line 363, in error_rewrite
+    raise e.with_traceback(None)
+numba.core.errors.TypingError: Failed in nopython mode pipeline (step: nopython frontend)
+Failed in nopython mode pipeline (step: nopython frontend)
+No implementation of function Function(<class 'float'>) found for signature:
+ 
+ >>> float(bool)
+ 
+There are 4 candidate implementations:
+ - Of which 2 did not match due to:
+ Overload in function 'Float.generic': File: numba/core/typing/builtins.py: Line 912.
+   With argument(s): '(bool)':
+  Rejected as the implementation raised a specific error:
+    NumbaTypeError: float() only support for numbers
+  raised from /workspace/scratch/b46886e90ef6/r18/deps-exact/numba/core/typing/builtins.py:925
+ - Of which 2 did not match due to:
+ Overload of function 'float': File: numba/experimental/jitclass/overloads.py: Line 137.
+   With argument(s): '(bool)':
+  No match.
+
+During: resolving callee type: Function(<class 'float'>)
+During: typing of call at /workspace/scratch/b46886e90ef6/r20/work/representative.py (128)
+During: typing of call at /workspace/scratch/b46886e90ef6/r20/work/representative.py (132)
+
+File "representative.py", line 128:
+def insert_two(x,incoming,ov):
+    <source elided>
+  ov[24]+=1.;ov[25]+=before[1];return False
+ ov[9]+=float(alpha<1.-1e-10);ov[11]+=before[1]*float(alpha<1.-1e-10)
+ ^
+
+During: Pass nopython_type_inference
+During: resolving callee type: type(CPUDispatcher(<function insert_two at 0x7f6132fd1da0>))
+During: typing of call at /workspace/scratch/b46886e90ef6/r20/work/moving_column.py (37)
+
+File "moving_column.py", line 37:
+def add(x,ov,n,m,r,vol,b,discard):
+    <source elided>
+ if len(ov)>8 and K==2:
+  if insert_two(x[start:end],incoming,ov):return
+  ^
+
+During: Pass nopython_type_inference
