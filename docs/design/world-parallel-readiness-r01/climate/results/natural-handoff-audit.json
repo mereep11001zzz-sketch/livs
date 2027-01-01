@@ -1,0 +1,519 @@
+{
+  "scope": "replay only; no global climate/supply qualification",
+  "checks_total": 76,
+  "checks_passed": 76,
+  "checks_failed": 0,
+  "production_authorization": false,
+  "climate_qualified": false,
+  "allow_as_supply": false,
+  "country_month_rows": 2124,
+  "intake_month_rows": 240,
+  "day_precip_records": 0,
+  "annual_month_replay_max_abs": {
+    "air_annual_C": 4.986301369847013e-05,
+    "rain_annual_mm": 4.547473508864641e-13,
+    "previous_proxy_rain_annual_mm": 2.2737367544323206e-13,
+    "runoff_annual_mm": 2.2737367544323206e-13,
+    "annual_local_capture30_m3": 3.814697265625e-06,
+    "annual_fixed_need_m3": 1.9073486328125e-06,
+    "annual_gap_no_storage_transfer_m3": 4.76837158203125e-07,
+    "annual_net_gap_even_with_perfect_storage_m3": 4.76837158203125e-07,
+    "months_below_need": 0.0
+  },
+  "month_replay": {
+    "1": {
+      "coarse_volume_m3": 103191758412.73145,
+      "fine_volume_m3": 103191758407.65979,
+      "assigned_country_volume_m3": 102905833523.79349,
+      "unassigned_land_volume_m3": 285924883.8663025,
+      "land_fraction_max_error": 2.8610229518832853e-08,
+      "terminal_volume_m3": 103191758407.65977,
+      "relative_route_residual": 3.057725666745713e-16,
+      "intake_max_abs_error_m3": 0.00047969818115234375
+    },
+    "7": {
+      "coarse_volume_m3": 88775569373.81778,
+      "fine_volume_m3": 88775569381.30441,
+      "assigned_country_volume_m3": 88594942611.8567,
+      "unassigned_land_volume_m3": 180626769.44770813,
+      "land_fraction_max_error": 2.8610229518832853e-08,
+      "terminal_volume_m3": 88775569381.30441,
+      "relative_route_residual": 6.99103782773886e-17,
+      "intake_max_abs_error_m3": 0.0004830271936953068
+    }
+  },
+  "country_annual_net_gap_candidate_count": 79,
+  "country_annual_net_gap_candidate_m3": 46807521690.978,
+  "checks": [
+    {
+      "name": "cached exact revised-drainage-topology.npz",
+      "pass_": true,
+      "value": null,
+      "limit": null
+    },
+    {
+      "name": "cached exact geo-177-crosswalk.tsv",
+      "pass_": true,
+      "value": null,
+      "limit": null
+    },
+    {
+      "name": "cached exact N08-geography-design-r02.npz",
+      "pass_": true,
+      "value": null,
+      "limit": null
+    },
+    {
+      "name": "cached exact island-drainage-design.tsv",
+      "pass_": true,
+      "value": null,
+      "limit": null
+    },
+    {
+      "name": "cached exact BASE-monthly.npz",
+      "pass_": true,
+      "value": null,
+      "limit": null
+    },
+    {
+      "name": "cached exact standard.json",
+      "pass_": true,
+      "value": null,
+      "limit": null
+    },
+    {
+      "name": "adopted 365 calendar",
+      "pass_": true,
+      "value": null,
+      "limit": null
+    },
+    {
+      "name": "world seconds partition",
+      "pass_": true,
+      "value": null,
+      "limit": null
+    },
+    {
+      "name": "crosswalk 177 identifiers",
+      "pass_": true,
+      "value": null,
+      "limit": null
+    },
+    {
+      "name": "country x 12 exact",
+      "pass_": true,
+      "value": null,
+      "limit": null
+    },
+    {
+      "name": "country annual exact",
+      "pass_": true,
+      "value": null,
+      "limit": null
+    },
+    {
+      "name": "candidate status preserved",
+      "pass_": true,
+      "value": null,
+      "limit": null
+    },
+    {
+      "name": "intake 20 x12",
+      "pass_": true,
+      "value": null,
+      "limit": null
+    },
+    {
+      "name": "islands 3 x12",
+      "pass_": true,
+      "value": null,
+      "limit": null
+    },
+    {
+      "name": "monthly finite nonnegative water",
+      "pass_": true,
+      "value": null,
+      "limit": null
+    },
+    {
+      "name": "printed annual replay air_annual_C",
+      "pass_": true,
+      "value": 4.986301369847013e-05,
+      "limit": "display rounding bound"
+    },
+    {
+      "name": "printed annual replay rain_annual_mm",
+      "pass_": true,
+      "value": 4.547473508864641e-13,
+      "limit": "display rounding bound"
+    },
+    {
+      "name": "printed annual replay previous_proxy_rain_annual_mm",
+      "pass_": true,
+      "value": 2.2737367544323206e-13,
+      "limit": "display rounding bound"
+    },
+    {
+      "name": "printed annual replay runoff_annual_mm",
+      "pass_": true,
+      "value": 2.2737367544323206e-13,
+      "limit": "display rounding bound"
+    },
+    {
+      "name": "printed annual replay annual_local_capture30_m3",
+      "pass_": true,
+      "value": 3.814697265625e-06,
+      "limit": "display rounding bound"
+    },
+    {
+      "name": "printed annual replay annual_fixed_need_m3",
+      "pass_": true,
+      "value": 1.9073486328125e-06,
+      "limit": "display rounding bound"
+    },
+    {
+      "name": "printed annual replay annual_gap_no_storage_transfer_m3",
+      "pass_": true,
+      "value": 4.76837158203125e-07,
+      "limit": "display rounding bound"
+    },
+    {
+      "name": "printed annual replay annual_net_gap_even_with_perfect_storage_m3",
+      "pass_": true,
+      "value": 4.76837158203125e-07,
+      "limit": "display rounding bound"
+    },
+    {
+      "name": "printed annual replay months_below_need",
+      "pass_": true,
+      "value": 0.0,
+      "limit": "display rounding bound"
+    },
+    {
+      "name": "monthly diagnostic gap replay",
+      "pass_": true,
+      "value": 2.384185791015625e-07,
+      "limit": 0.002
+    },
+    {
+      "name": "intake mean flow world-second replay",
+      "pass_": true,
+      "value": 4.993441358180917e-06,
+      "limit": 5.001e-06
+    },
+    {
+      "name": "fine geo dimensions",
+      "pass_": true,
+      "value": null,
+      "limit": null
+    },
+    {
+      "name": "land area cells",
+      "pass_": true,
+      "value": {
+        "land": 1664573,
+        "assigned": 1476900,
+        "unassigned": 187673
+      },
+      "limit": null
+    },
+    {
+      "name": "country area via exact cell counts",
+      "pass_": true,
+      "value": 4.9601134151089354e-05,
+      "limit": 5.01e-05
+    },
+    {
+      "name": "coarse fraction from fixed land mask",
+      "pass_": true,
+      "value": 2.8610229518832853e-08,
+      "limit": 3e-08
+    },
+    {
+      "name": "cell fractions positive for land",
+      "pass_": true,
+      "value": 0.009999999776482582,
+      "limit": null
+    },
+    {
+      "name": "month 1 country air_C replay",
+      "pass_": true,
+      "value": 4.997488100144665e-05,
+      "limit": 5.01e-05
+    },
+    {
+      "name": "month 1 country rain_mm replay",
+      "pass_": true,
+      "value": 4.9994969444355775e-05,
+      "limit": 5.01e-05
+    },
+    {
+      "name": "month 1 country runoff_mm replay",
+      "pass_": true,
+      "value": 4.980942539134503e-05,
+      "limit": 5.01e-05
+    },
+    {
+      "name": "month 1 country evapotranspiration_mm replay",
+      "pass_": true,
+      "value": 4.9740510134156646e-05,
+      "limit": 5.01e-05
+    },
+    {
+      "name": "month 1 country snow_avg_mm replay",
+      "pass_": true,
+      "value": 4.9949276984762037e-05,
+      "limit": 5.01e-05
+    },
+    {
+      "name": "month 1 country soil_avg_mm replay",
+      "pass_": true,
+      "value": 4.993328359148563e-05,
+      "limit": 5.01e-05
+    },
+    {
+      "name": "month 1 capture arithmetic",
+      "pass_": true,
+      "value": 0.0004949569702148438,
+      "limit": 0.0015
+    },
+    {
+      "name": "month 1 conservative land remap",
+      "pass_": true,
+      "value": 4.914787141384517e-11,
+      "limit": 5e-08
+    },
+    {
+      "name": "month 7 country air_C replay",
+      "pass_": true,
+      "value": 4.997753557489659e-05,
+      "limit": 5.01e-05
+    },
+    {
+      "name": "month 7 country rain_mm replay",
+      "pass_": true,
+      "value": 4.9850869424106214e-05,
+      "limit": 5.01e-05
+    },
+    {
+      "name": "month 7 country runoff_mm replay",
+      "pass_": true,
+      "value": 4.999120020343639e-05,
+      "limit": 5.01e-05
+    },
+    {
+      "name": "month 7 country evapotranspiration_mm replay",
+      "pass_": true,
+      "value": 4.957844811315226e-05,
+      "limit": 5.01e-05
+    },
+    {
+      "name": "month 7 country snow_avg_mm replay",
+      "pass_": true,
+      "value": 4.579556382111605e-05,
+      "limit": 5.01e-05
+    },
+    {
+      "name": "month 7 country soil_avg_mm replay",
+      "pass_": true,
+      "value": 4.9638177397781647e-05,
+      "limit": 5.01e-05
+    },
+    {
+      "name": "month 7 capture arithmetic",
+      "pass_": true,
+      "value": 0.00048571021761745214,
+      "limit": 0.0015
+    },
+    {
+      "name": "month 7 conservative land remap",
+      "pass_": true,
+      "value": 8.433213499601899e-11,
+      "limit": 5e-08
+    },
+    {
+      "name": "3 islands two months area replay",
+      "pass_": true,
+      "value": 4.193265914409494e-05,
+      "limit": 5.01e-05
+    },
+    {
+      "name": "route analytic 2+3+4",
+      "pass_": true,
+      "value": [
+        2.0,
+        3.0,
+        9.0
+      ],
+      "limit": null
+    },
+    {
+      "name": "route rejects cycle",
+      "pass_": true,
+      "value": "cycle",
+      "limit": null
+    },
+    {
+      "name": "route rejects invalid downstream",
+      "pass_": true,
+      "value": "invalid next cell",
+      "limit": null
+    },
+    {
+      "name": "route rejects broken outlet",
+      "pass_": true,
+      "value": "inconsistent downstream outlet",
+      "limit": null
+    },
+    {
+      "name": "route rejects negative runoff",
+      "pass_": true,
+      "value": "invalid water field",
+      "limit": null
+    },
+    {
+      "name": "full drainage replay valid",
+      "pass_": true,
+      "value": "",
+      "limit": null
+    },
+    {
+      "name": "drainage topology counts",
+      "pass_": true,
+      "value": [
+        "topology",
+        "1664573",
+        "32672",
+        "31783",
+        "1664573"
+      ],
+      "limit": null
+    },
+    {
+      "name": "month 1 routing mass conservation",
+      "pass_": true,
+      "value": 3.057725666745713e-16,
+      "limit": 1e-09
+    },
+    {
+      "name": "month 1 20 intake output matches",
+      "pass_": true,
+      "value": 0.00047969818115234375,
+      "limit": 0.005
+    },
+    {
+      "name": "month 7 routing mass conservation",
+      "pass_": true,
+      "value": 6.99103782773886e-17,
+      "limit": 1e-09
+    },
+    {
+      "name": "month 7 20 intake output matches",
+      "pass_": true,
+      "value": 0.0004830271936953068,
+      "limit": 0.005
+    },
+    {
+      "name": "diagnostic positive admission",
+      "pass_": true,
+      "value": null,
+      "limit": null
+    },
+    {
+      "name": "reject unknown-country",
+      "pass_": true,
+      "value": null,
+      "limit": null
+    },
+    {
+      "name": "reject missing-phase-promoted",
+      "pass_": true,
+      "value": null,
+      "limit": null
+    },
+    {
+      "name": "reject as-supply",
+      "pass_": true,
+      "value": null,
+      "limit": null
+    },
+    {
+      "name": "reject actual-climate",
+      "pass_": true,
+      "value": null,
+      "limit": null
+    },
+    {
+      "name": "reject wrong-clock",
+      "pass_": true,
+      "value": null,
+      "limit": null
+    },
+    {
+      "name": "reject wrong-geo",
+      "pass_": true,
+      "value": null,
+      "limit": null
+    },
+    {
+      "name": "reject wrong-source",
+      "pass_": true,
+      "value": null,
+      "limit": null
+    },
+    {
+      "name": "reject wrong-run",
+      "pass_": true,
+      "value": null,
+      "limit": null
+    },
+    {
+      "name": "unknown not fabricated daily_T2m_K",
+      "pass_": true,
+      "value": null,
+      "limit": null
+    },
+    {
+      "name": "unknown not fabricated phase_liquid_mm",
+      "pass_": true,
+      "value": null,
+      "limit": null
+    },
+    {
+      "name": "unknown not fabricated phase_solid_mm",
+      "pass_": true,
+      "value": null,
+      "limit": null
+    },
+    {
+      "name": "all handoff rows diagnostic-only",
+      "pass_": true,
+      "value": 2124,
+      "limit": null
+    },
+    {
+      "name": "R06 365-day TOA integration ANNUAL10",
+      "pass_": true,
+      "value": 1.1368683772161603e-13,
+      "limit": 1e-08
+    },
+    {
+      "name": "R06 365-day TOA integration ANNUAL_GREY10",
+      "pass_": true,
+      "value": 2.2737367544323206e-13,
+      "limit": 1e-08
+    },
+    {
+      "name": "R06 365-day TOA integration ANNUAL_SMALLK10",
+      "pass_": true,
+      "value": 0.0,
+      "limit": 1e-08
+    },
+    {
+      "name": "R06 177x3 country screen diagnostic only",
+      "pass_": true,
+      "value": null,
+      "limit": null
+    }
+  ]
+}

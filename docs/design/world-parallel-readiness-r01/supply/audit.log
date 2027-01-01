@@ -1,0 +1,165 @@
+PASS 86 assertion groups; countries 177 food stress rows 885
+{
+  "baseline": {
+    "demand_kg": "190530000409",
+    "unmet_kg": "3722769749",
+    "served_kg": "186807230660",
+    "served_pct": 98.04609786332412,
+    "countries_unmet": 165,
+    "countries_unmet_over1pct": 62,
+    "ledger_input_kg": 239148372818,
+    "ledger_output_kg": 239148372818,
+    "production_kg": 210213591840,
+    "transport_loss_kg": 10576217895,
+    "max_lead_world_days": 53,
+    "by_commodity": {
+      "staple": {
+        "demand_kg": "60225000081",
+        "unmet_kg": "195806143",
+        "served_kg": "60029193938",
+        "served_pct": 99.67487564510311,
+        "countries_unmet": 97,
+        "countries_unmet_over1pct": 18
+      },
+      "pulse": {
+        "demand_kg": "13687500077",
+        "unmet_kg": "37569489",
+        "served_kg": "13649930588",
+        "served_pct": 99.7255197166126,
+        "countries_unmet": 90,
+        "countries_unmet_over1pct": 16
+      },
+      "oil": {
+        "demand_kg": "4380000091",
+        "unmet_kg": "433928560",
+        "served_kg": "3946071531",
+        "served_pct": 90.09295545697285,
+        "countries_unmet": 125,
+        "countries_unmet_over1pct": 80
+      },
+      "animal": {
+        "demand_kg": "24637500088",
+        "unmet_kg": "2188617850",
+        "served_kg": "22448882238",
+        "served_pct": 91.1167210870311,
+        "countries_unmet": 62,
+        "countries_unmet_over1pct": 53
+      },
+      "produce": {
+        "demand_kg": "87600000072",
+        "unmet_kg": "866847707",
+        "served_kg": "86733152365",
+        "served_pct": 99.0104478238727,
+        "countries_unmet": 81,
+        "countries_unmet_over1pct": 33
+      }
+    }
+  },
+  "P1_fixed": {
+    "demand_kg": "190530000409.000",
+    "unmet_kg": "12078223862.340",
+    "served_kg": "178451776546.660",
+    "served_pct": 93.66072333154236,
+    "countries_unmet": 113,
+    "countries_unmet_over1pct": 83,
+    "outside_need_not_reassigned_kg": "8355454113.340",
+    "net_moved_people_if_P1_selected": 23731610,
+    "country_count_changed": 177,
+    "top_unmet": [
+      {
+        "country_id": "N01",
+        "name": "ヴァルスェン",
+        "unmet_kg": "3084051703.72"
+      },
+      {
+        "country_id": "N20",
+        "name": "ノルヴェイク",
+        "unmet_kg": "1543848225.220"
+      },
+      {
+        "country_id": "N03",
+        "name": "セラヴァ",
+        "unmet_kg": "1116498797.275"
+      },
+      {
+        "country_id": "N06",
+        "name": "シュンレイ",
+        "unmet_kg": "954284920.16"
+      },
+      {
+        "country_id": "P015",
+        "name": "イヌヴェル",
+        "unmet_kg": "674019617.780"
+      },
+      {
+        "country_id": "N27",
+        "name": "ベレスタ",
+        "unmet_kg": "379188612.580"
+      },
+      {
+        "country_id": "N23",
+        "name": "エストレイ",
+        "unmet_kg": "366879803.96"
+      },
+      {
+        "country_id": "P003",
+        "name": "カザルン",
+        "unmet_kg": "349218121.56"
+      },
+      {
+        "country_id": "N29",
+        "name": "タリワヌ",
+        "unmet_kg": "324326773.020"
+      },
+      {
+        "country_id": "N22",
+        "name": "レナコ",
+        "unmet_kg": "263424146.780"
+      }
+    ]
+  },
+  "annual_overlay": {
+    "CONDITIONAL_OPEN_TARGET": {
+      "unmet_t": 0,
+      "countries_with_unmet": {},
+      "actual_delivery": false
+    },
+    "CONDITIONAL_HALF_THROUGHPUT": {
+      "unmet_t": 2352374,
+      "countries_with_unmet": {
+        "N03": 2082013,
+        "P001": 15998,
+        "P076": 12080,
+        "P077": 242283
+      },
+      "actual_delivery": false
+    }
+  },
+  "legacy_climate": {
+    "NORMAL": {
+      "domestic_industry_gap_m3": "2386543",
+      "domestic_industry_gap_countries": 2,
+      "irrigation_gap_m3": "10485295653",
+      "irrigation_gap_countries": 38,
+      "local_food_kg": 162759711284,
+      "actual_supply": false
+    },
+    "DRY_HOT": {
+      "domestic_industry_gap_m3": "80097302",
+      "domestic_industry_gap_countries": 6,
+      "irrigation_gap_m3": "88959709549",
+      "irrigation_gap_countries": 93,
+      "local_food_kg": 96485474613,
+      "actual_supply": false
+    },
+    "WET_COOL": {
+      "domestic_industry_gap_m3": "964454",
+      "domestic_industry_gap_countries": 1,
+      "irrigation_gap_m3": "1512046718",
+      "irrigation_gap_countries": 18,
+      "local_food_kg": 180616018476,
+      "actual_supply": false
+    }
+  },
+  "top2_concentration_pct": 57.541226598164236
+}

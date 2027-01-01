@@ -1,0 +1,100 @@
+{
+  "contract_id": "PK08-F06-natural-handoff-R01",
+  "contract_status": "DESIGN_CANDIDATE_NOT_RUNTIME_AUTHORITY",
+  "source_fixed_commit": "7c2d902be565b7992a6c62fa9ff64110903787d0",
+  "existing_F06_overridden": false,
+  "production_authorization": false,
+  "calendar": {
+    "year_days": 365,
+    "month_days": [31,28,31,30,31,30,31,31,30,31,30,31],
+    "world_seconds_per_day": 86400,
+    "world_seconds_per_year": 31536000,
+    "real_seconds_per_world_day": 11100,
+    "period": "integer local-relative world seconds [start,end), end excluded; year index and F02 world/branch/version are separately required to bind absolute clock",
+    "R01_baseline_year_binding": null,
+    "physical_clock": "world_second, never wall clock"
+  },
+  "geography": {
+    "geography_version": "livs-minashiro-south-r02/N08-geography-design-r02",
+    "geography_sha256": "8820467565c5ff6b7e9d32d67901dbc3a8904f78d11371dd0fc1f42b3b3305d3",
+    "country_crosswalk_sha256": "47d898688e84536782697b83e39ec0991ac8751a34928c6d4508d8ad9840ff12",
+    "drainage_version": "livs-climate-food-365-r01/revised-drainage-topology",
+    "drainage_sha256": "2d5ee45a5809a2289c86dc1f008f305a190803f94ab6bd6dfd3773bb4d5fdc81",
+    "scope": "177 design-country IDs; not adopted geography for production",
+    "national_area_units": "km2, area of terrestrial grid cells assigned to country",
+    "grid_area_formula": "4*pi*1250^2/(1500*3000) km2",
+    "raster_index": "row-major 0-based land cell, original 1500x3000; climate coarse 150x300 uses 10x10 block; geographic remap version mandatory"
+  },
+  "baseline": {
+    "climate_run_id": "legacy_livs-physical-climate-r01_BASE",
+    "qualification": "DIAGNOSTIC_ONLY",
+    "source_country_month_sha256": "ae5efe40309a061cb88cd3c248f6beb3a165ebd57c8d8d80375f4ca4048ed2ea",
+    "source_country_annual_sha256": "588229977d4d2fccbf036812da4a0d8690ace7898cf645913988939477933cc2",
+    "source_intake_month_sha256": "fa90c28296097a4ff6b7a245e3fa3197fe869da14905d658a58d83205330caff",
+    "source_island_month_sha256": "db4a74a839a5cea9b4560533b5f1119fcb332b8b40eb96af1a2281b07a6b546a",
+    "actual_climate_or_supply": false,
+    "allow_as_supply": false,
+    "spatial_resolution": "R01 equal-area 150x300 coarse climate, source output area weighted terrestrial country aggregation; source 10x10 fine terrain lapse adjustment is not independent fine climate",
+    "temporal_resolution": "monthly integrals/means and candidate annual summaries only; no daily sample values may be fabricated"
+  },
+  "country_month": {
+    "key": ["climate_run_id","geography_version","country_id","stable_grid_index","interval_start_world_s","interval_end_world_s"],
+    "period": "relative 365-day design year, F02 binding absent",
+    "required_non_null_diagnostic_fields": {
+      "area_km2": "assigned terrestrial area",
+      "air_C": "monthly mean lapse-adjusted representative air temperature, not measured T2m",
+      "rain_mm": "legacy precipitation monthly water equivalent; phase not available",
+      "runoff_mm": "monthly generated runoff equivalent over country terrestrial area, not intake or routed peak",
+      "evapotranspiration_mm": "monthly evapotranspiration equivalent",
+      "snow_avg_mm": "monthly snow-equivalent stock mean, NOT endpoint or flux",
+      "soil_avg_mm": "monthly soil-water stock mean, NOT endpoint or flux",
+      "theoretical_capture30_m3": "runoff times area times 0.3, diagnostic only, not withdrawal or availability",
+      "prior_crop_or_priority_fixed_need_m3": "legacy fixed need, not actual consumption",
+      "fixed_need_less_local_capture_m3": "max(0,need-theoretical local capture), no storage/transport and not actual shortfall"
+    },
+    "unavailable_required_for_daily_game_or_supply": {
+      "surface_T2m_K": null,
+      "RH_or_specific_humidity": null,
+      "precip_liquid_kg_m2": null,
+      "precip_ice_kg_m2": null,
+      "wind_vector_m_s": null,
+      "shortwave_longwave_fluxes_W_m2": null,
+      "water_surface_depth_flow_extrema": null,
+      "soil_water_endpoint_kg_m2": null,
+      "groundwater_stock": null,
+      "snowpack_endpoint_kg_m2": null,
+      "hazard_events_peak_and_duration": null,
+      "daily_or_subdaily_weather": null,
+      "uncertainty_distribution": null
+    }
+  },
+  "intake_month": {
+    "key": ["climate_run_id","geography_version","drainage_version","country_id","hub_id","intake_cell","interval_start_world_s","interval_end_world_s"],
+    "runoff_upstream_m3": "monthly accumulated upstream runoff volume at a candidate intake cell; not granted water, reservoir stock or actual withdrawal; multiple sequential intakes may refer to same water and must not be summed",
+    "mean_m3_per_world_second": "runoff_upstream_m3 / interval length, mean not peak",
+    "withdrawal_qualified": false,
+    "allow_as_supply": false
+  },
+  "island_month": {
+    "key": ["climate_run_id","geography_version","island","interval_start_world_s","interval_end_world_s"],
+    "scope": "three candidate island areas; geographic cell membership version required; not certified local forecasts",
+    "site_calibrated": false
+  },
+  "future_production_fields": {
+    "all_keys": ["world_id","branch_id","F02_snapshot_id","climate_run_id","geography_version","drainage_version","grid_id","cell_or_basin_id","interval_start_world_s","interval_end_world_s","schema_version","source_manifest_sha256","qualification","capability_evidence_ids"],
+    "state_at_end": ["air_temperature_profile_K","surface_T2m_K","humidity_profile_kg_per_kg_dry","air_pressure_Pa","wind_vector_m_s","liquid_water_kg_m2","solid_water_kg_m2","soil_water_kg_m2","groundwater_kg_m2","ocean_ice_and_salt_state","surface_water_stock_m3"],
+    "period_integral": ["liquid_precip_kg_m2","solid_precip_kg_m2","ET_kg_m2","runoff_generated_m3","water_routed_m3","net_radiation_J_m2","surface_enthalpy_flux_J_m2"],
+    "period_mean_or_extrema": ["mean_T2m_K","min_max_T2m_K","mean_wind_m_s","peak_gust_m_s","peak_runoff_m3_s","hazard_duration_s"],
+    "quality": ["source_revision","input_hashes","solver_revision","resolution","step_world_s","balance_residuals_and_reference_scales","valid_domain","uncertainty","gates","missing_reasons"]
+  },
+  "admission": {
+    "diagnostic_only_allowed": true,
+    "diagnostic_as_actual_supply_allowed": false,
+    "unknown_values_become_zero": false,
+    "monthly_values_distributed_as_daily_measurements": false,
+    "requires": ["same_world_branch_snapshot_and_geography","G01-G13_actual_domain_qualified","independent_reference_and_convergence","non_negative_and_conservative_routing","intake_ownership_rights_capacity_storage_loss_quality_and_energy","facility_headcount_resources_and_access","F10_inventory_reservations_and_receipts"],
+    "current_production_ready": false,
+    "R06_annual_global_qualified": false,
+    "R21_bottom_flux_qualified_as_climate_forcing": false
+  }
+}

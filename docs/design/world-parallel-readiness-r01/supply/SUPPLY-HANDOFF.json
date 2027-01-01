@@ -1,0 +1,62 @@
+{
+  "contract_id": "PK08-F10-supply-dependency-handoff-R01",
+  "contract_status": "DESIGN_CANDIDATE_NOT_RUNTIME_AUTHORITY",
+  "source_fixed_commit": "7c2d902be565b7992a6c62fa9ff64110903787d0",
+  "upstream_contract": "PK08-F06-natural-handoff-R01",
+  "production_authorization": false,
+  "current_admission": "HOLD_QUALIFIED_RECALCULATION; CANDIDATE_ONLY_READ_FOR_DESIGN",
+  "qualified_177_country_climate_input_rows": 0,
+  "identity_and_time": {
+    "fixed_world_design_people": 500000000,
+    "urban_target_people": 350000000,
+    "population_baseline_for_existing_supply_tables": "W130_population/P0 (177 country_id)",
+    "other_population_candidate": "P1_total (no adoption; do not join or offset without explicit rebaseline)",
+    "geography_version": "livs-minashiro-south-r02/N08-geography-design-r02",
+    "geography_sha256": "8820467565c5ff6b7e9d32d67901dbc3a8904f78d11371dd0fc1f42b3b3305d3",
+    "drainage_version": "livs-climate-food-365-r01/revised-drainage-topology",
+    "drainage_sha256": "2d5ee45a5809a2289c86dc1f008f305a190803f94ab6bd6dfd3773bb4d5fdc81",
+    "year_days": 365,
+    "month_days": [31,28,31,30,31,30,31,31,30,31,30,31],
+    "world_seconds_per_day": 86400,
+    "real_seconds_per_world_day": 11100,
+    "keys_common": ["world_id","branch_id","F02_snapshot_id","climate_run_id","geography_version","drainage_version","population_version","country_id","grid_id","cell_or_basin_id","interval_start_world_s","interval_end_world_s","schema_version","source_manifest_sha256","qualification","capability_evidence_ids"],
+    "design_year_binding": "relative year candidates only; no asserted F02 snapshot exists",
+    "N08_south_subregion": "120000 inside N08 P0 6404209; N08 remainder 6284209; do not add to world or N08 demand again"
+  },
+  "source_families": [
+    {"id":"POP_P0","kind":"DESIGN_BASELINE","source":"livs-country-specific-r01/country-setting-01..05.tsv; livs-economy-r01/177-country-economy-candidates.tsv","key":["country_id"],"units":"people","condition":"P0 exact join; separate P1 alternative"},
+    {"id":"ECONOMY_P0","kind":"DESIGN_CANDIDATE","source":"livs-economy-r01/177-country-economy-candidates.tsv; 531-supply-demand-diagnostics.tsv","key":["scenario","country_id"],"units":"people; meals/world_year; L; Wh; trips; comparison lin, not exchangeable currency","condition":"Employment, household and physical demand; not actual facility output or prices"},
+    {"id":"LEGACY_365","kind":"DIAGNOSTIC_ONLY","source":"livs-climate-food-365-r01/country-month-climate.tsv","key":["scenario","country_id","month"],"units":"world_month mean C and equivalent mm; farm and nonfarm supports distinctly","condition":"NORMAL/DRY_HOT/WET_COOL legacy forcing, do not substitute for R01 physical BASE or RADIATIVE75"},
+    {"id":"F06_R01_BASE","kind":"DIAGNOSTIC_ONLY","source":"PK08-F06-natural-handoff-R01","key":["climate_run_id","geography_version","country_id","stable_grid_index","interval_start_world_s","interval_end_world_s"],"units":"monthly equivalent mm, representative air C; generated runoff not intake","condition":"No daily interpolation as measurement; unqualified; cannot be accepted supply"},
+    {"id":"F06_RADIATIVE75","kind":"DIAGNOSTIC_ONLY","source":"livs-physical-climate-r02/RADIATIVE75-country-annual.tsv","key":["case","country_id"],"units":"C; equivalent mm/world_year","condition":"177 keys; qualified=false all"},
+    {"id":"SUPPLY_ANNUAL_OVERLAY","kind":"DESIGN_CANDIDATE","source":"livs-minashiro-south-r02/177-country-overlay-food-outcomes.tsv","key":["scenario","country_id","commodity"],"units":"metric tonnes/world_year","condition":"Annual throughput, not daily or spoilage certified"},
+    {"id":"SUPPLY_PRIORITY_365","kind":"DESIGN_CANDIDATE","source":"livs-priority-protein-r01/all-country-daily-food-outcomes.tsv; world-comparison.tsv","key":["scenario","country_id","commodity"],"units":"kg/world_year; storage and transit opening/closing stocks; energy kWh; water m3","condition":"Daily replay annual outcomes in two designs; each scenario separate; actual_delivery=false"},
+    {"id":"SOUTH_NAGI_DESIGN","kind":"ADOPTED_GEOGRAPHIC_EXTENSION_ONLY","source":"livs-minashiro-south-r02/island-design.tsv; water-resilience.tsv; island-cargo-targets.tsv","key":["country_id=N08","island","site_or_port_cell","scenario"],"units":"people; km2; m3/world_day; tonnes/world_day; kWh","condition":"Subregion; facility and source numbers candidates"}
+  ],
+  "qualified_inputs_needed": {
+    "binding": ["same F02 world branch/snapshot and qualified climate_run_id","same R02 geography and drainage hashes, explicit remap if changed","population_version matching all demand/labour/households","F09 site ownership/intake rights/transport permits","F10 reservation/inventory contracts and independent acceptance evidence"],
+    "hydrology": ["country_id","basin_id","intake_cell","hub_id","rain and snow_water_equivalent kg/m2 over explicit period","ET kg/m2","runoff_generated_m3","water_routed_m3","upstream topology with water once-only identity","soil/groundwater/reservoir endpoint storage m3","intake discharge min/max/annual m3/s or m3 with support","withdrawal capacity/rights/loss/quality/energy","ecological reserve"],
+    "agriculture": ["farm_cell","crop_id","area_ha","soil class","planting/harvest intervals world_s","qualified daily temperature/moisture/precip/radiation","irrigation served m3","seed/material labour/equipment quotas","yield kg and waste kg","pasture/feed demand and arrival kg"],
+    "fish_and_livestock": ["watershed_or_sea_region","species","stock cohort and life stage","water temperature/salinity/quality","feed kg by ingredient and nutrition","birth/harvest count","feed/stock opening closing","water energy labour quarantine capacity"],
+    "logistics_and_food": ["source_hub_id","target_hub_id","route_revision","commodity_id","lot_id","departure/arrival world_s","route distance km and modality","payload kg","capacity_slot_id","cold temperature history","dock/terminal slot and refrigeration kWh","stock opening closing kg","sent/received/lost/expired/processed/delivered kg","consumer receipt and food-quality state","currency and contract ids"],
+    "economy_and_life": ["population_version","household_id","actual employed people","skills and workplace slot","stock availability and receipt","actual currency_id and price unit","service reservation","payroll/transfer rights outcome"]
+  },
+  "hard_reject": [
+    "missing or unknown forcing promoted to zero", "mixed P0/P1 demand populations",
+    "N08 South Nagi population double-counted","monthly average used as observed or simulated daily sequence",
+    "combining t and kg without explicit conversion", "aggregated annual overlay treated as actual delivery or as daily replay",
+    "adding NORMAL/DRY_HOT/WET_COOL or NO_NEW_SOURCE/WATER25 scenario quantities",
+    "using generation runoff as routed / withdrawable volume",
+    "same upstream water counted at multiple sequential intakes",
+    "candidate external source, reservoir, port, vessel, trained worker, refrigeration or road treated as commissioned",
+    "F06 climate/physical test accepted without independent reference/time-space convergence or F10 physical inventory receipt"
+  ],
+  "next_repair_priority": [
+    "Lock P0 parameter binding for next diagnostic; do not change world totals. Resolve population version before actual rebaseline/committing new countries' capacities.",
+    "N03/N06 supply corridors: together 57.5412% of baseline aggregate design shortage. Establish independent intake/soil/year forcing, feed material capacities, transport and cold/storage by lot; no extra source assumed.",
+    "P078 and relative shortage leading P076/P079/P077: constrain route, local storage and service floor so aggregate improvement cannot hide regional regressions.",
+    "N08 South Nagi: inspect independent coast/island water source and redundancy, route cargo frequency/storage/cold capacity; do not double-count people or assert 90-day sensitivity as hazard forecast.",
+    "Repeat fixed old daily replay with exact original mass ledger and matched inputs when new qualified forcing exists; report per-country actual consumption/shortages, worst region and commodity, individual service access, then update economics/cost/benefits. Keep previous candidate/failed records."
+  ],
+  "reference_gate_tests": "audit_supply.py: exact 71 sources, ID coverage, population/storage/mass and demand ledger, negative missing/wrong-unit/unqualified/revision/source gates; only synthetic complete-shape accepted in test"
+}

@@ -1,0 +1,872 @@
+{
+  "branch_id": "branch:main",
+  "cancel_state": {
+    "available_lots": {
+      "cand:ready-meal-1": "household:w131-01",
+      "cand:ready-meal-2": "household:w131-01",
+      "cand:ready-meal-3": "household:w131-01"
+    },
+    "branch": "branch:main",
+    "consumed": {},
+    "layout": "A-alt78",
+    "lot_claims": {
+      "cand:ready-meal-1": "liv:w131-aya"
+    },
+    "receipts": {
+      "cmd-cancel": {
+        "requesthash": "ca6f3fbf4c3455a598b10c65f936eface65fd03a5e456cee59b0df7b2f3454b2",
+        "result": "accepted_synthetic_only",
+        "version": 2
+      },
+      "cmd-r0": {
+        "requesthash": "8d1e8fcfdf6d6e750d62deab9a375d5c73088f0e32109da3a523624235dabd3c",
+        "result": "accepted_synthetic_only",
+        "version": 1
+      },
+      "cmd-re-reserve-new": {
+        "requesthash": "6e13b4aec500cd3a40b11ae1f21e399a3ef34852243659d096d27d95c2e74814",
+        "result": "accepted_synthetic_only",
+        "version": 3
+      }
+    },
+    "reservation_history": {
+      "cand:reservation:liv:w131-aya": {
+        "lot": "cand:ready-meal-1",
+        "plan_id": "W131-PLAN-01",
+        "reservation_id": "cand:reservation:liv:w131-aya",
+        "seat": "A-alt78:seat-W",
+        "status": "cancelled"
+      }
+    },
+    "reservations": {
+      "liv:w131-aya": {
+        "lot": "cand:ready-meal-1",
+        "plan_id": "W131-PLAN-01",
+        "reservation_id": "cand:new-R01",
+        "seat": "A-alt78:seat-W",
+        "status": "reserved"
+      }
+    },
+    "seat_claims": {
+      "A-alt78:seat-W": "liv:w131-aya"
+    },
+    "used_reservation_ids": [
+      "cand:reservation:liv:w131-aya",
+      "cand:new-R01"
+    ],
+    "version": 3,
+    "world": "world:w131-fixture"
+  },
+  "positive_terminal_state": {
+    "available_lots": {},
+    "branch": "branch:main",
+    "consumed": {
+      "cand:ready-meal-1": "liv:w131-aya",
+      "cand:ready-meal-2": "liv:w131-ren",
+      "cand:ready-meal-3": "liv:w131-mio"
+    },
+    "layout": "A-alt78",
+    "lot_claims": {},
+    "receipts": {
+      "cmd-c-0": {
+        "requesthash": "8069bee3744bcbfdc877b77a281ecb4e6e10b1521cfa2be82412f0137c3b9959",
+        "result": "accepted_synthetic_only",
+        "version": 4
+      },
+      "cmd-c-1": {
+        "requesthash": "68f55e02e48ed86686655465c962e2ceded9e4676541fdae33d8b13a500ffdd5",
+        "result": "accepted_synthetic_only",
+        "version": 5
+      },
+      "cmd-c-2": {
+        "requesthash": "db177d8c5374284d88e1cd982f1f3239ac905214a3a06fe3bc68c514b03e172b",
+        "result": "accepted_synthetic_only",
+        "version": 6
+      },
+      "cmd-r0": {
+        "requesthash": "8d1e8fcfdf6d6e750d62deab9a375d5c73088f0e32109da3a523624235dabd3c",
+        "result": "accepted_synthetic_only",
+        "version": 1
+      },
+      "cmd-r1": {
+        "requesthash": "d9cf1f7f621327393b04c0eb4e162ab3da801383f4effaddd5797dd37ca6bc70",
+        "result": "accepted_synthetic_only",
+        "version": 2
+      },
+      "cmd-r2": {
+        "requesthash": "4398e8401b1403af4621a57fa9be59594ddda6770b578653386fb66f9eb7386f",
+        "result": "accepted_synthetic_only",
+        "version": 3
+      }
+    },
+    "reservation_history": {
+      "cand:reservation:liv:w131-aya": {
+        "lot": "cand:ready-meal-1",
+        "plan_id": "W131-PLAN-01",
+        "reservation_id": "cand:reservation:liv:w131-aya",
+        "seat": "A-alt78:seat-W",
+        "status": "synthetic_completed_no_body_effect"
+      },
+      "cand:reservation:liv:w131-mio": {
+        "lot": "cand:ready-meal-3",
+        "plan_id": "W131-PLAN-05",
+        "reservation_id": "cand:reservation:liv:w131-mio",
+        "seat": "A-alt78:seat-N",
+        "status": "synthetic_completed_no_body_effect"
+      },
+      "cand:reservation:liv:w131-ren": {
+        "lot": "cand:ready-meal-2",
+        "plan_id": "W131-PLAN-03",
+        "reservation_id": "cand:reservation:liv:w131-ren",
+        "seat": "A-alt78:seat-E",
+        "status": "synthetic_completed_no_body_effect"
+      }
+    },
+    "reservations": {
+      "liv:w131-aya": {
+        "lot": "cand:ready-meal-1",
+        "plan_id": "W131-PLAN-01",
+        "reservation_id": "cand:reservation:liv:w131-aya",
+        "seat": "A-alt78:seat-W",
+        "status": "synthetic_completed_no_body_effect"
+      },
+      "liv:w131-mio": {
+        "lot": "cand:ready-meal-3",
+        "plan_id": "W131-PLAN-05",
+        "reservation_id": "cand:reservation:liv:w131-mio",
+        "seat": "A-alt78:seat-N",
+        "status": "synthetic_completed_no_body_effect"
+      },
+      "liv:w131-ren": {
+        "lot": "cand:ready-meal-2",
+        "plan_id": "W131-PLAN-03",
+        "reservation_id": "cand:reservation:liv:w131-ren",
+        "seat": "A-alt78:seat-E",
+        "status": "synthetic_completed_no_body_effect"
+      }
+    },
+    "seat_claims": {},
+    "used_reservation_ids": [
+      "cand:reservation:liv:w131-aya",
+      "cand:reservation:liv:w131-ren",
+      "cand:reservation:liv:w131-mio"
+    ],
+    "version": 6,
+    "world": "world:w131-fixture"
+  },
+  "scenario_log": [
+    {
+      "actual": "accepted_synthetic_only",
+      "after_sha256": "faa7debf9fd7cf02004eb89e40b8e86f4074a4d08e903093e114041d5dedf2cf",
+      "before_sha256": "6f0289da440cb9dfcb3760a3228d7fa111851a5a20b6607533207b737f9afb6b",
+      "expected": "accepted_synthetic_only",
+      "id": "TX-RESERVE-AYA",
+      "request": {
+        "actor": "liv:w131-aya",
+        "branch": "branch:main",
+        "command_id": "cmd-r0",
+        "expected_version": 0,
+        "layout": "A-alt78",
+        "lot": "cand:ready-meal-1",
+        "op": "reserve",
+        "plan_id": "W131-PLAN-01",
+        "reservation_id": "cand:reservation:liv:w131-aya",
+        "seat": "A-alt78:seat-W",
+        "world": "world:w131-fixture",
+        "world_time_us": 23400000000
+      }
+    },
+    {
+      "actual": "accepted_synthetic_only",
+      "after_sha256": "faa7debf9fd7cf02004eb89e40b8e86f4074a4d08e903093e114041d5dedf2cf",
+      "before_sha256": "faa7debf9fd7cf02004eb89e40b8e86f4074a4d08e903093e114041d5dedf2cf",
+      "expected": "accepted_synthetic_only",
+      "id": "TX-REPLAY-IDENTICAL",
+      "request": {
+        "actor": "liv:w131-aya",
+        "branch": "branch:main",
+        "command_id": "cmd-r0",
+        "expected_version": 0,
+        "layout": "A-alt78",
+        "lot": "cand:ready-meal-1",
+        "op": "reserve",
+        "plan_id": "W131-PLAN-01",
+        "reservation_id": "cand:reservation:liv:w131-aya",
+        "seat": "A-alt78:seat-W",
+        "world": "world:w131-fixture",
+        "world_time_us": 23400000000
+      }
+    },
+    {
+      "actual": "idempotency_conflict",
+      "after_sha256": "faa7debf9fd7cf02004eb89e40b8e86f4074a4d08e903093e114041d5dedf2cf",
+      "before_sha256": "faa7debf9fd7cf02004eb89e40b8e86f4074a4d08e903093e114041d5dedf2cf",
+      "expected": "idempotency_conflict",
+      "id": "TX-REPLAY-CONFLICT",
+      "request": {
+        "actor": "liv:w131-aya",
+        "branch": "branch:main",
+        "command_id": "cmd-r0",
+        "expected_version": 0,
+        "layout": "A-alt78",
+        "lot": "cand:ready-meal-2",
+        "op": "reserve",
+        "plan_id": "W131-PLAN-01",
+        "reservation_id": "cand:reservation:liv:w131-aya",
+        "seat": "A-alt78:seat-W",
+        "world": "world:w131-fixture",
+        "world_time_us": 23400000000
+      }
+    },
+    {
+      "actual": "version_conflict",
+      "after_sha256": "faa7debf9fd7cf02004eb89e40b8e86f4074a4d08e903093e114041d5dedf2cf",
+      "before_sha256": "faa7debf9fd7cf02004eb89e40b8e86f4074a4d08e903093e114041d5dedf2cf",
+      "expected": "version_conflict",
+      "id": "TX-STALE",
+      "request": {
+        "actor": "liv:w131-ren",
+        "branch": "branch:main",
+        "command_id": "cmd-stale",
+        "expected_version": 0,
+        "layout": "A-alt78",
+        "lot": "cand:ready-meal-2",
+        "op": "reserve",
+        "plan_id": "W131-PLAN-03",
+        "reservation_id": "cand:reservation:liv:w131-ren",
+        "seat": "A-alt78:seat-E",
+        "world": "world:w131-fixture",
+        "world_time_us": 23400000000
+      }
+    },
+    {
+      "actual": "world_branch_mismatch",
+      "after_sha256": "faa7debf9fd7cf02004eb89e40b8e86f4074a4d08e903093e114041d5dedf2cf",
+      "before_sha256": "faa7debf9fd7cf02004eb89e40b8e86f4074a4d08e903093e114041d5dedf2cf",
+      "expected": "world_branch_mismatch",
+      "id": "TX-WRONG-BRANCH",
+      "request": {
+        "actor": "liv:w131-ren",
+        "branch": "branch:other",
+        "command_id": "cmd-branch",
+        "expected_version": 1,
+        "layout": "A-alt78",
+        "lot": "cand:ready-meal-2",
+        "op": "reserve",
+        "plan_id": "W131-PLAN-03",
+        "reservation_id": "cand:reservation:liv:w131-ren",
+        "seat": "A-alt78:seat-E",
+        "world": "world:w131-fixture",
+        "world_time_us": 23400000000
+      }
+    },
+    {
+      "actual": "world_branch_mismatch",
+      "after_sha256": "faa7debf9fd7cf02004eb89e40b8e86f4074a4d08e903093e114041d5dedf2cf",
+      "before_sha256": "faa7debf9fd7cf02004eb89e40b8e86f4074a4d08e903093e114041d5dedf2cf",
+      "expected": "world_branch_mismatch",
+      "id": "TX-WRONG-WORLD",
+      "request": {
+        "actor": "liv:w131-ren",
+        "branch": "branch:main",
+        "command_id": "cmd-world",
+        "expected_version": 1,
+        "layout": "A-alt78",
+        "lot": "cand:ready-meal-2",
+        "op": "reserve",
+        "plan_id": "W131-PLAN-03",
+        "reservation_id": "cand:reservation:liv:w131-ren",
+        "seat": "A-alt78:seat-E",
+        "world": "world:other",
+        "world_time_us": 23400000000
+      }
+    },
+    {
+      "actual": "layout_mismatch",
+      "after_sha256": "faa7debf9fd7cf02004eb89e40b8e86f4074a4d08e903093e114041d5dedf2cf",
+      "before_sha256": "faa7debf9fd7cf02004eb89e40b8e86f4074a4d08e903093e114041d5dedf2cf",
+      "expected": "layout_mismatch",
+      "id": "TX-WRONG-LAYOUT",
+      "request": {
+        "actor": "liv:w131-ren",
+        "branch": "branch:main",
+        "command_id": "cmd-layout",
+        "expected_version": 1,
+        "layout": "B-full-test-room",
+        "lot": "cand:ready-meal-2",
+        "op": "reserve",
+        "plan_id": "W131-PLAN-03",
+        "reservation_id": "cand:reservation:liv:w131-ren",
+        "seat": "A-alt78:seat-E",
+        "world": "world:w131-fixture",
+        "world_time_us": 23400000000
+      }
+    },
+    {
+      "actual": "authority_denied",
+      "after_sha256": "faa7debf9fd7cf02004eb89e40b8e86f4074a4d08e903093e114041d5dedf2cf",
+      "before_sha256": "faa7debf9fd7cf02004eb89e40b8e86f4074a4d08e903093e114041d5dedf2cf",
+      "expected": "authority_denied",
+      "id": "TX-OUTSIDER",
+      "request": {
+        "actor": "liv:w131-sora",
+        "branch": "branch:main",
+        "command_id": "cmd-other",
+        "expected_version": 1,
+        "layout": "A-alt78",
+        "lot": "cand:ready-meal-1",
+        "op": "reserve",
+        "plan_id": null,
+        "reservation_id": "cand:reservation:liv:w131-sora",
+        "seat": "A-alt78:seat-W",
+        "world": "world:w131-fixture",
+        "world_time_us": 23400000000
+      }
+    },
+    {
+      "actual": "seat_taken",
+      "after_sha256": "faa7debf9fd7cf02004eb89e40b8e86f4074a4d08e903093e114041d5dedf2cf",
+      "before_sha256": "faa7debf9fd7cf02004eb89e40b8e86f4074a4d08e903093e114041d5dedf2cf",
+      "expected": "seat_taken",
+      "id": "TX-SAME-SEAT",
+      "request": {
+        "actor": "liv:w131-ren",
+        "branch": "branch:main",
+        "command_id": "cmd-seat",
+        "expected_version": 1,
+        "layout": "A-alt78",
+        "lot": "cand:ready-meal-2",
+        "op": "reserve",
+        "plan_id": "W131-PLAN-03",
+        "reservation_id": "cand:reservation:liv:w131-ren",
+        "seat": "A-alt78:seat-W",
+        "world": "world:w131-fixture",
+        "world_time_us": 23400000000
+      }
+    },
+    {
+      "actual": "lot_taken",
+      "after_sha256": "faa7debf9fd7cf02004eb89e40b8e86f4074a4d08e903093e114041d5dedf2cf",
+      "before_sha256": "faa7debf9fd7cf02004eb89e40b8e86f4074a4d08e903093e114041d5dedf2cf",
+      "expected": "lot_taken",
+      "id": "TX-SAME-LOT",
+      "request": {
+        "actor": "liv:w131-ren",
+        "branch": "branch:main",
+        "command_id": "cmd-lot",
+        "expected_version": 1,
+        "layout": "A-alt78",
+        "lot": "cand:ready-meal-1",
+        "op": "reserve",
+        "plan_id": "W131-PLAN-03",
+        "reservation_id": "cand:reservation:liv:w131-ren",
+        "seat": "A-alt78:seat-E",
+        "world": "world:w131-fixture",
+        "world_time_us": 23400000000
+      }
+    },
+    {
+      "actual": "seat_assignment_mismatch",
+      "after_sha256": "faa7debf9fd7cf02004eb89e40b8e86f4074a4d08e903093e114041d5dedf2cf",
+      "before_sha256": "faa7debf9fd7cf02004eb89e40b8e86f4074a4d08e903093e114041d5dedf2cf",
+      "expected": "seat_assignment_mismatch",
+      "id": "TX-ACTOR-TWO-SEATS",
+      "request": {
+        "actor": "liv:w131-aya",
+        "branch": "branch:main",
+        "command_id": "cmd-otherseat",
+        "expected_version": 1,
+        "layout": "A-alt78",
+        "lot": "cand:ready-meal-2",
+        "op": "reserve",
+        "plan_id": "W131-PLAN-01",
+        "reservation_id": "cand:reservation:liv:w131-aya",
+        "seat": "A-alt78:seat-E",
+        "world": "world:w131-fixture",
+        "world_time_us": 23400000000
+      }
+    },
+    {
+      "actual": "lot_unavailable",
+      "after_sha256": "faa7debf9fd7cf02004eb89e40b8e86f4074a4d08e903093e114041d5dedf2cf",
+      "before_sha256": "faa7debf9fd7cf02004eb89e40b8e86f4074a4d08e903093e114041d5dedf2cf",
+      "expected": "lot_unavailable",
+      "id": "TX-BAD-LOT",
+      "request": {
+        "actor": "liv:w131-ren",
+        "branch": "branch:main",
+        "command_id": "cmd-badlot",
+        "expected_version": 1,
+        "layout": "A-alt78",
+        "lot": "cand:nonexistent",
+        "op": "reserve",
+        "plan_id": "W131-PLAN-03",
+        "reservation_id": "cand:reservation:liv:w131-ren",
+        "seat": "A-alt78:seat-E",
+        "world": "world:w131-fixture",
+        "world_time_us": 23400000000
+      }
+    },
+    {
+      "actual": "outside_interval",
+      "after_sha256": "faa7debf9fd7cf02004eb89e40b8e86f4074a4d08e903093e114041d5dedf2cf",
+      "before_sha256": "faa7debf9fd7cf02004eb89e40b8e86f4074a4d08e903093e114041d5dedf2cf",
+      "expected": "outside_interval",
+      "id": "TX-PRESTART",
+      "request": {
+        "actor": "liv:w131-ren",
+        "branch": "branch:main",
+        "command_id": "cmd-early",
+        "expected_version": 1,
+        "layout": "A-alt78",
+        "lot": "cand:ready-meal-2",
+        "op": "reserve",
+        "plan_id": "W131-PLAN-03",
+        "reservation_id": "cand:reservation:liv:w131-ren",
+        "seat": "A-alt78:seat-E",
+        "world": "world:w131-fixture",
+        "world_time_us": 23399999999
+      }
+    },
+    {
+      "actual": "outside_interval",
+      "after_sha256": "faa7debf9fd7cf02004eb89e40b8e86f4074a4d08e903093e114041d5dedf2cf",
+      "before_sha256": "faa7debf9fd7cf02004eb89e40b8e86f4074a4d08e903093e114041d5dedf2cf",
+      "expected": "outside_interval",
+      "id": "TX-END-BOUNDARY",
+      "request": {
+        "actor": "liv:w131-ren",
+        "branch": "branch:main",
+        "command_id": "cmd-late",
+        "expected_version": 1,
+        "layout": "A-alt78",
+        "lot": "cand:ready-meal-2",
+        "op": "reserve",
+        "plan_id": "W131-PLAN-03",
+        "reservation_id": "cand:reservation:liv:w131-ren",
+        "seat": "A-alt78:seat-E",
+        "world": "world:w131-fixture",
+        "world_time_us": 24300000000
+      }
+    },
+    {
+      "actual": "reservation_id_conflict",
+      "after_sha256": "faa7debf9fd7cf02004eb89e40b8e86f4074a4d08e903093e114041d5dedf2cf",
+      "before_sha256": "faa7debf9fd7cf02004eb89e40b8e86f4074a4d08e903093e114041d5dedf2cf",
+      "expected": "reservation_id_conflict",
+      "id": "TX-RESERVATION-ID-DUPLICATE",
+      "request": {
+        "actor": "liv:w131-ren",
+        "branch": "branch:main",
+        "command_id": "cmd-dup-res",
+        "expected_version": 1,
+        "layout": "A-alt78",
+        "lot": "cand:ready-meal-2",
+        "op": "reserve",
+        "plan_id": "W131-PLAN-03",
+        "reservation_id": "cand:reservation:liv:w131-aya",
+        "seat": "A-alt78:seat-E",
+        "world": "world:w131-fixture",
+        "world_time_us": 23400000000
+      }
+    },
+    {
+      "actual": "accepted_synthetic_only",
+      "after_sha256": "bec5528ea271152e78a854281b84d9c39855ca9ab46886f39405444bfba7d139",
+      "before_sha256": "faa7debf9fd7cf02004eb89e40b8e86f4074a4d08e903093e114041d5dedf2cf",
+      "expected": "accepted_synthetic_only",
+      "id": "TX-RESERVE-REN",
+      "request": {
+        "actor": "liv:w131-ren",
+        "branch": "branch:main",
+        "command_id": "cmd-r1",
+        "expected_version": 1,
+        "layout": "A-alt78",
+        "lot": "cand:ready-meal-2",
+        "op": "reserve",
+        "plan_id": "W131-PLAN-03",
+        "reservation_id": "cand:reservation:liv:w131-ren",
+        "seat": "A-alt78:seat-E",
+        "world": "world:w131-fixture",
+        "world_time_us": 23400000000
+      }
+    },
+    {
+      "actual": "accepted_synthetic_only",
+      "after_sha256": "11eb55ceaf170b627d91c8fc1eda7d1c3aa82864194e04e3ce73bda85b51fb6a",
+      "before_sha256": "bec5528ea271152e78a854281b84d9c39855ca9ab46886f39405444bfba7d139",
+      "expected": "accepted_synthetic_only",
+      "id": "TX-RESERVE-MIO",
+      "request": {
+        "actor": "liv:w131-mio",
+        "branch": "branch:main",
+        "command_id": "cmd-r2",
+        "expected_version": 2,
+        "layout": "A-alt78",
+        "lot": "cand:ready-meal-3",
+        "op": "reserve",
+        "plan_id": "W131-PLAN-05",
+        "reservation_id": "cand:reservation:liv:w131-mio",
+        "seat": "A-alt78:seat-N",
+        "world": "world:w131-fixture",
+        "world_time_us": 23400000000
+      }
+    },
+    {
+      "actual": "completion_too_early",
+      "after_sha256": "11eb55ceaf170b627d91c8fc1eda7d1c3aa82864194e04e3ce73bda85b51fb6a",
+      "before_sha256": "11eb55ceaf170b627d91c8fc1eda7d1c3aa82864194e04e3ce73bda85b51fb6a",
+      "expected": "completion_too_early",
+      "id": "TX-COMPLETE-BEFORE-END",
+      "request": {
+        "actor": "liv:w131-aya",
+        "branch": "branch:main",
+        "command_id": "cmd-early-complete",
+        "expected_version": 3,
+        "layout": "A-alt78",
+        "lot": "cand:ready-meal-1",
+        "op": "complete",
+        "plan_id": "W131-PLAN-01",
+        "pose_evidence": "test-only:7a222cef8728514a4712f1c3fe2ab897a716fce463ed202e4239a7abdb86446a",
+        "reservation_id": "cand:reservation:liv:w131-aya",
+        "seat": "A-alt78:seat-W",
+        "world": "world:w131-fixture",
+        "world_time_us": 24299999999
+      }
+    },
+    {
+      "actual": "completion_too_late",
+      "after_sha256": "11eb55ceaf170b627d91c8fc1eda7d1c3aa82864194e04e3ce73bda85b51fb6a",
+      "before_sha256": "11eb55ceaf170b627d91c8fc1eda7d1c3aa82864194e04e3ce73bda85b51fb6a",
+      "expected": "completion_too_late",
+      "id": "TX-COMPLETE-AFTER-END",
+      "request": {
+        "actor": "liv:w131-aya",
+        "branch": "branch:main",
+        "command_id": "cmd-late-complete",
+        "expected_version": 3,
+        "layout": "A-alt78",
+        "lot": "cand:ready-meal-1",
+        "op": "complete",
+        "plan_id": "W131-PLAN-01",
+        "pose_evidence": "test-only:7a222cef8728514a4712f1c3fe2ab897a716fce463ed202e4239a7abdb86446a",
+        "reservation_id": "cand:reservation:liv:w131-aya",
+        "seat": "A-alt78:seat-W",
+        "world": "world:w131-fixture",
+        "world_time_us": 24300000001
+      }
+    },
+    {
+      "actual": "pose_not_verified",
+      "after_sha256": "11eb55ceaf170b627d91c8fc1eda7d1c3aa82864194e04e3ce73bda85b51fb6a",
+      "before_sha256": "11eb55ceaf170b627d91c8fc1eda7d1c3aa82864194e04e3ce73bda85b51fb6a",
+      "expected": "pose_not_verified",
+      "id": "TX-OTHER-ACTOR-WITNESS",
+      "request": {
+        "actor": "liv:w131-ren",
+        "branch": "branch:main",
+        "command_id": "cmd-bad-witness",
+        "expected_version": 3,
+        "layout": "A-alt78",
+        "lot": "cand:ready-meal-2",
+        "op": "complete",
+        "plan_id": "W131-PLAN-03",
+        "pose_evidence": "test-only:7a222cef8728514a4712f1c3fe2ab897a716fce463ed202e4239a7abdb86446a",
+        "reservation_id": "cand:reservation:liv:w131-ren",
+        "seat": "A-alt78:seat-E",
+        "world": "world:w131-fixture",
+        "world_time_us": 24300000000
+      }
+    },
+    {
+      "actual": "pose_not_verified",
+      "after_sha256": "11eb55ceaf170b627d91c8fc1eda7d1c3aa82864194e04e3ce73bda85b51fb6a",
+      "before_sha256": "11eb55ceaf170b627d91c8fc1eda7d1c3aa82864194e04e3ce73bda85b51fb6a",
+      "expected": "pose_not_verified",
+      "id": "TX-NO-POSE-0",
+      "request": {
+        "actor": "liv:w131-aya",
+        "branch": "branch:main",
+        "command_id": "cmd-no-pose-0",
+        "expected_version": 3,
+        "layout": "A-alt78",
+        "lot": "cand:ready-meal-1",
+        "op": "complete",
+        "plan_id": "W131-PLAN-01",
+        "reservation_id": "cand:reservation:liv:w131-aya",
+        "seat": "A-alt78:seat-W",
+        "world": "world:w131-fixture",
+        "world_time_us": 24300000000
+      }
+    },
+    {
+      "actual": "accepted_synthetic_only",
+      "after_sha256": "1e6d6498776ba90fa3713f239b4c0c75499d59cf4f7aa0132e130c9ac3340898",
+      "before_sha256": "11eb55ceaf170b627d91c8fc1eda7d1c3aa82864194e04e3ce73bda85b51fb6a",
+      "expected": "accepted_synthetic_only",
+      "id": "TX-COMPLETE-SYNTHETIC-0",
+      "request": {
+        "actor": "liv:w131-aya",
+        "branch": "branch:main",
+        "command_id": "cmd-c-0",
+        "expected_version": 3,
+        "layout": "A-alt78",
+        "lot": "cand:ready-meal-1",
+        "op": "complete",
+        "plan_id": "W131-PLAN-01",
+        "pose_evidence": "test-only:7a222cef8728514a4712f1c3fe2ab897a716fce463ed202e4239a7abdb86446a",
+        "reservation_id": "cand:reservation:liv:w131-aya",
+        "seat": "A-alt78:seat-W",
+        "world": "world:w131-fixture",
+        "world_time_us": 24300000000
+      }
+    },
+    {
+      "actual": "pose_not_verified",
+      "after_sha256": "1e6d6498776ba90fa3713f239b4c0c75499d59cf4f7aa0132e130c9ac3340898",
+      "before_sha256": "1e6d6498776ba90fa3713f239b4c0c75499d59cf4f7aa0132e130c9ac3340898",
+      "expected": "pose_not_verified",
+      "id": "TX-NO-POSE-1",
+      "request": {
+        "actor": "liv:w131-ren",
+        "branch": "branch:main",
+        "command_id": "cmd-no-pose-1",
+        "expected_version": 4,
+        "layout": "A-alt78",
+        "lot": "cand:ready-meal-2",
+        "op": "complete",
+        "plan_id": "W131-PLAN-03",
+        "reservation_id": "cand:reservation:liv:w131-ren",
+        "seat": "A-alt78:seat-E",
+        "world": "world:w131-fixture",
+        "world_time_us": 24300000000
+      }
+    },
+    {
+      "actual": "accepted_synthetic_only",
+      "after_sha256": "f0bdc0b049587142dcf9cbb6b2404e054813617f7fa17c59a96392f84a10c057",
+      "before_sha256": "1e6d6498776ba90fa3713f239b4c0c75499d59cf4f7aa0132e130c9ac3340898",
+      "expected": "accepted_synthetic_only",
+      "id": "TX-COMPLETE-SYNTHETIC-1",
+      "request": {
+        "actor": "liv:w131-ren",
+        "branch": "branch:main",
+        "command_id": "cmd-c-1",
+        "expected_version": 4,
+        "layout": "A-alt78",
+        "lot": "cand:ready-meal-2",
+        "op": "complete",
+        "plan_id": "W131-PLAN-03",
+        "pose_evidence": "test-only:b5f7c9975d5fa66fb0a03e84c3a2aa5811252844aafeca116b72e8cc09c0189a",
+        "reservation_id": "cand:reservation:liv:w131-ren",
+        "seat": "A-alt78:seat-E",
+        "world": "world:w131-fixture",
+        "world_time_us": 24300000000
+      }
+    },
+    {
+      "actual": "pose_not_verified",
+      "after_sha256": "f0bdc0b049587142dcf9cbb6b2404e054813617f7fa17c59a96392f84a10c057",
+      "before_sha256": "f0bdc0b049587142dcf9cbb6b2404e054813617f7fa17c59a96392f84a10c057",
+      "expected": "pose_not_verified",
+      "id": "TX-NO-POSE-2",
+      "request": {
+        "actor": "liv:w131-mio",
+        "branch": "branch:main",
+        "command_id": "cmd-no-pose-2",
+        "expected_version": 5,
+        "layout": "A-alt78",
+        "lot": "cand:ready-meal-3",
+        "op": "complete",
+        "plan_id": "W131-PLAN-05",
+        "reservation_id": "cand:reservation:liv:w131-mio",
+        "seat": "A-alt78:seat-N",
+        "world": "world:w131-fixture",
+        "world_time_us": 24300000000
+      }
+    },
+    {
+      "actual": "accepted_synthetic_only",
+      "after_sha256": "23069ae5aff895588fe49f1fcd36f5bf0bb3400840663f90f9713ddb643da860",
+      "before_sha256": "f0bdc0b049587142dcf9cbb6b2404e054813617f7fa17c59a96392f84a10c057",
+      "expected": "accepted_synthetic_only",
+      "id": "TX-COMPLETE-SYNTHETIC-2",
+      "request": {
+        "actor": "liv:w131-mio",
+        "branch": "branch:main",
+        "command_id": "cmd-c-2",
+        "expected_version": 5,
+        "layout": "A-alt78",
+        "lot": "cand:ready-meal-3",
+        "op": "complete",
+        "plan_id": "W131-PLAN-05",
+        "pose_evidence": "test-only:758386284ba4c0cbcb597053be9163c0db81b8a3d5b1eb6b6d9b5a94bc320005",
+        "reservation_id": "cand:reservation:liv:w131-mio",
+        "seat": "A-alt78:seat-N",
+        "world": "world:w131-fixture",
+        "world_time_us": 24300000000
+      }
+    },
+    {
+      "actual": "reservation_mismatch",
+      "after_sha256": "23069ae5aff895588fe49f1fcd36f5bf0bb3400840663f90f9713ddb643da860",
+      "before_sha256": "23069ae5aff895588fe49f1fcd36f5bf0bb3400840663f90f9713ddb643da860",
+      "expected": "reservation_mismatch",
+      "id": "TX-REPEAT-COMPLETE",
+      "request": {
+        "actor": "liv:w131-aya",
+        "branch": "branch:main",
+        "command_id": "cmd-repeat",
+        "expected_version": 6,
+        "layout": "A-alt78",
+        "lot": "cand:ready-meal-1",
+        "op": "complete",
+        "plan_id": "W131-PLAN-01",
+        "pose_evidence": "test-only:7a222cef8728514a4712f1c3fe2ab897a716fce463ed202e4239a7abdb86446a",
+        "reservation_id": "cand:reservation:liv:w131-aya",
+        "seat": "A-alt78:seat-W",
+        "world": "world:w131-fixture",
+        "world_time_us": 24300000000
+      }
+    },
+    {
+      "actual": "accepted_synthetic_only",
+      "after_sha256": "23069ae5aff895588fe49f1fcd36f5bf0bb3400840663f90f9713ddb643da860",
+      "before_sha256": "23069ae5aff895588fe49f1fcd36f5bf0bb3400840663f90f9713ddb643da860",
+      "expected": "accepted_synthetic_only",
+      "id": "TX-REOPEN-REPLAY",
+      "request": {
+        "actor": "liv:w131-aya",
+        "branch": "branch:main",
+        "command_id": "cmd-c-0",
+        "expected_version": 3,
+        "layout": "A-alt78",
+        "lot": "cand:ready-meal-1",
+        "op": "complete",
+        "plan_id": "W131-PLAN-01",
+        "pose_evidence": "test-only:7a222cef8728514a4712f1c3fe2ab897a716fce463ed202e4239a7abdb86446a",
+        "reservation_id": "cand:reservation:liv:w131-aya",
+        "seat": "A-alt78:seat-W",
+        "world": "world:w131-fixture",
+        "world_time_us": 24300000000
+      }
+    },
+    {
+      "actual": "accepted_synthetic_only",
+      "after_sha256": "faa7debf9fd7cf02004eb89e40b8e86f4074a4d08e903093e114041d5dedf2cf",
+      "before_sha256": "6f0289da440cb9dfcb3760a3228d7fa111851a5a20b6607533207b737f9afb6b",
+      "expected": "accepted_synthetic_only",
+      "id": "TX-CANCEL-SETUP",
+      "request": {
+        "actor": "liv:w131-aya",
+        "branch": "branch:main",
+        "command_id": "cmd-r0",
+        "expected_version": 0,
+        "layout": "A-alt78",
+        "lot": "cand:ready-meal-1",
+        "op": "reserve",
+        "plan_id": "W131-PLAN-01",
+        "reservation_id": "cand:reservation:liv:w131-aya",
+        "seat": "A-alt78:seat-W",
+        "world": "world:w131-fixture",
+        "world_time_us": 23400000000
+      }
+    },
+    {
+      "actual": "accepted_synthetic_only",
+      "after_sha256": "bae324314a90318020e825d84862021d4e4d5417f49a325c77e615d6066be754",
+      "before_sha256": "faa7debf9fd7cf02004eb89e40b8e86f4074a4d08e903093e114041d5dedf2cf",
+      "expected": "accepted_synthetic_only",
+      "id": "TX-CANCEL",
+      "request": {
+        "actor": "liv:w131-aya",
+        "branch": "branch:main",
+        "command_id": "cmd-cancel",
+        "expected_version": 1,
+        "layout": "A-alt78",
+        "lot": "cand:ready-meal-1",
+        "op": "cancel",
+        "plan_id": "W131-PLAN-01",
+        "reservation_id": "cand:reservation:liv:w131-aya",
+        "seat": "A-alt78:seat-W",
+        "world": "world:w131-fixture",
+        "world_time_us": 23400000000
+      }
+    },
+    {
+      "actual": "reservation_id_conflict",
+      "after_sha256": "bae324314a90318020e825d84862021d4e4d5417f49a325c77e615d6066be754",
+      "before_sha256": "bae324314a90318020e825d84862021d4e4d5417f49a325c77e615d6066be754",
+      "expected": "reservation_id_conflict",
+      "id": "TX-CANCEL-REUSE-OLD-ID-REFUSED",
+      "request": {
+        "actor": "liv:w131-aya",
+        "branch": "branch:main",
+        "command_id": "cmd-re-reserve-old",
+        "expected_version": 2,
+        "layout": "A-alt78",
+        "lot": "cand:ready-meal-1",
+        "op": "reserve",
+        "plan_id": "W131-PLAN-01",
+        "reservation_id": "cand:reservation:liv:w131-aya",
+        "seat": "A-alt78:seat-W",
+        "world": "world:w131-fixture",
+        "world_time_us": 23400000000
+      }
+    },
+    {
+      "actual": "accepted_synthetic_only",
+      "after_sha256": "b5b1db6ad698cacde0b51871433f93e38ebd6b1936cf490ff52950aa4ce88771",
+      "before_sha256": "bae324314a90318020e825d84862021d4e4d5417f49a325c77e615d6066be754",
+      "expected": "accepted_synthetic_only",
+      "id": "TX-CANCEL-NEW-RESERVE",
+      "request": {
+        "actor": "liv:w131-aya",
+        "branch": "branch:main",
+        "command_id": "cmd-re-reserve-new",
+        "expected_version": 2,
+        "layout": "A-alt78",
+        "lot": "cand:ready-meal-1",
+        "op": "reserve",
+        "plan_id": "W131-PLAN-01",
+        "reservation_id": "cand:new-R01",
+        "seat": "A-alt78:seat-W",
+        "world": "world:w131-fixture",
+        "world_time_us": 23400000000
+      }
+    },
+    {
+      "actual": "lot_unavailable",
+      "after_sha256": "e3e705dc93938dfffe1c98755c0d532c6bb76ff3925d6aa6e5e9b4b3057ffd32",
+      "before_sha256": "e3e705dc93938dfffe1c98755c0d532c6bb76ff3925d6aa6e5e9b4b3057ffd32",
+      "expected": "lot_unavailable",
+      "id": "TX-NO-SUPPLY",
+      "request": {
+        "actor": "liv:w131-aya",
+        "branch": "branch:main",
+        "command_id": "cmd-r0",
+        "expected_version": 0,
+        "layout": "A-alt78",
+        "lot": "cand:ready-meal-1",
+        "op": "reserve",
+        "plan_id": "W131-PLAN-01",
+        "reservation_id": "cand:reservation:liv:w131-aya",
+        "seat": "A-alt78:seat-W",
+        "world": "world:w131-fixture",
+        "world_time_us": 23400000000
+      }
+    }
+  ],
+  "scope": "synthetic-only, no pose/consumption actually performed in game, no nutrition update",
+  "source_plan_ids": [
+    "W131-PLAN-01",
+    "W131-PLAN-03",
+    "W131-PLAN-05"
+  ],
+  "source_ready_count": 3,
+  "time_input_world_us": [
+    23400000000,
+    24300000000
+  ],
+  "world_id": "world:w131-fixture"
+}

@@ -1,0 +1,140 @@
+[
+  {
+    "name": "valid diagnostic",
+    "expected": "DESIGN_DIAGNOSTIC_ONLY",
+    "observed": "DESIGN_DIAGNOSTIC_ONLY",
+    "passed": true
+  },
+  {
+    "name": "candidate cannot be supply",
+    "expected": "NOT_QUALIFIED",
+    "observed": "NOT_QUALIFIED",
+    "passed": true
+  },
+  {
+    "name": "wrong source",
+    "expected": "SOURCE_UNVERIFIED",
+    "observed": "SOURCE_UNVERIFIED",
+    "passed": true
+  },
+  {
+    "name": "record_key",
+    "expected": "RECORD_MISMATCH",
+    "observed": "RECORD_MISMATCH",
+    "passed": true
+  },
+  {
+    "name": "version_key",
+    "expected": "VERSION_MISMATCH",
+    "observed": "VERSION_MISMATCH",
+    "passed": true
+  },
+  {
+    "name": "unit",
+    "expected": "UNIT_MISMATCH",
+    "observed": "UNIT_MISMATCH",
+    "passed": true
+  },
+  {
+    "name": "aggregation",
+    "expected": "AGGREGATION_MISMATCH",
+    "observed": "AGGREGATION_MISMATCH",
+    "passed": true
+  },
+  {
+    "name": "interval",
+    "expected": "INTERVAL_MISMATCH",
+    "observed": "INTERVAL_MISMATCH",
+    "passed": true
+  },
+  {
+    "name": "unknown with no reason",
+    "expected": "MISSING_REASON",
+    "observed": "MISSING_REASON",
+    "passed": true
+  },
+  {
+    "name": "unknown with reason remains missing",
+    "expected": "NO_VALUE_DIAGNOSTIC",
+    "observed": "NO_VALUE_DIAGNOSTIC",
+    "passed": true
+  },
+  {
+    "name": "unknown not supply",
+    "expected": "MISSING_VALUE",
+    "observed": "MISSING_VALUE",
+    "passed": true
+  },
+  {
+    "name": "NaN blocked",
+    "expected": "FINITE_VALUE",
+    "observed": "FINITE_VALUE",
+    "passed": true
+  },
+  {
+    "name": "boolean not numeric",
+    "expected": "FINITE_VALUE",
+    "observed": "FINITE_VALUE",
+    "passed": true
+  },
+  {
+    "name": "empty interval",
+    "expected": "INTERVAL",
+    "observed": "INTERVAL",
+    "passed": true
+  },
+  {
+    "name": "self-assert qualification lacks branch",
+    "expected": "WORLD_BINDING_REQUIRED",
+    "observed": "WORLD_BINDING_REQUIRED",
+    "passed": true
+  },
+  {
+    "name": "self-assert qualification lacks external attestation",
+    "expected": "ATTESTATION_UNRESOLVED",
+    "observed": "ATTESTATION_UNRESOLVED",
+    "passed": true
+  },
+  {
+    "name": "manufactured all required evidence",
+    "expected": "AUTHORIZED_IN_TEST_ORACLE",
+    "observed": "AUTHORIZED_IN_TEST_ORACLE",
+    "passed": true
+  },
+  {
+    "name": "missing quality",
+    "expected": "DEPENDENCY_UNRESOLVED",
+    "observed": "DEPENDENCY_UNRESOLVED",
+    "passed": true
+  },
+  {
+    "name": "gates false",
+    "expected": "CAPABILITY_UNVERIFIED",
+    "observed": "CAPABILITY_UNVERIFIED",
+    "passed": true
+  },
+  {
+    "name": "attestation branch/world scope",
+    "expected": "ATTESTATION_SCOPE",
+    "observed": "ATTESTATION_SCOPE",
+    "passed": true
+  },
+  {
+    "name": "candidate dimensions only",
+    "expected": "DESIGN_FIXTURE_ONLY",
+    "observed": "DESIGN_FIXTURE_ONLY",
+    "passed": true
+  },
+  {
+    "name": "candidate dimensions cannot produce completed life outcome",
+    "expected": "NOT_QUALIFIED",
+    "observed": "NOT_QUALIFIED",
+    "passed": true
+  },
+  {
+    "name": "climate candidate not facility dimension",
+    "expected": "DESIGN_KIND_MISMATCH",
+    "observed": "DESIGN_KIND_MISMATCH",
+    "passed": true
+  }
+]
