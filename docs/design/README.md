@@ -344,3 +344,8 @@
 - [R19固定原本・245解析箱・11降水柱](world-physical-climate-qualification-r19/README.md)／[再取得照合結果](world-physical-climate-qualification-r19/FINAL-VERIFICATION.json)。
 - 全256条件実行、1697判定中1472限定合格・225不合格。5保存台帳合格。解析箱では二次モーメント保持と保存二段階積分の改善、実柱では内部時間刻み・区分内代表群感度未収束。
 - 23分割、83取得パス、88原本のSHA256照合、監査再実行一致。見やすい固定刻み表示の[レビュー図](world-physical-climate-qualification-r19/column-integration-review.png)は同じ数値からの再描画。全球物理・本番採用未成立。
+
+### 全球気候物理適格性 R20（粒径分散・着氷状態の代表群）
+- [R20固定原本・1,400局所・48解析箱・240順序比較・14完走柱](world-physical-climate-qualification-r20/README.md)／[再取得照合](world-physical-climate-qualification-r20/FINAL-VERIFICATION.json)。
+- 9438判定中9385限定合格・53不合格（逐次細刻みの欠測1を含む）。14完走柱は保存5台帳合格。質量・着氷共分散保持の改善、一括再構成約60分の1。一括0.625→0.3125秒の降水差0.04664kg/m²で不合格。
+- 29分割、117取得パス、142原本のSHA256照合、監査結果の再実行一致。最後の逐次0.3125秒はクラウド切断で未取得（RUN-INTERRUPTION.json）。代替・欠測を正式合格に含めない。全球連成および本番採用未成立。
