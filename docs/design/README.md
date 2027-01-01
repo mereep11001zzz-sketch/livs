@@ -378,3 +378,6 @@
 ### 世界成立・代表実証 並行設計 R07（2027-01-02 JST）
 - [4系統・W142への家具登録と接触](world-parallel-readiness-r07/README.md)／[独立再取得照合](world-parallel-readiness-r07/FINAL-VERIFICATION.json)。W142限定候補で家具66部品・268独立接触点・移動・保存再開を検証。実身体・実供給・本番未成立。全99不足保持・閉鎖0。
 - [開発全体ロードマップ・現在地（図）](world-parallel-readiness-r07/status/LIVS-R07-roadmap.png)／[毎回更新する報告規約](world-parallel-readiness-r07/status/README.md)。全体完成率は未算定、99件正式閉鎖0。設計原本・限定実証・製品合格を区別する。
+
+### 外部技術・スキル横断調査 R01（2027-01-02 JST）
+- [13資料・全32章と18基盤への適用](external-tech-review-2027-01-02/README.md)／[90リポジトリの一次メタデータ台帳](external-tech-review-2027-01-02/REPOSITORY-REGISTER.json)。CPU Cloud、分離した制作環境、別GPU実行環境、Windows実機を区別。候補調査のみ、導入・認定・不足閉鎖・製品採用0。
