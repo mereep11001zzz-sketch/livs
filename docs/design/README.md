@@ -325,3 +325,7 @@
 ### 世界物理気候 R15｜蒸発・昇華・蒸着・粒子成長
 - [R15検証原本](world-physical-climate-qualification-r15/README.md)・[監査](world-physical-climate-qualification-r15/audit-results.json)・[独立再取得照合](world-physical-climate-qualification-r15/FINAL-VERIFICATION.json)。
 - 59降水柱全完走、粒子解析・有限水蒸気149条件、実WRF P3輸送物性35条件を限定照合。乾燥雪の昇華・通風・落下・衝突を分離し、区分境界の二重成長を4条件で再現、相全体処理を追加。乾燥雪の過剰・暖雲と混相雲の不足、粒径分布圧縮と実測形状の未達を保持。535判定508限定合格・27不合格。70原本・98直接パス・43分割完全一致、参照の集約推定は独立観測検証ではない。全球・本番採用なし。
+
+### 世界物理気候 R16｜粒径分布・消失粒数・刻み収束
+- [R16検証原本](world-physical-climate-qualification-r16/README.md)・[監査](world-physical-climate-qualification-r16/audit-results.json)・[独立再取得照合](world-physical-climate-qualification-r16/FINAL-VERIFICATION.json)。
+- 66条件取得・65柱完走・1件は初期域外停止。区分内4群の局所消失個数誤差6.568→1.725%、混相粒子の同時交換局所10秒刻み110.774→0.0592%。衝突なしの混相柱刻み収束、衝突ありの未収束、個数と熱の制限順序の実ルーチン6反例を保存。682判定610限定合格・72不合格、7条件の累積台帳基準超過。途中56・65条件の原本も固定保存し、全66条件を再構成・監査する。全球・本番採用なし。
