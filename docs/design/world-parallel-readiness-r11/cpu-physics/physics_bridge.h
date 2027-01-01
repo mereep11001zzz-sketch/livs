@@ -1,0 +1,51 @@
+#pragma once
+#include <stddef.h>
+#ifdef __cplusplus
+extern "C" {
+#endif
+/* R09 benign household box; native coordinate in mm; step is 1/60s, two solver substeps.
+   The caller owns the world clock, authorization and ID, not this diagnostic backend. */
+void* livs_jolt_create(void);
+void livs_jolt_destroy(void*);
+int livs_jolt_step(void*);
+int livs_jolt_pose(void*,double out[7]); /* x,y,z mm; xyzw quaternion */
+int livs_jolt_velocity(void*,double out[6]); /* mm/s; rad/s */
+size_t livs_jolt_save(void*,char*,size_t); /* query count with NULL; binary */
+int livs_jolt_load(void*,const char*,size_t);
+#ifdef __cplusplus
+}
+#endif
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+/* R10 two dynamic household boxes. Native clock and ownership remain with caller. */
+void* livs_r10_phys_create(void);
+void* livs_r10_phys_create_case(int test_case); /* 0 real floor; 1 separated; 2 elastic; 3 inelastic */
+void livs_r10_phys_destroy(void*);
+int livs_r10_phys_step(void*);
+int livs_r10_phys_pose(void*,int body,double out[7]);
+int livs_r10_phys_velocity(void*,int body,double out[6]);
+size_t livs_r10_phys_save(void*,char*,size_t);
+int livs_r10_phys_load(void*,const char*,size_t);
+int livs_r10_phys_contacts(void*,unsigned out[2]); /* diagnostics only: added, persisted dynamic pairs */
+#ifdef __cplusplus
+}
+#endif
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+/* R11 reciprocal contact of upright translational person proxy and dynamic household box. */
+void* livs_r11_phys_create(void);
+void* livs_r11_phys_create_case(int mode); /* 0 native; 1 separated; 2 frictionless constrained analytic; 3 frictionless free box */
+void livs_r11_phys_destroy(void*);
+int livs_r11_phys_step(void*);
+int livs_r11_phys_pose(void*,int body,double out[7]);
+int livs_r11_phys_velocity(void*,int body,double out[6]);
+size_t livs_r11_phys_save(void*,char*,size_t);
+int livs_r11_phys_load(void*,const char*,size_t);
+int livs_r11_phys_contacts(void*,unsigned out[2]); /* diagnostics only */
+#ifdef __cplusplus
+}
+#endif

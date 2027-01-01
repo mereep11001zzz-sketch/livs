@@ -396,3 +396,7 @@
 ### 世界成立・代表実証 R10 ＋ 連続CPU統合（2027-01-02 JST）
 - [7系統実行原本](world-parallel-readiness-r10/README.md)／[全体現在地](world-parallel-readiness-r10/status/LIVS-R10-roadmap.png)／[native実画像](world-parallel-readiness-r10/status/R10-native-scene.png)／[双方向接触実測](world-parallel-readiness-r10/status/R10-physical-contact.png)／[再取得照合](world-parallel-readiness-r10/FINAL-VERIFICATION.json)。
 - 連続AI判断300回、阻止33→22（明示waypoint同条件）、Jolt二箱の直接相互接触、E2の同じnative loop描画、保存再開を限定実証。独立非軸対称気候・越流標高・7剛体片側接触を並行。旧不合格・新不合格保持。人体相互反力・全世界・製品F06/F17/F18・FPS未認定、99不足束閉鎖0、AUTH無し。
+
+### 世界成立・代表実証 R11 ＋ 自律経路・代理身体接触・統合性能（2027-01-02 JST）
+- [7系統の実行原本](world-parallel-readiness-r11/README.md)／[全体現在地](world-parallel-readiness-r11/status/LIVS-R11-roadmap.png)／[native実画像](world-parallel-readiness-r11/status/R11-native-scene.png)／[代理身体接触](world-parallel-readiness-r11/status/R11-physical-contact.png)／[統合CPU分布](world-parallel-readiness-r11/status/R11-native-performance.png)／[再取得照合](world-parallel-readiness-r11/FINAL-VERIFICATION.json)。
+- 測量済み実地図、単一目的地へ自律経路到達（210移動、阻止0）。60kg直立代理＋12kg箱の相互Jolt contact、R10二箱と同時に描画/時刻/保存。統合273tick複数条件実測。気候/水/9座標身体を並行。失敗を保持、実身体・未知世界・全域・製品FPS未成立、99不足束閉鎖0、AUTHなし。

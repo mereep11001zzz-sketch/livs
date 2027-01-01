@@ -1,0 +1,150 @@
+{
+  "prior": [
+    {
+      "path": "parallel-r10/climate/base_r04.py",
+      "sha256": "9f1868b02119f33ae90b076d422ebbb2449d98e85c30f05352c065ce852bc44b",
+      "bytes": 7632,
+      "copy": true
+    },
+    {
+      "path": "parallel-r10/climate/run.py",
+      "sha256": "45862ba2a848cfa31dc0ca03c98d020a27c8adaeb395d4f6ba2e8ece0fa1b2a9",
+      "bytes": 9970,
+      "copy": true
+    },
+    {
+      "path": "parallel-r10/climate/local.py",
+      "sha256": "07d92bbcff364e8fb23274986d5341dbab5bb34a5557035bbf04885e38b61081",
+      "bytes": 3523,
+      "copy": true
+    },
+    {
+      "path": "parallel-r10/climate/local_adjoint.py",
+      "sha256": "1bc1a77053a83d1b2d73e939daa4e976ab4e7c546f838b97f5adb4ad7dcc153a",
+      "bytes": 2207,
+      "copy": true
+    },
+    {
+      "path": "parallel-r10/climate/moment.py",
+      "sha256": "d4c4c238bf0c546468a57bf2e5c4c3041719d1ce87d1186b9fd8b2134043f921",
+      "bytes": 2023,
+      "copy": true
+    },
+    {
+      "path": "parallel-r10/climate/moment_refined.py",
+      "sha256": "9234782628f2c9dd662c12fbcb5d36b2373706a120ef1406c21f6619ca041e6d",
+      "bytes": 2031,
+      "copy": true
+    },
+    {
+      "path": "parallel-r10/climate/DYNAMIC-GATES.json",
+      "sha256": "32e88c1ff33b58d655b3a355105daeb379608d0fa10aee338525ba6b36c23d61",
+      "bytes": 490,
+      "copy": true
+    },
+    {
+      "path": "parallel-r10/climate/GATES-FROZEN.json",
+      "sha256": "2bab038327e4a94c42fe06f38a2be9ad12ad03361848dda2cdf29db44ca4b4e2",
+      "bytes": 947,
+      "copy": true
+    },
+    {
+      "path": "parallel-r10/climate/TRACK-SUMMARY.json",
+      "sha256": "4d4fbdf56c9b4c2e05e3e37593b9d610c5a58c6c1a6851fcf40b3b4ba4451552",
+      "bytes": 36514,
+      "copy": false
+    },
+    {
+      "path": "parallel-r10/climate/TRACK-MANIFEST.json",
+      "sha256": "c9b927e063c479591a09df2cef736c5ea0bbf5af43139ee4a34b99f4593f1d50",
+      "bytes": 16342,
+      "copy": false
+    },
+    {
+      "path": "parallel-r10/climate/SOURCE-LOCK.json",
+      "sha256": "cedece36772812d9c4ed5a9bf6d76c932d6cfc9ac4b43cc0cae52dfb5df43f13",
+      "bytes": 3995,
+      "copy": false
+    },
+    {
+      "path": "parallel-r10/climate/REFERENCE-COMPARISON.json",
+      "sha256": "5ba9b944ad63b550a1456b56fe284cc24ea4da6679bedb4d2ab2c0f7fb02d0c0",
+      "bytes": 5160,
+      "copy": false
+    },
+    {
+      "path": "parallel-r10/climate/REF-wave_A.json",
+      "sha256": "6b3b98b9cb489a00f25256ed4a83fb0d23fc7c30a13f02fc4b2509c9836fedf4",
+      "bytes": 231320,
+      "copy": true
+    },
+    {
+      "path": "parallel-r10/climate/REF-wave_B.json",
+      "sha256": "9f0c55d40a1666495acf2e19e561208a75de066e6a59675be63fe5ed62b9ff0e",
+      "bytes": 229971,
+      "copy": true
+    },
+    {
+      "path": "parallel-r10/climate/FINE-wave_A.json",
+      "sha256": "4848638d6f4cb139012e38c874006c59c40ebf57392136d3829ff2d1f71799a8",
+      "bytes": 116160,
+      "copy": true
+    },
+    {
+      "path": "parallel-r10/climate/FINE-wave_B.json",
+      "sha256": "e97f99b903ae317c48a96461f5fc9c1c4244f2d1df5097ee03982c7948953707",
+      "bytes": 115733,
+      "copy": true
+    },
+    {
+      "path": "parallel-r10/climate/spectral.py",
+      "sha256": "57bb743eae333ddbd1d1f423bf23f4d907f0bbd93774fc7809faca2643e031b7",
+      "bytes": 5656,
+      "copy": true
+    }
+  ],
+  "external": [
+    {
+      "repo": "CliMA/Oceananigans.jl",
+      "commit": "8b3d3ef8e2bbe345694807ac6215d6672e523bda",
+      "manifest_sha256": "5e6b8fa32cb1fc5677d307beb1dcf7fc366845fa2472b7dae09b77976515c61a",
+      "files": [
+        {
+          "path": "docs/src/physics/shallow_water_model.md",
+          "sha256": "7a72b0ac00e40f31dec1798f7cb9cf098d14e5b9064f139badfd125d3eacf5da",
+          "bytes": 2677
+        },
+        {
+          "path": "validation/shallow_water_model/shallow_water_Bickley_jet.jl",
+          "sha256": "f15bdb5b1bd3dd06988410a2479bbe59e7f2770d6676477377b320dd30df33a9",
+          "bytes": 6683
+        }
+      ],
+      "state": "source_only",
+      "executed": false,
+      "adopted": false,
+      "note": "Conservative and vector-invariant equations and GPU Bickley jet are source references; this newly executed nonaxisymmetric spectral case is not their benchmark."
+    },
+    {
+      "repo": "CliMA/ClimaAtmos.jl",
+      "commit": "a4c22906c8e85903e15d9bf1ff1ef7fb987542c5",
+      "manifest_sha256": "22f937abd8f2cdfec1add14044bfe295818701fed9b6e2e2b076dba20f384ae0",
+      "files": [
+        {
+          "path": "config/model_configs/baroclinic_wave_conservation.yml",
+          "sha256": "2f64930575b747d62f2200b670a0998534a0ccadc1dd313f0959b49176f38bad",
+          "bytes": 227
+        },
+        {
+          "path": "config/model_configs/held_suarez.yml",
+          "sha256": "d803aee2aac6c89eabfc363aacc30260130242e7beead867f762aa610e3680d5",
+          "bytes": 138
+        }
+      ],
+      "state": "source_only",
+      "executed": false,
+      "adopted": false,
+      "note": "Future 3D atmosphere source references only."
+    }
+  ]
+}
