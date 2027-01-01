@@ -303,3 +303,8 @@
 
 - [混相雲・雪・氷粒子・雲放射](world-physical-climate-qualification-r10/README.md)：定速・粒径分布80柱、WRF WSM6実行40、局所混相18、潜熱36、速度54、R09暖雨4、公式全天7,008フラックス、独自48柱、微物理→放射24。雲境界保持36LW/12SWは限定合格。降水の定量差・雪の光学・全球未成立。研究記録のみ、正式採用なし。
 - [再取得照合](world-physical-climate-qualification-r10/FINAL-VERIFICATION.json)：固定986977e、153原本・20分割・60直接パス完全一致、22監査再現。
+
+### 世界物理資格試験 R11（2027-01-01）
+
+- [粒径・凝集・着氷・雨雪放射](world-physical-climate-qualification-r11/README.md)：52柱（30完走・22有効径外停止）、局所57、落下36、独立Mie60、粒径積分144、氷形状100、放射40＋R10スナップショット96。質量・熱保存は限定成立、冷雪の別速度は改善、混相と暖層・粒径分布・雪形状・全球は未採用。
+- [再取得照合](world-physical-climate-qualification-r11/FINAL-VERIFICATION.json)：固定3d07258、48原本・10分割・44直接パス一致、19合格/5不合格を完全再現。
