@@ -1,0 +1,236 @@
+{
+  "passed": 25,
+  "failed": 11,
+  "gates": [
+    {
+      "name": "geometry holdout loglinear",
+      "status": "PASS",
+      "actual": 0.0057874045804507945,
+      "criteria": "R12 local moment tolerance 3% reused, not observation validation"
+    },
+    {
+      "name": "geometry holdout pchip",
+      "status": "FAIL",
+      "actual": 0.08025424759798461,
+      "criteria": "R12 local moment tolerance 3% reused, not observation validation"
+    },
+    {
+      "name": "HW10 actual calculator",
+      "status": "PASS",
+      "actual": 0.00016571504520435099,
+      "criteria": "0.1% numerical cross implementation tolerance (calculator uses rounded pi and output)"
+    },
+    {
+      "name": "P3 extracted compiled cloud rime density",
+      "status": "PASS",
+      "actual": 1.1368683772161603e-13,
+      "criteria": "absolute 1e-8 kg/m3"
+    },
+    {
+      "name": "P3 extracted bulk rime density",
+      "status": "PASS",
+      "actual": 0.0,
+      "criteria": "absolute 1e-8 kg/m3 within valid domain only"
+    },
+    {
+      "name": "event-controls.json mass_error",
+      "status": "PASS",
+      "actual": 2.2935628925833765e-16,
+      "criteria": "R12 ledger tolerance 1e-10"
+    },
+    {
+      "name": "event-controls.json volume_error",
+      "status": "PASS",
+      "actual": 0.0,
+      "criteria": "R12 ledger tolerance 1e-10"
+    },
+    {
+      "name": "event-controls.json heat_error",
+      "status": "PASS",
+      "actual": 0.0,
+      "criteria": "R12 ledger tolerance 1e-10"
+    },
+    {
+      "name": "aggregation-controls.json aggregation_mass_error",
+      "status": "PASS",
+      "actual": 9.625693067404637e-17,
+      "criteria": "R12 ledger tolerance 1e-10"
+    },
+    {
+      "name": "aggregation-controls.json aggregation_rime_error",
+      "status": "PASS",
+      "actual": 9.07369685220831e-18,
+      "criteria": "R12 ledger tolerance 1e-10"
+    },
+    {
+      "name": "aggregation-controls.json aggregation_volume_error",
+      "status": "PASS",
+      "actual": 9.138981604031201e-17,
+      "criteria": "R12 ledger tolerance 1e-10"
+    },
+    {
+      "name": "aggregation-controls.json thermal_error",
+      "status": "PASS",
+      "actual": 0.0,
+      "criteria": "R12 ledger tolerance 1e-10"
+    },
+    {
+      "name": "fragment-results.json mass_error",
+      "status": "PASS",
+      "actual": 2.184345611984168e-16,
+      "criteria": "R12 ledger tolerance 1e-10"
+    },
+    {
+      "name": "fragment-results.json rime_error",
+      "status": "PASS",
+      "actual": 3.629478740883324e-17,
+      "criteria": "R12 ledger tolerance 1e-10"
+    },
+    {
+      "name": "fragment-results.json vol_error",
+      "status": "PASS",
+      "actual": 1.8277963208062402e-16,
+      "criteria": "R12 ledger tolerance 1e-10"
+    },
+    {
+      "name": "candidate fragment energy cap",
+      "status": "PASS",
+      "actual": 0.0,
+      "criteria": "synthetic positive energy budget, not calibrated work"
+    },
+    {
+      "name": "candidate zero impact",
+      "status": "PASS",
+      "actual": 0.0,
+      "criteria": "zero"
+    },
+    {
+      "name": "positive collision expected",
+      "status": "PASS",
+      "actual": 2.158548933897355,
+      "criteria": "positive control"
+    },
+    {
+      "name": "positive collision emitted",
+      "status": "PASS",
+      "actual": 2.158548933897355,
+      "criteria": "positive control"
+    },
+    {
+      "name": "R12 48-bin false overflow",
+      "status": "FAIL",
+      "actual": 0.9883960996258181,
+      "criteria": "known analytic in-domain negative control, expected zero"
+    },
+    {
+      "name": "cohort edge classification",
+      "status": "PASS",
+      "actual": 0.0,
+      "criteria": "physical limit unchanged, mass ratio tolerance 1e-12"
+    },
+    {
+      "name": "cohort edge conservation",
+      "status": "PASS",
+      "actual": 9.71445146547012e-17,
+      "criteria": "mass/count relative to upper mass and one particle"
+    },
+    {
+      "name": "R12 instrumentation same stopping time",
+      "status": "PASS",
+      "actual": [
+        167.5,
+        67.5,
+        135.0
+      ],
+      "criteria": "exact same failure preserved"
+    },
+    {
+      "name": "parent trace same stopping time",
+      "status": "PASS",
+      "actual": [
+        167.5,
+        67.5,
+        135.0
+      ],
+      "criteria": "exact same failure preserved"
+    },
+    {
+      "name": "actual R12 cold snow support",
+      "status": "FAIL",
+      "actual": 0,
+      "criteria": "all 3 1800s complete; unchanged failure"
+    },
+    {
+      "name": "R12 number of products cannot span observed fragments",
+      "status": "FAIL",
+      "actual": 0.02097902097902098,
+      "criteria": "upper bound 3 products vs measured 143\u2013569; not identical net count"
+    },
+    {
+      "name": "published lab fit reproduction relative_error_measuredD",
+      "status": "FAIL",
+      "actual": 1.0820016184016477,
+      "criteria": "exploratory 20% mean absolute relative discrepancy, not independent validation"
+    },
+    {
+      "name": "published lab fit reproduction relative_error_nominalD",
+      "status": "FAIL",
+      "actual": 0.7422416671180776,
+      "criteria": "exploratory 20% mean absolute relative discrepancy, not independent validation"
+    },
+    {
+      "name": "projected area interpretation sensitivity",
+      "status": "FAIL",
+      "actual": 0.3370923713138668,
+      "criteria": "20% exploratory, not selecting the best after seeing results"
+    },
+    {
+      "name": "unconstrained lab FSD mass/work sensitivity",
+      "status": "FAIL",
+      "actual": 27,
+      "criteria": "all 72 sensitivity states should be feasible to adopt unmodified; not measured W or density"
+    },
+    {
+      "name": "mixed rime growth histories vs compiled P3",
+      "status": "PASS",
+      "actual": 5.684341886080802e-14,
+      "criteria": "bulk density via additive rime volume"
+    },
+    {
+      "name": "dry optical geometry positive",
+      "status": "PASS",
+      "actual": 32,
+      "criteria": "8 habits 4 max dimensions; dry only"
+    },
+    {
+      "name": "fragment count identical but survivor and area resolved",
+      "status": "PASS",
+      "actual": [
+        0.9988,
+        0.07692307692307693,
+        1.0250530561949895,
+        2.3513346877207577
+      ],
+      "criteria": "synthetic negative control retains distinct mass spectrum; not real optical flux"
+    },
+    {
+      "name": "rimed geometry physically observed",
+      "status": "FAIL",
+      "actual": "no rimed shape/area observations joined to state",
+      "criteria": "held-out rimed-particle geometry required"
+    },
+    {
+      "name": "coupled column and all-sky radiation",
+      "status": "FAIL",
+      "actual": "local controls only; no new R13 full-column solve",
+      "criteria": "full R10/R12 input replay and optical budget required"
+    },
+    {
+      "name": "global climate qualification",
+      "status": "FAIL",
+      "actual": "R06 latest annual runs remain failed",
+      "criteria": "365d atmosphere/ocean/ice/energy & South Nagi gates remain"
+    }
+  ],
+  "production_authorization": false
+}
