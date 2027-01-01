@@ -321,3 +321,7 @@
 ### 世界物理気候 R14｜氷粒状態・降雪柱連成
 - [R14検証原本](world-physical-climate-qualification-r14/README.md)・[監査](world-physical-climate-qualification-r14/audit-results.json)・[再取得照合](world-physical-climate-qualification-r14/FINAL-VERIFICATION.json)。
 - 粒数・実質量・着氷質量・着氷体積を別々に保持。旧4版の実行失敗も保存し、v5は57柱中50完走7物理域外停止。有限分布の基準冷雪・暖層雪・乾燥雪3条件で完走を確認、降水量差と混相の刻み収束、板状集合冷雪、幾何参照・破砕・全球は未合格。93局所対照＋独立対照、70判定51限定合格・19不合格。全75原本・143直接パス・88分割の照合結果は上記参照。本番採用なし。
+
+### 世界物理気候 R15｜蒸発・昇華・蒸着・粒子成長
+- [R15検証原本](world-physical-climate-qualification-r15/README.md)・[監査](world-physical-climate-qualification-r15/audit-results.json)・[独立再取得照合](world-physical-climate-qualification-r15/FINAL-VERIFICATION.json)。
+- 59降水柱全完走、粒子解析・有限水蒸気149条件、実WRF P3輸送物性35条件を限定照合。乾燥雪の昇華・通風・落下・衝突を分離し、区分境界の二重成長を4条件で再現、相全体処理を追加。乾燥雪の過剰・暖雲と混相雲の不足、粒径分布圧縮と実測形状の未達を保持。535判定508限定合格・27不合格。70原本・98直接パス・43分割完全一致、参照の集約推定は独立観測検証ではない。全球・本番採用なし。
