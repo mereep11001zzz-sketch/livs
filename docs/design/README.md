@@ -334,3 +334,8 @@
 - [R17固定原本・全30降水柱・局所比較・判定](world-physical-climate-qualification-r17/README.md)／[再取得照合結果](world-physical-climate-qualification-r17/FINAL-VERIFICATION.json)。
 - 30/30完走、418判定中363限定合格・55不合格。保存5台帳は全条件合格。外側刻みの依存は縮小、衝突内部刻みは6組全て不合格。
 - 52分割原本（中間46＋最終6）、計110取得パス、69＋65復元原本、30柱統合配列と監査再実行の一致を確認。正式採用・全球成立・本番実装を意味しない。
+
+### 全球気候物理適格性 R18（降水柱の適応時間積分）
+- [R18固定原本・19条件・判定](world-physical-climate-qualification-r18/README.md)／[再取得照合結果](world-physical-climate-qualification-r18/FINAL-VERIFICATION.json)。
+- 全19条件完走、259判定中236限定合格・23不合格。5保存台帳・適応誤差制御・無衝突同一性合格。混相柱の許容値収束4比較中1合格、固定細分・相互比較不合格。
+- 30分割、78取得パス、87原本のSHA256照合、監査の再実行一致を確認。局所積分適格性と全球物理・本番採用を区別。
