@@ -1,0 +1,13 @@
+{
+ "source_R16":"842488efe8abb32afbe432ba2688865c7630c1a5",
+ "status":"candidate_not_adopted",
+ "scope":"collision count and thermal budgets, integration and ledger; fixed column and manufactured boxes",
+ "world_calendar":{"year_days":365,"months":12,"week_days":7,"world_day_hours":24,"real_day_minutes":185,"physical_seconds":"world seconds"},
+ "world_radius_km":1250,"country_count":177,"initial_population":500000000,
+ "collision_schemes":{"0":"exact R16 legacy replay","1":"R16 budget ordering with split diagnostics and compensated collision ledger","2":"order count before thermal, retain 20% hard cap","3":"ordered heat, exponential survival scale per parent","4":"ordered heat, exact pair consumption forward/reverse half sweeps with products delayed until stage end"},
+ "collision_inner_step":"zero means outer step; .625/.3125 recomputes collision geometry and temperature at each substep",
+ "budget_diagnostics":"for each height and 60 world seconds: phase pair raw events, count-available events, final events; cross raw, available and final liquid mass; heat headroom and unused; actual violations",
+ "box_kernel":"constant kernel exact integer mass lattice, different support from physical column; adaptive step doubling at .01/.001/.0001 indicator, not full-column adaptive",
+ "frozen_gates":"ledger 1e-10, out-of-domain mass 1e-9, WSM6 comparison abs 0.05 kg/m2, convergence max(0.03 kg/m2, 10%), local N/M2 3%",
+ "not_adopted":["global climate","physical collection kernel","warm-rain formation","actual habit/kinetics","full-column adaptive controller","arbitrary reference fitting"]
+}
