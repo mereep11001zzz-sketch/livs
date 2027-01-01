@@ -1,0 +1,104 @@
+{
+  "scope": "geometric sensitivity only, no dynamic bodily acceptance or product qualification",
+  "source_r02": "75ac81981f2384b8651a85f1d55d7bccd2826445",
+  "unchanged_fixture_motion_pass": 4,
+  "unchanged_fixture_motion_total": 6,
+  "counterfactual_footrest_shift25_pass": 2,
+  "counterfactual_shift35_pass": 0,
+  "prelean_pass": 6,
+  "seated_slide_proxy_pass": 4,
+  "original_target_reach_pass": 2,
+  "target_offsets_pass": 8,
+  "target_offsets_total": 24,
+  "matched_controls_pass": 26,
+  "checks_pass": 98,
+  "checks_total": 98,
+  "strict_clearance_same_pose": [
+    {
+      "seat": "A-alt78:seat-W",
+      "min_clearance_m": -0.0024652320197170244,
+      "same_pose_pass_at_1mm": false,
+      "scope": "clearance-only stricter screen, no re-optimization"
+    },
+    {
+      "seat": "A-alt78:seat-E",
+      "min_clearance_m": -0.0021262181271100716,
+      "same_pose_pass_at_1mm": false,
+      "scope": "clearance-only stricter screen, no re-optimization"
+    },
+    {
+      "seat": "A-alt78:seat-N",
+      "min_clearance_m": -0.0025173555670692377,
+      "same_pose_pass_at_1mm": false,
+      "scope": "clearance-only stricter screen, no re-optimization"
+    },
+    {
+      "seat": "B-full-test-room:seat-W",
+      "min_clearance_m": -0.0024652320197170244,
+      "same_pose_pass_at_1mm": false,
+      "scope": "clearance-only stricter screen, no re-optimization"
+    },
+    {
+      "seat": "B-full-test-room:seat-E",
+      "min_clearance_m": -0.0021262181271100716,
+      "same_pose_pass_at_1mm": false,
+      "scope": "clearance-only stricter screen, no re-optimization"
+    },
+    {
+      "seat": "B-full-test-room:seat-N",
+      "min_clearance_m": -0.0025173555670692377,
+      "same_pose_pass_at_1mm": false,
+      "scope": "clearance-only stricter screen, no re-optimization"
+    }
+  ],
+  "actual_body_actions": 0,
+  "actual_action_time_measured": false,
+  "physical_breakfast_budget_s": 115.625,
+  "production_authorization": false,
+  "body_qualified": false,
+  "seat_bindings": [
+    {
+      "seat": "A-alt78:seat-W",
+      "profile": "P1700",
+      "same_fixture_path_candidate": true,
+      "changed_fixture_candidate": false,
+      "original_target_reach_candidate": false
+    },
+    {
+      "seat": "A-alt78:seat-E",
+      "profile": "P1800",
+      "same_fixture_path_candidate": true,
+      "changed_fixture_candidate": false,
+      "original_target_reach_candidate": true
+    },
+    {
+      "seat": "A-alt78:seat-N",
+      "profile": "C10-hypothetical",
+      "same_fixture_path_candidate": false,
+      "changed_fixture_candidate": true,
+      "original_target_reach_candidate": false
+    },
+    {
+      "seat": "B-full-test-room:seat-W",
+      "profile": "P1700",
+      "same_fixture_path_candidate": true,
+      "changed_fixture_candidate": false,
+      "original_target_reach_candidate": false
+    },
+    {
+      "seat": "B-full-test-room:seat-E",
+      "profile": "P1800",
+      "same_fixture_path_candidate": true,
+      "changed_fixture_candidate": false,
+      "original_target_reach_candidate": true
+    },
+    {
+      "seat": "B-full-test-room:seat-N",
+      "profile": "C10-hypothetical",
+      "same_fixture_path_candidate": false,
+      "changed_fixture_candidate": true,
+      "original_target_reach_candidate": false
+    }
+  ],
+  "replay": "OPENBLAS_NUM_THREADS=1 python motion.py; OPENBLAS_NUM_THREADS=1 python reach.py; OPENBLAS_NUM_THREADS=1 python reach_near.py; python verify.py"
+}

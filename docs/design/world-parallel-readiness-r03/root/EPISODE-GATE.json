@@ -1,0 +1,5801 @@
+{
+  "scope": "fixture-only transaction boundary; no action or supply performed",
+  "prior_sources": {
+    "root/TIME-PLAN-BUDGETS.json": "5d7302ae47d28141f79b833e4b1bd96f63e5bc5a4cad4cf5cb00742987828f7d",
+    "representative/r01-input.json": "1aeb89bb11f9d29c30395fbea6f4bad23ddc97c7f6bdc141c6d402318aad85ba",
+    "root/COUPLING-BOUNDARY.json": "33e454dd0d54f9deea7e91225520bc9310914d86495b3c8908406fddca232b71",
+    "root/time-standard.json": "0a912a35ddd8f880b681c673e3d919731b90238a0d50c16f3fa0b604ccbf06db",
+    "root/R02-CROSS-TRACK-JOIN.json": "8eaf5f940df13be329ded68dea5d203957bab1016b12983dde841ddec9f6007a"
+  },
+  "tests": [
+    {
+      "name": "early reject",
+      "expected": "OUTSIDE_WINDOW",
+      "observed": "OUTSIDE_WINDOW",
+      "pass": true
+    },
+    {
+      "name": "wrong alternative",
+      "expected": "SEAT_IDENTITY_MISMATCH",
+      "observed": "SEAT_IDENTITY_MISMATCH",
+      "pass": true
+    },
+    {
+      "name": "reserve",
+      "expected": "RESERVED",
+      "observed": "RESERVED",
+      "pass": true
+    },
+    {
+      "name": "retry same",
+      "expected": "RESERVED",
+      "observed": "RESERVED",
+      "pass": true
+    },
+    {
+      "name": "retry unchanged snapshot",
+      "expected": {
+        "layout": "A-alt78",
+        "mode": "candidate",
+        "world": "fixture:W131",
+        "branch": "fixture:isolated",
+        "rev": 1,
+        "stock": 3,
+        "holds": {
+          "liv:w131-aya": "cand:A-alt78:seat-W:R01"
+        },
+        "state": {
+          "liv:w131-aya": "RESERVED"
+        },
+        "receipts": {
+          "early:liv:w131-aya": {
+            "hash": "a34fd12dc1a23a9d50769c0e75aa7c8c8c962541bd270d0e59d755a2768b9e5a",
+            "code": "OUTSIDE_WINDOW"
+          },
+          "alt:liv:w131-aya": {
+            "hash": "04ad1a0f0bd2005ee9bca65505590ad53d488a193e956fc8e7c72a20c5924e08",
+            "code": "SEAT_IDENTITY_MISMATCH"
+          },
+          "r:liv:w131-aya": {
+            "hash": "4aa1547809c236c336134d5f9157c5da30c64827751596029ff1559deda62ccb",
+            "code": "RESERVED"
+          }
+        },
+        "journal": [
+          {
+            "seq": 1,
+            "code": "RESERVED",
+            "command_hash": "4aa1547809c236c336134d5f9157c5da30c64827751596029ff1559deda62ccb",
+            "actor": "liv:w131-aya"
+          }
+        ]
+      },
+      "observed": {
+        "layout": "A-alt78",
+        "mode": "candidate",
+        "world": "fixture:W131",
+        "branch": "fixture:isolated",
+        "rev": 1,
+        "stock": 3,
+        "holds": {
+          "liv:w131-aya": "cand:A-alt78:seat-W:R01"
+        },
+        "state": {
+          "liv:w131-aya": "RESERVED"
+        },
+        "receipts": {
+          "early:liv:w131-aya": {
+            "hash": "a34fd12dc1a23a9d50769c0e75aa7c8c8c962541bd270d0e59d755a2768b9e5a",
+            "code": "OUTSIDE_WINDOW"
+          },
+          "alt:liv:w131-aya": {
+            "hash": "04ad1a0f0bd2005ee9bca65505590ad53d488a193e956fc8e7c72a20c5924e08",
+            "code": "SEAT_IDENTITY_MISMATCH"
+          },
+          "r:liv:w131-aya": {
+            "hash": "4aa1547809c236c336134d5f9157c5da30c64827751596029ff1559deda62ccb",
+            "code": "RESERVED"
+          }
+        },
+        "journal": [
+          {
+            "seq": 1,
+            "code": "RESERVED",
+            "command_hash": "4aa1547809c236c336134d5f9157c5da30c64827751596029ff1559deda62ccb",
+            "actor": "liv:w131-aya"
+          }
+        ]
+      },
+      "pass": true
+    },
+    {
+      "name": "changed payload same ID",
+      "expected": "COMMAND_ID_CONFLICT",
+      "observed": "COMMAND_ID_CONFLICT",
+      "pass": true
+    },
+    {
+      "name": "early reject",
+      "expected": "OUTSIDE_WINDOW",
+      "observed": "OUTSIDE_WINDOW",
+      "pass": true
+    },
+    {
+      "name": "wrong alternative",
+      "expected": "SEAT_IDENTITY_MISMATCH",
+      "observed": "SEAT_IDENTITY_MISMATCH",
+      "pass": true
+    },
+    {
+      "name": "reserve",
+      "expected": "RESERVED",
+      "observed": "RESERVED",
+      "pass": true
+    },
+    {
+      "name": "retry same",
+      "expected": "RESERVED",
+      "observed": "RESERVED",
+      "pass": true
+    },
+    {
+      "name": "retry unchanged snapshot",
+      "expected": {
+        "layout": "A-alt78",
+        "mode": "candidate",
+        "world": "fixture:W131",
+        "branch": "fixture:isolated",
+        "rev": 2,
+        "stock": 3,
+        "holds": {
+          "liv:w131-aya": "cand:A-alt78:seat-W:R01",
+          "liv:w131-ren": "cand:A-alt78:seat-E:R01"
+        },
+        "state": {
+          "liv:w131-aya": "RESERVED",
+          "liv:w131-ren": "RESERVED"
+        },
+        "receipts": {
+          "early:liv:w131-aya": {
+            "hash": "a34fd12dc1a23a9d50769c0e75aa7c8c8c962541bd270d0e59d755a2768b9e5a",
+            "code": "OUTSIDE_WINDOW"
+          },
+          "alt:liv:w131-aya": {
+            "hash": "04ad1a0f0bd2005ee9bca65505590ad53d488a193e956fc8e7c72a20c5924e08",
+            "code": "SEAT_IDENTITY_MISMATCH"
+          },
+          "r:liv:w131-aya": {
+            "hash": "4aa1547809c236c336134d5f9157c5da30c64827751596029ff1559deda62ccb",
+            "code": "RESERVED"
+          },
+          "early:liv:w131-ren": {
+            "hash": "dc63cdfc79e991509a6cbae473442725191b71c873756bd33e7bcd8623de36b8",
+            "code": "OUTSIDE_WINDOW"
+          },
+          "alt:liv:w131-ren": {
+            "hash": "6138bfae3b91feb3aea8469af220dd400865cbfedb397f3ec615eefe9ae9be7b",
+            "code": "SEAT_IDENTITY_MISMATCH"
+          },
+          "r:liv:w131-ren": {
+            "hash": "4788d854238132601e72dfcaa5087a5c6b916e3588462edec97bfdf3dd94f716",
+            "code": "RESERVED"
+          }
+        },
+        "journal": [
+          {
+            "seq": 1,
+            "code": "RESERVED",
+            "command_hash": "4aa1547809c236c336134d5f9157c5da30c64827751596029ff1559deda62ccb",
+            "actor": "liv:w131-aya"
+          },
+          {
+            "seq": 2,
+            "code": "RESERVED",
+            "command_hash": "4788d854238132601e72dfcaa5087a5c6b916e3588462edec97bfdf3dd94f716",
+            "actor": "liv:w131-ren"
+          }
+        ]
+      },
+      "observed": {
+        "layout": "A-alt78",
+        "mode": "candidate",
+        "world": "fixture:W131",
+        "branch": "fixture:isolated",
+        "rev": 2,
+        "stock": 3,
+        "holds": {
+          "liv:w131-aya": "cand:A-alt78:seat-W:R01",
+          "liv:w131-ren": "cand:A-alt78:seat-E:R01"
+        },
+        "state": {
+          "liv:w131-aya": "RESERVED",
+          "liv:w131-ren": "RESERVED"
+        },
+        "receipts": {
+          "early:liv:w131-aya": {
+            "hash": "a34fd12dc1a23a9d50769c0e75aa7c8c8c962541bd270d0e59d755a2768b9e5a",
+            "code": "OUTSIDE_WINDOW"
+          },
+          "alt:liv:w131-aya": {
+            "hash": "04ad1a0f0bd2005ee9bca65505590ad53d488a193e956fc8e7c72a20c5924e08",
+            "code": "SEAT_IDENTITY_MISMATCH"
+          },
+          "r:liv:w131-aya": {
+            "hash": "4aa1547809c236c336134d5f9157c5da30c64827751596029ff1559deda62ccb",
+            "code": "RESERVED"
+          },
+          "early:liv:w131-ren": {
+            "hash": "dc63cdfc79e991509a6cbae473442725191b71c873756bd33e7bcd8623de36b8",
+            "code": "OUTSIDE_WINDOW"
+          },
+          "alt:liv:w131-ren": {
+            "hash": "6138bfae3b91feb3aea8469af220dd400865cbfedb397f3ec615eefe9ae9be7b",
+            "code": "SEAT_IDENTITY_MISMATCH"
+          },
+          "r:liv:w131-ren": {
+            "hash": "4788d854238132601e72dfcaa5087a5c6b916e3588462edec97bfdf3dd94f716",
+            "code": "RESERVED"
+          }
+        },
+        "journal": [
+          {
+            "seq": 1,
+            "code": "RESERVED",
+            "command_hash": "4aa1547809c236c336134d5f9157c5da30c64827751596029ff1559deda62ccb",
+            "actor": "liv:w131-aya"
+          },
+          {
+            "seq": 2,
+            "code": "RESERVED",
+            "command_hash": "4788d854238132601e72dfcaa5087a5c6b916e3588462edec97bfdf3dd94f716",
+            "actor": "liv:w131-ren"
+          }
+        ]
+      },
+      "pass": true
+    },
+    {
+      "name": "changed payload same ID",
+      "expected": "COMMAND_ID_CONFLICT",
+      "observed": "COMMAND_ID_CONFLICT",
+      "pass": true
+    },
+    {
+      "name": "early reject",
+      "expected": "OUTSIDE_WINDOW",
+      "observed": "OUTSIDE_WINDOW",
+      "pass": true
+    },
+    {
+      "name": "wrong alternative",
+      "expected": "SEAT_IDENTITY_MISMATCH",
+      "observed": "SEAT_IDENTITY_MISMATCH",
+      "pass": true
+    },
+    {
+      "name": "reserve",
+      "expected": "RESERVED",
+      "observed": "RESERVED",
+      "pass": true
+    },
+    {
+      "name": "retry same",
+      "expected": "RESERVED",
+      "observed": "RESERVED",
+      "pass": true
+    },
+    {
+      "name": "retry unchanged snapshot",
+      "expected": {
+        "layout": "A-alt78",
+        "mode": "candidate",
+        "world": "fixture:W131",
+        "branch": "fixture:isolated",
+        "rev": 3,
+        "stock": 3,
+        "holds": {
+          "liv:w131-aya": "cand:A-alt78:seat-W:R01",
+          "liv:w131-ren": "cand:A-alt78:seat-E:R01",
+          "liv:w131-mio": "cand:A-alt78:seat-N:R01"
+        },
+        "state": {
+          "liv:w131-aya": "RESERVED",
+          "liv:w131-ren": "RESERVED",
+          "liv:w131-mio": "RESERVED"
+        },
+        "receipts": {
+          "early:liv:w131-aya": {
+            "hash": "a34fd12dc1a23a9d50769c0e75aa7c8c8c962541bd270d0e59d755a2768b9e5a",
+            "code": "OUTSIDE_WINDOW"
+          },
+          "alt:liv:w131-aya": {
+            "hash": "04ad1a0f0bd2005ee9bca65505590ad53d488a193e956fc8e7c72a20c5924e08",
+            "code": "SEAT_IDENTITY_MISMATCH"
+          },
+          "r:liv:w131-aya": {
+            "hash": "4aa1547809c236c336134d5f9157c5da30c64827751596029ff1559deda62ccb",
+            "code": "RESERVED"
+          },
+          "early:liv:w131-ren": {
+            "hash": "dc63cdfc79e991509a6cbae473442725191b71c873756bd33e7bcd8623de36b8",
+            "code": "OUTSIDE_WINDOW"
+          },
+          "alt:liv:w131-ren": {
+            "hash": "6138bfae3b91feb3aea8469af220dd400865cbfedb397f3ec615eefe9ae9be7b",
+            "code": "SEAT_IDENTITY_MISMATCH"
+          },
+          "r:liv:w131-ren": {
+            "hash": "4788d854238132601e72dfcaa5087a5c6b916e3588462edec97bfdf3dd94f716",
+            "code": "RESERVED"
+          },
+          "early:liv:w131-mio": {
+            "hash": "71cf746f4ff2f3755c522847eaaf0ca44c8ed83602dc5b5d20a38b8d6825d138",
+            "code": "OUTSIDE_WINDOW"
+          },
+          "alt:liv:w131-mio": {
+            "hash": "9d920443a60f6616287cc0f0af1be105b2f498fa045f81769b180dcf3a781135",
+            "code": "SEAT_IDENTITY_MISMATCH"
+          },
+          "r:liv:w131-mio": {
+            "hash": "2d129121dec3d83af39e17e73237175a448844b5e9492f8bddd9ef9141bbe896",
+            "code": "RESERVED"
+          }
+        },
+        "journal": [
+          {
+            "seq": 1,
+            "code": "RESERVED",
+            "command_hash": "4aa1547809c236c336134d5f9157c5da30c64827751596029ff1559deda62ccb",
+            "actor": "liv:w131-aya"
+          },
+          {
+            "seq": 2,
+            "code": "RESERVED",
+            "command_hash": "4788d854238132601e72dfcaa5087a5c6b916e3588462edec97bfdf3dd94f716",
+            "actor": "liv:w131-ren"
+          },
+          {
+            "seq": 3,
+            "code": "RESERVED",
+            "command_hash": "2d129121dec3d83af39e17e73237175a448844b5e9492f8bddd9ef9141bbe896",
+            "actor": "liv:w131-mio"
+          }
+        ]
+      },
+      "observed": {
+        "layout": "A-alt78",
+        "mode": "candidate",
+        "world": "fixture:W131",
+        "branch": "fixture:isolated",
+        "rev": 3,
+        "stock": 3,
+        "holds": {
+          "liv:w131-aya": "cand:A-alt78:seat-W:R01",
+          "liv:w131-ren": "cand:A-alt78:seat-E:R01",
+          "liv:w131-mio": "cand:A-alt78:seat-N:R01"
+        },
+        "state": {
+          "liv:w131-aya": "RESERVED",
+          "liv:w131-ren": "RESERVED",
+          "liv:w131-mio": "RESERVED"
+        },
+        "receipts": {
+          "early:liv:w131-aya": {
+            "hash": "a34fd12dc1a23a9d50769c0e75aa7c8c8c962541bd270d0e59d755a2768b9e5a",
+            "code": "OUTSIDE_WINDOW"
+          },
+          "alt:liv:w131-aya": {
+            "hash": "04ad1a0f0bd2005ee9bca65505590ad53d488a193e956fc8e7c72a20c5924e08",
+            "code": "SEAT_IDENTITY_MISMATCH"
+          },
+          "r:liv:w131-aya": {
+            "hash": "4aa1547809c236c336134d5f9157c5da30c64827751596029ff1559deda62ccb",
+            "code": "RESERVED"
+          },
+          "early:liv:w131-ren": {
+            "hash": "dc63cdfc79e991509a6cbae473442725191b71c873756bd33e7bcd8623de36b8",
+            "code": "OUTSIDE_WINDOW"
+          },
+          "alt:liv:w131-ren": {
+            "hash": "6138bfae3b91feb3aea8469af220dd400865cbfedb397f3ec615eefe9ae9be7b",
+            "code": "SEAT_IDENTITY_MISMATCH"
+          },
+          "r:liv:w131-ren": {
+            "hash": "4788d854238132601e72dfcaa5087a5c6b916e3588462edec97bfdf3dd94f716",
+            "code": "RESERVED"
+          },
+          "early:liv:w131-mio": {
+            "hash": "71cf746f4ff2f3755c522847eaaf0ca44c8ed83602dc5b5d20a38b8d6825d138",
+            "code": "OUTSIDE_WINDOW"
+          },
+          "alt:liv:w131-mio": {
+            "hash": "9d920443a60f6616287cc0f0af1be105b2f498fa045f81769b180dcf3a781135",
+            "code": "SEAT_IDENTITY_MISMATCH"
+          },
+          "r:liv:w131-mio": {
+            "hash": "2d129121dec3d83af39e17e73237175a448844b5e9492f8bddd9ef9141bbe896",
+            "code": "RESERVED"
+          }
+        },
+        "journal": [
+          {
+            "seq": 1,
+            "code": "RESERVED",
+            "command_hash": "4aa1547809c236c336134d5f9157c5da30c64827751596029ff1559deda62ccb",
+            "actor": "liv:w131-aya"
+          },
+          {
+            "seq": 2,
+            "code": "RESERVED",
+            "command_hash": "4788d854238132601e72dfcaa5087a5c6b916e3588462edec97bfdf3dd94f716",
+            "actor": "liv:w131-ren"
+          },
+          {
+            "seq": 3,
+            "code": "RESERVED",
+            "command_hash": "2d129121dec3d83af39e17e73237175a448844b5e9492f8bddd9ef9141bbe896",
+            "actor": "liv:w131-mio"
+          }
+        ]
+      },
+      "pass": true
+    },
+    {
+      "name": "changed payload same ID",
+      "expected": "COMMAND_ID_CONFLICT",
+      "observed": "COMMAND_ID_CONFLICT",
+      "pass": true
+    },
+    {
+      "name": "all held",
+      "expected": 3,
+      "observed": 3,
+      "pass": true
+    },
+    {
+      "name": "no stock consumed",
+      "expected": 3,
+      "observed": 3,
+      "pass": true
+    },
+    {
+      "name": "restored 3 held",
+      "expected": 3,
+      "observed": 3,
+      "pass": true
+    },
+    {
+      "name": "cross branch",
+      "expected": "SCOPE_MISMATCH",
+      "observed": "SCOPE_MISMATCH",
+      "pass": true
+    },
+    {
+      "name": "stale",
+      "expected": "STALE_REVISION",
+      "observed": "STALE_REVISION",
+      "pass": true
+    },
+    {
+      "name": "late",
+      "expected": "OUTSIDE_WINDOW",
+      "observed": "OUTSIDE_WINDOW",
+      "pass": true
+    },
+    {
+      "name": "completion at end",
+      "expected": "CANDIDATE_NOT_EXECUTION",
+      "observed": "CANDIDATE_NOT_EXECUTION",
+      "pass": true
+    },
+    {
+      "name": "retry completion",
+      "expected": "CANDIDATE_NOT_EXECUTION",
+      "observed": "CANDIDATE_NOT_EXECUTION",
+      "pass": true
+    },
+    {
+      "name": "no double consume",
+      "expected": {
+        "layout": "A-alt78",
+        "mode": "candidate",
+        "world": "fixture:W131",
+        "branch": "fixture:isolated",
+        "rev": 3,
+        "stock": 3,
+        "holds": {
+          "liv:w131-aya": "cand:A-alt78:seat-W:R01",
+          "liv:w131-ren": "cand:A-alt78:seat-E:R01",
+          "liv:w131-mio": "cand:A-alt78:seat-N:R01"
+        },
+        "state": {
+          "liv:w131-aya": "RESERVED",
+          "liv:w131-ren": "RESERVED",
+          "liv:w131-mio": "RESERVED"
+        },
+        "receipts": {
+          "early:liv:w131-aya": {
+            "hash": "a34fd12dc1a23a9d50769c0e75aa7c8c8c962541bd270d0e59d755a2768b9e5a",
+            "code": "OUTSIDE_WINDOW"
+          },
+          "alt:liv:w131-aya": {
+            "hash": "04ad1a0f0bd2005ee9bca65505590ad53d488a193e956fc8e7c72a20c5924e08",
+            "code": "SEAT_IDENTITY_MISMATCH"
+          },
+          "r:liv:w131-aya": {
+            "hash": "4aa1547809c236c336134d5f9157c5da30c64827751596029ff1559deda62ccb",
+            "code": "RESERVED"
+          },
+          "early:liv:w131-ren": {
+            "hash": "dc63cdfc79e991509a6cbae473442725191b71c873756bd33e7bcd8623de36b8",
+            "code": "OUTSIDE_WINDOW"
+          },
+          "alt:liv:w131-ren": {
+            "hash": "6138bfae3b91feb3aea8469af220dd400865cbfedb397f3ec615eefe9ae9be7b",
+            "code": "SEAT_IDENTITY_MISMATCH"
+          },
+          "r:liv:w131-ren": {
+            "hash": "4788d854238132601e72dfcaa5087a5c6b916e3588462edec97bfdf3dd94f716",
+            "code": "RESERVED"
+          },
+          "early:liv:w131-mio": {
+            "hash": "71cf746f4ff2f3755c522847eaaf0ca44c8ed83602dc5b5d20a38b8d6825d138",
+            "code": "OUTSIDE_WINDOW"
+          },
+          "alt:liv:w131-mio": {
+            "hash": "9d920443a60f6616287cc0f0af1be105b2f498fa045f81769b180dcf3a781135",
+            "code": "SEAT_IDENTITY_MISMATCH"
+          },
+          "r:liv:w131-mio": {
+            "hash": "2d129121dec3d83af39e17e73237175a448844b5e9492f8bddd9ef9141bbe896",
+            "code": "RESERVED"
+          },
+          "branch:liv:w131-aya": {
+            "hash": "cd3c1503c062d13771bcb67846d6a56842cd50b1db954d19dfadab3779fb84b4",
+            "code": "SCOPE_MISMATCH"
+          },
+          "stale:liv:w131-aya": {
+            "hash": "0eef00a200ec4aabf2cb8c198c73cc3ddbd8e81ac15c2f6042cd0c4caf3dc869",
+            "code": "STALE_REVISION"
+          },
+          "late:liv:w131-aya": {
+            "hash": "4a83ae3a87408150d67d12bfcbfbdf01233b9689aa3f2735cc3c240362bbbc89",
+            "code": "OUTSIDE_WINDOW"
+          },
+          "complete:liv:w131-aya": {
+            "hash": "1fe1b3d1bd7bbff24c3f607a8ea5bd4d4de1b48a6e9f683a4cf598824673cf91",
+            "code": "CANDIDATE_NOT_EXECUTION"
+          }
+        },
+        "journal": [
+          {
+            "seq": 1,
+            "code": "RESERVED",
+            "command_hash": "4aa1547809c236c336134d5f9157c5da30c64827751596029ff1559deda62ccb",
+            "actor": "liv:w131-aya"
+          },
+          {
+            "seq": 2,
+            "code": "RESERVED",
+            "command_hash": "4788d854238132601e72dfcaa5087a5c6b916e3588462edec97bfdf3dd94f716",
+            "actor": "liv:w131-ren"
+          },
+          {
+            "seq": 3,
+            "code": "RESERVED",
+            "command_hash": "2d129121dec3d83af39e17e73237175a448844b5e9492f8bddd9ef9141bbe896",
+            "actor": "liv:w131-mio"
+          }
+        ]
+      },
+      "observed": {
+        "layout": "A-alt78",
+        "mode": "candidate",
+        "world": "fixture:W131",
+        "branch": "fixture:isolated",
+        "rev": 3,
+        "stock": 3,
+        "holds": {
+          "liv:w131-aya": "cand:A-alt78:seat-W:R01",
+          "liv:w131-ren": "cand:A-alt78:seat-E:R01",
+          "liv:w131-mio": "cand:A-alt78:seat-N:R01"
+        },
+        "state": {
+          "liv:w131-aya": "RESERVED",
+          "liv:w131-ren": "RESERVED",
+          "liv:w131-mio": "RESERVED"
+        },
+        "receipts": {
+          "early:liv:w131-aya": {
+            "hash": "a34fd12dc1a23a9d50769c0e75aa7c8c8c962541bd270d0e59d755a2768b9e5a",
+            "code": "OUTSIDE_WINDOW"
+          },
+          "alt:liv:w131-aya": {
+            "hash": "04ad1a0f0bd2005ee9bca65505590ad53d488a193e956fc8e7c72a20c5924e08",
+            "code": "SEAT_IDENTITY_MISMATCH"
+          },
+          "r:liv:w131-aya": {
+            "hash": "4aa1547809c236c336134d5f9157c5da30c64827751596029ff1559deda62ccb",
+            "code": "RESERVED"
+          },
+          "early:liv:w131-ren": {
+            "hash": "dc63cdfc79e991509a6cbae473442725191b71c873756bd33e7bcd8623de36b8",
+            "code": "OUTSIDE_WINDOW"
+          },
+          "alt:liv:w131-ren": {
+            "hash": "6138bfae3b91feb3aea8469af220dd400865cbfedb397f3ec615eefe9ae9be7b",
+            "code": "SEAT_IDENTITY_MISMATCH"
+          },
+          "r:liv:w131-ren": {
+            "hash": "4788d854238132601e72dfcaa5087a5c6b916e3588462edec97bfdf3dd94f716",
+            "code": "RESERVED"
+          },
+          "early:liv:w131-mio": {
+            "hash": "71cf746f4ff2f3755c522847eaaf0ca44c8ed83602dc5b5d20a38b8d6825d138",
+            "code": "OUTSIDE_WINDOW"
+          },
+          "alt:liv:w131-mio": {
+            "hash": "9d920443a60f6616287cc0f0af1be105b2f498fa045f81769b180dcf3a781135",
+            "code": "SEAT_IDENTITY_MISMATCH"
+          },
+          "r:liv:w131-mio": {
+            "hash": "2d129121dec3d83af39e17e73237175a448844b5e9492f8bddd9ef9141bbe896",
+            "code": "RESERVED"
+          },
+          "branch:liv:w131-aya": {
+            "hash": "cd3c1503c062d13771bcb67846d6a56842cd50b1db954d19dfadab3779fb84b4",
+            "code": "SCOPE_MISMATCH"
+          },
+          "stale:liv:w131-aya": {
+            "hash": "0eef00a200ec4aabf2cb8c198c73cc3ddbd8e81ac15c2f6042cd0c4caf3dc869",
+            "code": "STALE_REVISION"
+          },
+          "late:liv:w131-aya": {
+            "hash": "4a83ae3a87408150d67d12bfcbfbdf01233b9689aa3f2735cc3c240362bbbc89",
+            "code": "OUTSIDE_WINDOW"
+          },
+          "complete:liv:w131-aya": {
+            "hash": "1fe1b3d1bd7bbff24c3f607a8ea5bd4d4de1b48a6e9f683a4cf598824673cf91",
+            "code": "CANDIDATE_NOT_EXECUTION"
+          }
+        },
+        "journal": [
+          {
+            "seq": 1,
+            "code": "RESERVED",
+            "command_hash": "4aa1547809c236c336134d5f9157c5da30c64827751596029ff1559deda62ccb",
+            "actor": "liv:w131-aya"
+          },
+          {
+            "seq": 2,
+            "code": "RESERVED",
+            "command_hash": "4788d854238132601e72dfcaa5087a5c6b916e3588462edec97bfdf3dd94f716",
+            "actor": "liv:w131-ren"
+          },
+          {
+            "seq": 3,
+            "code": "RESERVED",
+            "command_hash": "2d129121dec3d83af39e17e73237175a448844b5e9492f8bddd9ef9141bbe896",
+            "actor": "liv:w131-mio"
+          }
+        ]
+      },
+      "pass": true
+    },
+    {
+      "name": "cancel",
+      "expected": "CANCELLED",
+      "observed": "CANCELLED",
+      "pass": true
+    },
+    {
+      "name": "cancelled cannot complete",
+      "expected": "NO_RESERVATION",
+      "observed": "NO_RESERVATION",
+      "pass": true
+    },
+    {
+      "name": "remaining stock",
+      "expected": 3,
+      "observed": 3,
+      "pass": true
+    },
+    {
+      "name": "terminal no reacquire",
+      "expected": "OUTSIDE_WINDOW",
+      "observed": "OUTSIDE_WINDOW",
+      "pass": true
+    },
+    {
+      "name": "actual product not claimed",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "name": "early reject",
+      "expected": "OUTSIDE_WINDOW",
+      "observed": "OUTSIDE_WINDOW",
+      "pass": true
+    },
+    {
+      "name": "wrong alternative",
+      "expected": "SEAT_IDENTITY_MISMATCH",
+      "observed": "SEAT_IDENTITY_MISMATCH",
+      "pass": true
+    },
+    {
+      "name": "reserve",
+      "expected": "RESERVED",
+      "observed": "RESERVED",
+      "pass": true
+    },
+    {
+      "name": "retry same",
+      "expected": "RESERVED",
+      "observed": "RESERVED",
+      "pass": true
+    },
+    {
+      "name": "retry unchanged snapshot",
+      "expected": {
+        "layout": "A-alt78",
+        "mode": "candidate",
+        "world": "fixture:W131",
+        "branch": "fixture:isolated",
+        "rev": 1,
+        "stock": 3,
+        "holds": {
+          "liv:w131-mio": "cand:A-alt78:seat-N:R01"
+        },
+        "state": {
+          "liv:w131-mio": "RESERVED"
+        },
+        "receipts": {
+          "early:liv:w131-mio": {
+            "hash": "4a5372c64e471072d84ad59cdc975a64e09ba796056eb1d78480cc439dea04e9",
+            "code": "OUTSIDE_WINDOW"
+          },
+          "alt:liv:w131-mio": {
+            "hash": "8f78d4058a7590ac5853cdda0fded2e0fffa3652358b6cfb2ebcfb713c6865bc",
+            "code": "SEAT_IDENTITY_MISMATCH"
+          },
+          "r:liv:w131-mio": {
+            "hash": "e8be8ab68e7827bda81e7f6859ab76fedabd557ef0fffa50837b8983f39a6e15",
+            "code": "RESERVED"
+          }
+        },
+        "journal": [
+          {
+            "seq": 1,
+            "code": "RESERVED",
+            "command_hash": "e8be8ab68e7827bda81e7f6859ab76fedabd557ef0fffa50837b8983f39a6e15",
+            "actor": "liv:w131-mio"
+          }
+        ]
+      },
+      "observed": {
+        "layout": "A-alt78",
+        "mode": "candidate",
+        "world": "fixture:W131",
+        "branch": "fixture:isolated",
+        "rev": 1,
+        "stock": 3,
+        "holds": {
+          "liv:w131-mio": "cand:A-alt78:seat-N:R01"
+        },
+        "state": {
+          "liv:w131-mio": "RESERVED"
+        },
+        "receipts": {
+          "early:liv:w131-mio": {
+            "hash": "4a5372c64e471072d84ad59cdc975a64e09ba796056eb1d78480cc439dea04e9",
+            "code": "OUTSIDE_WINDOW"
+          },
+          "alt:liv:w131-mio": {
+            "hash": "8f78d4058a7590ac5853cdda0fded2e0fffa3652358b6cfb2ebcfb713c6865bc",
+            "code": "SEAT_IDENTITY_MISMATCH"
+          },
+          "r:liv:w131-mio": {
+            "hash": "e8be8ab68e7827bda81e7f6859ab76fedabd557ef0fffa50837b8983f39a6e15",
+            "code": "RESERVED"
+          }
+        },
+        "journal": [
+          {
+            "seq": 1,
+            "code": "RESERVED",
+            "command_hash": "e8be8ab68e7827bda81e7f6859ab76fedabd557ef0fffa50837b8983f39a6e15",
+            "actor": "liv:w131-mio"
+          }
+        ]
+      },
+      "pass": true
+    },
+    {
+      "name": "changed payload same ID",
+      "expected": "COMMAND_ID_CONFLICT",
+      "observed": "COMMAND_ID_CONFLICT",
+      "pass": true
+    },
+    {
+      "name": "early reject",
+      "expected": "OUTSIDE_WINDOW",
+      "observed": "OUTSIDE_WINDOW",
+      "pass": true
+    },
+    {
+      "name": "wrong alternative",
+      "expected": "SEAT_IDENTITY_MISMATCH",
+      "observed": "SEAT_IDENTITY_MISMATCH",
+      "pass": true
+    },
+    {
+      "name": "reserve",
+      "expected": "RESERVED",
+      "observed": "RESERVED",
+      "pass": true
+    },
+    {
+      "name": "retry same",
+      "expected": "RESERVED",
+      "observed": "RESERVED",
+      "pass": true
+    },
+    {
+      "name": "retry unchanged snapshot",
+      "expected": {
+        "layout": "A-alt78",
+        "mode": "candidate",
+        "world": "fixture:W131",
+        "branch": "fixture:isolated",
+        "rev": 2,
+        "stock": 3,
+        "holds": {
+          "liv:w131-mio": "cand:A-alt78:seat-N:R01",
+          "liv:w131-ren": "cand:A-alt78:seat-E:R01"
+        },
+        "state": {
+          "liv:w131-mio": "RESERVED",
+          "liv:w131-ren": "RESERVED"
+        },
+        "receipts": {
+          "early:liv:w131-mio": {
+            "hash": "4a5372c64e471072d84ad59cdc975a64e09ba796056eb1d78480cc439dea04e9",
+            "code": "OUTSIDE_WINDOW"
+          },
+          "alt:liv:w131-mio": {
+            "hash": "8f78d4058a7590ac5853cdda0fded2e0fffa3652358b6cfb2ebcfb713c6865bc",
+            "code": "SEAT_IDENTITY_MISMATCH"
+          },
+          "r:liv:w131-mio": {
+            "hash": "e8be8ab68e7827bda81e7f6859ab76fedabd557ef0fffa50837b8983f39a6e15",
+            "code": "RESERVED"
+          },
+          "early:liv:w131-ren": {
+            "hash": "dc63cdfc79e991509a6cbae473442725191b71c873756bd33e7bcd8623de36b8",
+            "code": "OUTSIDE_WINDOW"
+          },
+          "alt:liv:w131-ren": {
+            "hash": "6138bfae3b91feb3aea8469af220dd400865cbfedb397f3ec615eefe9ae9be7b",
+            "code": "SEAT_IDENTITY_MISMATCH"
+          },
+          "r:liv:w131-ren": {
+            "hash": "4788d854238132601e72dfcaa5087a5c6b916e3588462edec97bfdf3dd94f716",
+            "code": "RESERVED"
+          }
+        },
+        "journal": [
+          {
+            "seq": 1,
+            "code": "RESERVED",
+            "command_hash": "e8be8ab68e7827bda81e7f6859ab76fedabd557ef0fffa50837b8983f39a6e15",
+            "actor": "liv:w131-mio"
+          },
+          {
+            "seq": 2,
+            "code": "RESERVED",
+            "command_hash": "4788d854238132601e72dfcaa5087a5c6b916e3588462edec97bfdf3dd94f716",
+            "actor": "liv:w131-ren"
+          }
+        ]
+      },
+      "observed": {
+        "layout": "A-alt78",
+        "mode": "candidate",
+        "world": "fixture:W131",
+        "branch": "fixture:isolated",
+        "rev": 2,
+        "stock": 3,
+        "holds": {
+          "liv:w131-mio": "cand:A-alt78:seat-N:R01",
+          "liv:w131-ren": "cand:A-alt78:seat-E:R01"
+        },
+        "state": {
+          "liv:w131-mio": "RESERVED",
+          "liv:w131-ren": "RESERVED"
+        },
+        "receipts": {
+          "early:liv:w131-mio": {
+            "hash": "4a5372c64e471072d84ad59cdc975a64e09ba796056eb1d78480cc439dea04e9",
+            "code": "OUTSIDE_WINDOW"
+          },
+          "alt:liv:w131-mio": {
+            "hash": "8f78d4058a7590ac5853cdda0fded2e0fffa3652358b6cfb2ebcfb713c6865bc",
+            "code": "SEAT_IDENTITY_MISMATCH"
+          },
+          "r:liv:w131-mio": {
+            "hash": "e8be8ab68e7827bda81e7f6859ab76fedabd557ef0fffa50837b8983f39a6e15",
+            "code": "RESERVED"
+          },
+          "early:liv:w131-ren": {
+            "hash": "dc63cdfc79e991509a6cbae473442725191b71c873756bd33e7bcd8623de36b8",
+            "code": "OUTSIDE_WINDOW"
+          },
+          "alt:liv:w131-ren": {
+            "hash": "6138bfae3b91feb3aea8469af220dd400865cbfedb397f3ec615eefe9ae9be7b",
+            "code": "SEAT_IDENTITY_MISMATCH"
+          },
+          "r:liv:w131-ren": {
+            "hash": "4788d854238132601e72dfcaa5087a5c6b916e3588462edec97bfdf3dd94f716",
+            "code": "RESERVED"
+          }
+        },
+        "journal": [
+          {
+            "seq": 1,
+            "code": "RESERVED",
+            "command_hash": "e8be8ab68e7827bda81e7f6859ab76fedabd557ef0fffa50837b8983f39a6e15",
+            "actor": "liv:w131-mio"
+          },
+          {
+            "seq": 2,
+            "code": "RESERVED",
+            "command_hash": "4788d854238132601e72dfcaa5087a5c6b916e3588462edec97bfdf3dd94f716",
+            "actor": "liv:w131-ren"
+          }
+        ]
+      },
+      "pass": true
+    },
+    {
+      "name": "changed payload same ID",
+      "expected": "COMMAND_ID_CONFLICT",
+      "observed": "COMMAND_ID_CONFLICT",
+      "pass": true
+    },
+    {
+      "name": "early reject",
+      "expected": "OUTSIDE_WINDOW",
+      "observed": "OUTSIDE_WINDOW",
+      "pass": true
+    },
+    {
+      "name": "wrong alternative",
+      "expected": "SEAT_IDENTITY_MISMATCH",
+      "observed": "SEAT_IDENTITY_MISMATCH",
+      "pass": true
+    },
+    {
+      "name": "reserve",
+      "expected": "RESERVED",
+      "observed": "RESERVED",
+      "pass": true
+    },
+    {
+      "name": "retry same",
+      "expected": "RESERVED",
+      "observed": "RESERVED",
+      "pass": true
+    },
+    {
+      "name": "retry unchanged snapshot",
+      "expected": {
+        "layout": "A-alt78",
+        "mode": "candidate",
+        "world": "fixture:W131",
+        "branch": "fixture:isolated",
+        "rev": 3,
+        "stock": 3,
+        "holds": {
+          "liv:w131-mio": "cand:A-alt78:seat-N:R01",
+          "liv:w131-ren": "cand:A-alt78:seat-E:R01",
+          "liv:w131-aya": "cand:A-alt78:seat-W:R01"
+        },
+        "state": {
+          "liv:w131-mio": "RESERVED",
+          "liv:w131-ren": "RESERVED",
+          "liv:w131-aya": "RESERVED"
+        },
+        "receipts": {
+          "early:liv:w131-mio": {
+            "hash": "4a5372c64e471072d84ad59cdc975a64e09ba796056eb1d78480cc439dea04e9",
+            "code": "OUTSIDE_WINDOW"
+          },
+          "alt:liv:w131-mio": {
+            "hash": "8f78d4058a7590ac5853cdda0fded2e0fffa3652358b6cfb2ebcfb713c6865bc",
+            "code": "SEAT_IDENTITY_MISMATCH"
+          },
+          "r:liv:w131-mio": {
+            "hash": "e8be8ab68e7827bda81e7f6859ab76fedabd557ef0fffa50837b8983f39a6e15",
+            "code": "RESERVED"
+          },
+          "early:liv:w131-ren": {
+            "hash": "dc63cdfc79e991509a6cbae473442725191b71c873756bd33e7bcd8623de36b8",
+            "code": "OUTSIDE_WINDOW"
+          },
+          "alt:liv:w131-ren": {
+            "hash": "6138bfae3b91feb3aea8469af220dd400865cbfedb397f3ec615eefe9ae9be7b",
+            "code": "SEAT_IDENTITY_MISMATCH"
+          },
+          "r:liv:w131-ren": {
+            "hash": "4788d854238132601e72dfcaa5087a5c6b916e3588462edec97bfdf3dd94f716",
+            "code": "RESERVED"
+          },
+          "early:liv:w131-aya": {
+            "hash": "96f28695d7756f0cd02027087c8befbd344923b5e9b62df450acbf3e91289078",
+            "code": "OUTSIDE_WINDOW"
+          },
+          "alt:liv:w131-aya": {
+            "hash": "0ce693e6b1730dae8b8b146194037bb441c439aad93bf413f20585c126d93747",
+            "code": "SEAT_IDENTITY_MISMATCH"
+          },
+          "r:liv:w131-aya": {
+            "hash": "0a80d0ad98e9156b6053ab3f5c1c1110f22de534dd4ccd7f9c555bff570e55e6",
+            "code": "RESERVED"
+          }
+        },
+        "journal": [
+          {
+            "seq": 1,
+            "code": "RESERVED",
+            "command_hash": "e8be8ab68e7827bda81e7f6859ab76fedabd557ef0fffa50837b8983f39a6e15",
+            "actor": "liv:w131-mio"
+          },
+          {
+            "seq": 2,
+            "code": "RESERVED",
+            "command_hash": "4788d854238132601e72dfcaa5087a5c6b916e3588462edec97bfdf3dd94f716",
+            "actor": "liv:w131-ren"
+          },
+          {
+            "seq": 3,
+            "code": "RESERVED",
+            "command_hash": "0a80d0ad98e9156b6053ab3f5c1c1110f22de534dd4ccd7f9c555bff570e55e6",
+            "actor": "liv:w131-aya"
+          }
+        ]
+      },
+      "observed": {
+        "layout": "A-alt78",
+        "mode": "candidate",
+        "world": "fixture:W131",
+        "branch": "fixture:isolated",
+        "rev": 3,
+        "stock": 3,
+        "holds": {
+          "liv:w131-mio": "cand:A-alt78:seat-N:R01",
+          "liv:w131-ren": "cand:A-alt78:seat-E:R01",
+          "liv:w131-aya": "cand:A-alt78:seat-W:R01"
+        },
+        "state": {
+          "liv:w131-mio": "RESERVED",
+          "liv:w131-ren": "RESERVED",
+          "liv:w131-aya": "RESERVED"
+        },
+        "receipts": {
+          "early:liv:w131-mio": {
+            "hash": "4a5372c64e471072d84ad59cdc975a64e09ba796056eb1d78480cc439dea04e9",
+            "code": "OUTSIDE_WINDOW"
+          },
+          "alt:liv:w131-mio": {
+            "hash": "8f78d4058a7590ac5853cdda0fded2e0fffa3652358b6cfb2ebcfb713c6865bc",
+            "code": "SEAT_IDENTITY_MISMATCH"
+          },
+          "r:liv:w131-mio": {
+            "hash": "e8be8ab68e7827bda81e7f6859ab76fedabd557ef0fffa50837b8983f39a6e15",
+            "code": "RESERVED"
+          },
+          "early:liv:w131-ren": {
+            "hash": "dc63cdfc79e991509a6cbae473442725191b71c873756bd33e7bcd8623de36b8",
+            "code": "OUTSIDE_WINDOW"
+          },
+          "alt:liv:w131-ren": {
+            "hash": "6138bfae3b91feb3aea8469af220dd400865cbfedb397f3ec615eefe9ae9be7b",
+            "code": "SEAT_IDENTITY_MISMATCH"
+          },
+          "r:liv:w131-ren": {
+            "hash": "4788d854238132601e72dfcaa5087a5c6b916e3588462edec97bfdf3dd94f716",
+            "code": "RESERVED"
+          },
+          "early:liv:w131-aya": {
+            "hash": "96f28695d7756f0cd02027087c8befbd344923b5e9b62df450acbf3e91289078",
+            "code": "OUTSIDE_WINDOW"
+          },
+          "alt:liv:w131-aya": {
+            "hash": "0ce693e6b1730dae8b8b146194037bb441c439aad93bf413f20585c126d93747",
+            "code": "SEAT_IDENTITY_MISMATCH"
+          },
+          "r:liv:w131-aya": {
+            "hash": "0a80d0ad98e9156b6053ab3f5c1c1110f22de534dd4ccd7f9c555bff570e55e6",
+            "code": "RESERVED"
+          }
+        },
+        "journal": [
+          {
+            "seq": 1,
+            "code": "RESERVED",
+            "command_hash": "e8be8ab68e7827bda81e7f6859ab76fedabd557ef0fffa50837b8983f39a6e15",
+            "actor": "liv:w131-mio"
+          },
+          {
+            "seq": 2,
+            "code": "RESERVED",
+            "command_hash": "4788d854238132601e72dfcaa5087a5c6b916e3588462edec97bfdf3dd94f716",
+            "actor": "liv:w131-ren"
+          },
+          {
+            "seq": 3,
+            "code": "RESERVED",
+            "command_hash": "0a80d0ad98e9156b6053ab3f5c1c1110f22de534dd4ccd7f9c555bff570e55e6",
+            "actor": "liv:w131-aya"
+          }
+        ]
+      },
+      "pass": true
+    },
+    {
+      "name": "changed payload same ID",
+      "expected": "COMMAND_ID_CONFLICT",
+      "observed": "COMMAND_ID_CONFLICT",
+      "pass": true
+    },
+    {
+      "name": "all held",
+      "expected": 3,
+      "observed": 3,
+      "pass": true
+    },
+    {
+      "name": "no stock consumed",
+      "expected": 3,
+      "observed": 3,
+      "pass": true
+    },
+    {
+      "name": "restored 3 held",
+      "expected": 3,
+      "observed": 3,
+      "pass": true
+    },
+    {
+      "name": "cross branch",
+      "expected": "SCOPE_MISMATCH",
+      "observed": "SCOPE_MISMATCH",
+      "pass": true
+    },
+    {
+      "name": "stale",
+      "expected": "STALE_REVISION",
+      "observed": "STALE_REVISION",
+      "pass": true
+    },
+    {
+      "name": "late",
+      "expected": "OUTSIDE_WINDOW",
+      "observed": "OUTSIDE_WINDOW",
+      "pass": true
+    },
+    {
+      "name": "completion at end",
+      "expected": "CANDIDATE_NOT_EXECUTION",
+      "observed": "CANDIDATE_NOT_EXECUTION",
+      "pass": true
+    },
+    {
+      "name": "retry completion",
+      "expected": "CANDIDATE_NOT_EXECUTION",
+      "observed": "CANDIDATE_NOT_EXECUTION",
+      "pass": true
+    },
+    {
+      "name": "no double consume",
+      "expected": {
+        "layout": "A-alt78",
+        "mode": "candidate",
+        "world": "fixture:W131",
+        "branch": "fixture:isolated",
+        "rev": 3,
+        "stock": 3,
+        "holds": {
+          "liv:w131-mio": "cand:A-alt78:seat-N:R01",
+          "liv:w131-ren": "cand:A-alt78:seat-E:R01",
+          "liv:w131-aya": "cand:A-alt78:seat-W:R01"
+        },
+        "state": {
+          "liv:w131-mio": "RESERVED",
+          "liv:w131-ren": "RESERVED",
+          "liv:w131-aya": "RESERVED"
+        },
+        "receipts": {
+          "early:liv:w131-mio": {
+            "hash": "4a5372c64e471072d84ad59cdc975a64e09ba796056eb1d78480cc439dea04e9",
+            "code": "OUTSIDE_WINDOW"
+          },
+          "alt:liv:w131-mio": {
+            "hash": "8f78d4058a7590ac5853cdda0fded2e0fffa3652358b6cfb2ebcfb713c6865bc",
+            "code": "SEAT_IDENTITY_MISMATCH"
+          },
+          "r:liv:w131-mio": {
+            "hash": "e8be8ab68e7827bda81e7f6859ab76fedabd557ef0fffa50837b8983f39a6e15",
+            "code": "RESERVED"
+          },
+          "early:liv:w131-ren": {
+            "hash": "dc63cdfc79e991509a6cbae473442725191b71c873756bd33e7bcd8623de36b8",
+            "code": "OUTSIDE_WINDOW"
+          },
+          "alt:liv:w131-ren": {
+            "hash": "6138bfae3b91feb3aea8469af220dd400865cbfedb397f3ec615eefe9ae9be7b",
+            "code": "SEAT_IDENTITY_MISMATCH"
+          },
+          "r:liv:w131-ren": {
+            "hash": "4788d854238132601e72dfcaa5087a5c6b916e3588462edec97bfdf3dd94f716",
+            "code": "RESERVED"
+          },
+          "early:liv:w131-aya": {
+            "hash": "96f28695d7756f0cd02027087c8befbd344923b5e9b62df450acbf3e91289078",
+            "code": "OUTSIDE_WINDOW"
+          },
+          "alt:liv:w131-aya": {
+            "hash": "0ce693e6b1730dae8b8b146194037bb441c439aad93bf413f20585c126d93747",
+            "code": "SEAT_IDENTITY_MISMATCH"
+          },
+          "r:liv:w131-aya": {
+            "hash": "0a80d0ad98e9156b6053ab3f5c1c1110f22de534dd4ccd7f9c555bff570e55e6",
+            "code": "RESERVED"
+          },
+          "branch:liv:w131-mio": {
+            "hash": "38b44ee66cd7333c9999715a3334e046a98cca309887938fd8682fb67269ede9",
+            "code": "SCOPE_MISMATCH"
+          },
+          "stale:liv:w131-mio": {
+            "hash": "40d645bfe00eac8457484fbeaeb1c879eca3965091d794b34100b60fe7a86e92",
+            "code": "STALE_REVISION"
+          },
+          "late:liv:w131-mio": {
+            "hash": "41656581e4d67b6ae84c8e0f3110c1ec53bb24edd2b0ff25519a38bdff68a059",
+            "code": "OUTSIDE_WINDOW"
+          },
+          "complete:liv:w131-mio": {
+            "hash": "0ddfd3937c2caee7c2aa43808c518bf898e676a6c26fad747e10f6386e566170",
+            "code": "CANDIDATE_NOT_EXECUTION"
+          }
+        },
+        "journal": [
+          {
+            "seq": 1,
+            "code": "RESERVED",
+            "command_hash": "e8be8ab68e7827bda81e7f6859ab76fedabd557ef0fffa50837b8983f39a6e15",
+            "actor": "liv:w131-mio"
+          },
+          {
+            "seq": 2,
+            "code": "RESERVED",
+            "command_hash": "4788d854238132601e72dfcaa5087a5c6b916e3588462edec97bfdf3dd94f716",
+            "actor": "liv:w131-ren"
+          },
+          {
+            "seq": 3,
+            "code": "RESERVED",
+            "command_hash": "0a80d0ad98e9156b6053ab3f5c1c1110f22de534dd4ccd7f9c555bff570e55e6",
+            "actor": "liv:w131-aya"
+          }
+        ]
+      },
+      "observed": {
+        "layout": "A-alt78",
+        "mode": "candidate",
+        "world": "fixture:W131",
+        "branch": "fixture:isolated",
+        "rev": 3,
+        "stock": 3,
+        "holds": {
+          "liv:w131-mio": "cand:A-alt78:seat-N:R01",
+          "liv:w131-ren": "cand:A-alt78:seat-E:R01",
+          "liv:w131-aya": "cand:A-alt78:seat-W:R01"
+        },
+        "state": {
+          "liv:w131-mio": "RESERVED",
+          "liv:w131-ren": "RESERVED",
+          "liv:w131-aya": "RESERVED"
+        },
+        "receipts": {
+          "early:liv:w131-mio": {
+            "hash": "4a5372c64e471072d84ad59cdc975a64e09ba796056eb1d78480cc439dea04e9",
+            "code": "OUTSIDE_WINDOW"
+          },
+          "alt:liv:w131-mio": {
+            "hash": "8f78d4058a7590ac5853cdda0fded2e0fffa3652358b6cfb2ebcfb713c6865bc",
+            "code": "SEAT_IDENTITY_MISMATCH"
+          },
+          "r:liv:w131-mio": {
+            "hash": "e8be8ab68e7827bda81e7f6859ab76fedabd557ef0fffa50837b8983f39a6e15",
+            "code": "RESERVED"
+          },
+          "early:liv:w131-ren": {
+            "hash": "dc63cdfc79e991509a6cbae473442725191b71c873756bd33e7bcd8623de36b8",
+            "code": "OUTSIDE_WINDOW"
+          },
+          "alt:liv:w131-ren": {
+            "hash": "6138bfae3b91feb3aea8469af220dd400865cbfedb397f3ec615eefe9ae9be7b",
+            "code": "SEAT_IDENTITY_MISMATCH"
+          },
+          "r:liv:w131-ren": {
+            "hash": "4788d854238132601e72dfcaa5087a5c6b916e3588462edec97bfdf3dd94f716",
+            "code": "RESERVED"
+          },
+          "early:liv:w131-aya": {
+            "hash": "96f28695d7756f0cd02027087c8befbd344923b5e9b62df450acbf3e91289078",
+            "code": "OUTSIDE_WINDOW"
+          },
+          "alt:liv:w131-aya": {
+            "hash": "0ce693e6b1730dae8b8b146194037bb441c439aad93bf413f20585c126d93747",
+            "code": "SEAT_IDENTITY_MISMATCH"
+          },
+          "r:liv:w131-aya": {
+            "hash": "0a80d0ad98e9156b6053ab3f5c1c1110f22de534dd4ccd7f9c555bff570e55e6",
+            "code": "RESERVED"
+          },
+          "branch:liv:w131-mio": {
+            "hash": "38b44ee66cd7333c9999715a3334e046a98cca309887938fd8682fb67269ede9",
+            "code": "SCOPE_MISMATCH"
+          },
+          "stale:liv:w131-mio": {
+            "hash": "40d645bfe00eac8457484fbeaeb1c879eca3965091d794b34100b60fe7a86e92",
+            "code": "STALE_REVISION"
+          },
+          "late:liv:w131-mio": {
+            "hash": "41656581e4d67b6ae84c8e0f3110c1ec53bb24edd2b0ff25519a38bdff68a059",
+            "code": "OUTSIDE_WINDOW"
+          },
+          "complete:liv:w131-mio": {
+            "hash": "0ddfd3937c2caee7c2aa43808c518bf898e676a6c26fad747e10f6386e566170",
+            "code": "CANDIDATE_NOT_EXECUTION"
+          }
+        },
+        "journal": [
+          {
+            "seq": 1,
+            "code": "RESERVED",
+            "command_hash": "e8be8ab68e7827bda81e7f6859ab76fedabd557ef0fffa50837b8983f39a6e15",
+            "actor": "liv:w131-mio"
+          },
+          {
+            "seq": 2,
+            "code": "RESERVED",
+            "command_hash": "4788d854238132601e72dfcaa5087a5c6b916e3588462edec97bfdf3dd94f716",
+            "actor": "liv:w131-ren"
+          },
+          {
+            "seq": 3,
+            "code": "RESERVED",
+            "command_hash": "0a80d0ad98e9156b6053ab3f5c1c1110f22de534dd4ccd7f9c555bff570e55e6",
+            "actor": "liv:w131-aya"
+          }
+        ]
+      },
+      "pass": true
+    },
+    {
+      "name": "cancel",
+      "expected": "CANCELLED",
+      "observed": "CANCELLED",
+      "pass": true
+    },
+    {
+      "name": "cancelled cannot complete",
+      "expected": "NO_RESERVATION",
+      "observed": "NO_RESERVATION",
+      "pass": true
+    },
+    {
+      "name": "remaining stock",
+      "expected": 3,
+      "observed": 3,
+      "pass": true
+    },
+    {
+      "name": "terminal no reacquire",
+      "expected": "OUTSIDE_WINDOW",
+      "observed": "OUTSIDE_WINDOW",
+      "pass": true
+    },
+    {
+      "name": "actual product not claimed",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "name": "early reject",
+      "expected": "OUTSIDE_WINDOW",
+      "observed": "OUTSIDE_WINDOW",
+      "pass": true
+    },
+    {
+      "name": "wrong alternative",
+      "expected": "SEAT_IDENTITY_MISMATCH",
+      "observed": "SEAT_IDENTITY_MISMATCH",
+      "pass": true
+    },
+    {
+      "name": "reserve",
+      "expected": "RESERVED",
+      "observed": "RESERVED",
+      "pass": true
+    },
+    {
+      "name": "retry same",
+      "expected": "RESERVED",
+      "observed": "RESERVED",
+      "pass": true
+    },
+    {
+      "name": "retry unchanged snapshot",
+      "expected": {
+        "layout": "A-alt78",
+        "mode": "synthetic",
+        "world": "fixture:W131",
+        "branch": "fixture:isolated",
+        "rev": 1,
+        "stock": 3,
+        "holds": {
+          "liv:w131-aya": "cand:A-alt78:seat-W:R01"
+        },
+        "state": {
+          "liv:w131-aya": "RESERVED"
+        },
+        "receipts": {
+          "early:liv:w131-aya": {
+            "hash": "a34fd12dc1a23a9d50769c0e75aa7c8c8c962541bd270d0e59d755a2768b9e5a",
+            "code": "OUTSIDE_WINDOW"
+          },
+          "alt:liv:w131-aya": {
+            "hash": "04ad1a0f0bd2005ee9bca65505590ad53d488a193e956fc8e7c72a20c5924e08",
+            "code": "SEAT_IDENTITY_MISMATCH"
+          },
+          "r:liv:w131-aya": {
+            "hash": "4aa1547809c236c336134d5f9157c5da30c64827751596029ff1559deda62ccb",
+            "code": "RESERVED"
+          }
+        },
+        "journal": [
+          {
+            "seq": 1,
+            "code": "RESERVED",
+            "command_hash": "4aa1547809c236c336134d5f9157c5da30c64827751596029ff1559deda62ccb",
+            "actor": "liv:w131-aya"
+          }
+        ]
+      },
+      "observed": {
+        "layout": "A-alt78",
+        "mode": "synthetic",
+        "world": "fixture:W131",
+        "branch": "fixture:isolated",
+        "rev": 1,
+        "stock": 3,
+        "holds": {
+          "liv:w131-aya": "cand:A-alt78:seat-W:R01"
+        },
+        "state": {
+          "liv:w131-aya": "RESERVED"
+        },
+        "receipts": {
+          "early:liv:w131-aya": {
+            "hash": "a34fd12dc1a23a9d50769c0e75aa7c8c8c962541bd270d0e59d755a2768b9e5a",
+            "code": "OUTSIDE_WINDOW"
+          },
+          "alt:liv:w131-aya": {
+            "hash": "04ad1a0f0bd2005ee9bca65505590ad53d488a193e956fc8e7c72a20c5924e08",
+            "code": "SEAT_IDENTITY_MISMATCH"
+          },
+          "r:liv:w131-aya": {
+            "hash": "4aa1547809c236c336134d5f9157c5da30c64827751596029ff1559deda62ccb",
+            "code": "RESERVED"
+          }
+        },
+        "journal": [
+          {
+            "seq": 1,
+            "code": "RESERVED",
+            "command_hash": "4aa1547809c236c336134d5f9157c5da30c64827751596029ff1559deda62ccb",
+            "actor": "liv:w131-aya"
+          }
+        ]
+      },
+      "pass": true
+    },
+    {
+      "name": "changed payload same ID",
+      "expected": "COMMAND_ID_CONFLICT",
+      "observed": "COMMAND_ID_CONFLICT",
+      "pass": true
+    },
+    {
+      "name": "early reject",
+      "expected": "OUTSIDE_WINDOW",
+      "observed": "OUTSIDE_WINDOW",
+      "pass": true
+    },
+    {
+      "name": "wrong alternative",
+      "expected": "SEAT_IDENTITY_MISMATCH",
+      "observed": "SEAT_IDENTITY_MISMATCH",
+      "pass": true
+    },
+    {
+      "name": "reserve",
+      "expected": "RESERVED",
+      "observed": "RESERVED",
+      "pass": true
+    },
+    {
+      "name": "retry same",
+      "expected": "RESERVED",
+      "observed": "RESERVED",
+      "pass": true
+    },
+    {
+      "name": "retry unchanged snapshot",
+      "expected": {
+        "layout": "A-alt78",
+        "mode": "synthetic",
+        "world": "fixture:W131",
+        "branch": "fixture:isolated",
+        "rev": 2,
+        "stock": 3,
+        "holds": {
+          "liv:w131-aya": "cand:A-alt78:seat-W:R01",
+          "liv:w131-ren": "cand:A-alt78:seat-E:R01"
+        },
+        "state": {
+          "liv:w131-aya": "RESERVED",
+          "liv:w131-ren": "RESERVED"
+        },
+        "receipts": {
+          "early:liv:w131-aya": {
+            "hash": "a34fd12dc1a23a9d50769c0e75aa7c8c8c962541bd270d0e59d755a2768b9e5a",
+            "code": "OUTSIDE_WINDOW"
+          },
+          "alt:liv:w131-aya": {
+            "hash": "04ad1a0f0bd2005ee9bca65505590ad53d488a193e956fc8e7c72a20c5924e08",
+            "code": "SEAT_IDENTITY_MISMATCH"
+          },
+          "r:liv:w131-aya": {
+            "hash": "4aa1547809c236c336134d5f9157c5da30c64827751596029ff1559deda62ccb",
+            "code": "RESERVED"
+          },
+          "early:liv:w131-ren": {
+            "hash": "dc63cdfc79e991509a6cbae473442725191b71c873756bd33e7bcd8623de36b8",
+            "code": "OUTSIDE_WINDOW"
+          },
+          "alt:liv:w131-ren": {
+            "hash": "6138bfae3b91feb3aea8469af220dd400865cbfedb397f3ec615eefe9ae9be7b",
+            "code": "SEAT_IDENTITY_MISMATCH"
+          },
+          "r:liv:w131-ren": {
+            "hash": "4788d854238132601e72dfcaa5087a5c6b916e3588462edec97bfdf3dd94f716",
+            "code": "RESERVED"
+          }
+        },
+        "journal": [
+          {
+            "seq": 1,
+            "code": "RESERVED",
+            "command_hash": "4aa1547809c236c336134d5f9157c5da30c64827751596029ff1559deda62ccb",
+            "actor": "liv:w131-aya"
+          },
+          {
+            "seq": 2,
+            "code": "RESERVED",
+            "command_hash": "4788d854238132601e72dfcaa5087a5c6b916e3588462edec97bfdf3dd94f716",
+            "actor": "liv:w131-ren"
+          }
+        ]
+      },
+      "observed": {
+        "layout": "A-alt78",
+        "mode": "synthetic",
+        "world": "fixture:W131",
+        "branch": "fixture:isolated",
+        "rev": 2,
+        "stock": 3,
+        "holds": {
+          "liv:w131-aya": "cand:A-alt78:seat-W:R01",
+          "liv:w131-ren": "cand:A-alt78:seat-E:R01"
+        },
+        "state": {
+          "liv:w131-aya": "RESERVED",
+          "liv:w131-ren": "RESERVED"
+        },
+        "receipts": {
+          "early:liv:w131-aya": {
+            "hash": "a34fd12dc1a23a9d50769c0e75aa7c8c8c962541bd270d0e59d755a2768b9e5a",
+            "code": "OUTSIDE_WINDOW"
+          },
+          "alt:liv:w131-aya": {
+            "hash": "04ad1a0f0bd2005ee9bca65505590ad53d488a193e956fc8e7c72a20c5924e08",
+            "code": "SEAT_IDENTITY_MISMATCH"
+          },
+          "r:liv:w131-aya": {
+            "hash": "4aa1547809c236c336134d5f9157c5da30c64827751596029ff1559deda62ccb",
+            "code": "RESERVED"
+          },
+          "early:liv:w131-ren": {
+            "hash": "dc63cdfc79e991509a6cbae473442725191b71c873756bd33e7bcd8623de36b8",
+            "code": "OUTSIDE_WINDOW"
+          },
+          "alt:liv:w131-ren": {
+            "hash": "6138bfae3b91feb3aea8469af220dd400865cbfedb397f3ec615eefe9ae9be7b",
+            "code": "SEAT_IDENTITY_MISMATCH"
+          },
+          "r:liv:w131-ren": {
+            "hash": "4788d854238132601e72dfcaa5087a5c6b916e3588462edec97bfdf3dd94f716",
+            "code": "RESERVED"
+          }
+        },
+        "journal": [
+          {
+            "seq": 1,
+            "code": "RESERVED",
+            "command_hash": "4aa1547809c236c336134d5f9157c5da30c64827751596029ff1559deda62ccb",
+            "actor": "liv:w131-aya"
+          },
+          {
+            "seq": 2,
+            "code": "RESERVED",
+            "command_hash": "4788d854238132601e72dfcaa5087a5c6b916e3588462edec97bfdf3dd94f716",
+            "actor": "liv:w131-ren"
+          }
+        ]
+      },
+      "pass": true
+    },
+    {
+      "name": "changed payload same ID",
+      "expected": "COMMAND_ID_CONFLICT",
+      "observed": "COMMAND_ID_CONFLICT",
+      "pass": true
+    },
+    {
+      "name": "early reject",
+      "expected": "OUTSIDE_WINDOW",
+      "observed": "OUTSIDE_WINDOW",
+      "pass": true
+    },
+    {
+      "name": "wrong alternative",
+      "expected": "SEAT_IDENTITY_MISMATCH",
+      "observed": "SEAT_IDENTITY_MISMATCH",
+      "pass": true
+    },
+    {
+      "name": "reserve",
+      "expected": "RESERVED",
+      "observed": "RESERVED",
+      "pass": true
+    },
+    {
+      "name": "retry same",
+      "expected": "RESERVED",
+      "observed": "RESERVED",
+      "pass": true
+    },
+    {
+      "name": "retry unchanged snapshot",
+      "expected": {
+        "layout": "A-alt78",
+        "mode": "synthetic",
+        "world": "fixture:W131",
+        "branch": "fixture:isolated",
+        "rev": 3,
+        "stock": 3,
+        "holds": {
+          "liv:w131-aya": "cand:A-alt78:seat-W:R01",
+          "liv:w131-ren": "cand:A-alt78:seat-E:R01",
+          "liv:w131-mio": "cand:A-alt78:seat-N:R01"
+        },
+        "state": {
+          "liv:w131-aya": "RESERVED",
+          "liv:w131-ren": "RESERVED",
+          "liv:w131-mio": "RESERVED"
+        },
+        "receipts": {
+          "early:liv:w131-aya": {
+            "hash": "a34fd12dc1a23a9d50769c0e75aa7c8c8c962541bd270d0e59d755a2768b9e5a",
+            "code": "OUTSIDE_WINDOW"
+          },
+          "alt:liv:w131-aya": {
+            "hash": "04ad1a0f0bd2005ee9bca65505590ad53d488a193e956fc8e7c72a20c5924e08",
+            "code": "SEAT_IDENTITY_MISMATCH"
+          },
+          "r:liv:w131-aya": {
+            "hash": "4aa1547809c236c336134d5f9157c5da30c64827751596029ff1559deda62ccb",
+            "code": "RESERVED"
+          },
+          "early:liv:w131-ren": {
+            "hash": "dc63cdfc79e991509a6cbae473442725191b71c873756bd33e7bcd8623de36b8",
+            "code": "OUTSIDE_WINDOW"
+          },
+          "alt:liv:w131-ren": {
+            "hash": "6138bfae3b91feb3aea8469af220dd400865cbfedb397f3ec615eefe9ae9be7b",
+            "code": "SEAT_IDENTITY_MISMATCH"
+          },
+          "r:liv:w131-ren": {
+            "hash": "4788d854238132601e72dfcaa5087a5c6b916e3588462edec97bfdf3dd94f716",
+            "code": "RESERVED"
+          },
+          "early:liv:w131-mio": {
+            "hash": "71cf746f4ff2f3755c522847eaaf0ca44c8ed83602dc5b5d20a38b8d6825d138",
+            "code": "OUTSIDE_WINDOW"
+          },
+          "alt:liv:w131-mio": {
+            "hash": "9d920443a60f6616287cc0f0af1be105b2f498fa045f81769b180dcf3a781135",
+            "code": "SEAT_IDENTITY_MISMATCH"
+          },
+          "r:liv:w131-mio": {
+            "hash": "2d129121dec3d83af39e17e73237175a448844b5e9492f8bddd9ef9141bbe896",
+            "code": "RESERVED"
+          }
+        },
+        "journal": [
+          {
+            "seq": 1,
+            "code": "RESERVED",
+            "command_hash": "4aa1547809c236c336134d5f9157c5da30c64827751596029ff1559deda62ccb",
+            "actor": "liv:w131-aya"
+          },
+          {
+            "seq": 2,
+            "code": "RESERVED",
+            "command_hash": "4788d854238132601e72dfcaa5087a5c6b916e3588462edec97bfdf3dd94f716",
+            "actor": "liv:w131-ren"
+          },
+          {
+            "seq": 3,
+            "code": "RESERVED",
+            "command_hash": "2d129121dec3d83af39e17e73237175a448844b5e9492f8bddd9ef9141bbe896",
+            "actor": "liv:w131-mio"
+          }
+        ]
+      },
+      "observed": {
+        "layout": "A-alt78",
+        "mode": "synthetic",
+        "world": "fixture:W131",
+        "branch": "fixture:isolated",
+        "rev": 3,
+        "stock": 3,
+        "holds": {
+          "liv:w131-aya": "cand:A-alt78:seat-W:R01",
+          "liv:w131-ren": "cand:A-alt78:seat-E:R01",
+          "liv:w131-mio": "cand:A-alt78:seat-N:R01"
+        },
+        "state": {
+          "liv:w131-aya": "RESERVED",
+          "liv:w131-ren": "RESERVED",
+          "liv:w131-mio": "RESERVED"
+        },
+        "receipts": {
+          "early:liv:w131-aya": {
+            "hash": "a34fd12dc1a23a9d50769c0e75aa7c8c8c962541bd270d0e59d755a2768b9e5a",
+            "code": "OUTSIDE_WINDOW"
+          },
+          "alt:liv:w131-aya": {
+            "hash": "04ad1a0f0bd2005ee9bca65505590ad53d488a193e956fc8e7c72a20c5924e08",
+            "code": "SEAT_IDENTITY_MISMATCH"
+          },
+          "r:liv:w131-aya": {
+            "hash": "4aa1547809c236c336134d5f9157c5da30c64827751596029ff1559deda62ccb",
+            "code": "RESERVED"
+          },
+          "early:liv:w131-ren": {
+            "hash": "dc63cdfc79e991509a6cbae473442725191b71c873756bd33e7bcd8623de36b8",
+            "code": "OUTSIDE_WINDOW"
+          },
+          "alt:liv:w131-ren": {
+            "hash": "6138bfae3b91feb3aea8469af220dd400865cbfedb397f3ec615eefe9ae9be7b",
+            "code": "SEAT_IDENTITY_MISMATCH"
+          },
+          "r:liv:w131-ren": {
+            "hash": "4788d854238132601e72dfcaa5087a5c6b916e3588462edec97bfdf3dd94f716",
+            "code": "RESERVED"
+          },
+          "early:liv:w131-mio": {
+            "hash": "71cf746f4ff2f3755c522847eaaf0ca44c8ed83602dc5b5d20a38b8d6825d138",
+            "code": "OUTSIDE_WINDOW"
+          },
+          "alt:liv:w131-mio": {
+            "hash": "9d920443a60f6616287cc0f0af1be105b2f498fa045f81769b180dcf3a781135",
+            "code": "SEAT_IDENTITY_MISMATCH"
+          },
+          "r:liv:w131-mio": {
+            "hash": "2d129121dec3d83af39e17e73237175a448844b5e9492f8bddd9ef9141bbe896",
+            "code": "RESERVED"
+          }
+        },
+        "journal": [
+          {
+            "seq": 1,
+            "code": "RESERVED",
+            "command_hash": "4aa1547809c236c336134d5f9157c5da30c64827751596029ff1559deda62ccb",
+            "actor": "liv:w131-aya"
+          },
+          {
+            "seq": 2,
+            "code": "RESERVED",
+            "command_hash": "4788d854238132601e72dfcaa5087a5c6b916e3588462edec97bfdf3dd94f716",
+            "actor": "liv:w131-ren"
+          },
+          {
+            "seq": 3,
+            "code": "RESERVED",
+            "command_hash": "2d129121dec3d83af39e17e73237175a448844b5e9492f8bddd9ef9141bbe896",
+            "actor": "liv:w131-mio"
+          }
+        ]
+      },
+      "pass": true
+    },
+    {
+      "name": "changed payload same ID",
+      "expected": "COMMAND_ID_CONFLICT",
+      "observed": "COMMAND_ID_CONFLICT",
+      "pass": true
+    },
+    {
+      "name": "all held",
+      "expected": 3,
+      "observed": 3,
+      "pass": true
+    },
+    {
+      "name": "no stock consumed",
+      "expected": 3,
+      "observed": 3,
+      "pass": true
+    },
+    {
+      "name": "restored 3 held",
+      "expected": 3,
+      "observed": 3,
+      "pass": true
+    },
+    {
+      "name": "cross branch",
+      "expected": "SCOPE_MISMATCH",
+      "observed": "SCOPE_MISMATCH",
+      "pass": true
+    },
+    {
+      "name": "stale",
+      "expected": "STALE_REVISION",
+      "observed": "STALE_REVISION",
+      "pass": true
+    },
+    {
+      "name": "late",
+      "expected": "OUTSIDE_WINDOW",
+      "observed": "OUTSIDE_WINDOW",
+      "pass": true
+    },
+    {
+      "name": "candidate evidence",
+      "expected": "EVIDENCE_UNRESOLVED",
+      "observed": "EVIDENCE_UNRESOLVED",
+      "pass": true
+    },
+    {
+      "name": "budget over",
+      "expected": "TIME_BUDGET_INVALID",
+      "observed": "TIME_BUDGET_INVALID",
+      "pass": true
+    },
+    {
+      "name": "completion at end",
+      "expected": "COMPLETED_FIXTURE",
+      "observed": "COMPLETED_FIXTURE",
+      "pass": true
+    },
+    {
+      "name": "retry completion",
+      "expected": "COMPLETED_FIXTURE",
+      "observed": "COMPLETED_FIXTURE",
+      "pass": true
+    },
+    {
+      "name": "no double consume",
+      "expected": {
+        "layout": "A-alt78",
+        "mode": "synthetic",
+        "world": "fixture:W131",
+        "branch": "fixture:isolated",
+        "rev": 4,
+        "stock": 2,
+        "holds": {
+          "liv:w131-ren": "cand:A-alt78:seat-E:R01",
+          "liv:w131-mio": "cand:A-alt78:seat-N:R01"
+        },
+        "state": {
+          "liv:w131-aya": "COMPLETED",
+          "liv:w131-ren": "RESERVED",
+          "liv:w131-mio": "RESERVED"
+        },
+        "receipts": {
+          "early:liv:w131-aya": {
+            "hash": "a34fd12dc1a23a9d50769c0e75aa7c8c8c962541bd270d0e59d755a2768b9e5a",
+            "code": "OUTSIDE_WINDOW"
+          },
+          "alt:liv:w131-aya": {
+            "hash": "04ad1a0f0bd2005ee9bca65505590ad53d488a193e956fc8e7c72a20c5924e08",
+            "code": "SEAT_IDENTITY_MISMATCH"
+          },
+          "r:liv:w131-aya": {
+            "hash": "4aa1547809c236c336134d5f9157c5da30c64827751596029ff1559deda62ccb",
+            "code": "RESERVED"
+          },
+          "early:liv:w131-ren": {
+            "hash": "dc63cdfc79e991509a6cbae473442725191b71c873756bd33e7bcd8623de36b8",
+            "code": "OUTSIDE_WINDOW"
+          },
+          "alt:liv:w131-ren": {
+            "hash": "6138bfae3b91feb3aea8469af220dd400865cbfedb397f3ec615eefe9ae9be7b",
+            "code": "SEAT_IDENTITY_MISMATCH"
+          },
+          "r:liv:w131-ren": {
+            "hash": "4788d854238132601e72dfcaa5087a5c6b916e3588462edec97bfdf3dd94f716",
+            "code": "RESERVED"
+          },
+          "early:liv:w131-mio": {
+            "hash": "71cf746f4ff2f3755c522847eaaf0ca44c8ed83602dc5b5d20a38b8d6825d138",
+            "code": "OUTSIDE_WINDOW"
+          },
+          "alt:liv:w131-mio": {
+            "hash": "9d920443a60f6616287cc0f0af1be105b2f498fa045f81769b180dcf3a781135",
+            "code": "SEAT_IDENTITY_MISMATCH"
+          },
+          "r:liv:w131-mio": {
+            "hash": "2d129121dec3d83af39e17e73237175a448844b5e9492f8bddd9ef9141bbe896",
+            "code": "RESERVED"
+          },
+          "branch:liv:w131-aya": {
+            "hash": "cd3c1503c062d13771bcb67846d6a56842cd50b1db954d19dfadab3779fb84b4",
+            "code": "SCOPE_MISMATCH"
+          },
+          "stale:liv:w131-aya": {
+            "hash": "0eef00a200ec4aabf2cb8c198c73cc3ddbd8e81ac15c2f6042cd0c4caf3dc869",
+            "code": "STALE_REVISION"
+          },
+          "late:liv:w131-aya": {
+            "hash": "4a83ae3a87408150d67d12bfcbfbdf01233b9689aa3f2735cc3c240362bbbc89",
+            "code": "OUTSIDE_WINDOW"
+          },
+          "bad:liv:w131-aya": {
+            "hash": "2f346dbc4e6f7b25cf76827fb3431fc63c3b6619e9a9bd5bea3f42f6e2fe2f47",
+            "code": "EVIDENCE_UNRESOLVED"
+          },
+          "over:liv:w131-aya": {
+            "hash": "85fc4e228519c59b4ad379702b0283ff48aa0e840274d577c349445d6e3d125a",
+            "code": "TIME_BUDGET_INVALID"
+          },
+          "complete:liv:w131-aya": {
+            "hash": "1fe1b3d1bd7bbff24c3f607a8ea5bd4d4de1b48a6e9f683a4cf598824673cf91",
+            "code": "COMPLETED_FIXTURE"
+          }
+        },
+        "journal": [
+          {
+            "seq": 1,
+            "code": "RESERVED",
+            "command_hash": "4aa1547809c236c336134d5f9157c5da30c64827751596029ff1559deda62ccb",
+            "actor": "liv:w131-aya"
+          },
+          {
+            "seq": 2,
+            "code": "RESERVED",
+            "command_hash": "4788d854238132601e72dfcaa5087a5c6b916e3588462edec97bfdf3dd94f716",
+            "actor": "liv:w131-ren"
+          },
+          {
+            "seq": 3,
+            "code": "RESERVED",
+            "command_hash": "2d129121dec3d83af39e17e73237175a448844b5e9492f8bddd9ef9141bbe896",
+            "actor": "liv:w131-mio"
+          },
+          {
+            "seq": 4,
+            "code": "COMPLETED_FIXTURE",
+            "command_hash": "1fe1b3d1bd7bbff24c3f607a8ea5bd4d4de1b48a6e9f683a4cf598824673cf91",
+            "actor": "liv:w131-aya"
+          }
+        ]
+      },
+      "observed": {
+        "layout": "A-alt78",
+        "mode": "synthetic",
+        "world": "fixture:W131",
+        "branch": "fixture:isolated",
+        "rev": 4,
+        "stock": 2,
+        "holds": {
+          "liv:w131-ren": "cand:A-alt78:seat-E:R01",
+          "liv:w131-mio": "cand:A-alt78:seat-N:R01"
+        },
+        "state": {
+          "liv:w131-aya": "COMPLETED",
+          "liv:w131-ren": "RESERVED",
+          "liv:w131-mio": "RESERVED"
+        },
+        "receipts": {
+          "early:liv:w131-aya": {
+            "hash": "a34fd12dc1a23a9d50769c0e75aa7c8c8c962541bd270d0e59d755a2768b9e5a",
+            "code": "OUTSIDE_WINDOW"
+          },
+          "alt:liv:w131-aya": {
+            "hash": "04ad1a0f0bd2005ee9bca65505590ad53d488a193e956fc8e7c72a20c5924e08",
+            "code": "SEAT_IDENTITY_MISMATCH"
+          },
+          "r:liv:w131-aya": {
+            "hash": "4aa1547809c236c336134d5f9157c5da30c64827751596029ff1559deda62ccb",
+            "code": "RESERVED"
+          },
+          "early:liv:w131-ren": {
+            "hash": "dc63cdfc79e991509a6cbae473442725191b71c873756bd33e7bcd8623de36b8",
+            "code": "OUTSIDE_WINDOW"
+          },
+          "alt:liv:w131-ren": {
+            "hash": "6138bfae3b91feb3aea8469af220dd400865cbfedb397f3ec615eefe9ae9be7b",
+            "code": "SEAT_IDENTITY_MISMATCH"
+          },
+          "r:liv:w131-ren": {
+            "hash": "4788d854238132601e72dfcaa5087a5c6b916e3588462edec97bfdf3dd94f716",
+            "code": "RESERVED"
+          },
+          "early:liv:w131-mio": {
+            "hash": "71cf746f4ff2f3755c522847eaaf0ca44c8ed83602dc5b5d20a38b8d6825d138",
+            "code": "OUTSIDE_WINDOW"
+          },
+          "alt:liv:w131-mio": {
+            "hash": "9d920443a60f6616287cc0f0af1be105b2f498fa045f81769b180dcf3a781135",
+            "code": "SEAT_IDENTITY_MISMATCH"
+          },
+          "r:liv:w131-mio": {
+            "hash": "2d129121dec3d83af39e17e73237175a448844b5e9492f8bddd9ef9141bbe896",
+            "code": "RESERVED"
+          },
+          "branch:liv:w131-aya": {
+            "hash": "cd3c1503c062d13771bcb67846d6a56842cd50b1db954d19dfadab3779fb84b4",
+            "code": "SCOPE_MISMATCH"
+          },
+          "stale:liv:w131-aya": {
+            "hash": "0eef00a200ec4aabf2cb8c198c73cc3ddbd8e81ac15c2f6042cd0c4caf3dc869",
+            "code": "STALE_REVISION"
+          },
+          "late:liv:w131-aya": {
+            "hash": "4a83ae3a87408150d67d12bfcbfbdf01233b9689aa3f2735cc3c240362bbbc89",
+            "code": "OUTSIDE_WINDOW"
+          },
+          "bad:liv:w131-aya": {
+            "hash": "2f346dbc4e6f7b25cf76827fb3431fc63c3b6619e9a9bd5bea3f42f6e2fe2f47",
+            "code": "EVIDENCE_UNRESOLVED"
+          },
+          "over:liv:w131-aya": {
+            "hash": "85fc4e228519c59b4ad379702b0283ff48aa0e840274d577c349445d6e3d125a",
+            "code": "TIME_BUDGET_INVALID"
+          },
+          "complete:liv:w131-aya": {
+            "hash": "1fe1b3d1bd7bbff24c3f607a8ea5bd4d4de1b48a6e9f683a4cf598824673cf91",
+            "code": "COMPLETED_FIXTURE"
+          }
+        },
+        "journal": [
+          {
+            "seq": 1,
+            "code": "RESERVED",
+            "command_hash": "4aa1547809c236c336134d5f9157c5da30c64827751596029ff1559deda62ccb",
+            "actor": "liv:w131-aya"
+          },
+          {
+            "seq": 2,
+            "code": "RESERVED",
+            "command_hash": "4788d854238132601e72dfcaa5087a5c6b916e3588462edec97bfdf3dd94f716",
+            "actor": "liv:w131-ren"
+          },
+          {
+            "seq": 3,
+            "code": "RESERVED",
+            "command_hash": "2d129121dec3d83af39e17e73237175a448844b5e9492f8bddd9ef9141bbe896",
+            "actor": "liv:w131-mio"
+          },
+          {
+            "seq": 4,
+            "code": "COMPLETED_FIXTURE",
+            "command_hash": "1fe1b3d1bd7bbff24c3f607a8ea5bd4d4de1b48a6e9f683a4cf598824673cf91",
+            "actor": "liv:w131-aya"
+          }
+        ]
+      },
+      "pass": true
+    },
+    {
+      "name": "cancel",
+      "expected": "CANCELLED",
+      "observed": "CANCELLED",
+      "pass": true
+    },
+    {
+      "name": "cancelled cannot complete",
+      "expected": "NO_RESERVATION",
+      "observed": "NO_RESERVATION",
+      "pass": true
+    },
+    {
+      "name": "remaining stock",
+      "expected": 2,
+      "observed": 2,
+      "pass": true
+    },
+    {
+      "name": "terminal no reacquire",
+      "expected": "OUTSIDE_WINDOW",
+      "observed": "OUTSIDE_WINDOW",
+      "pass": true
+    },
+    {
+      "name": "actual product not claimed",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "name": "early reject",
+      "expected": "OUTSIDE_WINDOW",
+      "observed": "OUTSIDE_WINDOW",
+      "pass": true
+    },
+    {
+      "name": "wrong alternative",
+      "expected": "SEAT_IDENTITY_MISMATCH",
+      "observed": "SEAT_IDENTITY_MISMATCH",
+      "pass": true
+    },
+    {
+      "name": "reserve",
+      "expected": "RESERVED",
+      "observed": "RESERVED",
+      "pass": true
+    },
+    {
+      "name": "retry same",
+      "expected": "RESERVED",
+      "observed": "RESERVED",
+      "pass": true
+    },
+    {
+      "name": "retry unchanged snapshot",
+      "expected": {
+        "layout": "A-alt78",
+        "mode": "synthetic",
+        "world": "fixture:W131",
+        "branch": "fixture:isolated",
+        "rev": 1,
+        "stock": 3,
+        "holds": {
+          "liv:w131-mio": "cand:A-alt78:seat-N:R01"
+        },
+        "state": {
+          "liv:w131-mio": "RESERVED"
+        },
+        "receipts": {
+          "early:liv:w131-mio": {
+            "hash": "4a5372c64e471072d84ad59cdc975a64e09ba796056eb1d78480cc439dea04e9",
+            "code": "OUTSIDE_WINDOW"
+          },
+          "alt:liv:w131-mio": {
+            "hash": "8f78d4058a7590ac5853cdda0fded2e0fffa3652358b6cfb2ebcfb713c6865bc",
+            "code": "SEAT_IDENTITY_MISMATCH"
+          },
+          "r:liv:w131-mio": {
+            "hash": "e8be8ab68e7827bda81e7f6859ab76fedabd557ef0fffa50837b8983f39a6e15",
+            "code": "RESERVED"
+          }
+        },
+        "journal": [
+          {
+            "seq": 1,
+            "code": "RESERVED",
+            "command_hash": "e8be8ab68e7827bda81e7f6859ab76fedabd557ef0fffa50837b8983f39a6e15",
+            "actor": "liv:w131-mio"
+          }
+        ]
+      },
+      "observed": {
+        "layout": "A-alt78",
+        "mode": "synthetic",
+        "world": "fixture:W131",
+        "branch": "fixture:isolated",
+        "rev": 1,
+        "stock": 3,
+        "holds": {
+          "liv:w131-mio": "cand:A-alt78:seat-N:R01"
+        },
+        "state": {
+          "liv:w131-mio": "RESERVED"
+        },
+        "receipts": {
+          "early:liv:w131-mio": {
+            "hash": "4a5372c64e471072d84ad59cdc975a64e09ba796056eb1d78480cc439dea04e9",
+            "code": "OUTSIDE_WINDOW"
+          },
+          "alt:liv:w131-mio": {
+            "hash": "8f78d4058a7590ac5853cdda0fded2e0fffa3652358b6cfb2ebcfb713c6865bc",
+            "code": "SEAT_IDENTITY_MISMATCH"
+          },
+          "r:liv:w131-mio": {
+            "hash": "e8be8ab68e7827bda81e7f6859ab76fedabd557ef0fffa50837b8983f39a6e15",
+            "code": "RESERVED"
+          }
+        },
+        "journal": [
+          {
+            "seq": 1,
+            "code": "RESERVED",
+            "command_hash": "e8be8ab68e7827bda81e7f6859ab76fedabd557ef0fffa50837b8983f39a6e15",
+            "actor": "liv:w131-mio"
+          }
+        ]
+      },
+      "pass": true
+    },
+    {
+      "name": "changed payload same ID",
+      "expected": "COMMAND_ID_CONFLICT",
+      "observed": "COMMAND_ID_CONFLICT",
+      "pass": true
+    },
+    {
+      "name": "early reject",
+      "expected": "OUTSIDE_WINDOW",
+      "observed": "OUTSIDE_WINDOW",
+      "pass": true
+    },
+    {
+      "name": "wrong alternative",
+      "expected": "SEAT_IDENTITY_MISMATCH",
+      "observed": "SEAT_IDENTITY_MISMATCH",
+      "pass": true
+    },
+    {
+      "name": "reserve",
+      "expected": "RESERVED",
+      "observed": "RESERVED",
+      "pass": true
+    },
+    {
+      "name": "retry same",
+      "expected": "RESERVED",
+      "observed": "RESERVED",
+      "pass": true
+    },
+    {
+      "name": "retry unchanged snapshot",
+      "expected": {
+        "layout": "A-alt78",
+        "mode": "synthetic",
+        "world": "fixture:W131",
+        "branch": "fixture:isolated",
+        "rev": 2,
+        "stock": 3,
+        "holds": {
+          "liv:w131-mio": "cand:A-alt78:seat-N:R01",
+          "liv:w131-ren": "cand:A-alt78:seat-E:R01"
+        },
+        "state": {
+          "liv:w131-mio": "RESERVED",
+          "liv:w131-ren": "RESERVED"
+        },
+        "receipts": {
+          "early:liv:w131-mio": {
+            "hash": "4a5372c64e471072d84ad59cdc975a64e09ba796056eb1d78480cc439dea04e9",
+            "code": "OUTSIDE_WINDOW"
+          },
+          "alt:liv:w131-mio": {
+            "hash": "8f78d4058a7590ac5853cdda0fded2e0fffa3652358b6cfb2ebcfb713c6865bc",
+            "code": "SEAT_IDENTITY_MISMATCH"
+          },
+          "r:liv:w131-mio": {
+            "hash": "e8be8ab68e7827bda81e7f6859ab76fedabd557ef0fffa50837b8983f39a6e15",
+            "code": "RESERVED"
+          },
+          "early:liv:w131-ren": {
+            "hash": "dc63cdfc79e991509a6cbae473442725191b71c873756bd33e7bcd8623de36b8",
+            "code": "OUTSIDE_WINDOW"
+          },
+          "alt:liv:w131-ren": {
+            "hash": "6138bfae3b91feb3aea8469af220dd400865cbfedb397f3ec615eefe9ae9be7b",
+            "code": "SEAT_IDENTITY_MISMATCH"
+          },
+          "r:liv:w131-ren": {
+            "hash": "4788d854238132601e72dfcaa5087a5c6b916e3588462edec97bfdf3dd94f716",
+            "code": "RESERVED"
+          }
+        },
+        "journal": [
+          {
+            "seq": 1,
+            "code": "RESERVED",
+            "command_hash": "e8be8ab68e7827bda81e7f6859ab76fedabd557ef0fffa50837b8983f39a6e15",
+            "actor": "liv:w131-mio"
+          },
+          {
+            "seq": 2,
+            "code": "RESERVED",
+            "command_hash": "4788d854238132601e72dfcaa5087a5c6b916e3588462edec97bfdf3dd94f716",
+            "actor": "liv:w131-ren"
+          }
+        ]
+      },
+      "observed": {
+        "layout": "A-alt78",
+        "mode": "synthetic",
+        "world": "fixture:W131",
+        "branch": "fixture:isolated",
+        "rev": 2,
+        "stock": 3,
+        "holds": {
+          "liv:w131-mio": "cand:A-alt78:seat-N:R01",
+          "liv:w131-ren": "cand:A-alt78:seat-E:R01"
+        },
+        "state": {
+          "liv:w131-mio": "RESERVED",
+          "liv:w131-ren": "RESERVED"
+        },
+        "receipts": {
+          "early:liv:w131-mio": {
+            "hash": "4a5372c64e471072d84ad59cdc975a64e09ba796056eb1d78480cc439dea04e9",
+            "code": "OUTSIDE_WINDOW"
+          },
+          "alt:liv:w131-mio": {
+            "hash": "8f78d4058a7590ac5853cdda0fded2e0fffa3652358b6cfb2ebcfb713c6865bc",
+            "code": "SEAT_IDENTITY_MISMATCH"
+          },
+          "r:liv:w131-mio": {
+            "hash": "e8be8ab68e7827bda81e7f6859ab76fedabd557ef0fffa50837b8983f39a6e15",
+            "code": "RESERVED"
+          },
+          "early:liv:w131-ren": {
+            "hash": "dc63cdfc79e991509a6cbae473442725191b71c873756bd33e7bcd8623de36b8",
+            "code": "OUTSIDE_WINDOW"
+          },
+          "alt:liv:w131-ren": {
+            "hash": "6138bfae3b91feb3aea8469af220dd400865cbfedb397f3ec615eefe9ae9be7b",
+            "code": "SEAT_IDENTITY_MISMATCH"
+          },
+          "r:liv:w131-ren": {
+            "hash": "4788d854238132601e72dfcaa5087a5c6b916e3588462edec97bfdf3dd94f716",
+            "code": "RESERVED"
+          }
+        },
+        "journal": [
+          {
+            "seq": 1,
+            "code": "RESERVED",
+            "command_hash": "e8be8ab68e7827bda81e7f6859ab76fedabd557ef0fffa50837b8983f39a6e15",
+            "actor": "liv:w131-mio"
+          },
+          {
+            "seq": 2,
+            "code": "RESERVED",
+            "command_hash": "4788d854238132601e72dfcaa5087a5c6b916e3588462edec97bfdf3dd94f716",
+            "actor": "liv:w131-ren"
+          }
+        ]
+      },
+      "pass": true
+    },
+    {
+      "name": "changed payload same ID",
+      "expected": "COMMAND_ID_CONFLICT",
+      "observed": "COMMAND_ID_CONFLICT",
+      "pass": true
+    },
+    {
+      "name": "early reject",
+      "expected": "OUTSIDE_WINDOW",
+      "observed": "OUTSIDE_WINDOW",
+      "pass": true
+    },
+    {
+      "name": "wrong alternative",
+      "expected": "SEAT_IDENTITY_MISMATCH",
+      "observed": "SEAT_IDENTITY_MISMATCH",
+      "pass": true
+    },
+    {
+      "name": "reserve",
+      "expected": "RESERVED",
+      "observed": "RESERVED",
+      "pass": true
+    },
+    {
+      "name": "retry same",
+      "expected": "RESERVED",
+      "observed": "RESERVED",
+      "pass": true
+    },
+    {
+      "name": "retry unchanged snapshot",
+      "expected": {
+        "layout": "A-alt78",
+        "mode": "synthetic",
+        "world": "fixture:W131",
+        "branch": "fixture:isolated",
+        "rev": 3,
+        "stock": 3,
+        "holds": {
+          "liv:w131-mio": "cand:A-alt78:seat-N:R01",
+          "liv:w131-ren": "cand:A-alt78:seat-E:R01",
+          "liv:w131-aya": "cand:A-alt78:seat-W:R01"
+        },
+        "state": {
+          "liv:w131-mio": "RESERVED",
+          "liv:w131-ren": "RESERVED",
+          "liv:w131-aya": "RESERVED"
+        },
+        "receipts": {
+          "early:liv:w131-mio": {
+            "hash": "4a5372c64e471072d84ad59cdc975a64e09ba796056eb1d78480cc439dea04e9",
+            "code": "OUTSIDE_WINDOW"
+          },
+          "alt:liv:w131-mio": {
+            "hash": "8f78d4058a7590ac5853cdda0fded2e0fffa3652358b6cfb2ebcfb713c6865bc",
+            "code": "SEAT_IDENTITY_MISMATCH"
+          },
+          "r:liv:w131-mio": {
+            "hash": "e8be8ab68e7827bda81e7f6859ab76fedabd557ef0fffa50837b8983f39a6e15",
+            "code": "RESERVED"
+          },
+          "early:liv:w131-ren": {
+            "hash": "dc63cdfc79e991509a6cbae473442725191b71c873756bd33e7bcd8623de36b8",
+            "code": "OUTSIDE_WINDOW"
+          },
+          "alt:liv:w131-ren": {
+            "hash": "6138bfae3b91feb3aea8469af220dd400865cbfedb397f3ec615eefe9ae9be7b",
+            "code": "SEAT_IDENTITY_MISMATCH"
+          },
+          "r:liv:w131-ren": {
+            "hash": "4788d854238132601e72dfcaa5087a5c6b916e3588462edec97bfdf3dd94f716",
+            "code": "RESERVED"
+          },
+          "early:liv:w131-aya": {
+            "hash": "96f28695d7756f0cd02027087c8befbd344923b5e9b62df450acbf3e91289078",
+            "code": "OUTSIDE_WINDOW"
+          },
+          "alt:liv:w131-aya": {
+            "hash": "0ce693e6b1730dae8b8b146194037bb441c439aad93bf413f20585c126d93747",
+            "code": "SEAT_IDENTITY_MISMATCH"
+          },
+          "r:liv:w131-aya": {
+            "hash": "0a80d0ad98e9156b6053ab3f5c1c1110f22de534dd4ccd7f9c555bff570e55e6",
+            "code": "RESERVED"
+          }
+        },
+        "journal": [
+          {
+            "seq": 1,
+            "code": "RESERVED",
+            "command_hash": "e8be8ab68e7827bda81e7f6859ab76fedabd557ef0fffa50837b8983f39a6e15",
+            "actor": "liv:w131-mio"
+          },
+          {
+            "seq": 2,
+            "code": "RESERVED",
+            "command_hash": "4788d854238132601e72dfcaa5087a5c6b916e3588462edec97bfdf3dd94f716",
+            "actor": "liv:w131-ren"
+          },
+          {
+            "seq": 3,
+            "code": "RESERVED",
+            "command_hash": "0a80d0ad98e9156b6053ab3f5c1c1110f22de534dd4ccd7f9c555bff570e55e6",
+            "actor": "liv:w131-aya"
+          }
+        ]
+      },
+      "observed": {
+        "layout": "A-alt78",
+        "mode": "synthetic",
+        "world": "fixture:W131",
+        "branch": "fixture:isolated",
+        "rev": 3,
+        "stock": 3,
+        "holds": {
+          "liv:w131-mio": "cand:A-alt78:seat-N:R01",
+          "liv:w131-ren": "cand:A-alt78:seat-E:R01",
+          "liv:w131-aya": "cand:A-alt78:seat-W:R01"
+        },
+        "state": {
+          "liv:w131-mio": "RESERVED",
+          "liv:w131-ren": "RESERVED",
+          "liv:w131-aya": "RESERVED"
+        },
+        "receipts": {
+          "early:liv:w131-mio": {
+            "hash": "4a5372c64e471072d84ad59cdc975a64e09ba796056eb1d78480cc439dea04e9",
+            "code": "OUTSIDE_WINDOW"
+          },
+          "alt:liv:w131-mio": {
+            "hash": "8f78d4058a7590ac5853cdda0fded2e0fffa3652358b6cfb2ebcfb713c6865bc",
+            "code": "SEAT_IDENTITY_MISMATCH"
+          },
+          "r:liv:w131-mio": {
+            "hash": "e8be8ab68e7827bda81e7f6859ab76fedabd557ef0fffa50837b8983f39a6e15",
+            "code": "RESERVED"
+          },
+          "early:liv:w131-ren": {
+            "hash": "dc63cdfc79e991509a6cbae473442725191b71c873756bd33e7bcd8623de36b8",
+            "code": "OUTSIDE_WINDOW"
+          },
+          "alt:liv:w131-ren": {
+            "hash": "6138bfae3b91feb3aea8469af220dd400865cbfedb397f3ec615eefe9ae9be7b",
+            "code": "SEAT_IDENTITY_MISMATCH"
+          },
+          "r:liv:w131-ren": {
+            "hash": "4788d854238132601e72dfcaa5087a5c6b916e3588462edec97bfdf3dd94f716",
+            "code": "RESERVED"
+          },
+          "early:liv:w131-aya": {
+            "hash": "96f28695d7756f0cd02027087c8befbd344923b5e9b62df450acbf3e91289078",
+            "code": "OUTSIDE_WINDOW"
+          },
+          "alt:liv:w131-aya": {
+            "hash": "0ce693e6b1730dae8b8b146194037bb441c439aad93bf413f20585c126d93747",
+            "code": "SEAT_IDENTITY_MISMATCH"
+          },
+          "r:liv:w131-aya": {
+            "hash": "0a80d0ad98e9156b6053ab3f5c1c1110f22de534dd4ccd7f9c555bff570e55e6",
+            "code": "RESERVED"
+          }
+        },
+        "journal": [
+          {
+            "seq": 1,
+            "code": "RESERVED",
+            "command_hash": "e8be8ab68e7827bda81e7f6859ab76fedabd557ef0fffa50837b8983f39a6e15",
+            "actor": "liv:w131-mio"
+          },
+          {
+            "seq": 2,
+            "code": "RESERVED",
+            "command_hash": "4788d854238132601e72dfcaa5087a5c6b916e3588462edec97bfdf3dd94f716",
+            "actor": "liv:w131-ren"
+          },
+          {
+            "seq": 3,
+            "code": "RESERVED",
+            "command_hash": "0a80d0ad98e9156b6053ab3f5c1c1110f22de534dd4ccd7f9c555bff570e55e6",
+            "actor": "liv:w131-aya"
+          }
+        ]
+      },
+      "pass": true
+    },
+    {
+      "name": "changed payload same ID",
+      "expected": "COMMAND_ID_CONFLICT",
+      "observed": "COMMAND_ID_CONFLICT",
+      "pass": true
+    },
+    {
+      "name": "all held",
+      "expected": 3,
+      "observed": 3,
+      "pass": true
+    },
+    {
+      "name": "no stock consumed",
+      "expected": 3,
+      "observed": 3,
+      "pass": true
+    },
+    {
+      "name": "restored 3 held",
+      "expected": 3,
+      "observed": 3,
+      "pass": true
+    },
+    {
+      "name": "cross branch",
+      "expected": "SCOPE_MISMATCH",
+      "observed": "SCOPE_MISMATCH",
+      "pass": true
+    },
+    {
+      "name": "stale",
+      "expected": "STALE_REVISION",
+      "observed": "STALE_REVISION",
+      "pass": true
+    },
+    {
+      "name": "late",
+      "expected": "OUTSIDE_WINDOW",
+      "observed": "OUTSIDE_WINDOW",
+      "pass": true
+    },
+    {
+      "name": "candidate evidence",
+      "expected": "EVIDENCE_UNRESOLVED",
+      "observed": "EVIDENCE_UNRESOLVED",
+      "pass": true
+    },
+    {
+      "name": "budget over",
+      "expected": "TIME_BUDGET_INVALID",
+      "observed": "TIME_BUDGET_INVALID",
+      "pass": true
+    },
+    {
+      "name": "completion at end",
+      "expected": "COMPLETED_FIXTURE",
+      "observed": "COMPLETED_FIXTURE",
+      "pass": true
+    },
+    {
+      "name": "retry completion",
+      "expected": "COMPLETED_FIXTURE",
+      "observed": "COMPLETED_FIXTURE",
+      "pass": true
+    },
+    {
+      "name": "no double consume",
+      "expected": {
+        "layout": "A-alt78",
+        "mode": "synthetic",
+        "world": "fixture:W131",
+        "branch": "fixture:isolated",
+        "rev": 4,
+        "stock": 2,
+        "holds": {
+          "liv:w131-ren": "cand:A-alt78:seat-E:R01",
+          "liv:w131-aya": "cand:A-alt78:seat-W:R01"
+        },
+        "state": {
+          "liv:w131-mio": "COMPLETED",
+          "liv:w131-ren": "RESERVED",
+          "liv:w131-aya": "RESERVED"
+        },
+        "receipts": {
+          "early:liv:w131-mio": {
+            "hash": "4a5372c64e471072d84ad59cdc975a64e09ba796056eb1d78480cc439dea04e9",
+            "code": "OUTSIDE_WINDOW"
+          },
+          "alt:liv:w131-mio": {
+            "hash": "8f78d4058a7590ac5853cdda0fded2e0fffa3652358b6cfb2ebcfb713c6865bc",
+            "code": "SEAT_IDENTITY_MISMATCH"
+          },
+          "r:liv:w131-mio": {
+            "hash": "e8be8ab68e7827bda81e7f6859ab76fedabd557ef0fffa50837b8983f39a6e15",
+            "code": "RESERVED"
+          },
+          "early:liv:w131-ren": {
+            "hash": "dc63cdfc79e991509a6cbae473442725191b71c873756bd33e7bcd8623de36b8",
+            "code": "OUTSIDE_WINDOW"
+          },
+          "alt:liv:w131-ren": {
+            "hash": "6138bfae3b91feb3aea8469af220dd400865cbfedb397f3ec615eefe9ae9be7b",
+            "code": "SEAT_IDENTITY_MISMATCH"
+          },
+          "r:liv:w131-ren": {
+            "hash": "4788d854238132601e72dfcaa5087a5c6b916e3588462edec97bfdf3dd94f716",
+            "code": "RESERVED"
+          },
+          "early:liv:w131-aya": {
+            "hash": "96f28695d7756f0cd02027087c8befbd344923b5e9b62df450acbf3e91289078",
+            "code": "OUTSIDE_WINDOW"
+          },
+          "alt:liv:w131-aya": {
+            "hash": "0ce693e6b1730dae8b8b146194037bb441c439aad93bf413f20585c126d93747",
+            "code": "SEAT_IDENTITY_MISMATCH"
+          },
+          "r:liv:w131-aya": {
+            "hash": "0a80d0ad98e9156b6053ab3f5c1c1110f22de534dd4ccd7f9c555bff570e55e6",
+            "code": "RESERVED"
+          },
+          "branch:liv:w131-mio": {
+            "hash": "38b44ee66cd7333c9999715a3334e046a98cca309887938fd8682fb67269ede9",
+            "code": "SCOPE_MISMATCH"
+          },
+          "stale:liv:w131-mio": {
+            "hash": "40d645bfe00eac8457484fbeaeb1c879eca3965091d794b34100b60fe7a86e92",
+            "code": "STALE_REVISION"
+          },
+          "late:liv:w131-mio": {
+            "hash": "41656581e4d67b6ae84c8e0f3110c1ec53bb24edd2b0ff25519a38bdff68a059",
+            "code": "OUTSIDE_WINDOW"
+          },
+          "bad:liv:w131-mio": {
+            "hash": "14728c1c23a4c3f2084f209a04cb7f9f04c1decdee18b6d15c1c782ee617f9a7",
+            "code": "EVIDENCE_UNRESOLVED"
+          },
+          "over:liv:w131-mio": {
+            "hash": "3ac35147af8f19b69b9fcaa20bf4a9b9222d785cb570ccda441f4487abfacd92",
+            "code": "TIME_BUDGET_INVALID"
+          },
+          "complete:liv:w131-mio": {
+            "hash": "0ddfd3937c2caee7c2aa43808c518bf898e676a6c26fad747e10f6386e566170",
+            "code": "COMPLETED_FIXTURE"
+          }
+        },
+        "journal": [
+          {
+            "seq": 1,
+            "code": "RESERVED",
+            "command_hash": "e8be8ab68e7827bda81e7f6859ab76fedabd557ef0fffa50837b8983f39a6e15",
+            "actor": "liv:w131-mio"
+          },
+          {
+            "seq": 2,
+            "code": "RESERVED",
+            "command_hash": "4788d854238132601e72dfcaa5087a5c6b916e3588462edec97bfdf3dd94f716",
+            "actor": "liv:w131-ren"
+          },
+          {
+            "seq": 3,
+            "code": "RESERVED",
+            "command_hash": "0a80d0ad98e9156b6053ab3f5c1c1110f22de534dd4ccd7f9c555bff570e55e6",
+            "actor": "liv:w131-aya"
+          },
+          {
+            "seq": 4,
+            "code": "COMPLETED_FIXTURE",
+            "command_hash": "0ddfd3937c2caee7c2aa43808c518bf898e676a6c26fad747e10f6386e566170",
+            "actor": "liv:w131-mio"
+          }
+        ]
+      },
+      "observed": {
+        "layout": "A-alt78",
+        "mode": "synthetic",
+        "world": "fixture:W131",
+        "branch": "fixture:isolated",
+        "rev": 4,
+        "stock": 2,
+        "holds": {
+          "liv:w131-ren": "cand:A-alt78:seat-E:R01",
+          "liv:w131-aya": "cand:A-alt78:seat-W:R01"
+        },
+        "state": {
+          "liv:w131-mio": "COMPLETED",
+          "liv:w131-ren": "RESERVED",
+          "liv:w131-aya": "RESERVED"
+        },
+        "receipts": {
+          "early:liv:w131-mio": {
+            "hash": "4a5372c64e471072d84ad59cdc975a64e09ba796056eb1d78480cc439dea04e9",
+            "code": "OUTSIDE_WINDOW"
+          },
+          "alt:liv:w131-mio": {
+            "hash": "8f78d4058a7590ac5853cdda0fded2e0fffa3652358b6cfb2ebcfb713c6865bc",
+            "code": "SEAT_IDENTITY_MISMATCH"
+          },
+          "r:liv:w131-mio": {
+            "hash": "e8be8ab68e7827bda81e7f6859ab76fedabd557ef0fffa50837b8983f39a6e15",
+            "code": "RESERVED"
+          },
+          "early:liv:w131-ren": {
+            "hash": "dc63cdfc79e991509a6cbae473442725191b71c873756bd33e7bcd8623de36b8",
+            "code": "OUTSIDE_WINDOW"
+          },
+          "alt:liv:w131-ren": {
+            "hash": "6138bfae3b91feb3aea8469af220dd400865cbfedb397f3ec615eefe9ae9be7b",
+            "code": "SEAT_IDENTITY_MISMATCH"
+          },
+          "r:liv:w131-ren": {
+            "hash": "4788d854238132601e72dfcaa5087a5c6b916e3588462edec97bfdf3dd94f716",
+            "code": "RESERVED"
+          },
+          "early:liv:w131-aya": {
+            "hash": "96f28695d7756f0cd02027087c8befbd344923b5e9b62df450acbf3e91289078",
+            "code": "OUTSIDE_WINDOW"
+          },
+          "alt:liv:w131-aya": {
+            "hash": "0ce693e6b1730dae8b8b146194037bb441c439aad93bf413f20585c126d93747",
+            "code": "SEAT_IDENTITY_MISMATCH"
+          },
+          "r:liv:w131-aya": {
+            "hash": "0a80d0ad98e9156b6053ab3f5c1c1110f22de534dd4ccd7f9c555bff570e55e6",
+            "code": "RESERVED"
+          },
+          "branch:liv:w131-mio": {
+            "hash": "38b44ee66cd7333c9999715a3334e046a98cca309887938fd8682fb67269ede9",
+            "code": "SCOPE_MISMATCH"
+          },
+          "stale:liv:w131-mio": {
+            "hash": "40d645bfe00eac8457484fbeaeb1c879eca3965091d794b34100b60fe7a86e92",
+            "code": "STALE_REVISION"
+          },
+          "late:liv:w131-mio": {
+            "hash": "41656581e4d67b6ae84c8e0f3110c1ec53bb24edd2b0ff25519a38bdff68a059",
+            "code": "OUTSIDE_WINDOW"
+          },
+          "bad:liv:w131-mio": {
+            "hash": "14728c1c23a4c3f2084f209a04cb7f9f04c1decdee18b6d15c1c782ee617f9a7",
+            "code": "EVIDENCE_UNRESOLVED"
+          },
+          "over:liv:w131-mio": {
+            "hash": "3ac35147af8f19b69b9fcaa20bf4a9b9222d785cb570ccda441f4487abfacd92",
+            "code": "TIME_BUDGET_INVALID"
+          },
+          "complete:liv:w131-mio": {
+            "hash": "0ddfd3937c2caee7c2aa43808c518bf898e676a6c26fad747e10f6386e566170",
+            "code": "COMPLETED_FIXTURE"
+          }
+        },
+        "journal": [
+          {
+            "seq": 1,
+            "code": "RESERVED",
+            "command_hash": "e8be8ab68e7827bda81e7f6859ab76fedabd557ef0fffa50837b8983f39a6e15",
+            "actor": "liv:w131-mio"
+          },
+          {
+            "seq": 2,
+            "code": "RESERVED",
+            "command_hash": "4788d854238132601e72dfcaa5087a5c6b916e3588462edec97bfdf3dd94f716",
+            "actor": "liv:w131-ren"
+          },
+          {
+            "seq": 3,
+            "code": "RESERVED",
+            "command_hash": "0a80d0ad98e9156b6053ab3f5c1c1110f22de534dd4ccd7f9c555bff570e55e6",
+            "actor": "liv:w131-aya"
+          },
+          {
+            "seq": 4,
+            "code": "COMPLETED_FIXTURE",
+            "command_hash": "0ddfd3937c2caee7c2aa43808c518bf898e676a6c26fad747e10f6386e566170",
+            "actor": "liv:w131-mio"
+          }
+        ]
+      },
+      "pass": true
+    },
+    {
+      "name": "cancel",
+      "expected": "CANCELLED",
+      "observed": "CANCELLED",
+      "pass": true
+    },
+    {
+      "name": "cancelled cannot complete",
+      "expected": "NO_RESERVATION",
+      "observed": "NO_RESERVATION",
+      "pass": true
+    },
+    {
+      "name": "remaining stock",
+      "expected": 2,
+      "observed": 2,
+      "pass": true
+    },
+    {
+      "name": "terminal no reacquire",
+      "expected": "OUTSIDE_WINDOW",
+      "observed": "OUTSIDE_WINDOW",
+      "pass": true
+    },
+    {
+      "name": "actual product not claimed",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "name": "early reject",
+      "expected": "OUTSIDE_WINDOW",
+      "observed": "OUTSIDE_WINDOW",
+      "pass": true
+    },
+    {
+      "name": "wrong alternative",
+      "expected": "SEAT_IDENTITY_MISMATCH",
+      "observed": "SEAT_IDENTITY_MISMATCH",
+      "pass": true
+    },
+    {
+      "name": "reserve",
+      "expected": "RESERVED",
+      "observed": "RESERVED",
+      "pass": true
+    },
+    {
+      "name": "retry same",
+      "expected": "RESERVED",
+      "observed": "RESERVED",
+      "pass": true
+    },
+    {
+      "name": "retry unchanged snapshot",
+      "expected": {
+        "layout": "B-full-test-room",
+        "mode": "candidate",
+        "world": "fixture:W131",
+        "branch": "fixture:isolated",
+        "rev": 1,
+        "stock": 3,
+        "holds": {
+          "liv:w131-aya": "cand:B-full-test-room:seat-W:R01"
+        },
+        "state": {
+          "liv:w131-aya": "RESERVED"
+        },
+        "receipts": {
+          "early:liv:w131-aya": {
+            "hash": "dade6777170ee76221113355a9312c040b1a4e8e01bae3c56da63a5e66f31047",
+            "code": "OUTSIDE_WINDOW"
+          },
+          "alt:liv:w131-aya": {
+            "hash": "a6515418755a052a0d1a734ac661fa26c56d7a5a3ebadd0dd08ad4c2a24a8f94",
+            "code": "SEAT_IDENTITY_MISMATCH"
+          },
+          "r:liv:w131-aya": {
+            "hash": "8f04a73c682eacffafb888aab2598d3756676812d920f423034032b1c06dd742",
+            "code": "RESERVED"
+          }
+        },
+        "journal": [
+          {
+            "seq": 1,
+            "code": "RESERVED",
+            "command_hash": "8f04a73c682eacffafb888aab2598d3756676812d920f423034032b1c06dd742",
+            "actor": "liv:w131-aya"
+          }
+        ]
+      },
+      "observed": {
+        "layout": "B-full-test-room",
+        "mode": "candidate",
+        "world": "fixture:W131",
+        "branch": "fixture:isolated",
+        "rev": 1,
+        "stock": 3,
+        "holds": {
+          "liv:w131-aya": "cand:B-full-test-room:seat-W:R01"
+        },
+        "state": {
+          "liv:w131-aya": "RESERVED"
+        },
+        "receipts": {
+          "early:liv:w131-aya": {
+            "hash": "dade6777170ee76221113355a9312c040b1a4e8e01bae3c56da63a5e66f31047",
+            "code": "OUTSIDE_WINDOW"
+          },
+          "alt:liv:w131-aya": {
+            "hash": "a6515418755a052a0d1a734ac661fa26c56d7a5a3ebadd0dd08ad4c2a24a8f94",
+            "code": "SEAT_IDENTITY_MISMATCH"
+          },
+          "r:liv:w131-aya": {
+            "hash": "8f04a73c682eacffafb888aab2598d3756676812d920f423034032b1c06dd742",
+            "code": "RESERVED"
+          }
+        },
+        "journal": [
+          {
+            "seq": 1,
+            "code": "RESERVED",
+            "command_hash": "8f04a73c682eacffafb888aab2598d3756676812d920f423034032b1c06dd742",
+            "actor": "liv:w131-aya"
+          }
+        ]
+      },
+      "pass": true
+    },
+    {
+      "name": "changed payload same ID",
+      "expected": "COMMAND_ID_CONFLICT",
+      "observed": "COMMAND_ID_CONFLICT",
+      "pass": true
+    },
+    {
+      "name": "early reject",
+      "expected": "OUTSIDE_WINDOW",
+      "observed": "OUTSIDE_WINDOW",
+      "pass": true
+    },
+    {
+      "name": "wrong alternative",
+      "expected": "SEAT_IDENTITY_MISMATCH",
+      "observed": "SEAT_IDENTITY_MISMATCH",
+      "pass": true
+    },
+    {
+      "name": "reserve",
+      "expected": "RESERVED",
+      "observed": "RESERVED",
+      "pass": true
+    },
+    {
+      "name": "retry same",
+      "expected": "RESERVED",
+      "observed": "RESERVED",
+      "pass": true
+    },
+    {
+      "name": "retry unchanged snapshot",
+      "expected": {
+        "layout": "B-full-test-room",
+        "mode": "candidate",
+        "world": "fixture:W131",
+        "branch": "fixture:isolated",
+        "rev": 2,
+        "stock": 3,
+        "holds": {
+          "liv:w131-aya": "cand:B-full-test-room:seat-W:R01",
+          "liv:w131-ren": "cand:B-full-test-room:seat-E:R01"
+        },
+        "state": {
+          "liv:w131-aya": "RESERVED",
+          "liv:w131-ren": "RESERVED"
+        },
+        "receipts": {
+          "early:liv:w131-aya": {
+            "hash": "dade6777170ee76221113355a9312c040b1a4e8e01bae3c56da63a5e66f31047",
+            "code": "OUTSIDE_WINDOW"
+          },
+          "alt:liv:w131-aya": {
+            "hash": "a6515418755a052a0d1a734ac661fa26c56d7a5a3ebadd0dd08ad4c2a24a8f94",
+            "code": "SEAT_IDENTITY_MISMATCH"
+          },
+          "r:liv:w131-aya": {
+            "hash": "8f04a73c682eacffafb888aab2598d3756676812d920f423034032b1c06dd742",
+            "code": "RESERVED"
+          },
+          "early:liv:w131-ren": {
+            "hash": "78ced3ad193c8590aa9e175c1534dd655f77d9df9fb9ca262155bae0466cb979",
+            "code": "OUTSIDE_WINDOW"
+          },
+          "alt:liv:w131-ren": {
+            "hash": "54930cde81fcaa6e826663e4548df5935144acbd803b8b713ce6b2e67cc12858",
+            "code": "SEAT_IDENTITY_MISMATCH"
+          },
+          "r:liv:w131-ren": {
+            "hash": "5c324f9765b01ca3823280119a9f9e917b93823bded3d066e613ef5083b32532",
+            "code": "RESERVED"
+          }
+        },
+        "journal": [
+          {
+            "seq": 1,
+            "code": "RESERVED",
+            "command_hash": "8f04a73c682eacffafb888aab2598d3756676812d920f423034032b1c06dd742",
+            "actor": "liv:w131-aya"
+          },
+          {
+            "seq": 2,
+            "code": "RESERVED",
+            "command_hash": "5c324f9765b01ca3823280119a9f9e917b93823bded3d066e613ef5083b32532",
+            "actor": "liv:w131-ren"
+          }
+        ]
+      },
+      "observed": {
+        "layout": "B-full-test-room",
+        "mode": "candidate",
+        "world": "fixture:W131",
+        "branch": "fixture:isolated",
+        "rev": 2,
+        "stock": 3,
+        "holds": {
+          "liv:w131-aya": "cand:B-full-test-room:seat-W:R01",
+          "liv:w131-ren": "cand:B-full-test-room:seat-E:R01"
+        },
+        "state": {
+          "liv:w131-aya": "RESERVED",
+          "liv:w131-ren": "RESERVED"
+        },
+        "receipts": {
+          "early:liv:w131-aya": {
+            "hash": "dade6777170ee76221113355a9312c040b1a4e8e01bae3c56da63a5e66f31047",
+            "code": "OUTSIDE_WINDOW"
+          },
+          "alt:liv:w131-aya": {
+            "hash": "a6515418755a052a0d1a734ac661fa26c56d7a5a3ebadd0dd08ad4c2a24a8f94",
+            "code": "SEAT_IDENTITY_MISMATCH"
+          },
+          "r:liv:w131-aya": {
+            "hash": "8f04a73c682eacffafb888aab2598d3756676812d920f423034032b1c06dd742",
+            "code": "RESERVED"
+          },
+          "early:liv:w131-ren": {
+            "hash": "78ced3ad193c8590aa9e175c1534dd655f77d9df9fb9ca262155bae0466cb979",
+            "code": "OUTSIDE_WINDOW"
+          },
+          "alt:liv:w131-ren": {
+            "hash": "54930cde81fcaa6e826663e4548df5935144acbd803b8b713ce6b2e67cc12858",
+            "code": "SEAT_IDENTITY_MISMATCH"
+          },
+          "r:liv:w131-ren": {
+            "hash": "5c324f9765b01ca3823280119a9f9e917b93823bded3d066e613ef5083b32532",
+            "code": "RESERVED"
+          }
+        },
+        "journal": [
+          {
+            "seq": 1,
+            "code": "RESERVED",
+            "command_hash": "8f04a73c682eacffafb888aab2598d3756676812d920f423034032b1c06dd742",
+            "actor": "liv:w131-aya"
+          },
+          {
+            "seq": 2,
+            "code": "RESERVED",
+            "command_hash": "5c324f9765b01ca3823280119a9f9e917b93823bded3d066e613ef5083b32532",
+            "actor": "liv:w131-ren"
+          }
+        ]
+      },
+      "pass": true
+    },
+    {
+      "name": "changed payload same ID",
+      "expected": "COMMAND_ID_CONFLICT",
+      "observed": "COMMAND_ID_CONFLICT",
+      "pass": true
+    },
+    {
+      "name": "early reject",
+      "expected": "OUTSIDE_WINDOW",
+      "observed": "OUTSIDE_WINDOW",
+      "pass": true
+    },
+    {
+      "name": "wrong alternative",
+      "expected": "SEAT_IDENTITY_MISMATCH",
+      "observed": "SEAT_IDENTITY_MISMATCH",
+      "pass": true
+    },
+    {
+      "name": "reserve",
+      "expected": "RESERVED",
+      "observed": "RESERVED",
+      "pass": true
+    },
+    {
+      "name": "retry same",
+      "expected": "RESERVED",
+      "observed": "RESERVED",
+      "pass": true
+    },
+    {
+      "name": "retry unchanged snapshot",
+      "expected": {
+        "layout": "B-full-test-room",
+        "mode": "candidate",
+        "world": "fixture:W131",
+        "branch": "fixture:isolated",
+        "rev": 3,
+        "stock": 3,
+        "holds": {
+          "liv:w131-aya": "cand:B-full-test-room:seat-W:R01",
+          "liv:w131-ren": "cand:B-full-test-room:seat-E:R01",
+          "liv:w131-mio": "cand:B-full-test-room:seat-N:R01"
+        },
+        "state": {
+          "liv:w131-aya": "RESERVED",
+          "liv:w131-ren": "RESERVED",
+          "liv:w131-mio": "RESERVED"
+        },
+        "receipts": {
+          "early:liv:w131-aya": {
+            "hash": "dade6777170ee76221113355a9312c040b1a4e8e01bae3c56da63a5e66f31047",
+            "code": "OUTSIDE_WINDOW"
+          },
+          "alt:liv:w131-aya": {
+            "hash": "a6515418755a052a0d1a734ac661fa26c56d7a5a3ebadd0dd08ad4c2a24a8f94",
+            "code": "SEAT_IDENTITY_MISMATCH"
+          },
+          "r:liv:w131-aya": {
+            "hash": "8f04a73c682eacffafb888aab2598d3756676812d920f423034032b1c06dd742",
+            "code": "RESERVED"
+          },
+          "early:liv:w131-ren": {
+            "hash": "78ced3ad193c8590aa9e175c1534dd655f77d9df9fb9ca262155bae0466cb979",
+            "code": "OUTSIDE_WINDOW"
+          },
+          "alt:liv:w131-ren": {
+            "hash": "54930cde81fcaa6e826663e4548df5935144acbd803b8b713ce6b2e67cc12858",
+            "code": "SEAT_IDENTITY_MISMATCH"
+          },
+          "r:liv:w131-ren": {
+            "hash": "5c324f9765b01ca3823280119a9f9e917b93823bded3d066e613ef5083b32532",
+            "code": "RESERVED"
+          },
+          "early:liv:w131-mio": {
+            "hash": "f9e14b141aa2aa6b2ff405a5ca813383e714d94d83f09d66bdf8c132f9e49152",
+            "code": "OUTSIDE_WINDOW"
+          },
+          "alt:liv:w131-mio": {
+            "hash": "85e70fe610dbda25d82b1db67cd38d31a958c4fe40f16291507f221784a1141d",
+            "code": "SEAT_IDENTITY_MISMATCH"
+          },
+          "r:liv:w131-mio": {
+            "hash": "b69e10b6e237689bcdb22a48773327c71f12805103229005cdf72b5bc3b0bbbd",
+            "code": "RESERVED"
+          }
+        },
+        "journal": [
+          {
+            "seq": 1,
+            "code": "RESERVED",
+            "command_hash": "8f04a73c682eacffafb888aab2598d3756676812d920f423034032b1c06dd742",
+            "actor": "liv:w131-aya"
+          },
+          {
+            "seq": 2,
+            "code": "RESERVED",
+            "command_hash": "5c324f9765b01ca3823280119a9f9e917b93823bded3d066e613ef5083b32532",
+            "actor": "liv:w131-ren"
+          },
+          {
+            "seq": 3,
+            "code": "RESERVED",
+            "command_hash": "b69e10b6e237689bcdb22a48773327c71f12805103229005cdf72b5bc3b0bbbd",
+            "actor": "liv:w131-mio"
+          }
+        ]
+      },
+      "observed": {
+        "layout": "B-full-test-room",
+        "mode": "candidate",
+        "world": "fixture:W131",
+        "branch": "fixture:isolated",
+        "rev": 3,
+        "stock": 3,
+        "holds": {
+          "liv:w131-aya": "cand:B-full-test-room:seat-W:R01",
+          "liv:w131-ren": "cand:B-full-test-room:seat-E:R01",
+          "liv:w131-mio": "cand:B-full-test-room:seat-N:R01"
+        },
+        "state": {
+          "liv:w131-aya": "RESERVED",
+          "liv:w131-ren": "RESERVED",
+          "liv:w131-mio": "RESERVED"
+        },
+        "receipts": {
+          "early:liv:w131-aya": {
+            "hash": "dade6777170ee76221113355a9312c040b1a4e8e01bae3c56da63a5e66f31047",
+            "code": "OUTSIDE_WINDOW"
+          },
+          "alt:liv:w131-aya": {
+            "hash": "a6515418755a052a0d1a734ac661fa26c56d7a5a3ebadd0dd08ad4c2a24a8f94",
+            "code": "SEAT_IDENTITY_MISMATCH"
+          },
+          "r:liv:w131-aya": {
+            "hash": "8f04a73c682eacffafb888aab2598d3756676812d920f423034032b1c06dd742",
+            "code": "RESERVED"
+          },
+          "early:liv:w131-ren": {
+            "hash": "78ced3ad193c8590aa9e175c1534dd655f77d9df9fb9ca262155bae0466cb979",
+            "code": "OUTSIDE_WINDOW"
+          },
+          "alt:liv:w131-ren": {
+            "hash": "54930cde81fcaa6e826663e4548df5935144acbd803b8b713ce6b2e67cc12858",
+            "code": "SEAT_IDENTITY_MISMATCH"
+          },
+          "r:liv:w131-ren": {
+            "hash": "5c324f9765b01ca3823280119a9f9e917b93823bded3d066e613ef5083b32532",
+            "code": "RESERVED"
+          },
+          "early:liv:w131-mio": {
+            "hash": "f9e14b141aa2aa6b2ff405a5ca813383e714d94d83f09d66bdf8c132f9e49152",
+            "code": "OUTSIDE_WINDOW"
+          },
+          "alt:liv:w131-mio": {
+            "hash": "85e70fe610dbda25d82b1db67cd38d31a958c4fe40f16291507f221784a1141d",
+            "code": "SEAT_IDENTITY_MISMATCH"
+          },
+          "r:liv:w131-mio": {
+            "hash": "b69e10b6e237689bcdb22a48773327c71f12805103229005cdf72b5bc3b0bbbd",
+            "code": "RESERVED"
+          }
+        },
+        "journal": [
+          {
+            "seq": 1,
+            "code": "RESERVED",
+            "command_hash": "8f04a73c682eacffafb888aab2598d3756676812d920f423034032b1c06dd742",
+            "actor": "liv:w131-aya"
+          },
+          {
+            "seq": 2,
+            "code": "RESERVED",
+            "command_hash": "5c324f9765b01ca3823280119a9f9e917b93823bded3d066e613ef5083b32532",
+            "actor": "liv:w131-ren"
+          },
+          {
+            "seq": 3,
+            "code": "RESERVED",
+            "command_hash": "b69e10b6e237689bcdb22a48773327c71f12805103229005cdf72b5bc3b0bbbd",
+            "actor": "liv:w131-mio"
+          }
+        ]
+      },
+      "pass": true
+    },
+    {
+      "name": "changed payload same ID",
+      "expected": "COMMAND_ID_CONFLICT",
+      "observed": "COMMAND_ID_CONFLICT",
+      "pass": true
+    },
+    {
+      "name": "all held",
+      "expected": 3,
+      "observed": 3,
+      "pass": true
+    },
+    {
+      "name": "no stock consumed",
+      "expected": 3,
+      "observed": 3,
+      "pass": true
+    },
+    {
+      "name": "restored 3 held",
+      "expected": 3,
+      "observed": 3,
+      "pass": true
+    },
+    {
+      "name": "cross branch",
+      "expected": "SCOPE_MISMATCH",
+      "observed": "SCOPE_MISMATCH",
+      "pass": true
+    },
+    {
+      "name": "stale",
+      "expected": "STALE_REVISION",
+      "observed": "STALE_REVISION",
+      "pass": true
+    },
+    {
+      "name": "late",
+      "expected": "OUTSIDE_WINDOW",
+      "observed": "OUTSIDE_WINDOW",
+      "pass": true
+    },
+    {
+      "name": "completion at end",
+      "expected": "CANDIDATE_NOT_EXECUTION",
+      "observed": "CANDIDATE_NOT_EXECUTION",
+      "pass": true
+    },
+    {
+      "name": "retry completion",
+      "expected": "CANDIDATE_NOT_EXECUTION",
+      "observed": "CANDIDATE_NOT_EXECUTION",
+      "pass": true
+    },
+    {
+      "name": "no double consume",
+      "expected": {
+        "layout": "B-full-test-room",
+        "mode": "candidate",
+        "world": "fixture:W131",
+        "branch": "fixture:isolated",
+        "rev": 3,
+        "stock": 3,
+        "holds": {
+          "liv:w131-aya": "cand:B-full-test-room:seat-W:R01",
+          "liv:w131-ren": "cand:B-full-test-room:seat-E:R01",
+          "liv:w131-mio": "cand:B-full-test-room:seat-N:R01"
+        },
+        "state": {
+          "liv:w131-aya": "RESERVED",
+          "liv:w131-ren": "RESERVED",
+          "liv:w131-mio": "RESERVED"
+        },
+        "receipts": {
+          "early:liv:w131-aya": {
+            "hash": "dade6777170ee76221113355a9312c040b1a4e8e01bae3c56da63a5e66f31047",
+            "code": "OUTSIDE_WINDOW"
+          },
+          "alt:liv:w131-aya": {
+            "hash": "a6515418755a052a0d1a734ac661fa26c56d7a5a3ebadd0dd08ad4c2a24a8f94",
+            "code": "SEAT_IDENTITY_MISMATCH"
+          },
+          "r:liv:w131-aya": {
+            "hash": "8f04a73c682eacffafb888aab2598d3756676812d920f423034032b1c06dd742",
+            "code": "RESERVED"
+          },
+          "early:liv:w131-ren": {
+            "hash": "78ced3ad193c8590aa9e175c1534dd655f77d9df9fb9ca262155bae0466cb979",
+            "code": "OUTSIDE_WINDOW"
+          },
+          "alt:liv:w131-ren": {
+            "hash": "54930cde81fcaa6e826663e4548df5935144acbd803b8b713ce6b2e67cc12858",
+            "code": "SEAT_IDENTITY_MISMATCH"
+          },
+          "r:liv:w131-ren": {
+            "hash": "5c324f9765b01ca3823280119a9f9e917b93823bded3d066e613ef5083b32532",
+            "code": "RESERVED"
+          },
+          "early:liv:w131-mio": {
+            "hash": "f9e14b141aa2aa6b2ff405a5ca813383e714d94d83f09d66bdf8c132f9e49152",
+            "code": "OUTSIDE_WINDOW"
+          },
+          "alt:liv:w131-mio": {
+            "hash": "85e70fe610dbda25d82b1db67cd38d31a958c4fe40f16291507f221784a1141d",
+            "code": "SEAT_IDENTITY_MISMATCH"
+          },
+          "r:liv:w131-mio": {
+            "hash": "b69e10b6e237689bcdb22a48773327c71f12805103229005cdf72b5bc3b0bbbd",
+            "code": "RESERVED"
+          },
+          "branch:liv:w131-aya": {
+            "hash": "938aac3c4aa1316815cefd9dd55138308515b9372e8b0f682dba21a385459928",
+            "code": "SCOPE_MISMATCH"
+          },
+          "stale:liv:w131-aya": {
+            "hash": "baac76bdcdeb492f8acb8ea04066a229c8dea62bf49f74884e62937d26655a56",
+            "code": "STALE_REVISION"
+          },
+          "late:liv:w131-aya": {
+            "hash": "391b1697ec4e8871205d730c1b4faa8ab88d85219d55d73c79e1a2f920ee7025",
+            "code": "OUTSIDE_WINDOW"
+          },
+          "complete:liv:w131-aya": {
+            "hash": "4da516dcb57212139241da876d89b346d21f8346bb4205990a4fb46a632a1a58",
+            "code": "CANDIDATE_NOT_EXECUTION"
+          }
+        },
+        "journal": [
+          {
+            "seq": 1,
+            "code": "RESERVED",
+            "command_hash": "8f04a73c682eacffafb888aab2598d3756676812d920f423034032b1c06dd742",
+            "actor": "liv:w131-aya"
+          },
+          {
+            "seq": 2,
+            "code": "RESERVED",
+            "command_hash": "5c324f9765b01ca3823280119a9f9e917b93823bded3d066e613ef5083b32532",
+            "actor": "liv:w131-ren"
+          },
+          {
+            "seq": 3,
+            "code": "RESERVED",
+            "command_hash": "b69e10b6e237689bcdb22a48773327c71f12805103229005cdf72b5bc3b0bbbd",
+            "actor": "liv:w131-mio"
+          }
+        ]
+      },
+      "observed": {
+        "layout": "B-full-test-room",
+        "mode": "candidate",
+        "world": "fixture:W131",
+        "branch": "fixture:isolated",
+        "rev": 3,
+        "stock": 3,
+        "holds": {
+          "liv:w131-aya": "cand:B-full-test-room:seat-W:R01",
+          "liv:w131-ren": "cand:B-full-test-room:seat-E:R01",
+          "liv:w131-mio": "cand:B-full-test-room:seat-N:R01"
+        },
+        "state": {
+          "liv:w131-aya": "RESERVED",
+          "liv:w131-ren": "RESERVED",
+          "liv:w131-mio": "RESERVED"
+        },
+        "receipts": {
+          "early:liv:w131-aya": {
+            "hash": "dade6777170ee76221113355a9312c040b1a4e8e01bae3c56da63a5e66f31047",
+            "code": "OUTSIDE_WINDOW"
+          },
+          "alt:liv:w131-aya": {
+            "hash": "a6515418755a052a0d1a734ac661fa26c56d7a5a3ebadd0dd08ad4c2a24a8f94",
+            "code": "SEAT_IDENTITY_MISMATCH"
+          },
+          "r:liv:w131-aya": {
+            "hash": "8f04a73c682eacffafb888aab2598d3756676812d920f423034032b1c06dd742",
+            "code": "RESERVED"
+          },
+          "early:liv:w131-ren": {
+            "hash": "78ced3ad193c8590aa9e175c1534dd655f77d9df9fb9ca262155bae0466cb979",
+            "code": "OUTSIDE_WINDOW"
+          },
+          "alt:liv:w131-ren": {
+            "hash": "54930cde81fcaa6e826663e4548df5935144acbd803b8b713ce6b2e67cc12858",
+            "code": "SEAT_IDENTITY_MISMATCH"
+          },
+          "r:liv:w131-ren": {
+            "hash": "5c324f9765b01ca3823280119a9f9e917b93823bded3d066e613ef5083b32532",
+            "code": "RESERVED"
+          },
+          "early:liv:w131-mio": {
+            "hash": "f9e14b141aa2aa6b2ff405a5ca813383e714d94d83f09d66bdf8c132f9e49152",
+            "code": "OUTSIDE_WINDOW"
+          },
+          "alt:liv:w131-mio": {
+            "hash": "85e70fe610dbda25d82b1db67cd38d31a958c4fe40f16291507f221784a1141d",
+            "code": "SEAT_IDENTITY_MISMATCH"
+          },
+          "r:liv:w131-mio": {
+            "hash": "b69e10b6e237689bcdb22a48773327c71f12805103229005cdf72b5bc3b0bbbd",
+            "code": "RESERVED"
+          },
+          "branch:liv:w131-aya": {
+            "hash": "938aac3c4aa1316815cefd9dd55138308515b9372e8b0f682dba21a385459928",
+            "code": "SCOPE_MISMATCH"
+          },
+          "stale:liv:w131-aya": {
+            "hash": "baac76bdcdeb492f8acb8ea04066a229c8dea62bf49f74884e62937d26655a56",
+            "code": "STALE_REVISION"
+          },
+          "late:liv:w131-aya": {
+            "hash": "391b1697ec4e8871205d730c1b4faa8ab88d85219d55d73c79e1a2f920ee7025",
+            "code": "OUTSIDE_WINDOW"
+          },
+          "complete:liv:w131-aya": {
+            "hash": "4da516dcb57212139241da876d89b346d21f8346bb4205990a4fb46a632a1a58",
+            "code": "CANDIDATE_NOT_EXECUTION"
+          }
+        },
+        "journal": [
+          {
+            "seq": 1,
+            "code": "RESERVED",
+            "command_hash": "8f04a73c682eacffafb888aab2598d3756676812d920f423034032b1c06dd742",
+            "actor": "liv:w131-aya"
+          },
+          {
+            "seq": 2,
+            "code": "RESERVED",
+            "command_hash": "5c324f9765b01ca3823280119a9f9e917b93823bded3d066e613ef5083b32532",
+            "actor": "liv:w131-ren"
+          },
+          {
+            "seq": 3,
+            "code": "RESERVED",
+            "command_hash": "b69e10b6e237689bcdb22a48773327c71f12805103229005cdf72b5bc3b0bbbd",
+            "actor": "liv:w131-mio"
+          }
+        ]
+      },
+      "pass": true
+    },
+    {
+      "name": "cancel",
+      "expected": "CANCELLED",
+      "observed": "CANCELLED",
+      "pass": true
+    },
+    {
+      "name": "cancelled cannot complete",
+      "expected": "NO_RESERVATION",
+      "observed": "NO_RESERVATION",
+      "pass": true
+    },
+    {
+      "name": "remaining stock",
+      "expected": 3,
+      "observed": 3,
+      "pass": true
+    },
+    {
+      "name": "terminal no reacquire",
+      "expected": "OUTSIDE_WINDOW",
+      "observed": "OUTSIDE_WINDOW",
+      "pass": true
+    },
+    {
+      "name": "actual product not claimed",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "name": "early reject",
+      "expected": "OUTSIDE_WINDOW",
+      "observed": "OUTSIDE_WINDOW",
+      "pass": true
+    },
+    {
+      "name": "wrong alternative",
+      "expected": "SEAT_IDENTITY_MISMATCH",
+      "observed": "SEAT_IDENTITY_MISMATCH",
+      "pass": true
+    },
+    {
+      "name": "reserve",
+      "expected": "RESERVED",
+      "observed": "RESERVED",
+      "pass": true
+    },
+    {
+      "name": "retry same",
+      "expected": "RESERVED",
+      "observed": "RESERVED",
+      "pass": true
+    },
+    {
+      "name": "retry unchanged snapshot",
+      "expected": {
+        "layout": "B-full-test-room",
+        "mode": "candidate",
+        "world": "fixture:W131",
+        "branch": "fixture:isolated",
+        "rev": 1,
+        "stock": 3,
+        "holds": {
+          "liv:w131-mio": "cand:B-full-test-room:seat-N:R01"
+        },
+        "state": {
+          "liv:w131-mio": "RESERVED"
+        },
+        "receipts": {
+          "early:liv:w131-mio": {
+            "hash": "b5f85416079aa877b37350d5cd4523aa31ef62f2c8c81f082be24d23f048daa4",
+            "code": "OUTSIDE_WINDOW"
+          },
+          "alt:liv:w131-mio": {
+            "hash": "c52d46cf9de1fdce53ddae27a8993ac32f1fd8fe18e728c3cfce6491a7f8f74d",
+            "code": "SEAT_IDENTITY_MISMATCH"
+          },
+          "r:liv:w131-mio": {
+            "hash": "517aa86d4f235675875058a3e87ce547965df17783694cafb4d17da53996dc83",
+            "code": "RESERVED"
+          }
+        },
+        "journal": [
+          {
+            "seq": 1,
+            "code": "RESERVED",
+            "command_hash": "517aa86d4f235675875058a3e87ce547965df17783694cafb4d17da53996dc83",
+            "actor": "liv:w131-mio"
+          }
+        ]
+      },
+      "observed": {
+        "layout": "B-full-test-room",
+        "mode": "candidate",
+        "world": "fixture:W131",
+        "branch": "fixture:isolated",
+        "rev": 1,
+        "stock": 3,
+        "holds": {
+          "liv:w131-mio": "cand:B-full-test-room:seat-N:R01"
+        },
+        "state": {
+          "liv:w131-mio": "RESERVED"
+        },
+        "receipts": {
+          "early:liv:w131-mio": {
+            "hash": "b5f85416079aa877b37350d5cd4523aa31ef62f2c8c81f082be24d23f048daa4",
+            "code": "OUTSIDE_WINDOW"
+          },
+          "alt:liv:w131-mio": {
+            "hash": "c52d46cf9de1fdce53ddae27a8993ac32f1fd8fe18e728c3cfce6491a7f8f74d",
+            "code": "SEAT_IDENTITY_MISMATCH"
+          },
+          "r:liv:w131-mio": {
+            "hash": "517aa86d4f235675875058a3e87ce547965df17783694cafb4d17da53996dc83",
+            "code": "RESERVED"
+          }
+        },
+        "journal": [
+          {
+            "seq": 1,
+            "code": "RESERVED",
+            "command_hash": "517aa86d4f235675875058a3e87ce547965df17783694cafb4d17da53996dc83",
+            "actor": "liv:w131-mio"
+          }
+        ]
+      },
+      "pass": true
+    },
+    {
+      "name": "changed payload same ID",
+      "expected": "COMMAND_ID_CONFLICT",
+      "observed": "COMMAND_ID_CONFLICT",
+      "pass": true
+    },
+    {
+      "name": "early reject",
+      "expected": "OUTSIDE_WINDOW",
+      "observed": "OUTSIDE_WINDOW",
+      "pass": true
+    },
+    {
+      "name": "wrong alternative",
+      "expected": "SEAT_IDENTITY_MISMATCH",
+      "observed": "SEAT_IDENTITY_MISMATCH",
+      "pass": true
+    },
+    {
+      "name": "reserve",
+      "expected": "RESERVED",
+      "observed": "RESERVED",
+      "pass": true
+    },
+    {
+      "name": "retry same",
+      "expected": "RESERVED",
+      "observed": "RESERVED",
+      "pass": true
+    },
+    {
+      "name": "retry unchanged snapshot",
+      "expected": {
+        "layout": "B-full-test-room",
+        "mode": "candidate",
+        "world": "fixture:W131",
+        "branch": "fixture:isolated",
+        "rev": 2,
+        "stock": 3,
+        "holds": {
+          "liv:w131-mio": "cand:B-full-test-room:seat-N:R01",
+          "liv:w131-ren": "cand:B-full-test-room:seat-E:R01"
+        },
+        "state": {
+          "liv:w131-mio": "RESERVED",
+          "liv:w131-ren": "RESERVED"
+        },
+        "receipts": {
+          "early:liv:w131-mio": {
+            "hash": "b5f85416079aa877b37350d5cd4523aa31ef62f2c8c81f082be24d23f048daa4",
+            "code": "OUTSIDE_WINDOW"
+          },
+          "alt:liv:w131-mio": {
+            "hash": "c52d46cf9de1fdce53ddae27a8993ac32f1fd8fe18e728c3cfce6491a7f8f74d",
+            "code": "SEAT_IDENTITY_MISMATCH"
+          },
+          "r:liv:w131-mio": {
+            "hash": "517aa86d4f235675875058a3e87ce547965df17783694cafb4d17da53996dc83",
+            "code": "RESERVED"
+          },
+          "early:liv:w131-ren": {
+            "hash": "78ced3ad193c8590aa9e175c1534dd655f77d9df9fb9ca262155bae0466cb979",
+            "code": "OUTSIDE_WINDOW"
+          },
+          "alt:liv:w131-ren": {
+            "hash": "54930cde81fcaa6e826663e4548df5935144acbd803b8b713ce6b2e67cc12858",
+            "code": "SEAT_IDENTITY_MISMATCH"
+          },
+          "r:liv:w131-ren": {
+            "hash": "5c324f9765b01ca3823280119a9f9e917b93823bded3d066e613ef5083b32532",
+            "code": "RESERVED"
+          }
+        },
+        "journal": [
+          {
+            "seq": 1,
+            "code": "RESERVED",
+            "command_hash": "517aa86d4f235675875058a3e87ce547965df17783694cafb4d17da53996dc83",
+            "actor": "liv:w131-mio"
+          },
+          {
+            "seq": 2,
+            "code": "RESERVED",
+            "command_hash": "5c324f9765b01ca3823280119a9f9e917b93823bded3d066e613ef5083b32532",
+            "actor": "liv:w131-ren"
+          }
+        ]
+      },
+      "observed": {
+        "layout": "B-full-test-room",
+        "mode": "candidate",
+        "world": "fixture:W131",
+        "branch": "fixture:isolated",
+        "rev": 2,
+        "stock": 3,
+        "holds": {
+          "liv:w131-mio": "cand:B-full-test-room:seat-N:R01",
+          "liv:w131-ren": "cand:B-full-test-room:seat-E:R01"
+        },
+        "state": {
+          "liv:w131-mio": "RESERVED",
+          "liv:w131-ren": "RESERVED"
+        },
+        "receipts": {
+          "early:liv:w131-mio": {
+            "hash": "b5f85416079aa877b37350d5cd4523aa31ef62f2c8c81f082be24d23f048daa4",
+            "code": "OUTSIDE_WINDOW"
+          },
+          "alt:liv:w131-mio": {
+            "hash": "c52d46cf9de1fdce53ddae27a8993ac32f1fd8fe18e728c3cfce6491a7f8f74d",
+            "code": "SEAT_IDENTITY_MISMATCH"
+          },
+          "r:liv:w131-mio": {
+            "hash": "517aa86d4f235675875058a3e87ce547965df17783694cafb4d17da53996dc83",
+            "code": "RESERVED"
+          },
+          "early:liv:w131-ren": {
+            "hash": "78ced3ad193c8590aa9e175c1534dd655f77d9df9fb9ca262155bae0466cb979",
+            "code": "OUTSIDE_WINDOW"
+          },
+          "alt:liv:w131-ren": {
+            "hash": "54930cde81fcaa6e826663e4548df5935144acbd803b8b713ce6b2e67cc12858",
+            "code": "SEAT_IDENTITY_MISMATCH"
+          },
+          "r:liv:w131-ren": {
+            "hash": "5c324f9765b01ca3823280119a9f9e917b93823bded3d066e613ef5083b32532",
+            "code": "RESERVED"
+          }
+        },
+        "journal": [
+          {
+            "seq": 1,
+            "code": "RESERVED",
+            "command_hash": "517aa86d4f235675875058a3e87ce547965df17783694cafb4d17da53996dc83",
+            "actor": "liv:w131-mio"
+          },
+          {
+            "seq": 2,
+            "code": "RESERVED",
+            "command_hash": "5c324f9765b01ca3823280119a9f9e917b93823bded3d066e613ef5083b32532",
+            "actor": "liv:w131-ren"
+          }
+        ]
+      },
+      "pass": true
+    },
+    {
+      "name": "changed payload same ID",
+      "expected": "COMMAND_ID_CONFLICT",
+      "observed": "COMMAND_ID_CONFLICT",
+      "pass": true
+    },
+    {
+      "name": "early reject",
+      "expected": "OUTSIDE_WINDOW",
+      "observed": "OUTSIDE_WINDOW",
+      "pass": true
+    },
+    {
+      "name": "wrong alternative",
+      "expected": "SEAT_IDENTITY_MISMATCH",
+      "observed": "SEAT_IDENTITY_MISMATCH",
+      "pass": true
+    },
+    {
+      "name": "reserve",
+      "expected": "RESERVED",
+      "observed": "RESERVED",
+      "pass": true
+    },
+    {
+      "name": "retry same",
+      "expected": "RESERVED",
+      "observed": "RESERVED",
+      "pass": true
+    },
+    {
+      "name": "retry unchanged snapshot",
+      "expected": {
+        "layout": "B-full-test-room",
+        "mode": "candidate",
+        "world": "fixture:W131",
+        "branch": "fixture:isolated",
+        "rev": 3,
+        "stock": 3,
+        "holds": {
+          "liv:w131-mio": "cand:B-full-test-room:seat-N:R01",
+          "liv:w131-ren": "cand:B-full-test-room:seat-E:R01",
+          "liv:w131-aya": "cand:B-full-test-room:seat-W:R01"
+        },
+        "state": {
+          "liv:w131-mio": "RESERVED",
+          "liv:w131-ren": "RESERVED",
+          "liv:w131-aya": "RESERVED"
+        },
+        "receipts": {
+          "early:liv:w131-mio": {
+            "hash": "b5f85416079aa877b37350d5cd4523aa31ef62f2c8c81f082be24d23f048daa4",
+            "code": "OUTSIDE_WINDOW"
+          },
+          "alt:liv:w131-mio": {
+            "hash": "c52d46cf9de1fdce53ddae27a8993ac32f1fd8fe18e728c3cfce6491a7f8f74d",
+            "code": "SEAT_IDENTITY_MISMATCH"
+          },
+          "r:liv:w131-mio": {
+            "hash": "517aa86d4f235675875058a3e87ce547965df17783694cafb4d17da53996dc83",
+            "code": "RESERVED"
+          },
+          "early:liv:w131-ren": {
+            "hash": "78ced3ad193c8590aa9e175c1534dd655f77d9df9fb9ca262155bae0466cb979",
+            "code": "OUTSIDE_WINDOW"
+          },
+          "alt:liv:w131-ren": {
+            "hash": "54930cde81fcaa6e826663e4548df5935144acbd803b8b713ce6b2e67cc12858",
+            "code": "SEAT_IDENTITY_MISMATCH"
+          },
+          "r:liv:w131-ren": {
+            "hash": "5c324f9765b01ca3823280119a9f9e917b93823bded3d066e613ef5083b32532",
+            "code": "RESERVED"
+          },
+          "early:liv:w131-aya": {
+            "hash": "8c712a0d07b1ee77296d89f2b90e0fea94a9110068ecab91ac442efe00c9909d",
+            "code": "OUTSIDE_WINDOW"
+          },
+          "alt:liv:w131-aya": {
+            "hash": "ccc175fb1efaf8cd883fe77b6ff996bc0775d87fd6d8cdc564296294939eb636",
+            "code": "SEAT_IDENTITY_MISMATCH"
+          },
+          "r:liv:w131-aya": {
+            "hash": "a180639024ac2efe79d45525094c30f00d9e7180371bbc89819442bf5108541a",
+            "code": "RESERVED"
+          }
+        },
+        "journal": [
+          {
+            "seq": 1,
+            "code": "RESERVED",
+            "command_hash": "517aa86d4f235675875058a3e87ce547965df17783694cafb4d17da53996dc83",
+            "actor": "liv:w131-mio"
+          },
+          {
+            "seq": 2,
+            "code": "RESERVED",
+            "command_hash": "5c324f9765b01ca3823280119a9f9e917b93823bded3d066e613ef5083b32532",
+            "actor": "liv:w131-ren"
+          },
+          {
+            "seq": 3,
+            "code": "RESERVED",
+            "command_hash": "a180639024ac2efe79d45525094c30f00d9e7180371bbc89819442bf5108541a",
+            "actor": "liv:w131-aya"
+          }
+        ]
+      },
+      "observed": {
+        "layout": "B-full-test-room",
+        "mode": "candidate",
+        "world": "fixture:W131",
+        "branch": "fixture:isolated",
+        "rev": 3,
+        "stock": 3,
+        "holds": {
+          "liv:w131-mio": "cand:B-full-test-room:seat-N:R01",
+          "liv:w131-ren": "cand:B-full-test-room:seat-E:R01",
+          "liv:w131-aya": "cand:B-full-test-room:seat-W:R01"
+        },
+        "state": {
+          "liv:w131-mio": "RESERVED",
+          "liv:w131-ren": "RESERVED",
+          "liv:w131-aya": "RESERVED"
+        },
+        "receipts": {
+          "early:liv:w131-mio": {
+            "hash": "b5f85416079aa877b37350d5cd4523aa31ef62f2c8c81f082be24d23f048daa4",
+            "code": "OUTSIDE_WINDOW"
+          },
+          "alt:liv:w131-mio": {
+            "hash": "c52d46cf9de1fdce53ddae27a8993ac32f1fd8fe18e728c3cfce6491a7f8f74d",
+            "code": "SEAT_IDENTITY_MISMATCH"
+          },
+          "r:liv:w131-mio": {
+            "hash": "517aa86d4f235675875058a3e87ce547965df17783694cafb4d17da53996dc83",
+            "code": "RESERVED"
+          },
+          "early:liv:w131-ren": {
+            "hash": "78ced3ad193c8590aa9e175c1534dd655f77d9df9fb9ca262155bae0466cb979",
+            "code": "OUTSIDE_WINDOW"
+          },
+          "alt:liv:w131-ren": {
+            "hash": "54930cde81fcaa6e826663e4548df5935144acbd803b8b713ce6b2e67cc12858",
+            "code": "SEAT_IDENTITY_MISMATCH"
+          },
+          "r:liv:w131-ren": {
+            "hash": "5c324f9765b01ca3823280119a9f9e917b93823bded3d066e613ef5083b32532",
+            "code": "RESERVED"
+          },
+          "early:liv:w131-aya": {
+            "hash": "8c712a0d07b1ee77296d89f2b90e0fea94a9110068ecab91ac442efe00c9909d",
+            "code": "OUTSIDE_WINDOW"
+          },
+          "alt:liv:w131-aya": {
+            "hash": "ccc175fb1efaf8cd883fe77b6ff996bc0775d87fd6d8cdc564296294939eb636",
+            "code": "SEAT_IDENTITY_MISMATCH"
+          },
+          "r:liv:w131-aya": {
+            "hash": "a180639024ac2efe79d45525094c30f00d9e7180371bbc89819442bf5108541a",
+            "code": "RESERVED"
+          }
+        },
+        "journal": [
+          {
+            "seq": 1,
+            "code": "RESERVED",
+            "command_hash": "517aa86d4f235675875058a3e87ce547965df17783694cafb4d17da53996dc83",
+            "actor": "liv:w131-mio"
+          },
+          {
+            "seq": 2,
+            "code": "RESERVED",
+            "command_hash": "5c324f9765b01ca3823280119a9f9e917b93823bded3d066e613ef5083b32532",
+            "actor": "liv:w131-ren"
+          },
+          {
+            "seq": 3,
+            "code": "RESERVED",
+            "command_hash": "a180639024ac2efe79d45525094c30f00d9e7180371bbc89819442bf5108541a",
+            "actor": "liv:w131-aya"
+          }
+        ]
+      },
+      "pass": true
+    },
+    {
+      "name": "changed payload same ID",
+      "expected": "COMMAND_ID_CONFLICT",
+      "observed": "COMMAND_ID_CONFLICT",
+      "pass": true
+    },
+    {
+      "name": "all held",
+      "expected": 3,
+      "observed": 3,
+      "pass": true
+    },
+    {
+      "name": "no stock consumed",
+      "expected": 3,
+      "observed": 3,
+      "pass": true
+    },
+    {
+      "name": "restored 3 held",
+      "expected": 3,
+      "observed": 3,
+      "pass": true
+    },
+    {
+      "name": "cross branch",
+      "expected": "SCOPE_MISMATCH",
+      "observed": "SCOPE_MISMATCH",
+      "pass": true
+    },
+    {
+      "name": "stale",
+      "expected": "STALE_REVISION",
+      "observed": "STALE_REVISION",
+      "pass": true
+    },
+    {
+      "name": "late",
+      "expected": "OUTSIDE_WINDOW",
+      "observed": "OUTSIDE_WINDOW",
+      "pass": true
+    },
+    {
+      "name": "completion at end",
+      "expected": "CANDIDATE_NOT_EXECUTION",
+      "observed": "CANDIDATE_NOT_EXECUTION",
+      "pass": true
+    },
+    {
+      "name": "retry completion",
+      "expected": "CANDIDATE_NOT_EXECUTION",
+      "observed": "CANDIDATE_NOT_EXECUTION",
+      "pass": true
+    },
+    {
+      "name": "no double consume",
+      "expected": {
+        "layout": "B-full-test-room",
+        "mode": "candidate",
+        "world": "fixture:W131",
+        "branch": "fixture:isolated",
+        "rev": 3,
+        "stock": 3,
+        "holds": {
+          "liv:w131-mio": "cand:B-full-test-room:seat-N:R01",
+          "liv:w131-ren": "cand:B-full-test-room:seat-E:R01",
+          "liv:w131-aya": "cand:B-full-test-room:seat-W:R01"
+        },
+        "state": {
+          "liv:w131-mio": "RESERVED",
+          "liv:w131-ren": "RESERVED",
+          "liv:w131-aya": "RESERVED"
+        },
+        "receipts": {
+          "early:liv:w131-mio": {
+            "hash": "b5f85416079aa877b37350d5cd4523aa31ef62f2c8c81f082be24d23f048daa4",
+            "code": "OUTSIDE_WINDOW"
+          },
+          "alt:liv:w131-mio": {
+            "hash": "c52d46cf9de1fdce53ddae27a8993ac32f1fd8fe18e728c3cfce6491a7f8f74d",
+            "code": "SEAT_IDENTITY_MISMATCH"
+          },
+          "r:liv:w131-mio": {
+            "hash": "517aa86d4f235675875058a3e87ce547965df17783694cafb4d17da53996dc83",
+            "code": "RESERVED"
+          },
+          "early:liv:w131-ren": {
+            "hash": "78ced3ad193c8590aa9e175c1534dd655f77d9df9fb9ca262155bae0466cb979",
+            "code": "OUTSIDE_WINDOW"
+          },
+          "alt:liv:w131-ren": {
+            "hash": "54930cde81fcaa6e826663e4548df5935144acbd803b8b713ce6b2e67cc12858",
+            "code": "SEAT_IDENTITY_MISMATCH"
+          },
+          "r:liv:w131-ren": {
+            "hash": "5c324f9765b01ca3823280119a9f9e917b93823bded3d066e613ef5083b32532",
+            "code": "RESERVED"
+          },
+          "early:liv:w131-aya": {
+            "hash": "8c712a0d07b1ee77296d89f2b90e0fea94a9110068ecab91ac442efe00c9909d",
+            "code": "OUTSIDE_WINDOW"
+          },
+          "alt:liv:w131-aya": {
+            "hash": "ccc175fb1efaf8cd883fe77b6ff996bc0775d87fd6d8cdc564296294939eb636",
+            "code": "SEAT_IDENTITY_MISMATCH"
+          },
+          "r:liv:w131-aya": {
+            "hash": "a180639024ac2efe79d45525094c30f00d9e7180371bbc89819442bf5108541a",
+            "code": "RESERVED"
+          },
+          "branch:liv:w131-mio": {
+            "hash": "4ab20eda903d74b5d652857f1c8d00b96dcc09fec0ed027d4ac578f6ace35cb7",
+            "code": "SCOPE_MISMATCH"
+          },
+          "stale:liv:w131-mio": {
+            "hash": "e8c46441c260cc91c286d1dd9ddc6c73df71c5a446d8f7dea4314cb594e78faa",
+            "code": "STALE_REVISION"
+          },
+          "late:liv:w131-mio": {
+            "hash": "9748ce09112e7dd8c21bc01b30838701ed842f1ccd3c977d7894d6ff58410f8c",
+            "code": "OUTSIDE_WINDOW"
+          },
+          "complete:liv:w131-mio": {
+            "hash": "7b822b667b30d6140672090e163af17bf43486ae6b0e476b621de6627e82a225",
+            "code": "CANDIDATE_NOT_EXECUTION"
+          }
+        },
+        "journal": [
+          {
+            "seq": 1,
+            "code": "RESERVED",
+            "command_hash": "517aa86d4f235675875058a3e87ce547965df17783694cafb4d17da53996dc83",
+            "actor": "liv:w131-mio"
+          },
+          {
+            "seq": 2,
+            "code": "RESERVED",
+            "command_hash": "5c324f9765b01ca3823280119a9f9e917b93823bded3d066e613ef5083b32532",
+            "actor": "liv:w131-ren"
+          },
+          {
+            "seq": 3,
+            "code": "RESERVED",
+            "command_hash": "a180639024ac2efe79d45525094c30f00d9e7180371bbc89819442bf5108541a",
+            "actor": "liv:w131-aya"
+          }
+        ]
+      },
+      "observed": {
+        "layout": "B-full-test-room",
+        "mode": "candidate",
+        "world": "fixture:W131",
+        "branch": "fixture:isolated",
+        "rev": 3,
+        "stock": 3,
+        "holds": {
+          "liv:w131-mio": "cand:B-full-test-room:seat-N:R01",
+          "liv:w131-ren": "cand:B-full-test-room:seat-E:R01",
+          "liv:w131-aya": "cand:B-full-test-room:seat-W:R01"
+        },
+        "state": {
+          "liv:w131-mio": "RESERVED",
+          "liv:w131-ren": "RESERVED",
+          "liv:w131-aya": "RESERVED"
+        },
+        "receipts": {
+          "early:liv:w131-mio": {
+            "hash": "b5f85416079aa877b37350d5cd4523aa31ef62f2c8c81f082be24d23f048daa4",
+            "code": "OUTSIDE_WINDOW"
+          },
+          "alt:liv:w131-mio": {
+            "hash": "c52d46cf9de1fdce53ddae27a8993ac32f1fd8fe18e728c3cfce6491a7f8f74d",
+            "code": "SEAT_IDENTITY_MISMATCH"
+          },
+          "r:liv:w131-mio": {
+            "hash": "517aa86d4f235675875058a3e87ce547965df17783694cafb4d17da53996dc83",
+            "code": "RESERVED"
+          },
+          "early:liv:w131-ren": {
+            "hash": "78ced3ad193c8590aa9e175c1534dd655f77d9df9fb9ca262155bae0466cb979",
+            "code": "OUTSIDE_WINDOW"
+          },
+          "alt:liv:w131-ren": {
+            "hash": "54930cde81fcaa6e826663e4548df5935144acbd803b8b713ce6b2e67cc12858",
+            "code": "SEAT_IDENTITY_MISMATCH"
+          },
+          "r:liv:w131-ren": {
+            "hash": "5c324f9765b01ca3823280119a9f9e917b93823bded3d066e613ef5083b32532",
+            "code": "RESERVED"
+          },
+          "early:liv:w131-aya": {
+            "hash": "8c712a0d07b1ee77296d89f2b90e0fea94a9110068ecab91ac442efe00c9909d",
+            "code": "OUTSIDE_WINDOW"
+          },
+          "alt:liv:w131-aya": {
+            "hash": "ccc175fb1efaf8cd883fe77b6ff996bc0775d87fd6d8cdc564296294939eb636",
+            "code": "SEAT_IDENTITY_MISMATCH"
+          },
+          "r:liv:w131-aya": {
+            "hash": "a180639024ac2efe79d45525094c30f00d9e7180371bbc89819442bf5108541a",
+            "code": "RESERVED"
+          },
+          "branch:liv:w131-mio": {
+            "hash": "4ab20eda903d74b5d652857f1c8d00b96dcc09fec0ed027d4ac578f6ace35cb7",
+            "code": "SCOPE_MISMATCH"
+          },
+          "stale:liv:w131-mio": {
+            "hash": "e8c46441c260cc91c286d1dd9ddc6c73df71c5a446d8f7dea4314cb594e78faa",
+            "code": "STALE_REVISION"
+          },
+          "late:liv:w131-mio": {
+            "hash": "9748ce09112e7dd8c21bc01b30838701ed842f1ccd3c977d7894d6ff58410f8c",
+            "code": "OUTSIDE_WINDOW"
+          },
+          "complete:liv:w131-mio": {
+            "hash": "7b822b667b30d6140672090e163af17bf43486ae6b0e476b621de6627e82a225",
+            "code": "CANDIDATE_NOT_EXECUTION"
+          }
+        },
+        "journal": [
+          {
+            "seq": 1,
+            "code": "RESERVED",
+            "command_hash": "517aa86d4f235675875058a3e87ce547965df17783694cafb4d17da53996dc83",
+            "actor": "liv:w131-mio"
+          },
+          {
+            "seq": 2,
+            "code": "RESERVED",
+            "command_hash": "5c324f9765b01ca3823280119a9f9e917b93823bded3d066e613ef5083b32532",
+            "actor": "liv:w131-ren"
+          },
+          {
+            "seq": 3,
+            "code": "RESERVED",
+            "command_hash": "a180639024ac2efe79d45525094c30f00d9e7180371bbc89819442bf5108541a",
+            "actor": "liv:w131-aya"
+          }
+        ]
+      },
+      "pass": true
+    },
+    {
+      "name": "cancel",
+      "expected": "CANCELLED",
+      "observed": "CANCELLED",
+      "pass": true
+    },
+    {
+      "name": "cancelled cannot complete",
+      "expected": "NO_RESERVATION",
+      "observed": "NO_RESERVATION",
+      "pass": true
+    },
+    {
+      "name": "remaining stock",
+      "expected": 3,
+      "observed": 3,
+      "pass": true
+    },
+    {
+      "name": "terminal no reacquire",
+      "expected": "OUTSIDE_WINDOW",
+      "observed": "OUTSIDE_WINDOW",
+      "pass": true
+    },
+    {
+      "name": "actual product not claimed",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "name": "early reject",
+      "expected": "OUTSIDE_WINDOW",
+      "observed": "OUTSIDE_WINDOW",
+      "pass": true
+    },
+    {
+      "name": "wrong alternative",
+      "expected": "SEAT_IDENTITY_MISMATCH",
+      "observed": "SEAT_IDENTITY_MISMATCH",
+      "pass": true
+    },
+    {
+      "name": "reserve",
+      "expected": "RESERVED",
+      "observed": "RESERVED",
+      "pass": true
+    },
+    {
+      "name": "retry same",
+      "expected": "RESERVED",
+      "observed": "RESERVED",
+      "pass": true
+    },
+    {
+      "name": "retry unchanged snapshot",
+      "expected": {
+        "layout": "B-full-test-room",
+        "mode": "synthetic",
+        "world": "fixture:W131",
+        "branch": "fixture:isolated",
+        "rev": 1,
+        "stock": 3,
+        "holds": {
+          "liv:w131-aya": "cand:B-full-test-room:seat-W:R01"
+        },
+        "state": {
+          "liv:w131-aya": "RESERVED"
+        },
+        "receipts": {
+          "early:liv:w131-aya": {
+            "hash": "dade6777170ee76221113355a9312c040b1a4e8e01bae3c56da63a5e66f31047",
+            "code": "OUTSIDE_WINDOW"
+          },
+          "alt:liv:w131-aya": {
+            "hash": "a6515418755a052a0d1a734ac661fa26c56d7a5a3ebadd0dd08ad4c2a24a8f94",
+            "code": "SEAT_IDENTITY_MISMATCH"
+          },
+          "r:liv:w131-aya": {
+            "hash": "8f04a73c682eacffafb888aab2598d3756676812d920f423034032b1c06dd742",
+            "code": "RESERVED"
+          }
+        },
+        "journal": [
+          {
+            "seq": 1,
+            "code": "RESERVED",
+            "command_hash": "8f04a73c682eacffafb888aab2598d3756676812d920f423034032b1c06dd742",
+            "actor": "liv:w131-aya"
+          }
+        ]
+      },
+      "observed": {
+        "layout": "B-full-test-room",
+        "mode": "synthetic",
+        "world": "fixture:W131",
+        "branch": "fixture:isolated",
+        "rev": 1,
+        "stock": 3,
+        "holds": {
+          "liv:w131-aya": "cand:B-full-test-room:seat-W:R01"
+        },
+        "state": {
+          "liv:w131-aya": "RESERVED"
+        },
+        "receipts": {
+          "early:liv:w131-aya": {
+            "hash": "dade6777170ee76221113355a9312c040b1a4e8e01bae3c56da63a5e66f31047",
+            "code": "OUTSIDE_WINDOW"
+          },
+          "alt:liv:w131-aya": {
+            "hash": "a6515418755a052a0d1a734ac661fa26c56d7a5a3ebadd0dd08ad4c2a24a8f94",
+            "code": "SEAT_IDENTITY_MISMATCH"
+          },
+          "r:liv:w131-aya": {
+            "hash": "8f04a73c682eacffafb888aab2598d3756676812d920f423034032b1c06dd742",
+            "code": "RESERVED"
+          }
+        },
+        "journal": [
+          {
+            "seq": 1,
+            "code": "RESERVED",
+            "command_hash": "8f04a73c682eacffafb888aab2598d3756676812d920f423034032b1c06dd742",
+            "actor": "liv:w131-aya"
+          }
+        ]
+      },
+      "pass": true
+    },
+    {
+      "name": "changed payload same ID",
+      "expected": "COMMAND_ID_CONFLICT",
+      "observed": "COMMAND_ID_CONFLICT",
+      "pass": true
+    },
+    {
+      "name": "early reject",
+      "expected": "OUTSIDE_WINDOW",
+      "observed": "OUTSIDE_WINDOW",
+      "pass": true
+    },
+    {
+      "name": "wrong alternative",
+      "expected": "SEAT_IDENTITY_MISMATCH",
+      "observed": "SEAT_IDENTITY_MISMATCH",
+      "pass": true
+    },
+    {
+      "name": "reserve",
+      "expected": "RESERVED",
+      "observed": "RESERVED",
+      "pass": true
+    },
+    {
+      "name": "retry same",
+      "expected": "RESERVED",
+      "observed": "RESERVED",
+      "pass": true
+    },
+    {
+      "name": "retry unchanged snapshot",
+      "expected": {
+        "layout": "B-full-test-room",
+        "mode": "synthetic",
+        "world": "fixture:W131",
+        "branch": "fixture:isolated",
+        "rev": 2,
+        "stock": 3,
+        "holds": {
+          "liv:w131-aya": "cand:B-full-test-room:seat-W:R01",
+          "liv:w131-ren": "cand:B-full-test-room:seat-E:R01"
+        },
+        "state": {
+          "liv:w131-aya": "RESERVED",
+          "liv:w131-ren": "RESERVED"
+        },
+        "receipts": {
+          "early:liv:w131-aya": {
+            "hash": "dade6777170ee76221113355a9312c040b1a4e8e01bae3c56da63a5e66f31047",
+            "code": "OUTSIDE_WINDOW"
+          },
+          "alt:liv:w131-aya": {
+            "hash": "a6515418755a052a0d1a734ac661fa26c56d7a5a3ebadd0dd08ad4c2a24a8f94",
+            "code": "SEAT_IDENTITY_MISMATCH"
+          },
+          "r:liv:w131-aya": {
+            "hash": "8f04a73c682eacffafb888aab2598d3756676812d920f423034032b1c06dd742",
+            "code": "RESERVED"
+          },
+          "early:liv:w131-ren": {
+            "hash": "78ced3ad193c8590aa9e175c1534dd655f77d9df9fb9ca262155bae0466cb979",
+            "code": "OUTSIDE_WINDOW"
+          },
+          "alt:liv:w131-ren": {
+            "hash": "54930cde81fcaa6e826663e4548df5935144acbd803b8b713ce6b2e67cc12858",
+            "code": "SEAT_IDENTITY_MISMATCH"
+          },
+          "r:liv:w131-ren": {
+            "hash": "5c324f9765b01ca3823280119a9f9e917b93823bded3d066e613ef5083b32532",
+            "code": "RESERVED"
+          }
+        },
+        "journal": [
+          {
+            "seq": 1,
+            "code": "RESERVED",
+            "command_hash": "8f04a73c682eacffafb888aab2598d3756676812d920f423034032b1c06dd742",
+            "actor": "liv:w131-aya"
+          },
+          {
+            "seq": 2,
+            "code": "RESERVED",
+            "command_hash": "5c324f9765b01ca3823280119a9f9e917b93823bded3d066e613ef5083b32532",
+            "actor": "liv:w131-ren"
+          }
+        ]
+      },
+      "observed": {
+        "layout": "B-full-test-room",
+        "mode": "synthetic",
+        "world": "fixture:W131",
+        "branch": "fixture:isolated",
+        "rev": 2,
+        "stock": 3,
+        "holds": {
+          "liv:w131-aya": "cand:B-full-test-room:seat-W:R01",
+          "liv:w131-ren": "cand:B-full-test-room:seat-E:R01"
+        },
+        "state": {
+          "liv:w131-aya": "RESERVED",
+          "liv:w131-ren": "RESERVED"
+        },
+        "receipts": {
+          "early:liv:w131-aya": {
+            "hash": "dade6777170ee76221113355a9312c040b1a4e8e01bae3c56da63a5e66f31047",
+            "code": "OUTSIDE_WINDOW"
+          },
+          "alt:liv:w131-aya": {
+            "hash": "a6515418755a052a0d1a734ac661fa26c56d7a5a3ebadd0dd08ad4c2a24a8f94",
+            "code": "SEAT_IDENTITY_MISMATCH"
+          },
+          "r:liv:w131-aya": {
+            "hash": "8f04a73c682eacffafb888aab2598d3756676812d920f423034032b1c06dd742",
+            "code": "RESERVED"
+          },
+          "early:liv:w131-ren": {
+            "hash": "78ced3ad193c8590aa9e175c1534dd655f77d9df9fb9ca262155bae0466cb979",
+            "code": "OUTSIDE_WINDOW"
+          },
+          "alt:liv:w131-ren": {
+            "hash": "54930cde81fcaa6e826663e4548df5935144acbd803b8b713ce6b2e67cc12858",
+            "code": "SEAT_IDENTITY_MISMATCH"
+          },
+          "r:liv:w131-ren": {
+            "hash": "5c324f9765b01ca3823280119a9f9e917b93823bded3d066e613ef5083b32532",
+            "code": "RESERVED"
+          }
+        },
+        "journal": [
+          {
+            "seq": 1,
+            "code": "RESERVED",
+            "command_hash": "8f04a73c682eacffafb888aab2598d3756676812d920f423034032b1c06dd742",
+            "actor": "liv:w131-aya"
+          },
+          {
+            "seq": 2,
+            "code": "RESERVED",
+            "command_hash": "5c324f9765b01ca3823280119a9f9e917b93823bded3d066e613ef5083b32532",
+            "actor": "liv:w131-ren"
+          }
+        ]
+      },
+      "pass": true
+    },
+    {
+      "name": "changed payload same ID",
+      "expected": "COMMAND_ID_CONFLICT",
+      "observed": "COMMAND_ID_CONFLICT",
+      "pass": true
+    },
+    {
+      "name": "early reject",
+      "expected": "OUTSIDE_WINDOW",
+      "observed": "OUTSIDE_WINDOW",
+      "pass": true
+    },
+    {
+      "name": "wrong alternative",
+      "expected": "SEAT_IDENTITY_MISMATCH",
+      "observed": "SEAT_IDENTITY_MISMATCH",
+      "pass": true
+    },
+    {
+      "name": "reserve",
+      "expected": "RESERVED",
+      "observed": "RESERVED",
+      "pass": true
+    },
+    {
+      "name": "retry same",
+      "expected": "RESERVED",
+      "observed": "RESERVED",
+      "pass": true
+    },
+    {
+      "name": "retry unchanged snapshot",
+      "expected": {
+        "layout": "B-full-test-room",
+        "mode": "synthetic",
+        "world": "fixture:W131",
+        "branch": "fixture:isolated",
+        "rev": 3,
+        "stock": 3,
+        "holds": {
+          "liv:w131-aya": "cand:B-full-test-room:seat-W:R01",
+          "liv:w131-ren": "cand:B-full-test-room:seat-E:R01",
+          "liv:w131-mio": "cand:B-full-test-room:seat-N:R01"
+        },
+        "state": {
+          "liv:w131-aya": "RESERVED",
+          "liv:w131-ren": "RESERVED",
+          "liv:w131-mio": "RESERVED"
+        },
+        "receipts": {
+          "early:liv:w131-aya": {
+            "hash": "dade6777170ee76221113355a9312c040b1a4e8e01bae3c56da63a5e66f31047",
+            "code": "OUTSIDE_WINDOW"
+          },
+          "alt:liv:w131-aya": {
+            "hash": "a6515418755a052a0d1a734ac661fa26c56d7a5a3ebadd0dd08ad4c2a24a8f94",
+            "code": "SEAT_IDENTITY_MISMATCH"
+          },
+          "r:liv:w131-aya": {
+            "hash": "8f04a73c682eacffafb888aab2598d3756676812d920f423034032b1c06dd742",
+            "code": "RESERVED"
+          },
+          "early:liv:w131-ren": {
+            "hash": "78ced3ad193c8590aa9e175c1534dd655f77d9df9fb9ca262155bae0466cb979",
+            "code": "OUTSIDE_WINDOW"
+          },
+          "alt:liv:w131-ren": {
+            "hash": "54930cde81fcaa6e826663e4548df5935144acbd803b8b713ce6b2e67cc12858",
+            "code": "SEAT_IDENTITY_MISMATCH"
+          },
+          "r:liv:w131-ren": {
+            "hash": "5c324f9765b01ca3823280119a9f9e917b93823bded3d066e613ef5083b32532",
+            "code": "RESERVED"
+          },
+          "early:liv:w131-mio": {
+            "hash": "f9e14b141aa2aa6b2ff405a5ca813383e714d94d83f09d66bdf8c132f9e49152",
+            "code": "OUTSIDE_WINDOW"
+          },
+          "alt:liv:w131-mio": {
+            "hash": "85e70fe610dbda25d82b1db67cd38d31a958c4fe40f16291507f221784a1141d",
+            "code": "SEAT_IDENTITY_MISMATCH"
+          },
+          "r:liv:w131-mio": {
+            "hash": "b69e10b6e237689bcdb22a48773327c71f12805103229005cdf72b5bc3b0bbbd",
+            "code": "RESERVED"
+          }
+        },
+        "journal": [
+          {
+            "seq": 1,
+            "code": "RESERVED",
+            "command_hash": "8f04a73c682eacffafb888aab2598d3756676812d920f423034032b1c06dd742",
+            "actor": "liv:w131-aya"
+          },
+          {
+            "seq": 2,
+            "code": "RESERVED",
+            "command_hash": "5c324f9765b01ca3823280119a9f9e917b93823bded3d066e613ef5083b32532",
+            "actor": "liv:w131-ren"
+          },
+          {
+            "seq": 3,
+            "code": "RESERVED",
+            "command_hash": "b69e10b6e237689bcdb22a48773327c71f12805103229005cdf72b5bc3b0bbbd",
+            "actor": "liv:w131-mio"
+          }
+        ]
+      },
+      "observed": {
+        "layout": "B-full-test-room",
+        "mode": "synthetic",
+        "world": "fixture:W131",
+        "branch": "fixture:isolated",
+        "rev": 3,
+        "stock": 3,
+        "holds": {
+          "liv:w131-aya": "cand:B-full-test-room:seat-W:R01",
+          "liv:w131-ren": "cand:B-full-test-room:seat-E:R01",
+          "liv:w131-mio": "cand:B-full-test-room:seat-N:R01"
+        },
+        "state": {
+          "liv:w131-aya": "RESERVED",
+          "liv:w131-ren": "RESERVED",
+          "liv:w131-mio": "RESERVED"
+        },
+        "receipts": {
+          "early:liv:w131-aya": {
+            "hash": "dade6777170ee76221113355a9312c040b1a4e8e01bae3c56da63a5e66f31047",
+            "code": "OUTSIDE_WINDOW"
+          },
+          "alt:liv:w131-aya": {
+            "hash": "a6515418755a052a0d1a734ac661fa26c56d7a5a3ebadd0dd08ad4c2a24a8f94",
+            "code": "SEAT_IDENTITY_MISMATCH"
+          },
+          "r:liv:w131-aya": {
+            "hash": "8f04a73c682eacffafb888aab2598d3756676812d920f423034032b1c06dd742",
+            "code": "RESERVED"
+          },
+          "early:liv:w131-ren": {
+            "hash": "78ced3ad193c8590aa9e175c1534dd655f77d9df9fb9ca262155bae0466cb979",
+            "code": "OUTSIDE_WINDOW"
+          },
+          "alt:liv:w131-ren": {
+            "hash": "54930cde81fcaa6e826663e4548df5935144acbd803b8b713ce6b2e67cc12858",
+            "code": "SEAT_IDENTITY_MISMATCH"
+          },
+          "r:liv:w131-ren": {
+            "hash": "5c324f9765b01ca3823280119a9f9e917b93823bded3d066e613ef5083b32532",
+            "code": "RESERVED"
+          },
+          "early:liv:w131-mio": {
+            "hash": "f9e14b141aa2aa6b2ff405a5ca813383e714d94d83f09d66bdf8c132f9e49152",
+            "code": "OUTSIDE_WINDOW"
+          },
+          "alt:liv:w131-mio": {
+            "hash": "85e70fe610dbda25d82b1db67cd38d31a958c4fe40f16291507f221784a1141d",
+            "code": "SEAT_IDENTITY_MISMATCH"
+          },
+          "r:liv:w131-mio": {
+            "hash": "b69e10b6e237689bcdb22a48773327c71f12805103229005cdf72b5bc3b0bbbd",
+            "code": "RESERVED"
+          }
+        },
+        "journal": [
+          {
+            "seq": 1,
+            "code": "RESERVED",
+            "command_hash": "8f04a73c682eacffafb888aab2598d3756676812d920f423034032b1c06dd742",
+            "actor": "liv:w131-aya"
+          },
+          {
+            "seq": 2,
+            "code": "RESERVED",
+            "command_hash": "5c324f9765b01ca3823280119a9f9e917b93823bded3d066e613ef5083b32532",
+            "actor": "liv:w131-ren"
+          },
+          {
+            "seq": 3,
+            "code": "RESERVED",
+            "command_hash": "b69e10b6e237689bcdb22a48773327c71f12805103229005cdf72b5bc3b0bbbd",
+            "actor": "liv:w131-mio"
+          }
+        ]
+      },
+      "pass": true
+    },
+    {
+      "name": "changed payload same ID",
+      "expected": "COMMAND_ID_CONFLICT",
+      "observed": "COMMAND_ID_CONFLICT",
+      "pass": true
+    },
+    {
+      "name": "all held",
+      "expected": 3,
+      "observed": 3,
+      "pass": true
+    },
+    {
+      "name": "no stock consumed",
+      "expected": 3,
+      "observed": 3,
+      "pass": true
+    },
+    {
+      "name": "restored 3 held",
+      "expected": 3,
+      "observed": 3,
+      "pass": true
+    },
+    {
+      "name": "cross branch",
+      "expected": "SCOPE_MISMATCH",
+      "observed": "SCOPE_MISMATCH",
+      "pass": true
+    },
+    {
+      "name": "stale",
+      "expected": "STALE_REVISION",
+      "observed": "STALE_REVISION",
+      "pass": true
+    },
+    {
+      "name": "late",
+      "expected": "OUTSIDE_WINDOW",
+      "observed": "OUTSIDE_WINDOW",
+      "pass": true
+    },
+    {
+      "name": "candidate evidence",
+      "expected": "EVIDENCE_UNRESOLVED",
+      "observed": "EVIDENCE_UNRESOLVED",
+      "pass": true
+    },
+    {
+      "name": "budget over",
+      "expected": "TIME_BUDGET_INVALID",
+      "observed": "TIME_BUDGET_INVALID",
+      "pass": true
+    },
+    {
+      "name": "completion at end",
+      "expected": "COMPLETED_FIXTURE",
+      "observed": "COMPLETED_FIXTURE",
+      "pass": true
+    },
+    {
+      "name": "retry completion",
+      "expected": "COMPLETED_FIXTURE",
+      "observed": "COMPLETED_FIXTURE",
+      "pass": true
+    },
+    {
+      "name": "no double consume",
+      "expected": {
+        "layout": "B-full-test-room",
+        "mode": "synthetic",
+        "world": "fixture:W131",
+        "branch": "fixture:isolated",
+        "rev": 4,
+        "stock": 2,
+        "holds": {
+          "liv:w131-ren": "cand:B-full-test-room:seat-E:R01",
+          "liv:w131-mio": "cand:B-full-test-room:seat-N:R01"
+        },
+        "state": {
+          "liv:w131-aya": "COMPLETED",
+          "liv:w131-ren": "RESERVED",
+          "liv:w131-mio": "RESERVED"
+        },
+        "receipts": {
+          "early:liv:w131-aya": {
+            "hash": "dade6777170ee76221113355a9312c040b1a4e8e01bae3c56da63a5e66f31047",
+            "code": "OUTSIDE_WINDOW"
+          },
+          "alt:liv:w131-aya": {
+            "hash": "a6515418755a052a0d1a734ac661fa26c56d7a5a3ebadd0dd08ad4c2a24a8f94",
+            "code": "SEAT_IDENTITY_MISMATCH"
+          },
+          "r:liv:w131-aya": {
+            "hash": "8f04a73c682eacffafb888aab2598d3756676812d920f423034032b1c06dd742",
+            "code": "RESERVED"
+          },
+          "early:liv:w131-ren": {
+            "hash": "78ced3ad193c8590aa9e175c1534dd655f77d9df9fb9ca262155bae0466cb979",
+            "code": "OUTSIDE_WINDOW"
+          },
+          "alt:liv:w131-ren": {
+            "hash": "54930cde81fcaa6e826663e4548df5935144acbd803b8b713ce6b2e67cc12858",
+            "code": "SEAT_IDENTITY_MISMATCH"
+          },
+          "r:liv:w131-ren": {
+            "hash": "5c324f9765b01ca3823280119a9f9e917b93823bded3d066e613ef5083b32532",
+            "code": "RESERVED"
+          },
+          "early:liv:w131-mio": {
+            "hash": "f9e14b141aa2aa6b2ff405a5ca813383e714d94d83f09d66bdf8c132f9e49152",
+            "code": "OUTSIDE_WINDOW"
+          },
+          "alt:liv:w131-mio": {
+            "hash": "85e70fe610dbda25d82b1db67cd38d31a958c4fe40f16291507f221784a1141d",
+            "code": "SEAT_IDENTITY_MISMATCH"
+          },
+          "r:liv:w131-mio": {
+            "hash": "b69e10b6e237689bcdb22a48773327c71f12805103229005cdf72b5bc3b0bbbd",
+            "code": "RESERVED"
+          },
+          "branch:liv:w131-aya": {
+            "hash": "938aac3c4aa1316815cefd9dd55138308515b9372e8b0f682dba21a385459928",
+            "code": "SCOPE_MISMATCH"
+          },
+          "stale:liv:w131-aya": {
+            "hash": "baac76bdcdeb492f8acb8ea04066a229c8dea62bf49f74884e62937d26655a56",
+            "code": "STALE_REVISION"
+          },
+          "late:liv:w131-aya": {
+            "hash": "391b1697ec4e8871205d730c1b4faa8ab88d85219d55d73c79e1a2f920ee7025",
+            "code": "OUTSIDE_WINDOW"
+          },
+          "bad:liv:w131-aya": {
+            "hash": "b53ef99731c992c0e176792a3b04d5012dd00623b1fd6024d9c4de36bc8f0458",
+            "code": "EVIDENCE_UNRESOLVED"
+          },
+          "over:liv:w131-aya": {
+            "hash": "0c483361130a770c3c165a480d4030eb903ec9c202b4b1cbfb679f14bf0868d4",
+            "code": "TIME_BUDGET_INVALID"
+          },
+          "complete:liv:w131-aya": {
+            "hash": "4da516dcb57212139241da876d89b346d21f8346bb4205990a4fb46a632a1a58",
+            "code": "COMPLETED_FIXTURE"
+          }
+        },
+        "journal": [
+          {
+            "seq": 1,
+            "code": "RESERVED",
+            "command_hash": "8f04a73c682eacffafb888aab2598d3756676812d920f423034032b1c06dd742",
+            "actor": "liv:w131-aya"
+          },
+          {
+            "seq": 2,
+            "code": "RESERVED",
+            "command_hash": "5c324f9765b01ca3823280119a9f9e917b93823bded3d066e613ef5083b32532",
+            "actor": "liv:w131-ren"
+          },
+          {
+            "seq": 3,
+            "code": "RESERVED",
+            "command_hash": "b69e10b6e237689bcdb22a48773327c71f12805103229005cdf72b5bc3b0bbbd",
+            "actor": "liv:w131-mio"
+          },
+          {
+            "seq": 4,
+            "code": "COMPLETED_FIXTURE",
+            "command_hash": "4da516dcb57212139241da876d89b346d21f8346bb4205990a4fb46a632a1a58",
+            "actor": "liv:w131-aya"
+          }
+        ]
+      },
+      "observed": {
+        "layout": "B-full-test-room",
+        "mode": "synthetic",
+        "world": "fixture:W131",
+        "branch": "fixture:isolated",
+        "rev": 4,
+        "stock": 2,
+        "holds": {
+          "liv:w131-ren": "cand:B-full-test-room:seat-E:R01",
+          "liv:w131-mio": "cand:B-full-test-room:seat-N:R01"
+        },
+        "state": {
+          "liv:w131-aya": "COMPLETED",
+          "liv:w131-ren": "RESERVED",
+          "liv:w131-mio": "RESERVED"
+        },
+        "receipts": {
+          "early:liv:w131-aya": {
+            "hash": "dade6777170ee76221113355a9312c040b1a4e8e01bae3c56da63a5e66f31047",
+            "code": "OUTSIDE_WINDOW"
+          },
+          "alt:liv:w131-aya": {
+            "hash": "a6515418755a052a0d1a734ac661fa26c56d7a5a3ebadd0dd08ad4c2a24a8f94",
+            "code": "SEAT_IDENTITY_MISMATCH"
+          },
+          "r:liv:w131-aya": {
+            "hash": "8f04a73c682eacffafb888aab2598d3756676812d920f423034032b1c06dd742",
+            "code": "RESERVED"
+          },
+          "early:liv:w131-ren": {
+            "hash": "78ced3ad193c8590aa9e175c1534dd655f77d9df9fb9ca262155bae0466cb979",
+            "code": "OUTSIDE_WINDOW"
+          },
+          "alt:liv:w131-ren": {
+            "hash": "54930cde81fcaa6e826663e4548df5935144acbd803b8b713ce6b2e67cc12858",
+            "code": "SEAT_IDENTITY_MISMATCH"
+          },
+          "r:liv:w131-ren": {
+            "hash": "5c324f9765b01ca3823280119a9f9e917b93823bded3d066e613ef5083b32532",
+            "code": "RESERVED"
+          },
+          "early:liv:w131-mio": {
+            "hash": "f9e14b141aa2aa6b2ff405a5ca813383e714d94d83f09d66bdf8c132f9e49152",
+            "code": "OUTSIDE_WINDOW"
+          },
+          "alt:liv:w131-mio": {
+            "hash": "85e70fe610dbda25d82b1db67cd38d31a958c4fe40f16291507f221784a1141d",
+            "code": "SEAT_IDENTITY_MISMATCH"
+          },
+          "r:liv:w131-mio": {
+            "hash": "b69e10b6e237689bcdb22a48773327c71f12805103229005cdf72b5bc3b0bbbd",
+            "code": "RESERVED"
+          },
+          "branch:liv:w131-aya": {
+            "hash": "938aac3c4aa1316815cefd9dd55138308515b9372e8b0f682dba21a385459928",
+            "code": "SCOPE_MISMATCH"
+          },
+          "stale:liv:w131-aya": {
+            "hash": "baac76bdcdeb492f8acb8ea04066a229c8dea62bf49f74884e62937d26655a56",
+            "code": "STALE_REVISION"
+          },
+          "late:liv:w131-aya": {
+            "hash": "391b1697ec4e8871205d730c1b4faa8ab88d85219d55d73c79e1a2f920ee7025",
+            "code": "OUTSIDE_WINDOW"
+          },
+          "bad:liv:w131-aya": {
+            "hash": "b53ef99731c992c0e176792a3b04d5012dd00623b1fd6024d9c4de36bc8f0458",
+            "code": "EVIDENCE_UNRESOLVED"
+          },
+          "over:liv:w131-aya": {
+            "hash": "0c483361130a770c3c165a480d4030eb903ec9c202b4b1cbfb679f14bf0868d4",
+            "code": "TIME_BUDGET_INVALID"
+          },
+          "complete:liv:w131-aya": {
+            "hash": "4da516dcb57212139241da876d89b346d21f8346bb4205990a4fb46a632a1a58",
+            "code": "COMPLETED_FIXTURE"
+          }
+        },
+        "journal": [
+          {
+            "seq": 1,
+            "code": "RESERVED",
+            "command_hash": "8f04a73c682eacffafb888aab2598d3756676812d920f423034032b1c06dd742",
+            "actor": "liv:w131-aya"
+          },
+          {
+            "seq": 2,
+            "code": "RESERVED",
+            "command_hash": "5c324f9765b01ca3823280119a9f9e917b93823bded3d066e613ef5083b32532",
+            "actor": "liv:w131-ren"
+          },
+          {
+            "seq": 3,
+            "code": "RESERVED",
+            "command_hash": "b69e10b6e237689bcdb22a48773327c71f12805103229005cdf72b5bc3b0bbbd",
+            "actor": "liv:w131-mio"
+          },
+          {
+            "seq": 4,
+            "code": "COMPLETED_FIXTURE",
+            "command_hash": "4da516dcb57212139241da876d89b346d21f8346bb4205990a4fb46a632a1a58",
+            "actor": "liv:w131-aya"
+          }
+        ]
+      },
+      "pass": true
+    },
+    {
+      "name": "cancel",
+      "expected": "CANCELLED",
+      "observed": "CANCELLED",
+      "pass": true
+    },
+    {
+      "name": "cancelled cannot complete",
+      "expected": "NO_RESERVATION",
+      "observed": "NO_RESERVATION",
+      "pass": true
+    },
+    {
+      "name": "remaining stock",
+      "expected": 2,
+      "observed": 2,
+      "pass": true
+    },
+    {
+      "name": "terminal no reacquire",
+      "expected": "OUTSIDE_WINDOW",
+      "observed": "OUTSIDE_WINDOW",
+      "pass": true
+    },
+    {
+      "name": "actual product not claimed",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "name": "early reject",
+      "expected": "OUTSIDE_WINDOW",
+      "observed": "OUTSIDE_WINDOW",
+      "pass": true
+    },
+    {
+      "name": "wrong alternative",
+      "expected": "SEAT_IDENTITY_MISMATCH",
+      "observed": "SEAT_IDENTITY_MISMATCH",
+      "pass": true
+    },
+    {
+      "name": "reserve",
+      "expected": "RESERVED",
+      "observed": "RESERVED",
+      "pass": true
+    },
+    {
+      "name": "retry same",
+      "expected": "RESERVED",
+      "observed": "RESERVED",
+      "pass": true
+    },
+    {
+      "name": "retry unchanged snapshot",
+      "expected": {
+        "layout": "B-full-test-room",
+        "mode": "synthetic",
+        "world": "fixture:W131",
+        "branch": "fixture:isolated",
+        "rev": 1,
+        "stock": 3,
+        "holds": {
+          "liv:w131-mio": "cand:B-full-test-room:seat-N:R01"
+        },
+        "state": {
+          "liv:w131-mio": "RESERVED"
+        },
+        "receipts": {
+          "early:liv:w131-mio": {
+            "hash": "b5f85416079aa877b37350d5cd4523aa31ef62f2c8c81f082be24d23f048daa4",
+            "code": "OUTSIDE_WINDOW"
+          },
+          "alt:liv:w131-mio": {
+            "hash": "c52d46cf9de1fdce53ddae27a8993ac32f1fd8fe18e728c3cfce6491a7f8f74d",
+            "code": "SEAT_IDENTITY_MISMATCH"
+          },
+          "r:liv:w131-mio": {
+            "hash": "517aa86d4f235675875058a3e87ce547965df17783694cafb4d17da53996dc83",
+            "code": "RESERVED"
+          }
+        },
+        "journal": [
+          {
+            "seq": 1,
+            "code": "RESERVED",
+            "command_hash": "517aa86d4f235675875058a3e87ce547965df17783694cafb4d17da53996dc83",
+            "actor": "liv:w131-mio"
+          }
+        ]
+      },
+      "observed": {
+        "layout": "B-full-test-room",
+        "mode": "synthetic",
+        "world": "fixture:W131",
+        "branch": "fixture:isolated",
+        "rev": 1,
+        "stock": 3,
+        "holds": {
+          "liv:w131-mio": "cand:B-full-test-room:seat-N:R01"
+        },
+        "state": {
+          "liv:w131-mio": "RESERVED"
+        },
+        "receipts": {
+          "early:liv:w131-mio": {
+            "hash": "b5f85416079aa877b37350d5cd4523aa31ef62f2c8c81f082be24d23f048daa4",
+            "code": "OUTSIDE_WINDOW"
+          },
+          "alt:liv:w131-mio": {
+            "hash": "c52d46cf9de1fdce53ddae27a8993ac32f1fd8fe18e728c3cfce6491a7f8f74d",
+            "code": "SEAT_IDENTITY_MISMATCH"
+          },
+          "r:liv:w131-mio": {
+            "hash": "517aa86d4f235675875058a3e87ce547965df17783694cafb4d17da53996dc83",
+            "code": "RESERVED"
+          }
+        },
+        "journal": [
+          {
+            "seq": 1,
+            "code": "RESERVED",
+            "command_hash": "517aa86d4f235675875058a3e87ce547965df17783694cafb4d17da53996dc83",
+            "actor": "liv:w131-mio"
+          }
+        ]
+      },
+      "pass": true
+    },
+    {
+      "name": "changed payload same ID",
+      "expected": "COMMAND_ID_CONFLICT",
+      "observed": "COMMAND_ID_CONFLICT",
+      "pass": true
+    },
+    {
+      "name": "early reject",
+      "expected": "OUTSIDE_WINDOW",
+      "observed": "OUTSIDE_WINDOW",
+      "pass": true
+    },
+    {
+      "name": "wrong alternative",
+      "expected": "SEAT_IDENTITY_MISMATCH",
+      "observed": "SEAT_IDENTITY_MISMATCH",
+      "pass": true
+    },
+    {
+      "name": "reserve",
+      "expected": "RESERVED",
+      "observed": "RESERVED",
+      "pass": true
+    },
+    {
+      "name": "retry same",
+      "expected": "RESERVED",
+      "observed": "RESERVED",
+      "pass": true
+    },
+    {
+      "name": "retry unchanged snapshot",
+      "expected": {
+        "layout": "B-full-test-room",
+        "mode": "synthetic",
+        "world": "fixture:W131",
+        "branch": "fixture:isolated",
+        "rev": 2,
+        "stock": 3,
+        "holds": {
+          "liv:w131-mio": "cand:B-full-test-room:seat-N:R01",
+          "liv:w131-ren": "cand:B-full-test-room:seat-E:R01"
+        },
+        "state": {
+          "liv:w131-mio": "RESERVED",
+          "liv:w131-ren": "RESERVED"
+        },
+        "receipts": {
+          "early:liv:w131-mio": {
+            "hash": "b5f85416079aa877b37350d5cd4523aa31ef62f2c8c81f082be24d23f048daa4",
+            "code": "OUTSIDE_WINDOW"
+          },
+          "alt:liv:w131-mio": {
+            "hash": "c52d46cf9de1fdce53ddae27a8993ac32f1fd8fe18e728c3cfce6491a7f8f74d",
+            "code": "SEAT_IDENTITY_MISMATCH"
+          },
+          "r:liv:w131-mio": {
+            "hash": "517aa86d4f235675875058a3e87ce547965df17783694cafb4d17da53996dc83",
+            "code": "RESERVED"
+          },
+          "early:liv:w131-ren": {
+            "hash": "78ced3ad193c8590aa9e175c1534dd655f77d9df9fb9ca262155bae0466cb979",
+            "code": "OUTSIDE_WINDOW"
+          },
+          "alt:liv:w131-ren": {
+            "hash": "54930cde81fcaa6e826663e4548df5935144acbd803b8b713ce6b2e67cc12858",
+            "code": "SEAT_IDENTITY_MISMATCH"
+          },
+          "r:liv:w131-ren": {
+            "hash": "5c324f9765b01ca3823280119a9f9e917b93823bded3d066e613ef5083b32532",
+            "code": "RESERVED"
+          }
+        },
+        "journal": [
+          {
+            "seq": 1,
+            "code": "RESERVED",
+            "command_hash": "517aa86d4f235675875058a3e87ce547965df17783694cafb4d17da53996dc83",
+            "actor": "liv:w131-mio"
+          },
+          {
+            "seq": 2,
+            "code": "RESERVED",
+            "command_hash": "5c324f9765b01ca3823280119a9f9e917b93823bded3d066e613ef5083b32532",
+            "actor": "liv:w131-ren"
+          }
+        ]
+      },
+      "observed": {
+        "layout": "B-full-test-room",
+        "mode": "synthetic",
+        "world": "fixture:W131",
+        "branch": "fixture:isolated",
+        "rev": 2,
+        "stock": 3,
+        "holds": {
+          "liv:w131-mio": "cand:B-full-test-room:seat-N:R01",
+          "liv:w131-ren": "cand:B-full-test-room:seat-E:R01"
+        },
+        "state": {
+          "liv:w131-mio": "RESERVED",
+          "liv:w131-ren": "RESERVED"
+        },
+        "receipts": {
+          "early:liv:w131-mio": {
+            "hash": "b5f85416079aa877b37350d5cd4523aa31ef62f2c8c81f082be24d23f048daa4",
+            "code": "OUTSIDE_WINDOW"
+          },
+          "alt:liv:w131-mio": {
+            "hash": "c52d46cf9de1fdce53ddae27a8993ac32f1fd8fe18e728c3cfce6491a7f8f74d",
+            "code": "SEAT_IDENTITY_MISMATCH"
+          },
+          "r:liv:w131-mio": {
+            "hash": "517aa86d4f235675875058a3e87ce547965df17783694cafb4d17da53996dc83",
+            "code": "RESERVED"
+          },
+          "early:liv:w131-ren": {
+            "hash": "78ced3ad193c8590aa9e175c1534dd655f77d9df9fb9ca262155bae0466cb979",
+            "code": "OUTSIDE_WINDOW"
+          },
+          "alt:liv:w131-ren": {
+            "hash": "54930cde81fcaa6e826663e4548df5935144acbd803b8b713ce6b2e67cc12858",
+            "code": "SEAT_IDENTITY_MISMATCH"
+          },
+          "r:liv:w131-ren": {
+            "hash": "5c324f9765b01ca3823280119a9f9e917b93823bded3d066e613ef5083b32532",
+            "code": "RESERVED"
+          }
+        },
+        "journal": [
+          {
+            "seq": 1,
+            "code": "RESERVED",
+            "command_hash": "517aa86d4f235675875058a3e87ce547965df17783694cafb4d17da53996dc83",
+            "actor": "liv:w131-mio"
+          },
+          {
+            "seq": 2,
+            "code": "RESERVED",
+            "command_hash": "5c324f9765b01ca3823280119a9f9e917b93823bded3d066e613ef5083b32532",
+            "actor": "liv:w131-ren"
+          }
+        ]
+      },
+      "pass": true
+    },
+    {
+      "name": "changed payload same ID",
+      "expected": "COMMAND_ID_CONFLICT",
+      "observed": "COMMAND_ID_CONFLICT",
+      "pass": true
+    },
+    {
+      "name": "early reject",
+      "expected": "OUTSIDE_WINDOW",
+      "observed": "OUTSIDE_WINDOW",
+      "pass": true
+    },
+    {
+      "name": "wrong alternative",
+      "expected": "SEAT_IDENTITY_MISMATCH",
+      "observed": "SEAT_IDENTITY_MISMATCH",
+      "pass": true
+    },
+    {
+      "name": "reserve",
+      "expected": "RESERVED",
+      "observed": "RESERVED",
+      "pass": true
+    },
+    {
+      "name": "retry same",
+      "expected": "RESERVED",
+      "observed": "RESERVED",
+      "pass": true
+    },
+    {
+      "name": "retry unchanged snapshot",
+      "expected": {
+        "layout": "B-full-test-room",
+        "mode": "synthetic",
+        "world": "fixture:W131",
+        "branch": "fixture:isolated",
+        "rev": 3,
+        "stock": 3,
+        "holds": {
+          "liv:w131-mio": "cand:B-full-test-room:seat-N:R01",
+          "liv:w131-ren": "cand:B-full-test-room:seat-E:R01",
+          "liv:w131-aya": "cand:B-full-test-room:seat-W:R01"
+        },
+        "state": {
+          "liv:w131-mio": "RESERVED",
+          "liv:w131-ren": "RESERVED",
+          "liv:w131-aya": "RESERVED"
+        },
+        "receipts": {
+          "early:liv:w131-mio": {
+            "hash": "b5f85416079aa877b37350d5cd4523aa31ef62f2c8c81f082be24d23f048daa4",
+            "code": "OUTSIDE_WINDOW"
+          },
+          "alt:liv:w131-mio": {
+            "hash": "c52d46cf9de1fdce53ddae27a8993ac32f1fd8fe18e728c3cfce6491a7f8f74d",
+            "code": "SEAT_IDENTITY_MISMATCH"
+          },
+          "r:liv:w131-mio": {
+            "hash": "517aa86d4f235675875058a3e87ce547965df17783694cafb4d17da53996dc83",
+            "code": "RESERVED"
+          },
+          "early:liv:w131-ren": {
+            "hash": "78ced3ad193c8590aa9e175c1534dd655f77d9df9fb9ca262155bae0466cb979",
+            "code": "OUTSIDE_WINDOW"
+          },
+          "alt:liv:w131-ren": {
+            "hash": "54930cde81fcaa6e826663e4548df5935144acbd803b8b713ce6b2e67cc12858",
+            "code": "SEAT_IDENTITY_MISMATCH"
+          },
+          "r:liv:w131-ren": {
+            "hash": "5c324f9765b01ca3823280119a9f9e917b93823bded3d066e613ef5083b32532",
+            "code": "RESERVED"
+          },
+          "early:liv:w131-aya": {
+            "hash": "8c712a0d07b1ee77296d89f2b90e0fea94a9110068ecab91ac442efe00c9909d",
+            "code": "OUTSIDE_WINDOW"
+          },
+          "alt:liv:w131-aya": {
+            "hash": "ccc175fb1efaf8cd883fe77b6ff996bc0775d87fd6d8cdc564296294939eb636",
+            "code": "SEAT_IDENTITY_MISMATCH"
+          },
+          "r:liv:w131-aya": {
+            "hash": "a180639024ac2efe79d45525094c30f00d9e7180371bbc89819442bf5108541a",
+            "code": "RESERVED"
+          }
+        },
+        "journal": [
+          {
+            "seq": 1,
+            "code": "RESERVED",
+            "command_hash": "517aa86d4f235675875058a3e87ce547965df17783694cafb4d17da53996dc83",
+            "actor": "liv:w131-mio"
+          },
+          {
+            "seq": 2,
+            "code": "RESERVED",
+            "command_hash": "5c324f9765b01ca3823280119a9f9e917b93823bded3d066e613ef5083b32532",
+            "actor": "liv:w131-ren"
+          },
+          {
+            "seq": 3,
+            "code": "RESERVED",
+            "command_hash": "a180639024ac2efe79d45525094c30f00d9e7180371bbc89819442bf5108541a",
+            "actor": "liv:w131-aya"
+          }
+        ]
+      },
+      "observed": {
+        "layout": "B-full-test-room",
+        "mode": "synthetic",
+        "world": "fixture:W131",
+        "branch": "fixture:isolated",
+        "rev": 3,
+        "stock": 3,
+        "holds": {
+          "liv:w131-mio": "cand:B-full-test-room:seat-N:R01",
+          "liv:w131-ren": "cand:B-full-test-room:seat-E:R01",
+          "liv:w131-aya": "cand:B-full-test-room:seat-W:R01"
+        },
+        "state": {
+          "liv:w131-mio": "RESERVED",
+          "liv:w131-ren": "RESERVED",
+          "liv:w131-aya": "RESERVED"
+        },
+        "receipts": {
+          "early:liv:w131-mio": {
+            "hash": "b5f85416079aa877b37350d5cd4523aa31ef62f2c8c81f082be24d23f048daa4",
+            "code": "OUTSIDE_WINDOW"
+          },
+          "alt:liv:w131-mio": {
+            "hash": "c52d46cf9de1fdce53ddae27a8993ac32f1fd8fe18e728c3cfce6491a7f8f74d",
+            "code": "SEAT_IDENTITY_MISMATCH"
+          },
+          "r:liv:w131-mio": {
+            "hash": "517aa86d4f235675875058a3e87ce547965df17783694cafb4d17da53996dc83",
+            "code": "RESERVED"
+          },
+          "early:liv:w131-ren": {
+            "hash": "78ced3ad193c8590aa9e175c1534dd655f77d9df9fb9ca262155bae0466cb979",
+            "code": "OUTSIDE_WINDOW"
+          },
+          "alt:liv:w131-ren": {
+            "hash": "54930cde81fcaa6e826663e4548df5935144acbd803b8b713ce6b2e67cc12858",
+            "code": "SEAT_IDENTITY_MISMATCH"
+          },
+          "r:liv:w131-ren": {
+            "hash": "5c324f9765b01ca3823280119a9f9e917b93823bded3d066e613ef5083b32532",
+            "code": "RESERVED"
+          },
+          "early:liv:w131-aya": {
+            "hash": "8c712a0d07b1ee77296d89f2b90e0fea94a9110068ecab91ac442efe00c9909d",
+            "code": "OUTSIDE_WINDOW"
+          },
+          "alt:liv:w131-aya": {
+            "hash": "ccc175fb1efaf8cd883fe77b6ff996bc0775d87fd6d8cdc564296294939eb636",
+            "code": "SEAT_IDENTITY_MISMATCH"
+          },
+          "r:liv:w131-aya": {
+            "hash": "a180639024ac2efe79d45525094c30f00d9e7180371bbc89819442bf5108541a",
+            "code": "RESERVED"
+          }
+        },
+        "journal": [
+          {
+            "seq": 1,
+            "code": "RESERVED",
+            "command_hash": "517aa86d4f235675875058a3e87ce547965df17783694cafb4d17da53996dc83",
+            "actor": "liv:w131-mio"
+          },
+          {
+            "seq": 2,
+            "code": "RESERVED",
+            "command_hash": "5c324f9765b01ca3823280119a9f9e917b93823bded3d066e613ef5083b32532",
+            "actor": "liv:w131-ren"
+          },
+          {
+            "seq": 3,
+            "code": "RESERVED",
+            "command_hash": "a180639024ac2efe79d45525094c30f00d9e7180371bbc89819442bf5108541a",
+            "actor": "liv:w131-aya"
+          }
+        ]
+      },
+      "pass": true
+    },
+    {
+      "name": "changed payload same ID",
+      "expected": "COMMAND_ID_CONFLICT",
+      "observed": "COMMAND_ID_CONFLICT",
+      "pass": true
+    },
+    {
+      "name": "all held",
+      "expected": 3,
+      "observed": 3,
+      "pass": true
+    },
+    {
+      "name": "no stock consumed",
+      "expected": 3,
+      "observed": 3,
+      "pass": true
+    },
+    {
+      "name": "restored 3 held",
+      "expected": 3,
+      "observed": 3,
+      "pass": true
+    },
+    {
+      "name": "cross branch",
+      "expected": "SCOPE_MISMATCH",
+      "observed": "SCOPE_MISMATCH",
+      "pass": true
+    },
+    {
+      "name": "stale",
+      "expected": "STALE_REVISION",
+      "observed": "STALE_REVISION",
+      "pass": true
+    },
+    {
+      "name": "late",
+      "expected": "OUTSIDE_WINDOW",
+      "observed": "OUTSIDE_WINDOW",
+      "pass": true
+    },
+    {
+      "name": "candidate evidence",
+      "expected": "EVIDENCE_UNRESOLVED",
+      "observed": "EVIDENCE_UNRESOLVED",
+      "pass": true
+    },
+    {
+      "name": "budget over",
+      "expected": "TIME_BUDGET_INVALID",
+      "observed": "TIME_BUDGET_INVALID",
+      "pass": true
+    },
+    {
+      "name": "completion at end",
+      "expected": "COMPLETED_FIXTURE",
+      "observed": "COMPLETED_FIXTURE",
+      "pass": true
+    },
+    {
+      "name": "retry completion",
+      "expected": "COMPLETED_FIXTURE",
+      "observed": "COMPLETED_FIXTURE",
+      "pass": true
+    },
+    {
+      "name": "no double consume",
+      "expected": {
+        "layout": "B-full-test-room",
+        "mode": "synthetic",
+        "world": "fixture:W131",
+        "branch": "fixture:isolated",
+        "rev": 4,
+        "stock": 2,
+        "holds": {
+          "liv:w131-ren": "cand:B-full-test-room:seat-E:R01",
+          "liv:w131-aya": "cand:B-full-test-room:seat-W:R01"
+        },
+        "state": {
+          "liv:w131-mio": "COMPLETED",
+          "liv:w131-ren": "RESERVED",
+          "liv:w131-aya": "RESERVED"
+        },
+        "receipts": {
+          "early:liv:w131-mio": {
+            "hash": "b5f85416079aa877b37350d5cd4523aa31ef62f2c8c81f082be24d23f048daa4",
+            "code": "OUTSIDE_WINDOW"
+          },
+          "alt:liv:w131-mio": {
+            "hash": "c52d46cf9de1fdce53ddae27a8993ac32f1fd8fe18e728c3cfce6491a7f8f74d",
+            "code": "SEAT_IDENTITY_MISMATCH"
+          },
+          "r:liv:w131-mio": {
+            "hash": "517aa86d4f235675875058a3e87ce547965df17783694cafb4d17da53996dc83",
+            "code": "RESERVED"
+          },
+          "early:liv:w131-ren": {
+            "hash": "78ced3ad193c8590aa9e175c1534dd655f77d9df9fb9ca262155bae0466cb979",
+            "code": "OUTSIDE_WINDOW"
+          },
+          "alt:liv:w131-ren": {
+            "hash": "54930cde81fcaa6e826663e4548df5935144acbd803b8b713ce6b2e67cc12858",
+            "code": "SEAT_IDENTITY_MISMATCH"
+          },
+          "r:liv:w131-ren": {
+            "hash": "5c324f9765b01ca3823280119a9f9e917b93823bded3d066e613ef5083b32532",
+            "code": "RESERVED"
+          },
+          "early:liv:w131-aya": {
+            "hash": "8c712a0d07b1ee77296d89f2b90e0fea94a9110068ecab91ac442efe00c9909d",
+            "code": "OUTSIDE_WINDOW"
+          },
+          "alt:liv:w131-aya": {
+            "hash": "ccc175fb1efaf8cd883fe77b6ff996bc0775d87fd6d8cdc564296294939eb636",
+            "code": "SEAT_IDENTITY_MISMATCH"
+          },
+          "r:liv:w131-aya": {
+            "hash": "a180639024ac2efe79d45525094c30f00d9e7180371bbc89819442bf5108541a",
+            "code": "RESERVED"
+          },
+          "branch:liv:w131-mio": {
+            "hash": "4ab20eda903d74b5d652857f1c8d00b96dcc09fec0ed027d4ac578f6ace35cb7",
+            "code": "SCOPE_MISMATCH"
+          },
+          "stale:liv:w131-mio": {
+            "hash": "e8c46441c260cc91c286d1dd9ddc6c73df71c5a446d8f7dea4314cb594e78faa",
+            "code": "STALE_REVISION"
+          },
+          "late:liv:w131-mio": {
+            "hash": "9748ce09112e7dd8c21bc01b30838701ed842f1ccd3c977d7894d6ff58410f8c",
+            "code": "OUTSIDE_WINDOW"
+          },
+          "bad:liv:w131-mio": {
+            "hash": "946096cc7da0df419829198603d1ae49047f8fe13fa00d9be1d9cc3448c932d3",
+            "code": "EVIDENCE_UNRESOLVED"
+          },
+          "over:liv:w131-mio": {
+            "hash": "513b8343470cae9517e56e08c05a74059bb9dce7aa1592c4919ab037f2284d3f",
+            "code": "TIME_BUDGET_INVALID"
+          },
+          "complete:liv:w131-mio": {
+            "hash": "7b822b667b30d6140672090e163af17bf43486ae6b0e476b621de6627e82a225",
+            "code": "COMPLETED_FIXTURE"
+          }
+        },
+        "journal": [
+          {
+            "seq": 1,
+            "code": "RESERVED",
+            "command_hash": "517aa86d4f235675875058a3e87ce547965df17783694cafb4d17da53996dc83",
+            "actor": "liv:w131-mio"
+          },
+          {
+            "seq": 2,
+            "code": "RESERVED",
+            "command_hash": "5c324f9765b01ca3823280119a9f9e917b93823bded3d066e613ef5083b32532",
+            "actor": "liv:w131-ren"
+          },
+          {
+            "seq": 3,
+            "code": "RESERVED",
+            "command_hash": "a180639024ac2efe79d45525094c30f00d9e7180371bbc89819442bf5108541a",
+            "actor": "liv:w131-aya"
+          },
+          {
+            "seq": 4,
+            "code": "COMPLETED_FIXTURE",
+            "command_hash": "7b822b667b30d6140672090e163af17bf43486ae6b0e476b621de6627e82a225",
+            "actor": "liv:w131-mio"
+          }
+        ]
+      },
+      "observed": {
+        "layout": "B-full-test-room",
+        "mode": "synthetic",
+        "world": "fixture:W131",
+        "branch": "fixture:isolated",
+        "rev": 4,
+        "stock": 2,
+        "holds": {
+          "liv:w131-ren": "cand:B-full-test-room:seat-E:R01",
+          "liv:w131-aya": "cand:B-full-test-room:seat-W:R01"
+        },
+        "state": {
+          "liv:w131-mio": "COMPLETED",
+          "liv:w131-ren": "RESERVED",
+          "liv:w131-aya": "RESERVED"
+        },
+        "receipts": {
+          "early:liv:w131-mio": {
+            "hash": "b5f85416079aa877b37350d5cd4523aa31ef62f2c8c81f082be24d23f048daa4",
+            "code": "OUTSIDE_WINDOW"
+          },
+          "alt:liv:w131-mio": {
+            "hash": "c52d46cf9de1fdce53ddae27a8993ac32f1fd8fe18e728c3cfce6491a7f8f74d",
+            "code": "SEAT_IDENTITY_MISMATCH"
+          },
+          "r:liv:w131-mio": {
+            "hash": "517aa86d4f235675875058a3e87ce547965df17783694cafb4d17da53996dc83",
+            "code": "RESERVED"
+          },
+          "early:liv:w131-ren": {
+            "hash": "78ced3ad193c8590aa9e175c1534dd655f77d9df9fb9ca262155bae0466cb979",
+            "code": "OUTSIDE_WINDOW"
+          },
+          "alt:liv:w131-ren": {
+            "hash": "54930cde81fcaa6e826663e4548df5935144acbd803b8b713ce6b2e67cc12858",
+            "code": "SEAT_IDENTITY_MISMATCH"
+          },
+          "r:liv:w131-ren": {
+            "hash": "5c324f9765b01ca3823280119a9f9e917b93823bded3d066e613ef5083b32532",
+            "code": "RESERVED"
+          },
+          "early:liv:w131-aya": {
+            "hash": "8c712a0d07b1ee77296d89f2b90e0fea94a9110068ecab91ac442efe00c9909d",
+            "code": "OUTSIDE_WINDOW"
+          },
+          "alt:liv:w131-aya": {
+            "hash": "ccc175fb1efaf8cd883fe77b6ff996bc0775d87fd6d8cdc564296294939eb636",
+            "code": "SEAT_IDENTITY_MISMATCH"
+          },
+          "r:liv:w131-aya": {
+            "hash": "a180639024ac2efe79d45525094c30f00d9e7180371bbc89819442bf5108541a",
+            "code": "RESERVED"
+          },
+          "branch:liv:w131-mio": {
+            "hash": "4ab20eda903d74b5d652857f1c8d00b96dcc09fec0ed027d4ac578f6ace35cb7",
+            "code": "SCOPE_MISMATCH"
+          },
+          "stale:liv:w131-mio": {
+            "hash": "e8c46441c260cc91c286d1dd9ddc6c73df71c5a446d8f7dea4314cb594e78faa",
+            "code": "STALE_REVISION"
+          },
+          "late:liv:w131-mio": {
+            "hash": "9748ce09112e7dd8c21bc01b30838701ed842f1ccd3c977d7894d6ff58410f8c",
+            "code": "OUTSIDE_WINDOW"
+          },
+          "bad:liv:w131-mio": {
+            "hash": "946096cc7da0df419829198603d1ae49047f8fe13fa00d9be1d9cc3448c932d3",
+            "code": "EVIDENCE_UNRESOLVED"
+          },
+          "over:liv:w131-mio": {
+            "hash": "513b8343470cae9517e56e08c05a74059bb9dce7aa1592c4919ab037f2284d3f",
+            "code": "TIME_BUDGET_INVALID"
+          },
+          "complete:liv:w131-mio": {
+            "hash": "7b822b667b30d6140672090e163af17bf43486ae6b0e476b621de6627e82a225",
+            "code": "COMPLETED_FIXTURE"
+          }
+        },
+        "journal": [
+          {
+            "seq": 1,
+            "code": "RESERVED",
+            "command_hash": "517aa86d4f235675875058a3e87ce547965df17783694cafb4d17da53996dc83",
+            "actor": "liv:w131-mio"
+          },
+          {
+            "seq": 2,
+            "code": "RESERVED",
+            "command_hash": "5c324f9765b01ca3823280119a9f9e917b93823bded3d066e613ef5083b32532",
+            "actor": "liv:w131-ren"
+          },
+          {
+            "seq": 3,
+            "code": "RESERVED",
+            "command_hash": "a180639024ac2efe79d45525094c30f00d9e7180371bbc89819442bf5108541a",
+            "actor": "liv:w131-aya"
+          },
+          {
+            "seq": 4,
+            "code": "COMPLETED_FIXTURE",
+            "command_hash": "7b822b667b30d6140672090e163af17bf43486ae6b0e476b621de6627e82a225",
+            "actor": "liv:w131-mio"
+          }
+        ]
+      },
+      "pass": true
+    },
+    {
+      "name": "cancel",
+      "expected": "CANCELLED",
+      "observed": "CANCELLED",
+      "pass": true
+    },
+    {
+      "name": "cancelled cannot complete",
+      "expected": "NO_RESERVATION",
+      "observed": "NO_RESERVATION",
+      "pass": true
+    },
+    {
+      "name": "remaining stock",
+      "expected": 2,
+      "observed": 2,
+      "pass": true
+    },
+    {
+      "name": "terminal no reacquire",
+      "expected": "OUTSIDE_WINDOW",
+      "observed": "OUTSIDE_WINDOW",
+      "pass": true
+    },
+    {
+      "name": "actual product not claimed",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    }
+  ],
+  "passed": 264,
+  "failed": 0,
+  "actual_body_actions": 0,
+  "actual_supply": 0,
+  "production_authorization": false
+}

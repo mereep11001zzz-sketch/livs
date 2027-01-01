@@ -1,0 +1,1556 @@
+{
+  "baseline-release-fixture": {
+    "record_type": "WorldBaseline",
+    "record": {
+      "context": {
+        "world_id": "world:fixture",
+        "branch_id": "branch:fixture",
+        "schema_version": "0.1.0"
+      },
+      "lineage_id": "lineage:fixture",
+      "baseline_release_id": "test-release-independent",
+      "baseline_sources": [
+        {
+          "commit": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "path": "fixture-12",
+          "raw_key": "fixture-15",
+          "catalog_version": "0.1.0",
+          "status": "provisional",
+          "blob_sha": null
+        }
+      ],
+      "standard_world_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "initial_state_bundle_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "history_manifest_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "calendar_rule": {
+        "contract": "fixture-21",
+        "record_id": "fixture:24",
+        "version": "0.1.0",
+        "revision": "31"
+      },
+      "baseline_approval_ref": null,
+      "status": "draft"
+    }
+  },
+  "planet-baseline-fixture": {
+    "record_type": "PlanetGeometry",
+    "record": {
+      "context": {
+        "world_id": "world:fixture",
+        "branch_id": "branch:fixture",
+        "schema_version": "0.1.0"
+      },
+      "planet_id": "fixture:planet-design",
+      "planet_model": "0.1.0",
+      "geometry_kind": "sphere_candidate",
+      "radius_m": 1250000,
+      "standard_world_ref": {
+        "commit": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "path": "fixture-18",
+        "raw_key": "fixture-21",
+        "catalog_version": "0.1.0",
+        "status": "unknown",
+        "blob_sha": null
+      },
+      "coordinate_policy_ref": {
+        "contract": "fixture-18",
+        "record_id": "fixture:21",
+        "version": "0.1.0",
+        "revision": "28"
+      },
+      "gravity_rule_ref": {
+        "contract": "fixture-21",
+        "record_id": "fixture:24",
+        "version": "0.1.0",
+        "revision": "31"
+      },
+      "atmosphere_rule_ref": {
+        "contract": "fixture-24",
+        "record_id": "fixture:27",
+        "version": "0.1.0",
+        "revision": "34"
+      },
+      "status": "candidate"
+    }
+  },
+  "clock-sample-fixture": {
+    "record_type": "ClockState",
+    "record": {
+      "context": {
+        "world_id": "world:fixture",
+        "branch_id": "branch:fixture",
+        "schema_version": "0.1.0"
+      },
+      "time": {
+        "world_time_us": "60000000",
+        "world_min": "1",
+        "tick_id": "101"
+      },
+      "offline_policy": "stop",
+      "presence_count": "1",
+      "run_state": "running",
+      "rate_numerator": "288",
+      "rate_denominator": "37",
+      "remainder": "0",
+      "rule_ref": {
+        "contract": "fixture-24",
+        "record_id": "fixture:27",
+        "version": "0.1.0",
+        "revision": "34"
+      }
+    }
+  },
+  "lease-entry-fixture": {
+    "record_type": "ControlLease",
+    "record": {
+      "context": {
+        "world_id": "world:fixture",
+        "branch_id": "branch:fixture",
+        "schema_version": "0.1.0"
+      },
+      "lease_id": "fixture:control-lease",
+      "individual": {
+        "context": {
+          "world_id": "world:fixture",
+          "branch_id": "branch:fixture",
+          "schema_version": "0.1.0"
+        },
+        "id": "fixture:9",
+        "revision": "13"
+      },
+      "controller_id": "fixture:controller",
+      "lease_epoch": "7",
+      "delegation_ref": null,
+      "effective_from": {
+        "world_time_us": "0",
+        "world_min": "0",
+        "tick_id": "0"
+      },
+      "effective_until": {
+        "world_time_us": "120000000",
+        "world_min": "2",
+        "tick_id": "120"
+      },
+      "status": "active"
+    }
+  },
+  "placement-entry-fixture": {
+    "record_type": "SpatialPlacement",
+    "record": {
+      "context": {
+        "world_id": "world:fixture",
+        "branch_id": "branch:fixture",
+        "schema_version": "0.1.0"
+      },
+      "entity": {
+        "context": {
+          "world_id": "world:fixture",
+          "branch_id": "branch:fixture",
+          "schema_version": "0.1.0"
+        },
+        "id": "fixture:6",
+        "revision": "10"
+      },
+      "physical_status": "unlocated",
+      "location": null,
+      "container": null,
+      "attach_slot": null,
+      "location_reason": "synthetic fixture; not actual placement",
+      "pose_ref": null,
+      "placement_version": "3"
+    }
+  },
+  "frame-pose-fixture": {
+    "record_type": "FramePose",
+    "record": {
+      "context": {
+        "world_id": "world:fixture",
+        "branch_id": "branch:fixture",
+        "schema_version": "0.1.0"
+      },
+      "frame_record": {
+        "frame_id": "fixture:3",
+        "version": "0.1.0",
+        "orientation": "region_enu",
+        "parent_frame": null,
+        "basis_row_major": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      "parent_frame": null,
+      "translation_in_parent_m": {
+        "x_m": 0.0,
+        "y_m": 0.0,
+        "z_m": 0.0
+      },
+      "rotation_parent_from_child_row_major": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "applied_at": {
+        "world_time_us": "16",
+        "world_min": "19",
+        "tick_id": "22"
+      },
+      "source_rule": {
+        "contract": "fixture-18",
+        "record_id": "fixture:21",
+        "version": "0.1.0",
+        "revision": "28"
+      },
+      "pose_version": "22"
+    }
+  },
+  "cabinet-slot-fixture": {
+    "record_type": "ComponentSlot",
+    "record": {
+      "context": {
+        "world_id": "world:fixture",
+        "branch_id": "branch:fixture",
+        "schema_version": "0.1.0"
+      },
+      "blueprint": {
+        "context": {
+          "world_id": "world:fixture",
+          "branch_id": "branch:fixture",
+          "schema_version": "0.1.0"
+        },
+        "id": "fixture:6",
+        "revision": "10"
+      },
+      "slot_id": "fixture:cabinet-hinge",
+      "design_part_ref": {
+        "contract": "fixture-9",
+        "record_id": "fixture:12",
+        "version": "0.1.0",
+        "revision": "19"
+      },
+      "frame": {
+        "context": {
+          "world_id": "world:fixture",
+          "branch_id": "branch:fixture",
+          "schema_version": "0.1.0"
+        },
+        "id": "fixture:15",
+        "revision": "19"
+      },
+      "connection_profile_ref": {
+        "contract": "fixture-15",
+        "record_id": "fixture:18",
+        "version": "0.1.0",
+        "revision": "25"
+      },
+      "fit_rule_ref": {
+        "contract": "fixture-18",
+        "record_id": "fixture:21",
+        "version": "0.1.0",
+        "revision": "28"
+      },
+      "nonhazardous_scope": "civilian"
+    }
+  },
+  "cabinet-contact-fixture": {
+    "record_type": "ContactAssessment",
+    "record": {
+      "context": {
+        "world_id": "world:fixture",
+        "branch_id": "branch:fixture",
+        "schema_version": "0.1.0"
+      },
+      "object_a": {
+        "context": {
+          "world_id": "world:fixture",
+          "branch_id": "branch:fixture",
+          "schema_version": "0.1.0"
+        },
+        "id": "fixture:6",
+        "revision": "10"
+      },
+      "object_b": {
+        "context": {
+          "world_id": "world:fixture",
+          "branch_id": "branch:fixture",
+          "schema_version": "0.1.0"
+        },
+        "id": "fixture:9",
+        "revision": "13"
+      },
+      "geometry_a": {
+        "contract": "fixture-9",
+        "record_id": "fixture:12",
+        "version": "0.1.0",
+        "revision": "19"
+      },
+      "geometry_b": {
+        "contract": "fixture-12",
+        "record_id": "fixture:15",
+        "version": "0.1.0",
+        "revision": "22"
+      },
+      "pose_a": {
+        "contract": "fixture-15",
+        "record_id": "fixture:18",
+        "version": "0.1.0",
+        "revision": "25"
+      },
+      "pose_b": {
+        "contract": "fixture-18",
+        "record_id": "fixture:21",
+        "version": "0.1.0",
+        "revision": "28"
+      },
+      "query_kind": "discrete",
+      "start": {
+        "world_time_us": "60000000",
+        "world_min": "1",
+        "tick_id": "101"
+      },
+      "end": {
+        "world_time_us": "60000000",
+        "world_min": "1",
+        "tick_id": "101"
+      },
+      "quality_ref": {
+        "contract": "fixture-30",
+        "record_id": "fixture:33",
+        "version": "0.1.0",
+        "revision": "40"
+      },
+      "classification": "touching",
+      "signed_gap_m": 0.0,
+      "result_source_ref": {
+        "contract": "fixture-39",
+        "record_id": "fixture:42",
+        "version": "0.1.0",
+        "revision": "49"
+      }
+    }
+  },
+  "command-alpha-fixture": {
+    "record_type": "Command",
+    "record": {
+      "context": {
+        "world_id": "world:fixture",
+        "branch_id": "branch:fixture",
+        "schema_version": "0.1.0"
+      },
+      "command_id": "fixture:command-alpha",
+      "actor_id": "fixture:6",
+      "controller_id": "fixture:controller",
+      "authority_region": "fixture:region",
+      "authority_epoch": "7",
+      "expected_revisions": [],
+      "intent_ref": {
+        "contract": "fixture-21",
+        "record_id": "fixture:24",
+        "version": "0.1.0",
+        "revision": "31"
+      },
+      "payload_hash": "0b3a7568c68b8dc1ed2a851ba66fed935155c280c279be2b2ea82d8172674105",
+      "submitted_at": {
+        "world_time_us": "59999999",
+        "world_min": "0",
+        "tick_id": "99"
+      }
+    }
+  },
+  "receipt-alpha-pending": {
+    "record_type": "Receipt",
+    "record": {
+      "context": {
+        "world_id": "world:fixture",
+        "branch_id": "branch:fixture",
+        "schema_version": "0.1.0"
+      },
+      "command_id": "fixture:command-alpha",
+      "payload_hash": "0b3a7568c68b8dc1ed2a851ba66fed935155c280c279be2b2ea82d8172674105",
+      "status": "pending",
+      "commit_seq": null,
+      "outcome_ref": null,
+      "reason": null
+    }
+  },
+  "receipt-alpha-committed": {
+    "record_type": "Receipt",
+    "record": {
+      "context": {
+        "world_id": "world:fixture",
+        "branch_id": "branch:fixture",
+        "schema_version": "0.1.0"
+      },
+      "command_id": "fixture:command-alpha",
+      "payload_hash": "0b3a7568c68b8dc1ed2a851ba66fed935155c280c279be2b2ea82d8172674105",
+      "status": "committed",
+      "commit_seq": "41",
+      "outcome_ref": null,
+      "reason": null
+    }
+  },
+  "event-alpha-fixture": {
+    "record_type": "CommitEvent",
+    "record": {
+      "context": {
+        "world_id": "world:fixture",
+        "branch_id": "branch:fixture",
+        "schema_version": "0.1.0"
+      },
+      "commit_seq": "41",
+      "command_id": "fixture:command-alpha",
+      "time": {
+        "world_time_us": "60000000",
+        "world_min": "1",
+        "tick_id": "101"
+      },
+      "deltas": [],
+      "causes": [],
+      "receipt_ref": "fixture:receipt-alpha-issued",
+      "posting_refs": [],
+      "rule_bundle_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+  },
+  "bundle-alpha-fixture": {
+    "record_type": "CommitBundleManifest",
+    "record": {
+      "context": {
+        "world_id": "world:fixture",
+        "branch_id": "branch:fixture",
+        "schema_version": "0.1.0"
+      },
+      "commit_event": {
+        "context": {
+          "world_id": "world:fixture",
+          "branch_id": "branch:fixture",
+          "schema_version": "0.1.0"
+        },
+        "commit_seq": "41",
+        "command_id": "fixture:command-alpha",
+        "time": {
+          "world_time_us": "60000000",
+          "world_min": "1",
+          "tick_id": "101"
+        },
+        "deltas": [],
+        "causes": [],
+        "receipt_ref": "fixture:receipt-alpha-issued",
+        "posting_refs": [],
+        "rule_bundle_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "receipt": {
+        "context": {
+          "world_id": "world:fixture",
+          "branch_id": "branch:fixture",
+          "schema_version": "0.1.0"
+        },
+        "command_id": "fixture:command-alpha",
+        "payload_hash": "0b3a7568c68b8dc1ed2a851ba66fed935155c280c279be2b2ea82d8172674105",
+        "status": "committed",
+        "commit_seq": "41",
+        "outcome_ref": null,
+        "reason": null
+      },
+      "lifecycle_refs": [],
+      "state_payload_manifest_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "companion_manifest_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "predecessor_digest": null,
+      "canonical_profile_ref": {
+        "contract": "fixture-21",
+        "record_id": "fixture:24",
+        "version": "0.1.0",
+        "revision": "31"
+      }
+    }
+  },
+  "snapshot-alpha-fixture": {
+    "record_type": "Snapshot",
+    "record": {
+      "context": {
+        "world_id": "world:fixture",
+        "branch_id": "branch:fixture",
+        "schema_version": "0.1.0"
+      },
+      "commit_seq": "41",
+      "time": {
+        "world_time_us": "60000000",
+        "world_min": "1",
+        "tick_id": "101"
+      },
+      "data_bundle_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "rule_bundle_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "state_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "receipt_hash": "cbe1b4c15f620a710b714e0e349563ea9c0948415c9380e983bfc8a6de814b22"
+    }
+  },
+  "checkpoint-alpha-fixture": {
+    "record_type": "CheckpointManifest",
+    "record": {
+      "context": {
+        "world_id": "world:fixture",
+        "branch_id": "branch:fixture",
+        "schema_version": "0.1.0"
+      },
+      "checkpoint_id": "fixture:checkpoint-alpha",
+      "snapshot": {
+        "context": {
+          "world_id": "world:fixture",
+          "branch_id": "branch:fixture",
+          "schema_version": "0.1.0"
+        },
+        "commit_seq": "41",
+        "time": {
+          "world_time_us": "60000000",
+          "world_min": "1",
+          "tick_id": "101"
+        },
+        "data_bundle_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "rule_bundle_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "state_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "receipt_hash": "cbe1b4c15f620a710b714e0e349563ea9c0948415c9380e983bfc8a6de814b22"
+      },
+      "base_checkpoint_id": null,
+      "components": [
+        {
+          "kind": "other",
+          "payload_ref": {
+            "contract": "fixture-15",
+            "record_id": "fixture:18",
+            "version": "0.1.0",
+            "revision": "25"
+          },
+          "content_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ],
+      "canonical_profile_ref": {
+        "contract": "fixture-15",
+        "record_id": "fixture:18",
+        "version": "0.1.0",
+        "revision": "25"
+      },
+      "manifest_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+  },
+  "command-beta-fixture": {
+    "record_type": "Command",
+    "record": {
+      "context": {
+        "world_id": "world:fixture",
+        "branch_id": "branch:fixture",
+        "schema_version": "0.1.0"
+      },
+      "command_id": "fixture:command-beta",
+      "actor_id": "fixture:6",
+      "controller_id": "fixture:controller",
+      "authority_region": "fixture:region",
+      "authority_epoch": "7",
+      "expected_revisions": [],
+      "intent_ref": {
+        "contract": "fixture-21",
+        "record_id": "fixture:24",
+        "version": "0.1.0",
+        "revision": "31"
+      },
+      "payload_hash": "d65f0aede6a1fee2b493f7d3d322b7c38e40dc7f0285b47ac7add3e0f837a1f0",
+      "submitted_at": {
+        "world_time_us": "60999999",
+        "world_min": "1",
+        "tick_id": "99"
+      }
+    }
+  },
+  "receipt-beta-committed": {
+    "record_type": "Receipt",
+    "record": {
+      "context": {
+        "world_id": "world:fixture",
+        "branch_id": "branch:fixture",
+        "schema_version": "0.1.0"
+      },
+      "command_id": "fixture:command-beta",
+      "payload_hash": "d65f0aede6a1fee2b493f7d3d322b7c38e40dc7f0285b47ac7add3e0f837a1f0",
+      "status": "committed",
+      "commit_seq": "42",
+      "outcome_ref": null,
+      "reason": null
+    }
+  },
+  "event-beta-fixture": {
+    "record_type": "CommitEvent",
+    "record": {
+      "context": {
+        "world_id": "world:fixture",
+        "branch_id": "branch:fixture",
+        "schema_version": "0.1.0"
+      },
+      "commit_seq": "42",
+      "command_id": "fixture:command-beta",
+      "time": {
+        "world_time_us": "61000000",
+        "world_min": "1",
+        "tick_id": "101"
+      },
+      "deltas": [],
+      "causes": [],
+      "receipt_ref": "fixture:receipt-beta-issued",
+      "posting_refs": [],
+      "rule_bundle_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+  },
+  "bundle-beta-fixture": {
+    "record_type": "CommitBundleManifest",
+    "record": {
+      "context": {
+        "world_id": "world:fixture",
+        "branch_id": "branch:fixture",
+        "schema_version": "0.1.0"
+      },
+      "commit_event": {
+        "context": {
+          "world_id": "world:fixture",
+          "branch_id": "branch:fixture",
+          "schema_version": "0.1.0"
+        },
+        "commit_seq": "42",
+        "command_id": "fixture:command-beta",
+        "time": {
+          "world_time_us": "61000000",
+          "world_min": "1",
+          "tick_id": "101"
+        },
+        "deltas": [],
+        "causes": [],
+        "receipt_ref": "fixture:receipt-beta-issued",
+        "posting_refs": [],
+        "rule_bundle_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "receipt": {
+        "context": {
+          "world_id": "world:fixture",
+          "branch_id": "branch:fixture",
+          "schema_version": "0.1.0"
+        },
+        "command_id": "fixture:command-beta",
+        "payload_hash": "d65f0aede6a1fee2b493f7d3d322b7c38e40dc7f0285b47ac7add3e0f837a1f0",
+        "status": "committed",
+        "commit_seq": "42",
+        "outcome_ref": null,
+        "reason": null
+      },
+      "lifecycle_refs": [],
+      "state_payload_manifest_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "companion_manifest_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "predecessor_digest": null,
+      "canonical_profile_ref": {
+        "contract": "fixture-21",
+        "record_id": "fixture:24",
+        "version": "0.1.0",
+        "revision": "31"
+      }
+    }
+  },
+  "snapshot-beta-fixture": {
+    "record_type": "Snapshot",
+    "record": {
+      "context": {
+        "world_id": "world:fixture",
+        "branch_id": "branch:fixture",
+        "schema_version": "0.1.0"
+      },
+      "commit_seq": "42",
+      "time": {
+        "world_time_us": "61000000",
+        "world_min": "1",
+        "tick_id": "101"
+      },
+      "data_bundle_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "rule_bundle_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "state_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "receipt_hash": "cd725925165cd39da6f00872f2573ab601a1a8fec25192912344e4696cfe488a"
+    }
+  },
+  "checkpoint-beta-fixture": {
+    "record_type": "CheckpointManifest",
+    "record": {
+      "context": {
+        "world_id": "world:fixture",
+        "branch_id": "branch:fixture",
+        "schema_version": "0.1.0"
+      },
+      "checkpoint_id": "fixture:checkpoint-beta",
+      "snapshot": {
+        "context": {
+          "world_id": "world:fixture",
+          "branch_id": "branch:fixture",
+          "schema_version": "0.1.0"
+        },
+        "commit_seq": "42",
+        "time": {
+          "world_time_us": "61000000",
+          "world_min": "1",
+          "tick_id": "101"
+        },
+        "data_bundle_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "rule_bundle_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "state_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "receipt_hash": "cd725925165cd39da6f00872f2573ab601a1a8fec25192912344e4696cfe488a"
+      },
+      "base_checkpoint_id": null,
+      "components": [
+        {
+          "kind": "other",
+          "payload_ref": {
+            "contract": "fixture-15",
+            "record_id": "fixture:18",
+            "version": "0.1.0",
+            "revision": "25"
+          },
+          "content_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ],
+      "canonical_profile_ref": {
+        "contract": "fixture-15",
+        "record_id": "fixture:18",
+        "version": "0.1.0",
+        "revision": "25"
+      },
+      "manifest_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+  },
+  "oak-material": {
+    "record_type": "MaterialDefinition",
+    "record": {
+      "context": {
+        "world_id": "world:fixture",
+        "branch_id": "branch:fixture",
+        "schema_version": "0.1.0"
+      },
+      "material": {
+        "context": {
+          "world_id": "world:fixture",
+          "branch_id": "branch:fixture",
+          "schema_version": "0.1.0"
+        },
+        "id": "fixture:oak-A",
+        "revision": "1"
+      },
+      "material_version": "0.1.0",
+      "category": "solid",
+      "properties": [
+        {
+          "kind": "friction_coefficient",
+          "unit": "fixture-15",
+          "value": null,
+          "minimum_valid": null,
+          "maximum_valid": null,
+          "condition_ref": {
+            "contract": "fixture-27",
+            "record_id": "fixture:30",
+            "version": "0.1.0",
+            "revision": "37"
+          },
+          "method_ref": {
+            "contract": "fixture-30",
+            "record_id": "fixture:33",
+            "version": "0.1.0",
+            "revision": "40"
+          },
+          "source_ref": null,
+          "evidence": "published_reference",
+          "unknown_reason": null
+        }
+      ],
+      "appearance_ref": null,
+      "composition_ref": null,
+      "application_ref": {
+        "contract": "fixture-21",
+        "record_id": "fixture:24",
+        "version": "0.1.0",
+        "revision": "31"
+      },
+      "source_refs": []
+    }
+  },
+  "chair-design": {
+    "record_type": "ObjectDesignBinding",
+    "record": {
+      "context": {
+        "world_id": "world:fixture",
+        "branch_id": "branch:fixture",
+        "schema_version": "0.1.0"
+      },
+      "blueprint": {
+        "context": {
+          "world_id": "world:fixture",
+          "branch_id": "branch:fixture",
+          "schema_version": "0.1.0"
+        },
+        "id": "fixture:chair-design-A",
+        "revision": "1"
+      },
+      "scope": "civilian",
+      "design_source": {
+        "commit": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "path": "fixture-12",
+        "raw_key": "fixture-15",
+        "catalog_version": "0.1.0",
+        "status": "provisional",
+        "blob_sha": null
+      },
+      "editor_original_hash": null,
+      "render_asset_hash": null,
+      "collision_asset_hash": null,
+      "physical_geometry_ref": null,
+      "coordinate_policy_ref": {
+        "contract": "fixture-24",
+        "record_id": "fixture:27",
+        "version": "0.1.0",
+        "revision": "34"
+      },
+      "dimensions_m": {
+        "x_m": 0.5,
+        "y_m": 0.9,
+        "z_m": 0.5
+      },
+      "binding_status": "candidate",
+      "physical_model_scope": "external_envelope_only"
+    }
+  },
+  "chair-mass": {
+    "record_type": "MassBreakdown",
+    "record": {
+      "context": {
+        "world_id": "world:fixture",
+        "branch_id": "branch:fixture",
+        "schema_version": "0.1.0"
+      },
+      "object": {
+        "context": {
+          "world_id": "world:fixture",
+          "branch_id": "branch:fixture",
+          "schema_version": "0.1.0"
+        },
+        "id": "fixture:chair-A",
+        "revision": "1"
+      },
+      "geometry_ref": {
+        "contract": "fixture-6",
+        "record_id": "fixture:9",
+        "version": "0.1.0",
+        "revision": "16"
+      },
+      "frame": {
+        "context": {
+          "world_id": "world:fixture",
+          "branch_id": "branch:fixture",
+          "schema_version": "0.1.0"
+        },
+        "id": "fixture:12",
+        "revision": "16"
+      },
+      "terms": [
+        {
+          "term_id": "fixture:12",
+          "component_ref": null,
+          "basis": "known_mass",
+          "volume_m3": null,
+          "density_kg_m3": null,
+          "area_m2": null,
+          "areal_density_kg_m2": null,
+          "mass_kg": 5.0,
+          "centroid_local_m": {
+            "x_m": 0.0,
+            "y_m": 0.5,
+            "z_m": 0.0
+          },
+          "source_ref": {
+            "contract": "fixture-39",
+            "record_id": "fixture:42",
+            "version": "0.1.0",
+            "revision": "49"
+          }
+        }
+      ],
+      "total_mass_kg": 5.0,
+      "center_of_mass_m": {
+        "x_m": 0.0,
+        "y_m": 0.5,
+        "z_m": 0.0
+      },
+      "inertia_ref": null,
+      "status": "complete_nominal",
+      "rule_ref": {
+        "contract": "fixture-27",
+        "record_id": "fixture:30",
+        "version": "0.1.0",
+        "revision": "37"
+      }
+    }
+  },
+  "chair-seat-install": {
+    "record_type": "PartInstallation",
+    "record": {
+      "context": {
+        "world_id": "world:fixture",
+        "branch_id": "branch:fixture",
+        "schema_version": "0.1.0"
+      },
+      "body": {
+        "context": {
+          "world_id": "world:fixture",
+          "branch_id": "branch:fixture",
+          "schema_version": "0.1.0"
+        },
+        "id": "fixture:chair-A",
+        "revision": "1"
+      },
+      "slot_id": "fixture:chair-seat-slot",
+      "part": {
+        "context": {
+          "world_id": "world:fixture",
+          "branch_id": "branch:fixture",
+          "schema_version": "0.1.0"
+        },
+        "id": "fixture:seat-A",
+        "revision": "1"
+      },
+      "connection_rule": {
+        "contract": "fixture-12",
+        "record_id": "fixture:15",
+        "version": "0.1.0",
+        "revision": "22"
+      },
+      "pose_ref": null,
+      "state": "installed",
+      "effective_from": {
+        "world_time_us": "60000000",
+        "world_min": "1",
+        "tick_id": "101"
+      },
+      "authority_commit": null
+    }
+  },
+  "chair-joint": {
+    "record_type": "ArticulationState",
+    "record": {
+      "context": {
+        "world_id": "world:fixture",
+        "branch_id": "branch:fixture",
+        "schema_version": "0.1.0"
+      },
+      "object": {
+        "context": {
+          "world_id": "world:fixture",
+          "branch_id": "branch:fixture",
+          "schema_version": "0.1.0"
+        },
+        "id": "fixture:chair-A",
+        "revision": "1"
+      },
+      "component": {
+        "context": {
+          "world_id": "world:fixture",
+          "branch_id": "branch:fixture",
+          "schema_version": "0.1.0"
+        },
+        "id": "fixture:seat-A",
+        "revision": "1"
+      },
+      "joint_id": "fixture:chair-seat-fixed",
+      "kind": "fixed",
+      "axis_rule_ref": {
+        "contract": "fixture-15",
+        "record_id": "fixture:18",
+        "version": "0.1.0",
+        "revision": "25"
+      },
+      "unit": "rad",
+      "minimum": 0.0,
+      "maximum": 0.0,
+      "actual_value": 0.0,
+      "at": {
+        "world_time_us": "60000000",
+        "world_min": "1",
+        "tick_id": "101"
+      },
+      "lock_state": "locked",
+      "physical_state": "clear",
+      "scope": "civilian"
+    }
+  },
+  "cabinet-book-trial": {
+    "record_type": "StorageAssessment",
+    "record": {
+      "context": {
+        "world_id": "world:fixture",
+        "branch_id": "branch:fixture",
+        "schema_version": "0.1.0"
+      },
+      "item": {
+        "context": {
+          "world_id": "world:fixture",
+          "branch_id": "branch:fixture",
+          "schema_version": "0.1.0"
+        },
+        "id": "fixture:book-A",
+        "revision": "1"
+      },
+      "container": {
+        "context": {
+          "world_id": "world:fixture",
+          "branch_id": "branch:fixture",
+          "schema_version": "0.1.0"
+        },
+        "id": "fixture:cabinet-A",
+        "revision": "1"
+      },
+      "oriented_item_extent_m": {
+        "x_m": 0.2,
+        "y_m": 0.3,
+        "z_m": 0.04
+      },
+      "internal_extent_m": {
+        "x_m": 0.5,
+        "y_m": 0.4,
+        "z_m": 0.3
+      },
+      "opening_profile_ref": {
+        "contract": "fixture-15",
+        "record_id": "fixture:18",
+        "version": "0.1.0",
+        "revision": "25"
+      },
+      "opening_assessment": "fits",
+      "current_payload_kg": 3.0,
+      "item_mass_kg": 0.6,
+      "max_payload_kg": 5.0,
+      "shape_assessment": "fits",
+      "result": "compatible_candidate",
+      "condition_ref": {
+        "contract": "fixture-36",
+        "record_id": "fixture:39",
+        "version": "0.1.0",
+        "revision": "46"
+      }
+    }
+  },
+  "cabinet-content": {
+    "record_type": "ContentState",
+    "record": {
+      "context": {
+        "world_id": "world:fixture",
+        "branch_id": "branch:fixture",
+        "schema_version": "0.1.0"
+      },
+      "container": {
+        "context": {
+          "world_id": "world:fixture",
+          "branch_id": "branch:fixture",
+          "schema_version": "0.1.0"
+        },
+        "id": "fixture:cabinet-A",
+        "revision": "1"
+      },
+      "content_design": null,
+      "quantity": 3.0,
+      "unit": "kg",
+      "usable_capacity": 5.0,
+      "capacity_unit": "kg",
+      "quality_ref": null,
+      "at": {
+        "world_time_us": "60000000",
+        "world_min": "1",
+        "tick_id": "101"
+      },
+      "condition_ref": {
+        "contract": "fixture-27",
+        "record_id": "fixture:30",
+        "version": "0.1.0",
+        "revision": "37"
+      }
+    }
+  },
+  "chair-condition": {
+    "record_type": "ObjectCondition",
+    "record": {
+      "context": {
+        "world_id": "world:fixture",
+        "branch_id": "branch:fixture",
+        "schema_version": "0.1.0"
+      },
+      "object": {
+        "context": {
+          "world_id": "world:fixture",
+          "branch_id": "branch:fixture",
+          "schema_version": "0.1.0"
+        },
+        "id": "fixture:chair-A",
+        "revision": "1"
+      },
+      "component": null,
+      "at": {
+        "world_time_us": "62000000",
+        "world_min": "1",
+        "tick_id": "102"
+      },
+      "facets": [
+        {
+          "facet": "function",
+          "state": "unknown",
+          "condition_ref": {
+            "contract": "fixture-18",
+            "record_id": "fixture:21",
+            "version": "0.1.0",
+            "revision": "28"
+          },
+          "source_event": null
+        }
+      ],
+      "history_ref": {
+        "contract": "fixture-15",
+        "record_id": "fixture:18",
+        "version": "0.1.0",
+        "revision": "25"
+      }
+    }
+  },
+  "chair-sit": {
+    "record_type": "AffordanceBoundary",
+    "record": {
+      "context": {
+        "world_id": "world:fixture",
+        "branch_id": "branch:fixture",
+        "schema_version": "0.1.0"
+      },
+      "object": {
+        "context": {
+          "world_id": "world:fixture",
+          "branch_id": "branch:fixture",
+          "schema_version": "0.1.0"
+        },
+        "id": "fixture:chair-A",
+        "revision": "1"
+      },
+      "interaction_id": "fixture:sit-chair-A",
+      "meaning_ref": {
+        "contract": "fixture-9",
+        "record_id": "fixture:12",
+        "version": "0.1.0",
+        "revision": "19"
+      },
+      "contact_geometry_ref": {
+        "contract": "fixture-12",
+        "record_id": "fixture:15",
+        "version": "0.1.0",
+        "revision": "22"
+      },
+      "anchor_pose_ref": {
+        "contract": "fixture-15",
+        "record_id": "fixture:18",
+        "version": "0.1.0",
+        "revision": "25"
+      },
+      "body_condition_ref": {
+        "contract": "fixture-18",
+        "record_id": "fixture:21",
+        "version": "0.1.0",
+        "revision": "28"
+      },
+      "space_condition_ref": {
+        "contract": "fixture-21",
+        "record_id": "fixture:24",
+        "version": "0.1.0",
+        "revision": "31"
+      },
+      "permission_condition_ref": {
+        "contract": "fixture-24",
+        "record_id": "fixture:27",
+        "version": "0.1.0",
+        "revision": "34"
+      },
+      "consumable_condition_ref": null,
+      "device_condition_ref": null,
+      "state": "available_if_conditions"
+    }
+  },
+  "sink-water": {
+    "record_type": "SupplyPort",
+    "record": {
+      "context": {
+        "world_id": "world:fixture",
+        "branch_id": "branch:fixture",
+        "schema_version": "0.1.0"
+      },
+      "object": {
+        "context": {
+          "world_id": "world:fixture",
+          "branch_id": "branch:fixture",
+          "schema_version": "0.1.0"
+        },
+        "id": "fixture:sink-A",
+        "revision": "1"
+      },
+      "port_id": "fixture:sink-water-in",
+      "kind": "water_service",
+      "direction": "input",
+      "attachment_ref": {
+        "contract": "fixture-15",
+        "record_id": "fixture:18",
+        "version": "0.1.0",
+        "revision": "25"
+      },
+      "capacity_ref": {
+        "contract": "fixture-18",
+        "record_id": "fixture:21",
+        "version": "0.1.0",
+        "revision": "28"
+      },
+      "network_connection": null,
+      "state": "disconnected",
+      "function_condition_ref": {
+        "contract": "fixture-27",
+        "record_id": "fixture:30",
+        "version": "0.1.0",
+        "revision": "37"
+      }
+    }
+  },
+  "chair-clean-proposed": {
+    "record_type": "ObjectOperationManifest",
+    "record": {
+      "context": {
+        "world_id": "world:fixture",
+        "branch_id": "branch:fixture",
+        "schema_version": "0.1.0"
+      },
+      "operation_id": "fixture:chair-clean-op",
+      "object": {
+        "context": {
+          "world_id": "world:fixture",
+          "branch_id": "branch:fixture",
+          "schema_version": "0.1.0"
+        },
+        "id": "fixture:chair-A",
+        "revision": "1"
+      },
+      "scope": "civilian",
+      "kind": "clean",
+      "expected_revisions": [
+        {
+          "context": {
+            "world_id": "world:fixture",
+            "branch_id": "branch:fixture",
+            "schema_version": "0.1.0"
+          },
+          "id": "fixture:chair-A",
+          "revision": "1"
+        }
+      ],
+      "material_posting_refs": [],
+      "lifecycle_refs": [],
+      "condition_delta_refs": [],
+      "receipt": null,
+      "commit_bundle": null,
+      "placement_after": null,
+      "state": "proposed"
+    }
+  },
+  "chair-clean-committed": {
+    "record_type": "ObjectOperationManifest",
+    "record": {
+      "context": {
+        "world_id": "world:fixture",
+        "branch_id": "branch:fixture",
+        "schema_version": "0.1.0"
+      },
+      "operation_id": "fixture:chair-clean-op",
+      "object": {
+        "context": {
+          "world_id": "world:fixture",
+          "branch_id": "branch:fixture",
+          "schema_version": "0.1.0"
+        },
+        "id": "fixture:chair-A",
+        "revision": "1"
+      },
+      "scope": "civilian",
+      "kind": "clean",
+      "expected_revisions": [
+        {
+          "context": {
+            "world_id": "world:fixture",
+            "branch_id": "branch:fixture",
+            "schema_version": "0.1.0"
+          },
+          "id": "fixture:chair-A",
+          "revision": "1"
+        }
+      ],
+      "material_posting_refs": [],
+      "lifecycle_refs": [],
+      "condition_delta_refs": [],
+      "receipt": {
+        "context": {
+          "world_id": "world:fixture",
+          "branch_id": "branch:fixture",
+          "schema_version": "0.1.0"
+        },
+        "command_id": "fixture:command-gamma",
+        "payload_hash": "7a1e991c28bfe0ae19ad62cedde828a333450d5bc68f3fbe12cc62b0986997fb",
+        "status": "committed",
+        "commit_seq": "43",
+        "outcome_ref": null,
+        "reason": null
+      },
+      "commit_bundle": {
+        "context": {
+          "world_id": "world:fixture",
+          "branch_id": "branch:fixture",
+          "schema_version": "0.1.0"
+        },
+        "commit_event": {
+          "context": {
+            "world_id": "world:fixture",
+            "branch_id": "branch:fixture",
+            "schema_version": "0.1.0"
+          },
+          "commit_seq": "43",
+          "command_id": "fixture:command-gamma",
+          "time": {
+            "world_time_us": "62000000",
+            "world_min": "1",
+            "tick_id": "102"
+          },
+          "deltas": [],
+          "causes": [],
+          "receipt_ref": "fixture:receipt-gamma-issued",
+          "posting_refs": [],
+          "rule_bundle_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "receipt": {
+          "context": {
+            "world_id": "world:fixture",
+            "branch_id": "branch:fixture",
+            "schema_version": "0.1.0"
+          },
+          "command_id": "fixture:command-gamma",
+          "payload_hash": "7a1e991c28bfe0ae19ad62cedde828a333450d5bc68f3fbe12cc62b0986997fb",
+          "status": "committed",
+          "commit_seq": "43",
+          "outcome_ref": null,
+          "reason": null
+        },
+        "lifecycle_refs": [],
+        "state_payload_manifest_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "companion_manifest_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "predecessor_digest": null,
+        "canonical_profile_ref": {
+          "contract": "fixture-21",
+          "record_id": "fixture:24",
+          "version": "0.1.0",
+          "revision": "31"
+        }
+      },
+      "placement_after": null,
+      "state": "committed"
+    }
+  },
+  "command-gamma-fixture": {
+    "record_type": "Command",
+    "record": {
+      "context": {
+        "world_id": "world:fixture",
+        "branch_id": "branch:fixture",
+        "schema_version": "0.1.0"
+      },
+      "command_id": "fixture:command-gamma",
+      "actor_id": "fixture:6",
+      "controller_id": "fixture:controller",
+      "authority_region": "fixture:region",
+      "authority_epoch": "7",
+      "expected_revisions": [],
+      "intent_ref": {
+        "contract": "fixture-21",
+        "record_id": "fixture:24",
+        "version": "0.1.0",
+        "revision": "31"
+      },
+      "payload_hash": "7a1e991c28bfe0ae19ad62cedde828a333450d5bc68f3fbe12cc62b0986997fb",
+      "submitted_at": {
+        "world_time_us": "61999999",
+        "world_min": "1",
+        "tick_id": "101"
+      }
+    }
+  },
+  "receipt-gamma-committed": {
+    "record_type": "Receipt",
+    "record": {
+      "context": {
+        "world_id": "world:fixture",
+        "branch_id": "branch:fixture",
+        "schema_version": "0.1.0"
+      },
+      "command_id": "fixture:command-gamma",
+      "payload_hash": "7a1e991c28bfe0ae19ad62cedde828a333450d5bc68f3fbe12cc62b0986997fb",
+      "status": "committed",
+      "commit_seq": "43",
+      "outcome_ref": null,
+      "reason": null
+    }
+  },
+  "event-gamma-fixture": {
+    "record_type": "CommitEvent",
+    "record": {
+      "context": {
+        "world_id": "world:fixture",
+        "branch_id": "branch:fixture",
+        "schema_version": "0.1.0"
+      },
+      "commit_seq": "43",
+      "command_id": "fixture:command-gamma",
+      "time": {
+        "world_time_us": "62000000",
+        "world_min": "1",
+        "tick_id": "102"
+      },
+      "deltas": [],
+      "causes": [],
+      "receipt_ref": "fixture:receipt-gamma-issued",
+      "posting_refs": [],
+      "rule_bundle_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+  },
+  "bundle-gamma-fixture": {
+    "record_type": "CommitBundleManifest",
+    "record": {
+      "context": {
+        "world_id": "world:fixture",
+        "branch_id": "branch:fixture",
+        "schema_version": "0.1.0"
+      },
+      "commit_event": {
+        "context": {
+          "world_id": "world:fixture",
+          "branch_id": "branch:fixture",
+          "schema_version": "0.1.0"
+        },
+        "commit_seq": "43",
+        "command_id": "fixture:command-gamma",
+        "time": {
+          "world_time_us": "62000000",
+          "world_min": "1",
+          "tick_id": "102"
+        },
+        "deltas": [],
+        "causes": [],
+        "receipt_ref": "fixture:receipt-gamma-issued",
+        "posting_refs": [],
+        "rule_bundle_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "receipt": {
+        "context": {
+          "world_id": "world:fixture",
+          "branch_id": "branch:fixture",
+          "schema_version": "0.1.0"
+        },
+        "command_id": "fixture:command-gamma",
+        "payload_hash": "7a1e991c28bfe0ae19ad62cedde828a333450d5bc68f3fbe12cc62b0986997fb",
+        "status": "committed",
+        "commit_seq": "43",
+        "outcome_ref": null,
+        "reason": null
+      },
+      "lifecycle_refs": [],
+      "state_payload_manifest_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "companion_manifest_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "predecessor_digest": null,
+      "canonical_profile_ref": {
+        "contract": "fixture-21",
+        "record_id": "fixture:24",
+        "version": "0.1.0",
+        "revision": "31"
+      }
+    }
+  },
+  "snapshot-gamma-fixture": {
+    "record_type": "Snapshot",
+    "record": {
+      "context": {
+        "world_id": "world:fixture",
+        "branch_id": "branch:fixture",
+        "schema_version": "0.1.0"
+      },
+      "commit_seq": "43",
+      "time": {
+        "world_time_us": "62000000",
+        "world_min": "1",
+        "tick_id": "102"
+      },
+      "data_bundle_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "rule_bundle_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "state_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "receipt_hash": "03895feb7d093b80bd1ab7fffee79b0dfe3535c8ba794f2d3b337b9b717fbebf"
+    }
+  },
+  "checkpoint-gamma-fixture": {
+    "record_type": "CheckpointManifest",
+    "record": {
+      "context": {
+        "world_id": "world:fixture",
+        "branch_id": "branch:fixture",
+        "schema_version": "0.1.0"
+      },
+      "checkpoint_id": "fixture:checkpoint-gamma",
+      "snapshot": {
+        "context": {
+          "world_id": "world:fixture",
+          "branch_id": "branch:fixture",
+          "schema_version": "0.1.0"
+        },
+        "commit_seq": "43",
+        "time": {
+          "world_time_us": "62000000",
+          "world_min": "1",
+          "tick_id": "102"
+        },
+        "data_bundle_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "rule_bundle_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "state_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "receipt_hash": "03895feb7d093b80bd1ab7fffee79b0dfe3535c8ba794f2d3b337b9b717fbebf"
+      },
+      "base_checkpoint_id": null,
+      "components": [
+        {
+          "kind": "other",
+          "payload_ref": {
+            "contract": "fixture-15",
+            "record_id": "fixture:18",
+            "version": "0.1.0",
+            "revision": "25"
+          },
+          "content_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ],
+      "canonical_profile_ref": {
+        "contract": "fixture-15",
+        "record_id": "fixture:18",
+        "version": "0.1.0",
+        "revision": "25"
+      },
+      "manifest_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+  }
+}
