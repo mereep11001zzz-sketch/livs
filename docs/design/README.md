@@ -374,3 +374,6 @@
 
 ### 世界成立・代表実証 並行設計 R06（2027-01-02 JST）
 - [4系統・既存エンジン接続](world-parallel-readiness-r06/README.md)／[独立再取得・再実行](world-parallel-readiness-r06/FINAL-VERIFICATION.json)。旧native GLB実読込66部品、実ソフトウェア静的表示、W142 FX01実CLI証跡とSQLite合成予約、実身体・実供給・本番未成立。全99不足保持・閉鎖0。
+
+### 世界成立・代表実証 並行設計 R07（2027-01-02 JST）
+- [4系統・W142への家具登録と接触](world-parallel-readiness-r07/README.md)／[独立再取得照合](world-parallel-readiness-r07/FINAL-VERIFICATION.json)。W142限定候補で家具66部品・268独立接触点・移動・保存再開を検証。実身体・実供給・本番未成立。全99不足保持・閉鎖0。

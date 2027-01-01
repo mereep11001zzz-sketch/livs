@@ -1,0 +1,61 @@
+--- w142-original/src/main.cpp	2027-01-02 04:46:04.098588180 +0900
++++ w142-candidate/src/main.cpp	2027-01-02 04:04:42.026068733 +0900
+@@ -31,10 +31,15 @@
+ struct Door { int angle=0; unsigned rev=0; };
+ struct Request { std::string command,result; };
+ struct Hit { bool hit=false, uncertain=false; };
++struct StaticRegistry;
++bool fixtureWalkable(const StaticRegistry&,Sphere);
++std::vector<std::string> fixtureContacts(const StaticRegistry&,Sphere);
+ struct Scene {
+   std::uint64_t tick=0; Actor player{-1000,1100},peer{-1000,1800};
+   Door doors[2]; int plan=0,arrivals=0; unsigned contactCount=0;
+   bool lastContact=false;
++  const StaticRegistry* fixture=nullptr;
++  std::vector<std::string> fixtureLastHits;
+   std::map<std::string,Request> requests;
+   static constexpr const char* player_id="liv:w131-aya";
+   static constexpr const char* peer_id="liv:w131-ren";
+@@ -63,6 +68,7 @@
+ Hit sweep(int a,int b,int n,Sphere p) {return sweepRec(std::min(a,b),std::max(a,b),n,p,0);}
+ Sphere actorSphere(Actor a){return {double(a.x),actorY,double(a.z),radius};}
+ bool walkable(const Scene& sc,Actor a){
++ if(sc.fixture)return fixtureWalkable(*sc.fixture,actorSphere(a));
+  if(a.x-radius<floor_min_x||a.x+radius>floor_max_x||a.z-radius<floor_min_z||a.z+radius>floor_max_z) return false;
+  for(int n=0;n<2;n++)if(dist(sc.doors[n].angle,n,actorSphere(a))<=radius+1e-8)return false;
+  return true;
+@@ -74,9 +80,10 @@
+  Actor old=a,prev=a;
+  for(int i=1;i<=n;i++){
+    Actor next{old.x+dx*i/n,old.z+dz*i/n};
+-   if(!walkable(s,next)) return false;
++   if(!walkable(s,next)) {if(s.fixture)s.fixtureLastHits=fixtureContacts(*s.fixture,actorSphere(next));return false;}
+    Sphere p=actorSphere(next);p.r+=std::sqrt(2.0);
+-   for(int j=0;j<2;j++)if(dist(s.doors[j].angle,j,p)<=p.r+1e-8)return false;
++   if(s.fixture){auto hits=fixtureContacts(*s.fixture,p);if(!hits.empty()){s.fixtureLastHits=hits;return false;}}
++   else for(int j=0;j<2;j++)if(dist(s.doors[j].angle,j,p)<=p.r+1e-8)return false;
+    prev=next;
+  }
+  a=prev;return true;
+@@ -84,8 +91,10 @@
+ void Scene::step(int dx,int dz){
+  if(tick>=MAX_TICK)throw std::runtime_error("tick limit");
+  tick++;
++ fixtureLastHits.clear();
+  int speed=(dx&&dz)?35:50;lastContact=!move(*this,player,dx*speed,dz*speed);
+  if(lastContact)contactCount++;
++ if(fixture)return; // isolated room zone; old errand remains only in original block
+  if(tick>=errandStart&&plan==0)plan=1;
+  if(plan==1){
+    if(!move(*this,peer,std::min(50,peerTarget-peer.x),0)){lastContact=true;contactCount++;}
+@@ -284,7 +293,10 @@
+  o<<"]}\n";write(out/"geometry.json",o.str());
+ }
+ }
++
++#include "static_registry.hpp"
+ int main(int argc,char** argv){
++ if(argc>=2&&std::string(argv[1])=="--fixture-registry")return block::fixtureMain(argc,argv);
+  using namespace block;
+  try{
+   if(argc!=8||(std::string(argv[2])!="--run"&&std::string(argv[2])!="--input"))throw std::runtime_error("usage: livs_block FX01.glb --run FILE|--input - STATE|- OUT 0|60|120 0|1");

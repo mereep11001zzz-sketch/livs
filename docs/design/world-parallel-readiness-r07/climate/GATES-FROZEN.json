@@ -1,0 +1,25 @@
+{
+  "qualification": "Q01 partial research; full compressible rotating multilayer atmosphere NOT_RUN",
+  "world_radii_m": [1250000,6371220],
+  "depth_m": [80,120],
+  "gravity_m_s2": 9.81,
+  "reduced_gravity_m_s2": 1.5,
+  "refinement_levels": [2,3,4],
+  "gates": {
+    "sphere_area_relative": 1e-12,
+    "closed_edges_and_euler": true,
+    "rest_exact": true,
+    "mass_error_relative_to_initial_absolute_integral": 1e-12,
+    "midpoint_energy_relative": 1e-11,
+    "wave_finest_relative_l2": 0.03,
+    "wave_space_orders_min": 0.8,
+    "wave_time_orders_min": 1.8,
+    "tracer_uniform_linf": 1e-12,
+    "tracer_mass_relative": 1e-12,
+    "tracer_min": -1e-12,
+    "tracer_finest_l2": 0.25,
+    "tracer_space_orders_min": 0.5,
+    "negative_controls_detected": true
+  },
+  "policy": "No post-run threshold revisions. No calibration. Linear hydrostatic two-layer benchmark uses analytic eigenmodes, not full compressible or R07 TC2 reproduction."
+}
