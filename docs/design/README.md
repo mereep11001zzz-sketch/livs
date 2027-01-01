@@ -290,3 +290,5 @@
 [世界時間補足検証 R01](world-calendar-annual-event-access-r01/README.md)：3時間05分／365日を固定。常時進行の合成条件で年次イベントへの時刻重なりと複数公演の効果を全17,280初期位相で計算。実参加・採用・実装とは区別する。
 
 [R06乾燥大気補足](world-physical-climate-coupled-r06/stationary-contact-post-review/README.md)：一次元周期リング18結果。明示的Kとは別の質量数値拡散を分離し、一様静止・静止接触・圧力変動を比較。全球気候の原因や修正採用は未確定。
+
+[R07 大気力学・放射の独立基準試験](world-physical-climate-qualification-r07/README.md)・[比較図](world-physical-climate-qualification-r07/FIGURES.md)：乾燥リング126、軸対称浅水24、鉛直12、RFMIP 14,400列・LBL全球平均の比較。旧R06の静止接触・固定高度・光学式の問題を独立検出。32分割・全31原本復元照合、全球採用なし。
