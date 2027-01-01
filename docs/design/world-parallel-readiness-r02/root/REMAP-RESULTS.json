@@ -1,0 +1,170 @@
+{
+  "status": "CANDIDATE_DIAGNOSTIC_REMAP_ONLY",
+  "target": {
+    "H": 150,
+    "W": 300,
+    "area": "4*pi*R^2/(H*W)",
+    "orientation": "z north-to-south, lon -pi to pi",
+    "radius_m": 1250000.0
+  },
+  "source": "Q01 spherical Voronoi analytic mesh; not actual atmospheric flux output",
+  "results": [
+    {
+      "level": 2,
+      "quadrature": 4,
+      "status": "BOUNDED_BALANCED_CANDIDATE",
+      "source_cells": 162,
+      "target_cells": 45000,
+      "raw_col_max": 0.014547194442539933,
+      "raw_total_relative": 8.407773243056403e-15,
+      "absolute_adjustment_fraction": 0.001816244384249079,
+      "boundary_cells": 4824,
+      "matrix_nnz": 49976,
+      "column_area_rel_max": 1.3504088794594044e-12,
+      "row_area_abs_max": 0.0,
+      "min_weight": 0.0,
+      "methods": {
+        "sampled_unbalanced": {
+          "uniform_linf": 0.0,
+          "source_sum_error_smooth": 8.407773243056332e-15,
+          "source_sum_error_discontinuous": 0.00014000127397486816,
+          "analytic_target_l2": 0.11231584482396295,
+          "minimum_discontinuous": 0.39999999999999997,
+          "maximum_discontinuous": 3.0
+        },
+        "positive_balanced": {
+          "uniform_linf": 0.0,
+          "source_sum_error_smooth": 7.114269667201512e-15,
+          "source_sum_error_discontinuous": 6.627970177151223e-15,
+          "analytic_target_l2": 0.11242158877897429,
+          "minimum_discontinuous": 0.39999999999999997,
+          "maximum_discontinuous": 3.0
+        }
+      },
+      "weights_sha256": "8133b1b56f7dcc0650668736ce82551c42f728f68c7fd47082e06d83ef34f643"
+    },
+    {
+      "level": 3,
+      "quadrature": 4,
+      "status": "BOUNDED_BALANCED_CANDIDATE",
+      "source_cells": 642,
+      "target_cells": 45000,
+      "raw_col_max": 0.06760991864471916,
+      "raw_total_relative": 4.2038866215282014e-15,
+      "absolute_adjustment_fraction": 0.005060238668413421,
+      "boundary_cells": 9992,
+      "matrix_nnz": 55776,
+      "column_area_rel_max": 2.600623003766886e-12,
+      "row_area_abs_max": 0.0,
+      "min_weight": 0.0,
+      "methods": {
+        "sampled_unbalanced": {
+          "uniform_linf": 0.0,
+          "source_sum_error_smooth": 3.880510727564509e-15,
+          "source_sum_error_discontinuous": 4.92011683209982e-05,
+          "analytic_target_l2": 0.05207091425024085,
+          "minimum_discontinuous": 0.39999999999999997,
+          "maximum_discontinuous": 3.0
+        },
+        "positive_balanced": {
+          "uniform_linf": 0.0,
+          "source_sum_error_smooth": 4.527262515491927e-15,
+          "source_sum_error_discontinuous": 3.0140237949868514e-15,
+          "analytic_target_l2": 0.052191879285770584,
+          "minimum_discontinuous": 0.39999999999999997,
+          "maximum_discontinuous": 3.0
+        }
+      },
+      "weights_sha256": "5951fd9772af358dbb50e999047a32a65f50e1ebbc3f16f8f13fd31ca1f6a67a"
+    },
+    {
+      "level": 4,
+      "quadrature": 4,
+      "status": "INFEASIBLE_BALANCE",
+      "raw_col_max": 1.0,
+      "solver_status": 2,
+      "solver_message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)"
+    }
+  ],
+  "checks": [
+    {
+      "level": 2,
+      "name": "bounded_positive_overlap",
+      "passed": true
+    },
+    {
+      "level": 2,
+      "name": "global_source_area_relative",
+      "passed": true
+    },
+    {
+      "level": 2,
+      "name": "target_cell_area_normalized",
+      "passed": true
+    },
+    {
+      "level": 2,
+      "name": "constant_field",
+      "passed": true
+    },
+    {
+      "level": 2,
+      "name": "smooth_extensive",
+      "passed": true
+    },
+    {
+      "level": 2,
+      "name": "discontinuous_extensive",
+      "passed": true
+    },
+    {
+      "level": 2,
+      "name": "boundedness",
+      "passed": true
+    },
+    {
+      "level": 3,
+      "name": "bounded_positive_overlap",
+      "passed": true
+    },
+    {
+      "level": 3,
+      "name": "global_source_area_relative",
+      "passed": true
+    },
+    {
+      "level": 3,
+      "name": "target_cell_area_normalized",
+      "passed": true
+    },
+    {
+      "level": 3,
+      "name": "constant_field",
+      "passed": true
+    },
+    {
+      "level": 3,
+      "name": "smooth_extensive",
+      "passed": true
+    },
+    {
+      "level": 3,
+      "name": "discontinuous_extensive",
+      "passed": true
+    },
+    {
+      "level": 3,
+      "name": "boundedness",
+      "passed": true
+    },
+    {
+      "level": 4,
+      "name": "bounded_positive_overlap",
+      "passed": false
+    }
+  ],
+  "passed": 14,
+  "failed": 1,
+  "qualified_global": false,
+  "allow_as_supply": false
+}

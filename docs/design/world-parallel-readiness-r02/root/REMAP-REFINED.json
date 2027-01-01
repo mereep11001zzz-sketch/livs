@@ -1,0 +1,81 @@
+{
+  "initial_sha256": "b6005e7063d6f837edb75e5e113e8d737f4ef5c13d9392cb53c1698b7b75d2ab",
+  "scope": "same predeclared criteria as remap_bridge; higher quadrature only",
+  "results": [
+    {
+      "level": 4,
+      "quadrature": 8,
+      "status": "BOUNDED_BALANCED_CANDIDATE",
+      "source_cells": 2562,
+      "target_cells": 45000,
+      "raw_col_max": 0.37768812977878374,
+      "raw_total_relative": 3.3954468866189324e-14,
+      "absolute_adjustment_fraction": 0.00486330734599636,
+      "boundary_cells": 21056,
+      "matrix_nnz": 70672,
+      "column_area_rel_max": 8.394340228193351e-11,
+      "row_area_abs_max": 0.0,
+      "min_weight": 0.0,
+      "methods": {
+        "sampled_unbalanced": {
+          "uniform_linf": 0.0,
+          "source_sum_error_smooth": 3.4277844760154203e-14,
+          "source_sum_error_discontinuous": 3.483583329170948e-05,
+          "analytic_target_l2": 0.02199042896944577,
+          "minimum_discontinuous": 0.39999999999999997,
+          "maximum_discontinuous": 3.0
+        },
+        "positive_balanced": {
+          "uniform_linf": 0.0,
+          "source_sum_error_smooth": 3.880510727564627e-14,
+          "source_sum_error_discontinuous": 2.606098694436645e-14,
+          "analytic_target_l2": 0.022096894547137348,
+          "minimum_discontinuous": 0.39999999999999997,
+          "maximum_discontinuous": 3.0
+        }
+      },
+      "weights_sha256": "17ebca5e3c9d039d28b3a98a4583e94e09c34954df47e8dbd04ab22c5c138c0d"
+    }
+  ],
+  "checks": [
+    {
+      "quadrature": 8,
+      "name": "bounded_positive_overlap",
+      "passed": true
+    },
+    {
+      "quadrature": 8,
+      "name": "global_source_area_relative",
+      "passed": true
+    },
+    {
+      "quadrature": 8,
+      "name": "target_cell_area_normalized",
+      "passed": true
+    },
+    {
+      "quadrature": 8,
+      "name": "constant_field",
+      "passed": true
+    },
+    {
+      "quadrature": 8,
+      "name": "smooth_extensive",
+      "passed": true
+    },
+    {
+      "quadrature": 8,
+      "name": "discontinuous_extensive",
+      "passed": true
+    },
+    {
+      "quadrature": 8,
+      "name": "boundedness",
+      "passed": true
+    }
+  ],
+  "passed": 7,
+  "failed": 0,
+  "qualified_global": false,
+  "allow_as_supply": false
+}

@@ -1,0 +1,223 @@
+{
+  "source_q01_status": "PARTIAL_LOCAL_NOT_QUALIFIED",
+  "status": "NO_QUALIFIED_F06_OUTPUT",
+  "mapping_records": [
+    {
+      "source_grid_key": "Q01-sphere-R1250000-level-162",
+      "source_mesh_code_sha256": "45862ba2a848cfa31dc0ca03c98d020a27c8adaeb395d4f6ba2e8ece0fa1b2a9",
+      "source_mesh_config_sha256": "2bab038327e4a94c42fe06f38a2be9ad12ad03361848dda2cdf29db44ca4b4e2",
+      "target_grid_key": "R01-150x300-equal-area-z-descending-lon-ascending",
+      "target_orientation": "north_to_south,-pi_to_pi",
+      "source_cells": 162,
+      "target_cells": 45000,
+      "radius_m": 1250000,
+      "source_area_m2": 19634954084936.375,
+      "target_area_m2": 19634954084936.207,
+      "remap_weights_path": "remap-level2-q4.npz",
+      "remap_sha256": "8133b1b56f7dcc0650668736ce82551c42f728f68c7fd47082e06d83ef34f643",
+      "status": "DESIGN_DIAGNOSTIC_ONLY",
+      "scope": "scalar per unit area with area-integral consistency; not energy, vector momentum, daily weather, free atmospheric input or supply"
+    },
+    {
+      "source_grid_key": "Q01-sphere-R1250000-level-642",
+      "source_mesh_code_sha256": "45862ba2a848cfa31dc0ca03c98d020a27c8adaeb395d4f6ba2e8ece0fa1b2a9",
+      "source_mesh_config_sha256": "2bab038327e4a94c42fe06f38a2be9ad12ad03361848dda2cdf29db44ca4b4e2",
+      "target_grid_key": "R01-150x300-equal-area-z-descending-lon-ascending",
+      "target_orientation": "north_to_south,-pi_to_pi",
+      "source_cells": 642,
+      "target_cells": 45000,
+      "radius_m": 1250000,
+      "source_area_m2": 19634954084936.125,
+      "target_area_m2": 19634954084936.207,
+      "remap_weights_path": "remap-level3-q4.npz",
+      "remap_sha256": "5951fd9772af358dbb50e999047a32a65f50e1ebbc3f16f8f13fd31ca1f6a67a",
+      "status": "DESIGN_DIAGNOSTIC_ONLY",
+      "scope": "scalar per unit area with area-integral consistency; not energy, vector momentum, daily weather, free atmospheric input or supply"
+    },
+    {
+      "source_grid_key": "Q01-sphere-R1250000-level-2562",
+      "source_mesh_code_sha256": "45862ba2a848cfa31dc0ca03c98d020a27c8adaeb395d4f6ba2e8ece0fa1b2a9",
+      "source_mesh_config_sha256": "2bab038327e4a94c42fe06f38a2be9ad12ad03361848dda2cdf29db44ca4b4e2",
+      "target_grid_key": "R01-150x300-equal-area-z-descending-lon-ascending",
+      "target_orientation": "north_to_south,-pi_to_pi",
+      "source_cells": 2562,
+      "target_cells": 45000,
+      "radius_m": 1250000,
+      "source_area_m2": 19634954084935.54,
+      "target_area_m2": 19634954084936.207,
+      "remap_weights_path": "remap-level4-q8.npz",
+      "remap_sha256": "17ebca5e3c9d039d28b3a98a4583e94e09c34954df47e8dbd04ab22c5c138c0d",
+      "status": "DESIGN_DIAGNOSTIC_ONLY",
+      "scope": "scalar per unit area with area-integral consistency; not energy, vector momentum, daily weather, free atmospheric input or supply"
+    }
+  ],
+  "checks": [
+    {
+      "name": "remap-level2-q4.npz source_radius_area",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "name": "remap-level2-q4.npz target_area",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "name": "remap-level2-q4.npz exact_row_unit",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "name": "remap-level2-q4.npz column_unit",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "name": "remap-level2-q4.npz positive",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "name": "remap-level3-q4.npz source_radius_area",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "name": "remap-level3-q4.npz target_area",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "name": "remap-level3-q4.npz exact_row_unit",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "name": "remap-level3-q4.npz column_unit",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "name": "remap-level3-q4.npz positive",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "name": "remap-level4-q8.npz source_radius_area",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "name": "remap-level4-q8.npz target_area",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "name": "remap-level4-q8.npz exact_row_unit",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "name": "remap-level4-q8.npz column_unit",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "name": "remap-level4-q8.npz positive",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "name": "matching bounded diagnostic",
+      "expected": "DIAGNOSTIC_ONLY",
+      "actual": "DIAGNOSTIC_ONLY",
+      "passed": true
+    },
+    {
+      "name": "reject source_grid_key",
+      "expected": "MISMATCH_source_grid_key",
+      "actual": "MISMATCH_source_grid_key",
+      "passed": true
+    },
+    {
+      "name": "reject target_grid_key",
+      "expected": "MISMATCH_target_grid_key",
+      "actual": "MISMATCH_target_grid_key",
+      "passed": true
+    },
+    {
+      "name": "reject target_orientation",
+      "expected": "MISMATCH_target_orientation",
+      "actual": "MISMATCH_target_orientation",
+      "passed": true
+    },
+    {
+      "name": "reject radius_m",
+      "expected": "MISMATCH_radius_m",
+      "actual": "MISMATCH_radius_m",
+      "passed": true
+    },
+    {
+      "name": "reject source_mesh_code_sha256",
+      "expected": "MISMATCH_source_mesh_code_sha256",
+      "actual": "MISMATCH_source_mesh_code_sha256",
+      "passed": true
+    },
+    {
+      "name": "reject source_mesh_config_sha256",
+      "expected": "MISMATCH_source_mesh_config_sha256",
+      "actual": "MISMATCH_source_mesh_config_sha256",
+      "passed": true
+    },
+    {
+      "name": "reject remap_sha256",
+      "expected": "MISMATCH_remap_sha256",
+      "actual": "MISMATCH_remap_sha256",
+      "passed": true
+    },
+    {
+      "name": "reject vector_momentum",
+      "expected": "UNQUALIFIED_FIELD",
+      "actual": "UNQUALIFIED_FIELD",
+      "passed": true
+    },
+    {
+      "name": "reject temperature_as_conserved_enthalpy",
+      "expected": "UNQUALIFIED_FIELD",
+      "actual": "UNQUALIFIED_FIELD",
+      "passed": true
+    },
+    {
+      "name": "reject actual_f06",
+      "expected": "UNQUALIFIED_F06",
+      "actual": "UNQUALIFIED_F06",
+      "passed": true
+    },
+    {
+      "name": "reject actual_supply",
+      "expected": "UNQUALIFIED_F06",
+      "actual": "UNQUALIFIED_F06",
+      "passed": true
+    }
+  ],
+  "pass": 27,
+  "fail": 0,
+  "actual_F06_output_rows": 0,
+  "actual_supply_admissions": 0,
+  "product_authorization": false
+}

@@ -1,0 +1,852 @@
+{
+  "owners": {
+    "baseline": {
+      "world": "world:fixture",
+      "branch": "branch:fixture",
+      "region": "fixture:region",
+      "epoch": "7",
+      "kinds": [
+        "WorldBaseline"
+      ]
+    },
+    "geometry": {
+      "world": "world:fixture",
+      "branch": "branch:fixture",
+      "region": "fixture:region",
+      "epoch": "7",
+      "kinds": [
+        "PlanetGeometry"
+      ]
+    },
+    "clock": {
+      "world": "world:fixture",
+      "branch": "branch:fixture",
+      "region": "fixture:region",
+      "epoch": "7",
+      "kinds": [
+        "ClockState"
+      ]
+    },
+    "lease": {
+      "world": "world:fixture",
+      "branch": "branch:fixture",
+      "region": "fixture:region",
+      "epoch": "7",
+      "kinds": [
+        "ControlLease"
+      ]
+    },
+    "placement": {
+      "world": "world:fixture",
+      "branch": "branch:fixture",
+      "region": "fixture:region",
+      "epoch": "7",
+      "kinds": [
+        "SpatialPlacement"
+      ]
+    },
+    "frame": {
+      "world": "world:fixture",
+      "branch": "branch:fixture",
+      "region": "fixture:region",
+      "epoch": "7",
+      "kinds": [
+        "FramePose"
+      ]
+    },
+    "design-slot": {
+      "world": "world:fixture",
+      "branch": "branch:fixture",
+      "region": "fixture:region",
+      "epoch": "7",
+      "kinds": [
+        "ComponentSlot"
+      ]
+    },
+    "measurement": {
+      "world": "world:fixture",
+      "branch": "branch:fixture",
+      "region": "fixture:region",
+      "epoch": "7",
+      "kinds": [
+        "ContactAssessment"
+      ]
+    },
+    "command": {
+      "world": "world:fixture",
+      "branch": "branch:fixture",
+      "region": "fixture:region",
+      "epoch": "7",
+      "kinds": [
+        "Command"
+      ]
+    },
+    "receipt": {
+      "world": "world:fixture",
+      "branch": "branch:fixture",
+      "region": "fixture:region",
+      "epoch": "7",
+      "kinds": [
+        "Receipt"
+      ]
+    },
+    "journal": {
+      "world": "world:fixture",
+      "branch": "branch:fixture",
+      "region": "fixture:region",
+      "epoch": "7",
+      "kinds": [
+        "CommitEvent",
+        "CommitBundleManifest"
+      ]
+    },
+    "snapshot": {
+      "world": "world:fixture",
+      "branch": "branch:fixture",
+      "region": "fixture:region",
+      "epoch": "7",
+      "kinds": [
+        "Snapshot"
+      ]
+    },
+    "checkpoint": {
+      "world": "world:fixture",
+      "branch": "branch:fixture",
+      "region": "fixture:region",
+      "epoch": "7",
+      "kinds": [
+        "CheckpointManifest"
+      ]
+    }
+  },
+  "issues": [
+    {
+      "world": "world:fixture",
+      "branch": "branch:fixture",
+      "contract": "urn:livs:f01-f02:design-supplement:0.1.0",
+      "kind": "WorldBaseline",
+      "record_id": "fixture:baseline-issued",
+      "version": "0.1.0",
+      "revision": "11",
+      "source_key": "baseline-release-fixture",
+      "payload_sha256": "7095a798ce5680b8de9e94c9bb596fa00849eb24421b945a1c647cf31d9666d3",
+      "locator": {
+        "context": {
+          "world_id": "world:fixture",
+          "branch_id": "branch:fixture",
+          "schema_version": "0.1.0"
+        },
+        "lineage_id": "lineage:fixture",
+        "baseline_release_id": "test-release-independent"
+      },
+      "owner": "baseline",
+      "region": "fixture:region",
+      "epoch": "7",
+      "status": "issued",
+      "valid_from": "0",
+      "valid_until": "1000",
+      "readers": [
+        "fixture:reader"
+      ]
+    },
+    {
+      "world": "world:fixture",
+      "branch": "branch:fixture",
+      "contract": "urn:livs:f03-f09:design-supplement:0.1.0",
+      "kind": "PlanetGeometry",
+      "record_id": "fixture:planet-issued",
+      "version": "0.1.0",
+      "revision": "4",
+      "source_key": "planet-baseline-fixture",
+      "payload_sha256": "ca6052ef7f3b5a79cb8982eba191436d9d98a71fe01f2e7d7f209d5c434b7472",
+      "locator": {
+        "context": {
+          "world_id": "world:fixture",
+          "branch_id": "branch:fixture",
+          "schema_version": "0.1.0"
+        },
+        "planet_id": "fixture:planet-design"
+      },
+      "owner": "geometry",
+      "region": "fixture:region",
+      "epoch": "7",
+      "status": "issued",
+      "valid_from": "0",
+      "valid_until": "1000",
+      "readers": [
+        "fixture:reader"
+      ]
+    },
+    {
+      "world": "world:fixture",
+      "branch": "branch:fixture",
+      "contract": "urn:livs:f01-f02:design-supplement:0.1.0",
+      "kind": "ClockState",
+      "record_id": "fixture:clock-issued",
+      "version": "0.1.0",
+      "revision": "17",
+      "source_key": "clock-sample-fixture",
+      "payload_sha256": "5e88eff74b691605a477b046ae1ef6f604491ed82e1ac1419780f2e886c82126",
+      "locator": {
+        "context": {
+          "world_id": "world:fixture",
+          "branch_id": "branch:fixture",
+          "schema_version": "0.1.0"
+        },
+        "time": {
+          "world_time_us": "60000000",
+          "world_min": "1",
+          "tick_id": "101"
+        }
+      },
+      "owner": "clock",
+      "region": "fixture:region",
+      "epoch": "7",
+      "status": "issued",
+      "valid_from": "0",
+      "valid_until": "1000",
+      "readers": [
+        "fixture:reader"
+      ]
+    },
+    {
+      "world": "world:fixture",
+      "branch": "branch:fixture",
+      "contract": "urn:livs:f01-f02:design-supplement:0.1.0",
+      "kind": "ControlLease",
+      "record_id": "fixture:lease-issued",
+      "version": "0.1.0",
+      "revision": "5",
+      "source_key": "lease-entry-fixture",
+      "payload_sha256": "d7508f0b2b8c2b7e78aae5909b5885bdc7b367f80348ee35437f251ae7674a57",
+      "locator": {
+        "context": {
+          "world_id": "world:fixture",
+          "branch_id": "branch:fixture",
+          "schema_version": "0.1.0"
+        },
+        "lease_id": "fixture:control-lease",
+        "lease_epoch": "7"
+      },
+      "owner": "lease",
+      "region": "fixture:region",
+      "epoch": "7",
+      "status": "issued",
+      "valid_from": "0",
+      "valid_until": "1000",
+      "readers": [
+        "fixture:reader"
+      ]
+    },
+    {
+      "world": "world:fixture",
+      "branch": "branch:fixture",
+      "contract": "urn:livs:f03-f09:design-supplement:0.1.0",
+      "kind": "SpatialPlacement",
+      "record_id": "fixture:placement-issued",
+      "version": "0.1.0",
+      "revision": "6",
+      "source_key": "placement-entry-fixture",
+      "payload_sha256": "413893ffa7084b2673d5a300e8ba3ebc26c0e035169ff93f8ed0559c27fe74f5",
+      "locator": {
+        "context": {
+          "world_id": "world:fixture",
+          "branch_id": "branch:fixture",
+          "schema_version": "0.1.0"
+        },
+        "entity": {
+          "context": {
+            "world_id": "world:fixture",
+            "branch_id": "branch:fixture",
+            "schema_version": "0.1.0"
+          },
+          "id": "fixture:6",
+          "revision": "10"
+        },
+        "placement_version": "3"
+      },
+      "owner": "placement",
+      "region": "fixture:region",
+      "epoch": "7",
+      "status": "issued",
+      "valid_from": "0",
+      "valid_until": "1000",
+      "readers": [
+        "fixture:reader"
+      ]
+    },
+    {
+      "world": "world:fixture",
+      "branch": "branch:fixture",
+      "contract": "urn:livs:f03-f09:design-supplement:0.1.0",
+      "kind": "FramePose",
+      "record_id": "fixture:frame-issued",
+      "version": "0.1.0",
+      "revision": "3",
+      "source_key": "frame-pose-fixture",
+      "payload_sha256": "dcc4b5959d87ecc4a658df8a5bc9a6c55cd0f2de17730cb605200357a47370b9",
+      "locator": {
+        "context": {
+          "world_id": "world:fixture",
+          "branch_id": "branch:fixture",
+          "schema_version": "0.1.0"
+        },
+        "frame_record": {
+          "frame_id": "fixture:3",
+          "version": "0.1.0",
+          "orientation": "region_enu",
+          "parent_frame": null,
+          "basis_row_major": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "pose_version": "22"
+      },
+      "owner": "frame",
+      "region": "fixture:region",
+      "epoch": "7",
+      "status": "issued",
+      "valid_from": "0",
+      "valid_until": "1000",
+      "readers": [
+        "fixture:reader"
+      ]
+    },
+    {
+      "world": "world:fixture",
+      "branch": "branch:fixture",
+      "contract": "urn:livs:f04:design-supplement:0.1.0",
+      "kind": "ComponentSlot",
+      "record_id": "fixture:slot-issued",
+      "version": "0.1.0",
+      "revision": "2",
+      "source_key": "cabinet-slot-fixture",
+      "payload_sha256": "b6a780bec47282974ddac34c23f4523bbae8615d72236d1c7bb54068be7d32fc",
+      "locator": {
+        "context": {
+          "world_id": "world:fixture",
+          "branch_id": "branch:fixture",
+          "schema_version": "0.1.0"
+        },
+        "blueprint": {
+          "context": {
+            "world_id": "world:fixture",
+            "branch_id": "branch:fixture",
+            "schema_version": "0.1.0"
+          },
+          "id": "fixture:6",
+          "revision": "10"
+        },
+        "slot_id": "fixture:cabinet-hinge"
+      },
+      "owner": "design-slot",
+      "region": "fixture:region",
+      "epoch": "7",
+      "status": "issued",
+      "valid_from": "0",
+      "valid_until": "1000",
+      "readers": [
+        "fixture:reader"
+      ]
+    },
+    {
+      "world": "world:fixture",
+      "branch": "branch:fixture",
+      "contract": "urn:livs:f04:design-supplement:0.1.0",
+      "kind": "ContactAssessment",
+      "record_id": "fixture:contact-issued",
+      "version": "0.1.0",
+      "revision": "8",
+      "source_key": "cabinet-contact-fixture",
+      "payload_sha256": "51f18903b3b00b635a59c705dd619e67038a7ee656d7b42983ef9dd433109446",
+      "locator": {
+        "context": {
+          "world_id": "world:fixture",
+          "branch_id": "branch:fixture",
+          "schema_version": "0.1.0"
+        },
+        "object_a": {
+          "context": {
+            "world_id": "world:fixture",
+            "branch_id": "branch:fixture",
+            "schema_version": "0.1.0"
+          },
+          "id": "fixture:6",
+          "revision": "10"
+        },
+        "object_b": {
+          "context": {
+            "world_id": "world:fixture",
+            "branch_id": "branch:fixture",
+            "schema_version": "0.1.0"
+          },
+          "id": "fixture:9",
+          "revision": "13"
+        },
+        "geometry_a": {
+          "contract": "fixture-9",
+          "record_id": "fixture:12",
+          "version": "0.1.0",
+          "revision": "19"
+        },
+        "geometry_b": {
+          "contract": "fixture-12",
+          "record_id": "fixture:15",
+          "version": "0.1.0",
+          "revision": "22"
+        },
+        "pose_a": {
+          "contract": "fixture-15",
+          "record_id": "fixture:18",
+          "version": "0.1.0",
+          "revision": "25"
+        },
+        "pose_b": {
+          "contract": "fixture-18",
+          "record_id": "fixture:21",
+          "version": "0.1.0",
+          "revision": "28"
+        },
+        "query_kind": "discrete",
+        "start": {
+          "world_time_us": "60000000",
+          "world_min": "1",
+          "tick_id": "101"
+        },
+        "end": {
+          "world_time_us": "60000000",
+          "world_min": "1",
+          "tick_id": "101"
+        }
+      },
+      "owner": "measurement",
+      "region": "fixture:region",
+      "epoch": "7",
+      "status": "issued",
+      "valid_from": "0",
+      "valid_until": "1000",
+      "readers": [
+        "fixture:reader"
+      ]
+    },
+    {
+      "world": "world:fixture",
+      "branch": "branch:fixture",
+      "contract": "urn:livs:world101:contract:0.1.0",
+      "kind": "Command",
+      "record_id": "fixture:command-alpha-issued",
+      "version": "0.1.0",
+      "revision": "1",
+      "source_key": "command-alpha-fixture",
+      "payload_sha256": "dceb69c770dc475cb9618e0462eeab8f1cddfa0502ca5e24403f08b5057f562e",
+      "locator": {
+        "context": {
+          "world_id": "world:fixture",
+          "branch_id": "branch:fixture",
+          "schema_version": "0.1.0"
+        },
+        "command_id": "fixture:command-alpha"
+      },
+      "owner": "command",
+      "region": "fixture:region",
+      "epoch": "7",
+      "status": "issued",
+      "valid_from": "0",
+      "valid_until": "1000",
+      "readers": [
+        "fixture:reader"
+      ]
+    },
+    {
+      "world": "world:fixture",
+      "branch": "branch:fixture",
+      "contract": "urn:livs:world101:contract:0.1.0",
+      "kind": "Receipt",
+      "record_id": "fixture:receipt-alpha-issued",
+      "version": "0.1.0",
+      "revision": "1",
+      "source_key": "receipt-alpha-pending",
+      "payload_sha256": "f34019de0e624f8badc735594da9df4c7a5008de4a1b0bda2d8fab247fadddad",
+      "locator": {
+        "context": {
+          "world_id": "world:fixture",
+          "branch_id": "branch:fixture",
+          "schema_version": "0.1.0"
+        },
+        "command_id": "fixture:command-alpha",
+        "payload_hash": "0b3a7568c68b8dc1ed2a851ba66fed935155c280c279be2b2ea82d8172674105",
+        "status": "pending",
+        "commit_seq": null
+      },
+      "owner": "receipt",
+      "region": "fixture:region",
+      "epoch": "7",
+      "status": "issued",
+      "valid_from": "0",
+      "valid_until": "1000",
+      "readers": [
+        "fixture:reader"
+      ]
+    },
+    {
+      "world": "world:fixture",
+      "branch": "branch:fixture",
+      "contract": "urn:livs:world101:contract:0.1.0",
+      "kind": "Receipt",
+      "record_id": "fixture:receipt-alpha-issued",
+      "version": "0.1.0",
+      "revision": "2",
+      "source_key": "receipt-alpha-committed",
+      "payload_sha256": "657da9ae3dd4ca2af06db284f36f51ed3b521b7b25511e21f5daa2239997d8d0",
+      "locator": {
+        "context": {
+          "world_id": "world:fixture",
+          "branch_id": "branch:fixture",
+          "schema_version": "0.1.0"
+        },
+        "command_id": "fixture:command-alpha",
+        "payload_hash": "0b3a7568c68b8dc1ed2a851ba66fed935155c280c279be2b2ea82d8172674105",
+        "status": "committed",
+        "commit_seq": "41"
+      },
+      "owner": "receipt",
+      "region": "fixture:region",
+      "epoch": "7",
+      "status": "issued",
+      "valid_from": "0",
+      "valid_until": "1000",
+      "readers": [
+        "fixture:reader"
+      ]
+    },
+    {
+      "world": "world:fixture",
+      "branch": "branch:fixture",
+      "contract": "urn:livs:world101:contract:0.1.0",
+      "kind": "CommitEvent",
+      "record_id": "fixture:event-alpha-issued",
+      "version": "0.1.0",
+      "revision": "1",
+      "source_key": "event-alpha-fixture",
+      "payload_sha256": "c015854bbd960baae4ee1f30cc2aabd66d88c3e7c47ee3af4268f23594f69971",
+      "locator": {
+        "context": {
+          "world_id": "world:fixture",
+          "branch_id": "branch:fixture",
+          "schema_version": "0.1.0"
+        },
+        "commit_seq": "41"
+      },
+      "owner": "journal",
+      "region": "fixture:region",
+      "epoch": "7",
+      "status": "issued",
+      "valid_from": "0",
+      "valid_until": "1000",
+      "readers": [
+        "fixture:reader"
+      ]
+    },
+    {
+      "world": "world:fixture",
+      "branch": "branch:fixture",
+      "contract": "urn:livs:f01-f02:design-supplement:0.1.0",
+      "kind": "CommitBundleManifest",
+      "record_id": "fixture:bundle-alpha-issued",
+      "version": "0.1.0",
+      "revision": "1",
+      "source_key": "bundle-alpha-fixture",
+      "payload_sha256": "2dfde7a7e163fb2a3f2cf6014dc36cba92c803c1505c60d17d196ab0d7168d4e",
+      "locator": {
+        "context": {
+          "world_id": "world:fixture",
+          "branch_id": "branch:fixture",
+          "schema_version": "0.1.0"
+        },
+        "commit_event": {
+          "context": {
+            "world_id": "world:fixture",
+            "branch_id": "branch:fixture",
+            "schema_version": "0.1.0"
+          },
+          "commit_seq": "41",
+          "command_id": "fixture:command-alpha",
+          "time": {
+            "world_time_us": "60000000",
+            "world_min": "1",
+            "tick_id": "101"
+          },
+          "deltas": [],
+          "causes": [],
+          "receipt_ref": "fixture:receipt-alpha-issued",
+          "posting_refs": [],
+          "rule_bundle_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      },
+      "owner": "journal",
+      "region": "fixture:region",
+      "epoch": "7",
+      "status": "issued",
+      "valid_from": "0",
+      "valid_until": "1000",
+      "readers": [
+        "fixture:reader"
+      ]
+    },
+    {
+      "world": "world:fixture",
+      "branch": "branch:fixture",
+      "contract": "urn:livs:world101:contract:0.1.0",
+      "kind": "Snapshot",
+      "record_id": "fixture:snapshot-alpha-issued",
+      "version": "0.1.0",
+      "revision": "3",
+      "source_key": "snapshot-alpha-fixture",
+      "payload_sha256": "7fe16b23e2e4444ba3c54b8fed1de68c7a42b6236e98a3398f6507c96c729276",
+      "locator": {
+        "context": {
+          "world_id": "world:fixture",
+          "branch_id": "branch:fixture",
+          "schema_version": "0.1.0"
+        },
+        "commit_seq": "41",
+        "state_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+      },
+      "owner": "snapshot",
+      "region": "fixture:region",
+      "epoch": "7",
+      "status": "issued",
+      "valid_from": "0",
+      "valid_until": "1000",
+      "readers": [
+        "fixture:reader"
+      ]
+    },
+    {
+      "world": "world:fixture",
+      "branch": "branch:fixture",
+      "contract": "urn:livs:f01-f02:design-supplement:0.1.0",
+      "kind": "CheckpointManifest",
+      "record_id": "fixture:checkpoint-alpha-issued",
+      "version": "0.1.0",
+      "revision": "1",
+      "source_key": "checkpoint-alpha-fixture",
+      "payload_sha256": "74e34b09f7441243f1486658d620af6919eab02aad612abc4ac7fbb161f016d6",
+      "locator": {
+        "context": {
+          "world_id": "world:fixture",
+          "branch_id": "branch:fixture",
+          "schema_version": "0.1.0"
+        },
+        "checkpoint_id": "fixture:checkpoint-alpha"
+      },
+      "owner": "checkpoint",
+      "region": "fixture:region",
+      "epoch": "7",
+      "status": "issued",
+      "valid_from": "0",
+      "valid_until": "1000",
+      "readers": [
+        "fixture:reader"
+      ]
+    },
+    {
+      "world": "world:fixture",
+      "branch": "branch:fixture",
+      "contract": "urn:livs:world101:contract:0.1.0",
+      "kind": "Command",
+      "record_id": "fixture:command-beta-issued",
+      "version": "0.1.0",
+      "revision": "1",
+      "source_key": "command-beta-fixture",
+      "payload_sha256": "454402ca9782fef0338080299b31a69618424f103daca09d6dbba22dd8ac7a69",
+      "locator": {
+        "context": {
+          "world_id": "world:fixture",
+          "branch_id": "branch:fixture",
+          "schema_version": "0.1.0"
+        },
+        "command_id": "fixture:command-beta"
+      },
+      "owner": "command",
+      "region": "fixture:region",
+      "epoch": "7",
+      "status": "issued",
+      "valid_from": "0",
+      "valid_until": "1000",
+      "readers": [
+        "fixture:reader"
+      ]
+    },
+    {
+      "world": "world:fixture",
+      "branch": "branch:fixture",
+      "contract": "urn:livs:world101:contract:0.1.0",
+      "kind": "Receipt",
+      "record_id": "fixture:receipt-beta-issued",
+      "version": "0.1.0",
+      "revision": "2",
+      "source_key": "receipt-beta-committed",
+      "payload_sha256": "b1b4c5540a93235faf03be4a0a0ffb811884479dc65d25e28f7a697b106b3513",
+      "locator": {
+        "context": {
+          "world_id": "world:fixture",
+          "branch_id": "branch:fixture",
+          "schema_version": "0.1.0"
+        },
+        "command_id": "fixture:command-beta",
+        "payload_hash": "d65f0aede6a1fee2b493f7d3d322b7c38e40dc7f0285b47ac7add3e0f837a1f0",
+        "status": "committed",
+        "commit_seq": "42"
+      },
+      "owner": "receipt",
+      "region": "fixture:region",
+      "epoch": "7",
+      "status": "issued",
+      "valid_from": "0",
+      "valid_until": "1000",
+      "readers": [
+        "fixture:reader"
+      ]
+    },
+    {
+      "world": "world:fixture",
+      "branch": "branch:fixture",
+      "contract": "urn:livs:world101:contract:0.1.0",
+      "kind": "CommitEvent",
+      "record_id": "fixture:event-beta-issued",
+      "version": "0.1.0",
+      "revision": "1",
+      "source_key": "event-beta-fixture",
+      "payload_sha256": "da0614f45c46f613f2c3dd5b23ca67fc33b21d6d1922b3ab7158fd6de77fd7b4",
+      "locator": {
+        "context": {
+          "world_id": "world:fixture",
+          "branch_id": "branch:fixture",
+          "schema_version": "0.1.0"
+        },
+        "commit_seq": "42"
+      },
+      "owner": "journal",
+      "region": "fixture:region",
+      "epoch": "7",
+      "status": "issued",
+      "valid_from": "0",
+      "valid_until": "1000",
+      "readers": [
+        "fixture:reader"
+      ]
+    },
+    {
+      "world": "world:fixture",
+      "branch": "branch:fixture",
+      "contract": "urn:livs:f01-f02:design-supplement:0.1.0",
+      "kind": "CommitBundleManifest",
+      "record_id": "fixture:bundle-beta-issued",
+      "version": "0.1.0",
+      "revision": "1",
+      "source_key": "bundle-beta-fixture",
+      "payload_sha256": "54f6727fe7c159df35bf2f30557e119385481fcf1585f25d06985d94c1121199",
+      "locator": {
+        "context": {
+          "world_id": "world:fixture",
+          "branch_id": "branch:fixture",
+          "schema_version": "0.1.0"
+        },
+        "commit_event": {
+          "context": {
+            "world_id": "world:fixture",
+            "branch_id": "branch:fixture",
+            "schema_version": "0.1.0"
+          },
+          "commit_seq": "42",
+          "command_id": "fixture:command-beta",
+          "time": {
+            "world_time_us": "61000000",
+            "world_min": "1",
+            "tick_id": "101"
+          },
+          "deltas": [],
+          "causes": [],
+          "receipt_ref": "fixture:receipt-beta-issued",
+          "posting_refs": [],
+          "rule_bundle_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      },
+      "owner": "journal",
+      "region": "fixture:region",
+      "epoch": "7",
+      "status": "issued",
+      "valid_from": "0",
+      "valid_until": "1000",
+      "readers": [
+        "fixture:reader"
+      ]
+    },
+    {
+      "world": "world:fixture",
+      "branch": "branch:fixture",
+      "contract": "urn:livs:world101:contract:0.1.0",
+      "kind": "Snapshot",
+      "record_id": "fixture:snapshot-beta-issued",
+      "version": "0.1.0",
+      "revision": "1",
+      "source_key": "snapshot-beta-fixture",
+      "payload_sha256": "6f8e28144b4eddf111d7a436be57d364d958a6787b39cbf7de8da09771088265",
+      "locator": {
+        "context": {
+          "world_id": "world:fixture",
+          "branch_id": "branch:fixture",
+          "schema_version": "0.1.0"
+        },
+        "commit_seq": "42",
+        "state_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+      },
+      "owner": "snapshot",
+      "region": "fixture:region",
+      "epoch": "7",
+      "status": "issued",
+      "valid_from": "0",
+      "valid_until": "1000",
+      "readers": [
+        "fixture:reader"
+      ]
+    },
+    {
+      "world": "world:fixture",
+      "branch": "branch:fixture",
+      "contract": "urn:livs:f01-f02:design-supplement:0.1.0",
+      "kind": "CheckpointManifest",
+      "record_id": "fixture:checkpoint-beta-issued",
+      "version": "0.1.0",
+      "revision": "1",
+      "source_key": "checkpoint-beta-fixture",
+      "payload_sha256": "f588343d8160664b35974b1509f2c5d492e51e6293c0742f93e5e185ec872e76",
+      "locator": {
+        "context": {
+          "world_id": "world:fixture",
+          "branch_id": "branch:fixture",
+          "schema_version": "0.1.0"
+        },
+        "checkpoint_id": "fixture:checkpoint-beta"
+      },
+      "owner": "checkpoint",
+      "region": "fixture:region",
+      "epoch": "7",
+      "status": "issued",
+      "valid_from": "0",
+      "valid_until": "1000",
+      "readers": [
+        "fixture:reader"
+      ]
+    }
+  ]
+}
