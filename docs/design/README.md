@@ -294,3 +294,5 @@
 [R07 大気力学・放射の独立基準試験](world-physical-climate-qualification-r07/README.md)・[比較図](world-physical-climate-qualification-r07/FIGURES.md)：乾燥リング126、軸対称浅水24、鉛直12、RFMIP 14,400列・LBL全球平均の比較。旧R06の静止接触・固定高度・光学式の問題を独立検出。32分割・全31原本復元照合、全球採用なし。
 
 [R08 鉛直熱力学・参照放射実行](world-physical-climate-qualification-r08/README.md)：公開RTE-RRTMGP 54,000列、439,200参照値全一致、乾燥・相平衡72条件、浮力5×2、放射熱源400条件。長波30/短波6層は限定候補。42分割・138原本・30フラックスNPZを復元照合。全球採用なし。
+
+[R08飽和上昇補足](world-physical-climate-qualification-r08/saturated-parcel-post-review/README.md)：液水保持／即時持ち去りの解析対照、凝結水荷重を省くと浮力の符号が逆転。次工程用の研究証拠であり、飽和対流・降水・全球モデルは未採用。
