@@ -1,0 +1,11 @@
+{
+ "scope":"R10 isolated fixed-column mixed phase and all-sky radiation, not global",
+ "water_relative_max":1e-11,"enthalpy_plus_water_PE_relative_max":1e-11,"negative_mass_tolerance_kg_m2":1e-13,
+ "direction_checks":["ice-seeded at water saturation grows at expense of liquid","unseeded subfreezing liquid persists without homogeneous threshold","ice sublimates under ice subsaturation","melting consumes heat; snow vs rain ground ledger","clear no precipitation"],
+ "convergence_screen":{"fine_dt_ground_absolute_kg_m2":0.03,"fine_grid_ground_absolute_kg_m2":0.06,"relative_error_if_ground_gt_0p1":0.10},
+ "official_radiation":{"lw_atol":0.0007,"lw_rtol":0.00001,"sw_atol":1e-7,"sw_rtol":1e-5},
+ "reduced_allsky_screen":{"boundary_rmse_W_m2":5,"boundary_max_W_m2":15,"column_absorption_bias_W_m2":1},
+ "radiation_energy_relative_max":1e-11,
+ "reference_wsm6":"matched geometry/input but different empirical microphysics; report difference, no claim of equivalence",
+ "planet_global_unchanged":"TOA annual +/- 1 W/m2 and all R06-R09 qualification gates remain unsatisfied"
+}
