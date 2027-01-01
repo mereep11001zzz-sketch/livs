@@ -11,3 +11,10 @@ python summarize.py
 python plots_r20.py
 ```
 v1/v2の不成立とコンパイルエラーも原本で保持。矩形格子の60秒前試験は本試験と分ける。全個別JSON/NPZを保存し、全体未達を隠さない。
+
+別候補 R20-B：
+```sh
+cd batch
+python run_batch.py
+cd ..
+```
