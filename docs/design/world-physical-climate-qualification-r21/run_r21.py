@@ -14,6 +14,17 @@ for h in [1.25,.625,.3125]:
 for h in [1.25,.625]:
  add(f'rk-8-{h}',40,32,600.,h,8)
 add('full-4-0.625',80,48,1800.,.625,4)
+for case in ['dry_snow','warm_cloud','homogeneous_cold']:
+ for sc in [2,6]:
+  add(f'matched-{case}-{sc}',40,32,600.,.625,sc,case)
+  if case=='dry_snow':jobs[-1]['shape']='bounded'
+for h in [1.25,.625,.3125]:
+ add(f'sweep-9-{h}',40,32,600.,h,9)
+for h in [1.25,.625]:
+ add(f'sweepfull-9-{h}',80,48,1800.,h,9)
+for sc in [2,6,8,9]:
+ add(f'nocollision-{sc}',40,32,600.,.625,sc)
+ jobs[-1]['collision_mode']=3
 def work(j):
  k=j['key'];args={a:b for a,b in j.items() if a!='key'};t=time.monotonic()
  r,h,p,X,ov,b,ch,ah,cl=simulate(**args);r['key']=k;r['wall_s']=time.monotonic()-t

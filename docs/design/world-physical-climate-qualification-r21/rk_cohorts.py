@@ -5,7 +5,7 @@ stage evaluations (even if weighted physical events). No claim of stiff order.
 """
 import numpy as np
 from numba import njit
-from moving_column import group,geometry,collisions,cleanup_zero,deposit,finish,temp
+from moving_column import group,geometry,collisions,cleanup_zero,deposit,finish,CPD,CPV,CPL,CPI,LOFF,IOFF
 @njit
 def mix(x,o,a,ao,b,L):
  # Physical overflow and traces convex-combine, diagnostic tallies from
@@ -26,10 +26,10 @@ def ssp(x,o,b,v,H,md,p,rho,dz,mode,tm,td,ta,cm,h):
  a=x.copy();ao=o.copy()
  l1=np.zeros(17); l2=np.zeros(17)
  d1=np.zeros((x.shape[1],3,9));d2=np.zeros_like(d1)
- w=group(x,o,v);T=temp(md,w,H);D,V,A,_,_,_=geometry(x,T,p,rho,mode,tm,td,ta)
+ w=group(x,o,v);T=(H-LOFF*w[0]-IOFF*(w[3]+w[4]))/(CPD*md+CPV*w[0]+CPL*(w[1]+w[2])+CPI*(w[3]+w[4]));D,V,A,_,_,_=geometry(x,T,p,rho,mode,tm,td,ta)
  v1,h1=collisions(x,o,b,D,V,T,md,w,h,dz,mode,l1,cm,6,d1)
  ok1=cleanup_zero(x,o,l1)
- w=group(x,o,v);T=temp(md,w,H);D,V,A,_,_,_=geometry(x,T,p,rho,mode,tm,td,ta)
+ w=group(x,o,v);T=(H-LOFF*w[0]-IOFF*(w[3]+w[4]))/(CPD*md+CPV*w[0]+CPL*(w[1]+w[2])+CPI*(w[3]+w[4]));D,V,A,_,_,_=geometry(x,T,p,rho,mode,tm,td,ta)
  v2,h2=collisions(x,o,b,D,V,T,md,w,h,dz,mode,l2,cm,6,d2)
  ok2=cleanup_zero(x,o,l2)
  L=.5*(l1+l2);mix(x,o,a,ao,b,L)

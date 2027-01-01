@@ -12,6 +12,7 @@ from mixed_column import fixture,F,K,G,TR,CPD,CPV,CPL,CPI,IOFF,LOFF,LF,EPS,RD,RV
 from pathlib import Path
 from joint_vapor import solve
 from collision_budget import budget,kadd
+from sweep_budget import continuous_events
 from representative import insert_two
 from batch_moments import push,finish
 from vapor_physics import growth_coefficient,evolved_mass,implicit_mass,saturation_ratio
@@ -421,7 +422,7 @@ def collisions(X,ov,b,D,V,T,md,w,dt,dz,mode,L,collision_mode=0,scheme=1,diagnost
  B=X.shape[2];comp=np.zeros(len(L));maxviol=0.;maxheat=0.
  for k in range(X.shape[1]):
   old=X[:,k].copy();acc=np.zeros((2,len(b),31)) if ov.shape[2]==55 else np.zeros((2,1,31))
-  ev=np.zeros((2,2,B,B));rates=np.zeros_like(ev)
+  ev=np.zeros((2,2,B,B));rates=np.zeros_like(ev);sweep=np.zeros((B,B))
   for q in range(2):
    for r in range(q,2):
     if q!=r and (T[k]>=TR or collision_mode==1):continue
@@ -439,15 +440,42 @@ def collisions(X,ov,b,D,V,T,md,w,dt,dz,mode,L,collision_mode=0,scheme=1,diagnost
       rates[q,r,i,j]=rate*dt/dz
       e=rates[q,r,i,j]*ni*nj
       if q==r and i==j:e*=.5
-      ev[q,r,i,j]=e
+      if scheme==8 and q!=r and old[q,i,1]/ni<=.01*(old[r,j,1]/nj):
+       sweep[i,j]=rates[q,r,i,j]
+      else:ev[q,r,i,j]=e
   ct=CPD*md[k]+CPV*w[0,k]+CPL*(w[1,k]+w[2,k])+CPI*(w[3,k]+w[4,k])
   heat=max(TR-T[k],0)*ct/LF
-  final,consumed,d,violation=budget(ev,rates,old,heat,scheme)
-  if diagnostics is not None:diagnostics[k]+=d
-  maxviol=max(maxviol,violation);maxheat=max(maxheat,d[1,8])
+  final,consumed,d,violation=budget(ev,rates,old,heat,5 if scheme==8 else scheme)
   for q in range(2):
    for i in range(B):
     if old[q,i,0]>0:X[q,k,i]=old[q,i]*max(0.,1-consumed[q,i]/old[q,i,0])
+  if scheme==8:
+   # Ordinary events have claimed their parents and heat. Frozen collector
+   # geometry from stage start; surviving ice can collect many droplets.
+   nl=X[0,k,:,0].copy();ni=X[1,k,:,0].copy();ml=np.zeros(B)
+   for i in range(B):
+    if nl[i]>0:ml[i]=X[0,k,i,1]/nl[i]
+   se,rawsmall,avail,heatraw,heatused=continuous_events(nl,ni,sweep,ml,max(0.,heat-d[1,5]))
+   for i in range(B):
+    if nl[i]<=0:continue
+    e=se[i].sum()
+    if e<=0:continue
+    violation=max(violation,e/nl[i]-1.)
+    X[0,k,i]*=max(0.,1.-e/nl[i])
+    kadd(L,comp,2,-e);kadd(L,comp,3,e)
+    for j in range(B):
+     if se[i,j]<=0:continue
+     dm=se[i,j]*ml[i];vr=dm/drop_density(T[k],D[0,k,i],abs(V[0,k,i]-V[1,k,j]))
+     X[1,k,j,1]+=dm;X[1,k,j,2]+=dm;X[1,k,j,3]+=vr
+     kadd(L,comp,4,dm);kadd(L,comp,5,vr)
+   finalsmall=se.sum()
+   d[1,0]+=rawsmall;d[1,1]+=avail;d[1,2]+=finalsmall
+   d[1,4]+=heatraw;d[1,5]+=heatused;d[1,7]=max(0.,heat-d[1,5]);d[1,8]=max(0.,d[1,5]-heat)
+   # unused same-phase heat diagnostic slots keep continuous event ledger
+   d[2,3]+=rawsmall;d[2,4]+=avail;d[2,5]+=finalsmall
+   kadd(L,comp,12,rawsmall-finalsmall)
+  if diagnostics is not None:diagnostics[k]+=d
+  maxviol=max(maxviol,violation);maxheat=max(maxheat,d[1,8])
   if ov.shape[2]==55:
    for q in range(2):
     for j in range(B):
