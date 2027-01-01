@@ -1,0 +1,71 @@
+{
+  "track": "E1-R10-CPU-AI",
+  "pass": 39,
+  "fail": 0,
+  "actual_native_replay_checks": 8009,
+  "actual_native_replay_failures": 0,
+  "initial_greedy": {
+    "actual_blocked": 22,
+    "actual_committed": 178,
+    "actual_end_player": [
+      5650,
+      1050
+    ],
+    "alternative_frozen_direction_count": 21,
+    "checks": 2003,
+    "decisions": 200,
+    "failures": [],
+    "final_native_ai_sha256": "3cedb7f98b3c25b1079a34546b126f0fbbfa3095d9cf831fb24194c4ea3e69a8",
+    "scope": "real W142 candidate D trace observations, actual committed outcomes and C API re-execution; frozen policy direction-only counterfactual, no frozen physical execution claim",
+    "trace_sha256": "f0a9b0d65eed8d5b52179024103240c0511a5fde11f96460ac454e362becc756"
+  },
+  "final_comparison": {
+    "learned": {
+      "actual_blocked": 22,
+      "actual_committed": 278,
+      "actual_end_player": [
+        8800,
+        700
+      ],
+      "alternative_frozen_direction_count": 21,
+      "checks": 3003,
+      "decisions": 300,
+      "failures": [],
+      "final_native_ai_sha256": "47a92516f677cff5585c9d3d897cfdfca82e7bf5f15522d61c627f7147565ba4",
+      "scope": "real W142 candidate D trace observations, actual committed outcomes and C API re-execution; frozen policy direction-only counterfactual, no frozen physical execution claim",
+      "trace_sha256": "2dc015e19981437e3cb6e7e3bc6f2330d5aa79d81ad1e272083844c3750c8e77",
+      "actual_moves": 260,
+      "wait": 18
+    },
+    "frozen": {
+      "actual_blocked": 33,
+      "actual_committed": 267,
+      "actual_end_player": [
+        8800,
+        700
+      ],
+      "alternative_frozen_direction_count": 0,
+      "checks": 3003,
+      "decisions": 300,
+      "failures": [],
+      "final_native_ai_sha256": "36254042af18517745ee94edb4c100e386b10e80f4f0c41c17510ff07e4e10fa",
+      "scope": "real W142 frozen-mode D physical execution trace; C API replay with learning disabled",
+      "trace_sha256": "ba3e5b26e7057de4ea3fd9a50a6bbf1b13530da0d76e951d8b2326a1e5ca0735",
+      "actual_moves": 248,
+      "wait": 19
+    },
+    "explicit_waypoints": true,
+    "blocked_reduction_fraction": 0.3333333333333333
+  },
+  "benchmark": {
+    "actors": 100000,
+    "decision_feedback_pairs": 800000,
+    "wall_seconds": 0.126586,
+    "snapshot_bytes_per_actor": 2347
+  },
+  "production_authorization": false,
+  "new_qualified_skills": 0,
+  "gaps_closed": 0,
+  "external_compute_used": false,
+  "actual_engine_integrated": "W142 candidate limited C ABI live move and response feedback; not full AI"
+}
