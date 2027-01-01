@@ -1,0 +1,13 @@
+{
+ "source_R14":"1fb35f8dbe35459efdd7baecffb557a2e4ce6c5c",
+ "status":"candidate_not_adopted",
+ "scope":"fixed column microphysics test only, not global climate or full game runtime",
+ "world_calendar":{"world_year_days":365,"months":12,"week_days":7,"world_day_hours":24,"real_day_minutes":185,"physical_seconds":"world seconds"},
+ "planet_radius_km":1250,"nation_count":177,"initial_population":500000000,
+ "vapor_mode":{"0":"R14 original caps","1":"physical diffusion and heat resistance, C=D/2, no ventilation","2":"physical diffusion with liquid-sphere ventilation applied to both phases as sensitivity","3":"same, ice C=.3D","4":"ice aggregate proxy, C=.26D and Hall-Pruppacher ventilation with D proxy; liquid unchanged","5":"mode 4, once per phase, no category-crossing double update"},
+ "settle_mode":{"-1":"unchanged R14 geometry B HW10","0":"R14 old proxy fallspeed, only fallout, not vapor ventilation or collision"},
+ "collision_mode":{"0":"R14 unchanged","3":"all collisions disabled"},
+ "equilibrium_integrator":"frozen C/m^(1/3), resistance, ventilation over step; implicit end supersaturation; exact enthalpy feedback",
+ "reference_gate":"frozen R12 inherited 0.05 kg/m2 abs difference with WSM6 (model agreement only); 0.03 floor or 10% convergence; ledger 1e-10; unresolved mass 1e-9 relative",
+ "not_adopted":["R15 microphysics","global climate","shape-independent ventilation","spectrum compression","surface kinetic attachment","cloud-rain collection"]
+}
