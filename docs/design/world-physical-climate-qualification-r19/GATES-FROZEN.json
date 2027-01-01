@@ -1,0 +1,18 @@
+{
+"scope":"R12 sectional candidate, no production/global validation",
+"min_liquid_diameter_m":0.0000005,"max_snow_diameter_m":0.020,
+"mass_ratio_grid_bins":[32,48,64],"density_liquid":1000,"density_ice":917,"density_snow":100,
+"cloud_rain_D_m":0.00008,"ice_snow_D_m_at_density100":0.0003,
+"activation_ccn_m3":70000000,"seed_ice_m3":10000,"activation_embryo_D_m":0.000001,
+"diffusivity_m2_s":0.000024,"diffusional_thermal_factor":0.5,
+"coalescence_efficiency":0.5,"aggregation_efficiency":0.3,"riming_efficiency":0.5,
+"relative_speed_dispersion_fraction":0.2,"surface_tension_N_m":0.072,
+"rain_breakup_weber_threshold":12,"rain_breakup_weber_width":24,
+"ice_breakup_speed_m_s_threshold":1.5,"ice_breakup_max_fraction":0.2,
+"max_pair_depletion_fraction":0.2,
+"water_relative_max":1e-10,"energy_relative_max":1e-10,"number_relative_max":1e-10,
+"overflow_mass_relative_max":1e-9,
+"ground_reference_abs_kg_m2":0.05,"ground_grid_relative_max":0.1,"ground_grid_abs_floor_kg_m2":0.03,
+"box_moment_relative_max":0.03,"sorting_abs_max":0.005,
+"note":"All rates and shapes explicitly candidate; breakup thresholds/split into 3 equal fragments are sensitivity closures, not validated real breakup. No arbitrary addition/loss or diameter clamp. Out-of-grid product goes to unresolved mass+number reservoir; not used as valid hydrometeor. Any significant mass blocks adoption."
+}
