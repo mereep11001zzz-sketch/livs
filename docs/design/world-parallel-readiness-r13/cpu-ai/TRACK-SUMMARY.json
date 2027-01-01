@@ -1,0 +1,799 @@
+{
+  "track": "E1-R13-CPU-AI",
+  "pass": 83,
+  "fail": 0,
+  "r12_frozen_negative_replay_exact": true,
+  "r12_regression": {
+    "pass": 63,
+    "fail": 0
+  },
+  "temporal_controls": {
+    "pass": 20,
+    "fail": 0,
+    "stationary_denied_retry_ticks": [
+      0,
+      2,
+      6,
+      14,
+      30,
+      62,
+      126
+    ],
+    "hidden_suppression": true,
+    "same_class_resume_tick": 3,
+    "same_class_arrival_tick": 4
+  },
+  "native_final": {
+    "final-main": {
+      "arrival_tick": 288,
+      "blocked": 0,
+      "checks": 7503,
+      "decisions": 500,
+      "failures": [],
+      "final": [
+        7150,
+        1400
+      ],
+      "geometry_cell_mismatches": 0,
+      "geometry_cells_compared": 12495000,
+      "grid_versions": 269,
+      "manifest_sha256": "9eb608f0bd6fd90ad4479609ae597428b27dee333c3087e1cdf72fecfead2d16",
+      "meta": {
+        "depth": 98,
+        "encoding": "row-major z*width+x: 0 clear,1 blocked,2 unknown",
+        "origin_x": -1500,
+        "origin_z": -2000,
+        "resolution_mm": 50,
+        "scope": "current observed radius1200 forward180 LOS; unknown elsewhere",
+        "width": 255
+      },
+      "moves": 249,
+      "observation_stats": [
+        258,
+        9810,
+        15180,
+        226,
+        0,
+        17,
+        20,
+        511
+      ],
+      "oracle_accepted": 500,
+      "oracle_kinds": {
+        "arrived_or_blocked_target": 251,
+        "frontier": 226,
+        "known_goal": 23
+      },
+      "route_sha256": "506bdaa873ada9434ab53d048994b71d24909fa6088d702ef51911b869614c5f",
+      "scope": "actual W142 candidate local radius/FOV geometric LOS and conservative occupancy; independent numpy observer and BFS frontier with temporal failure evidence; not human vision or full product",
+      "stats": [
+        258,
+        242,
+        1213543,
+        257,
+        0,
+        35
+      ],
+      "targets": [
+        [
+          7150,
+          1400
+        ]
+      ],
+      "temporal_stats": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "trace_sha256": "a4d30769b6d68169e4c7a43504b4b81c8e9cc02e2b4478742bc6c832b622d281",
+      "visible_minmax": [
+        249,
+        921
+      ],
+      "wait": 251
+    },
+    "final-stationary": {
+      "arrival_tick": null,
+      "blocked": 0,
+      "checks": 7503,
+      "decisions": 500,
+      "failures": [],
+      "final": [
+        4900,
+        2300
+      ],
+      "geometry_cell_mismatches": 0,
+      "geometry_cells_compared": 12495000,
+      "grid_versions": 487,
+      "manifest_sha256": "9eb608f0bd6fd90ad4479609ae597428b27dee333c3087e1cdf72fecfead2d16",
+      "meta": {
+        "depth": 98,
+        "encoding": "row-major z*width+x: 0 clear,1 blocked,2 unknown",
+        "origin_x": -1500,
+        "origin_z": -2000,
+        "resolution_mm": 50,
+        "scope": "current observed radius1200 forward180 LOS; unknown elsewhere",
+        "width": 255
+      },
+      "moves": 500,
+      "observation_stats": [
+        408,
+        12435,
+        12555,
+        408,
+        0,
+        0,
+        0,
+        569
+      ],
+      "oracle_accepted": 500,
+      "oracle_kinds": {
+        "frontier": 500
+      },
+      "route_sha256": "4945a895a211346aba0885e9e191f67209e6d9976687c0aa2ac4a085afcc06c0",
+      "scope": "actual W142 candidate local radius/FOV geometric LOS and conservative occupancy; independent numpy observer and BFS frontier with temporal failure evidence; not human vision or full product",
+      "stats": [
+        408,
+        92,
+        2935269,
+        407,
+        0,
+        0
+      ],
+      "targets": [
+        [
+          7150,
+          1400
+        ]
+      ],
+      "temporal_stats": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "trace_sha256": "1c1b120593bd0858827f315c874d1a78680e1438e0c969727f60a0cf1ae0ccb0",
+      "visible_minmax": [
+        237,
+        921
+      ],
+      "wait": 0
+    },
+    "final-hidden-moving": {
+      "arrival_tick": 2,
+      "blocked": 0,
+      "checks": 4503,
+      "decisions": 300,
+      "failures": [],
+      "final": [
+        -1000,
+        1100
+      ],
+      "geometry_cell_mismatches": 0,
+      "geometry_cells_compared": 7497000,
+      "grid_versions": 1,
+      "manifest_sha256": "9eb608f0bd6fd90ad4479609ae597428b27dee333c3087e1cdf72fecfead2d16",
+      "meta": {
+        "depth": 98,
+        "encoding": "row-major z*width+x: 0 clear,1 blocked,2 unknown",
+        "origin_x": -1500,
+        "origin_z": -2000,
+        "resolution_mm": 50,
+        "scope": "current observed radius1200 forward180 LOS; unknown elsewhere",
+        "width": 255
+      },
+      "moves": 0,
+      "observation_stats": [
+        1,
+        921,
+        24069,
+        0,
+        0,
+        1,
+        0,
+        921
+      ],
+      "oracle_accepted": 300,
+      "oracle_kinds": {
+        "arrived_or_blocked_target": 300
+      },
+      "route_sha256": "448bbfdefd0d20b20cea3d16bd3bf3dcd97c49188b3a7c934f3f7cb65089b95c",
+      "scope": "actual W142 candidate local radius/FOV geometric LOS and conservative occupancy; independent numpy observer and BFS frontier with temporal failure evidence; not human vision or full product",
+      "stats": [
+        1,
+        299,
+        0,
+        0,
+        0,
+        0
+      ],
+      "targets": [
+        [
+          -1000,
+          1100
+        ]
+      ],
+      "temporal_stats": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "trace_sha256": "9d689672f032e7c895f4f2b8442d5cfab338c34981d70f7a3156cdc4366b15b0",
+      "visible_minmax": [
+        921,
+        921
+      ],
+      "wait": 300
+    },
+    "final-hidden-stationary": {
+      "arrival_tick": 2,
+      "blocked": 0,
+      "checks": 4503,
+      "decisions": 300,
+      "failures": [],
+      "final": [
+        -1000,
+        1100
+      ],
+      "geometry_cell_mismatches": 0,
+      "geometry_cells_compared": 7497000,
+      "grid_versions": 1,
+      "manifest_sha256": "9eb608f0bd6fd90ad4479609ae597428b27dee333c3087e1cdf72fecfead2d16",
+      "meta": {
+        "depth": 98,
+        "encoding": "row-major z*width+x: 0 clear,1 blocked,2 unknown",
+        "origin_x": -1500,
+        "origin_z": -2000,
+        "resolution_mm": 50,
+        "scope": "current observed radius1200 forward180 LOS; unknown elsewhere",
+        "width": 255
+      },
+      "moves": 0,
+      "observation_stats": [
+        1,
+        921,
+        24069,
+        0,
+        0,
+        1,
+        0,
+        921
+      ],
+      "oracle_accepted": 300,
+      "oracle_kinds": {
+        "arrived_or_blocked_target": 300
+      },
+      "route_sha256": "448bbfdefd0d20b20cea3d16bd3bf3dcd97c49188b3a7c934f3f7cb65089b95c",
+      "scope": "actual W142 candidate local radius/FOV geometric LOS and conservative occupancy; independent numpy observer and BFS frontier with temporal failure evidence; not human vision or full product",
+      "stats": [
+        1,
+        299,
+        0,
+        0,
+        0,
+        0
+      ],
+      "targets": [
+        [
+          -1000,
+          1100
+        ]
+      ],
+      "temporal_stats": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "trace_sha256": "7db5bba54726abeb3b60a1457e6aef3bd9134ac8231805d185f1c023f5f648df",
+      "visible_minmax": [
+        921,
+        921
+      ],
+      "wait": 300
+    },
+    "final-unknown-block": {
+      "arrival_tick": null,
+      "blocked": 1,
+      "checks": 183,
+      "decisions": 12,
+      "failures": [],
+      "final": [
+        500,
+        200
+      ],
+      "geometry_cell_mismatches": 0,
+      "geometry_cells_compared": 299880,
+      "grid_versions": 4,
+      "manifest_sha256": "9eb608f0bd6fd90ad4479609ae597428b27dee333c3087e1cdf72fecfead2d16",
+      "meta": {
+        "depth": 98,
+        "encoding": "row-major z*width+x: 0 clear,1 blocked,2 unknown",
+        "origin_x": -1500,
+        "origin_z": -2000,
+        "resolution_mm": 50,
+        "scope": "current observed radius1200 forward180 LOS; unknown elsewhere",
+        "width": 255
+      },
+      "moves": 0,
+      "observation_stats": [
+        2,
+        1140,
+        23850,
+        1,
+        1,
+        0,
+        10,
+        921
+      ],
+      "oracle_accepted": 12,
+      "oracle_kinds": {
+        "arrived_or_blocked_target": 11,
+        "frontier_probe": 1
+      },
+      "route_sha256": "cee1f524daac10dbab19fcee5f3d225d485cda477bff720d0da9fac880e4e507",
+      "scope": "actual W142 candidate local radius/FOV geometric LOS and conservative occupancy; independent numpy observer and BFS frontier with temporal failure evidence; not human vision or full product",
+      "stats": [
+        2,
+        10,
+        921,
+        1,
+        1,
+        11
+      ],
+      "targets": [
+        [
+          500,
+          150
+        ]
+      ],
+      "temporal_stats": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "trace_sha256": "ab8f7ad0e2d7ada2bf4df19b075cafcd98b58ffe0646af3f50bfb3eb34f8e5ae",
+      "visible_minmax": [
+        268,
+        921
+      ],
+      "wait": 11
+    }
+  },
+  "native_initial": {
+    "initial-main": {
+      "arrival_tick": null,
+      "blocked": 0,
+      "checks": 7503,
+      "decisions": 500,
+      "failures": [],
+      "final": [
+        7750,
+        950
+      ],
+      "geometry_cell_mismatches": 0,
+      "geometry_cells_compared": 12495000,
+      "grid_versions": 250,
+      "manifest_sha256": "9eb608f0bd6fd90ad4479609ae597428b27dee333c3087e1cdf72fecfead2d16",
+      "meta": {
+        "depth": 98,
+        "encoding": "row-major z*width+x: 0 clear,1 blocked,2 unknown",
+        "origin_x": -1500,
+        "origin_z": -2000,
+        "resolution_mm": 50,
+        "scope": "current observed radius1200 forward180 LOS; unknown elsewhere",
+        "width": 255
+      },
+      "moves": 226,
+      "observation_stats": [
+        247,
+        9621,
+        15369,
+        226,
+        0,
+        0,
+        253,
+        669
+      ],
+      "oracle_accepted": 500,
+      "oracle_kinds": {
+        "arrived_or_blocked_target": 274,
+        "frontier": 226
+      },
+      "route_sha256": "a18bdbdcd0839f7aa0d622a18fb33347455ce14dfedbc0fe2dd152e2a03f12eb",
+      "scope": "actual W142 candidate local radius/FOV geometric LOS and conservative occupancy; independent numpy observer and BFS frontier with temporal failure evidence; not human vision or full product",
+      "stats": [
+        247,
+        253,
+        1213275,
+        246,
+        0,
+        274
+      ],
+      "targets": [
+        [
+          7150,
+          1400
+        ]
+      ],
+      "temporal_stats": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "trace_sha256": "5e90ed68dd01f4b4595b1ae440fd06f77c0376ca4555410d0ad3fa909a4de540",
+      "visible_minmax": [
+        249,
+        921
+      ],
+      "wait": 274
+    },
+    "initial-stationary": {
+      "arrival_tick": null,
+      "blocked": 0,
+      "checks": 7503,
+      "decisions": 500,
+      "failures": [],
+      "final": [
+        4900,
+        2300
+      ],
+      "geometry_cell_mismatches": 0,
+      "geometry_cells_compared": 12495000,
+      "grid_versions": 487,
+      "manifest_sha256": "9eb608f0bd6fd90ad4479609ae597428b27dee333c3087e1cdf72fecfead2d16",
+      "meta": {
+        "depth": 98,
+        "encoding": "row-major z*width+x: 0 clear,1 blocked,2 unknown",
+        "origin_x": -1500,
+        "origin_z": -2000,
+        "resolution_mm": 50,
+        "scope": "current observed radius1200 forward180 LOS; unknown elsewhere",
+        "width": 255
+      },
+      "moves": 500,
+      "observation_stats": [
+        408,
+        12435,
+        12555,
+        408,
+        0,
+        0,
+        0,
+        569
+      ],
+      "oracle_accepted": 500,
+      "oracle_kinds": {
+        "frontier": 500
+      },
+      "route_sha256": "4945a895a211346aba0885e9e191f67209e6d9976687c0aa2ac4a085afcc06c0",
+      "scope": "actual W142 candidate local radius/FOV geometric LOS and conservative occupancy; independent numpy observer and BFS frontier with temporal failure evidence; not human vision or full product",
+      "stats": [
+        408,
+        92,
+        2935269,
+        407,
+        0,
+        0
+      ],
+      "targets": [
+        [
+          7150,
+          1400
+        ]
+      ],
+      "temporal_stats": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "trace_sha256": "e0264b926d021f51a869a6152d4cd42ebe7914d83446ee55e39a5a8d4560ba30",
+      "visible_minmax": [
+        237,
+        921
+      ],
+      "wait": 0
+    },
+    "initial-hidden-moving": {
+      "arrival_tick": 2,
+      "blocked": 0,
+      "checks": 4503,
+      "decisions": 300,
+      "failures": [],
+      "final": [
+        -1000,
+        1100
+      ],
+      "geometry_cell_mismatches": 0,
+      "geometry_cells_compared": 7497000,
+      "grid_versions": 1,
+      "manifest_sha256": "9eb608f0bd6fd90ad4479609ae597428b27dee333c3087e1cdf72fecfead2d16",
+      "meta": {
+        "depth": 98,
+        "encoding": "row-major z*width+x: 0 clear,1 blocked,2 unknown",
+        "origin_x": -1500,
+        "origin_z": -2000,
+        "resolution_mm": 50,
+        "scope": "current observed radius1200 forward180 LOS; unknown elsewhere",
+        "width": 255
+      },
+      "moves": 0,
+      "observation_stats": [
+        1,
+        921,
+        24069,
+        0,
+        0,
+        1,
+        0,
+        921
+      ],
+      "oracle_accepted": 300,
+      "oracle_kinds": {
+        "arrived_or_blocked_target": 300
+      },
+      "route_sha256": "448bbfdefd0d20b20cea3d16bd3bf3dcd97c49188b3a7c934f3f7cb65089b95c",
+      "scope": "actual W142 candidate local radius/FOV geometric LOS and conservative occupancy; independent numpy observer and BFS frontier with temporal failure evidence; not human vision or full product",
+      "stats": [
+        1,
+        299,
+        0,
+        0,
+        0,
+        0
+      ],
+      "targets": [
+        [
+          -1000,
+          1100
+        ]
+      ],
+      "temporal_stats": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "trace_sha256": "d4bc633f28801b2b856c2bed763c48a74ee801b6b9361936ab8159d76302e7f9",
+      "visible_minmax": [
+        921,
+        921
+      ],
+      "wait": 300
+    },
+    "initial-hidden-stationary": {
+      "arrival_tick": 2,
+      "blocked": 0,
+      "checks": 4503,
+      "decisions": 300,
+      "failures": [],
+      "final": [
+        -1000,
+        1100
+      ],
+      "geometry_cell_mismatches": 0,
+      "geometry_cells_compared": 7497000,
+      "grid_versions": 1,
+      "manifest_sha256": "9eb608f0bd6fd90ad4479609ae597428b27dee333c3087e1cdf72fecfead2d16",
+      "meta": {
+        "depth": 98,
+        "encoding": "row-major z*width+x: 0 clear,1 blocked,2 unknown",
+        "origin_x": -1500,
+        "origin_z": -2000,
+        "resolution_mm": 50,
+        "scope": "current observed radius1200 forward180 LOS; unknown elsewhere",
+        "width": 255
+      },
+      "moves": 0,
+      "observation_stats": [
+        1,
+        921,
+        24069,
+        0,
+        0,
+        1,
+        0,
+        921
+      ],
+      "oracle_accepted": 300,
+      "oracle_kinds": {
+        "arrived_or_blocked_target": 300
+      },
+      "route_sha256": "448bbfdefd0d20b20cea3d16bd3bf3dcd97c49188b3a7c934f3f7cb65089b95c",
+      "scope": "actual W142 candidate local radius/FOV geometric LOS and conservative occupancy; independent numpy observer and BFS frontier with temporal failure evidence; not human vision or full product",
+      "stats": [
+        1,
+        299,
+        0,
+        0,
+        0,
+        0
+      ],
+      "targets": [
+        [
+          -1000,
+          1100
+        ]
+      ],
+      "temporal_stats": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "trace_sha256": "76a98fcbed90b9b390573df193185d1d4c0d85909a33640ad0be629de2002d19",
+      "visible_minmax": [
+        921,
+        921
+      ],
+      "wait": 300
+    }
+  },
+  "native_same_class_retry_success": false,
+  "native_stationary_exploration_stop_qualified": false,
+  "production_authorization": false,
+  "new_qualified_skills": 0,
+  "gaps_closed": 0,
+  "external_compute_used": false,
+  "native_final_totals": {
+    "decisions": 1612,
+    "checks": 24195,
+    "failures": 0,
+    "geometry_cells": 40283880,
+    "geometry_mismatches": 0
+  },
+  "hidden_control": {
+    "actual_hidden_body_pose_differs": true,
+    "final_route_state_exact": true,
+    "matched_decisions": 300,
+    "matched_observation_and_model_rows": 300,
+    "matched_raw_grid_bytes": 300,
+    "moving_final_bodies": [
+      {
+        "id": "object:r09-household-box",
+        "pose": [
+          6052.072525024414,
+          399.99860525131226,
+          1000.0021457672119,
+          2.4061180283752037e-06,
+          -8.871480758898542e-07,
+          4.442929579795418e-08,
+          1
+        ]
+      },
+      {
+        "id": "object:r10-household-box-B",
+        "pose": [
+          6552.073001861572,
+          399.9990224838257,
+          1000.0027418136597,
+          2.037003241639468e-06,
+          -2.4748050830858404e-12,
+          2.4305650825340308e-08,
+          1
+        ]
+      },
+      {
+        "id": "object:r11-diagnostic-capsule",
+        "pose": [
+          7150.002479553223,
+          699.9999284744263,
+          1761.5026235580444,
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "object:r11-diagnostic-box",
+        "pose": [
+          7149.994850158691,
+          399.99961853027344,
+          2163.8402938842773,
+          7.534829364885809e-07,
+          -5.029420890173553e-13,
+          4.424341071285198e-08,
+          1
+        ]
+      }
+    ],
+    "moving_trace_sha256": "9d689672f032e7c895f4f2b8442d5cfab338c34981d70f7a3156cdc4366b15b0",
+    "pass": true,
+    "route_sha256": "448bbfdefd0d20b20cea3d16bd3bf3dcd97c49188b3a7c934f3f7cb65089b95c",
+    "scope": "actual W142 distant obstruction truth differs but fixed location/heading visible observations identical; not a movement/retry test",
+    "stationary_final_bodies": [
+      {
+        "id": "object:r09-household-box",
+        "pose": [
+          6052.072525024414,
+          399.99860525131226,
+          1000.0021457672119,
+          2.4061180283752037e-06,
+          -8.871480758898542e-07,
+          4.442929579795418e-08,
+          1
+        ]
+      },
+      {
+        "id": "object:r10-household-box-B",
+        "pose": [
+          6552.073001861572,
+          399.9990224838257,
+          1000.0027418136597,
+          2.037003241639468e-06,
+          -2.4748050830858404e-12,
+          2.4305650825340308e-08,
+          1
+        ]
+      },
+      {
+        "id": "object:r11-diagnostic-capsule",
+        "pose": [
+          7150.002479553223,
+          699.9999284744263,
+          1027.2926092147827,
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "object:r11-diagnostic-box",
+        "pose": [
+          7149.994850158691,
+          399.99961853027344,
+          1429.6305179595947,
+          7.420151746373449e-07,
+          -6.22206171134454e-13,
+          4.185050173077798e-08,
+          1
+        ]
+      }
+    ],
+    "stationary_trace_sha256": "7db5bba54726abeb3b60a1457e6aef3bd9134ac8231805d185f1c023f5f648df"
+  },
+  "actual_engine_integrated": "W142 R13 candidate with actual observed dynamic obstruction, explicit look scan, closed-door blocked feedback; same-class temporal retry successful only in synthetic test; not full AI"
+}

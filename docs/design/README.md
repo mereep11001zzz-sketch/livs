@@ -404,3 +404,7 @@
 ### 世界成立・代表実証 R12 ＋ 知覚・未知経路・身体操作（2027-01-02 JST）
 - [7系統原本](world-parallel-readiness-r12/README.md)／[全体現在地](world-parallel-readiness-r12/status/LIVS-R12-roadmap.png)／[native実画像](world-parallel-readiness-r12/status/R12-native-scene.png)／[身体代理の入力・接触](world-parallel-readiness-r12/status/R12-physical-contact.png)／[統合CPU実測](world-parallel-readiness-r12/status/R12-native-performance.png)／[再取得照合](world-parallel-readiness-r12/FINAL-VERIFICATION.json)。
 - R11を凍結して7系統の有限検証を継続。知覚情報と実際の物理真値を分離、入力から身体代理の相互接触へ接続。世界成立・代表実証の段階。全99不足の正式閉鎖0・AUTHなし。詳細な実測値・失敗はR12原本を参照。
+
+### 世界成立・代表実証 R13 ＋ 動的障害・再計画・操作連携（2027-01-02 JST）
+- [7系統の原本](world-parallel-readiness-r13/README.md)／[現在地](world-parallel-readiness-r13/status/LIVS-R13-roadmap.png)／[実経路比較](world-parallel-readiness-r13/status/R13-dynamic-route.png)／[実物理比較](world-parallel-readiness-r13/status/R13-physical-contact.png)／[再取得照合](world-parallel-readiness-r13/FINAL-VERIFICATION.json)。
+- 270 tick操作と自律見回しで障害の通行条件変化を実観測して到着288tick、249移動。120/260負例、実閉扉拒否・未知真値を遮断する対照、同分類再観測の部品負例を保持。気候・供給・身体・CPU描画を並行。世界人口5億（500,000,000）・都市目標3.5億（350,000,000）固定。全99不足束の正式閉鎖0、AUTHなし。

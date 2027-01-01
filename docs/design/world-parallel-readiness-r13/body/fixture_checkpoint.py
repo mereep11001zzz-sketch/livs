@@ -1,0 +1,3 @@
+# Checkpoint and independent rerun of the 120-step precentered fixture, even while long refinements run.
+import pathlib,json,hashlib
+D=pathlib.Path(__file__).resolve().parent;source=(D/'centered_fixture.py').read_text().split('\nrows=[]\n')[0];exec(compile(source,str(D/'fixture_checkpoint.py'),'exec'));r=trial13(120,'precentered-fixture',0);print(r['completed'],[(p['name'],p['accepted_steps'],p['first_fail']) for p in r['phases']],flush=True);(D/'R13-FIXTURE-CHECKPOINT.json').write_text(json.dumps(dict(scope='independent 120-step fixture checkpoint',initial_q=qstart.tolist(),initial_v=vstart.tolist(),result=r),indent=2,default=lambda x:x.item())+'\n')

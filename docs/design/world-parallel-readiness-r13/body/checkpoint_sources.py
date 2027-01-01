@@ -1,0 +1,2 @@
+import pathlib,json
+D=pathlib.Path(__file__).resolve().parent;source=(D/'run.py').read_text().split('\nresults=[]\n')[0];exec(compile(source,str(D/'checkpoint_sources.py'),'exec'));(D/'SOURCE-LOCK.json').write_text(json.dumps(dict(r12_files=LOCK13,ancestor_r11=LOCK12,ancestor_r10=LOCK11,ancestor_r09=LOCK10,ancestor_files=LOCK,numpy=np.__version__),indent=2)+'\n');(D/'R13-SOLE-DIAGNOSIS.json').write_text(json.dumps(dict(scope='independent R12 first-fail moment split',diagnosis=DIAG),indent=2,default=lambda x:x.item())+'\n')
