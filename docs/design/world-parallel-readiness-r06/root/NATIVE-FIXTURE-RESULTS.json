@@ -1,0 +1,267 @@
+{
+  "scope": "actual frozen engine GLB loader and pose, separate adapted render entry, synthetic radius route diagnostic. Native actor API not a furniture runtime. No gameplay or product acceptance.",
+  "rows": [
+    {
+      "variant": "A-alt78",
+      "parts": 33,
+      "max_bounds_error_m": 2.2932887233650945e-07,
+      "render_file": "A-alt78-native.png",
+      "routes": [
+        {
+          "seat_id": "A-alt78:seat-W",
+          "radius_m": 0.24000000000000002,
+          "minimum_part_clearance_m": 0.2693120559720652,
+          "point_clear": true,
+          "disk_clear": true,
+          "clearance_margin_m": 0.029312055972065182,
+          "classification": "ROBUST_CLEAR",
+          "intersecting_parts": [],
+          "actual_path_executed": false
+        },
+        {
+          "seat_id": "A-alt78:seat-E",
+          "radius_m": 0.27,
+          "minimum_part_clearance_m": 0.29055802225926636,
+          "point_clear": true,
+          "disk_clear": true,
+          "clearance_margin_m": 0.02055802225926634,
+          "classification": "ROBUST_CLEAR",
+          "intersecting_parts": [],
+          "actual_path_executed": false
+        },
+        {
+          "seat_id": "A-alt78:seat-N",
+          "radius_m": 0.195,
+          "minimum_part_clearance_m": 0.19500004172324736,
+          "point_clear": true,
+          "disk_clear": true,
+          "clearance_margin_m": 4.172324735707278e-08,
+          "classification": "BOUNDARY_UNRESOLVED",
+          "intersecting_parts": [],
+          "actual_path_executed": false
+        }
+      ],
+      "actual_engine_loader": true,
+      "static_preview_adapter": true,
+      "full_gameplay": false,
+      "world_origin_XYZ_m": [
+        25.8,
+        0.0,
+        113.45
+      ]
+    },
+    {
+      "variant": "B-full-test-room",
+      "parts": 33,
+      "max_bounds_error_m": 2.2932887588922313e-07,
+      "render_file": "B-full-test-room-native.png",
+      "routes": [
+        {
+          "seat_id": "B-full-test-room:seat-W",
+          "radius_m": 0.24000000000000002,
+          "minimum_part_clearance_m": 0.2835559417390056,
+          "point_clear": true,
+          "disk_clear": true,
+          "clearance_margin_m": 0.043555941739005594,
+          "classification": "ROBUST_CLEAR",
+          "intersecting_parts": [],
+          "actual_path_executed": false
+        },
+        {
+          "seat_id": "B-full-test-room:seat-E",
+          "radius_m": 0.27,
+          "minimum_part_clearance_m": 0.26999994322657983,
+          "point_clear": true,
+          "disk_clear": false,
+          "clearance_margin_m": -5.677342018728382e-08,
+          "classification": "BOUNDARY_UNRESOLVED",
+          "intersecting_parts": [
+            {
+              "id": "cand:B-full-test-room:seat-W:R01/leg-1",
+              "distance_m": 0.26999994322657983
+            },
+            {
+              "id": "cand:B-full-test-room:seat-W:R01/seat",
+              "distance_m": 0.2699999618530313
+            }
+          ],
+          "actual_path_executed": false
+        },
+        {
+          "seat_id": "B-full-test-room:seat-N",
+          "radius_m": 0.195,
+          "minimum_part_clearance_m": 0.19499991416931195,
+          "point_clear": true,
+          "disk_clear": false,
+          "clearance_margin_m": -8.58306880568982e-08,
+          "classification": "BOUNDARY_UNRESOLVED",
+          "intersecting_parts": [
+            {
+              "id": "cand:B-full-test-room:seat-N:R01/seat",
+              "distance_m": 0.19499991416931195
+            }
+          ],
+          "actual_path_executed": false
+        }
+      ],
+      "actual_engine_loader": true,
+      "static_preview_adapter": true,
+      "full_gameplay": false,
+      "world_origin_XYZ_m": [
+        25.35,
+        0.0,
+        108.2
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "name": "slab crossing",
+      "observed": 0.0,
+      "expected": 0.0,
+      "passed": true
+    },
+    {
+      "name": "parallel disjoint",
+      "observed": 1.0,
+      "expected": 1.0,
+      "passed": true
+    },
+    {
+      "name": "A-alt78 GLB exact",
+      "observed": "41461a7337e15101493a70c41f55a3b73271a90a1d944e0003131d74fe469b75",
+      "expected": "41461a7337e15101493a70c41f55a3b73271a90a1d944e0003131d74fe469b75",
+      "passed": true
+    },
+    {
+      "name": "A-alt78 native pose meshes exact identity and 10um bounds",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "A-alt78 actual software pixel count",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "A-alt78 path length A-alt78:seat-W",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "A-alt78 path length A-alt78:seat-E",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "A-alt78 path length A-alt78:seat-N",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "A-alt78 loader alone accepts structurally valid scale",
+      "observed": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "name": "A-alt78 manifest rejects scale",
+      "observed": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "name": "A-alt78 loader alone accepts structurally valid duplicate_name",
+      "observed": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "name": "A-alt78 manifest rejects duplicate_name",
+      "observed": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "name": "A-alt78 native rejects corrupt bytes",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "B-full-test-room GLB exact",
+      "observed": "9cd891f83aeabacb38d459587689fc0c54c46dfed6391b756e164db4947e97c3",
+      "expected": "9cd891f83aeabacb38d459587689fc0c54c46dfed6391b756e164db4947e97c3",
+      "passed": true
+    },
+    {
+      "name": "B-full-test-room native pose meshes exact identity and 10um bounds",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "B-full-test-room actual software pixel count",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "B-full-test-room path length B-full-test-room:seat-W",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "B-full-test-room path length B-full-test-room:seat-E",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "B-full-test-room path length B-full-test-room:seat-N",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "B-full-test-room loader alone accepts structurally valid scale",
+      "observed": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "name": "B-full-test-room manifest rejects scale",
+      "observed": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "name": "B-full-test-room loader alone accepts structurally valid duplicate_name",
+      "observed": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "name": "B-full-test-room manifest rejects duplicate_name",
+      "observed": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "name": "B-full-test-room native rejects corrupt bytes",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    }
+  ],
+  "passed": 24,
+  "failed": 0,
+  "actual_body_actions": 0,
+  "production_authorization": false
+}

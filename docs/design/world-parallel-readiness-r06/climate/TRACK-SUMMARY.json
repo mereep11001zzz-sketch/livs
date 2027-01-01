@@ -1,0 +1,392 @@
+{
+  "scope": "R06 rotating shallow-water height/PV, limited exact analytic benchmark only; diagnostic, not adopted",
+  "global_qualified": false,
+  "f06_qualified_rows_produced": 0,
+  "actual_supply_rows": 0,
+  "production_authorization": false,
+  "new_skill_recognized": 0,
+  "prior_short_and_long_preserved": true,
+  "prior_long_checks": {
+    "passed": 14,
+    "failed": 4
+  },
+  "groups": {
+    "REFINED-LONG": {
+      "attempted": 16,
+      "completed": 16,
+      "passed": 19,
+      "failed": 5
+    },
+    "LOCAL-RESULTS": {
+      "attempted": 13,
+      "completed": 10,
+      "passed": 5,
+      "failed": 7
+    },
+    "ABLATION-RESULTS": {
+      "attempted": 24,
+      "completed": 15,
+      "passed": 15,
+      "failed": 21
+    },
+    "LOCAL-ADJOINT-RESULTS": {
+      "attempted": 16,
+      "completed": 16,
+      "passed": 22,
+      "failed": 2
+    },
+    "LOCAL-SPLIT-RESULTS": {
+      "attempted": 16,
+      "completed": 16,
+      "passed": 44,
+      "failed": 4
+    }
+  },
+  "finest_long": [
+    {
+      "method": "base_r04",
+      "case": "moving",
+      "height_relative": 0.03170895383801192,
+      "velocity_relative": 0.003965484295444607,
+      "pv_relative": 0.03453350731464524,
+      "energy_dynamic_relative": 0.00018756384437086673,
+      "completed": true
+    },
+    {
+      "method": "base_r04",
+      "case": "steady",
+      "height_relative": 0.009360208239239451,
+      "velocity_relative": 0.00595652569010058,
+      "pv_relative": 0.01800929652867778,
+      "energy_dynamic_relative": 0.00018319551614797393,
+      "completed": true
+    },
+    {
+      "method": "dynamics_energy",
+      "case": "moving",
+      "height_relative": 0.028067982517512757,
+      "velocity_relative": 0.004400847088914424,
+      "pv_relative": 0.03419506994092237,
+      "energy_dynamic_relative": 3.1859980611140514e-09,
+      "completed": true
+    },
+    {
+      "method": "dynamics_energy",
+      "case": "steady",
+      "height_relative": 0.012282321909528373,
+      "velocity_relative": 0.00825676324686551,
+      "pv_relative": 0.021025677154514054,
+      "energy_dynamic_relative": 2.2496935492775713e-09,
+      "completed": true
+    },
+    {
+      "method": "dynamics_pv",
+      "case": "moving",
+      "height_relative": 0.0735996344623212,
+      "velocity_relative": 0.005594799654245085,
+      "pv_relative": 0.007166668472666971,
+      "energy_dynamic_relative": 2.837892470730854e-09,
+      "completed": true
+    },
+    {
+      "method": "dynamics_pv",
+      "case": "steady",
+      "height_relative": 0.09855489070893265,
+      "velocity_relative": 0.012105959308545744,
+      "pv_relative": 0.0039955179760770634,
+      "energy_dynamic_relative": 0.00020629566268741574,
+      "completed": true
+    },
+    {
+      "case": "moving",
+      "height_relative": 0.027175496512920557,
+      "velocity_relative": 0.0036758836368907958,
+      "pv_relative": 0.02598982039881322,
+      "energy_dynamic_relative": 3.0693511757631253e-09,
+      "completed": true,
+      "error": null,
+      "method": "blend25"
+    },
+    {
+      "case": "steady",
+      "height_relative": 0.011948566047999085,
+      "velocity_relative": 0.006767195453704135,
+      "pv_relative": 0.016043735307150524,
+      "energy_dynamic_relative": 2.3326323940736057e-09,
+      "completed": true,
+      "error": null,
+      "method": "blend25"
+    },
+    {
+      "case": "moving",
+      "height_relative": 0.026229961748066608,
+      "velocity_relative": 0.0031312607470484082,
+      "pv_relative": 0.018123162176623193,
+      "energy_dynamic_relative": 2.99213301885906e-09,
+      "completed": true,
+      "error": null,
+      "method": "blend50"
+    },
+    {
+      "case": "steady",
+      "height_relative": 0.011700192428105964,
+      "velocity_relative": 0.005482449982568885,
+      "pv_relative": 0.01114525110879868,
+      "energy_dynamic_relative": 2.4478080874372245e-09,
+      "completed": true,
+      "error": null,
+      "method": "blend50"
+    },
+    {
+      "case": "moving",
+      "height_relative": 0.07389026824726352,
+      "velocity_relative": 0.005537727316675882,
+      "pv_relative": 0.007172444549600947,
+      "energy_dynamic_relative": 2.8350168059374046e-09,
+      "completed": true,
+      "error": null,
+      "method": "weighted"
+    },
+    {
+      "case": "steady",
+      "height_relative": 0.11183554795463992,
+      "velocity_relative": 0.013797708968345972,
+      "pv_relative": 0.00399591651268245,
+      "energy_dynamic_relative": 0.0003122181878232401,
+      "completed": true,
+      "error": null,
+      "method": "weighted"
+    },
+    {
+      "case": "moving",
+      "height_relative": 0.027288862169768682,
+      "velocity_relative": 0.003677755394345746,
+      "pv_relative": 0.025970075340663944,
+      "energy_dynamic_relative": 3.0690052597073368e-09,
+      "completed": true,
+      "error": null,
+      "method": "weighted25"
+    },
+    {
+      "case": "steady",
+      "height_relative": 0.012001042320171951,
+      "velocity_relative": 0.006765167652792759,
+      "pv_relative": 0.016044171403088264,
+      "energy_dynamic_relative": 2.332685607755625e-09,
+      "completed": true,
+      "error": null,
+      "method": "weighted25"
+    },
+    {
+      "case": "moving",
+      "height_relative": null,
+      "velocity_relative": null,
+      "pv_relative": null,
+      "energy_dynamic_relative": null,
+      "completed": false,
+      "error": "('moving', 327)",
+      "method": "LOCAL-RESULTS  /"
+    },
+    {
+      "case": "steady",
+      "height_relative": null,
+      "velocity_relative": null,
+      "pv_relative": null,
+      "energy_dynamic_relative": null,
+      "completed": false,
+      "error": "('steady', 432)",
+      "method": "LOCAL-RESULTS  /"
+    },
+    {
+      "case": "moving",
+      "height_relative": null,
+      "velocity_relative": null,
+      "pv_relative": null,
+      "energy_dynamic_relative": null,
+      "completed": false,
+      "error": "('moving', 298)",
+      "method": "ABLATION-RESULTS 0.0 /"
+    },
+    {
+      "case": "steady",
+      "height_relative": null,
+      "velocity_relative": null,
+      "pv_relative": null,
+      "energy_dynamic_relative": null,
+      "completed": false,
+      "error": "('steady', 364)",
+      "method": "ABLATION-RESULTS 0.0 /"
+    },
+    {
+      "case": "moving",
+      "height_relative": null,
+      "velocity_relative": null,
+      "pv_relative": null,
+      "energy_dynamic_relative": null,
+      "completed": false,
+      "error": "('moving', 303)",
+      "method": "ABLATION-RESULTS 0.25 /"
+    },
+    {
+      "case": "steady",
+      "height_relative": null,
+      "velocity_relative": null,
+      "pv_relative": null,
+      "energy_dynamic_relative": null,
+      "completed": false,
+      "error": "('steady', 373)",
+      "method": "ABLATION-RESULTS 0.25 /"
+    },
+    {
+      "case": "moving",
+      "height_relative": null,
+      "velocity_relative": null,
+      "pv_relative": null,
+      "energy_dynamic_relative": null,
+      "completed": false,
+      "error": "('moving', 310)",
+      "method": "ABLATION-RESULTS 0.5 /"
+    },
+    {
+      "case": "steady",
+      "height_relative": null,
+      "velocity_relative": null,
+      "pv_relative": null,
+      "energy_dynamic_relative": null,
+      "completed": false,
+      "error": "('steady', 385)",
+      "method": "ABLATION-RESULTS 0.5 /"
+    },
+    {
+      "case": "moving",
+      "height_relative": 0.027033764192411342,
+      "velocity_relative": 0.004641398959776453,
+      "pv_relative": 0.036271825591598,
+      "energy_dynamic_relative": 2.9044071866010073e-09,
+      "completed": true,
+      "error": null,
+      "method": "LOCAL-ADJOINT-RESULTS 0.5 /"
+    },
+    {
+      "case": "steady",
+      "height_relative": 0.011277759934155748,
+      "velocity_relative": 0.008535409728223023,
+      "pv_relative": 0.021727477246668077,
+      "energy_dynamic_relative": 1.8290713211203961e-09,
+      "completed": true,
+      "error": null,
+      "method": "LOCAL-ADJOINT-RESULTS 0.5 /"
+    },
+    {
+      "case": "moving",
+      "height_relative": 0.028072080496633046,
+      "velocity_relative": 0.005135350443878634,
+      "pv_relative": 0.04070998524584255,
+      "energy_dynamic_relative": 3.232450596067317e-09,
+      "completed": true,
+      "error": null,
+      "method": "LOCAL-ADJOINT-RESULTS 1.0 /"
+    },
+    {
+      "case": "steady",
+      "height_relative": 0.011736167507262646,
+      "velocity_relative": 0.009290974292584296,
+      "pv_relative": 0.02383497917628655,
+      "energy_dynamic_relative": 2.31147463410254e-09,
+      "completed": true,
+      "error": null,
+      "method": "LOCAL-ADJOINT-RESULTS 1.0 /"
+    },
+    {
+      "case": "moving",
+      "height_relative": 0.029983792205097264,
+      "velocity_relative": 0.004614013253820163,
+      "pv_relative": 0.03468439767438993,
+      "energy_dynamic_relative": 3.21156543903968e-09,
+      "completed": true,
+      "error": null,
+      "method": "LOCAL-SPLIT-RESULTS  0/1"
+    },
+    {
+      "case": "steady",
+      "height_relative": 0.012999734204433087,
+      "velocity_relative": 0.008570012396211234,
+      "pv_relative": 0.021085060923747262,
+      "energy_dynamic_relative": 2.286815413854572e-09,
+      "completed": true,
+      "error": null,
+      "method": "LOCAL-SPLIT-RESULTS  0/1"
+    },
+    {
+      "case": "moving",
+      "height_relative": 0.02873696378107593,
+      "velocity_relative": 0.004481633957781966,
+      "pv_relative": 0.03434658442249251,
+      "energy_dynamic_relative": 3.189191132398251e-09,
+      "completed": true,
+      "error": null,
+      "method": "LOCAL-SPLIT-RESULTS  0/0.5"
+    },
+    {
+      "case": "steady",
+      "height_relative": 0.012632017696966293,
+      "velocity_relative": 0.008397622664621613,
+      "pv_relative": 0.021050085334891156,
+      "energy_dynamic_relative": 2.2672540643440998e-09,
+      "completed": true,
+      "error": null,
+      "method": "LOCAL-SPLIT-RESULTS  0/0.5"
+    },
+    {
+      "case": "moving",
+      "height_relative": 0.02880006648456889,
+      "velocity_relative": 0.0046715608725604275,
+      "pv_relative": 0.035373291951845555,
+      "energy_dynamic_relative": 2.9942740871933762e-09,
+      "completed": true,
+      "error": null,
+      "method": "LOCAL-SPLIT-RESULTS  0.25/1"
+    },
+    {
+      "case": "steady",
+      "height_relative": 0.01217525814547739,
+      "velocity_relative": 0.008591585886945668,
+      "pv_relative": 0.021232457356872885,
+      "energy_dynamic_relative": 1.9594022711232493e-09,
+      "completed": true,
+      "error": null,
+      "method": "LOCAL-SPLIT-RESULTS  0.25/1"
+    },
+    {
+      "case": "moving",
+      "height_relative": 0.02770575114815988,
+      "velocity_relative": 0.0045375498208761605,
+      "pv_relative": 0.03503239626854231,
+      "energy_dynamic_relative": 2.9744532872604723e-09,
+      "completed": true,
+      "error": null,
+      "method": "LOCAL-SPLIT-RESULTS  0.25/0.5"
+    },
+    {
+      "case": "steady",
+      "height_relative": 0.011786091780350802,
+      "velocity_relative": 0.008409225254304237,
+      "pv_relative": 0.021197125983218372,
+      "energy_dynamic_relative": 1.940649769579478e-09,
+      "completed": true,
+      "error": null,
+      "method": "LOCAL-SPLIT-RESULTS  0.25/0.5"
+    }
+  ],
+  "best_moving_height": {
+    "case": "moving",
+    "height_relative": 0.026229961748066608,
+    "velocity_relative": 0.0031312607470484082,
+    "pv_relative": 0.018123162176623193,
+    "energy_dynamic_relative": 2.99213301885906e-09,
+    "completed": true,
+    "error": null,
+    "method": "blend50"
+  },
+  "replay": "OPENBLAS_NUM_THREADS=1 bash reproduce.sh; sha256sum -c replay-before.sha256"
+}

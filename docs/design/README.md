@@ -371,3 +371,6 @@
 
 ### 世界成立・代表実証 並行設計 R05（2027-01-02 JST）
 - [4系統の実装入力・実証](world-parallel-readiness-r05/README.md)／[独立復元・再実行](world-parallel-readiness-r05/FINAL-VERIFICATION.json)。短時間渦位114/114、長時間4未達。雪/水源4490/4490、身体力学必要条件297/297、実SQLite49型63行・901/901、実Blender家具66部品インポート保存再読込。全99不足保持・閉鎖0・実製品なし。
+
+### 世界成立・代表実証 並行設計 R06（2027-01-02 JST）
+- [4系統・既存エンジン接続](world-parallel-readiness-r06/README.md)／[独立再取得・再実行](world-parallel-readiness-r06/FINAL-VERIFICATION.json)。旧native GLB実読込66部品、実ソフトウェア静的表示、W142 FX01実CLI証跡とSQLite合成予約、実身体・実供給・本番未成立。全99不足保持・閉鎖0。

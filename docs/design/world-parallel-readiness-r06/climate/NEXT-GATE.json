@@ -1,0 +1,13 @@
+{
+ "recommendation":"local adjoint spatial discretization as the next diagnostic path, not adopted",
+ "reason":"Stable local conservative mass/pressure pair; fine mesh confirms moving-height spatial convergence. 2562-cell height fails despite timestep refinement. Strong global PV repair causes worse height.",
+ "required_before_candidate_adoption":[
+  "Matched local mass/pressure/circulation operators tested on 642/2562/10242 cells at both reference radii; include moving, steady, and rest.",
+  "Preserve all R04/R05 gates, time-step, mass/energy/enstrophy/vorticity and independent tendency checks.",
+  "Demonstrate 2562-cell accuracy without requiring a resolution bump or global sparse solve.",
+  "Independent pressure gradient/curl consistency and PV flux diagnostics; no parameter fitting to one analytic trajectory.",
+  "After local dry dynamics only, reconnect moist thermodynamics and coupled climate under their own independent checks."
+ ],
+ "world_scale":false,
+ "engine_adoption":false
+}
