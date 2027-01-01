@@ -296,3 +296,5 @@
 [R08 鉛直熱力学・参照放射実行](world-physical-climate-qualification-r08/README.md)：公開RTE-RRTMGP 54,000列、439,200参照値全一致、乾燥・相平衡72条件、浮力5×2、放射熱源400条件。長波30/短波6層は限定候補。42分割・138原本・30フラックスNPZを復元照合。全球採用なし。
 
 [R08飽和上昇補足](world-physical-climate-qualification-r08/saturated-parcel-post-review/README.md)：液水保持／即時持ち去りの解析対照、凝結水荷重を省くと浮力の符号が逆転。次工程用の研究証拠であり、飽和対流・降水・全球モデルは未採用。
+
+[R09 湿潤対流・飽和・雲・降水](world-physical-climate-qualification-r09/README.md)：飽和117条件、暖雨候補61、WRF Kessler独立実行60、TVD24＋定速32、BOMEX/RICO初期18、雲光学48、氷熱平衡45＋LDL18。水・熱保存を限定検証、球面・混相雲・全球未採用。71原本・14分割復元照合。
