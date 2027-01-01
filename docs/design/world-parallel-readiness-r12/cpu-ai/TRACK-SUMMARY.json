@@ -1,0 +1,199 @@
+{
+  "track": "E1-R12-CPU-AI",
+  "pass": 63,
+  "fail": 0,
+  "known_map_regression": 30,
+  "controls": {
+    "closed": {
+      "blocked": 0,
+      "moves": 54,
+      "observation_stats": [
+        39,
+        165,
+        150,
+        38,
+        0,
+        0,
+        0,
+        27
+      ],
+      "oracle_failures": [],
+      "reached": false,
+      "state": "1aff05195954137ea35edcbb25c9f155b75de16c219beb3f8c9f48791d01ddf9",
+      "stats": [
+        39,
+        16,
+        3664,
+        38,
+        0,
+        1
+      ],
+      "steps": 55
+    },
+    "u": {
+      "blocked": 0,
+      "moves": 52,
+      "observation_stats": [
+        46,
+        207,
+        108,
+        43,
+        0,
+        3,
+        0,
+        28
+      ],
+      "oracle_failures": [],
+      "reached": true,
+      "state": "6bab58d852a8ab07c48dccc8b78c329c87c3cc8286be740787f41706eac7cdae",
+      "stats": [
+        46,
+        6,
+        3607,
+        45,
+        0,
+        0
+      ],
+      "steps": 52
+    },
+    "unexpected": {
+      "blocked": 1,
+      "moves": 20,
+      "observation_stats": [
+        20,
+        144,
+        171,
+        18,
+        0,
+        3,
+        0,
+        28
+      ],
+      "oracle_failures": [],
+      "reached": true,
+      "state": "119ea7e21b4dca6bdc9c3fc730b7d079c87f1bc7e0ace10ba2d1367a2cf4d921",
+      "stats": [
+        21,
+        0,
+        1322,
+        20,
+        1,
+        0
+      ],
+      "steps": 21
+    },
+    "wall": {
+      "blocked": 0,
+      "moves": 32,
+      "observation_stats": [
+        32,
+        157,
+        158,
+        29,
+        0,
+        3,
+        0,
+        23
+      ],
+      "oracle_failures": [],
+      "reached": true,
+      "state": "d670cc14636ce7e87834efd8918fa090713398b537c9196fc29929baf4429150",
+      "stats": [
+        32,
+        0,
+        2465,
+        31,
+        0,
+        0
+      ],
+      "steps": 32
+    }
+  },
+  "native": {
+    "arrival_tick": 214,
+    "blocked": 0,
+    "checks": 5603,
+    "decisions": 400,
+    "failures": [],
+    "final": [
+      8800,
+      700
+    ],
+    "geometry_cell_mismatches": 0,
+    "geometry_cells_compared": 9996000,
+    "grid_versions": 211,
+    "manifest_sha256": "9eb608f0bd6fd90ad4479609ae597428b27dee333c3087e1cdf72fecfead2d16",
+    "meta": {
+      "depth": 98,
+      "encoding": "row-major z*width+x: 0 clear,1 blocked,2 unknown",
+      "origin_x": -1500,
+      "origin_z": -2000,
+      "resolution_mm": 50,
+      "scope": "current observed radius1200 forward180 LOS; unknown elsewhere",
+      "width": 255
+    },
+    "moves": 210,
+    "observation_stats": [
+      211,
+      8819,
+      16171,
+      184,
+      0,
+      27,
+      0,
+      253
+    ],
+    "oracle_accepted": 400,
+    "oracle_kinds": {
+      "arrived_or_blocked_target": 190,
+      "frontier": 184,
+      "known_goal": 26
+    },
+    "route_sha256": "a2df622306bfd1d9ac88a9f629f08352f579536b76f6db19264c39fd5b65010e",
+    "scope": "actual W142 candidate local radius/FOV geometric LOS and conservative occupancy; independent numpy observer and BFS frontier; not human vision or full product",
+    "stats": [
+      211,
+      189,
+      888234,
+      210,
+      0,
+      0
+    ],
+    "targets": [
+      [
+        8800,
+        700
+      ]
+    ],
+    "trace_sha256": "c2f318c955cff424844d12d0342512213bad6df083dc7011f5fcf25473446da5",
+    "visible_minmax": [
+      253,
+      921
+    ],
+    "wait": 190
+  },
+  "native_independent_replay_exact": true,
+  "benchmark": {
+    "cells": 24990,
+    "known": {
+      "moves": 242,
+      "plans": 1,
+      "cache_hits": 241,
+      "decision_feedback_seconds": 0.00933616
+    },
+    "visibility": {
+      "moves": 274,
+      "plans": 274,
+      "cache_hits": 0,
+      "known": 13063,
+      "unknown": 11927,
+      "decision_feedback_seconds": 0.068504,
+      "observation_seconds": 0.0173863
+    }
+  },
+  "actual_engine_integrated": "W142 candidate local radius1200 forward180 analytical LOS; observation-only memory/frontier + native physical feedback; not full AI",
+  "production_authorization": false,
+  "new_qualified_skills": 0,
+  "gaps_closed": 0,
+  "external_compute_used": false
+}

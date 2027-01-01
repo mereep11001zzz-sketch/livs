@@ -400,3 +400,7 @@
 ### 世界成立・代表実証 R11 ＋ 自律経路・代理身体接触・統合性能（2027-01-02 JST）
 - [7系統の実行原本](world-parallel-readiness-r11/README.md)／[全体現在地](world-parallel-readiness-r11/status/LIVS-R11-roadmap.png)／[native実画像](world-parallel-readiness-r11/status/R11-native-scene.png)／[代理身体接触](world-parallel-readiness-r11/status/R11-physical-contact.png)／[統合CPU分布](world-parallel-readiness-r11/status/R11-native-performance.png)／[再取得照合](world-parallel-readiness-r11/FINAL-VERIFICATION.json)。
 - 測量済み実地図、単一目的地へ自律経路到達（210移動、阻止0）。60kg直立代理＋12kg箱の相互Jolt contact、R10二箱と同時に描画/時刻/保存。統合273tick複数条件実測。気候/水/9座標身体を並行。失敗を保持、実身体・未知世界・全域・製品FPS未成立、99不足束閉鎖0、AUTHなし。
+
+### 世界成立・代表実証 R12 ＋ 知覚・未知経路・身体操作（2027-01-02 JST）
+- [7系統原本](world-parallel-readiness-r12/README.md)／[全体現在地](world-parallel-readiness-r12/status/LIVS-R12-roadmap.png)／[native実画像](world-parallel-readiness-r12/status/R12-native-scene.png)／[身体代理の入力・接触](world-parallel-readiness-r12/status/R12-physical-contact.png)／[統合CPU実測](world-parallel-readiness-r12/status/R12-native-performance.png)／[再取得照合](world-parallel-readiness-r12/FINAL-VERIFICATION.json)。
+- R11を凍結して7系統の有限検証を継続。知覚情報と実際の物理真値を分離、入力から身体代理の相互接触へ接続。世界成立・代表実証の段階。全99不足の正式閉鎖0・AUTHなし。詳細な実測値・失敗はR12原本を参照。
