@@ -4,6 +4,7 @@ export OPENBLAS_NUM_THREADS=1 NUMBA_NUM_THREADS=1
 python local_controls.py
 python preflight.py
 python mixed_box.py
+python order_controls.py
 python run_matrix.py
 python audit_r20.py
 python summarize.py
