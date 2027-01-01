@@ -440,16 +440,16 @@ def collisions(X,ov,b,D,V,T,md,w,dt,dz,mode,L,collision_mode=0,scheme=1,diagnost
       rates[q,r,i,j]=rate*dt/dz
       e=rates[q,r,i,j]*ni*nj
       if q==r and i==j:e*=.5
-      if scheme==8 and q!=r and old[q,i,1]/ni<=.01*(old[r,j,1]/nj):
+      if scheme in (8,9,10) and q!=r and old[q,i,1]/ni<=(.01 if scheme==8 else .001 if scheme==9 else .0001)*(old[r,j,1]/nj):
        sweep[i,j]=rates[q,r,i,j]
       else:ev[q,r,i,j]=e
   ct=CPD*md[k]+CPV*w[0,k]+CPL*(w[1,k]+w[2,k])+CPI*(w[3,k]+w[4,k])
   heat=max(TR-T[k],0)*ct/LF
-  final,consumed,d,violation=budget(ev,rates,old,heat,5 if scheme==8 else scheme)
+  final,consumed,d,violation=budget(ev,rates,old,heat,5 if scheme in (8,9,10) else scheme)
   for q in range(2):
    for i in range(B):
     if old[q,i,0]>0:X[q,k,i]=old[q,i]*max(0.,1-consumed[q,i]/old[q,i,0])
-  if scheme==8:
+  if scheme in (8,9,10):
    # Ordinary events have claimed their parents and heat. Frozen collector
    # geometry from stage start; surviving ice can collect many droplets.
    nl=X[0,k,:,0].copy();ni=X[1,k,:,0].copy();ml=np.zeros(B)

@@ -22,6 +22,8 @@ for h in [1.25,.625,.3125]:
  add(f'sweep-9-{h}',40,32,600.,h,9)
 for h in [1.25,.625]:
  add(f'sweepfull-9-{h}',80,48,1800.,h,9)
+for sc in [10,11]:
+ add(f"ratio-{sc}-0.625",40,32,600.,.625,sc)
 for sc in [2,6,8,9]:
  add(f'nocollision-{sc}',40,32,600.,.625,sc)
  jobs[-1]['collision_mode']=3
