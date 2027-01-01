@@ -15,3 +15,6 @@ python audit.py
 python plots.py
 ```
 元R15に対し最初の51条件は moving_column_v1.py (最終版の temporal=0/1 は同じ数値処理、jointstatsが追加されただけ)。追加同時解法の10条件と衝突切り分け5条件は moving_column.py + joint_vapor.py。matrices 3段階、各ケースの JSON、時系列・最終状態・端点を統合 NPZ で保存。最初の行列の出力は統合原本から同じキーで再取得可能（別ファイルの重複は不要）。local-weighted は別の局所診断専用であり、全柱未採用。実行ログと各失敗記録も保存。
+
+## 中断復旧と再取得
+接続中断前56条件は checkpoint56 固定コミット 99d24a8 に生の各JSON/NPZを保存し、別取得先で125原本を照合。残10条件は resume_after_disconnect.py で再開。最終アーカイブには残10条件の個別原本と設計・実験・監査を保存し、検証時にcheckpoint56の個別原本を結合して finalize.py と audit.py を再実行する。全時系列と状態は再構成された all-column-profiles.npz のSHA256で照合する。途中保存は正式採用・全試験合格ではない。
