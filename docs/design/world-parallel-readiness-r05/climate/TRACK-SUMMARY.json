@@ -1,0 +1,46 @@
+{
+  "scope": "energy adjoint and global curl-constrained diagnostic; no adopted local production scheme",
+  "global_qualified": false,
+  "f06_qualified_rows_produced": 0,
+  "actual_supply_rows": 0,
+  "production_authorization": false,
+  "short_baseline_pass": 112,
+  "short_baseline_fail": 2,
+  "short_energy_pass": 110,
+  "short_energy_fail": 4,
+  "short_pv_legacy_pass": 114,
+  "short_pv_legacy_fail": 0,
+  "short_pv_legacy_control_limitation": "no_coriolis and no_relative_vorticity disable global repair; not matched attribution; independent tendency controls separate",
+  "tendency_checks_pass": 36,
+  "tendency_checks_fail": 0,
+  "long_completed": 12,
+  "long_finest_diagnostic_pass": 14,
+  "long_finest_diagnostic_fail": 4,
+  "finest_short_moving": {
+    "base": {
+      "pv_relative": 0.007610617903940971,
+      "energy_relative": 8.235511800227475e-07,
+      "potential_enstrophy_relative": 4.927950331252805e-05
+    },
+    "energy": {
+      "pv_relative": 0.0114724840538614,
+      "energy_relative": 3.782201040842928e-11,
+      "potential_enstrophy_relative": 0.0001214571105084226
+    },
+    "pv": {
+      "pv_relative": 0.003380607735766703,
+      "energy_relative": 3.673238399656141e-11,
+      "potential_enstrophy_relative": 4.3533174574959345e-10
+    }
+  },
+  "finest_short_steady_pv_relative": 0.0011122044616807816,
+  "finest_long_moving_pv_relative": 0.007166668472666971,
+  "finest_long_steady_pv_relative": 0.0039955179760770634,
+  "finest_long_moving_height_relative": 0.0735996344623212,
+  "finest_long_steady_height_relative": 0.09855489070893265,
+  "long_steady_energy_relative": 2.976681218306625e-06,
+  "candidate_state": "candidate-state.npz",
+  "state_interface": "IMPLEMENTATION-INPUT.json",
+  "replay": "OPENBLAS_NUM_THREADS=1 bash reproduce.sh; sha256sum -c replay-before.sha256",
+  "new_skill_recognized": 0
+}

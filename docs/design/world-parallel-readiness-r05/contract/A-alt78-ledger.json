@@ -1,0 +1,175 @@
+{
+  "layout": "A-alt78",
+  "logical_export": {
+    "config": [
+      [
+        "branch",
+        "\"fixture:isolated-r05\""
+      ],
+      [
+        "epoch",
+        "1"
+      ],
+      [
+        "layout",
+        "\"A-alt78\""
+      ],
+      [
+        "mode",
+        "\"synthetic-only\""
+      ],
+      [
+        "production_authorization",
+        "false"
+      ],
+      [
+        "region",
+        "\"fixture:local\""
+      ],
+      [
+        "world",
+        "\"fixture:r05-test-world\""
+      ]
+    ],
+    "authority": [
+      [
+        "liv:w131-aya",
+        "cand:A-alt78:seat-W:R01",
+        "fixture:principal:liv:w131-aya",
+        1
+      ],
+      [
+        "liv:w131-mio",
+        "cand:A-alt78:seat-N:R01",
+        "fixture:principal:liv:w131-mio",
+        1
+      ],
+      [
+        "liv:w131-ren",
+        "cand:A-alt78:seat-E:R01",
+        "fixture:principal:liv:w131-ren",
+        1
+      ]
+    ],
+    "stock": [
+      [
+        1,
+        1,
+        6
+      ]
+    ],
+    "state": [
+      [
+        "liv:w131-aya",
+        "cand:A-alt78:seat-W:R01",
+        "COMPLETED"
+      ],
+      [
+        "liv:w131-mio",
+        "cand:A-alt78:seat-N:R01",
+        "COMPLETED"
+      ],
+      [
+        "liv:w131-ren",
+        "cand:A-alt78:seat-E:R01",
+        "CANCELLED"
+      ]
+    ],
+    "event": [
+      [
+        1,
+        "a1",
+        "0000000000000000000000000000000000000000000000000000000000000000",
+        "05d985688ed3512bf07613c7f83c1009fe60088111bee479415af1ddeb93e710",
+        "{\"action\":\"reserve\",\"actor\":\"liv:w131-aya\",\"actual_gameplay\":false,\"branch\":\"fixture:isolated-r05\",\"command_id\":\"a1\",\"elapsed_real_us\":115625000,\"epoch\":1,\"evidence\":{\"actor\":\"liv:w131-aya\",\"body\":\"fixture:performed\",\"food\":\"fixture:stock-issued\",\"scope\":\"synthetic-only\",\"seat\":\"cand:A-alt78:seat-W:R01\"},\"expected_revision\":0,\"production_authorization\":false,\"region\":\"fixture:local\",\"seat\":\"cand:A-alt78:seat-W:R01\",\"world\":\"fixture:r05-test-world\",\"world_us\":23400000000}",
+        "{\"actual_gameplay\":false,\"code\":\"RESERVED_FIXTURE\",\"event_seq\":1,\"production_authorization\":false,\"remaining\":3}"
+      ],
+      [
+        2,
+        "b1",
+        "05d985688ed3512bf07613c7f83c1009fe60088111bee479415af1ddeb93e710",
+        "c13008a152ec2ba5e752de0c3371becb01fa272d905b16e9897361c820dd96b2",
+        "{\"action\":\"reserve\",\"actor\":\"liv:w131-ren\",\"actual_gameplay\":false,\"branch\":\"fixture:isolated-r05\",\"command_id\":\"b1\",\"elapsed_real_us\":115625000,\"epoch\":1,\"evidence\":{\"actor\":\"liv:w131-ren\",\"body\":\"fixture:performed\",\"food\":\"fixture:stock-issued\",\"scope\":\"synthetic-only\",\"seat\":\"cand:A-alt78:seat-E:R01\"},\"expected_revision\":1,\"production_authorization\":false,\"region\":\"fixture:local\",\"seat\":\"cand:A-alt78:seat-E:R01\",\"world\":\"fixture:r05-test-world\",\"world_us\":23400000000}",
+        "{\"actual_gameplay\":false,\"code\":\"RESERVED_FIXTURE\",\"event_seq\":2,\"production_authorization\":false,\"remaining\":3}"
+      ],
+      [
+        3,
+        "d1",
+        "c13008a152ec2ba5e752de0c3371becb01fa272d905b16e9897361c820dd96b2",
+        "50711ccd2f8250c3c8a7a7d211583c7c9547c1b0161cefb73bb37a40f8984a9e",
+        "{\"action\":\"reserve\",\"actor\":\"liv:w131-mio\",\"actual_gameplay\":false,\"branch\":\"fixture:isolated-r05\",\"command_id\":\"d1\",\"elapsed_real_us\":115625000,\"epoch\":1,\"evidence\":{\"actor\":\"liv:w131-mio\",\"body\":\"fixture:performed\",\"food\":\"fixture:stock-issued\",\"scope\":\"synthetic-only\",\"seat\":\"cand:A-alt78:seat-N:R01\"},\"expected_revision\":2,\"production_authorization\":false,\"region\":\"fixture:local\",\"seat\":\"cand:A-alt78:seat-N:R01\",\"world\":\"fixture:r05-test-world\",\"world_us\":23400000000}",
+        "{\"actual_gameplay\":false,\"code\":\"RESERVED_FIXTURE\",\"event_seq\":3,\"production_authorization\":false,\"remaining\":3}"
+      ],
+      [
+        4,
+        "a2",
+        "50711ccd2f8250c3c8a7a7d211583c7c9547c1b0161cefb73bb37a40f8984a9e",
+        "6afade1dbaa60c07ab41b0dcf8b4f99152a445beaf19283a0e572ec18e96cc45",
+        "{\"action\":\"complete\",\"actor\":\"liv:w131-aya\",\"actual_gameplay\":false,\"branch\":\"fixture:isolated-r05\",\"command_id\":\"a2\",\"elapsed_real_us\":115625000,\"epoch\":1,\"evidence\":{\"actor\":\"liv:w131-aya\",\"body\":\"fixture:performed\",\"food\":\"fixture:stock-issued\",\"scope\":\"synthetic-only\",\"seat\":\"cand:A-alt78:seat-W:R01\"},\"expected_revision\":3,\"production_authorization\":false,\"region\":\"fixture:local\",\"seat\":\"cand:A-alt78:seat-W:R01\",\"world\":\"fixture:r05-test-world\",\"world_us\":23400001000}",
+        "{\"actual_gameplay\":false,\"code\":\"COMPLETED_FIXTURE\",\"event_seq\":4,\"production_authorization\":false,\"remaining\":2}"
+      ],
+      [
+        5,
+        "b2",
+        "6afade1dbaa60c07ab41b0dcf8b4f99152a445beaf19283a0e572ec18e96cc45",
+        "c292bcee38adef1182c0c2875576aecfc10bceb81d1633c623d57eebd1af510c",
+        "{\"action\":\"cancel\",\"actor\":\"liv:w131-ren\",\"actual_gameplay\":false,\"branch\":\"fixture:isolated-r05\",\"command_id\":\"b2\",\"elapsed_real_us\":115625000,\"epoch\":1,\"evidence\":{\"actor\":\"liv:w131-ren\",\"body\":\"fixture:performed\",\"food\":\"fixture:stock-issued\",\"scope\":\"synthetic-only\",\"seat\":\"cand:A-alt78:seat-E:R01\"},\"expected_revision\":4,\"production_authorization\":false,\"region\":\"fixture:local\",\"seat\":\"cand:A-alt78:seat-E:R01\",\"world\":\"fixture:r05-test-world\",\"world_us\":24300000000}",
+        "{\"actual_gameplay\":false,\"code\":\"CANCELLED_FIXTURE\",\"event_seq\":5,\"production_authorization\":false,\"remaining\":2}"
+      ],
+      [
+        6,
+        "d2",
+        "c292bcee38adef1182c0c2875576aecfc10bceb81d1633c623d57eebd1af510c",
+        "3fbfca483b418e3acf725f65386b1c479843b2030caa0410d88f6460215edeeb",
+        "{\"action\":\"complete\",\"actor\":\"liv:w131-mio\",\"actual_gameplay\":false,\"branch\":\"fixture:isolated-r05\",\"command_id\":\"d2\",\"elapsed_real_us\":115625000,\"epoch\":1,\"evidence\":{\"actor\":\"liv:w131-mio\",\"body\":\"fixture:performed\",\"food\":\"fixture:stock-issued\",\"scope\":\"synthetic-only\",\"seat\":\"cand:A-alt78:seat-N:R01\"},\"expected_revision\":5,\"production_authorization\":false,\"region\":\"fixture:local\",\"seat\":\"cand:A-alt78:seat-N:R01\",\"world\":\"fixture:r05-test-world\",\"world_us\":24300000000}",
+        "{\"actual_gameplay\":false,\"code\":\"COMPLETED_FIXTURE\",\"event_seq\":6,\"production_authorization\":false,\"remaining\":1}"
+      ]
+    ],
+    "receipt": [
+      [
+        "a1",
+        "74d5d1098ce3c7d2ddba0ca4d4f0e5facb097b2cee64779ee7561e79243ed2de",
+        1,
+        "{\"actual_gameplay\":false,\"code\":\"RESERVED_FIXTURE\",\"event_seq\":1,\"production_authorization\":false,\"remaining\":3}"
+      ],
+      [
+        "a2",
+        "a11848aaeb6863e63444e8e3c5c6d28ff8e37b823c853821fe1c34ea4911b57e",
+        4,
+        "{\"actual_gameplay\":false,\"code\":\"COMPLETED_FIXTURE\",\"event_seq\":4,\"production_authorization\":false,\"remaining\":2}"
+      ],
+      [
+        "b1",
+        "fa37bef59a193dec41180fd9480408ea33f3b32b2a7e550a4d4d1a7bdabde22e",
+        2,
+        "{\"actual_gameplay\":false,\"code\":\"RESERVED_FIXTURE\",\"event_seq\":2,\"production_authorization\":false,\"remaining\":3}"
+      ],
+      [
+        "b2",
+        "6a23c1d2a4b7fc1554d01d9bc4a56fe4d30d177f782f08a289b34f91d17eb430",
+        5,
+        "{\"actual_gameplay\":false,\"code\":\"CANCELLED_FIXTURE\",\"event_seq\":5,\"production_authorization\":false,\"remaining\":2}"
+      ],
+      [
+        "d1",
+        "68be484760fc85c8b81c171825a49d88c980d95d6b42ee2fb91334c0d71bbfd2",
+        3,
+        "{\"actual_gameplay\":false,\"code\":\"RESERVED_FIXTURE\",\"event_seq\":3,\"production_authorization\":false,\"remaining\":3}"
+      ],
+      [
+        "d2",
+        "bfbe98bf4ea7366c776ff47e82448fc7e5ac90420c230d8802715de09ec2765c",
+        6,
+        "{\"actual_gameplay\":false,\"code\":\"COMPLETED_FIXTURE\",\"event_seq\":6,\"production_authorization\":false,\"remaining\":1}"
+      ]
+    ]
+  },
+  "projection": {
+    "events": 6,
+    "remaining": 1,
+    "chain_head": "3fbfca483b418e3acf725f65386b1c479843b2030caa0410d88f6460215edeeb",
+    "actual_gameplay": false
+  },
+  "issuance_scope": "synthetic-only",
+  "actual_gameplay": false
+}

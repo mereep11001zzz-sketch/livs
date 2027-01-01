@@ -1,0 +1,30 @@
+{
+  "schema": "LIVS-R05-Q01-SHALLOW-WATER-CANDIDATE/1",
+  "input_id": "R05-A-CANDIDATE-MOVING-642",
+  "qualification": "DIAGNOSTIC_ONLY",
+  "allow_as_F06": false,
+  "actual_weather": false,
+  "actual_supply": false,
+  "production_authorization": false,
+  "source": "R04 fixed geometry, R05 PV-constrained comparator",
+  "radius_m": 1250000,
+  "cells": 642,
+  "edges": 1920,
+  "frame": "right-handed Cartesian sphere (unit centers), velocity tangent to cell-center sphere",
+  "case": "moving analytic solid-body tilted axis",
+  "world_s": 6250.000000000001,
+  "steps": 37,
+  "dt_world_s": 168.91891891891893,
+  "state_file": "candidate-state.npz",
+  "state_sha256": "ed8cbd72eab4522d23ecd27054c8189dc416da5048b9518395610ad8e959ca15",
+  "discrete_pv_unit": "1/(m*s)",
+  "depth_is_atmospheric_pressure": false,
+  "mass_is_depth_area_not_kg": true,
+  "requirements_before_weather": [
+    "local conservative transport with scalable stencil",
+    "long-time height+velocity+PV accuracy",
+    "wet compressible thermal atmosphere, ocean/surface exchange, enthalpy",
+    "physically sourced mass/density/pressure/rainfall",
+    "time/units and grid matched authoritative F06 contract"
+  ]
+}

@@ -368,3 +368,6 @@
 
 ### 世界成立・代表実証 並行設計 R04（2027-01-02 JST）
 - [4系統の原本・検証入口](world-parallel-readiness-r04/README.md)／[独立再取得照合](world-parallel-readiness-r04/FINAL-VERIFICATION.json)。回転流112/114、定常PV2未達、周期水源634/634、1mm連続立ち上がり成人4/6候補、49/49試験用参照型・681/681、実資格なし。全99不足保持・閉鎖0。
+
+### 世界成立・代表実証 並行設計 R05（2027-01-02 JST）
+- [4系統の実装入力・実証](world-parallel-readiness-r05/README.md)／[独立復元・再実行](world-parallel-readiness-r05/FINAL-VERIFICATION.json)。短時間渦位114/114、長時間4未達。雪/水源4490/4490、身体力学必要条件297/297、実SQLite49型63行・901/901、実Blender家具66部品インポート保存再読込。全99不足保持・閉鎖0・実製品なし。
