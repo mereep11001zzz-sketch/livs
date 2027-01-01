@@ -298,3 +298,8 @@
 [R08飽和上昇補足](world-physical-climate-qualification-r08/saturated-parcel-post-review/README.md)：液水保持／即時持ち去りの解析対照、凝結水荷重を省くと浮力の符号が逆転。次工程用の研究証拠であり、飽和対流・降水・全球モデルは未採用。
 
 [R09 湿潤対流・飽和・雲・降水](world-physical-climate-qualification-r09/README.md)：飽和117条件、暖雨候補61、WRF Kessler独立実行60、TVD24＋定速32、BOMEX/RICO初期18、雲光学48、氷熱平衡45＋LDL18。水・熱保存を限定検証、球面・混相雲・全球未採用。71原本・14分割復元照合。
+
+### 世界物理資格試験 R10（2027-01-01）
+
+- [混相雲・雪・氷粒子・雲放射](world-physical-climate-qualification-r10/README.md)：定速・粒径分布80柱、WRF WSM6実行40、局所混相18、潜熱36、速度54、R09暖雨4、公式全天7,008フラックス、独自48柱、微物理→放射24。雲境界保持36LW/12SWは限定合格。降水の定量差・雪の光学・全球未成立。研究記録のみ、正式採用なし。
+- [再取得照合](world-physical-climate-qualification-r10/FINAL-VERIFICATION.json)：固定986977e、153原本・20分割・60直接パス完全一致、22監査再現。
