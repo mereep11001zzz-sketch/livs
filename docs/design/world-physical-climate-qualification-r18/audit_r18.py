@@ -25,7 +25,7 @@ for j in jobs:
   check(key+'_time_coverage',r['completed'] and np.max(np.abs(s[:,8]-r['time_s']))<=1e-7,float(np.max(np.abs(s[:,8]-r['time_s']))),1e-7)
   check(key+'_no_min_step_failure',s[:,9].sum()==0,float(s[:,9].sum()),0.)
   check(key+'_finite',np.isfinite(s).all() and np.isfinite(e).all())
-  check(key+'_actual_rejections',s[:,2].sum()>0,float(s[:,2].sum()),'>0 (controller exercised)')
+  if r['case']=='mixed_seeded':check(key+'_actual_rejections',s[:,2].sum()>0,float(s[:,2].sum()),'>0 (challenging mixed controller exercised)')
  if r['case'] in refs and j['collision_mode']!=3:
   d=abs(r['ground_total']-refs[r['case']])
   check(key+'_WSM6_model_comparison',r['completed'] and d<=.05,d,.05)
@@ -34,6 +34,7 @@ for i in (0,3):
  pair(f'case-{i+1:03}',f'case-{i+2:03}','adaptive_tol')
 for i in range(3):pair(f'case-{i:03}',f'case-{i+3:03}','outer_dt')
 pair('case-006','case-007','fixed_inner')
+pair('case-002','case-007','adaptive_vs_fine_fixed')
 pair('case-010','case-016','dry_tol')
 pair('case-013','case-017','warm_tol')
 if 'case-008' in rows and 'case-009' in rows:
@@ -45,6 +46,9 @@ if 'case-006' in rows:
  old=next(r for r in json.load(open('R17-column-results.json')) if r['key']=='case-025')
  new=rows['case-006']
  check('R17_fixed_replay_ground',abs(old['ground_total']-new['ground_total'])<=1e-12,abs(old['ground_total']-new['ground_total']),1e-12)
+if pathlib.Path('rollback-test.json').exists():
+ for name,ok in json.load(open('rollback-test.json'))['checks'].items():check('forced_rejection_'+name,ok)
+else:check('forced_rejection_evidence',False)
 # Physical validation and global integration remain separate, expressly unresolved.
 for name in ('reference_collection_efficiency','observed_ice_habit_kinetics','unbounded_spectrum','complete_global_coupling'):
  check(name,False,None,'independent physical qualification')
