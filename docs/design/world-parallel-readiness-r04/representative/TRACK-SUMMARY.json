@@ -1,0 +1,62 @@
+{
+  "scope": "sampled and bounded continuous geometry only; source anthropometry independent but no actual LIVS subject measurement",
+  "source_r03": "49462b3b0d53b7d8e3557f9bba3500f7ed4544cf",
+  "unchanged_fixture_strict_sampled_pass": 4,
+  "strict_continuous_rise_pass": 4,
+  "total_seats": 6,
+  "min_certified_lower_m": -0.000999763367594301,
+  "child_shift25_strict_pass": 0,
+  "child_step_off_pass": 0,
+  "child_min_lateral_COM_shift_m": 0.0325,
+  "utensil_sampled_stage_pass": 2,
+  "utensil_grip_verified": false,
+  "matched_continuous_controls": 2,
+  "checks_pass": 62,
+  "checks_total": 62,
+  "actual_body_actions": 0,
+  "actual_action_time_measured": false,
+  "physical_breakfast_budget_s": 115.625,
+  "independent_NHANES_exam_rows": 8860,
+  "measured_LIVS_input_count": 0,
+  "production_authorization": false,
+  "body_qualified": false,
+  "seat_bindings": [
+    {
+      "seat": "A-alt78:seat-W",
+      "profile": "P1700",
+      "strict_continuous_rise_candidate": true,
+      "child_fixture_changed_for_comparison": false
+    },
+    {
+      "seat": "A-alt78:seat-E",
+      "profile": "P1800",
+      "strict_continuous_rise_candidate": true,
+      "child_fixture_changed_for_comparison": false
+    },
+    {
+      "seat": "A-alt78:seat-N",
+      "profile": "C10-hypothetical",
+      "strict_continuous_rise_candidate": false,
+      "child_fixture_changed_for_comparison": true
+    },
+    {
+      "seat": "B-full-test-room:seat-W",
+      "profile": "P1700",
+      "strict_continuous_rise_candidate": true,
+      "child_fixture_changed_for_comparison": false
+    },
+    {
+      "seat": "B-full-test-room:seat-E",
+      "profile": "P1800",
+      "strict_continuous_rise_candidate": true,
+      "child_fixture_changed_for_comparison": false
+    },
+    {
+      "seat": "B-full-test-room:seat-N",
+      "profile": "C10-hypothetical",
+      "strict_continuous_rise_candidate": false,
+      "child_fixture_changed_for_comparison": true
+    }
+  ],
+  "replay": "python source_lock.py; python acquire.py; OPENBLAS_NUM_THREADS=1 python strict_search.py; OPENBLAS_NUM_THREADS=1 python strict_refined.py; OPENBLAS_NUM_THREADS=1 python continuous.py; python child_step.py; OPENBLAS_NUM_THREADS=1 python manipulation.py; python anthropometry.py; python verify.py"
+}

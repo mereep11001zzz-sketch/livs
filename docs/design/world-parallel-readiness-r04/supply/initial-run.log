@@ -1,0 +1,18 @@
+BOUND N03 prior_capture_model 0.3 strict 0.0 0.0 1217059962.0
+BOUND N03 prior_capture_model 0.3 expanded 0.0 0.0 1825589943.0
+BOUND N03 prior_capture_model 0.5 strict 0.0 195020144.28150004 1217059962.0
+BOUND N03 prior_capture_model 0.5 expanded 0.0 195020144.28150004 1825589943.0
+BOUND N03 prior_capture_model 0.75 strict 0.0 901448758.9062501 1217059962.0
+BOUND N03 prior_capture_model 0.75 expanded 0.0 901448758.9062501 1825589943.0
+BOUND N03 prior_capture_model 0.9 strict 0.0 1217059962.0 1217059962.0
+BOUND N03 prior_capture_model 0.9 expanded 0.0 1417175902.6319003 1825589943.0
+BOUND N03 prior_capture_model 1.0 strict 0.0 1217059962.0 1217059962.0
+BOUND N03 prior_capture_model 1.0 expanded 0.0 1825589943.0009997 1825589943.0
+Traceback (most recent call last):
+  File "/workspace/scratch/b46886e90ef6/parallel-r04/supply/run.py", line 107, in <module>
+    print('BOUND',cid,source,frac,capname,v[0].min(),v[0].max(),capv,flush=True);ck('LP storage bounds '+cid+source+str(frac)+capname,v[0].min()>=-1e-5 and v[0].max()<=capv+1e-5)
+                                                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/b46886e90ef6/parallel-r04/supply/run.py", line 13, in ck
+    def ck(n,x):checks.append(dict(test=n,pass_=bool(x)));assert x,n
+                                                                 ^
+AssertionError: LP storage bounds N03prior_capture_model1.0expanded

@@ -1,0 +1,65 @@
+{
+  "scope": "R04_DIAGNOSTIC_ONLY",
+  "actual_supply": false,
+  "qualified_source_count": 0,
+  "actual_new_water_m3": 0,
+  "checks": 634,
+  "passed": 634,
+  "north": [
+    {
+      "hub_id": "N06-U01",
+      "precip_year_mm": 3.39226,
+      "ET_year_mm": 1.622235,
+      "runoff_year_mm": 0.0,
+      "implied_net_storage_increase_mm": 1.770026,
+      "land_temperature_monthmean_min_C": -62.650631,
+      "land_temperature_monthmean_max_C": -16.735723,
+      "max_monthmean_soil_mm": 25.394474,
+      "min_monthmean_snow_mm": 14.110814,
+      "max_monthmean_snow_mm": 383.852683,
+      "actual_absence": false
+    },
+    {
+      "hub_id": "N06-U03",
+      "precip_year_mm": 14.772347,
+      "ET_year_mm": 6.748095,
+      "runoff_year_mm": 0.0,
+      "implied_net_storage_increase_mm": 8.024253,
+      "land_temperature_monthmean_min_C": -58.45998,
+      "land_temperature_monthmean_max_C": -31.631145,
+      "max_monthmean_soil_mm": 6.699031,
+      "min_monthmean_snow_mm": 245.833298,
+      "max_monthmean_snow_mm": 259.939056,
+      "actual_absence": false
+    }
+  ],
+  "annual_threshold": [
+    {
+      "country_id": "N03",
+      "annual_capture_m3": 8475490306.539,
+      "annual_need_m3": 8475490306.54,
+      "annual_required_fraction": 1.0,
+      "min_periodic_storage_at_100pct_m3": 1825589943.001,
+      "strict_capacity_m3": 1217059962.0,
+      "candidate_capacity_m3": 1825589943.0,
+      "actual_water": false
+    },
+    {
+      "country_id": "N06",
+      "annual_capture_m3": 30677479060.294,
+      "annual_need_m3": 12944614140.264,
+      "annual_required_fraction": 0.42195821,
+      "min_periodic_storage_at_100pct_m3": 200198873.12,
+      "strict_capacity_m3": 1092271483.0,
+      "candidate_capacity_m3": 1638407224.5,
+      "actual_water": false
+    }
+  ],
+  "N03_local_union_annual_diagnostic_m3": 13279558513.975,
+  "south_annual_new_local_diagnostic_m3": {
+    "30km": 42551137.158,
+    "60km": 127978371.644
+  },
+  "replay": "OPENBLAS_NUM_THREADS=1 python run.py",
+  "source_lock": "source-lock.json"
+}

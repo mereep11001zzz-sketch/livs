@@ -365,3 +365,6 @@
 
 ### 世界成立・代表実証 並行設計 R03（2027-01-02 JST）
 - [4系統原本・検証入口](world-parallel-readiness-r03/README.md)／[再取得照合](world-parallel-readiness-r03/FINAL-VERIFICATION.json)。球面幾何重なり21/21、独立非線形38/38、N06取水診断445/445、立ち座り4/6代理候補（厳格接触全不合格）、25/49外部参照試験アダプタ・472/472。全99不足保持・閉鎖0・AUTHなし。
+
+### 世界成立・代表実証 並行設計 R04（2027-01-02 JST）
+- [4系統の原本・検証入口](world-parallel-readiness-r04/README.md)／[独立再取得照合](world-parallel-readiness-r04/FINAL-VERIFICATION.json)。回転流112/114、定常PV2未達、周期水源634/634、1mm連続立ち上がり成人4/6候補、49/49試験用参照型・681/681、実資格なし。全99不足保持・閉鎖0。

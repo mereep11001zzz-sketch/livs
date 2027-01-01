@@ -1,0 +1,2517 @@
+{
+  "scope": "independent gate audit; no full atmosphere; no formal physical acceptance",
+  "results": [
+    {
+      "file": "DYNAMIC-RESULTS.json",
+      "passes": 112,
+      "failures": [
+        "1250000/steady/pv_space",
+        "6371220/steady/pv_space"
+      ],
+      "pv_orders": [
+        {
+          "radius": 1250000,
+          "case": "moving",
+          "pv_relative": [
+            0.028548195129740606,
+            0.012029272040301202,
+            0.007610617903940971
+          ],
+          "order": [
+            1.2468501991244287,
+            0.6604638438656684
+          ],
+          "passed": true
+        },
+        {
+          "radius": 1250000,
+          "case": "steady",
+          "pv_relative": [
+            0.00776940480200486,
+            0.0036565729830782953,
+            0.0026860972242421584
+          ],
+          "order": [
+            1.0873119233195887,
+            0.44498063310102787
+          ],
+          "passed": false
+        },
+        {
+          "radius": 6371220,
+          "case": "moving",
+          "pv_relative": [
+            0.028548195129740512,
+            0.0120292720403016,
+            0.007610617903941975
+          ],
+          "order": [
+            1.2468501991243763,
+            0.6604638438655255
+          ],
+          "passed": true
+        },
+        {
+          "radius": 6371220,
+          "case": "steady",
+          "pv_relative": [
+            0.007769404802004866,
+            0.003656572983078024,
+            0.0026860972242419294
+          ],
+          "order": [
+            1.0873119233196968,
+            0.4449806331010439
+          ],
+          "passed": false
+        }
+      ]
+    },
+    {
+      "file": "AFFINE-RESULTS.json",
+      "passes": 110,
+      "failures": [
+        "1250000/moving/pv_space",
+        "1250000/steady/pv_space",
+        "6371220/moving/pv_space",
+        "6371220/steady/pv_space"
+      ],
+      "pv_orders": [
+        {
+          "radius": 1250000,
+          "case": "moving",
+          "pv_relative": [
+            0.01342652349738153,
+            0.011999806913232009,
+            0.008894281944302723
+          ],
+          "order": [
+            0.16207460713480978,
+            0.4320611486297852
+          ],
+          "passed": false
+        },
+        {
+          "radius": 1250000,
+          "case": "steady",
+          "pv_relative": [
+            0.003879372558418143,
+            0.004082664183145491,
+            0.0034431374022221004
+          ],
+          "order": [
+            -0.07368757170261772,
+            0.2457871501079855
+          ],
+          "passed": false
+        },
+        {
+          "radius": 6371220,
+          "case": "moving",
+          "pv_relative": [
+            0.0134265234973814,
+            0.011999806913232084,
+            0.008894281944303953
+          ],
+          "order": [
+            0.16207460713478689,
+            0.4320611486295945
+          ],
+          "passed": false
+        },
+        {
+          "radius": 6371220,
+          "case": "steady",
+          "pv_relative": [
+            0.003879372558418198,
+            0.004082664183145078,
+            0.0034431374022219855
+          ],
+          "order": [
+            -0.07368757170245152,
+            0.2457871501078877
+          ],
+          "passed": false
+        }
+      ]
+    },
+    {
+      "file": "FV-RESULTS.json",
+      "passes": 110,
+      "failures": [
+        "1250000/moving/pv_space",
+        "1250000/steady/pv_space",
+        "6371220/moving/pv_space",
+        "6371220/steady/pv_space"
+      ],
+      "pv_orders": [
+        {
+          "radius": 1250000,
+          "case": "moving",
+          "pv_relative": [
+            0.02406708491973247,
+            0.018397625999080305,
+            0.013514186685912264
+          ],
+          "order": [
+            0.38754179350063844,
+            0.44504492531851203
+          ],
+          "passed": false
+        },
+        {
+          "radius": 1250000,
+          "case": "steady",
+          "pv_relative": [
+            0.007614210131867048,
+            0.006539560585863246,
+            0.006002867015733137
+          ],
+          "order": [
+            0.219500685326229,
+            0.12354199202023769
+          ],
+          "passed": false
+        },
+        {
+          "radius": 6371220,
+          "case": "moving",
+          "pv_relative": [
+            0.024067084919732574,
+            0.01839762599907948,
+            0.013514186685912833
+          ],
+          "order": [
+            0.3875417935007093,
+            0.44504492531838663
+          ],
+          "passed": false
+        },
+        {
+          "radius": 6371220,
+          "case": "steady",
+          "pv_relative": [
+            0.00761421013186747,
+            0.006539560585864166,
+            0.006002867015731689
+          ],
+          "order": [
+            0.219500685326106,
+            0.12354199202078904
+          ],
+          "passed": false
+        }
+      ]
+    }
+  ],
+  "tests": [
+    {
+      "name": "DYNAMIC-RESULTS.json count",
+      "observed": 6,
+      "expected": 6,
+      "passed": true
+    },
+    {
+      "name": "DYNAMIC-RESULTS.json same grid",
+      "observed": [
+        [
+          1250000,
+          2,
+          162
+        ],
+        [
+          1250000,
+          3,
+          642
+        ],
+        [
+          1250000,
+          4,
+          2562
+        ],
+        [
+          6371220,
+          2,
+          162
+        ],
+        [
+          6371220,
+          3,
+          642
+        ],
+        [
+          6371220,
+          4,
+          2562
+        ]
+      ],
+      "expected": [
+        [
+          1250000,
+          2,
+          162
+        ],
+        [
+          1250000,
+          3,
+          642
+        ],
+        [
+          1250000,
+          4,
+          2562
+        ],
+        [
+          6371220,
+          2,
+          162
+        ],
+        [
+          6371220,
+          3,
+          642
+        ],
+        [
+          6371220,
+          4,
+          2562
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "name": "DYNAMIC-RESULTS.json no global",
+      "observed": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "name": "DYNAMIC-RESULTS.json no actual F06",
+      "observed": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "name": "DYNAMIC-RESULTS.json/1250000/162/moving mass",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "DYNAMIC-RESULTS.json/1250000/162/moving energy",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "DYNAMIC-RESULTS.json/1250000/162/moving enstrophy",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "DYNAMIC-RESULTS.json/1250000/162/moving vorticity",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "DYNAMIC-RESULTS.json/1250000/162/moving positive depth",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "DYNAMIC-RESULTS.json/1250000/162/moving duration",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "DYNAMIC-RESULTS.json/1250000/162/steady mass",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "DYNAMIC-RESULTS.json/1250000/162/steady energy",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "DYNAMIC-RESULTS.json/1250000/162/steady enstrophy",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "DYNAMIC-RESULTS.json/1250000/162/steady vorticity",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "DYNAMIC-RESULTS.json/1250000/162/steady positive depth",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "DYNAMIC-RESULTS.json/1250000/162/steady duration",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "DYNAMIC-RESULTS.json/1250000/162/rest mass",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "DYNAMIC-RESULTS.json/1250000/162/rest energy",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "DYNAMIC-RESULTS.json/1250000/162/rest enstrophy",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "DYNAMIC-RESULTS.json/1250000/162/rest vorticity",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "DYNAMIC-RESULTS.json/1250000/162/rest positive depth",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "DYNAMIC-RESULTS.json/1250000/162/rest duration",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "DYNAMIC-RESULTS.json/1250000/642/moving mass",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "DYNAMIC-RESULTS.json/1250000/642/moving energy",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "DYNAMIC-RESULTS.json/1250000/642/moving enstrophy",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "DYNAMIC-RESULTS.json/1250000/642/moving vorticity",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "DYNAMIC-RESULTS.json/1250000/642/moving positive depth",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "DYNAMIC-RESULTS.json/1250000/642/moving duration",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "DYNAMIC-RESULTS.json/1250000/642/steady mass",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "DYNAMIC-RESULTS.json/1250000/642/steady energy",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "DYNAMIC-RESULTS.json/1250000/642/steady enstrophy",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "DYNAMIC-RESULTS.json/1250000/642/steady vorticity",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "DYNAMIC-RESULTS.json/1250000/642/steady positive depth",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "DYNAMIC-RESULTS.json/1250000/642/steady duration",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "DYNAMIC-RESULTS.json/1250000/642/rest mass",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "DYNAMIC-RESULTS.json/1250000/642/rest energy",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "DYNAMIC-RESULTS.json/1250000/642/rest enstrophy",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "DYNAMIC-RESULTS.json/1250000/642/rest vorticity",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "DYNAMIC-RESULTS.json/1250000/642/rest positive depth",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "DYNAMIC-RESULTS.json/1250000/642/rest duration",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "DYNAMIC-RESULTS.json/1250000/2562/moving mass",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "DYNAMIC-RESULTS.json/1250000/2562/moving energy",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "DYNAMIC-RESULTS.json/1250000/2562/moving enstrophy",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "DYNAMIC-RESULTS.json/1250000/2562/moving vorticity",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "DYNAMIC-RESULTS.json/1250000/2562/moving positive depth",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "DYNAMIC-RESULTS.json/1250000/2562/moving duration",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "DYNAMIC-RESULTS.json/1250000/2562/steady mass",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "DYNAMIC-RESULTS.json/1250000/2562/steady energy",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "DYNAMIC-RESULTS.json/1250000/2562/steady enstrophy",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "DYNAMIC-RESULTS.json/1250000/2562/steady vorticity",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "DYNAMIC-RESULTS.json/1250000/2562/steady positive depth",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "DYNAMIC-RESULTS.json/1250000/2562/steady duration",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "DYNAMIC-RESULTS.json/1250000/2562/rest mass",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "DYNAMIC-RESULTS.json/1250000/2562/rest energy",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "DYNAMIC-RESULTS.json/1250000/2562/rest enstrophy",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "DYNAMIC-RESULTS.json/1250000/2562/rest vorticity",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "DYNAMIC-RESULTS.json/1250000/2562/rest positive depth",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "DYNAMIC-RESULTS.json/1250000/2562/rest duration",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "DYNAMIC-RESULTS.json/6371220/162/moving mass",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "DYNAMIC-RESULTS.json/6371220/162/moving energy",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "DYNAMIC-RESULTS.json/6371220/162/moving enstrophy",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "DYNAMIC-RESULTS.json/6371220/162/moving vorticity",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "DYNAMIC-RESULTS.json/6371220/162/moving positive depth",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "DYNAMIC-RESULTS.json/6371220/162/moving duration",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "DYNAMIC-RESULTS.json/6371220/162/steady mass",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "DYNAMIC-RESULTS.json/6371220/162/steady energy",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "DYNAMIC-RESULTS.json/6371220/162/steady enstrophy",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "DYNAMIC-RESULTS.json/6371220/162/steady vorticity",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "DYNAMIC-RESULTS.json/6371220/162/steady positive depth",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "DYNAMIC-RESULTS.json/6371220/162/steady duration",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "DYNAMIC-RESULTS.json/6371220/162/rest mass",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "DYNAMIC-RESULTS.json/6371220/162/rest energy",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "DYNAMIC-RESULTS.json/6371220/162/rest enstrophy",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "DYNAMIC-RESULTS.json/6371220/162/rest vorticity",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "DYNAMIC-RESULTS.json/6371220/162/rest positive depth",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "DYNAMIC-RESULTS.json/6371220/162/rest duration",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "DYNAMIC-RESULTS.json/6371220/642/moving mass",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "DYNAMIC-RESULTS.json/6371220/642/moving energy",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "DYNAMIC-RESULTS.json/6371220/642/moving enstrophy",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "DYNAMIC-RESULTS.json/6371220/642/moving vorticity",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "DYNAMIC-RESULTS.json/6371220/642/moving positive depth",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "DYNAMIC-RESULTS.json/6371220/642/moving duration",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "DYNAMIC-RESULTS.json/6371220/642/steady mass",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "DYNAMIC-RESULTS.json/6371220/642/steady energy",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "DYNAMIC-RESULTS.json/6371220/642/steady enstrophy",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "DYNAMIC-RESULTS.json/6371220/642/steady vorticity",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "DYNAMIC-RESULTS.json/6371220/642/steady positive depth",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "DYNAMIC-RESULTS.json/6371220/642/steady duration",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "DYNAMIC-RESULTS.json/6371220/642/rest mass",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "DYNAMIC-RESULTS.json/6371220/642/rest energy",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "DYNAMIC-RESULTS.json/6371220/642/rest enstrophy",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "DYNAMIC-RESULTS.json/6371220/642/rest vorticity",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "DYNAMIC-RESULTS.json/6371220/642/rest positive depth",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "DYNAMIC-RESULTS.json/6371220/642/rest duration",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "DYNAMIC-RESULTS.json/6371220/2562/moving mass",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "DYNAMIC-RESULTS.json/6371220/2562/moving energy",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "DYNAMIC-RESULTS.json/6371220/2562/moving enstrophy",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "DYNAMIC-RESULTS.json/6371220/2562/moving vorticity",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "DYNAMIC-RESULTS.json/6371220/2562/moving positive depth",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "DYNAMIC-RESULTS.json/6371220/2562/moving duration",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "DYNAMIC-RESULTS.json/6371220/2562/steady mass",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "DYNAMIC-RESULTS.json/6371220/2562/steady energy",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "DYNAMIC-RESULTS.json/6371220/2562/steady enstrophy",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "DYNAMIC-RESULTS.json/6371220/2562/steady vorticity",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "DYNAMIC-RESULTS.json/6371220/2562/steady positive depth",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "DYNAMIC-RESULTS.json/6371220/2562/steady duration",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "DYNAMIC-RESULTS.json/6371220/2562/rest mass",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "DYNAMIC-RESULTS.json/6371220/2562/rest energy",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "DYNAMIC-RESULTS.json/6371220/2562/rest enstrophy",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "DYNAMIC-RESULTS.json/6371220/2562/rest vorticity",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "DYNAMIC-RESULTS.json/6371220/2562/rest positive depth",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "DYNAMIC-RESULTS.json/6371220/2562/rest duration",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "DYNAMIC-RESULTS.json exact fail count",
+      "observed": 2,
+      "expected": 2,
+      "passed": true
+    },
+    {
+      "name": "DYNAMIC-RESULTS.json1250000/moving/pv_space matched order",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "DYNAMIC-RESULTS.json1250000/steady/pv_space matched order",
+      "observed": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "name": "DYNAMIC-RESULTS.json6371220/moving/pv_space matched order",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "DYNAMIC-RESULTS.json6371220/steady/pv_space matched order",
+      "observed": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "name": "AFFINE-RESULTS.json count",
+      "observed": 6,
+      "expected": 6,
+      "passed": true
+    },
+    {
+      "name": "AFFINE-RESULTS.json same grid",
+      "observed": [
+        [
+          1250000,
+          2,
+          162
+        ],
+        [
+          1250000,
+          3,
+          642
+        ],
+        [
+          1250000,
+          4,
+          2562
+        ],
+        [
+          6371220,
+          2,
+          162
+        ],
+        [
+          6371220,
+          3,
+          642
+        ],
+        [
+          6371220,
+          4,
+          2562
+        ]
+      ],
+      "expected": [
+        [
+          1250000,
+          2,
+          162
+        ],
+        [
+          1250000,
+          3,
+          642
+        ],
+        [
+          1250000,
+          4,
+          2562
+        ],
+        [
+          6371220,
+          2,
+          162
+        ],
+        [
+          6371220,
+          3,
+          642
+        ],
+        [
+          6371220,
+          4,
+          2562
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "name": "AFFINE-RESULTS.json no global",
+      "observed": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "name": "AFFINE-RESULTS.json no actual F06",
+      "observed": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "name": "AFFINE-RESULTS.json/1250000/162/moving mass",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "AFFINE-RESULTS.json/1250000/162/moving energy",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "AFFINE-RESULTS.json/1250000/162/moving enstrophy",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "AFFINE-RESULTS.json/1250000/162/moving vorticity",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "AFFINE-RESULTS.json/1250000/162/moving positive depth",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "AFFINE-RESULTS.json/1250000/162/moving duration",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "AFFINE-RESULTS.json/1250000/162/steady mass",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "AFFINE-RESULTS.json/1250000/162/steady energy",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "AFFINE-RESULTS.json/1250000/162/steady enstrophy",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "AFFINE-RESULTS.json/1250000/162/steady vorticity",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "AFFINE-RESULTS.json/1250000/162/steady positive depth",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "AFFINE-RESULTS.json/1250000/162/steady duration",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "AFFINE-RESULTS.json/1250000/162/rest mass",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "AFFINE-RESULTS.json/1250000/162/rest energy",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "AFFINE-RESULTS.json/1250000/162/rest enstrophy",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "AFFINE-RESULTS.json/1250000/162/rest vorticity",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "AFFINE-RESULTS.json/1250000/162/rest positive depth",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "AFFINE-RESULTS.json/1250000/162/rest duration",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "AFFINE-RESULTS.json/1250000/642/moving mass",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "AFFINE-RESULTS.json/1250000/642/moving energy",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "AFFINE-RESULTS.json/1250000/642/moving enstrophy",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "AFFINE-RESULTS.json/1250000/642/moving vorticity",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "AFFINE-RESULTS.json/1250000/642/moving positive depth",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "AFFINE-RESULTS.json/1250000/642/moving duration",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "AFFINE-RESULTS.json/1250000/642/steady mass",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "AFFINE-RESULTS.json/1250000/642/steady energy",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "AFFINE-RESULTS.json/1250000/642/steady enstrophy",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "AFFINE-RESULTS.json/1250000/642/steady vorticity",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "AFFINE-RESULTS.json/1250000/642/steady positive depth",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "AFFINE-RESULTS.json/1250000/642/steady duration",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "AFFINE-RESULTS.json/1250000/642/rest mass",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "AFFINE-RESULTS.json/1250000/642/rest energy",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "AFFINE-RESULTS.json/1250000/642/rest enstrophy",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "AFFINE-RESULTS.json/1250000/642/rest vorticity",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "AFFINE-RESULTS.json/1250000/642/rest positive depth",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "AFFINE-RESULTS.json/1250000/642/rest duration",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "AFFINE-RESULTS.json/1250000/2562/moving mass",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "AFFINE-RESULTS.json/1250000/2562/moving energy",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "AFFINE-RESULTS.json/1250000/2562/moving enstrophy",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "AFFINE-RESULTS.json/1250000/2562/moving vorticity",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "AFFINE-RESULTS.json/1250000/2562/moving positive depth",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "AFFINE-RESULTS.json/1250000/2562/moving duration",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "AFFINE-RESULTS.json/1250000/2562/steady mass",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "AFFINE-RESULTS.json/1250000/2562/steady energy",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "AFFINE-RESULTS.json/1250000/2562/steady enstrophy",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "AFFINE-RESULTS.json/1250000/2562/steady vorticity",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "AFFINE-RESULTS.json/1250000/2562/steady positive depth",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "AFFINE-RESULTS.json/1250000/2562/steady duration",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "AFFINE-RESULTS.json/1250000/2562/rest mass",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "AFFINE-RESULTS.json/1250000/2562/rest energy",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "AFFINE-RESULTS.json/1250000/2562/rest enstrophy",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "AFFINE-RESULTS.json/1250000/2562/rest vorticity",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "AFFINE-RESULTS.json/1250000/2562/rest positive depth",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "AFFINE-RESULTS.json/1250000/2562/rest duration",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "AFFINE-RESULTS.json/6371220/162/moving mass",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "AFFINE-RESULTS.json/6371220/162/moving energy",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "AFFINE-RESULTS.json/6371220/162/moving enstrophy",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "AFFINE-RESULTS.json/6371220/162/moving vorticity",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "AFFINE-RESULTS.json/6371220/162/moving positive depth",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "AFFINE-RESULTS.json/6371220/162/moving duration",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "AFFINE-RESULTS.json/6371220/162/steady mass",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "AFFINE-RESULTS.json/6371220/162/steady energy",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "AFFINE-RESULTS.json/6371220/162/steady enstrophy",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "AFFINE-RESULTS.json/6371220/162/steady vorticity",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "AFFINE-RESULTS.json/6371220/162/steady positive depth",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "AFFINE-RESULTS.json/6371220/162/steady duration",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "AFFINE-RESULTS.json/6371220/162/rest mass",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "AFFINE-RESULTS.json/6371220/162/rest energy",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "AFFINE-RESULTS.json/6371220/162/rest enstrophy",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "AFFINE-RESULTS.json/6371220/162/rest vorticity",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "AFFINE-RESULTS.json/6371220/162/rest positive depth",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "AFFINE-RESULTS.json/6371220/162/rest duration",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "AFFINE-RESULTS.json/6371220/642/moving mass",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "AFFINE-RESULTS.json/6371220/642/moving energy",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "AFFINE-RESULTS.json/6371220/642/moving enstrophy",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "AFFINE-RESULTS.json/6371220/642/moving vorticity",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "AFFINE-RESULTS.json/6371220/642/moving positive depth",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "AFFINE-RESULTS.json/6371220/642/moving duration",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "AFFINE-RESULTS.json/6371220/642/steady mass",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "AFFINE-RESULTS.json/6371220/642/steady energy",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "AFFINE-RESULTS.json/6371220/642/steady enstrophy",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "AFFINE-RESULTS.json/6371220/642/steady vorticity",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "AFFINE-RESULTS.json/6371220/642/steady positive depth",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "AFFINE-RESULTS.json/6371220/642/steady duration",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "AFFINE-RESULTS.json/6371220/642/rest mass",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "AFFINE-RESULTS.json/6371220/642/rest energy",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "AFFINE-RESULTS.json/6371220/642/rest enstrophy",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "AFFINE-RESULTS.json/6371220/642/rest vorticity",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "AFFINE-RESULTS.json/6371220/642/rest positive depth",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "AFFINE-RESULTS.json/6371220/642/rest duration",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "AFFINE-RESULTS.json/6371220/2562/moving mass",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "AFFINE-RESULTS.json/6371220/2562/moving energy",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "AFFINE-RESULTS.json/6371220/2562/moving enstrophy",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "AFFINE-RESULTS.json/6371220/2562/moving vorticity",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "AFFINE-RESULTS.json/6371220/2562/moving positive depth",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "AFFINE-RESULTS.json/6371220/2562/moving duration",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "AFFINE-RESULTS.json/6371220/2562/steady mass",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "AFFINE-RESULTS.json/6371220/2562/steady energy",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "AFFINE-RESULTS.json/6371220/2562/steady enstrophy",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "AFFINE-RESULTS.json/6371220/2562/steady vorticity",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "AFFINE-RESULTS.json/6371220/2562/steady positive depth",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "AFFINE-RESULTS.json/6371220/2562/steady duration",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "AFFINE-RESULTS.json/6371220/2562/rest mass",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "AFFINE-RESULTS.json/6371220/2562/rest energy",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "AFFINE-RESULTS.json/6371220/2562/rest enstrophy",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "AFFINE-RESULTS.json/6371220/2562/rest vorticity",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "AFFINE-RESULTS.json/6371220/2562/rest positive depth",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "AFFINE-RESULTS.json/6371220/2562/rest duration",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "AFFINE-RESULTS.json exact fail count",
+      "observed": 4,
+      "expected": 4,
+      "passed": true
+    },
+    {
+      "name": "AFFINE-RESULTS.json1250000/moving/pv_space matched order",
+      "observed": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "name": "AFFINE-RESULTS.json1250000/steady/pv_space matched order",
+      "observed": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "name": "AFFINE-RESULTS.json6371220/moving/pv_space matched order",
+      "observed": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "name": "AFFINE-RESULTS.json6371220/steady/pv_space matched order",
+      "observed": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "name": "FV-RESULTS.json count",
+      "observed": 6,
+      "expected": 6,
+      "passed": true
+    },
+    {
+      "name": "FV-RESULTS.json same grid",
+      "observed": [
+        [
+          1250000,
+          2,
+          162
+        ],
+        [
+          1250000,
+          3,
+          642
+        ],
+        [
+          1250000,
+          4,
+          2562
+        ],
+        [
+          6371220,
+          2,
+          162
+        ],
+        [
+          6371220,
+          3,
+          642
+        ],
+        [
+          6371220,
+          4,
+          2562
+        ]
+      ],
+      "expected": [
+        [
+          1250000,
+          2,
+          162
+        ],
+        [
+          1250000,
+          3,
+          642
+        ],
+        [
+          1250000,
+          4,
+          2562
+        ],
+        [
+          6371220,
+          2,
+          162
+        ],
+        [
+          6371220,
+          3,
+          642
+        ],
+        [
+          6371220,
+          4,
+          2562
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "name": "FV-RESULTS.json no global",
+      "observed": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "name": "FV-RESULTS.json no actual F06",
+      "observed": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "name": "FV-RESULTS.json/1250000/162/moving mass",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "FV-RESULTS.json/1250000/162/moving energy",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "FV-RESULTS.json/1250000/162/moving enstrophy",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "FV-RESULTS.json/1250000/162/moving vorticity",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "FV-RESULTS.json/1250000/162/moving positive depth",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "FV-RESULTS.json/1250000/162/moving duration",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "FV-RESULTS.json/1250000/162/steady mass",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "FV-RESULTS.json/1250000/162/steady energy",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "FV-RESULTS.json/1250000/162/steady enstrophy",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "FV-RESULTS.json/1250000/162/steady vorticity",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "FV-RESULTS.json/1250000/162/steady positive depth",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "FV-RESULTS.json/1250000/162/steady duration",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "FV-RESULTS.json/1250000/162/rest mass",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "FV-RESULTS.json/1250000/162/rest energy",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "FV-RESULTS.json/1250000/162/rest enstrophy",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "FV-RESULTS.json/1250000/162/rest vorticity",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "FV-RESULTS.json/1250000/162/rest positive depth",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "FV-RESULTS.json/1250000/162/rest duration",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "FV-RESULTS.json/1250000/642/moving mass",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "FV-RESULTS.json/1250000/642/moving energy",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "FV-RESULTS.json/1250000/642/moving enstrophy",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "FV-RESULTS.json/1250000/642/moving vorticity",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "FV-RESULTS.json/1250000/642/moving positive depth",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "FV-RESULTS.json/1250000/642/moving duration",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "FV-RESULTS.json/1250000/642/steady mass",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "FV-RESULTS.json/1250000/642/steady energy",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "FV-RESULTS.json/1250000/642/steady enstrophy",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "FV-RESULTS.json/1250000/642/steady vorticity",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "FV-RESULTS.json/1250000/642/steady positive depth",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "FV-RESULTS.json/1250000/642/steady duration",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "FV-RESULTS.json/1250000/642/rest mass",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "FV-RESULTS.json/1250000/642/rest energy",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "FV-RESULTS.json/1250000/642/rest enstrophy",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "FV-RESULTS.json/1250000/642/rest vorticity",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "FV-RESULTS.json/1250000/642/rest positive depth",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "FV-RESULTS.json/1250000/642/rest duration",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "FV-RESULTS.json/1250000/2562/moving mass",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "FV-RESULTS.json/1250000/2562/moving energy",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "FV-RESULTS.json/1250000/2562/moving enstrophy",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "FV-RESULTS.json/1250000/2562/moving vorticity",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "FV-RESULTS.json/1250000/2562/moving positive depth",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "FV-RESULTS.json/1250000/2562/moving duration",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "FV-RESULTS.json/1250000/2562/steady mass",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "FV-RESULTS.json/1250000/2562/steady energy",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "FV-RESULTS.json/1250000/2562/steady enstrophy",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "FV-RESULTS.json/1250000/2562/steady vorticity",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "FV-RESULTS.json/1250000/2562/steady positive depth",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "FV-RESULTS.json/1250000/2562/steady duration",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "FV-RESULTS.json/1250000/2562/rest mass",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "FV-RESULTS.json/1250000/2562/rest energy",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "FV-RESULTS.json/1250000/2562/rest enstrophy",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "FV-RESULTS.json/1250000/2562/rest vorticity",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "FV-RESULTS.json/1250000/2562/rest positive depth",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "FV-RESULTS.json/1250000/2562/rest duration",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "FV-RESULTS.json/6371220/162/moving mass",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "FV-RESULTS.json/6371220/162/moving energy",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "FV-RESULTS.json/6371220/162/moving enstrophy",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "FV-RESULTS.json/6371220/162/moving vorticity",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "FV-RESULTS.json/6371220/162/moving positive depth",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "FV-RESULTS.json/6371220/162/moving duration",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "FV-RESULTS.json/6371220/162/steady mass",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "FV-RESULTS.json/6371220/162/steady energy",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "FV-RESULTS.json/6371220/162/steady enstrophy",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "FV-RESULTS.json/6371220/162/steady vorticity",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "FV-RESULTS.json/6371220/162/steady positive depth",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "FV-RESULTS.json/6371220/162/steady duration",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "FV-RESULTS.json/6371220/162/rest mass",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "FV-RESULTS.json/6371220/162/rest energy",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "FV-RESULTS.json/6371220/162/rest enstrophy",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "FV-RESULTS.json/6371220/162/rest vorticity",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "FV-RESULTS.json/6371220/162/rest positive depth",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "FV-RESULTS.json/6371220/162/rest duration",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "FV-RESULTS.json/6371220/642/moving mass",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "FV-RESULTS.json/6371220/642/moving energy",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "FV-RESULTS.json/6371220/642/moving enstrophy",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "FV-RESULTS.json/6371220/642/moving vorticity",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "FV-RESULTS.json/6371220/642/moving positive depth",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "FV-RESULTS.json/6371220/642/moving duration",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "FV-RESULTS.json/6371220/642/steady mass",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "FV-RESULTS.json/6371220/642/steady energy",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "FV-RESULTS.json/6371220/642/steady enstrophy",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "FV-RESULTS.json/6371220/642/steady vorticity",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "FV-RESULTS.json/6371220/642/steady positive depth",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "FV-RESULTS.json/6371220/642/steady duration",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "FV-RESULTS.json/6371220/642/rest mass",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "FV-RESULTS.json/6371220/642/rest energy",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "FV-RESULTS.json/6371220/642/rest enstrophy",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "FV-RESULTS.json/6371220/642/rest vorticity",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "FV-RESULTS.json/6371220/642/rest positive depth",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "FV-RESULTS.json/6371220/642/rest duration",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "FV-RESULTS.json/6371220/2562/moving mass",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "FV-RESULTS.json/6371220/2562/moving energy",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "FV-RESULTS.json/6371220/2562/moving enstrophy",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "FV-RESULTS.json/6371220/2562/moving vorticity",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "FV-RESULTS.json/6371220/2562/moving positive depth",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "FV-RESULTS.json/6371220/2562/moving duration",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "FV-RESULTS.json/6371220/2562/steady mass",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "FV-RESULTS.json/6371220/2562/steady energy",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "FV-RESULTS.json/6371220/2562/steady enstrophy",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "FV-RESULTS.json/6371220/2562/steady vorticity",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "FV-RESULTS.json/6371220/2562/steady positive depth",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "FV-RESULTS.json/6371220/2562/steady duration",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "FV-RESULTS.json/6371220/2562/rest mass",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "FV-RESULTS.json/6371220/2562/rest energy",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "FV-RESULTS.json/6371220/2562/rest enstrophy",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "FV-RESULTS.json/6371220/2562/rest vorticity",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "FV-RESULTS.json/6371220/2562/rest positive depth",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "FV-RESULTS.json/6371220/2562/rest duration",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "FV-RESULTS.json exact fail count",
+      "observed": 4,
+      "expected": 4,
+      "passed": true
+    },
+    {
+      "name": "FV-RESULTS.json1250000/moving/pv_space matched order",
+      "observed": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "name": "FV-RESULTS.json1250000/steady/pv_space matched order",
+      "observed": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "name": "FV-RESULTS.json6371220/moving/pv_space matched order",
+      "observed": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "name": "FV-RESULTS.json6371220/steady/pv_space matched order",
+      "observed": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "name": "fixed-grid time convergence",
+      "observed": 3,
+      "expected": 3,
+      "passed": true
+    },
+    {
+      "name": "time-order separate spatial gate",
+      "observed": true,
+      "expected": true,
+      "passed": true
+    }
+  ],
+  "passed": 353,
+  "failed": 0,
+  "actual_F06_rows": 0,
+  "production_authorization": false
+}

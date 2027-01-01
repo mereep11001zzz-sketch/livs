@@ -1,0 +1,6799 @@
+{
+  "scope": "R03 diagnostic admission and synthetic finite receipt oracle only",
+  "source_hashes": {
+    "supply/diagnostic-handoff.tsv": "55427ec41bb383a8089e180cc7bee99c3f773f0049f13467953eb3758eed4d0d",
+    "supply/candidate-screen.tsv": "113e80a161a365db9bd8a76c137f424569272e4c885f4bc84c617a5fe061fab2",
+    "climate/TRACK-SUMMARY.json": "71214902acb999c5628973234afd84cc485569b3d7a17e7cb45e0a47829bd936",
+    "representative/TRACK-SUMMARY.json": "54378e91e5a9cc156d53aa889c19b16b3cd9f1f9071dce78efbae156c78b2b46",
+    "root/EPISODE-GATE.json": "405c1230a3b09d4e4880c33a2ef4d2a5144d06e280c6f22e0bc233c05e2e2937"
+  },
+  "source_rows": 132,
+  "tests": [
+    {
+      "name": "N06|N06-U01|908459|1 valid prior diagnostic",
+      "observed": "DIAGNOSTIC_VALID",
+      "expected": "DIAGNOSTIC_VALID",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U01|908459|1 original no qualification",
+      "observed": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "expected": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U01|908459|1 negative unit",
+      "observed": "UNIT_MISMATCH",
+      "expected": "UNIT_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U01|908459|1 negative start",
+      "observed": "WINDOW_MISMATCH",
+      "expected": "WINDOW_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U01|908459|1 negative runoff_upstream_m3",
+      "observed": "NONFINITE_OR_NEGATIVE",
+      "expected": "NONFINITE_OR_NEGATIVE",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U01|908459|1 negative mean_m3_per_world_second",
+      "observed": "RATE_MISMATCH",
+      "expected": "RATE_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U01|908459|1 no promotion",
+      "observed": "SOURCE_NOT_ISSUED",
+      "expected": "SOURCE_NOT_ISSUED",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U01|908459|2 valid prior diagnostic",
+      "observed": "DIAGNOSTIC_VALID",
+      "expected": "DIAGNOSTIC_VALID",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U01|908459|2 original no qualification",
+      "observed": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "expected": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U01|908459|2 negative unit",
+      "observed": "UNIT_MISMATCH",
+      "expected": "UNIT_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U01|908459|2 negative start",
+      "observed": "WINDOW_MISMATCH",
+      "expected": "WINDOW_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U01|908459|2 negative runoff_upstream_m3",
+      "observed": "NONFINITE_OR_NEGATIVE",
+      "expected": "NONFINITE_OR_NEGATIVE",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U01|908459|2 negative mean_m3_per_world_second",
+      "observed": "RATE_MISMATCH",
+      "expected": "RATE_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U01|908459|2 no promotion",
+      "observed": "SOURCE_NOT_ISSUED",
+      "expected": "SOURCE_NOT_ISSUED",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U01|908459|3 valid prior diagnostic",
+      "observed": "DIAGNOSTIC_VALID",
+      "expected": "DIAGNOSTIC_VALID",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U01|908459|3 original no qualification",
+      "observed": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "expected": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U01|908459|3 negative unit",
+      "observed": "UNIT_MISMATCH",
+      "expected": "UNIT_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U01|908459|3 negative start",
+      "observed": "WINDOW_MISMATCH",
+      "expected": "WINDOW_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U01|908459|3 negative runoff_upstream_m3",
+      "observed": "NONFINITE_OR_NEGATIVE",
+      "expected": "NONFINITE_OR_NEGATIVE",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U01|908459|3 negative mean_m3_per_world_second",
+      "observed": "RATE_MISMATCH",
+      "expected": "RATE_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U01|908459|3 no promotion",
+      "observed": "SOURCE_NOT_ISSUED",
+      "expected": "SOURCE_NOT_ISSUED",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U01|908459|4 valid prior diagnostic",
+      "observed": "DIAGNOSTIC_VALID",
+      "expected": "DIAGNOSTIC_VALID",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U01|908459|4 original no qualification",
+      "observed": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "expected": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U01|908459|4 negative unit",
+      "observed": "UNIT_MISMATCH",
+      "expected": "UNIT_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U01|908459|4 negative start",
+      "observed": "WINDOW_MISMATCH",
+      "expected": "WINDOW_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U01|908459|4 negative runoff_upstream_m3",
+      "observed": "NONFINITE_OR_NEGATIVE",
+      "expected": "NONFINITE_OR_NEGATIVE",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U01|908459|4 negative mean_m3_per_world_second",
+      "observed": "RATE_MISMATCH",
+      "expected": "RATE_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U01|908459|4 no promotion",
+      "observed": "SOURCE_NOT_ISSUED",
+      "expected": "SOURCE_NOT_ISSUED",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U01|908459|5 valid prior diagnostic",
+      "observed": "DIAGNOSTIC_VALID",
+      "expected": "DIAGNOSTIC_VALID",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U01|908459|5 original no qualification",
+      "observed": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "expected": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U01|908459|5 negative unit",
+      "observed": "UNIT_MISMATCH",
+      "expected": "UNIT_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U01|908459|5 negative start",
+      "observed": "WINDOW_MISMATCH",
+      "expected": "WINDOW_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U01|908459|5 negative runoff_upstream_m3",
+      "observed": "NONFINITE_OR_NEGATIVE",
+      "expected": "NONFINITE_OR_NEGATIVE",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U01|908459|5 negative mean_m3_per_world_second",
+      "observed": "RATE_MISMATCH",
+      "expected": "RATE_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U01|908459|5 no promotion",
+      "observed": "SOURCE_NOT_ISSUED",
+      "expected": "SOURCE_NOT_ISSUED",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U01|908459|6 valid prior diagnostic",
+      "observed": "DIAGNOSTIC_VALID",
+      "expected": "DIAGNOSTIC_VALID",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U01|908459|6 original no qualification",
+      "observed": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "expected": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U01|908459|6 negative unit",
+      "observed": "UNIT_MISMATCH",
+      "expected": "UNIT_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U01|908459|6 negative start",
+      "observed": "WINDOW_MISMATCH",
+      "expected": "WINDOW_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U01|908459|6 negative runoff_upstream_m3",
+      "observed": "NONFINITE_OR_NEGATIVE",
+      "expected": "NONFINITE_OR_NEGATIVE",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U01|908459|6 negative mean_m3_per_world_second",
+      "observed": "RATE_MISMATCH",
+      "expected": "RATE_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U01|908459|6 no promotion",
+      "observed": "SOURCE_NOT_ISSUED",
+      "expected": "SOURCE_NOT_ISSUED",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U01|908459|7 valid prior diagnostic",
+      "observed": "DIAGNOSTIC_VALID",
+      "expected": "DIAGNOSTIC_VALID",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U01|908459|7 original no qualification",
+      "observed": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "expected": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U01|908459|7 negative unit",
+      "observed": "UNIT_MISMATCH",
+      "expected": "UNIT_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U01|908459|7 negative start",
+      "observed": "WINDOW_MISMATCH",
+      "expected": "WINDOW_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U01|908459|7 negative runoff_upstream_m3",
+      "observed": "NONFINITE_OR_NEGATIVE",
+      "expected": "NONFINITE_OR_NEGATIVE",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U01|908459|7 negative mean_m3_per_world_second",
+      "observed": "RATE_MISMATCH",
+      "expected": "RATE_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U01|908459|7 no promotion",
+      "observed": "SOURCE_NOT_ISSUED",
+      "expected": "SOURCE_NOT_ISSUED",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U01|908459|8 valid prior diagnostic",
+      "observed": "DIAGNOSTIC_VALID",
+      "expected": "DIAGNOSTIC_VALID",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U01|908459|8 original no qualification",
+      "observed": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "expected": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U01|908459|8 negative unit",
+      "observed": "UNIT_MISMATCH",
+      "expected": "UNIT_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U01|908459|8 negative start",
+      "observed": "WINDOW_MISMATCH",
+      "expected": "WINDOW_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U01|908459|8 negative runoff_upstream_m3",
+      "observed": "NONFINITE_OR_NEGATIVE",
+      "expected": "NONFINITE_OR_NEGATIVE",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U01|908459|8 negative mean_m3_per_world_second",
+      "observed": "RATE_MISMATCH",
+      "expected": "RATE_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U01|908459|8 no promotion",
+      "observed": "SOURCE_NOT_ISSUED",
+      "expected": "SOURCE_NOT_ISSUED",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U01|908459|9 valid prior diagnostic",
+      "observed": "DIAGNOSTIC_VALID",
+      "expected": "DIAGNOSTIC_VALID",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U01|908459|9 original no qualification",
+      "observed": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "expected": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U01|908459|9 negative unit",
+      "observed": "UNIT_MISMATCH",
+      "expected": "UNIT_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U01|908459|9 negative start",
+      "observed": "WINDOW_MISMATCH",
+      "expected": "WINDOW_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U01|908459|9 negative runoff_upstream_m3",
+      "observed": "NONFINITE_OR_NEGATIVE",
+      "expected": "NONFINITE_OR_NEGATIVE",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U01|908459|9 negative mean_m3_per_world_second",
+      "observed": "RATE_MISMATCH",
+      "expected": "RATE_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U01|908459|9 no promotion",
+      "observed": "SOURCE_NOT_ISSUED",
+      "expected": "SOURCE_NOT_ISSUED",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U01|908459|10 valid prior diagnostic",
+      "observed": "DIAGNOSTIC_VALID",
+      "expected": "DIAGNOSTIC_VALID",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U01|908459|10 original no qualification",
+      "observed": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "expected": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U01|908459|10 negative unit",
+      "observed": "UNIT_MISMATCH",
+      "expected": "UNIT_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U01|908459|10 negative start",
+      "observed": "WINDOW_MISMATCH",
+      "expected": "WINDOW_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U01|908459|10 negative runoff_upstream_m3",
+      "observed": "NONFINITE_OR_NEGATIVE",
+      "expected": "NONFINITE_OR_NEGATIVE",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U01|908459|10 negative mean_m3_per_world_second",
+      "observed": "RATE_MISMATCH",
+      "expected": "RATE_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U01|908459|10 no promotion",
+      "observed": "SOURCE_NOT_ISSUED",
+      "expected": "SOURCE_NOT_ISSUED",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U01|908459|11 valid prior diagnostic",
+      "observed": "DIAGNOSTIC_VALID",
+      "expected": "DIAGNOSTIC_VALID",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U01|908459|11 original no qualification",
+      "observed": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "expected": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U01|908459|11 negative unit",
+      "observed": "UNIT_MISMATCH",
+      "expected": "UNIT_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U01|908459|11 negative start",
+      "observed": "WINDOW_MISMATCH",
+      "expected": "WINDOW_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U01|908459|11 negative runoff_upstream_m3",
+      "observed": "NONFINITE_OR_NEGATIVE",
+      "expected": "NONFINITE_OR_NEGATIVE",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U01|908459|11 negative mean_m3_per_world_second",
+      "observed": "RATE_MISMATCH",
+      "expected": "RATE_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U01|908459|11 no promotion",
+      "observed": "SOURCE_NOT_ISSUED",
+      "expected": "SOURCE_NOT_ISSUED",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U01|908459|12 valid prior diagnostic",
+      "observed": "DIAGNOSTIC_VALID",
+      "expected": "DIAGNOSTIC_VALID",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U01|908459|12 original no qualification",
+      "observed": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "expected": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U01|908459|12 negative unit",
+      "observed": "UNIT_MISMATCH",
+      "expected": "UNIT_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U01|908459|12 negative start",
+      "observed": "WINDOW_MISMATCH",
+      "expected": "WINDOW_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U01|908459|12 negative runoff_upstream_m3",
+      "observed": "NONFINITE_OR_NEGATIVE",
+      "expected": "NONFINITE_OR_NEGATIVE",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U01|908459|12 negative mean_m3_per_world_second",
+      "observed": "RATE_MISMATCH",
+      "expected": "RATE_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U01|908459|12 no promotion",
+      "observed": "SOURCE_NOT_ISSUED",
+      "expected": "SOURCE_NOT_ISSUED",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U02|1550357|1 valid prior diagnostic",
+      "observed": "DIAGNOSTIC_VALID",
+      "expected": "DIAGNOSTIC_VALID",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U02|1550357|1 original no qualification",
+      "observed": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "expected": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U02|1550357|1 negative unit",
+      "observed": "UNIT_MISMATCH",
+      "expected": "UNIT_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U02|1550357|1 negative start",
+      "observed": "WINDOW_MISMATCH",
+      "expected": "WINDOW_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U02|1550357|1 negative runoff_upstream_m3",
+      "observed": "NONFINITE_OR_NEGATIVE",
+      "expected": "NONFINITE_OR_NEGATIVE",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U02|1550357|1 negative mean_m3_per_world_second",
+      "observed": "RATE_MISMATCH",
+      "expected": "RATE_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U02|1550357|1 no promotion",
+      "observed": "SOURCE_NOT_ISSUED",
+      "expected": "SOURCE_NOT_ISSUED",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U02|1550357|2 valid prior diagnostic",
+      "observed": "DIAGNOSTIC_VALID",
+      "expected": "DIAGNOSTIC_VALID",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U02|1550357|2 original no qualification",
+      "observed": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "expected": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U02|1550357|2 negative unit",
+      "observed": "UNIT_MISMATCH",
+      "expected": "UNIT_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U02|1550357|2 negative start",
+      "observed": "WINDOW_MISMATCH",
+      "expected": "WINDOW_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U02|1550357|2 negative runoff_upstream_m3",
+      "observed": "NONFINITE_OR_NEGATIVE",
+      "expected": "NONFINITE_OR_NEGATIVE",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U02|1550357|2 negative mean_m3_per_world_second",
+      "observed": "RATE_MISMATCH",
+      "expected": "RATE_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U02|1550357|2 no promotion",
+      "observed": "SOURCE_NOT_ISSUED",
+      "expected": "SOURCE_NOT_ISSUED",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U02|1550357|3 valid prior diagnostic",
+      "observed": "DIAGNOSTIC_VALID",
+      "expected": "DIAGNOSTIC_VALID",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U02|1550357|3 original no qualification",
+      "observed": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "expected": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U02|1550357|3 negative unit",
+      "observed": "UNIT_MISMATCH",
+      "expected": "UNIT_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U02|1550357|3 negative start",
+      "observed": "WINDOW_MISMATCH",
+      "expected": "WINDOW_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U02|1550357|3 negative runoff_upstream_m3",
+      "observed": "NONFINITE_OR_NEGATIVE",
+      "expected": "NONFINITE_OR_NEGATIVE",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U02|1550357|3 negative mean_m3_per_world_second",
+      "observed": "RATE_MISMATCH",
+      "expected": "RATE_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U02|1550357|3 no promotion",
+      "observed": "SOURCE_NOT_ISSUED",
+      "expected": "SOURCE_NOT_ISSUED",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U02|1550357|4 valid prior diagnostic",
+      "observed": "DIAGNOSTIC_VALID",
+      "expected": "DIAGNOSTIC_VALID",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U02|1550357|4 original no qualification",
+      "observed": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "expected": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U02|1550357|4 negative unit",
+      "observed": "UNIT_MISMATCH",
+      "expected": "UNIT_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U02|1550357|4 negative start",
+      "observed": "WINDOW_MISMATCH",
+      "expected": "WINDOW_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U02|1550357|4 negative runoff_upstream_m3",
+      "observed": "NONFINITE_OR_NEGATIVE",
+      "expected": "NONFINITE_OR_NEGATIVE",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U02|1550357|4 negative mean_m3_per_world_second",
+      "observed": "RATE_MISMATCH",
+      "expected": "RATE_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U02|1550357|4 no promotion",
+      "observed": "SOURCE_NOT_ISSUED",
+      "expected": "SOURCE_NOT_ISSUED",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U02|1550357|5 valid prior diagnostic",
+      "observed": "DIAGNOSTIC_VALID",
+      "expected": "DIAGNOSTIC_VALID",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U02|1550357|5 original no qualification",
+      "observed": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "expected": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U02|1550357|5 negative unit",
+      "observed": "UNIT_MISMATCH",
+      "expected": "UNIT_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U02|1550357|5 negative start",
+      "observed": "WINDOW_MISMATCH",
+      "expected": "WINDOW_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U02|1550357|5 negative runoff_upstream_m3",
+      "observed": "NONFINITE_OR_NEGATIVE",
+      "expected": "NONFINITE_OR_NEGATIVE",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U02|1550357|5 negative mean_m3_per_world_second",
+      "observed": "RATE_MISMATCH",
+      "expected": "RATE_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U02|1550357|5 no promotion",
+      "observed": "SOURCE_NOT_ISSUED",
+      "expected": "SOURCE_NOT_ISSUED",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U02|1550357|6 valid prior diagnostic",
+      "observed": "DIAGNOSTIC_VALID",
+      "expected": "DIAGNOSTIC_VALID",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U02|1550357|6 original no qualification",
+      "observed": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "expected": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U02|1550357|6 negative unit",
+      "observed": "UNIT_MISMATCH",
+      "expected": "UNIT_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U02|1550357|6 negative start",
+      "observed": "WINDOW_MISMATCH",
+      "expected": "WINDOW_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U02|1550357|6 negative runoff_upstream_m3",
+      "observed": "NONFINITE_OR_NEGATIVE",
+      "expected": "NONFINITE_OR_NEGATIVE",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U02|1550357|6 negative mean_m3_per_world_second",
+      "observed": "RATE_MISMATCH",
+      "expected": "RATE_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U02|1550357|6 no promotion",
+      "observed": "SOURCE_NOT_ISSUED",
+      "expected": "SOURCE_NOT_ISSUED",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U02|1550357|7 valid prior diagnostic",
+      "observed": "DIAGNOSTIC_VALID",
+      "expected": "DIAGNOSTIC_VALID",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U02|1550357|7 original no qualification",
+      "observed": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "expected": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U02|1550357|7 negative unit",
+      "observed": "UNIT_MISMATCH",
+      "expected": "UNIT_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U02|1550357|7 negative start",
+      "observed": "WINDOW_MISMATCH",
+      "expected": "WINDOW_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U02|1550357|7 negative runoff_upstream_m3",
+      "observed": "NONFINITE_OR_NEGATIVE",
+      "expected": "NONFINITE_OR_NEGATIVE",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U02|1550357|7 negative mean_m3_per_world_second",
+      "observed": "RATE_MISMATCH",
+      "expected": "RATE_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U02|1550357|7 no promotion",
+      "observed": "SOURCE_NOT_ISSUED",
+      "expected": "SOURCE_NOT_ISSUED",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U02|1550357|8 valid prior diagnostic",
+      "observed": "DIAGNOSTIC_VALID",
+      "expected": "DIAGNOSTIC_VALID",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U02|1550357|8 original no qualification",
+      "observed": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "expected": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U02|1550357|8 negative unit",
+      "observed": "UNIT_MISMATCH",
+      "expected": "UNIT_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U02|1550357|8 negative start",
+      "observed": "WINDOW_MISMATCH",
+      "expected": "WINDOW_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U02|1550357|8 negative runoff_upstream_m3",
+      "observed": "NONFINITE_OR_NEGATIVE",
+      "expected": "NONFINITE_OR_NEGATIVE",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U02|1550357|8 negative mean_m3_per_world_second",
+      "observed": "RATE_MISMATCH",
+      "expected": "RATE_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U02|1550357|8 no promotion",
+      "observed": "SOURCE_NOT_ISSUED",
+      "expected": "SOURCE_NOT_ISSUED",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U02|1550357|9 valid prior diagnostic",
+      "observed": "DIAGNOSTIC_VALID",
+      "expected": "DIAGNOSTIC_VALID",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U02|1550357|9 original no qualification",
+      "observed": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "expected": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U02|1550357|9 negative unit",
+      "observed": "UNIT_MISMATCH",
+      "expected": "UNIT_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U02|1550357|9 negative start",
+      "observed": "WINDOW_MISMATCH",
+      "expected": "WINDOW_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U02|1550357|9 negative runoff_upstream_m3",
+      "observed": "NONFINITE_OR_NEGATIVE",
+      "expected": "NONFINITE_OR_NEGATIVE",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U02|1550357|9 negative mean_m3_per_world_second",
+      "observed": "RATE_MISMATCH",
+      "expected": "RATE_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U02|1550357|9 no promotion",
+      "observed": "SOURCE_NOT_ISSUED",
+      "expected": "SOURCE_NOT_ISSUED",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U02|1550357|10 valid prior diagnostic",
+      "observed": "DIAGNOSTIC_VALID",
+      "expected": "DIAGNOSTIC_VALID",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U02|1550357|10 original no qualification",
+      "observed": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "expected": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U02|1550357|10 negative unit",
+      "observed": "UNIT_MISMATCH",
+      "expected": "UNIT_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U02|1550357|10 negative start",
+      "observed": "WINDOW_MISMATCH",
+      "expected": "WINDOW_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U02|1550357|10 negative runoff_upstream_m3",
+      "observed": "NONFINITE_OR_NEGATIVE",
+      "expected": "NONFINITE_OR_NEGATIVE",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U02|1550357|10 negative mean_m3_per_world_second",
+      "observed": "RATE_MISMATCH",
+      "expected": "RATE_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U02|1550357|10 no promotion",
+      "observed": "SOURCE_NOT_ISSUED",
+      "expected": "SOURCE_NOT_ISSUED",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U02|1550357|11 valid prior diagnostic",
+      "observed": "DIAGNOSTIC_VALID",
+      "expected": "DIAGNOSTIC_VALID",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U02|1550357|11 original no qualification",
+      "observed": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "expected": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U02|1550357|11 negative unit",
+      "observed": "UNIT_MISMATCH",
+      "expected": "UNIT_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U02|1550357|11 negative start",
+      "observed": "WINDOW_MISMATCH",
+      "expected": "WINDOW_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U02|1550357|11 negative runoff_upstream_m3",
+      "observed": "NONFINITE_OR_NEGATIVE",
+      "expected": "NONFINITE_OR_NEGATIVE",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U02|1550357|11 negative mean_m3_per_world_second",
+      "observed": "RATE_MISMATCH",
+      "expected": "RATE_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U02|1550357|11 no promotion",
+      "observed": "SOURCE_NOT_ISSUED",
+      "expected": "SOURCE_NOT_ISSUED",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U02|1550357|12 valid prior diagnostic",
+      "observed": "DIAGNOSTIC_VALID",
+      "expected": "DIAGNOSTIC_VALID",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U02|1550357|12 original no qualification",
+      "observed": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "expected": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U02|1550357|12 negative unit",
+      "observed": "UNIT_MISMATCH",
+      "expected": "UNIT_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U02|1550357|12 negative start",
+      "observed": "WINDOW_MISMATCH",
+      "expected": "WINDOW_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U02|1550357|12 negative runoff_upstream_m3",
+      "observed": "NONFINITE_OR_NEGATIVE",
+      "expected": "NONFINITE_OR_NEGATIVE",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U02|1550357|12 negative mean_m3_per_world_second",
+      "observed": "RATE_MISMATCH",
+      "expected": "RATE_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U02|1550357|12 no promotion",
+      "observed": "SOURCE_NOT_ISSUED",
+      "expected": "SOURCE_NOT_ISSUED",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U04|1508270|1 valid prior diagnostic",
+      "observed": "DIAGNOSTIC_VALID",
+      "expected": "DIAGNOSTIC_VALID",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U04|1508270|1 original no qualification",
+      "observed": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "expected": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U04|1508270|1 negative unit",
+      "observed": "UNIT_MISMATCH",
+      "expected": "UNIT_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U04|1508270|1 negative start",
+      "observed": "WINDOW_MISMATCH",
+      "expected": "WINDOW_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U04|1508270|1 negative runoff_upstream_m3",
+      "observed": "NONFINITE_OR_NEGATIVE",
+      "expected": "NONFINITE_OR_NEGATIVE",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U04|1508270|1 negative mean_m3_per_world_second",
+      "observed": "RATE_MISMATCH",
+      "expected": "RATE_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U04|1508270|1 no promotion",
+      "observed": "SOURCE_NOT_ISSUED",
+      "expected": "SOURCE_NOT_ISSUED",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U04|1508270|2 valid prior diagnostic",
+      "observed": "DIAGNOSTIC_VALID",
+      "expected": "DIAGNOSTIC_VALID",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U04|1508270|2 original no qualification",
+      "observed": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "expected": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U04|1508270|2 negative unit",
+      "observed": "UNIT_MISMATCH",
+      "expected": "UNIT_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U04|1508270|2 negative start",
+      "observed": "WINDOW_MISMATCH",
+      "expected": "WINDOW_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U04|1508270|2 negative runoff_upstream_m3",
+      "observed": "NONFINITE_OR_NEGATIVE",
+      "expected": "NONFINITE_OR_NEGATIVE",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U04|1508270|2 negative mean_m3_per_world_second",
+      "observed": "RATE_MISMATCH",
+      "expected": "RATE_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U04|1508270|2 no promotion",
+      "observed": "SOURCE_NOT_ISSUED",
+      "expected": "SOURCE_NOT_ISSUED",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U04|1508270|3 valid prior diagnostic",
+      "observed": "DIAGNOSTIC_VALID",
+      "expected": "DIAGNOSTIC_VALID",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U04|1508270|3 original no qualification",
+      "observed": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "expected": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U04|1508270|3 negative unit",
+      "observed": "UNIT_MISMATCH",
+      "expected": "UNIT_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U04|1508270|3 negative start",
+      "observed": "WINDOW_MISMATCH",
+      "expected": "WINDOW_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U04|1508270|3 negative runoff_upstream_m3",
+      "observed": "NONFINITE_OR_NEGATIVE",
+      "expected": "NONFINITE_OR_NEGATIVE",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U04|1508270|3 negative mean_m3_per_world_second",
+      "observed": "RATE_MISMATCH",
+      "expected": "RATE_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U04|1508270|3 no promotion",
+      "observed": "SOURCE_NOT_ISSUED",
+      "expected": "SOURCE_NOT_ISSUED",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U04|1508270|4 valid prior diagnostic",
+      "observed": "DIAGNOSTIC_VALID",
+      "expected": "DIAGNOSTIC_VALID",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U04|1508270|4 original no qualification",
+      "observed": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "expected": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U04|1508270|4 negative unit",
+      "observed": "UNIT_MISMATCH",
+      "expected": "UNIT_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U04|1508270|4 negative start",
+      "observed": "WINDOW_MISMATCH",
+      "expected": "WINDOW_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U04|1508270|4 negative runoff_upstream_m3",
+      "observed": "NONFINITE_OR_NEGATIVE",
+      "expected": "NONFINITE_OR_NEGATIVE",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U04|1508270|4 negative mean_m3_per_world_second",
+      "observed": "RATE_MISMATCH",
+      "expected": "RATE_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U04|1508270|4 no promotion",
+      "observed": "SOURCE_NOT_ISSUED",
+      "expected": "SOURCE_NOT_ISSUED",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U04|1508270|5 valid prior diagnostic",
+      "observed": "DIAGNOSTIC_VALID",
+      "expected": "DIAGNOSTIC_VALID",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U04|1508270|5 original no qualification",
+      "observed": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "expected": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U04|1508270|5 negative unit",
+      "observed": "UNIT_MISMATCH",
+      "expected": "UNIT_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U04|1508270|5 negative start",
+      "observed": "WINDOW_MISMATCH",
+      "expected": "WINDOW_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U04|1508270|5 negative runoff_upstream_m3",
+      "observed": "NONFINITE_OR_NEGATIVE",
+      "expected": "NONFINITE_OR_NEGATIVE",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U04|1508270|5 negative mean_m3_per_world_second",
+      "observed": "RATE_MISMATCH",
+      "expected": "RATE_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U04|1508270|5 no promotion",
+      "observed": "SOURCE_NOT_ISSUED",
+      "expected": "SOURCE_NOT_ISSUED",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U04|1508270|6 valid prior diagnostic",
+      "observed": "DIAGNOSTIC_VALID",
+      "expected": "DIAGNOSTIC_VALID",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U04|1508270|6 original no qualification",
+      "observed": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "expected": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U04|1508270|6 negative unit",
+      "observed": "UNIT_MISMATCH",
+      "expected": "UNIT_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U04|1508270|6 negative start",
+      "observed": "WINDOW_MISMATCH",
+      "expected": "WINDOW_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U04|1508270|6 negative runoff_upstream_m3",
+      "observed": "NONFINITE_OR_NEGATIVE",
+      "expected": "NONFINITE_OR_NEGATIVE",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U04|1508270|6 negative mean_m3_per_world_second",
+      "observed": "RATE_MISMATCH",
+      "expected": "RATE_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U04|1508270|6 no promotion",
+      "observed": "SOURCE_NOT_ISSUED",
+      "expected": "SOURCE_NOT_ISSUED",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U04|1508270|7 valid prior diagnostic",
+      "observed": "DIAGNOSTIC_VALID",
+      "expected": "DIAGNOSTIC_VALID",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U04|1508270|7 original no qualification",
+      "observed": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "expected": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U04|1508270|7 negative unit",
+      "observed": "UNIT_MISMATCH",
+      "expected": "UNIT_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U04|1508270|7 negative start",
+      "observed": "WINDOW_MISMATCH",
+      "expected": "WINDOW_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U04|1508270|7 negative runoff_upstream_m3",
+      "observed": "NONFINITE_OR_NEGATIVE",
+      "expected": "NONFINITE_OR_NEGATIVE",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U04|1508270|7 negative mean_m3_per_world_second",
+      "observed": "RATE_MISMATCH",
+      "expected": "RATE_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U04|1508270|7 no promotion",
+      "observed": "SOURCE_NOT_ISSUED",
+      "expected": "SOURCE_NOT_ISSUED",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U04|1508270|8 valid prior diagnostic",
+      "observed": "DIAGNOSTIC_VALID",
+      "expected": "DIAGNOSTIC_VALID",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U04|1508270|8 original no qualification",
+      "observed": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "expected": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U04|1508270|8 negative unit",
+      "observed": "UNIT_MISMATCH",
+      "expected": "UNIT_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U04|1508270|8 negative start",
+      "observed": "WINDOW_MISMATCH",
+      "expected": "WINDOW_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U04|1508270|8 negative runoff_upstream_m3",
+      "observed": "NONFINITE_OR_NEGATIVE",
+      "expected": "NONFINITE_OR_NEGATIVE",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U04|1508270|8 negative mean_m3_per_world_second",
+      "observed": "RATE_MISMATCH",
+      "expected": "RATE_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U04|1508270|8 no promotion",
+      "observed": "SOURCE_NOT_ISSUED",
+      "expected": "SOURCE_NOT_ISSUED",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U04|1508270|9 valid prior diagnostic",
+      "observed": "DIAGNOSTIC_VALID",
+      "expected": "DIAGNOSTIC_VALID",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U04|1508270|9 original no qualification",
+      "observed": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "expected": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U04|1508270|9 negative unit",
+      "observed": "UNIT_MISMATCH",
+      "expected": "UNIT_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U04|1508270|9 negative start",
+      "observed": "WINDOW_MISMATCH",
+      "expected": "WINDOW_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U04|1508270|9 negative runoff_upstream_m3",
+      "observed": "NONFINITE_OR_NEGATIVE",
+      "expected": "NONFINITE_OR_NEGATIVE",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U04|1508270|9 negative mean_m3_per_world_second",
+      "observed": "RATE_MISMATCH",
+      "expected": "RATE_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U04|1508270|9 no promotion",
+      "observed": "SOURCE_NOT_ISSUED",
+      "expected": "SOURCE_NOT_ISSUED",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U04|1508270|10 valid prior diagnostic",
+      "observed": "DIAGNOSTIC_VALID",
+      "expected": "DIAGNOSTIC_VALID",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U04|1508270|10 original no qualification",
+      "observed": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "expected": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U04|1508270|10 negative unit",
+      "observed": "UNIT_MISMATCH",
+      "expected": "UNIT_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U04|1508270|10 negative start",
+      "observed": "WINDOW_MISMATCH",
+      "expected": "WINDOW_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U04|1508270|10 negative runoff_upstream_m3",
+      "observed": "NONFINITE_OR_NEGATIVE",
+      "expected": "NONFINITE_OR_NEGATIVE",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U04|1508270|10 negative mean_m3_per_world_second",
+      "observed": "RATE_MISMATCH",
+      "expected": "RATE_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U04|1508270|10 no promotion",
+      "observed": "SOURCE_NOT_ISSUED",
+      "expected": "SOURCE_NOT_ISSUED",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U04|1508270|11 valid prior diagnostic",
+      "observed": "DIAGNOSTIC_VALID",
+      "expected": "DIAGNOSTIC_VALID",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U04|1508270|11 original no qualification",
+      "observed": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "expected": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U04|1508270|11 negative unit",
+      "observed": "UNIT_MISMATCH",
+      "expected": "UNIT_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U04|1508270|11 negative start",
+      "observed": "WINDOW_MISMATCH",
+      "expected": "WINDOW_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U04|1508270|11 negative runoff_upstream_m3",
+      "observed": "NONFINITE_OR_NEGATIVE",
+      "expected": "NONFINITE_OR_NEGATIVE",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U04|1508270|11 negative mean_m3_per_world_second",
+      "observed": "RATE_MISMATCH",
+      "expected": "RATE_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U04|1508270|11 no promotion",
+      "observed": "SOURCE_NOT_ISSUED",
+      "expected": "SOURCE_NOT_ISSUED",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U04|1508270|12 valid prior diagnostic",
+      "observed": "DIAGNOSTIC_VALID",
+      "expected": "DIAGNOSTIC_VALID",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U04|1508270|12 original no qualification",
+      "observed": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "expected": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U04|1508270|12 negative unit",
+      "observed": "UNIT_MISMATCH",
+      "expected": "UNIT_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U04|1508270|12 negative start",
+      "observed": "WINDOW_MISMATCH",
+      "expected": "WINDOW_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U04|1508270|12 negative runoff_upstream_m3",
+      "observed": "NONFINITE_OR_NEGATIVE",
+      "expected": "NONFINITE_OR_NEGATIVE",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U04|1508270|12 negative mean_m3_per_world_second",
+      "observed": "RATE_MISMATCH",
+      "expected": "RATE_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U04|1508270|12 no promotion",
+      "observed": "SOURCE_NOT_ISSUED",
+      "expected": "SOURCE_NOT_ISSUED",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U05|1241440|1 valid prior diagnostic",
+      "observed": "DIAGNOSTIC_VALID",
+      "expected": "DIAGNOSTIC_VALID",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U05|1241440|1 original no qualification",
+      "observed": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "expected": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U05|1241440|1 negative unit",
+      "observed": "UNIT_MISMATCH",
+      "expected": "UNIT_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U05|1241440|1 negative start",
+      "observed": "WINDOW_MISMATCH",
+      "expected": "WINDOW_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U05|1241440|1 negative runoff_upstream_m3",
+      "observed": "NONFINITE_OR_NEGATIVE",
+      "expected": "NONFINITE_OR_NEGATIVE",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U05|1241440|1 negative mean_m3_per_world_second",
+      "observed": "RATE_MISMATCH",
+      "expected": "RATE_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U05|1241440|1 no promotion",
+      "observed": "SOURCE_NOT_ISSUED",
+      "expected": "SOURCE_NOT_ISSUED",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U05|1241440|2 valid prior diagnostic",
+      "observed": "DIAGNOSTIC_VALID",
+      "expected": "DIAGNOSTIC_VALID",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U05|1241440|2 original no qualification",
+      "observed": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "expected": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U05|1241440|2 negative unit",
+      "observed": "UNIT_MISMATCH",
+      "expected": "UNIT_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U05|1241440|2 negative start",
+      "observed": "WINDOW_MISMATCH",
+      "expected": "WINDOW_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U05|1241440|2 negative runoff_upstream_m3",
+      "observed": "NONFINITE_OR_NEGATIVE",
+      "expected": "NONFINITE_OR_NEGATIVE",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U05|1241440|2 negative mean_m3_per_world_second",
+      "observed": "RATE_MISMATCH",
+      "expected": "RATE_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U05|1241440|2 no promotion",
+      "observed": "SOURCE_NOT_ISSUED",
+      "expected": "SOURCE_NOT_ISSUED",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U05|1241440|3 valid prior diagnostic",
+      "observed": "DIAGNOSTIC_VALID",
+      "expected": "DIAGNOSTIC_VALID",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U05|1241440|3 original no qualification",
+      "observed": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "expected": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U05|1241440|3 negative unit",
+      "observed": "UNIT_MISMATCH",
+      "expected": "UNIT_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U05|1241440|3 negative start",
+      "observed": "WINDOW_MISMATCH",
+      "expected": "WINDOW_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U05|1241440|3 negative runoff_upstream_m3",
+      "observed": "NONFINITE_OR_NEGATIVE",
+      "expected": "NONFINITE_OR_NEGATIVE",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U05|1241440|3 negative mean_m3_per_world_second",
+      "observed": "RATE_MISMATCH",
+      "expected": "RATE_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U05|1241440|3 no promotion",
+      "observed": "SOURCE_NOT_ISSUED",
+      "expected": "SOURCE_NOT_ISSUED",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U05|1241440|4 valid prior diagnostic",
+      "observed": "DIAGNOSTIC_VALID",
+      "expected": "DIAGNOSTIC_VALID",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U05|1241440|4 original no qualification",
+      "observed": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "expected": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U05|1241440|4 negative unit",
+      "observed": "UNIT_MISMATCH",
+      "expected": "UNIT_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U05|1241440|4 negative start",
+      "observed": "WINDOW_MISMATCH",
+      "expected": "WINDOW_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U05|1241440|4 negative runoff_upstream_m3",
+      "observed": "NONFINITE_OR_NEGATIVE",
+      "expected": "NONFINITE_OR_NEGATIVE",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U05|1241440|4 negative mean_m3_per_world_second",
+      "observed": "RATE_MISMATCH",
+      "expected": "RATE_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U05|1241440|4 no promotion",
+      "observed": "SOURCE_NOT_ISSUED",
+      "expected": "SOURCE_NOT_ISSUED",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U05|1241440|5 valid prior diagnostic",
+      "observed": "DIAGNOSTIC_VALID",
+      "expected": "DIAGNOSTIC_VALID",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U05|1241440|5 original no qualification",
+      "observed": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "expected": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U05|1241440|5 negative unit",
+      "observed": "UNIT_MISMATCH",
+      "expected": "UNIT_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U05|1241440|5 negative start",
+      "observed": "WINDOW_MISMATCH",
+      "expected": "WINDOW_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U05|1241440|5 negative runoff_upstream_m3",
+      "observed": "NONFINITE_OR_NEGATIVE",
+      "expected": "NONFINITE_OR_NEGATIVE",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U05|1241440|5 negative mean_m3_per_world_second",
+      "observed": "RATE_MISMATCH",
+      "expected": "RATE_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U05|1241440|5 no promotion",
+      "observed": "SOURCE_NOT_ISSUED",
+      "expected": "SOURCE_NOT_ISSUED",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U05|1241440|6 valid prior diagnostic",
+      "observed": "DIAGNOSTIC_VALID",
+      "expected": "DIAGNOSTIC_VALID",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U05|1241440|6 original no qualification",
+      "observed": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "expected": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U05|1241440|6 negative unit",
+      "observed": "UNIT_MISMATCH",
+      "expected": "UNIT_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U05|1241440|6 negative start",
+      "observed": "WINDOW_MISMATCH",
+      "expected": "WINDOW_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U05|1241440|6 negative runoff_upstream_m3",
+      "observed": "NONFINITE_OR_NEGATIVE",
+      "expected": "NONFINITE_OR_NEGATIVE",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U05|1241440|6 negative mean_m3_per_world_second",
+      "observed": "RATE_MISMATCH",
+      "expected": "RATE_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U05|1241440|6 no promotion",
+      "observed": "SOURCE_NOT_ISSUED",
+      "expected": "SOURCE_NOT_ISSUED",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U05|1241440|7 valid prior diagnostic",
+      "observed": "DIAGNOSTIC_VALID",
+      "expected": "DIAGNOSTIC_VALID",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U05|1241440|7 original no qualification",
+      "observed": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "expected": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U05|1241440|7 negative unit",
+      "observed": "UNIT_MISMATCH",
+      "expected": "UNIT_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U05|1241440|7 negative start",
+      "observed": "WINDOW_MISMATCH",
+      "expected": "WINDOW_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U05|1241440|7 negative runoff_upstream_m3",
+      "observed": "NONFINITE_OR_NEGATIVE",
+      "expected": "NONFINITE_OR_NEGATIVE",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U05|1241440|7 negative mean_m3_per_world_second",
+      "observed": "RATE_MISMATCH",
+      "expected": "RATE_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U05|1241440|7 no promotion",
+      "observed": "SOURCE_NOT_ISSUED",
+      "expected": "SOURCE_NOT_ISSUED",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U05|1241440|8 valid prior diagnostic",
+      "observed": "DIAGNOSTIC_VALID",
+      "expected": "DIAGNOSTIC_VALID",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U05|1241440|8 original no qualification",
+      "observed": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "expected": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U05|1241440|8 negative unit",
+      "observed": "UNIT_MISMATCH",
+      "expected": "UNIT_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U05|1241440|8 negative start",
+      "observed": "WINDOW_MISMATCH",
+      "expected": "WINDOW_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U05|1241440|8 negative runoff_upstream_m3",
+      "observed": "NONFINITE_OR_NEGATIVE",
+      "expected": "NONFINITE_OR_NEGATIVE",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U05|1241440|8 negative mean_m3_per_world_second",
+      "observed": "RATE_MISMATCH",
+      "expected": "RATE_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U05|1241440|8 no promotion",
+      "observed": "SOURCE_NOT_ISSUED",
+      "expected": "SOURCE_NOT_ISSUED",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U05|1241440|9 valid prior diagnostic",
+      "observed": "DIAGNOSTIC_VALID",
+      "expected": "DIAGNOSTIC_VALID",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U05|1241440|9 original no qualification",
+      "observed": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "expected": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U05|1241440|9 negative unit",
+      "observed": "UNIT_MISMATCH",
+      "expected": "UNIT_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U05|1241440|9 negative start",
+      "observed": "WINDOW_MISMATCH",
+      "expected": "WINDOW_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U05|1241440|9 negative runoff_upstream_m3",
+      "observed": "NONFINITE_OR_NEGATIVE",
+      "expected": "NONFINITE_OR_NEGATIVE",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U05|1241440|9 negative mean_m3_per_world_second",
+      "observed": "RATE_MISMATCH",
+      "expected": "RATE_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U05|1241440|9 no promotion",
+      "observed": "SOURCE_NOT_ISSUED",
+      "expected": "SOURCE_NOT_ISSUED",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U05|1241440|10 valid prior diagnostic",
+      "observed": "DIAGNOSTIC_VALID",
+      "expected": "DIAGNOSTIC_VALID",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U05|1241440|10 original no qualification",
+      "observed": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "expected": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U05|1241440|10 negative unit",
+      "observed": "UNIT_MISMATCH",
+      "expected": "UNIT_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U05|1241440|10 negative start",
+      "observed": "WINDOW_MISMATCH",
+      "expected": "WINDOW_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U05|1241440|10 negative runoff_upstream_m3",
+      "observed": "NONFINITE_OR_NEGATIVE",
+      "expected": "NONFINITE_OR_NEGATIVE",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U05|1241440|10 negative mean_m3_per_world_second",
+      "observed": "RATE_MISMATCH",
+      "expected": "RATE_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U05|1241440|10 no promotion",
+      "observed": "SOURCE_NOT_ISSUED",
+      "expected": "SOURCE_NOT_ISSUED",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U05|1241440|11 valid prior diagnostic",
+      "observed": "DIAGNOSTIC_VALID",
+      "expected": "DIAGNOSTIC_VALID",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U05|1241440|11 original no qualification",
+      "observed": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "expected": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U05|1241440|11 negative unit",
+      "observed": "UNIT_MISMATCH",
+      "expected": "UNIT_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U05|1241440|11 negative start",
+      "observed": "WINDOW_MISMATCH",
+      "expected": "WINDOW_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U05|1241440|11 negative runoff_upstream_m3",
+      "observed": "NONFINITE_OR_NEGATIVE",
+      "expected": "NONFINITE_OR_NEGATIVE",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U05|1241440|11 negative mean_m3_per_world_second",
+      "observed": "RATE_MISMATCH",
+      "expected": "RATE_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U05|1241440|11 no promotion",
+      "observed": "SOURCE_NOT_ISSUED",
+      "expected": "SOURCE_NOT_ISSUED",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U05|1241440|12 valid prior diagnostic",
+      "observed": "DIAGNOSTIC_VALID",
+      "expected": "DIAGNOSTIC_VALID",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U05|1241440|12 original no qualification",
+      "observed": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "expected": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U05|1241440|12 negative unit",
+      "observed": "UNIT_MISMATCH",
+      "expected": "UNIT_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U05|1241440|12 negative start",
+      "observed": "WINDOW_MISMATCH",
+      "expected": "WINDOW_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U05|1241440|12 negative runoff_upstream_m3",
+      "observed": "NONFINITE_OR_NEGATIVE",
+      "expected": "NONFINITE_OR_NEGATIVE",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U05|1241440|12 negative mean_m3_per_world_second",
+      "observed": "RATE_MISMATCH",
+      "expected": "RATE_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U05|1241440|12 no promotion",
+      "observed": "SOURCE_NOT_ISSUED",
+      "expected": "SOURCE_NOT_ISSUED",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U06|605443|1 valid prior diagnostic",
+      "observed": "DIAGNOSTIC_VALID",
+      "expected": "DIAGNOSTIC_VALID",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U06|605443|1 original no qualification",
+      "observed": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "expected": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U06|605443|1 negative unit",
+      "observed": "UNIT_MISMATCH",
+      "expected": "UNIT_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U06|605443|1 negative start",
+      "observed": "WINDOW_MISMATCH",
+      "expected": "WINDOW_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U06|605443|1 negative runoff_upstream_m3",
+      "observed": "NONFINITE_OR_NEGATIVE",
+      "expected": "NONFINITE_OR_NEGATIVE",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U06|605443|1 negative mean_m3_per_world_second",
+      "observed": "RATE_MISMATCH",
+      "expected": "RATE_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U06|605443|1 no promotion",
+      "observed": "SOURCE_NOT_ISSUED",
+      "expected": "SOURCE_NOT_ISSUED",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U06|605443|2 valid prior diagnostic",
+      "observed": "DIAGNOSTIC_VALID",
+      "expected": "DIAGNOSTIC_VALID",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U06|605443|2 original no qualification",
+      "observed": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "expected": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U06|605443|2 negative unit",
+      "observed": "UNIT_MISMATCH",
+      "expected": "UNIT_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U06|605443|2 negative start",
+      "observed": "WINDOW_MISMATCH",
+      "expected": "WINDOW_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U06|605443|2 negative runoff_upstream_m3",
+      "observed": "NONFINITE_OR_NEGATIVE",
+      "expected": "NONFINITE_OR_NEGATIVE",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U06|605443|2 negative mean_m3_per_world_second",
+      "observed": "RATE_MISMATCH",
+      "expected": "RATE_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U06|605443|2 no promotion",
+      "observed": "SOURCE_NOT_ISSUED",
+      "expected": "SOURCE_NOT_ISSUED",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U06|605443|3 valid prior diagnostic",
+      "observed": "DIAGNOSTIC_VALID",
+      "expected": "DIAGNOSTIC_VALID",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U06|605443|3 original no qualification",
+      "observed": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "expected": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U06|605443|3 negative unit",
+      "observed": "UNIT_MISMATCH",
+      "expected": "UNIT_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U06|605443|3 negative start",
+      "observed": "WINDOW_MISMATCH",
+      "expected": "WINDOW_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U06|605443|3 negative runoff_upstream_m3",
+      "observed": "NONFINITE_OR_NEGATIVE",
+      "expected": "NONFINITE_OR_NEGATIVE",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U06|605443|3 negative mean_m3_per_world_second",
+      "observed": "RATE_MISMATCH",
+      "expected": "RATE_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U06|605443|3 no promotion",
+      "observed": "SOURCE_NOT_ISSUED",
+      "expected": "SOURCE_NOT_ISSUED",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U06|605443|4 valid prior diagnostic",
+      "observed": "DIAGNOSTIC_VALID",
+      "expected": "DIAGNOSTIC_VALID",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U06|605443|4 original no qualification",
+      "observed": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "expected": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U06|605443|4 negative unit",
+      "observed": "UNIT_MISMATCH",
+      "expected": "UNIT_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U06|605443|4 negative start",
+      "observed": "WINDOW_MISMATCH",
+      "expected": "WINDOW_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U06|605443|4 negative runoff_upstream_m3",
+      "observed": "NONFINITE_OR_NEGATIVE",
+      "expected": "NONFINITE_OR_NEGATIVE",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U06|605443|4 negative mean_m3_per_world_second",
+      "observed": "RATE_MISMATCH",
+      "expected": "RATE_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U06|605443|4 no promotion",
+      "observed": "SOURCE_NOT_ISSUED",
+      "expected": "SOURCE_NOT_ISSUED",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U06|605443|5 valid prior diagnostic",
+      "observed": "DIAGNOSTIC_VALID",
+      "expected": "DIAGNOSTIC_VALID",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U06|605443|5 original no qualification",
+      "observed": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "expected": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U06|605443|5 negative unit",
+      "observed": "UNIT_MISMATCH",
+      "expected": "UNIT_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U06|605443|5 negative start",
+      "observed": "WINDOW_MISMATCH",
+      "expected": "WINDOW_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U06|605443|5 negative runoff_upstream_m3",
+      "observed": "NONFINITE_OR_NEGATIVE",
+      "expected": "NONFINITE_OR_NEGATIVE",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U06|605443|5 negative mean_m3_per_world_second",
+      "observed": "RATE_MISMATCH",
+      "expected": "RATE_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U06|605443|5 no promotion",
+      "observed": "SOURCE_NOT_ISSUED",
+      "expected": "SOURCE_NOT_ISSUED",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U06|605443|6 valid prior diagnostic",
+      "observed": "DIAGNOSTIC_VALID",
+      "expected": "DIAGNOSTIC_VALID",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U06|605443|6 original no qualification",
+      "observed": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "expected": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U06|605443|6 negative unit",
+      "observed": "UNIT_MISMATCH",
+      "expected": "UNIT_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U06|605443|6 negative start",
+      "observed": "WINDOW_MISMATCH",
+      "expected": "WINDOW_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U06|605443|6 negative runoff_upstream_m3",
+      "observed": "NONFINITE_OR_NEGATIVE",
+      "expected": "NONFINITE_OR_NEGATIVE",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U06|605443|6 negative mean_m3_per_world_second",
+      "observed": "RATE_MISMATCH",
+      "expected": "RATE_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U06|605443|6 no promotion",
+      "observed": "SOURCE_NOT_ISSUED",
+      "expected": "SOURCE_NOT_ISSUED",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U06|605443|7 valid prior diagnostic",
+      "observed": "DIAGNOSTIC_VALID",
+      "expected": "DIAGNOSTIC_VALID",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U06|605443|7 original no qualification",
+      "observed": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "expected": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U06|605443|7 negative unit",
+      "observed": "UNIT_MISMATCH",
+      "expected": "UNIT_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U06|605443|7 negative start",
+      "observed": "WINDOW_MISMATCH",
+      "expected": "WINDOW_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U06|605443|7 negative runoff_upstream_m3",
+      "observed": "NONFINITE_OR_NEGATIVE",
+      "expected": "NONFINITE_OR_NEGATIVE",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U06|605443|7 negative mean_m3_per_world_second",
+      "observed": "RATE_MISMATCH",
+      "expected": "RATE_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U06|605443|7 no promotion",
+      "observed": "SOURCE_NOT_ISSUED",
+      "expected": "SOURCE_NOT_ISSUED",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U06|605443|8 valid prior diagnostic",
+      "observed": "DIAGNOSTIC_VALID",
+      "expected": "DIAGNOSTIC_VALID",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U06|605443|8 original no qualification",
+      "observed": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "expected": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U06|605443|8 negative unit",
+      "observed": "UNIT_MISMATCH",
+      "expected": "UNIT_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U06|605443|8 negative start",
+      "observed": "WINDOW_MISMATCH",
+      "expected": "WINDOW_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U06|605443|8 negative runoff_upstream_m3",
+      "observed": "NONFINITE_OR_NEGATIVE",
+      "expected": "NONFINITE_OR_NEGATIVE",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U06|605443|8 negative mean_m3_per_world_second",
+      "observed": "RATE_MISMATCH",
+      "expected": "RATE_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U06|605443|8 no promotion",
+      "observed": "SOURCE_NOT_ISSUED",
+      "expected": "SOURCE_NOT_ISSUED",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U06|605443|9 valid prior diagnostic",
+      "observed": "DIAGNOSTIC_VALID",
+      "expected": "DIAGNOSTIC_VALID",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U06|605443|9 original no qualification",
+      "observed": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "expected": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U06|605443|9 negative unit",
+      "observed": "UNIT_MISMATCH",
+      "expected": "UNIT_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U06|605443|9 negative start",
+      "observed": "WINDOW_MISMATCH",
+      "expected": "WINDOW_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U06|605443|9 negative runoff_upstream_m3",
+      "observed": "NONFINITE_OR_NEGATIVE",
+      "expected": "NONFINITE_OR_NEGATIVE",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U06|605443|9 negative mean_m3_per_world_second",
+      "observed": "RATE_MISMATCH",
+      "expected": "RATE_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U06|605443|9 no promotion",
+      "observed": "SOURCE_NOT_ISSUED",
+      "expected": "SOURCE_NOT_ISSUED",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U06|605443|10 valid prior diagnostic",
+      "observed": "DIAGNOSTIC_VALID",
+      "expected": "DIAGNOSTIC_VALID",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U06|605443|10 original no qualification",
+      "observed": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "expected": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U06|605443|10 negative unit",
+      "observed": "UNIT_MISMATCH",
+      "expected": "UNIT_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U06|605443|10 negative start",
+      "observed": "WINDOW_MISMATCH",
+      "expected": "WINDOW_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U06|605443|10 negative runoff_upstream_m3",
+      "observed": "NONFINITE_OR_NEGATIVE",
+      "expected": "NONFINITE_OR_NEGATIVE",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U06|605443|10 negative mean_m3_per_world_second",
+      "observed": "RATE_MISMATCH",
+      "expected": "RATE_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U06|605443|10 no promotion",
+      "observed": "SOURCE_NOT_ISSUED",
+      "expected": "SOURCE_NOT_ISSUED",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U06|605443|11 valid prior diagnostic",
+      "observed": "DIAGNOSTIC_VALID",
+      "expected": "DIAGNOSTIC_VALID",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U06|605443|11 original no qualification",
+      "observed": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "expected": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U06|605443|11 negative unit",
+      "observed": "UNIT_MISMATCH",
+      "expected": "UNIT_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U06|605443|11 negative start",
+      "observed": "WINDOW_MISMATCH",
+      "expected": "WINDOW_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U06|605443|11 negative runoff_upstream_m3",
+      "observed": "NONFINITE_OR_NEGATIVE",
+      "expected": "NONFINITE_OR_NEGATIVE",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U06|605443|11 negative mean_m3_per_world_second",
+      "observed": "RATE_MISMATCH",
+      "expected": "RATE_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U06|605443|11 no promotion",
+      "observed": "SOURCE_NOT_ISSUED",
+      "expected": "SOURCE_NOT_ISSUED",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U06|605443|12 valid prior diagnostic",
+      "observed": "DIAGNOSTIC_VALID",
+      "expected": "DIAGNOSTIC_VALID",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U06|605443|12 original no qualification",
+      "observed": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "expected": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U06|605443|12 negative unit",
+      "observed": "UNIT_MISMATCH",
+      "expected": "UNIT_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U06|605443|12 negative start",
+      "observed": "WINDOW_MISMATCH",
+      "expected": "WINDOW_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U06|605443|12 negative runoff_upstream_m3",
+      "observed": "NONFINITE_OR_NEGATIVE",
+      "expected": "NONFINITE_OR_NEGATIVE",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U06|605443|12 negative mean_m3_per_world_second",
+      "observed": "RATE_MISMATCH",
+      "expected": "RATE_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U06|605443|12 no promotion",
+      "observed": "SOURCE_NOT_ISSUED",
+      "expected": "SOURCE_NOT_ISSUED",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U07|1445319|1 valid prior diagnostic",
+      "observed": "DIAGNOSTIC_VALID",
+      "expected": "DIAGNOSTIC_VALID",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U07|1445319|1 original no qualification",
+      "observed": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "expected": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U07|1445319|1 negative unit",
+      "observed": "UNIT_MISMATCH",
+      "expected": "UNIT_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U07|1445319|1 negative start",
+      "observed": "WINDOW_MISMATCH",
+      "expected": "WINDOW_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U07|1445319|1 negative runoff_upstream_m3",
+      "observed": "NONFINITE_OR_NEGATIVE",
+      "expected": "NONFINITE_OR_NEGATIVE",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U07|1445319|1 negative mean_m3_per_world_second",
+      "observed": "RATE_MISMATCH",
+      "expected": "RATE_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U07|1445319|1 no promotion",
+      "observed": "SOURCE_NOT_ISSUED",
+      "expected": "SOURCE_NOT_ISSUED",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U07|1445319|2 valid prior diagnostic",
+      "observed": "DIAGNOSTIC_VALID",
+      "expected": "DIAGNOSTIC_VALID",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U07|1445319|2 original no qualification",
+      "observed": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "expected": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U07|1445319|2 negative unit",
+      "observed": "UNIT_MISMATCH",
+      "expected": "UNIT_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U07|1445319|2 negative start",
+      "observed": "WINDOW_MISMATCH",
+      "expected": "WINDOW_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U07|1445319|2 negative runoff_upstream_m3",
+      "observed": "NONFINITE_OR_NEGATIVE",
+      "expected": "NONFINITE_OR_NEGATIVE",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U07|1445319|2 negative mean_m3_per_world_second",
+      "observed": "RATE_MISMATCH",
+      "expected": "RATE_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U07|1445319|2 no promotion",
+      "observed": "SOURCE_NOT_ISSUED",
+      "expected": "SOURCE_NOT_ISSUED",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U07|1445319|3 valid prior diagnostic",
+      "observed": "DIAGNOSTIC_VALID",
+      "expected": "DIAGNOSTIC_VALID",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U07|1445319|3 original no qualification",
+      "observed": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "expected": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U07|1445319|3 negative unit",
+      "observed": "UNIT_MISMATCH",
+      "expected": "UNIT_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U07|1445319|3 negative start",
+      "observed": "WINDOW_MISMATCH",
+      "expected": "WINDOW_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U07|1445319|3 negative runoff_upstream_m3",
+      "observed": "NONFINITE_OR_NEGATIVE",
+      "expected": "NONFINITE_OR_NEGATIVE",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U07|1445319|3 negative mean_m3_per_world_second",
+      "observed": "RATE_MISMATCH",
+      "expected": "RATE_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U07|1445319|3 no promotion",
+      "observed": "SOURCE_NOT_ISSUED",
+      "expected": "SOURCE_NOT_ISSUED",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U07|1445319|4 valid prior diagnostic",
+      "observed": "DIAGNOSTIC_VALID",
+      "expected": "DIAGNOSTIC_VALID",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U07|1445319|4 original no qualification",
+      "observed": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "expected": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U07|1445319|4 negative unit",
+      "observed": "UNIT_MISMATCH",
+      "expected": "UNIT_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U07|1445319|4 negative start",
+      "observed": "WINDOW_MISMATCH",
+      "expected": "WINDOW_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U07|1445319|4 negative runoff_upstream_m3",
+      "observed": "NONFINITE_OR_NEGATIVE",
+      "expected": "NONFINITE_OR_NEGATIVE",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U07|1445319|4 negative mean_m3_per_world_second",
+      "observed": "RATE_MISMATCH",
+      "expected": "RATE_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U07|1445319|4 no promotion",
+      "observed": "SOURCE_NOT_ISSUED",
+      "expected": "SOURCE_NOT_ISSUED",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U07|1445319|5 valid prior diagnostic",
+      "observed": "DIAGNOSTIC_VALID",
+      "expected": "DIAGNOSTIC_VALID",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U07|1445319|5 original no qualification",
+      "observed": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "expected": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U07|1445319|5 negative unit",
+      "observed": "UNIT_MISMATCH",
+      "expected": "UNIT_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U07|1445319|5 negative start",
+      "observed": "WINDOW_MISMATCH",
+      "expected": "WINDOW_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U07|1445319|5 negative runoff_upstream_m3",
+      "observed": "NONFINITE_OR_NEGATIVE",
+      "expected": "NONFINITE_OR_NEGATIVE",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U07|1445319|5 negative mean_m3_per_world_second",
+      "observed": "RATE_MISMATCH",
+      "expected": "RATE_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U07|1445319|5 no promotion",
+      "observed": "SOURCE_NOT_ISSUED",
+      "expected": "SOURCE_NOT_ISSUED",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U07|1445319|6 valid prior diagnostic",
+      "observed": "DIAGNOSTIC_VALID",
+      "expected": "DIAGNOSTIC_VALID",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U07|1445319|6 original no qualification",
+      "observed": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "expected": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U07|1445319|6 negative unit",
+      "observed": "UNIT_MISMATCH",
+      "expected": "UNIT_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U07|1445319|6 negative start",
+      "observed": "WINDOW_MISMATCH",
+      "expected": "WINDOW_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U07|1445319|6 negative runoff_upstream_m3",
+      "observed": "NONFINITE_OR_NEGATIVE",
+      "expected": "NONFINITE_OR_NEGATIVE",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U07|1445319|6 negative mean_m3_per_world_second",
+      "observed": "RATE_MISMATCH",
+      "expected": "RATE_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U07|1445319|6 no promotion",
+      "observed": "SOURCE_NOT_ISSUED",
+      "expected": "SOURCE_NOT_ISSUED",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U07|1445319|7 valid prior diagnostic",
+      "observed": "DIAGNOSTIC_VALID",
+      "expected": "DIAGNOSTIC_VALID",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U07|1445319|7 original no qualification",
+      "observed": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "expected": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U07|1445319|7 negative unit",
+      "observed": "UNIT_MISMATCH",
+      "expected": "UNIT_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U07|1445319|7 negative start",
+      "observed": "WINDOW_MISMATCH",
+      "expected": "WINDOW_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U07|1445319|7 negative runoff_upstream_m3",
+      "observed": "NONFINITE_OR_NEGATIVE",
+      "expected": "NONFINITE_OR_NEGATIVE",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U07|1445319|7 negative mean_m3_per_world_second",
+      "observed": "RATE_MISMATCH",
+      "expected": "RATE_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U07|1445319|7 no promotion",
+      "observed": "SOURCE_NOT_ISSUED",
+      "expected": "SOURCE_NOT_ISSUED",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U07|1445319|8 valid prior diagnostic",
+      "observed": "DIAGNOSTIC_VALID",
+      "expected": "DIAGNOSTIC_VALID",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U07|1445319|8 original no qualification",
+      "observed": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "expected": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U07|1445319|8 negative unit",
+      "observed": "UNIT_MISMATCH",
+      "expected": "UNIT_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U07|1445319|8 negative start",
+      "observed": "WINDOW_MISMATCH",
+      "expected": "WINDOW_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U07|1445319|8 negative runoff_upstream_m3",
+      "observed": "NONFINITE_OR_NEGATIVE",
+      "expected": "NONFINITE_OR_NEGATIVE",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U07|1445319|8 negative mean_m3_per_world_second",
+      "observed": "RATE_MISMATCH",
+      "expected": "RATE_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U07|1445319|8 no promotion",
+      "observed": "SOURCE_NOT_ISSUED",
+      "expected": "SOURCE_NOT_ISSUED",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U07|1445319|9 valid prior diagnostic",
+      "observed": "DIAGNOSTIC_VALID",
+      "expected": "DIAGNOSTIC_VALID",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U07|1445319|9 original no qualification",
+      "observed": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "expected": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U07|1445319|9 negative unit",
+      "observed": "UNIT_MISMATCH",
+      "expected": "UNIT_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U07|1445319|9 negative start",
+      "observed": "WINDOW_MISMATCH",
+      "expected": "WINDOW_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U07|1445319|9 negative runoff_upstream_m3",
+      "observed": "NONFINITE_OR_NEGATIVE",
+      "expected": "NONFINITE_OR_NEGATIVE",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U07|1445319|9 negative mean_m3_per_world_second",
+      "observed": "RATE_MISMATCH",
+      "expected": "RATE_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U07|1445319|9 no promotion",
+      "observed": "SOURCE_NOT_ISSUED",
+      "expected": "SOURCE_NOT_ISSUED",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U07|1445319|10 valid prior diagnostic",
+      "observed": "DIAGNOSTIC_VALID",
+      "expected": "DIAGNOSTIC_VALID",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U07|1445319|10 original no qualification",
+      "observed": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "expected": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U07|1445319|10 negative unit",
+      "observed": "UNIT_MISMATCH",
+      "expected": "UNIT_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U07|1445319|10 negative start",
+      "observed": "WINDOW_MISMATCH",
+      "expected": "WINDOW_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U07|1445319|10 negative runoff_upstream_m3",
+      "observed": "NONFINITE_OR_NEGATIVE",
+      "expected": "NONFINITE_OR_NEGATIVE",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U07|1445319|10 negative mean_m3_per_world_second",
+      "observed": "RATE_MISMATCH",
+      "expected": "RATE_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U07|1445319|10 no promotion",
+      "observed": "SOURCE_NOT_ISSUED",
+      "expected": "SOURCE_NOT_ISSUED",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U07|1445319|11 valid prior diagnostic",
+      "observed": "DIAGNOSTIC_VALID",
+      "expected": "DIAGNOSTIC_VALID",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U07|1445319|11 original no qualification",
+      "observed": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "expected": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U07|1445319|11 negative unit",
+      "observed": "UNIT_MISMATCH",
+      "expected": "UNIT_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U07|1445319|11 negative start",
+      "observed": "WINDOW_MISMATCH",
+      "expected": "WINDOW_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U07|1445319|11 negative runoff_upstream_m3",
+      "observed": "NONFINITE_OR_NEGATIVE",
+      "expected": "NONFINITE_OR_NEGATIVE",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U07|1445319|11 negative mean_m3_per_world_second",
+      "observed": "RATE_MISMATCH",
+      "expected": "RATE_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U07|1445319|11 no promotion",
+      "observed": "SOURCE_NOT_ISSUED",
+      "expected": "SOURCE_NOT_ISSUED",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U07|1445319|12 valid prior diagnostic",
+      "observed": "DIAGNOSTIC_VALID",
+      "expected": "DIAGNOSTIC_VALID",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U07|1445319|12 original no qualification",
+      "observed": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "expected": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U07|1445319|12 negative unit",
+      "observed": "UNIT_MISMATCH",
+      "expected": "UNIT_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U07|1445319|12 negative start",
+      "observed": "WINDOW_MISMATCH",
+      "expected": "WINDOW_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U07|1445319|12 negative runoff_upstream_m3",
+      "observed": "NONFINITE_OR_NEGATIVE",
+      "expected": "NONFINITE_OR_NEGATIVE",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U07|1445319|12 negative mean_m3_per_world_second",
+      "observed": "RATE_MISMATCH",
+      "expected": "RATE_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U07|1445319|12 no promotion",
+      "observed": "SOURCE_NOT_ISSUED",
+      "expected": "SOURCE_NOT_ISSUED",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C02|1037440|1 valid prior diagnostic",
+      "observed": "DIAGNOSTIC_VALID",
+      "expected": "DIAGNOSTIC_VALID",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C02|1037440|1 original no qualification",
+      "observed": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "expected": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C02|1037440|1 negative unit",
+      "observed": "UNIT_MISMATCH",
+      "expected": "UNIT_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C02|1037440|1 negative start",
+      "observed": "WINDOW_MISMATCH",
+      "expected": "WINDOW_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C02|1037440|1 negative runoff_upstream_m3",
+      "observed": "NONFINITE_OR_NEGATIVE",
+      "expected": "NONFINITE_OR_NEGATIVE",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C02|1037440|1 negative mean_m3_per_world_second",
+      "observed": "RATE_MISMATCH",
+      "expected": "RATE_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C02|1037440|1 no promotion",
+      "observed": "SOURCE_NOT_ISSUED",
+      "expected": "SOURCE_NOT_ISSUED",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C02|1037440|2 valid prior diagnostic",
+      "observed": "DIAGNOSTIC_VALID",
+      "expected": "DIAGNOSTIC_VALID",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C02|1037440|2 original no qualification",
+      "observed": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "expected": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C02|1037440|2 negative unit",
+      "observed": "UNIT_MISMATCH",
+      "expected": "UNIT_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C02|1037440|2 negative start",
+      "observed": "WINDOW_MISMATCH",
+      "expected": "WINDOW_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C02|1037440|2 negative runoff_upstream_m3",
+      "observed": "NONFINITE_OR_NEGATIVE",
+      "expected": "NONFINITE_OR_NEGATIVE",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C02|1037440|2 negative mean_m3_per_world_second",
+      "observed": "RATE_MISMATCH",
+      "expected": "RATE_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C02|1037440|2 no promotion",
+      "observed": "SOURCE_NOT_ISSUED",
+      "expected": "SOURCE_NOT_ISSUED",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C02|1037440|3 valid prior diagnostic",
+      "observed": "DIAGNOSTIC_VALID",
+      "expected": "DIAGNOSTIC_VALID",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C02|1037440|3 original no qualification",
+      "observed": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "expected": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C02|1037440|3 negative unit",
+      "observed": "UNIT_MISMATCH",
+      "expected": "UNIT_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C02|1037440|3 negative start",
+      "observed": "WINDOW_MISMATCH",
+      "expected": "WINDOW_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C02|1037440|3 negative runoff_upstream_m3",
+      "observed": "NONFINITE_OR_NEGATIVE",
+      "expected": "NONFINITE_OR_NEGATIVE",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C02|1037440|3 negative mean_m3_per_world_second",
+      "observed": "RATE_MISMATCH",
+      "expected": "RATE_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C02|1037440|3 no promotion",
+      "observed": "SOURCE_NOT_ISSUED",
+      "expected": "SOURCE_NOT_ISSUED",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C02|1037440|4 valid prior diagnostic",
+      "observed": "DIAGNOSTIC_VALID",
+      "expected": "DIAGNOSTIC_VALID",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C02|1037440|4 original no qualification",
+      "observed": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "expected": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C02|1037440|4 negative unit",
+      "observed": "UNIT_MISMATCH",
+      "expected": "UNIT_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C02|1037440|4 negative start",
+      "observed": "WINDOW_MISMATCH",
+      "expected": "WINDOW_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C02|1037440|4 negative runoff_upstream_m3",
+      "observed": "NONFINITE_OR_NEGATIVE",
+      "expected": "NONFINITE_OR_NEGATIVE",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C02|1037440|4 negative mean_m3_per_world_second",
+      "observed": "RATE_MISMATCH",
+      "expected": "RATE_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C02|1037440|4 no promotion",
+      "observed": "SOURCE_NOT_ISSUED",
+      "expected": "SOURCE_NOT_ISSUED",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C02|1037440|5 valid prior diagnostic",
+      "observed": "DIAGNOSTIC_VALID",
+      "expected": "DIAGNOSTIC_VALID",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C02|1037440|5 original no qualification",
+      "observed": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "expected": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C02|1037440|5 negative unit",
+      "observed": "UNIT_MISMATCH",
+      "expected": "UNIT_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C02|1037440|5 negative start",
+      "observed": "WINDOW_MISMATCH",
+      "expected": "WINDOW_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C02|1037440|5 negative runoff_upstream_m3",
+      "observed": "NONFINITE_OR_NEGATIVE",
+      "expected": "NONFINITE_OR_NEGATIVE",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C02|1037440|5 negative mean_m3_per_world_second",
+      "observed": "RATE_MISMATCH",
+      "expected": "RATE_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C02|1037440|5 no promotion",
+      "observed": "SOURCE_NOT_ISSUED",
+      "expected": "SOURCE_NOT_ISSUED",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C02|1037440|6 valid prior diagnostic",
+      "observed": "DIAGNOSTIC_VALID",
+      "expected": "DIAGNOSTIC_VALID",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C02|1037440|6 original no qualification",
+      "observed": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "expected": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C02|1037440|6 negative unit",
+      "observed": "UNIT_MISMATCH",
+      "expected": "UNIT_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C02|1037440|6 negative start",
+      "observed": "WINDOW_MISMATCH",
+      "expected": "WINDOW_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C02|1037440|6 negative runoff_upstream_m3",
+      "observed": "NONFINITE_OR_NEGATIVE",
+      "expected": "NONFINITE_OR_NEGATIVE",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C02|1037440|6 negative mean_m3_per_world_second",
+      "observed": "RATE_MISMATCH",
+      "expected": "RATE_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C02|1037440|6 no promotion",
+      "observed": "SOURCE_NOT_ISSUED",
+      "expected": "SOURCE_NOT_ISSUED",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C02|1037440|7 valid prior diagnostic",
+      "observed": "DIAGNOSTIC_VALID",
+      "expected": "DIAGNOSTIC_VALID",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C02|1037440|7 original no qualification",
+      "observed": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "expected": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C02|1037440|7 negative unit",
+      "observed": "UNIT_MISMATCH",
+      "expected": "UNIT_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C02|1037440|7 negative start",
+      "observed": "WINDOW_MISMATCH",
+      "expected": "WINDOW_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C02|1037440|7 negative runoff_upstream_m3",
+      "observed": "NONFINITE_OR_NEGATIVE",
+      "expected": "NONFINITE_OR_NEGATIVE",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C02|1037440|7 negative mean_m3_per_world_second",
+      "observed": "RATE_MISMATCH",
+      "expected": "RATE_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C02|1037440|7 no promotion",
+      "observed": "SOURCE_NOT_ISSUED",
+      "expected": "SOURCE_NOT_ISSUED",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C02|1037440|8 valid prior diagnostic",
+      "observed": "DIAGNOSTIC_VALID",
+      "expected": "DIAGNOSTIC_VALID",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C02|1037440|8 original no qualification",
+      "observed": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "expected": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C02|1037440|8 negative unit",
+      "observed": "UNIT_MISMATCH",
+      "expected": "UNIT_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C02|1037440|8 negative start",
+      "observed": "WINDOW_MISMATCH",
+      "expected": "WINDOW_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C02|1037440|8 negative runoff_upstream_m3",
+      "observed": "NONFINITE_OR_NEGATIVE",
+      "expected": "NONFINITE_OR_NEGATIVE",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C02|1037440|8 negative mean_m3_per_world_second",
+      "observed": "RATE_MISMATCH",
+      "expected": "RATE_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C02|1037440|8 no promotion",
+      "observed": "SOURCE_NOT_ISSUED",
+      "expected": "SOURCE_NOT_ISSUED",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C02|1037440|9 valid prior diagnostic",
+      "observed": "DIAGNOSTIC_VALID",
+      "expected": "DIAGNOSTIC_VALID",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C02|1037440|9 original no qualification",
+      "observed": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "expected": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C02|1037440|9 negative unit",
+      "observed": "UNIT_MISMATCH",
+      "expected": "UNIT_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C02|1037440|9 negative start",
+      "observed": "WINDOW_MISMATCH",
+      "expected": "WINDOW_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C02|1037440|9 negative runoff_upstream_m3",
+      "observed": "NONFINITE_OR_NEGATIVE",
+      "expected": "NONFINITE_OR_NEGATIVE",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C02|1037440|9 negative mean_m3_per_world_second",
+      "observed": "RATE_MISMATCH",
+      "expected": "RATE_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C02|1037440|9 no promotion",
+      "observed": "SOURCE_NOT_ISSUED",
+      "expected": "SOURCE_NOT_ISSUED",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C02|1037440|10 valid prior diagnostic",
+      "observed": "DIAGNOSTIC_VALID",
+      "expected": "DIAGNOSTIC_VALID",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C02|1037440|10 original no qualification",
+      "observed": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "expected": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C02|1037440|10 negative unit",
+      "observed": "UNIT_MISMATCH",
+      "expected": "UNIT_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C02|1037440|10 negative start",
+      "observed": "WINDOW_MISMATCH",
+      "expected": "WINDOW_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C02|1037440|10 negative runoff_upstream_m3",
+      "observed": "NONFINITE_OR_NEGATIVE",
+      "expected": "NONFINITE_OR_NEGATIVE",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C02|1037440|10 negative mean_m3_per_world_second",
+      "observed": "RATE_MISMATCH",
+      "expected": "RATE_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C02|1037440|10 no promotion",
+      "observed": "SOURCE_NOT_ISSUED",
+      "expected": "SOURCE_NOT_ISSUED",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C02|1037440|11 valid prior diagnostic",
+      "observed": "DIAGNOSTIC_VALID",
+      "expected": "DIAGNOSTIC_VALID",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C02|1037440|11 original no qualification",
+      "observed": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "expected": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C02|1037440|11 negative unit",
+      "observed": "UNIT_MISMATCH",
+      "expected": "UNIT_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C02|1037440|11 negative start",
+      "observed": "WINDOW_MISMATCH",
+      "expected": "WINDOW_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C02|1037440|11 negative runoff_upstream_m3",
+      "observed": "NONFINITE_OR_NEGATIVE",
+      "expected": "NONFINITE_OR_NEGATIVE",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C02|1037440|11 negative mean_m3_per_world_second",
+      "observed": "RATE_MISMATCH",
+      "expected": "RATE_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C02|1037440|11 no promotion",
+      "observed": "SOURCE_NOT_ISSUED",
+      "expected": "SOURCE_NOT_ISSUED",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C02|1037440|12 valid prior diagnostic",
+      "observed": "DIAGNOSTIC_VALID",
+      "expected": "DIAGNOSTIC_VALID",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C02|1037440|12 original no qualification",
+      "observed": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "expected": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C02|1037440|12 negative unit",
+      "observed": "UNIT_MISMATCH",
+      "expected": "UNIT_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C02|1037440|12 negative start",
+      "observed": "WINDOW_MISMATCH",
+      "expected": "WINDOW_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C02|1037440|12 negative runoff_upstream_m3",
+      "observed": "NONFINITE_OR_NEGATIVE",
+      "expected": "NONFINITE_OR_NEGATIVE",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C02|1037440|12 negative mean_m3_per_world_second",
+      "observed": "RATE_MISMATCH",
+      "expected": "RATE_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C02|1037440|12 no promotion",
+      "observed": "SOURCE_NOT_ISSUED",
+      "expected": "SOURCE_NOT_ISSUED",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C03|1454389|1 valid prior diagnostic",
+      "observed": "DIAGNOSTIC_VALID",
+      "expected": "DIAGNOSTIC_VALID",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C03|1454389|1 original no qualification",
+      "observed": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "expected": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C03|1454389|1 negative unit",
+      "observed": "UNIT_MISMATCH",
+      "expected": "UNIT_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C03|1454389|1 negative start",
+      "observed": "WINDOW_MISMATCH",
+      "expected": "WINDOW_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C03|1454389|1 negative runoff_upstream_m3",
+      "observed": "NONFINITE_OR_NEGATIVE",
+      "expected": "NONFINITE_OR_NEGATIVE",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C03|1454389|1 negative mean_m3_per_world_second",
+      "observed": "RATE_MISMATCH",
+      "expected": "RATE_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C03|1454389|1 no promotion",
+      "observed": "SOURCE_NOT_ISSUED",
+      "expected": "SOURCE_NOT_ISSUED",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C03|1454389|2 valid prior diagnostic",
+      "observed": "DIAGNOSTIC_VALID",
+      "expected": "DIAGNOSTIC_VALID",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C03|1454389|2 original no qualification",
+      "observed": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "expected": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C03|1454389|2 negative unit",
+      "observed": "UNIT_MISMATCH",
+      "expected": "UNIT_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C03|1454389|2 negative start",
+      "observed": "WINDOW_MISMATCH",
+      "expected": "WINDOW_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C03|1454389|2 negative runoff_upstream_m3",
+      "observed": "NONFINITE_OR_NEGATIVE",
+      "expected": "NONFINITE_OR_NEGATIVE",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C03|1454389|2 negative mean_m3_per_world_second",
+      "observed": "RATE_MISMATCH",
+      "expected": "RATE_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C03|1454389|2 no promotion",
+      "observed": "SOURCE_NOT_ISSUED",
+      "expected": "SOURCE_NOT_ISSUED",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C03|1454389|3 valid prior diagnostic",
+      "observed": "DIAGNOSTIC_VALID",
+      "expected": "DIAGNOSTIC_VALID",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C03|1454389|3 original no qualification",
+      "observed": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "expected": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C03|1454389|3 negative unit",
+      "observed": "UNIT_MISMATCH",
+      "expected": "UNIT_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C03|1454389|3 negative start",
+      "observed": "WINDOW_MISMATCH",
+      "expected": "WINDOW_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C03|1454389|3 negative runoff_upstream_m3",
+      "observed": "NONFINITE_OR_NEGATIVE",
+      "expected": "NONFINITE_OR_NEGATIVE",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C03|1454389|3 negative mean_m3_per_world_second",
+      "observed": "RATE_MISMATCH",
+      "expected": "RATE_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C03|1454389|3 no promotion",
+      "observed": "SOURCE_NOT_ISSUED",
+      "expected": "SOURCE_NOT_ISSUED",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C03|1454389|4 valid prior diagnostic",
+      "observed": "DIAGNOSTIC_VALID",
+      "expected": "DIAGNOSTIC_VALID",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C03|1454389|4 original no qualification",
+      "observed": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "expected": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C03|1454389|4 negative unit",
+      "observed": "UNIT_MISMATCH",
+      "expected": "UNIT_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C03|1454389|4 negative start",
+      "observed": "WINDOW_MISMATCH",
+      "expected": "WINDOW_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C03|1454389|4 negative runoff_upstream_m3",
+      "observed": "NONFINITE_OR_NEGATIVE",
+      "expected": "NONFINITE_OR_NEGATIVE",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C03|1454389|4 negative mean_m3_per_world_second",
+      "observed": "RATE_MISMATCH",
+      "expected": "RATE_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C03|1454389|4 no promotion",
+      "observed": "SOURCE_NOT_ISSUED",
+      "expected": "SOURCE_NOT_ISSUED",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C03|1454389|5 valid prior diagnostic",
+      "observed": "DIAGNOSTIC_VALID",
+      "expected": "DIAGNOSTIC_VALID",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C03|1454389|5 original no qualification",
+      "observed": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "expected": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C03|1454389|5 negative unit",
+      "observed": "UNIT_MISMATCH",
+      "expected": "UNIT_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C03|1454389|5 negative start",
+      "observed": "WINDOW_MISMATCH",
+      "expected": "WINDOW_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C03|1454389|5 negative runoff_upstream_m3",
+      "observed": "NONFINITE_OR_NEGATIVE",
+      "expected": "NONFINITE_OR_NEGATIVE",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C03|1454389|5 negative mean_m3_per_world_second",
+      "observed": "RATE_MISMATCH",
+      "expected": "RATE_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C03|1454389|5 no promotion",
+      "observed": "SOURCE_NOT_ISSUED",
+      "expected": "SOURCE_NOT_ISSUED",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C03|1454389|6 valid prior diagnostic",
+      "observed": "DIAGNOSTIC_VALID",
+      "expected": "DIAGNOSTIC_VALID",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C03|1454389|6 original no qualification",
+      "observed": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "expected": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C03|1454389|6 negative unit",
+      "observed": "UNIT_MISMATCH",
+      "expected": "UNIT_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C03|1454389|6 negative start",
+      "observed": "WINDOW_MISMATCH",
+      "expected": "WINDOW_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C03|1454389|6 negative runoff_upstream_m3",
+      "observed": "NONFINITE_OR_NEGATIVE",
+      "expected": "NONFINITE_OR_NEGATIVE",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C03|1454389|6 negative mean_m3_per_world_second",
+      "observed": "RATE_MISMATCH",
+      "expected": "RATE_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C03|1454389|6 no promotion",
+      "observed": "SOURCE_NOT_ISSUED",
+      "expected": "SOURCE_NOT_ISSUED",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C03|1454389|7 valid prior diagnostic",
+      "observed": "DIAGNOSTIC_VALID",
+      "expected": "DIAGNOSTIC_VALID",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C03|1454389|7 original no qualification",
+      "observed": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "expected": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C03|1454389|7 negative unit",
+      "observed": "UNIT_MISMATCH",
+      "expected": "UNIT_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C03|1454389|7 negative start",
+      "observed": "WINDOW_MISMATCH",
+      "expected": "WINDOW_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C03|1454389|7 negative runoff_upstream_m3",
+      "observed": "NONFINITE_OR_NEGATIVE",
+      "expected": "NONFINITE_OR_NEGATIVE",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C03|1454389|7 negative mean_m3_per_world_second",
+      "observed": "RATE_MISMATCH",
+      "expected": "RATE_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C03|1454389|7 no promotion",
+      "observed": "SOURCE_NOT_ISSUED",
+      "expected": "SOURCE_NOT_ISSUED",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C03|1454389|8 valid prior diagnostic",
+      "observed": "DIAGNOSTIC_VALID",
+      "expected": "DIAGNOSTIC_VALID",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C03|1454389|8 original no qualification",
+      "observed": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "expected": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C03|1454389|8 negative unit",
+      "observed": "UNIT_MISMATCH",
+      "expected": "UNIT_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C03|1454389|8 negative start",
+      "observed": "WINDOW_MISMATCH",
+      "expected": "WINDOW_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C03|1454389|8 negative runoff_upstream_m3",
+      "observed": "NONFINITE_OR_NEGATIVE",
+      "expected": "NONFINITE_OR_NEGATIVE",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C03|1454389|8 negative mean_m3_per_world_second",
+      "observed": "RATE_MISMATCH",
+      "expected": "RATE_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C03|1454389|8 no promotion",
+      "observed": "SOURCE_NOT_ISSUED",
+      "expected": "SOURCE_NOT_ISSUED",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C03|1454389|9 valid prior diagnostic",
+      "observed": "DIAGNOSTIC_VALID",
+      "expected": "DIAGNOSTIC_VALID",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C03|1454389|9 original no qualification",
+      "observed": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "expected": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C03|1454389|9 negative unit",
+      "observed": "UNIT_MISMATCH",
+      "expected": "UNIT_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C03|1454389|9 negative start",
+      "observed": "WINDOW_MISMATCH",
+      "expected": "WINDOW_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C03|1454389|9 negative runoff_upstream_m3",
+      "observed": "NONFINITE_OR_NEGATIVE",
+      "expected": "NONFINITE_OR_NEGATIVE",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C03|1454389|9 negative mean_m3_per_world_second",
+      "observed": "RATE_MISMATCH",
+      "expected": "RATE_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C03|1454389|9 no promotion",
+      "observed": "SOURCE_NOT_ISSUED",
+      "expected": "SOURCE_NOT_ISSUED",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C03|1454389|10 valid prior diagnostic",
+      "observed": "DIAGNOSTIC_VALID",
+      "expected": "DIAGNOSTIC_VALID",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C03|1454389|10 original no qualification",
+      "observed": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "expected": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C03|1454389|10 negative unit",
+      "observed": "UNIT_MISMATCH",
+      "expected": "UNIT_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C03|1454389|10 negative start",
+      "observed": "WINDOW_MISMATCH",
+      "expected": "WINDOW_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C03|1454389|10 negative runoff_upstream_m3",
+      "observed": "NONFINITE_OR_NEGATIVE",
+      "expected": "NONFINITE_OR_NEGATIVE",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C03|1454389|10 negative mean_m3_per_world_second",
+      "observed": "RATE_MISMATCH",
+      "expected": "RATE_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C03|1454389|10 no promotion",
+      "observed": "SOURCE_NOT_ISSUED",
+      "expected": "SOURCE_NOT_ISSUED",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C03|1454389|11 valid prior diagnostic",
+      "observed": "DIAGNOSTIC_VALID",
+      "expected": "DIAGNOSTIC_VALID",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C03|1454389|11 original no qualification",
+      "observed": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "expected": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C03|1454389|11 negative unit",
+      "observed": "UNIT_MISMATCH",
+      "expected": "UNIT_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C03|1454389|11 negative start",
+      "observed": "WINDOW_MISMATCH",
+      "expected": "WINDOW_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C03|1454389|11 negative runoff_upstream_m3",
+      "observed": "NONFINITE_OR_NEGATIVE",
+      "expected": "NONFINITE_OR_NEGATIVE",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C03|1454389|11 negative mean_m3_per_world_second",
+      "observed": "RATE_MISMATCH",
+      "expected": "RATE_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C03|1454389|11 no promotion",
+      "observed": "SOURCE_NOT_ISSUED",
+      "expected": "SOURCE_NOT_ISSUED",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C03|1454389|12 valid prior diagnostic",
+      "observed": "DIAGNOSTIC_VALID",
+      "expected": "DIAGNOSTIC_VALID",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C03|1454389|12 original no qualification",
+      "observed": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "expected": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C03|1454389|12 negative unit",
+      "observed": "UNIT_MISMATCH",
+      "expected": "UNIT_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C03|1454389|12 negative start",
+      "observed": "WINDOW_MISMATCH",
+      "expected": "WINDOW_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C03|1454389|12 negative runoff_upstream_m3",
+      "observed": "NONFINITE_OR_NEGATIVE",
+      "expected": "NONFINITE_OR_NEGATIVE",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C03|1454389|12 negative mean_m3_per_world_second",
+      "observed": "RATE_MISMATCH",
+      "expected": "RATE_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C03|1454389|12 no promotion",
+      "observed": "SOURCE_NOT_ISSUED",
+      "expected": "SOURCE_NOT_ISSUED",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C04|1202170|1 valid prior diagnostic",
+      "observed": "DIAGNOSTIC_VALID",
+      "expected": "DIAGNOSTIC_VALID",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C04|1202170|1 original no qualification",
+      "observed": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "expected": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C04|1202170|1 negative unit",
+      "observed": "UNIT_MISMATCH",
+      "expected": "UNIT_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C04|1202170|1 negative start",
+      "observed": "WINDOW_MISMATCH",
+      "expected": "WINDOW_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C04|1202170|1 negative runoff_upstream_m3",
+      "observed": "NONFINITE_OR_NEGATIVE",
+      "expected": "NONFINITE_OR_NEGATIVE",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C04|1202170|1 negative mean_m3_per_world_second",
+      "observed": "RATE_MISMATCH",
+      "expected": "RATE_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C04|1202170|1 no promotion",
+      "observed": "SOURCE_NOT_ISSUED",
+      "expected": "SOURCE_NOT_ISSUED",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C04|1202170|2 valid prior diagnostic",
+      "observed": "DIAGNOSTIC_VALID",
+      "expected": "DIAGNOSTIC_VALID",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C04|1202170|2 original no qualification",
+      "observed": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "expected": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C04|1202170|2 negative unit",
+      "observed": "UNIT_MISMATCH",
+      "expected": "UNIT_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C04|1202170|2 negative start",
+      "observed": "WINDOW_MISMATCH",
+      "expected": "WINDOW_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C04|1202170|2 negative runoff_upstream_m3",
+      "observed": "NONFINITE_OR_NEGATIVE",
+      "expected": "NONFINITE_OR_NEGATIVE",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C04|1202170|2 negative mean_m3_per_world_second",
+      "observed": "RATE_MISMATCH",
+      "expected": "RATE_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C04|1202170|2 no promotion",
+      "observed": "SOURCE_NOT_ISSUED",
+      "expected": "SOURCE_NOT_ISSUED",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C04|1202170|3 valid prior diagnostic",
+      "observed": "DIAGNOSTIC_VALID",
+      "expected": "DIAGNOSTIC_VALID",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C04|1202170|3 original no qualification",
+      "observed": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "expected": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C04|1202170|3 negative unit",
+      "observed": "UNIT_MISMATCH",
+      "expected": "UNIT_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C04|1202170|3 negative start",
+      "observed": "WINDOW_MISMATCH",
+      "expected": "WINDOW_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C04|1202170|3 negative runoff_upstream_m3",
+      "observed": "NONFINITE_OR_NEGATIVE",
+      "expected": "NONFINITE_OR_NEGATIVE",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C04|1202170|3 negative mean_m3_per_world_second",
+      "observed": "RATE_MISMATCH",
+      "expected": "RATE_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C04|1202170|3 no promotion",
+      "observed": "SOURCE_NOT_ISSUED",
+      "expected": "SOURCE_NOT_ISSUED",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C04|1202170|4 valid prior diagnostic",
+      "observed": "DIAGNOSTIC_VALID",
+      "expected": "DIAGNOSTIC_VALID",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C04|1202170|4 original no qualification",
+      "observed": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "expected": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C04|1202170|4 negative unit",
+      "observed": "UNIT_MISMATCH",
+      "expected": "UNIT_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C04|1202170|4 negative start",
+      "observed": "WINDOW_MISMATCH",
+      "expected": "WINDOW_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C04|1202170|4 negative runoff_upstream_m3",
+      "observed": "NONFINITE_OR_NEGATIVE",
+      "expected": "NONFINITE_OR_NEGATIVE",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C04|1202170|4 negative mean_m3_per_world_second",
+      "observed": "RATE_MISMATCH",
+      "expected": "RATE_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C04|1202170|4 no promotion",
+      "observed": "SOURCE_NOT_ISSUED",
+      "expected": "SOURCE_NOT_ISSUED",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C04|1202170|5 valid prior diagnostic",
+      "observed": "DIAGNOSTIC_VALID",
+      "expected": "DIAGNOSTIC_VALID",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C04|1202170|5 original no qualification",
+      "observed": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "expected": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C04|1202170|5 negative unit",
+      "observed": "UNIT_MISMATCH",
+      "expected": "UNIT_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C04|1202170|5 negative start",
+      "observed": "WINDOW_MISMATCH",
+      "expected": "WINDOW_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C04|1202170|5 negative runoff_upstream_m3",
+      "observed": "NONFINITE_OR_NEGATIVE",
+      "expected": "NONFINITE_OR_NEGATIVE",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C04|1202170|5 negative mean_m3_per_world_second",
+      "observed": "RATE_MISMATCH",
+      "expected": "RATE_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C04|1202170|5 no promotion",
+      "observed": "SOURCE_NOT_ISSUED",
+      "expected": "SOURCE_NOT_ISSUED",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C04|1202170|6 valid prior diagnostic",
+      "observed": "DIAGNOSTIC_VALID",
+      "expected": "DIAGNOSTIC_VALID",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C04|1202170|6 original no qualification",
+      "observed": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "expected": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C04|1202170|6 negative unit",
+      "observed": "UNIT_MISMATCH",
+      "expected": "UNIT_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C04|1202170|6 negative start",
+      "observed": "WINDOW_MISMATCH",
+      "expected": "WINDOW_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C04|1202170|6 negative runoff_upstream_m3",
+      "observed": "NONFINITE_OR_NEGATIVE",
+      "expected": "NONFINITE_OR_NEGATIVE",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C04|1202170|6 negative mean_m3_per_world_second",
+      "observed": "RATE_MISMATCH",
+      "expected": "RATE_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C04|1202170|6 no promotion",
+      "observed": "SOURCE_NOT_ISSUED",
+      "expected": "SOURCE_NOT_ISSUED",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C04|1202170|7 valid prior diagnostic",
+      "observed": "DIAGNOSTIC_VALID",
+      "expected": "DIAGNOSTIC_VALID",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C04|1202170|7 original no qualification",
+      "observed": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "expected": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C04|1202170|7 negative unit",
+      "observed": "UNIT_MISMATCH",
+      "expected": "UNIT_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C04|1202170|7 negative start",
+      "observed": "WINDOW_MISMATCH",
+      "expected": "WINDOW_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C04|1202170|7 negative runoff_upstream_m3",
+      "observed": "NONFINITE_OR_NEGATIVE",
+      "expected": "NONFINITE_OR_NEGATIVE",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C04|1202170|7 negative mean_m3_per_world_second",
+      "observed": "RATE_MISMATCH",
+      "expected": "RATE_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C04|1202170|7 no promotion",
+      "observed": "SOURCE_NOT_ISSUED",
+      "expected": "SOURCE_NOT_ISSUED",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C04|1202170|8 valid prior diagnostic",
+      "observed": "DIAGNOSTIC_VALID",
+      "expected": "DIAGNOSTIC_VALID",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C04|1202170|8 original no qualification",
+      "observed": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "expected": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C04|1202170|8 negative unit",
+      "observed": "UNIT_MISMATCH",
+      "expected": "UNIT_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C04|1202170|8 negative start",
+      "observed": "WINDOW_MISMATCH",
+      "expected": "WINDOW_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C04|1202170|8 negative runoff_upstream_m3",
+      "observed": "NONFINITE_OR_NEGATIVE",
+      "expected": "NONFINITE_OR_NEGATIVE",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C04|1202170|8 negative mean_m3_per_world_second",
+      "observed": "RATE_MISMATCH",
+      "expected": "RATE_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C04|1202170|8 no promotion",
+      "observed": "SOURCE_NOT_ISSUED",
+      "expected": "SOURCE_NOT_ISSUED",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C04|1202170|9 valid prior diagnostic",
+      "observed": "DIAGNOSTIC_VALID",
+      "expected": "DIAGNOSTIC_VALID",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C04|1202170|9 original no qualification",
+      "observed": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "expected": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C04|1202170|9 negative unit",
+      "observed": "UNIT_MISMATCH",
+      "expected": "UNIT_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C04|1202170|9 negative start",
+      "observed": "WINDOW_MISMATCH",
+      "expected": "WINDOW_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C04|1202170|9 negative runoff_upstream_m3",
+      "observed": "NONFINITE_OR_NEGATIVE",
+      "expected": "NONFINITE_OR_NEGATIVE",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C04|1202170|9 negative mean_m3_per_world_second",
+      "observed": "RATE_MISMATCH",
+      "expected": "RATE_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C04|1202170|9 no promotion",
+      "observed": "SOURCE_NOT_ISSUED",
+      "expected": "SOURCE_NOT_ISSUED",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C04|1202170|10 valid prior diagnostic",
+      "observed": "DIAGNOSTIC_VALID",
+      "expected": "DIAGNOSTIC_VALID",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C04|1202170|10 original no qualification",
+      "observed": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "expected": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C04|1202170|10 negative unit",
+      "observed": "UNIT_MISMATCH",
+      "expected": "UNIT_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C04|1202170|10 negative start",
+      "observed": "WINDOW_MISMATCH",
+      "expected": "WINDOW_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C04|1202170|10 negative runoff_upstream_m3",
+      "observed": "NONFINITE_OR_NEGATIVE",
+      "expected": "NONFINITE_OR_NEGATIVE",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C04|1202170|10 negative mean_m3_per_world_second",
+      "observed": "RATE_MISMATCH",
+      "expected": "RATE_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C04|1202170|10 no promotion",
+      "observed": "SOURCE_NOT_ISSUED",
+      "expected": "SOURCE_NOT_ISSUED",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C04|1202170|11 valid prior diagnostic",
+      "observed": "DIAGNOSTIC_VALID",
+      "expected": "DIAGNOSTIC_VALID",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C04|1202170|11 original no qualification",
+      "observed": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "expected": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C04|1202170|11 negative unit",
+      "observed": "UNIT_MISMATCH",
+      "expected": "UNIT_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C04|1202170|11 negative start",
+      "observed": "WINDOW_MISMATCH",
+      "expected": "WINDOW_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C04|1202170|11 negative runoff_upstream_m3",
+      "observed": "NONFINITE_OR_NEGATIVE",
+      "expected": "NONFINITE_OR_NEGATIVE",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C04|1202170|11 negative mean_m3_per_world_second",
+      "observed": "RATE_MISMATCH",
+      "expected": "RATE_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C04|1202170|11 no promotion",
+      "observed": "SOURCE_NOT_ISSUED",
+      "expected": "SOURCE_NOT_ISSUED",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C04|1202170|12 valid prior diagnostic",
+      "observed": "DIAGNOSTIC_VALID",
+      "expected": "DIAGNOSTIC_VALID",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C04|1202170|12 original no qualification",
+      "observed": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "expected": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C04|1202170|12 negative unit",
+      "observed": "UNIT_MISMATCH",
+      "expected": "UNIT_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C04|1202170|12 negative start",
+      "observed": "WINDOW_MISMATCH",
+      "expected": "WINDOW_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C04|1202170|12 negative runoff_upstream_m3",
+      "observed": "NONFINITE_OR_NEGATIVE",
+      "expected": "NONFINITE_OR_NEGATIVE",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C04|1202170|12 negative mean_m3_per_world_second",
+      "observed": "RATE_MISMATCH",
+      "expected": "RATE_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C04|1202170|12 no promotion",
+      "observed": "SOURCE_NOT_ISSUED",
+      "expected": "SOURCE_NOT_ISSUED",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U03|782529|1 valid prior diagnostic",
+      "observed": "DIAGNOSTIC_VALID",
+      "expected": "DIAGNOSTIC_VALID",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U03|782529|1 original no qualification",
+      "observed": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "expected": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U03|782529|1 negative unit",
+      "observed": "UNIT_MISMATCH",
+      "expected": "UNIT_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U03|782529|1 negative start",
+      "observed": "WINDOW_MISMATCH",
+      "expected": "WINDOW_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U03|782529|1 negative runoff_upstream_m3",
+      "observed": "NONFINITE_OR_NEGATIVE",
+      "expected": "NONFINITE_OR_NEGATIVE",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U03|782529|1 negative mean_m3_per_world_second",
+      "observed": "RATE_MISMATCH",
+      "expected": "RATE_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U03|782529|1 no promotion",
+      "observed": "SOURCE_NOT_ISSUED",
+      "expected": "SOURCE_NOT_ISSUED",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U03|782529|2 valid prior diagnostic",
+      "observed": "DIAGNOSTIC_VALID",
+      "expected": "DIAGNOSTIC_VALID",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U03|782529|2 original no qualification",
+      "observed": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "expected": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U03|782529|2 negative unit",
+      "observed": "UNIT_MISMATCH",
+      "expected": "UNIT_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U03|782529|2 negative start",
+      "observed": "WINDOW_MISMATCH",
+      "expected": "WINDOW_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U03|782529|2 negative runoff_upstream_m3",
+      "observed": "NONFINITE_OR_NEGATIVE",
+      "expected": "NONFINITE_OR_NEGATIVE",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U03|782529|2 negative mean_m3_per_world_second",
+      "observed": "RATE_MISMATCH",
+      "expected": "RATE_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U03|782529|2 no promotion",
+      "observed": "SOURCE_NOT_ISSUED",
+      "expected": "SOURCE_NOT_ISSUED",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U03|782529|3 valid prior diagnostic",
+      "observed": "DIAGNOSTIC_VALID",
+      "expected": "DIAGNOSTIC_VALID",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U03|782529|3 original no qualification",
+      "observed": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "expected": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U03|782529|3 negative unit",
+      "observed": "UNIT_MISMATCH",
+      "expected": "UNIT_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U03|782529|3 negative start",
+      "observed": "WINDOW_MISMATCH",
+      "expected": "WINDOW_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U03|782529|3 negative runoff_upstream_m3",
+      "observed": "NONFINITE_OR_NEGATIVE",
+      "expected": "NONFINITE_OR_NEGATIVE",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U03|782529|3 negative mean_m3_per_world_second",
+      "observed": "RATE_MISMATCH",
+      "expected": "RATE_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U03|782529|3 no promotion",
+      "observed": "SOURCE_NOT_ISSUED",
+      "expected": "SOURCE_NOT_ISSUED",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U03|782529|4 valid prior diagnostic",
+      "observed": "DIAGNOSTIC_VALID",
+      "expected": "DIAGNOSTIC_VALID",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U03|782529|4 original no qualification",
+      "observed": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "expected": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U03|782529|4 negative unit",
+      "observed": "UNIT_MISMATCH",
+      "expected": "UNIT_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U03|782529|4 negative start",
+      "observed": "WINDOW_MISMATCH",
+      "expected": "WINDOW_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U03|782529|4 negative runoff_upstream_m3",
+      "observed": "NONFINITE_OR_NEGATIVE",
+      "expected": "NONFINITE_OR_NEGATIVE",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U03|782529|4 negative mean_m3_per_world_second",
+      "observed": "RATE_MISMATCH",
+      "expected": "RATE_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U03|782529|4 no promotion",
+      "observed": "SOURCE_NOT_ISSUED",
+      "expected": "SOURCE_NOT_ISSUED",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U03|782529|5 valid prior diagnostic",
+      "observed": "DIAGNOSTIC_VALID",
+      "expected": "DIAGNOSTIC_VALID",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U03|782529|5 original no qualification",
+      "observed": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "expected": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U03|782529|5 negative unit",
+      "observed": "UNIT_MISMATCH",
+      "expected": "UNIT_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U03|782529|5 negative start",
+      "observed": "WINDOW_MISMATCH",
+      "expected": "WINDOW_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U03|782529|5 negative runoff_upstream_m3",
+      "observed": "NONFINITE_OR_NEGATIVE",
+      "expected": "NONFINITE_OR_NEGATIVE",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U03|782529|5 negative mean_m3_per_world_second",
+      "observed": "RATE_MISMATCH",
+      "expected": "RATE_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U03|782529|5 no promotion",
+      "observed": "SOURCE_NOT_ISSUED",
+      "expected": "SOURCE_NOT_ISSUED",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U03|782529|6 valid prior diagnostic",
+      "observed": "DIAGNOSTIC_VALID",
+      "expected": "DIAGNOSTIC_VALID",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U03|782529|6 original no qualification",
+      "observed": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "expected": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U03|782529|6 negative unit",
+      "observed": "UNIT_MISMATCH",
+      "expected": "UNIT_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U03|782529|6 negative start",
+      "observed": "WINDOW_MISMATCH",
+      "expected": "WINDOW_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U03|782529|6 negative runoff_upstream_m3",
+      "observed": "NONFINITE_OR_NEGATIVE",
+      "expected": "NONFINITE_OR_NEGATIVE",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U03|782529|6 negative mean_m3_per_world_second",
+      "observed": "RATE_MISMATCH",
+      "expected": "RATE_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U03|782529|6 no promotion",
+      "observed": "SOURCE_NOT_ISSUED",
+      "expected": "SOURCE_NOT_ISSUED",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U03|782529|7 valid prior diagnostic",
+      "observed": "DIAGNOSTIC_VALID",
+      "expected": "DIAGNOSTIC_VALID",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U03|782529|7 original no qualification",
+      "observed": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "expected": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U03|782529|7 negative unit",
+      "observed": "UNIT_MISMATCH",
+      "expected": "UNIT_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U03|782529|7 negative start",
+      "observed": "WINDOW_MISMATCH",
+      "expected": "WINDOW_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U03|782529|7 negative runoff_upstream_m3",
+      "observed": "NONFINITE_OR_NEGATIVE",
+      "expected": "NONFINITE_OR_NEGATIVE",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U03|782529|7 negative mean_m3_per_world_second",
+      "observed": "RATE_MISMATCH",
+      "expected": "RATE_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U03|782529|7 no promotion",
+      "observed": "SOURCE_NOT_ISSUED",
+      "expected": "SOURCE_NOT_ISSUED",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U03|782529|8 valid prior diagnostic",
+      "observed": "DIAGNOSTIC_VALID",
+      "expected": "DIAGNOSTIC_VALID",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U03|782529|8 original no qualification",
+      "observed": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "expected": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U03|782529|8 negative unit",
+      "observed": "UNIT_MISMATCH",
+      "expected": "UNIT_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U03|782529|8 negative start",
+      "observed": "WINDOW_MISMATCH",
+      "expected": "WINDOW_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U03|782529|8 negative runoff_upstream_m3",
+      "observed": "NONFINITE_OR_NEGATIVE",
+      "expected": "NONFINITE_OR_NEGATIVE",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U03|782529|8 negative mean_m3_per_world_second",
+      "observed": "RATE_MISMATCH",
+      "expected": "RATE_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U03|782529|8 no promotion",
+      "observed": "SOURCE_NOT_ISSUED",
+      "expected": "SOURCE_NOT_ISSUED",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U03|782529|9 valid prior diagnostic",
+      "observed": "DIAGNOSTIC_VALID",
+      "expected": "DIAGNOSTIC_VALID",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U03|782529|9 original no qualification",
+      "observed": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "expected": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U03|782529|9 negative unit",
+      "observed": "UNIT_MISMATCH",
+      "expected": "UNIT_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U03|782529|9 negative start",
+      "observed": "WINDOW_MISMATCH",
+      "expected": "WINDOW_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U03|782529|9 negative runoff_upstream_m3",
+      "observed": "NONFINITE_OR_NEGATIVE",
+      "expected": "NONFINITE_OR_NEGATIVE",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U03|782529|9 negative mean_m3_per_world_second",
+      "observed": "RATE_MISMATCH",
+      "expected": "RATE_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U03|782529|9 no promotion",
+      "observed": "SOURCE_NOT_ISSUED",
+      "expected": "SOURCE_NOT_ISSUED",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U03|782529|10 valid prior diagnostic",
+      "observed": "DIAGNOSTIC_VALID",
+      "expected": "DIAGNOSTIC_VALID",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U03|782529|10 original no qualification",
+      "observed": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "expected": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U03|782529|10 negative unit",
+      "observed": "UNIT_MISMATCH",
+      "expected": "UNIT_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U03|782529|10 negative start",
+      "observed": "WINDOW_MISMATCH",
+      "expected": "WINDOW_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U03|782529|10 negative runoff_upstream_m3",
+      "observed": "NONFINITE_OR_NEGATIVE",
+      "expected": "NONFINITE_OR_NEGATIVE",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U03|782529|10 negative mean_m3_per_world_second",
+      "observed": "RATE_MISMATCH",
+      "expected": "RATE_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U03|782529|10 no promotion",
+      "observed": "SOURCE_NOT_ISSUED",
+      "expected": "SOURCE_NOT_ISSUED",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U03|782529|11 valid prior diagnostic",
+      "observed": "DIAGNOSTIC_VALID",
+      "expected": "DIAGNOSTIC_VALID",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U03|782529|11 original no qualification",
+      "observed": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "expected": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U03|782529|11 negative unit",
+      "observed": "UNIT_MISMATCH",
+      "expected": "UNIT_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U03|782529|11 negative start",
+      "observed": "WINDOW_MISMATCH",
+      "expected": "WINDOW_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U03|782529|11 negative runoff_upstream_m3",
+      "observed": "NONFINITE_OR_NEGATIVE",
+      "expected": "NONFINITE_OR_NEGATIVE",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U03|782529|11 negative mean_m3_per_world_second",
+      "observed": "RATE_MISMATCH",
+      "expected": "RATE_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U03|782529|11 no promotion",
+      "observed": "SOURCE_NOT_ISSUED",
+      "expected": "SOURCE_NOT_ISSUED",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U03|782529|12 valid prior diagnostic",
+      "observed": "DIAGNOSTIC_VALID",
+      "expected": "DIAGNOSTIC_VALID",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U03|782529|12 original no qualification",
+      "observed": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "expected": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U03|782529|12 negative unit",
+      "observed": "UNIT_MISMATCH",
+      "expected": "UNIT_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U03|782529|12 negative start",
+      "observed": "WINDOW_MISMATCH",
+      "expected": "WINDOW_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U03|782529|12 negative runoff_upstream_m3",
+      "observed": "NONFINITE_OR_NEGATIVE",
+      "expected": "NONFINITE_OR_NEGATIVE",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U03|782529|12 negative mean_m3_per_world_second",
+      "observed": "RATE_MISMATCH",
+      "expected": "RATE_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-U03|782529|12 no promotion",
+      "observed": "SOURCE_NOT_ISSUED",
+      "expected": "SOURCE_NOT_ISSUED",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C01|1595345|1 valid prior diagnostic",
+      "observed": "DIAGNOSTIC_VALID",
+      "expected": "DIAGNOSTIC_VALID",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C01|1595345|1 original no qualification",
+      "observed": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "expected": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C01|1595345|1 negative unit",
+      "observed": "UNIT_MISMATCH",
+      "expected": "UNIT_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C01|1595345|1 negative start",
+      "observed": "WINDOW_MISMATCH",
+      "expected": "WINDOW_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C01|1595345|1 negative runoff_upstream_m3",
+      "observed": "NONFINITE_OR_NEGATIVE",
+      "expected": "NONFINITE_OR_NEGATIVE",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C01|1595345|1 negative mean_m3_per_world_second",
+      "observed": "RATE_MISMATCH",
+      "expected": "RATE_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C01|1595345|1 no promotion",
+      "observed": "SOURCE_NOT_ISSUED",
+      "expected": "SOURCE_NOT_ISSUED",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C01|1595345|2 valid prior diagnostic",
+      "observed": "DIAGNOSTIC_VALID",
+      "expected": "DIAGNOSTIC_VALID",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C01|1595345|2 original no qualification",
+      "observed": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "expected": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C01|1595345|2 negative unit",
+      "observed": "UNIT_MISMATCH",
+      "expected": "UNIT_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C01|1595345|2 negative start",
+      "observed": "WINDOW_MISMATCH",
+      "expected": "WINDOW_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C01|1595345|2 negative runoff_upstream_m3",
+      "observed": "NONFINITE_OR_NEGATIVE",
+      "expected": "NONFINITE_OR_NEGATIVE",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C01|1595345|2 negative mean_m3_per_world_second",
+      "observed": "RATE_MISMATCH",
+      "expected": "RATE_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C01|1595345|2 no promotion",
+      "observed": "SOURCE_NOT_ISSUED",
+      "expected": "SOURCE_NOT_ISSUED",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C01|1595345|3 valid prior diagnostic",
+      "observed": "DIAGNOSTIC_VALID",
+      "expected": "DIAGNOSTIC_VALID",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C01|1595345|3 original no qualification",
+      "observed": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "expected": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C01|1595345|3 negative unit",
+      "observed": "UNIT_MISMATCH",
+      "expected": "UNIT_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C01|1595345|3 negative start",
+      "observed": "WINDOW_MISMATCH",
+      "expected": "WINDOW_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C01|1595345|3 negative runoff_upstream_m3",
+      "observed": "NONFINITE_OR_NEGATIVE",
+      "expected": "NONFINITE_OR_NEGATIVE",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C01|1595345|3 negative mean_m3_per_world_second",
+      "observed": "RATE_MISMATCH",
+      "expected": "RATE_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C01|1595345|3 no promotion",
+      "observed": "SOURCE_NOT_ISSUED",
+      "expected": "SOURCE_NOT_ISSUED",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C01|1595345|4 valid prior diagnostic",
+      "observed": "DIAGNOSTIC_VALID",
+      "expected": "DIAGNOSTIC_VALID",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C01|1595345|4 original no qualification",
+      "observed": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "expected": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C01|1595345|4 negative unit",
+      "observed": "UNIT_MISMATCH",
+      "expected": "UNIT_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C01|1595345|4 negative start",
+      "observed": "WINDOW_MISMATCH",
+      "expected": "WINDOW_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C01|1595345|4 negative runoff_upstream_m3",
+      "observed": "NONFINITE_OR_NEGATIVE",
+      "expected": "NONFINITE_OR_NEGATIVE",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C01|1595345|4 negative mean_m3_per_world_second",
+      "observed": "RATE_MISMATCH",
+      "expected": "RATE_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C01|1595345|4 no promotion",
+      "observed": "SOURCE_NOT_ISSUED",
+      "expected": "SOURCE_NOT_ISSUED",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C01|1595345|5 valid prior diagnostic",
+      "observed": "DIAGNOSTIC_VALID",
+      "expected": "DIAGNOSTIC_VALID",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C01|1595345|5 original no qualification",
+      "observed": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "expected": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C01|1595345|5 negative unit",
+      "observed": "UNIT_MISMATCH",
+      "expected": "UNIT_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C01|1595345|5 negative start",
+      "observed": "WINDOW_MISMATCH",
+      "expected": "WINDOW_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C01|1595345|5 negative runoff_upstream_m3",
+      "observed": "NONFINITE_OR_NEGATIVE",
+      "expected": "NONFINITE_OR_NEGATIVE",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C01|1595345|5 negative mean_m3_per_world_second",
+      "observed": "RATE_MISMATCH",
+      "expected": "RATE_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C01|1595345|5 no promotion",
+      "observed": "SOURCE_NOT_ISSUED",
+      "expected": "SOURCE_NOT_ISSUED",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C01|1595345|6 valid prior diagnostic",
+      "observed": "DIAGNOSTIC_VALID",
+      "expected": "DIAGNOSTIC_VALID",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C01|1595345|6 original no qualification",
+      "observed": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "expected": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C01|1595345|6 negative unit",
+      "observed": "UNIT_MISMATCH",
+      "expected": "UNIT_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C01|1595345|6 negative start",
+      "observed": "WINDOW_MISMATCH",
+      "expected": "WINDOW_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C01|1595345|6 negative runoff_upstream_m3",
+      "observed": "NONFINITE_OR_NEGATIVE",
+      "expected": "NONFINITE_OR_NEGATIVE",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C01|1595345|6 negative mean_m3_per_world_second",
+      "observed": "RATE_MISMATCH",
+      "expected": "RATE_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C01|1595345|6 no promotion",
+      "observed": "SOURCE_NOT_ISSUED",
+      "expected": "SOURCE_NOT_ISSUED",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C01|1595345|7 valid prior diagnostic",
+      "observed": "DIAGNOSTIC_VALID",
+      "expected": "DIAGNOSTIC_VALID",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C01|1595345|7 original no qualification",
+      "observed": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "expected": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C01|1595345|7 negative unit",
+      "observed": "UNIT_MISMATCH",
+      "expected": "UNIT_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C01|1595345|7 negative start",
+      "observed": "WINDOW_MISMATCH",
+      "expected": "WINDOW_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C01|1595345|7 negative runoff_upstream_m3",
+      "observed": "NONFINITE_OR_NEGATIVE",
+      "expected": "NONFINITE_OR_NEGATIVE",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C01|1595345|7 negative mean_m3_per_world_second",
+      "observed": "RATE_MISMATCH",
+      "expected": "RATE_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C01|1595345|7 no promotion",
+      "observed": "SOURCE_NOT_ISSUED",
+      "expected": "SOURCE_NOT_ISSUED",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C01|1595345|8 valid prior diagnostic",
+      "observed": "DIAGNOSTIC_VALID",
+      "expected": "DIAGNOSTIC_VALID",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C01|1595345|8 original no qualification",
+      "observed": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "expected": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C01|1595345|8 negative unit",
+      "observed": "UNIT_MISMATCH",
+      "expected": "UNIT_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C01|1595345|8 negative start",
+      "observed": "WINDOW_MISMATCH",
+      "expected": "WINDOW_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C01|1595345|8 negative runoff_upstream_m3",
+      "observed": "NONFINITE_OR_NEGATIVE",
+      "expected": "NONFINITE_OR_NEGATIVE",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C01|1595345|8 negative mean_m3_per_world_second",
+      "observed": "RATE_MISMATCH",
+      "expected": "RATE_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C01|1595345|8 no promotion",
+      "observed": "SOURCE_NOT_ISSUED",
+      "expected": "SOURCE_NOT_ISSUED",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C01|1595345|9 valid prior diagnostic",
+      "observed": "DIAGNOSTIC_VALID",
+      "expected": "DIAGNOSTIC_VALID",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C01|1595345|9 original no qualification",
+      "observed": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "expected": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C01|1595345|9 negative unit",
+      "observed": "UNIT_MISMATCH",
+      "expected": "UNIT_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C01|1595345|9 negative start",
+      "observed": "WINDOW_MISMATCH",
+      "expected": "WINDOW_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C01|1595345|9 negative runoff_upstream_m3",
+      "observed": "NONFINITE_OR_NEGATIVE",
+      "expected": "NONFINITE_OR_NEGATIVE",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C01|1595345|9 negative mean_m3_per_world_second",
+      "observed": "RATE_MISMATCH",
+      "expected": "RATE_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C01|1595345|9 no promotion",
+      "observed": "SOURCE_NOT_ISSUED",
+      "expected": "SOURCE_NOT_ISSUED",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C01|1595345|10 valid prior diagnostic",
+      "observed": "DIAGNOSTIC_VALID",
+      "expected": "DIAGNOSTIC_VALID",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C01|1595345|10 original no qualification",
+      "observed": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "expected": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C01|1595345|10 negative unit",
+      "observed": "UNIT_MISMATCH",
+      "expected": "UNIT_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C01|1595345|10 negative start",
+      "observed": "WINDOW_MISMATCH",
+      "expected": "WINDOW_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C01|1595345|10 negative runoff_upstream_m3",
+      "observed": "NONFINITE_OR_NEGATIVE",
+      "expected": "NONFINITE_OR_NEGATIVE",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C01|1595345|10 negative mean_m3_per_world_second",
+      "observed": "RATE_MISMATCH",
+      "expected": "RATE_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C01|1595345|10 no promotion",
+      "observed": "SOURCE_NOT_ISSUED",
+      "expected": "SOURCE_NOT_ISSUED",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C01|1595345|11 valid prior diagnostic",
+      "observed": "DIAGNOSTIC_VALID",
+      "expected": "DIAGNOSTIC_VALID",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C01|1595345|11 original no qualification",
+      "observed": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "expected": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C01|1595345|11 negative unit",
+      "observed": "UNIT_MISMATCH",
+      "expected": "UNIT_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C01|1595345|11 negative start",
+      "observed": "WINDOW_MISMATCH",
+      "expected": "WINDOW_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C01|1595345|11 negative runoff_upstream_m3",
+      "observed": "NONFINITE_OR_NEGATIVE",
+      "expected": "NONFINITE_OR_NEGATIVE",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C01|1595345|11 negative mean_m3_per_world_second",
+      "observed": "RATE_MISMATCH",
+      "expected": "RATE_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C01|1595345|11 no promotion",
+      "observed": "SOURCE_NOT_ISSUED",
+      "expected": "SOURCE_NOT_ISSUED",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C01|1595345|12 valid prior diagnostic",
+      "observed": "DIAGNOSTIC_VALID",
+      "expected": "DIAGNOSTIC_VALID",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C01|1595345|12 original no qualification",
+      "observed": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "expected": [
+        "DIAGNOSTIC_ONLY",
+        "False",
+        "False"
+      ],
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C01|1595345|12 negative unit",
+      "observed": "UNIT_MISMATCH",
+      "expected": "UNIT_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C01|1595345|12 negative start",
+      "observed": "WINDOW_MISMATCH",
+      "expected": "WINDOW_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C01|1595345|12 negative runoff_upstream_m3",
+      "observed": "NONFINITE_OR_NEGATIVE",
+      "expected": "NONFINITE_OR_NEGATIVE",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C01|1595345|12 negative mean_m3_per_world_second",
+      "observed": "RATE_MISMATCH",
+      "expected": "RATE_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "N06|N06-W105-C01|1595345|12 no promotion",
+      "observed": "SOURCE_NOT_ISSUED",
+      "expected": "SOURCE_NOT_ISSUED",
+      "passed": true
+    },
+    {
+      "name": "synthetic wrong world",
+      "observed": "SOURCE_SCOPE_MISMATCH",
+      "expected": "SOURCE_SCOPE_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "synthetic wrong branch",
+      "observed": "SOURCE_SCOPE_MISMATCH",
+      "expected": "SOURCE_SCOPE_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "synthetic wrong country",
+      "observed": "SOURCE_SCOPE_MISMATCH",
+      "expected": "SOURCE_SCOPE_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "synthetic wrong hub",
+      "observed": "SOURCE_SCOPE_MISMATCH",
+      "expected": "SOURCE_SCOPE_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "synthetic wrong grid",
+      "observed": "SOURCE_SCOPE_MISMATCH",
+      "expected": "SOURCE_SCOPE_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "synthetic wrong cell",
+      "observed": "SOURCE_SCOPE_MISMATCH",
+      "expected": "SOURCE_SCOPE_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "synthetic wrong month",
+      "observed": "SOURCE_SCOPE_MISMATCH",
+      "expected": "SOURCE_SCOPE_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "synthetic wrong unit",
+      "observed": "SOURCE_SCOPE_MISMATCH",
+      "expected": "SOURCE_SCOPE_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "synthetic wrong asset_revision",
+      "observed": "SOURCE_SCOPE_MISMATCH",
+      "expected": "SOURCE_SCOPE_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "synthetic wrong qualification",
+      "observed": "SOURCE_SCOPE_MISMATCH",
+      "expected": "SOURCE_SCOPE_MISMATCH",
+      "passed": true
+    },
+    {
+      "name": "forged actual",
+      "observed": "PRODUCTION_UNAUTHORIZED",
+      "expected": "PRODUCTION_UNAUTHORIZED",
+      "passed": true
+    },
+    {
+      "name": "invalid quantity -1",
+      "observed": "INVALID_AMOUNT",
+      "expected": "INVALID_AMOUNT",
+      "passed": true
+    },
+    {
+      "name": "invalid quantity 0",
+      "observed": "INVALID_AMOUNT",
+      "expected": "INVALID_AMOUNT",
+      "passed": true
+    },
+    {
+      "name": "invalid quantity NaN",
+      "observed": "INVALID_AMOUNT",
+      "expected": "INVALID_AMOUNT",
+      "passed": true
+    },
+    {
+      "name": "invalid quantity Infinity",
+      "observed": "INVALID_AMOUNT",
+      "expected": "INVALID_AMOUNT",
+      "passed": true
+    },
+    {
+      "name": "invalid quantity oops",
+      "observed": "INVALID_AMOUNT",
+      "expected": "INVALID_AMOUNT",
+      "passed": true
+    },
+    {
+      "name": "valid first",
+      "observed": "SYNTHETIC_WITHDRAWAL",
+      "expected": "SYNTHETIC_WITHDRAWAL",
+      "passed": true
+    },
+    {
+      "name": "finite remainder",
+      "observed": "15",
+      "expected": "15",
+      "passed": true
+    },
+    {
+      "name": "retry",
+      "observed": "SYNTHETIC_WITHDRAWAL",
+      "expected": "SYNTHETIC_WITHDRAWAL",
+      "passed": true
+    },
+    {
+      "name": "retry no double capture",
+      "observed": "15",
+      "expected": "15",
+      "passed": true
+    },
+    {
+      "name": "same command conflict",
+      "observed": "COMMAND_ID_CONFLICT",
+      "expected": "COMMAND_ID_CONFLICT",
+      "passed": true
+    },
+    {
+      "name": "stale revision",
+      "observed": "STALE_REVISION",
+      "expected": "STALE_REVISION",
+      "passed": true
+    },
+    {
+      "name": "over capacity",
+      "observed": "CAPACITY_EXCEEDED",
+      "expected": "CAPACITY_EXCEEDED",
+      "passed": true
+    },
+    {
+      "name": "exact cap",
+      "observed": "SYNTHETIC_WITHDRAWAL",
+      "expected": "SYNTHETIC_WITHDRAWAL",
+      "passed": true
+    },
+    {
+      "name": "zero left",
+      "observed": "0",
+      "expected": "0",
+      "passed": true
+    },
+    {
+      "name": "no request after cap",
+      "observed": "CAPACITY_EXCEEDED",
+      "expected": "CAPACITY_EXCEEDED",
+      "passed": true
+    },
+    {
+      "name": "environment + intake + treatment + permit minimum",
+      "observed": "35",
+      "expected": "35",
+      "passed": true
+    },
+    {
+      "name": "prior F06 qualified count",
+      "observed": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "name": "prior physical body actions",
+      "observed": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "name": "prior product auth",
+      "observed": false,
+      "expected": false,
+      "passed": true
+    }
+  ],
+  "passed": 954,
+  "failed": 0,
+  "synthetic_issued_m3": 35,
+  "new_actual_water_credit_m3": 0,
+  "actual_supply": false,
+  "production_authorization": false
+}

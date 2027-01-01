@@ -1,0 +1,702 @@
+[
+  {
+    "contract": "urn:livs:f01-f02:design-supplement:0.1.0",
+    "kind": "WorldBaseline",
+    "owner_candidate": "baseline registry",
+    "locator_fields": [
+      "context",
+      "lineage_id",
+      "baseline_release_id"
+    ],
+    "status": "FIXTURE_ADAPTER_TESTED",
+    "r04_added": false,
+    "catalogue_only": false,
+    "production_resolved": false
+  },
+  {
+    "contract": "urn:livs:f01-f02:design-supplement:0.1.0",
+    "kind": "EntityLifecycle",
+    "owner_candidate": "lifecycle event journal; same-commit ordinal if necessary",
+    "locator_fields": [
+      "context",
+      "entity_id",
+      "commit_seq",
+      "change_kind",
+      "after_revision"
+    ],
+    "status": "FIXTURE_ADAPTER_TESTED",
+    "r04_added": true,
+    "catalogue_only": false,
+    "production_resolved": false
+  },
+  {
+    "contract": "urn:livs:f01-f02:design-supplement:0.1.0",
+    "kind": "HistoryFactLink",
+    "owner_candidate": "history authority",
+    "locator_fields": [
+      "context",
+      "fact_id"
+    ],
+    "status": "FIXTURE_ADAPTER_TESTED",
+    "r04_added": true,
+    "catalogue_only": false,
+    "production_resolved": false
+  },
+  {
+    "contract": "urn:livs:f01-f02:design-supplement:0.1.0",
+    "kind": "EntryProposal",
+    "owner_candidate": "entry/assignment authority",
+    "locator_fields": [
+      "context",
+      "proposal_id"
+    ],
+    "status": "FIXTURE_ADAPTER_TESTED",
+    "r04_added": true,
+    "catalogue_only": false,
+    "production_resolved": false
+  },
+  {
+    "contract": "urn:livs:f01-f02:design-supplement:0.1.0",
+    "kind": "ControlLease",
+    "owner_candidate": "controller lease registry",
+    "locator_fields": [
+      "context",
+      "lease_id",
+      "lease_epoch"
+    ],
+    "status": "FIXTURE_ADAPTER_TESTED",
+    "r04_added": false,
+    "catalogue_only": false,
+    "production_resolved": false
+  },
+  {
+    "contract": "urn:livs:f01-f02:design-supplement:0.1.0",
+    "kind": "ClockState",
+    "owner_candidate": "shared world clock snapshot authority",
+    "locator_fields": [
+      "context",
+      "time"
+    ],
+    "status": "FIXTURE_ADAPTER_TESTED",
+    "r04_added": false,
+    "catalogue_only": false,
+    "production_resolved": false
+  },
+  {
+    "contract": "urn:livs:f01-f02:design-supplement:0.1.0",
+    "kind": "PendingDecision",
+    "owner_candidate": "autonomy decision registry",
+    "locator_fields": [
+      "context",
+      "decision_id"
+    ],
+    "status": "FIXTURE_ADAPTER_TESTED",
+    "r04_added": true,
+    "catalogue_only": false,
+    "production_resolved": false
+  },
+  {
+    "contract": "urn:livs:f01-f02:design-supplement:0.1.0",
+    "kind": "CommitBundleManifest",
+    "owner_candidate": "commit journal",
+    "locator_fields": [
+      "context",
+      "commit_event"
+    ],
+    "status": "FIXTURE_ADAPTER_TESTED",
+    "r04_added": false,
+    "catalogue_only": false,
+    "production_resolved": false
+  },
+  {
+    "contract": "urn:livs:f01-f02:design-supplement:0.1.0",
+    "kind": "CheckpointManifest",
+    "owner_candidate": "checkpoint registry",
+    "locator_fields": [
+      "context",
+      "checkpoint_id"
+    ],
+    "status": "FIXTURE_ADAPTER_TESTED",
+    "r04_added": false,
+    "catalogue_only": false,
+    "production_resolved": false
+  },
+  {
+    "contract": "urn:livs:f03-f09:design-supplement:0.1.0",
+    "kind": "PlanetGeometry",
+    "owner_candidate": "baseline geometry authority",
+    "locator_fields": [
+      "context",
+      "planet_id"
+    ],
+    "status": "FIXTURE_ADAPTER_TESTED",
+    "r04_added": false,
+    "catalogue_only": false,
+    "production_resolved": false
+  },
+  {
+    "contract": "urn:livs:f03-f09:design-supplement:0.1.0",
+    "kind": "FramePose",
+    "owner_candidate": "frame graph authority",
+    "locator_fields": [
+      "context",
+      "frame_record",
+      "pose_version"
+    ],
+    "status": "FIXTURE_ADAPTER_TESTED",
+    "r04_added": false,
+    "catalogue_only": false,
+    "production_resolved": false
+  },
+  {
+    "contract": "urn:livs:f03-f09:design-supplement:0.1.0",
+    "kind": "SpatialPlacement",
+    "owner_candidate": "placement authority",
+    "locator_fields": [
+      "context",
+      "entity",
+      "placement_version"
+    ],
+    "status": "FIXTURE_ADAPTER_TESTED",
+    "r04_added": false,
+    "catalogue_only": false,
+    "production_resolved": false
+  },
+  {
+    "contract": "urn:livs:f03-f09:design-supplement:0.1.0",
+    "kind": "BoundaryLayer",
+    "owner_candidate": "geography layer registry",
+    "locator_fields": [
+      "context",
+      "layer_id",
+      "geometry_version"
+    ],
+    "status": "FIXTURE_ADAPTER_TESTED",
+    "r04_added": true,
+    "catalogue_only": false,
+    "production_resolved": false
+  },
+  {
+    "contract": "urn:livs:f03-f09:design-supplement:0.1.0",
+    "kind": "ParcelChange",
+    "owner_candidate": "land change journal; ordinal if needed",
+    "locator_fields": [
+      "context",
+      "commit_ref",
+      "operation",
+      "previous_parcels",
+      "new_parcels"
+    ],
+    "status": "FIXTURE_ADAPTER_TESTED",
+    "r04_added": true,
+    "catalogue_only": false,
+    "production_resolved": false
+  },
+  {
+    "contract": "urn:livs:f03-f09:design-supplement:0.1.0",
+    "kind": "SpatialEdge",
+    "owner_candidate": "network authority",
+    "locator_fields": [
+      "context",
+      "edge_id",
+      "effective_from"
+    ],
+    "status": "FIXTURE_ADAPTER_TESTED",
+    "r04_added": true,
+    "catalogue_only": false,
+    "production_resolved": false
+  },
+  {
+    "contract": "urn:livs:f03-f09:design-supplement:0.1.0",
+    "kind": "RightTerms",
+    "owner_candidate": "rights registry",
+    "locator_fields": [
+      "context",
+      "right"
+    ],
+    "status": "FIXTURE_ADAPTER_TESTED",
+    "r04_added": true,
+    "catalogue_only": false,
+    "production_resolved": false
+  },
+  {
+    "contract": "urn:livs:f03-f09:design-supplement:0.1.0",
+    "kind": "OrgRoleGrant",
+    "owner_candidate": "organization authority",
+    "locator_fields": [
+      "context",
+      "grant_id"
+    ],
+    "status": "FIXTURE_ADAPTER_TESTED",
+    "r04_added": true,
+    "catalogue_only": false,
+    "production_resolved": false
+  },
+  {
+    "contract": "urn:livs:f03-f09:design-supplement:0.1.0",
+    "kind": "AuthorityDecision",
+    "owner_candidate": "decision registry",
+    "locator_fields": [
+      "context",
+      "decision_id"
+    ],
+    "status": "FIXTURE_ADAPTER_TESTED",
+    "r04_added": true,
+    "catalogue_only": false,
+    "production_resolved": false
+  },
+  {
+    "contract": "urn:livs:f03-f09:design-supplement:0.1.0",
+    "kind": "ContractRevision",
+    "owner_candidate": "contract journal; proposed vs effective disambiguation",
+    "locator_fields": [
+      "context",
+      "contract",
+      "previous_revision",
+      "effective_commit_ref"
+    ],
+    "status": "FIXTURE_ADAPTER_TESTED",
+    "r04_added": true,
+    "catalogue_only": false,
+    "production_resolved": false
+  },
+  {
+    "contract": "urn:livs:f03-f09:design-supplement:0.1.0",
+    "kind": "CurrencyDefinition",
+    "owner_candidate": "currency authority",
+    "locator_fields": [
+      "context",
+      "currency",
+      "effective_from"
+    ],
+    "status": "FIXTURE_ADAPTER_TESTED",
+    "r04_added": true,
+    "catalogue_only": false,
+    "production_resolved": false
+  },
+  {
+    "contract": "urn:livs:f03-f09:design-supplement:0.1.0",
+    "kind": "AccountBalanceView",
+    "owner_candidate": "ledger projection authority",
+    "locator_fields": [
+      "context",
+      "account",
+      "as_of_seq"
+    ],
+    "status": "FIXTURE_ADAPTER_TESTED",
+    "r04_added": true,
+    "catalogue_only": false,
+    "production_resolved": false
+  },
+  {
+    "contract": "urn:livs:f03-f09:design-supplement:0.1.0",
+    "kind": "FundsHold",
+    "owner_candidate": "funds hold registry",
+    "locator_fields": [
+      "context",
+      "hold_id"
+    ],
+    "status": "FIXTURE_ADAPTER_TESTED",
+    "r04_added": true,
+    "catalogue_only": false,
+    "production_resolved": false
+  },
+  {
+    "contract": "urn:livs:f03-f09:design-supplement:0.1.0",
+    "kind": "FXQuote",
+    "owner_candidate": "quote registry",
+    "locator_fields": [
+      "context",
+      "quote",
+      "issued_at"
+    ],
+    "status": "FIXTURE_ADAPTER_TESTED",
+    "r04_added": true,
+    "catalogue_only": false,
+    "production_resolved": false
+  },
+  {
+    "contract": "urn:livs:f03-f09:design-supplement:0.1.0",
+    "kind": "SettlementManifest",
+    "owner_candidate": "settlement journal",
+    "locator_fields": [
+      "context",
+      "settlement_id"
+    ],
+    "status": "FIXTURE_ADAPTER_TESTED",
+    "r04_added": true,
+    "catalogue_only": false,
+    "production_resolved": false
+  },
+  {
+    "contract": "urn:livs:f04:design-supplement:0.1.0",
+    "kind": "MaterialDefinition",
+    "owner_candidate": "typed material/asset registry",
+    "locator_fields": [
+      "context",
+      "material",
+      "material_version"
+    ],
+    "status": "FIXTURE_ADAPTER_TESTED",
+    "r04_added": false,
+    "catalogue_only": false,
+    "production_resolved": false
+  },
+  {
+    "contract": "urn:livs:f04:design-supplement:0.1.0",
+    "kind": "ObjectDesignBinding",
+    "owner_candidate": "asset binding/version registry",
+    "locator_fields": [
+      "context",
+      "blueprint",
+      "design_source"
+    ],
+    "status": "FIXTURE_ADAPTER_TESTED",
+    "r04_added": false,
+    "catalogue_only": false,
+    "production_resolved": false
+  },
+  {
+    "contract": "urn:livs:f04:design-supplement:0.1.0",
+    "kind": "MassBreakdown",
+    "owner_candidate": "physical projection authority",
+    "locator_fields": [
+      "context",
+      "object",
+      "geometry_ref",
+      "rule_ref"
+    ],
+    "status": "FIXTURE_ADAPTER_TESTED",
+    "r04_added": false,
+    "catalogue_only": false,
+    "production_resolved": false
+  },
+  {
+    "contract": "urn:livs:f04:design-supplement:0.1.0",
+    "kind": "ComponentSlot",
+    "owner_candidate": "design slot registry",
+    "locator_fields": [
+      "context",
+      "blueprint",
+      "slot_id"
+    ],
+    "status": "FIXTURE_ADAPTER_TESTED",
+    "r04_added": false,
+    "catalogue_only": false,
+    "production_resolved": false
+  },
+  {
+    "contract": "urn:livs:f04:design-supplement:0.1.0",
+    "kind": "PartInstallation",
+    "owner_candidate": "part lifecycle authority",
+    "locator_fields": [
+      "context",
+      "body",
+      "slot_id",
+      "effective_from",
+      "authority_commit"
+    ],
+    "status": "FIXTURE_ADAPTER_TESTED",
+    "r04_added": false,
+    "catalogue_only": false,
+    "production_resolved": false
+  },
+  {
+    "contract": "urn:livs:f04:design-supplement:0.1.0",
+    "kind": "ArticulationState",
+    "owner_candidate": "joint state authority",
+    "locator_fields": [
+      "context",
+      "object",
+      "component",
+      "joint_id",
+      "at"
+    ],
+    "status": "FIXTURE_ADAPTER_TESTED",
+    "r04_added": false,
+    "catalogue_only": false,
+    "production_resolved": false
+  },
+  {
+    "contract": "urn:livs:f04:design-supplement:0.1.0",
+    "kind": "ContactAssessment",
+    "owner_candidate": "query/measurement registry; sequence if repeated",
+    "locator_fields": [
+      "context",
+      "object_a",
+      "object_b",
+      "geometry_a",
+      "geometry_b",
+      "pose_a",
+      "pose_b",
+      "query_kind",
+      "start",
+      "end"
+    ],
+    "status": "FIXTURE_ADAPTER_TESTED",
+    "r04_added": false,
+    "catalogue_only": false,
+    "production_resolved": false
+  },
+  {
+    "contract": "urn:livs:f04:design-supplement:0.1.0",
+    "kind": "StorageAssessment",
+    "owner_candidate": "assessment registry; trial ID required",
+    "locator_fields": [
+      "context",
+      "item",
+      "container",
+      "condition_ref"
+    ],
+    "status": "FIXTURE_ADAPTER_TESTED",
+    "r04_added": false,
+    "catalogue_only": false,
+    "production_resolved": false
+  },
+  {
+    "contract": "urn:livs:f04:design-supplement:0.1.0",
+    "kind": "ContentState",
+    "owner_candidate": "content stock authority",
+    "locator_fields": [
+      "context",
+      "container",
+      "content_design",
+      "at"
+    ],
+    "status": "FIXTURE_ADAPTER_TESTED",
+    "r04_added": false,
+    "catalogue_only": false,
+    "production_resolved": false
+  },
+  {
+    "contract": "urn:livs:f04:design-supplement:0.1.0",
+    "kind": "ObjectCondition",
+    "owner_candidate": "condition journal",
+    "locator_fields": [
+      "context",
+      "object",
+      "component",
+      "at"
+    ],
+    "status": "FIXTURE_ADAPTER_TESTED",
+    "r04_added": false,
+    "catalogue_only": false,
+    "production_resolved": false
+  },
+  {
+    "contract": "urn:livs:f04:design-supplement:0.1.0",
+    "kind": "AffordanceBoundary",
+    "owner_candidate": "affordance registry",
+    "locator_fields": [
+      "context",
+      "object",
+      "interaction_id"
+    ],
+    "status": "FIXTURE_ADAPTER_TESTED",
+    "r04_added": false,
+    "catalogue_only": false,
+    "production_resolved": false
+  },
+  {
+    "contract": "urn:livs:f04:design-supplement:0.1.0",
+    "kind": "SupplyPort",
+    "owner_candidate": "port registry",
+    "locator_fields": [
+      "context",
+      "object",
+      "port_id"
+    ],
+    "status": "FIXTURE_ADAPTER_TESTED",
+    "r04_added": false,
+    "catalogue_only": false,
+    "production_resolved": false
+  },
+  {
+    "contract": "urn:livs:f04:design-supplement:0.1.0",
+    "kind": "ObjectOperationManifest",
+    "owner_candidate": "operation journal",
+    "locator_fields": [
+      "context",
+      "operation_id"
+    ],
+    "status": "FIXTURE_ADAPTER_TESTED",
+    "r04_added": false,
+    "catalogue_only": false,
+    "production_resolved": false
+  },
+  {
+    "contract": "urn:livs:world101:contract:0.1.0",
+    "kind": "DesignRef",
+    "owner_candidate": "source catalogue only; never a live identity",
+    "locator_fields": [
+      "commit",
+      "path",
+      "raw_key",
+      "catalog_version"
+    ],
+    "status": "FIXTURE_ADAPTER_TESTED",
+    "r04_added": true,
+    "catalogue_only": true,
+    "production_resolved": false
+  },
+  {
+    "contract": "urn:livs:world101:contract:0.1.0",
+    "kind": "DesignAggregate",
+    "owner_candidate": "design aggregate catalogue only",
+    "locator_fields": [
+      "source",
+      "zone_ref",
+      "metric",
+      "scenario",
+      "period",
+      "unit",
+      "denominator_ref"
+    ],
+    "status": "FIXTURE_ADAPTER_TESTED",
+    "r04_added": true,
+    "catalogue_only": true,
+    "production_resolved": false
+  },
+  {
+    "contract": "urn:livs:world101:contract:0.1.0",
+    "kind": "DesignMap",
+    "owner_candidate": "mapping registry; authority on actual generation receipt",
+    "locator_fields": [
+      "source",
+      "context",
+      "mapping_version"
+    ],
+    "status": "FIXTURE_ADAPTER_TESTED",
+    "r04_added": true,
+    "catalogue_only": false,
+    "production_resolved": false
+  },
+  {
+    "contract": "urn:livs:world101:contract:0.1.0",
+    "kind": "Command",
+    "owner_candidate": "command journal; payload hash immutable",
+    "locator_fields": [
+      "context",
+      "command_id"
+    ],
+    "status": "FIXTURE_ADAPTER_TESTED",
+    "r04_added": false,
+    "catalogue_only": false,
+    "production_resolved": false
+  },
+  {
+    "contract": "urn:livs:world101:contract:0.1.0",
+    "kind": "Receipt",
+    "owner_candidate": "receipt journal; pending/committed distinction",
+    "locator_fields": [
+      "context",
+      "command_id",
+      "payload_hash",
+      "status",
+      "commit_seq"
+    ],
+    "status": "FIXTURE_ADAPTER_TESTED",
+    "r04_added": false,
+    "catalogue_only": false,
+    "production_resolved": false
+  },
+  {
+    "contract": "urn:livs:world101:contract:0.1.0",
+    "kind": "FactRef",
+    "owner_candidate": "fact link registry; not the fact identity itself",
+    "locator_fields": [
+      "fact",
+      "subject",
+      "effective_from"
+    ],
+    "status": "FIXTURE_ADAPTER_TESTED",
+    "r04_added": true,
+    "catalogue_only": false,
+    "production_resolved": false
+  },
+  {
+    "contract": "urn:livs:world101:contract:0.1.0",
+    "kind": "KnowledgeRef",
+    "owner_candidate": "knowledge projection registry",
+    "locator_fields": [
+      "observer",
+      "observation_ref",
+      "belief_ref"
+    ],
+    "status": "FIXTURE_ADAPTER_TESTED",
+    "r04_added": true,
+    "catalogue_only": false,
+    "production_resolved": false
+  },
+  {
+    "contract": "urn:livs:world101:contract:0.1.0",
+    "kind": "CommitEvent",
+    "owner_candidate": "commit journal, authority epoch/region from canonical ledger",
+    "locator_fields": [
+      "context",
+      "commit_seq"
+    ],
+    "status": "FIXTURE_ADAPTER_TESTED",
+    "r04_added": false,
+    "catalogue_only": false,
+    "production_resolved": false
+  },
+  {
+    "contract": "urn:livs:world101:contract:0.1.0",
+    "kind": "Snapshot",
+    "owner_candidate": "snapshot registry; not current-head guarantee",
+    "locator_fields": [
+      "context",
+      "commit_seq",
+      "state_hash"
+    ],
+    "status": "FIXTURE_ADAPTER_TESTED",
+    "r04_added": false,
+    "catalogue_only": false,
+    "production_resolved": false
+  },
+  {
+    "contract": "urn:livs:world101:contract:0.1.0",
+    "kind": "Migration",
+    "owner_candidate": "migration journal",
+    "locator_fields": [
+      "context",
+      "from_version",
+      "to_version",
+      "input_hash",
+      "output_hash"
+    ],
+    "status": "FIXTURE_ADAPTER_TESTED",
+    "r04_added": true,
+    "catalogue_only": false,
+    "production_resolved": false
+  },
+  {
+    "contract": "urn:livs:world101:contract:0.1.0",
+    "kind": "Branch",
+    "owner_candidate": "branch registry",
+    "locator_fields": [
+      "context",
+      "parent_branch",
+      "fork_seq",
+      "fork_hash"
+    ],
+    "status": "FIXTURE_ADAPTER_TESTED",
+    "r04_added": true,
+    "catalogue_only": false,
+    "production_resolved": false
+  },
+  {
+    "contract": "urn:livs:world101:contract:0.1.0",
+    "kind": "BioClock",
+    "owner_candidate": "bio-clock snapshot authority; not independent person",
+    "locator_fields": [
+      "individual",
+      "bio_time_us"
+    ],
+    "status": "FIXTURE_ADAPTER_TESTED",
+    "r04_added": true,
+    "catalogue_only": false,
+    "production_resolved": false
+  }
+]
