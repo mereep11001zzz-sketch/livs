@@ -2,10 +2,16 @@
 
 **通常の開発継続ブランチ: `codex/livs-native-engine`。**
 
+## 最新完了検証：R21（2027-01-02 JST）
+- **現在地：03 世界成立＋04 代表実証／7系統。** [R21の統合報告・原本索引](https://github.com/mereep11001zzz-sketch/livs/blob/54a7a736e684e0bb8f499e3785550db3194784a9/docs/design/world-parallel-readiness-r21/README.md) ／ [保存・再取得・実行監査](https://github.com/mereep11001zzz-sketch/livs/blob/54a7a736e684e0bb8f499e3785550db3194784a9/docs/design/world-parallel-readiness-r21/FINAL-VERIFICATION.json)。
+- 有限力の同時荷重、途中離脱、同一物体の連続再支持を比較。最新の検証・残課題は上記固定版から進める。人体・全球気候・実供給・全世界・製品の正式成立は未達。
+- 下記の2027-01-01設計復旧は**採用済み設計・原本への基準入口**であって、最新実行結果の代替ではない。旧レビュー・mainの初期履歴を現行仕様に戻さない。
+
+
 - [現行設計・採用判断・全回収原本・検証資料の入口](docs/design/world-design-recovery-2027-01-01/README.md)
 - [32章・詳細度の採用監査](docs/design/world-player-experience-depth-r01/audit.md) / [18共通基盤](docs/design/world-experience-foundations-r01/README.md) / [LIVSスキル原本・評価](docs/design/world-design-recovery-2027-01-01/SKILL-INDEX.md)
 - [現在の採用・未達・次工程](docs/design/world-design-recovery-2027-01-01/DECISIONS.md) / [原本SHA-256台帳](docs/design/world-design-recovery-2027-01-01/MANIFEST.tsv)
-- 現行暦：365日制・世界日24時間＝現実185分。全球湿潤大気・海流・海氷の連成は次の検証工程。既存世界・設計を変更せず、製品採用や気候合格を先取りしない。
+- 現行暦：365日制・世界日24時間＝現実185分。全球湿潤大気・海流・海氷の連成は上記の並行検証に含む。既存世界・設計を変更せず、製品採用や気候合格を先取りしない。
 
 以下は従来の全レビュー履歴。版・原本の削除は行っていない。
 
