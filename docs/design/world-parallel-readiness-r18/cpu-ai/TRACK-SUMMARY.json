@@ -1,0 +1,432 @@
+{
+  "B_authorization_negative": {
+    "checks": 43,
+    "failures": [],
+    "final_clock": [
+      1,
+      10,
+      5832819840,
+      5832819600
+    ],
+    "route_sha256": "c5a534e64bd9a5aa20394950260bede4468c973d031b6db0e6a354bbc300da77",
+    "trace_sha256": "f208583c23ba4bbb21fbb6fc22a922429a7fbe0f5811900aa6cfecf06a7c17c5"
+  },
+  "archive_sha256": "b7d18ab3ae1cd7d66c323fa45192c6475a7d5e5fb85f6f68e5e7eae449ba0bf7",
+  "external_compute_used": false,
+  "gaps_closed": 0,
+  "legacy_regression_pass": 237,
+  "matched_object_proof": {
+    "A_B_pair_contact_ticks": 108,
+    "Liv_B_direct_contact_ticks_while_A": 0,
+    "checks": 16,
+    "failures": [],
+    "incidental_B_displacement_mm": 576.3059854803472,
+    "incidental_sha256": "28d14239296d4bbc48ee7984706af1ba9140a49e8cd2a4c9203301b9b6ad81f0",
+    "main_sha256": "b4d3dbd5f0a17acf0c407cab0d1b929c228ba20cf663d8d2afec28e13eea0be3",
+    "tests": [
+      {
+        "pass": true,
+        "test": "incidental-only exact main prefix through release418"
+      },
+      {
+        "pass": true,
+        "test": "blocked staging input retained same measured physics before release"
+      },
+      {
+        "pass": true,
+        "test": "actual incidental B moved via A-B contact without Liv-B contact"
+      },
+      {
+        "pass": true,
+        "test": "incidental B booking exists but zero bound start/time/receipt"
+      },
+      {
+        "pass": true,
+        "test": "both adjacent bookings during A hold"
+      },
+      {
+        "pass": true,
+        "test": "successor/B physical begin blocked before release 353"
+      },
+      {
+        "pass": true,
+        "test": "successor/B physical begin blocked before release 354"
+      },
+      {
+        "pass": true,
+        "test": "successor/B physical begin blocked before release 416"
+      },
+      {
+        "pass": true,
+        "test": "successor/B physical begin blocked before release 417"
+      },
+      {
+        "pass": true,
+        "test": "A actual receipt not physical release"
+      },
+      {
+        "pass": true,
+        "test": "A successor uses new measured baseline"
+      },
+      {
+        "pass": true,
+        "test": "B begins new post-incidental pose"
+      },
+      {
+        "pass": true,
+        "test": "B own action uses distinct receipt and direct contact"
+      },
+      {
+        "pass": true,
+        "test": "six old receipt/release requests fail without exposing successor hold"
+      },
+      {
+        "pass": true,
+        "test": "blocked staging retained negative, no false completion"
+      },
+      {
+        "pass": true,
+        "test": "all three releases exact, no overlapping hold"
+      }
+    ]
+  },
+  "native_cases": {
+    "blocked-staging": {
+      "begins": [
+        {
+          "baseline": 5001,
+          "id": 18001,
+          "object": 101,
+          "pose": [
+            499.9983608722687,
+            399.9998867511749,
+            1100.0001430511475,
+            2.574425366219657e-07,
+            1.150066505787098e-13,
+            5.123203550283506e-08,
+            1
+          ],
+          "tick": 282
+        }
+      ],
+      "bookings": [
+        {
+          "hold_before": 0,
+          "id": 18001,
+          "tick": 3
+        },
+        {
+          "hold_before": 18001,
+          "id": 18002,
+          "tick": 351
+        },
+        {
+          "hold_before": 18001,
+          "id": 18003,
+          "tick": 352
+        }
+      ],
+      "checks": 24340,
+      "commits": [
+        {
+          "baseline": 5001,
+          "contact_steps": 105,
+          "credit": 2880,
+          "force_steps": 120,
+          "id": 18001,
+          "object": 101,
+          "postbaseline_delta_mm": 618.7584102199711,
+          "receipt": 180031,
+          "tick": 415
+        }
+      ],
+      "decisions": 600,
+      "final_clock": [
+        1,
+        1160,
+        5832847440,
+        5832819600
+      ],
+      "final_hold": 0,
+      "moves": 20,
+      "releases": [
+        {
+          "id": 18001,
+          "tick": 418
+        }
+      ],
+      "route_sha256": "4c419b5f159a32c0548c5acf8e54678931c63e06f9a727c5e08323944b923fb7",
+      "stale_denials": [
+        {
+          "hold": 0,
+          "id": 18001,
+          "rc": -3,
+          "receipt": 0,
+          "tick": 499
+        },
+        {
+          "hold": 0,
+          "id": 18001,
+          "rc": -3,
+          "receipt": 180031,
+          "tick": 499
+        },
+        {
+          "hold": 0,
+          "id": 18001,
+          "rc": -3,
+          "receipt": 0,
+          "tick": 1008
+        },
+        {
+          "hold": 0,
+          "id": 18001,
+          "rc": -3,
+          "receipt": 180031,
+          "tick": 1008
+        }
+      ],
+      "wait": 580
+    },
+    "incidental": {
+      "begins": [
+        {
+          "baseline": 5001,
+          "id": 18001,
+          "object": 101,
+          "pose": [
+            499.9983608722687,
+            399.9998867511749,
+            1100.0001430511475,
+            2.574425366219657e-07,
+            1.150066505787098e-13,
+            5.123203550283506e-08,
+            1
+          ],
+          "tick": 282
+        }
+      ],
+      "bookings": [
+        {
+          "hold_before": 0,
+          "id": 18001,
+          "tick": 3
+        },
+        {
+          "hold_before": 18001,
+          "id": 18002,
+          "tick": 351
+        },
+        {
+          "hold_before": 18001,
+          "id": 18003,
+          "tick": 352
+        }
+      ],
+      "checks": 6395,
+      "commits": [
+        {
+          "baseline": 5001,
+          "contact_steps": 105,
+          "credit": 2880,
+          "force_steps": 120,
+          "id": 18001,
+          "object": 101,
+          "postbaseline_delta_mm": 618.7584102199711,
+          "receipt": 180031,
+          "tick": 415
+        }
+      ],
+      "decisions": 20,
+      "final_clock": [
+        1,
+        418,
+        5832829632,
+        5832819600
+      ],
+      "final_hold": 0,
+      "moves": 20,
+      "releases": [
+        {
+          "id": 18001,
+          "tick": 418
+        }
+      ],
+      "route_sha256": "8b66fd7a6f70df045ea01281c63a2ee3c1dab12a1b720b2015610f66988f0b22",
+      "stale_denials": [],
+      "wait": 0
+    },
+    "main": {
+      "begins": [
+        {
+          "baseline": 5001,
+          "id": 18001,
+          "object": 101,
+          "pose": [
+            499.9983608722687,
+            399.9998867511749,
+            1100.0001430511475,
+            2.574425366219657e-07,
+            1.150066505787098e-13,
+            5.123203550283506e-08,
+            1
+          ],
+          "tick": 282
+        },
+        {
+          "baseline": 5002,
+          "id": 18002,
+          "object": 101,
+          "pose": [
+            1126.3184547424316,
+            399.99833703041077,
+            1100.007176399231,
+            2.635368900882895e-06,
+            -1.9760371117172326e-10,
+            -6.499587925645756e-07,
+            1
+          ],
+          "tick": 499
+        },
+        {
+          "baseline": 5003,
+          "id": 18003,
+          "object": 102,
+          "pose": [
+            1626.3025999069214,
+            399.99860525131226,
+            1100.0069379806519,
+            1.1318909400870325e-06,
+            1.5900800121038117e-10,
+            -1.5921191334200557e-06,
+            1
+          ],
+          "tick": 1008
+        }
+      ],
+      "bookings": [
+        {
+          "hold_before": 0,
+          "id": 18001,
+          "tick": 3
+        },
+        {
+          "hold_before": 18001,
+          "id": 18002,
+          "tick": 351
+        },
+        {
+          "hold_before": 18001,
+          "id": 18003,
+          "tick": 352
+        }
+      ],
+      "checks": 20313,
+      "commits": [
+        {
+          "baseline": 5001,
+          "contact_steps": 105,
+          "credit": 2880,
+          "force_steps": 120,
+          "id": 18001,
+          "object": 101,
+          "postbaseline_delta_mm": 618.7584102199711,
+          "receipt": 180031,
+          "tick": 415
+        },
+        {
+          "baseline": 5003,
+          "contact_steps": 108,
+          "credit": 2880,
+          "force_steps": 120,
+          "id": 18003,
+          "object": 102,
+          "postbaseline_delta_mm": 858.4903491865083,
+          "receipt": 180033,
+          "tick": 1129
+        }
+      ],
+      "decisions": 50,
+      "final_clock": [
+        1,
+        1160,
+        5832847440,
+        5832819600
+      ],
+      "final_hold": 0,
+      "moves": 49,
+      "releases": [
+        {
+          "id": 18001,
+          "tick": 418
+        },
+        {
+          "id": 18002,
+          "tick": 506
+        },
+        {
+          "id": 18003,
+          "tick": 1130
+        }
+      ],
+      "route_sha256": "612b3f7f522b0f3bc67f16f47a6a010ac3130ca8b3ed9980602afc32a127b69b",
+      "stale_denials": [
+        {
+          "hold": 18002,
+          "id": 18001,
+          "rc": -3,
+          "receipt": 0,
+          "tick": 499
+        },
+        {
+          "hold": 18002,
+          "id": 18001,
+          "rc": -3,
+          "receipt": 180031,
+          "tick": 499
+        },
+        {
+          "hold": 18002,
+          "id": 18002,
+          "rc": -2,
+          "receipt": 180031,
+          "tick": 499
+        },
+        {
+          "hold": 18003,
+          "id": 18001,
+          "rc": -3,
+          "receipt": 0,
+          "tick": 1008
+        },
+        {
+          "hold": 18003,
+          "id": 18001,
+          "rc": -3,
+          "receipt": 180031,
+          "tick": 1008
+        },
+        {
+          "hold": 18003,
+          "id": 18003,
+          "rc": -2,
+          "receipt": 180031,
+          "tick": 1008
+        }
+      ],
+      "wait": 1
+    }
+  },
+  "native_checks": 51048,
+  "native_decisions": 670,
+  "native_geometry_cells": 16743300,
+  "native_geometry_mismatches": 0,
+  "new_binding_pass": 40,
+  "new_qualified_skills": 0,
+  "production_authorization": false,
+  "scope": "bound occurrence/object/grant/lease/baseline pose and same-Liv physical readiness candidate",
+  "source_sha256": "e5e78c0322bb6ff14c1d18369e8572026e9281b5c93c7de53de79cb9fa262add",
+  "synthetic_fail": 0,
+  "synthetic_pass": 277,
+  "track": "R18-E1"
+}

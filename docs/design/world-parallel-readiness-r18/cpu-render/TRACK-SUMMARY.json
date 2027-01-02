@@ -1,0 +1,72 @@
+{
+  "track": "R18-E2",
+  "scope": "CPU native two actual physics boxes, same-entity capsule, rank/duplicate/adaptive rendering and region oracle; no product FPS claim",
+  "header_sha256": "5ad2b05aae760e4ad26703a0d4eacfa482c7fddb21db652cd4074a287f154418",
+  "native": {
+    "profiles": 11,
+    "validated_frames": 5075,
+    "render_differences": 0,
+    "actual_main_states": 1161,
+    "A_end_translation_mm": 626.3251304869303,
+    "B_end_translation_mm": 1053.0198508243677,
+    "causal_checks": 442,
+    "ledger_rows": 13201,
+    "trace_rows": 13249,
+    "cadence_0_1_2": [
+      2,
+      1161,
+      2321
+    ]
+  },
+  "independent": {
+    "region_checks": 6966,
+    "region_pixels_A": 1283207,
+    "region_pixels_B": 2165210,
+    "max_ray_depth_error": 3.55271e-15,
+    "region_errors": 0,
+    "initial_failed_task_region_checks": 6966,
+    "initial_failed_task_full_sweep": "intentionally interrupted after region checks",
+    "raw_RGB_depth_frames": 28569,
+    "raw_errors": 0,
+    "heldout_R17_frames": 10560,
+    "negative_ledger_rejections": 4,
+    "native_inputs": 236,
+    "native_outputs_exact": 143,
+    "cut_reopen_exact": 78
+  },
+  "performance": {
+    "policy_order": [
+      "adaptive",
+      "rank",
+      "duplicate",
+      "full"
+    ],
+    "native_CPU_mean_ms": [
+      1.589851724,
+      1.558116379,
+      1.497499138,
+      2.215878448
+    ],
+    "independent_native_CPU_mean_ms": [
+      1.359985345,
+      1.392626724,
+      1.537490517,
+      2.124043103
+    ],
+    "rank_restore_entries": [
+      7569452,
+      5586061
+    ],
+    "adaptive_regular_switches": 0,
+    "adaptive_stress_switches": 1,
+    "negative_timings_retained": true,
+    "universal_speed_claim": false
+  },
+  "limitations": [
+    "actual W142 narrow representative example",
+    "no product FPS, Windows, GPU, nonAVX2 test",
+    "no rendering HUD or final art",
+    "normal adaptive chooses duplicate; performance variation not attributed to adaptive switching",
+    "stress removal is display-only, not physics or authority"
+  ]
+}
