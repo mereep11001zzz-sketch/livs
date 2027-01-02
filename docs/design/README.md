@@ -1,6 +1,6 @@
 # LIVS｜2027-01-01 JST 現行の設計・原本索引
 
-最新の統合索引は [世界設計復旧統合](world-design-recovery-2027-01-01/README.md)。既存の資料集・各原本は引き続き有効な範囲で参照する。採用判断の新旧・未採用試作は [DECISIONS](world-design-recovery-2027-01-01/DECISIONS.md) と [対応台帳](world-design-recovery-2027-01-01/DECISION-ROUTING.tsv) で区別。現在の進行は03世界成立＋04代表実証の7系統。最新報告は [R26](world-parallel-readiness-r26/README.md)、[監査証明](world-parallel-readiness-r26/FINAL-VERIFICATION.json)。気候連成はこのうちの1系統。2027-01-03の追加方針 [大規模世界・品質保持を全系統で研究](world-parallel-readiness-r26/root/scale-research/README.md) を各章の共通条件として扱う。
+最新の統合索引は [世界設計復旧統合](world-design-recovery-2027-01-01/README.md)。既存の資料集・各原本は引き続き有効な範囲で参照する。採用判断の新旧・未採用試作は [DECISIONS](world-design-recovery-2027-01-01/DECISIONS.md) と [対応台帳](world-design-recovery-2027-01-01/DECISION-ROUTING.tsv) で区別。現在の進行は03世界成立＋04代表実証の7系統。最新報告は [R27](world-parallel-readiness-r27/README.md)、[監査証明](world-parallel-readiness-r27/FINAL-VERIFICATION.json)。気候連成はこのうちの1系統。2027-01-03の追加方針 [大規模世界・品質保持を全系統で研究](world-parallel-readiness-r26/root/scale-research/README.md) を各章の共通条件として扱う。
 
 ---
 
@@ -441,3 +441,5 @@
 - [R25：安全停止・荷重制御・再判断](world-parallel-readiness-r25/README.md) — R25固定版。
 
 - [R26：再接触・衝撃・荷重移行](world-parallel-readiness-r26/README.md) — 7系統の実有限検証、失敗・修正履歴・独立復元確認。人体・全球・本番は別。
+
+- [R27：連続身体・規模・品質の7系統研究](world-parallel-readiness-r27/README.md) — 同じ物理・画質を維持した比較、活動領域/索引/因果/保存、連続18自由度の検証。限定結果と失敗を区別。
