@@ -1,0 +1,17 @@
+Traceback (most recent call last):
+  File "/tmp/tmp.VvEF39Kkb2/test_geometry.py", line 2, in <module>
+    lock();rows=[];ar=[];hid=[]
+    ^^^^^^
+  File "/tmp/tmp.VvEF39Kkb2/model.py", line 13, in lock
+    md={x['path']:x['sha256'] for x in J(P/'TRACK-MANIFEST.json')['files']}
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/tmp.VvEF39Kkb2/model.py", line 6, in J
+    def J(p):return json.loads(p.read_text())
+                               ^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/parallel-r14/supply/TRACK-MANIFEST.json'
