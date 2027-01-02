@@ -1,0 +1,1709 @@
+{
+  "scope": "continued R15 exact reduced-body state; load redistribution, small rise, reciprocal slow lateral step",
+  "actual_body_actions": 0,
+  "actual_same_Liv_physical_contact": 0,
+  "body_qualified": false,
+  "production_authorization": false,
+  "actual_action_time_measured": false,
+  "measured_LIVS_input_count": 0,
+  "input_measurements_required": 18,
+  "adult_pass_at_1mm_uncertainty": 0,
+  "utensil_grip_verified": false,
+  "checks_total": 178216,
+  "checks_pass": 178216,
+  "continuous_geometry_intervals": 29600,
+  "accepted_step_total_all_candidates": 14800,
+  "runs": [
+    {
+      "case": "balance",
+      "steps": 120,
+      "completed": false,
+      "balanced_terminal_pass": false,
+      "accepted_steps": 136,
+      "geometry_pass": true,
+      "checks": 1653,
+      "check_pass": 1653,
+      "terminal_speed_m_s": 0.0012290726763936714,
+      "events": [],
+      "phases": [
+        {
+          "name": "equalize",
+          "completed": true,
+          "active_samples": [
+            120,
+            120
+          ],
+          "accepted_steps": 120,
+          "max_correction_N": 0.1312511410127948,
+          "fallbacks": 0,
+          "normal_force_N": [
+            157.92124553857371,
+            155.99922803154112
+          ],
+          "failure": null
+        },
+        {
+          "name": "stand",
+          "completed": false,
+          "active_samples": [
+            16,
+            16
+          ],
+          "accepted_steps": 16,
+          "max_correction_N": 0.02702729219264151,
+          "fallbacks": 0,
+          "normal_force_N": [
+            158.10804701096197,
+            155.97736275706632
+          ],
+          "failure": "NO_PHYSICAL_CONTROL_SOLUTION"
+        }
+      ]
+    },
+    {
+      "case": "flat-step",
+      "steps": 120,
+      "completed": false,
+      "balanced_terminal_pass": false,
+      "accepted_steps": 169,
+      "geometry_pass": true,
+      "checks": 2049,
+      "check_pass": 2049,
+      "terminal_speed_m_s": 3.0903679715414176e-06,
+      "events": [],
+      "phases": [
+        {
+          "name": "equalize",
+          "completed": true,
+          "active_samples": [
+            120,
+            120
+          ],
+          "accepted_steps": 120,
+          "max_correction_N": 0.1312511410127948,
+          "fallbacks": 0,
+          "normal_force_N": [
+            157.92124553857371,
+            155.99922803154112
+          ],
+          "failure": null
+        },
+        {
+          "name": "balance-hold",
+          "completed": false,
+          "active_samples": [
+            49,
+            49
+          ],
+          "accepted_steps": 49,
+          "max_correction_N": 0.02702729219264151,
+          "fallbacks": 0,
+          "normal_force_N": [
+            157.91998772980233,
+            155.99999987715773
+          ],
+          "failure": "NO_PHYSICAL_CONTROL_SOLUTION"
+        }
+      ]
+    },
+    {
+      "case": "no-load",
+      "steps": 120,
+      "completed": false,
+      "balanced_terminal_pass": false,
+      "accepted_steps": 79,
+      "geometry_pass": true,
+      "checks": 963,
+      "check_pass": 963,
+      "terminal_speed_m_s": 0.08968928140355839,
+      "events": [
+        {
+          "phase": "equalize",
+          "foot": "old",
+          "type": "release",
+          "time_s": 2.4,
+          "k": 59,
+          "gap_m": -3.3584246494910984e-17,
+          "impulse_Ns": 0.0,
+          "position_reset_m": 0.0
+        },
+        {
+          "phase": "equalize",
+          "foot": "old",
+          "type": "activation",
+          "time_s": 2.6,
+          "k": 64,
+          "gap_m": 0.0,
+          "impulse_Ns": 0.03270500640657738,
+          "position_reset_m": 0.0
+        }
+      ],
+      "phases": [
+        {
+          "name": "equalize",
+          "completed": false,
+          "active_samples": [
+            79,
+            74
+          ],
+          "accepted_steps": 79,
+          "max_correction_N": 20.0,
+          "fallbacks": 0,
+          "normal_force_N": [
+            293.8827192032174,
+            24.03703444479515
+          ],
+          "failure": "NO_PHYSICAL_CONTROL_SOLUTION"
+        }
+      ]
+    },
+    {
+      "case": "reciprocal",
+      "steps": 120,
+      "completed": true,
+      "balanced_terminal_pass": true,
+      "accepted_steps": 720,
+      "geometry_pass": true,
+      "checks": 8700,
+      "check_pass": 8700,
+      "terminal_speed_m_s": 9.362089516018468e-06,
+      "events": [
+        {
+          "phase": "reciprocal-unload",
+          "foot": "new",
+          "type": "release",
+          "time_s": 4.08,
+          "k": 101,
+          "gap_m": 5.218048215738236e-17,
+          "impulse_Ns": 0.0,
+          "position_reset_m": 0.0
+        },
+        {
+          "phase": "new-land",
+          "foot": "new",
+          "type": "activation",
+          "time_s": 1.8800000000000001,
+          "k": 93,
+          "gap_m": 2.710505431213761e-19,
+          "impulse_Ns": 0.1149654686176939,
+          "position_reset_m": 0.0
+        }
+      ],
+      "phases": [
+        {
+          "name": "reciprocal-unload",
+          "completed": true,
+          "active_samples": [
+            101,
+            120
+          ],
+          "accepted_steps": 120,
+          "max_correction_N": 4.998716829085811,
+          "fallbacks": 0,
+          "normal_force_N": [
+            0.0,
+            313.92295435997545
+          ],
+          "failure": null
+        },
+        {
+          "name": "new-lift",
+          "completed": true,
+          "active_samples": [
+            0,
+            120
+          ],
+          "accepted_steps": 120,
+          "max_correction_N": 5.012953297214502,
+          "fallbacks": 0,
+          "normal_force_N": [
+            0.0,
+            313.91002434517094
+          ],
+          "failure": null
+        },
+        {
+          "name": "new-side",
+          "completed": true,
+          "active_samples": [
+            0,
+            120
+          ],
+          "accepted_steps": 120,
+          "max_correction_N": 0.018095360922996972,
+          "fallbacks": 0,
+          "normal_force_N": [
+            0.0,
+            313.91893452350183
+          ],
+          "failure": null
+        },
+        {
+          "name": "new-land",
+          "completed": true,
+          "active_samples": [
+            27,
+            120
+          ],
+          "accepted_steps": 120,
+          "max_correction_N": 4.553760540442219,
+          "fallbacks": 0,
+          "normal_force_N": [
+            5.1155313517858065,
+            308.80485314591385
+          ],
+          "failure": null
+        },
+        {
+          "name": "second-rebalance",
+          "completed": true,
+          "active_samples": [
+            120,
+            120
+          ],
+          "accepted_steps": 120,
+          "max_correction_N": 0.13116108762718445,
+          "fallbacks": 0,
+          "normal_force_N": [
+            156.12202082556848,
+            157.79776651337076
+          ],
+          "failure": null
+        },
+        {
+          "name": "second-terminal",
+          "completed": true,
+          "active_samples": [
+            120,
+            120
+          ],
+          "accepted_steps": 120,
+          "max_correction_N": 0.08229643582195872,
+          "fallbacks": 11,
+          "normal_force_N": [
+            156.12388249255528,
+            157.79667893938873
+          ],
+          "failure": null
+        }
+      ]
+    },
+    {
+      "case": "reciprocal",
+      "steps": 240,
+      "completed": true,
+      "balanced_terminal_pass": true,
+      "accepted_steps": 1440,
+      "geometry_pass": true,
+      "checks": 17340,
+      "check_pass": 17340,
+      "terminal_speed_m_s": 1.650097072390666e-06,
+      "events": [
+        {
+          "phase": "reciprocal-unload",
+          "foot": "new",
+          "type": "release",
+          "time_s": 4.06,
+          "k": 202,
+          "gap_m": -1.7694179454963434e-17,
+          "impulse_Ns": 0.0,
+          "position_reset_m": 0.0
+        },
+        {
+          "phase": "new-land",
+          "foot": "new",
+          "type": "activation",
+          "time_s": 1.87,
+          "k": 186,
+          "gap_m": 0.0,
+          "impulse_Ns": 0.04409404595117078,
+          "position_reset_m": 0.0
+        }
+      ],
+      "phases": [
+        {
+          "name": "reciprocal-unload",
+          "completed": true,
+          "active_samples": [
+            202,
+            240
+          ],
+          "accepted_steps": 240,
+          "max_correction_N": 4.999552527858477,
+          "fallbacks": 0,
+          "normal_force_N": [
+            0.0,
+            313.92149661943705
+          ],
+          "failure": null
+        },
+        {
+          "name": "new-lift",
+          "completed": true,
+          "active_samples": [
+            0,
+            240
+          ],
+          "accepted_steps": 240,
+          "max_correction_N": 5.006451048893817,
+          "fallbacks": 0,
+          "normal_force_N": [
+            0.0,
+            313.9149317619566
+          ],
+          "failure": null
+        },
+        {
+          "name": "new-side",
+          "completed": true,
+          "active_samples": [
+            0,
+            240
+          ],
+          "accepted_steps": 240,
+          "max_correction_N": 0.009010749254976028,
+          "fallbacks": 0,
+          "normal_force_N": [
+            0.0,
+            313.9194580310153
+          ],
+          "failure": null
+        },
+        {
+          "name": "new-land",
+          "completed": true,
+          "active_samples": [
+            54,
+            240
+          ],
+          "accepted_steps": 240,
+          "max_correction_N": 4.579856764848819,
+          "fallbacks": 0,
+          "normal_force_N": [
+            5.119415554392648,
+            308.8007807015858
+          ],
+          "failure": null
+        },
+        {
+          "name": "second-rebalance",
+          "completed": true,
+          "active_samples": [
+            240,
+            240
+          ],
+          "accepted_steps": 240,
+          "max_correction_N": 0.06567817899537273,
+          "fallbacks": 0,
+          "normal_force_N": [
+            156.12277329653853,
+            157.7971179834461
+          ],
+          "failure": null
+        },
+        {
+          "name": "second-terminal",
+          "completed": true,
+          "active_samples": [
+            240,
+            240
+          ],
+          "accepted_steps": 240,
+          "max_correction_N": 0.1378093831727731,
+          "fallbacks": 30,
+          "normal_force_N": [
+            156.12286485621945,
+            157.79713073935562
+          ],
+          "failure": null
+        }
+      ]
+    },
+    {
+      "case": "reciprocal",
+      "steps": 480,
+      "completed": true,
+      "balanced_terminal_pass": true,
+      "accepted_steps": 2880,
+      "geometry_pass": true,
+      "checks": 34620,
+      "check_pass": 34620,
+      "terminal_speed_m_s": 3.142940561591534e-07,
+      "events": [
+        {
+          "phase": "reciprocal-unload",
+          "foot": "new",
+          "type": "release",
+          "time_s": 4.05,
+          "k": 404,
+          "gap_m": -1.214306433183765e-19,
+          "impulse_Ns": 0.0,
+          "position_reset_m": 0.0
+        },
+        {
+          "phase": "new-land",
+          "foot": "new",
+          "type": "activation",
+          "time_s": 1.875,
+          "k": 374,
+          "gap_m": 0.0,
+          "impulse_Ns": 0.04816405062354091,
+          "position_reset_m": 0.0
+        },
+        {
+          "phase": "second-rebalance",
+          "foot": "new",
+          "type": "release",
+          "time_s": 0.79,
+          "k": 78,
+          "gap_m": 0.0,
+          "impulse_Ns": 0.0,
+          "position_reset_m": 0.0
+        },
+        {
+          "phase": "second-rebalance",
+          "foot": "new",
+          "type": "activation",
+          "time_s": 0.8,
+          "k": 79,
+          "gap_m": -6.938893903907229e-20,
+          "impulse_Ns": 0.10302794259184545,
+          "position_reset_m": 0.0
+        }
+      ],
+      "phases": [
+        {
+          "name": "reciprocal-unload",
+          "completed": true,
+          "active_samples": [
+            404,
+            480
+          ],
+          "accepted_steps": 480,
+          "max_correction_N": 4.9997812837202,
+          "fallbacks": 0,
+          "normal_force_N": [
+            0.0,
+            313.92074342592764
+          ],
+          "failure": null
+        },
+        {
+          "name": "new-lift",
+          "completed": true,
+          "active_samples": [
+            0,
+            480
+          ],
+          "accepted_steps": 480,
+          "max_correction_N": 5.0032195023901425,
+          "fallbacks": 0,
+          "normal_force_N": [
+            0.0,
+            313.9174642217858
+          ],
+          "failure": null
+        },
+        {
+          "name": "new-side",
+          "completed": true,
+          "active_samples": [
+            0,
+            480
+          ],
+          "accepted_steps": 480,
+          "max_correction_N": 0.004496170460821885,
+          "fallbacks": 0,
+          "normal_force_N": [
+            0.0,
+            313.91972843396076
+          ],
+          "failure": null
+        },
+        {
+          "name": "new-land",
+          "completed": true,
+          "active_samples": [
+            106,
+            480
+          ],
+          "accepted_steps": 480,
+          "max_correction_N": 4.611705294364512,
+          "fallbacks": 0,
+          "normal_force_N": [
+            5.121525331227965,
+            308.7985735817124
+          ],
+          "failure": null
+        },
+        {
+          "name": "second-rebalance",
+          "completed": true,
+          "active_samples": [
+            479,
+            480
+          ],
+          "accepted_steps": 480,
+          "max_correction_N": 10.126190229242843,
+          "fallbacks": 0,
+          "normal_force_N": [
+            156.122861539167,
+            157.7970844141505
+          ],
+          "failure": null
+        },
+        {
+          "name": "second-terminal",
+          "completed": true,
+          "active_samples": [
+            480,
+            480
+          ],
+          "accepted_steps": 480,
+          "max_correction_N": 0.22305683921599154,
+          "fallbacks": 53,
+          "normal_force_N": [
+            156.12286456666254,
+            157.7971451829161
+          ],
+          "failure": null
+        }
+      ]
+    },
+    {
+      "case": "robust-rise",
+      "steps": 120,
+      "completed": true,
+      "balanced_terminal_pass": true,
+      "accepted_steps": 360,
+      "geometry_pass": true,
+      "checks": 4353,
+      "check_pass": 4353,
+      "terminal_speed_m_s": 2.1068403983220962e-09,
+      "events": [],
+      "phases": [
+        {
+          "name": "equalize",
+          "completed": true,
+          "active_samples": [
+            120,
+            120
+          ],
+          "accepted_steps": 120,
+          "max_correction_N": 0.1312511410127948,
+          "fallbacks": 0,
+          "normal_force_N": [
+            157.92124553857371,
+            155.99922803154112
+          ],
+          "failure": null
+        },
+        {
+          "name": "stand",
+          "completed": true,
+          "active_samples": [
+            120,
+            120
+          ],
+          "accepted_steps": 120,
+          "max_correction_N": 0.11397506725393075,
+          "fallbacks": 13,
+          "normal_force_N": [
+            157.90485403959764,
+            155.99466892338145
+          ],
+          "failure": null
+        },
+        {
+          "name": "balance-hold",
+          "completed": true,
+          "active_samples": [
+            120,
+            120
+          ],
+          "accepted_steps": 120,
+          "max_correction_N": 0.007691692514111962,
+          "fallbacks": 0,
+          "normal_force_N": [
+            157.92000025160198,
+            156.0000000115194
+          ],
+          "failure": null
+        }
+      ]
+    },
+    {
+      "case": "robust-rise",
+      "steps": 240,
+      "completed": true,
+      "balanced_terminal_pass": true,
+      "accepted_steps": 720,
+      "geometry_pass": true,
+      "checks": 8673,
+      "check_pass": 8673,
+      "terminal_speed_m_s": 1.324659041311571e-09,
+      "events": [],
+      "phases": [
+        {
+          "name": "equalize",
+          "completed": true,
+          "active_samples": [
+            240,
+            240
+          ],
+          "accepted_steps": 240,
+          "max_correction_N": 0.06541099676353358,
+          "fallbacks": 0,
+          "normal_force_N": [
+            157.92024147755785,
+            155.99999714370148
+          ],
+          "failure": null
+        },
+        {
+          "name": "stand",
+          "completed": true,
+          "active_samples": [
+            240,
+            240
+          ],
+          "accepted_steps": 240,
+          "max_correction_N": 0.030229593408388863,
+          "fallbacks": 27,
+          "normal_force_N": [
+            157.9130747323982,
+            155.99657962382307
+          ],
+          "failure": null
+        },
+        {
+          "name": "balance-hold",
+          "completed": true,
+          "active_samples": [
+            240,
+            240
+          ],
+          "accepted_steps": 240,
+          "max_correction_N": 0.004020091498999773,
+          "fallbacks": 0,
+          "normal_force_N": [
+            157.9199997218316,
+            156.00000000002322
+          ],
+          "failure": null
+        }
+      ]
+    },
+    {
+      "case": "robust-rise",
+      "steps": 480,
+      "completed": true,
+      "balanced_terminal_pass": true,
+      "accepted_steps": 1440,
+      "geometry_pass": true,
+      "checks": 17313,
+      "check_pass": 17313,
+      "terminal_speed_m_s": 7.505714981828615e-10,
+      "events": [],
+      "phases": [
+        {
+          "name": "equalize",
+          "completed": true,
+          "active_samples": [
+            480,
+            480
+          ],
+          "accepted_steps": 480,
+          "max_correction_N": 0.03265356627488495,
+          "fallbacks": 0,
+          "normal_force_N": [
+            157.92006827382966,
+            156.0000532231721
+          ],
+          "failure": null
+        },
+        {
+          "name": "stand",
+          "completed": true,
+          "active_samples": [
+            480,
+            480
+          ],
+          "accepted_steps": 480,
+          "max_correction_N": 0.022396357005962573,
+          "fallbacks": 44,
+          "normal_force_N": [
+            157.91668863335738,
+            155.99809790319588
+          ],
+          "failure": null
+        },
+        {
+          "name": "balance-hold",
+          "completed": true,
+          "active_samples": [
+            480,
+            480
+          ],
+          "accepted_steps": 480,
+          "max_correction_N": 0.0020534243488672986,
+          "fallbacks": 0,
+          "normal_force_N": [
+            157.92000106566132,
+            156.00000000007813
+          ],
+          "failure": null
+        }
+      ]
+    },
+    {
+      "case": "robust-step",
+      "steps": 120,
+      "completed": true,
+      "balanced_terminal_pass": true,
+      "accepted_steps": 960,
+      "geometry_pass": true,
+      "checks": 11598,
+      "check_pass": 11598,
+      "terminal_speed_m_s": 1.4070312869259396e-08,
+      "events": [
+        {
+          "phase": "lower-and-unload",
+          "foot": "old",
+          "type": "release",
+          "time_s": 4.08,
+          "k": 101,
+          "gap_m": 4.7184478546569164e-18,
+          "impulse_Ns": 0.0,
+          "position_reset_m": 0.0
+        },
+        {
+          "phase": "old-land",
+          "foot": "old",
+          "type": "activation",
+          "time_s": 1.8800000000000001,
+          "k": 93,
+          "gap_m": 0.0,
+          "impulse_Ns": 0.2633706087014445,
+          "position_reset_m": 0.0
+        }
+      ],
+      "phases": [
+        {
+          "name": "equalize",
+          "completed": true,
+          "active_samples": [
+            120,
+            120
+          ],
+          "accepted_steps": 120,
+          "max_correction_N": 0.1312511410127948,
+          "fallbacks": 0,
+          "normal_force_N": [
+            157.92124553857371,
+            155.99922803154112
+          ],
+          "failure": null
+        },
+        {
+          "name": "balance-hold",
+          "completed": true,
+          "active_samples": [
+            120,
+            120
+          ],
+          "accepted_steps": 120,
+          "max_correction_N": 0.02702729219264151,
+          "fallbacks": 3,
+          "normal_force_N": [
+            157.9199895519555,
+            156.00000000035868
+          ],
+          "failure": null
+        },
+        {
+          "name": "lower-and-unload",
+          "completed": true,
+          "active_samples": [
+            120,
+            101
+          ],
+          "accepted_steps": 120,
+          "max_correction_N": 4.999065328643244,
+          "fallbacks": 0,
+          "normal_force_N": [
+            313.9202996429155,
+            0.0
+          ],
+          "failure": null
+        },
+        {
+          "name": "old-lift",
+          "completed": true,
+          "active_samples": [
+            120,
+            0
+          ],
+          "accepted_steps": 120,
+          "max_correction_N": 5.012098097890541,
+          "fallbacks": 0,
+          "normal_force_N": [
+            313.9096926055366,
+            0.0
+          ],
+          "failure": null
+        },
+        {
+          "name": "old-side",
+          "completed": true,
+          "active_samples": [
+            120,
+            0
+          ],
+          "accepted_steps": 120,
+          "max_correction_N": 0.016261248687728914,
+          "fallbacks": 0,
+          "normal_force_N": [
+            313.9219171547126,
+            0.0
+          ],
+          "failure": null
+        },
+        {
+          "name": "old-land",
+          "completed": true,
+          "active_samples": [
+            120,
+            27
+          ],
+          "accepted_steps": 120,
+          "max_correction_N": 7.437760761008502,
+          "fallbacks": 0,
+          "normal_force_N": [
+            308.01902290792054,
+            5.8317533193725515
+          ],
+          "failure": null
+        },
+        {
+          "name": "rebalance",
+          "completed": true,
+          "active_samples": [
+            120,
+            120
+          ],
+          "accepted_steps": 120,
+          "max_correction_N": 0.793440788427162,
+          "fallbacks": 0,
+          "normal_force_N": [
+            157.01430253866445,
+            156.9058469540944
+          ],
+          "failure": null
+        },
+        {
+          "name": "terminal",
+          "completed": true,
+          "active_samples": [
+            120,
+            120
+          ],
+          "accepted_steps": 120,
+          "max_correction_N": 0.7845367890391634,
+          "fallbacks": 0,
+          "normal_force_N": [
+            157.01327025561102,
+            156.90673044666102
+          ],
+          "failure": null
+        }
+      ]
+    },
+    {
+      "case": "robust-step",
+      "steps": 240,
+      "completed": true,
+      "balanced_terminal_pass": true,
+      "accepted_steps": 1920,
+      "geometry_pass": true,
+      "checks": 23118,
+      "check_pass": 23118,
+      "terminal_speed_m_s": 8.418231167265668e-09,
+      "events": [
+        {
+          "phase": "lower-and-unload",
+          "foot": "old",
+          "type": "release",
+          "time_s": 4.06,
+          "k": 202,
+          "gap_m": 0.0,
+          "impulse_Ns": 0.0,
+          "position_reset_m": 0.0
+        },
+        {
+          "phase": "old-land",
+          "foot": "old",
+          "type": "activation",
+          "time_s": 1.87,
+          "k": 186,
+          "gap_m": 2.710505431213761e-20,
+          "impulse_Ns": 0.033840805956407656,
+          "position_reset_m": 0.0
+        }
+      ],
+      "phases": [
+        {
+          "name": "equalize",
+          "completed": true,
+          "active_samples": [
+            240,
+            240
+          ],
+          "accepted_steps": 240,
+          "max_correction_N": 0.06541099676353358,
+          "fallbacks": 0,
+          "normal_force_N": [
+            157.92024147755785,
+            155.99999714370148
+          ],
+          "failure": null
+        },
+        {
+          "name": "balance-hold",
+          "completed": true,
+          "active_samples": [
+            240,
+            240
+          ],
+          "accepted_steps": 240,
+          "max_correction_N": 0.0142048963814367,
+          "fallbacks": 39,
+          "normal_force_N": [
+            157.920001111636,
+            156.00000000029186
+          ],
+          "failure": null
+        },
+        {
+          "name": "lower-and-unload",
+          "completed": true,
+          "active_samples": [
+            240,
+            202
+          ],
+          "accepted_steps": 240,
+          "max_correction_N": 4.999870963583211,
+          "fallbacks": 0,
+          "normal_force_N": [
+            313.9201645885632,
+            0.0
+          ],
+          "failure": null
+        },
+        {
+          "name": "old-lift",
+          "completed": true,
+          "active_samples": [
+            240,
+            0
+          ],
+          "accepted_steps": 240,
+          "max_correction_N": 5.006021432643693,
+          "fallbacks": 0,
+          "normal_force_N": [
+            313.91481134752183,
+            0.0
+          ],
+          "failure": null
+        },
+        {
+          "name": "old-side",
+          "completed": true,
+          "active_samples": [
+            240,
+            0
+          ],
+          "accepted_steps": 240,
+          "max_correction_N": 0.008106332455199443,
+          "fallbacks": 0,
+          "normal_force_N": [
+            313.9209690897049,
+            0.0
+          ],
+          "failure": null
+        },
+        {
+          "name": "old-land",
+          "completed": true,
+          "active_samples": [
+            240,
+            54
+          ],
+          "accepted_steps": 240,
+          "max_correction_N": 20.0,
+          "fallbacks": 0,
+          "normal_force_N": [
+            308.01727129765675,
+            5.866572808831525
+          ],
+          "failure": null
+        },
+        {
+          "name": "rebalance",
+          "completed": true,
+          "active_samples": [
+            240,
+            240
+          ],
+          "accepted_steps": 240,
+          "max_correction_N": 0.7910328355671158,
+          "fallbacks": 0,
+          "normal_force_N": [
+            157.013474939788,
+            156.90660129082826
+          ],
+          "failure": null
+        },
+        {
+          "name": "terminal",
+          "completed": true,
+          "active_samples": [
+            240,
+            240
+          ],
+          "accepted_steps": 240,
+          "max_correction_N": 0.784447357109771,
+          "fallbacks": 0,
+          "normal_force_N": [
+            157.01326883428672,
+            156.9067304712755
+          ],
+          "failure": null
+        }
+      ]
+    },
+    {
+      "case": "robust-step",
+      "steps": 480,
+      "completed": true,
+      "balanced_terminal_pass": true,
+      "accepted_steps": 3840,
+      "geometry_pass": true,
+      "checks": 46158,
+      "check_pass": 46158,
+      "terminal_speed_m_s": 4.586972580373943e-09,
+      "events": [
+        {
+          "phase": "lower-and-unload",
+          "foot": "old",
+          "type": "release",
+          "time_s": 4.05,
+          "k": 404,
+          "gap_m": 1.734723475976807e-20,
+          "impulse_Ns": 0.0,
+          "position_reset_m": 0.0
+        },
+        {
+          "phase": "old-land",
+          "foot": "old",
+          "type": "activation",
+          "time_s": 1.875,
+          "k": 374,
+          "gap_m": -4.336808689942018e-19,
+          "impulse_Ns": 0.14957997335762838,
+          "position_reset_m": 0.0
+        }
+      ],
+      "phases": [
+        {
+          "name": "equalize",
+          "completed": true,
+          "active_samples": [
+            480,
+            480
+          ],
+          "accepted_steps": 480,
+          "max_correction_N": 0.03265356627488495,
+          "fallbacks": 0,
+          "normal_force_N": [
+            157.92006827382966,
+            156.0000532231721
+          ],
+          "failure": null
+        },
+        {
+          "name": "balance-hold",
+          "completed": true,
+          "active_samples": [
+            480,
+            480
+          ],
+          "accepted_steps": 480,
+          "max_correction_N": 0.0072772129774004105,
+          "fallbacks": 3,
+          "normal_force_N": [
+            157.91999959195104,
+            156.00000000164678
+          ],
+          "failure": null
+        },
+        {
+          "name": "lower-and-unload",
+          "completed": true,
+          "active_samples": [
+            480,
+            404
+          ],
+          "accepted_steps": 480,
+          "max_correction_N": 4.999977303916219,
+          "fallbacks": 0,
+          "normal_force_N": [
+            313.9200837652944,
+            0.0
+          ],
+          "failure": null
+        },
+        {
+          "name": "old-lift",
+          "completed": true,
+          "active_samples": [
+            480,
+            0
+          ],
+          "accepted_steps": 480,
+          "max_correction_N": 5.003004679388041,
+          "fallbacks": 0,
+          "normal_force_N": [
+            313.9174183418501,
+            0.0
+          ],
+          "failure": null
+        },
+        {
+          "name": "old-side",
+          "completed": true,
+          "active_samples": [
+            480,
+            0
+          ],
+          "accepted_steps": 480,
+          "max_correction_N": 0.004046602678668456,
+          "fallbacks": 0,
+          "normal_force_N": [
+            313.9204868013834,
+            0.0
+          ],
+          "failure": null
+        },
+        {
+          "name": "old-land",
+          "completed": true,
+          "active_samples": [
+            480,
+            106
+          ],
+          "accepted_steps": 480,
+          "max_correction_N": 20.0,
+          "fallbacks": 0,
+          "normal_force_N": [
+            308.01419891164846,
+            5.8870956151506
+          ],
+          "failure": null
+        },
+        {
+          "name": "rebalance",
+          "completed": true,
+          "active_samples": [
+            480,
+            480
+          ],
+          "accepted_steps": 480,
+          "max_correction_N": 1.533895297088453,
+          "fallbacks": 1,
+          "normal_force_N": [
+            157.01332208924973,
+            156.90670390760067
+          ],
+          "failure": null
+        },
+        {
+          "name": "terminal",
+          "completed": true,
+          "active_samples": [
+            480,
+            480
+          ],
+          "accepted_steps": 480,
+          "max_correction_N": 0.7843986970814417,
+          "fallbacks": 0,
+          "normal_force_N": [
+            157.01327064283348,
+            156.90673047304824
+          ],
+          "failure": null
+        }
+      ]
+    },
+    {
+      "case": "step",
+      "steps": 120,
+      "completed": false,
+      "balanced_terminal_pass": false,
+      "accepted_steps": 136,
+      "geometry_pass": true,
+      "checks": 1653,
+      "check_pass": 1653,
+      "terminal_speed_m_s": 0.0012290726763936714,
+      "events": [],
+      "phases": [
+        {
+          "name": "equalize",
+          "completed": true,
+          "active_samples": [
+            120,
+            120
+          ],
+          "accepted_steps": 120,
+          "max_correction_N": 0.1312511410127948,
+          "fallbacks": 0,
+          "normal_force_N": [
+            157.92124553857371,
+            155.99922803154112
+          ],
+          "failure": null
+        },
+        {
+          "name": "stand",
+          "completed": false,
+          "active_samples": [
+            16,
+            16
+          ],
+          "accepted_steps": 16,
+          "max_correction_N": 0.02702729219264151,
+          "fallbacks": 0,
+          "normal_force_N": [
+            158.10804701096197,
+            155.97736275706632
+          ],
+          "failure": "NO_PHYSICAL_CONTROL_SOLUTION"
+        }
+      ]
+    }
+  ],
+  "chain": {
+    "results": [
+      {
+        "n": 120,
+        "first_step": {
+          "pass_": true,
+          "checks": {
+            "route_complete": true,
+            "terminal_balanced": true,
+            "contact_release": true,
+            "contact_recontact": true,
+            "continuous_swing_clear": true,
+            "lateral_displacement_0p10m": true,
+            "zero_position_reset": true,
+            "independent_audit": true
+          },
+          "moving_foot": "old",
+          "side_displacement_m": 0.10000003148740952,
+          "min_side_clearance_m": 0.025000000007484723,
+          "release": {
+            "phase": "lower-and-unload",
+            "foot": "old",
+            "type": "release",
+            "time_s": 4.08,
+            "k": 101,
+            "gap_m": 4.7184478546569164e-18,
+            "impulse_Ns": 0.0,
+            "position_reset_m": 0.0
+          },
+          "land": {
+            "phase": "old-land",
+            "foot": "old",
+            "type": "activation",
+            "time_s": 1.8800000000000001,
+            "k": 93,
+            "gap_m": 0.0,
+            "impulse_Ns": 0.2633706087014445,
+            "position_reset_m": 0.0
+          },
+          "terminal_q": [
+            0.6250884152017491,
+            0.5340000000000006,
+            0.050020699960993495,
+            0.7039999091824772,
+            0.04,
+            -0.07250000128124316,
+            0.7120000354963365,
+            0.04,
+            0.17250003162512423
+          ],
+          "terminal_speed_m_s": 1.4070312869259396e-08,
+          "dwell_speed_m_s": 1.0408685769919908e-07,
+          "terminal_force_N": [
+            157.01327025561102,
+            156.90673044666102
+          ],
+          "fallbacks": 3,
+          "delta_to_480_m": 6.62801594719653e-08
+        },
+        "reciprocal_step": {
+          "pass_": true,
+          "checks": {
+            "route_complete": true,
+            "terminal_balanced": true,
+            "contact_release": true,
+            "contact_recontact": true,
+            "continuous_swing_clear": true,
+            "lateral_displacement_0p10m": true,
+            "zero_position_reset": true,
+            "independent_audit": true
+          },
+          "moving_foot": "new",
+          "side_displacement_m": 0.10000003395408864,
+          "min_side_clearance_m": 0.02500000000747523,
+          "release": {
+            "phase": "reciprocal-unload",
+            "foot": "new",
+            "type": "release",
+            "time_s": 4.08,
+            "k": 101,
+            "gap_m": 5.218048215738236e-17,
+            "impulse_Ns": 0.0,
+            "position_reset_m": 0.0
+          },
+          "land": {
+            "phase": "new-land",
+            "foot": "new",
+            "type": "activation",
+            "time_s": 1.8800000000000001,
+            "k": 93,
+            "gap_m": 2.710505431213761e-19,
+            "impulse_Ns": 0.1149654686176939,
+            "position_reset_m": 0.0
+          },
+          "terminal_q": [
+            0.624672812577111,
+            0.5319998026459947,
+            0.10000001434400518,
+            0.7039999091824702,
+            0.04,
+            0.027500032672845485,
+            0.7120000354963351,
+            0.039999999999999994,
+            0.17250003279406603
+          ],
+          "terminal_speed_m_s": 9.362089516018468e-06,
+          "dwell_speed_m_s": 4.257793172264546e-05,
+          "terminal_force_N": [
+            156.12388249255528,
+            157.79667893938873
+          ],
+          "fallbacks": 11,
+          "delta_to_480_m": 2.072152366250357e-06
+        },
+        "initial_equalized": true,
+        "rise_limited_pass": true,
+        "exact_R15_link": true,
+        "exact_reciprocal_link": true,
+        "initial_q": [
+          0.6173272409849002,
+          0.5320000027273486,
+          -0.08892113829637228,
+          0.7039999091627472,
+          0.039999999999999994,
+          -0.0725000000000009,
+          0.7120000330666637,
+          0.04,
+          0.07250000013771471
+        ]
+      },
+      {
+        "n": 240,
+        "first_step": {
+          "pass_": true,
+          "checks": {
+            "route_complete": true,
+            "terminal_balanced": true,
+            "contact_release": true,
+            "contact_recontact": true,
+            "continuous_swing_clear": true,
+            "lateral_displacement_0p10m": true,
+            "zero_position_reset": true,
+            "independent_audit": true
+          },
+          "moving_foot": "old",
+          "side_displacement_m": 0.10000001871082854,
+          "min_side_clearance_m": 0.02500000000609868,
+          "release": {
+            "phase": "lower-and-unload",
+            "foot": "old",
+            "type": "release",
+            "time_s": 4.06,
+            "k": 202,
+            "gap_m": 0.0,
+            "impulse_Ns": 0.0,
+            "position_reset_m": 0.0
+          },
+          "land": {
+            "phase": "old-land",
+            "foot": "old",
+            "type": "activation",
+            "time_s": 1.87,
+            "k": 186,
+            "gap_m": 2.710505431213761e-20,
+            "impulse_Ns": 0.033840805956407656,
+            "position_reset_m": 0.0
+          },
+          "terminal_q": [
+            0.6250884111325415,
+            0.5340000000000014,
+            0.050020685742293264,
+            0.7039999507748969,
+            0.04,
+            -0.07250000066602132,
+            0.7120000203239961,
+            0.04,
+            0.1725000187780723
+          ],
+          "terminal_speed_m_s": 8.418231167265668e-09,
+          "dwell_speed_m_s": 6.222006054909201e-08,
+          "terminal_force_N": [
+            157.01326883428672,
+            156.9067304712755
+          ],
+          "fallbacks": 39,
+          "delta_to_480_m": 2.4687739852424784e-08
+        },
+        "reciprocal_step": {
+          "pass_": true,
+          "checks": {
+            "route_complete": true,
+            "terminal_balanced": true,
+            "contact_release": true,
+            "contact_recontact": true,
+            "continuous_swing_clear": true,
+            "lateral_displacement_0p10m": true,
+            "zero_position_reset": true,
+            "independent_audit": true
+          },
+          "moving_foot": "new",
+          "side_displacement_m": 0.1000000199248931,
+          "min_side_clearance_m": 0.025000000006093433,
+          "release": {
+            "phase": "reciprocal-unload",
+            "foot": "new",
+            "type": "release",
+            "time_s": 4.06,
+            "k": 202,
+            "gap_m": -1.7694179454963434e-17,
+            "impulse_Ns": 0.0,
+            "position_reset_m": 0.0
+          },
+          "land": {
+            "phase": "new-land",
+            "foot": "new",
+            "type": "activation",
+            "time_s": 1.87,
+            "k": 186,
+            "gap_m": 0.0,
+            "impulse_Ns": 0.04409404595117078,
+            "position_reset_m": 0.0
+          },
+          "terminal_q": [
+            0.6246745672308655,
+            0.5319999637077073,
+            0.10000000759590542,
+            0.703999950774908,
+            0.04,
+            0.02750001925887178,
+            0.7120000203239958,
+            0.04,
+            0.17250001878960716
+          ],
+          "terminal_speed_m_s": 1.650097072390666e-06,
+          "dwell_speed_m_s": 3.7730236655719035e-05,
+          "terminal_force_N": [
+            156.12286485621945,
+            157.79713073935562
+          ],
+          "fallbacks": 30,
+          "delta_to_480_m": 3.174986118459344e-07
+        },
+        "initial_equalized": true,
+        "rise_limited_pass": true,
+        "exact_R15_link": true,
+        "exact_reciprocal_link": true,
+        "initial_q": [
+          0.6173272230090333,
+          0.5320000015046664,
+          -0.08892113806941923,
+          0.7039999510498319,
+          0.039999999999999994,
+          -0.07249999999731047,
+          0.7120000191715232,
+          0.04,
+          0.07250000006724376
+        ]
+      },
+      {
+        "n": 480,
+        "first_step": {
+          "pass_": true,
+          "checks": {
+            "route_complete": true,
+            "terminal_balanced": true,
+            "contact_release": true,
+            "contact_recontact": true,
+            "continuous_swing_clear": true,
+            "lateral_displacement_0p10m": true,
+            "zero_position_reset": true,
+            "independent_audit": true
+          },
+          "moving_foot": "old",
+          "side_displacement_m": 0.10000000979885125,
+          "min_side_clearance_m": 0.02500000000383403,
+          "release": {
+            "phase": "lower-and-unload",
+            "foot": "old",
+            "type": "release",
+            "time_s": 4.05,
+            "k": 404,
+            "gap_m": 1.734723475976807e-20,
+            "impulse_Ns": 0.0,
+            "position_reset_m": 0.0
+          },
+          "land": {
+            "phase": "old-land",
+            "foot": "old",
+            "type": "activation",
+            "time_s": 1.875,
+            "k": 374,
+            "gap_m": -4.336808689942018e-19,
+            "impulse_Ns": 0.14957997335762838,
+            "position_reset_m": 0.0
+          },
+          "terminal_q": [
+            0.6250884092341622,
+            0.5339999999999486,
+            0.05002067580102131,
+            0.7039999754626367,
+            0.04,
+            -0.07250000028714797,
+            0.7120000110806303,
+            0.04,
+            0.1725000098325028
+          ],
+          "terminal_speed_m_s": 4.586972580373943e-09,
+          "dwell_speed_m_s": 3.389570357714113e-08,
+          "terminal_force_N": [
+            157.01327064283348,
+            156.90673047304824
+          ],
+          "fallbacks": 4,
+          "delta_to_480_m": 0.0
+        },
+        "reciprocal_step": {
+          "pass_": true,
+          "checks": {
+            "route_complete": true,
+            "terminal_balanced": true,
+            "contact_release": true,
+            "contact_recontact": true,
+            "continuous_swing_clear": true,
+            "lateral_displacement_0p10m": true,
+            "zero_position_reset": true,
+            "independent_audit": true
+          },
+          "moving_foot": "new",
+          "side_displacement_m": 0.1000000099370284,
+          "min_side_clearance_m": 0.025000000003831145,
+          "release": {
+            "phase": "reciprocal-unload",
+            "foot": "new",
+            "type": "release",
+            "time_s": 4.05,
+            "k": 404,
+            "gap_m": -1.214306433183765e-19,
+            "impulse_Ns": 0.0,
+            "position_reset_m": 0.0
+          },
+          "land": {
+            "phase": "new-land",
+            "foot": "new",
+            "type": "activation",
+            "time_s": 1.875,
+            "k": 374,
+            "gap_m": 0.0,
+            "impulse_Ns": 0.04816405062354091,
+            "position_reset_m": 0.0
+          },
+          "terminal_q": [
+            0.6246748847294773,
+            0.5319999929455902,
+            0.1000000042640804,
+            0.7039999754626362,
+            0.04,
+            0.02750000964988044,
+            0.7120000110806303,
+            0.04,
+            0.17250001006196533
+          ],
+          "terminal_speed_m_s": 3.142940561591534e-07,
+          "dwell_speed_m_s": 4.18216098045307e-06,
+          "terminal_force_N": [
+            156.12286456666254,
+            157.7971451829161
+          ],
+          "fallbacks": 53,
+          "delta_to_480_m": 0.0
+        },
+        "initial_equalized": true,
+        "rise_limited_pass": true,
+        "exact_R15_link": true,
+        "exact_reciprocal_link": true,
+        "initial_q": [
+          0.6173272117573998,
+          0.5320000003062331,
+          -0.08892113792913682,
+          0.7039999753771194,
+          0.04,
+          -0.07250000000023309,
+          0.7120000102785904,
+          0.04,
+          0.07250000003365155
+        ]
+      }
+    ],
+    "one_step_convergence": true,
+    "two_step_convergence": true,
+    "actual_body_actions": 0,
+    "actual_same_Liv_physical_contact": 0,
+    "production_authorization": false
+  },
+  "replays": [
+    {
+      "case": "robust-step",
+      "n": 120,
+      "expected_sha256": "ee2653e79c48a843d720fd1e1541d2bae53026b24e36f7b0ea2664444712a7b6",
+      "replayed_sha256": "ee2653e79c48a843d720fd1e1541d2bae53026b24e36f7b0ea2664444712a7b6",
+      "byte_match": true,
+      "physical_record_match": true,
+      "only_false_marker_ignored": false
+    },
+    {
+      "case": "step",
+      "n": 120,
+      "expected_sha256": "7ca39fdcefcc9386dfd5e74725b09ed9281fb03af6e697b657a262ad653bddc2",
+      "replayed_sha256": "c58cd38838dcc3d209fdcf2680abed6968ca85c88e997cc1dd0b4fbd2fb61e01",
+      "byte_match": false,
+      "physical_record_match": true,
+      "only_false_marker_ignored": true
+    }
+  ],
+  "reciprocal120_byte_replay": true
+}

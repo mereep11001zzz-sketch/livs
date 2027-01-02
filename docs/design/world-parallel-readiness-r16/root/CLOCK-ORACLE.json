@@ -1,0 +1,143 @@
+{
+  "scope": "accepted constant rate and 365-day elapsed duration; month sizes, Monday initial and local timezone offsets are display candidates from R02, not all country legislation",
+  "checks_pass": 18,
+  "checks": [
+    {
+      "name": "24h/185 real minutes exact",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "real seconds are independent",
+      "passed": true,
+      "detail": "288/37"
+    },
+    {
+      "name": "one week",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "one 365-day year",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "continuous real duration for world year",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "year boundary candidate date",
+      "passed": true,
+      "detail": [
+        2302,
+        1,
+        1,
+        0,
+        0,
+        "0",
+        1
+      ]
+    },
+    {
+      "name": "initial local date crosses previous year",
+      "passed": true,
+      "detail": [
+        2300,
+        12,
+        31,
+        19,
+        0,
+        "0",
+        6
+      ]
+    },
+    {
+      "name": "initial east local date",
+      "passed": true,
+      "detail": [
+        2301,
+        1,
+        1,
+        9,
+        0,
+        "0",
+        0
+      ]
+    },
+    {
+      "name": "last tick before midnight",
+      "passed": true,
+      "detail": [
+        2301,
+        1,
+        1,
+        23,
+        59,
+        "11076/185",
+        0
+      ]
+    },
+    {
+      "name": "midnight advance",
+      "passed": true,
+      "detail": [
+        2301,
+        1,
+        2,
+        0,
+        0,
+        "0",
+        1
+      ]
+    },
+    {
+      "name": "month candidate Jan to Feb",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "month candidate Feb to Mar",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "7-year weekday cycle",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "offset does not modify common duration",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "15 world minutes first eligible tick",
+      "passed": true,
+      "detail": [
+        "166488/185",
+        "166512/185"
+      ]
+    },
+    {
+      "name": "one world hour first eligible tick",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "no chunk rounding drift",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "tick arithmetic no physical time fast-forward",
+      "passed": true,
+      "detail": null
+    }
+  ],
+  "exact_world_seconds_per_physical_tick": "24/185",
+  "ticks_per_world_day": 666000,
+  "ticks_per_world_year": 243090000,
+  "production_authorization": false
+}
