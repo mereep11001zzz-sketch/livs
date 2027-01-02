@@ -2,9 +2,9 @@
 
 **通常の開発継続ブランチ: `codex/livs-native-engine`。**
 
-## 最新完了検証：R27（2027-01-03 JST）
-- **現在地：03 世界成立＋04 代表実証／7系統。** [R27の統合報告・原本索引](https://github.com/mereep11001zzz-sketch/livs/blob/838e033ccf15623d3cae8cb80ed550636afe633b/docs/design/world-parallel-readiness-r27/README.md) ／ [保存・再取得・実行監査](https://github.com/mereep11001zzz-sketch/livs/blob/838e033ccf15623d3cae8cb80ed550636afe633b/docs/design/world-parallel-readiness-r27/FINAL-VERIFICATION.json)。
-- 連続18自由度、実エンジン、世界活動/因果、衝突探索、画質と規模を同条件比較。限定研究と不成立・負例を区別し、全世界・実人体・製品FPSは未成立。最新の検証と残課題は固定版から進める。
+## 最新完了検証：R28（2027-01-03 JST）
+- **現在地：03 世界成立＋04 代表実証／7系統。** [R28の統合報告・原本索引](https://github.com/mereep11001zzz-sketch/livs/blob/21f8a734ca138bfcdef35c8262fe459a9891e986/docs/design/world-parallel-readiness-r28/README.md) ／ [保存・再取得・実行監査](https://github.com/mereep11001zzz-sketch/livs/blob/21f8a734ca138bfcdef35c8262fe459a9891e986/docs/design/world-parallel-readiness-r28/FINAL-VERIFICATION.json)。
+- 成果確定後の支持・降下・解放の別契約、連続身体、実エンジン、世界活動/因果、衝突探索、画質と規模を同条件比較。限定研究と不成立・負例を区別し、全世界・実人体・製品FPSは未成立。最新の検証と残課題は固定版から進める。
 - **全領域の規模・品質研究。** 世界人口5億の設計を維持し、同条件の性能・品質を比較する[R26共通研究規格](https://github.com/mereep11001zzz-sketch/livs/blob/b51b977a29155708ba7f1bc90b38fbd07cbffa77/docs/design/world-parallel-readiness-r26/root/scale-research/README.md)を継承。
 - 下記の2027-01-01設計復旧は**採用済み設計・原本への基準入口**であり、最新実行結果の代替ではない。旧レビュー・mainの初期履歴を現行仕様に戻さない。
 
