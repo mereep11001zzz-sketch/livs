@@ -2,11 +2,11 @@
 
 **通常の開発継続ブランチ: `codex/livs-native-engine`。**
 
-## 最新完了検証：R26（2027-01-03 JST）
-- **現在地：03 世界成立＋04 代表実証／7系統。** [R26の統合報告・原本索引](https://github.com/mereep11001zzz-sketch/livs/blob/b51b977a29155708ba7f1bc90b38fbd07cbffa77/docs/design/world-parallel-readiness-r26/README.md) ／ [保存・再取得・実行監査](https://github.com/mereep11001zzz-sketch/livs/blob/b51b977a29155708ba7f1bc90b38fbd07cbffa77/docs/design/world-parallel-readiness-r26/FINAL-VERIFICATION.json)。
-- 再接触、衝撃、荷重移行、保護停止と再判断を実計算で比較。停止状態だけで安全を認めず、衝撃・権限・負荷の履歴を別に保持する。最新の検証と残課題は上の固定版から進める。実人体・全球気候・実供給・全世界・製品未成立。
-- **追加決定：全領域の規模・品質研究。** [大規模世界・画質保持の共通研究規格](https://github.com/mereep11001zzz-sketch/livs/blob/b51b977a29155708ba7f1bc90b38fbd07cbffa77/docs/design/world-parallel-readiness-r26/root/scale-research/README.md)。世界人口5億の設計を維持し、全領域の精度・性能・品質を同条件で研究する。合成500万状態の比較だけは実測、全世界・製品品質の成立は別。
-- 下記の2027-01-01設計復旧は**採用済み設計・原本への基準入口**であって、最新実行結果の代替ではない。旧レビュー・mainの初期履歴を現行仕様に戻さない。
+## 最新完了検証：R27（2027-01-03 JST）
+- **現在地：03 世界成立＋04 代表実証／7系統。** [R27の統合報告・原本索引](https://github.com/mereep11001zzz-sketch/livs/blob/838e033ccf15623d3cae8cb80ed550636afe633b/docs/design/world-parallel-readiness-r27/README.md) ／ [保存・再取得・実行監査](https://github.com/mereep11001zzz-sketch/livs/blob/838e033ccf15623d3cae8cb80ed550636afe633b/docs/design/world-parallel-readiness-r27/FINAL-VERIFICATION.json)。
+- 連続18自由度、実エンジン、世界活動/因果、衝突探索、画質と規模を同条件比較。限定研究と不成立・負例を区別し、全世界・実人体・製品FPSは未成立。最新の検証と残課題は固定版から進める。
+- **全領域の規模・品質研究。** 世界人口5億の設計を維持し、同条件の性能・品質を比較する[R26共通研究規格](https://github.com/mereep11001zzz-sketch/livs/blob/b51b977a29155708ba7f1bc90b38fbd07cbffa77/docs/design/world-parallel-readiness-r26/root/scale-research/README.md)を継承。
+- 下記の2027-01-01設計復旧は**採用済み設計・原本への基準入口**であり、最新実行結果の代替ではない。旧レビュー・mainの初期履歴を現行仕様に戻さない。
 
 - [現行設計・採用判断・全回収原本・検証資料の入口](docs/design/world-design-recovery-2027-01-01/README.md)
 - [32章・詳細度の採用監査](docs/design/world-player-experience-depth-r01/audit.md) / [18共通基盤](docs/design/world-experience-foundations-r01/README.md) / [LIVSスキル原本・評価](docs/design/world-design-recovery-2027-01-01/SKILL-INDEX.md)
