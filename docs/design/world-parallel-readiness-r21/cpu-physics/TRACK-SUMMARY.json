@@ -1,0 +1,69 @@
+{
+  "scope": "reduced rigid planar compliant unilateral material-point supports; synthetic caps; no anatomy, no actual grip reachability",
+  "cases": 44,
+  "ticks": 26640,
+  "pass": 368,
+  "fail": 1,
+  "failed_checks": [
+    {
+      "check": "abrupt_regrasp_negative/32_vs128_transient",
+      "pass": false,
+      "detail": {
+        "max_z_m": 0.11980589382868612,
+        "max_theta_rad": 0.6436406430204067,
+        "end_z_m": 0.0017330637777647206,
+        "end_theta_rad": 0.009060440664931946
+      }
+    }
+  ],
+  "save_cuts": 88,
+  "replay_exact_files": 103,
+  "late_recovery": {
+    "last": {
+      "tick": 660.0,
+      "z_m": 0.9937599999999996,
+      "theta_rad": 0.00480001843219119,
+      "vz_mps": 1.483062976987678e-14,
+      "omega_radps": 4.521525946771656e-16,
+      "left_N": 72.0,
+      "right_N": 48.00000000000001,
+      "bench0_N": 0.0,
+      "bench1_N": 0.0,
+      "last_left_N": 72.00000000000074,
+      "last_right_N": 48.0,
+      "last_bench0_N": 0.0,
+      "last_bench1_N": 0.0,
+      "left_fraction": 1.0,
+      "right_fraction": 1.0,
+      "mechanical_energy_J": 119.25119999999995
+    },
+    "max_abs_angle": 0.8887413682323101,
+    "max_bench_penetration_m": 0.01786080413700708,
+    "max_linear_momentum_residual_N": 9.805489753489383e-13,
+    "stable_ticks": 212,
+    "last_10_stable": true
+  },
+  "late_recovery_convergence": {
+    "16": {
+      "max_z_m": 0.004800452088441598,
+      "max_theta_rad": 0.01845166279244432,
+      "end_z_m": 2.1094237467877974e-15,
+      "end_theta_rad": 8.673617379884035e-19
+    },
+    "32": {
+      "max_z_m": 0.0013034423100403147,
+      "max_theta_rad": 0.006538161551474617,
+      "end_z_m": 2.9976021664879227e-15,
+      "end_theta_rad": 1.734723475976807e-18
+    },
+    "64": {
+      "max_z_m": 0.0009551145074302436,
+      "max_theta_rad": 0.0046974118018611255,
+      "end_z_m": 6.661338147750939e-15,
+      "end_theta_rad": 0.0
+    }
+  },
+  "source_base": "a56a619ea69f20e8b8ef3420406a1e56b9dc561a",
+  "formal_gap_closure": 0,
+  "production": false
+}

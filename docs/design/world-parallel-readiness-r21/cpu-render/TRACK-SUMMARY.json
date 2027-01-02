@@ -1,0 +1,67 @@
+{
+  "track": "R21-E2",
+  "scope": "reduced planar synchronized load support diagnostic CPU renderer, no anatomical grip or 3D depth",
+  "header_sha256": "3e2d8c0ad0d038e0bf28222458c7fbb96dcb9209ea76bc66f2290db6ece836b8",
+  "native": {
+    "profiles": 16,
+    "canonical_cases": 12,
+    "native_draw_frames": 750,
+    "native_fullscan_compares": 28,
+    "ledger_rows": 4611,
+    "trace_rows": 4813,
+    "same_tick_pose_checks": 202,
+    "force_geometry_checks": 18444,
+    "causal_compares": 41,
+    "independent_native_input_hashes": 284,
+    "native_outputs_exact": 160,
+    "cut_outputs_exact": 126
+  },
+  "independent": {
+    "actual_states": 3647,
+    "actual_rendered_frames": 10941,
+    "actual_fullscan_frames": 234,
+    "actual_alternate_frames": 234,
+    "endpoint_ppm_exact": 28,
+    "errors": 0,
+    "E3_cases": 7,
+    "E3_rendered_frames": 12600,
+    "E3_fullscan_frames": 210,
+    "E3_alternate_frames": 210,
+    "E3_render_errors": 0,
+    "E3_physics_negative_retained": true,
+    "malformed_ledger_rejections": 8,
+    "R20_regression_reports_exact": 7,
+    "recovered_states": 661,
+    "recovered_frames": 1983,
+    "recovered_fullscan_frames": 30,
+    "recovered_alternate_frames": 30,
+    "recovered_reports_exact": 2,
+    "recovered_endpoint_ppm_exact": 2
+  },
+  "performance": {
+    "scope": "matched isolated 2D stroke bounding region vs deliberate exhaustive reference; not product FPS",
+    "mean_candidate_cpu_ms": [
+      0.308782,
+      0.609641,
+      0.482192
+    ],
+    "mean_exhaustive_cpu_ms": [
+      13.333115,
+      25.092154,
+      23.316423
+    ],
+    "speedups": [
+      43.1797,
+      41.1589,
+      48.355
+    ],
+    "negative_timings_retained": true
+  },
+  "limitations": [
+    "no anatomical support grip or motion",
+    "no 3D depth or final graphics",
+    "physical solver convergence negative separate",
+    "not all candidate frames fullscan compared",
+    "no Windows GPU product FPS claim"
+  ]
+}
