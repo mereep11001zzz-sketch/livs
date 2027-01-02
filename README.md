@@ -2,11 +2,10 @@
 
 **通常の開発継続ブランチ: `codex/livs-native-engine`。**
 
-## 最新完了検証：R21（2027-01-02 JST）
-- **現在地：03 世界成立＋04 代表実証／7系統。** [R21の統合報告・原本索引](https://github.com/mereep11001zzz-sketch/livs/blob/54a7a736e684e0bb8f499e3785550db3194784a9/docs/design/world-parallel-readiness-r21/README.md) ／ [保存・再取得・実行監査](https://github.com/mereep11001zzz-sketch/livs/blob/54a7a736e684e0bb8f499e3785550db3194784a9/docs/design/world-parallel-readiness-r21/FINAL-VERIFICATION.json)。
-- 有限力の同時荷重、途中離脱、同一物体の連続再支持を比較。最新の検証・残課題は上記固定版から進める。人体・全球気候・実供給・全世界・製品の正式成立は未達。
+## 最新完了検証：R22（2027-01-02 JST）
+- **現在地：03 世界成立＋04 代表実証／7系統。** [R22の統合報告・原本索引](https://github.com/mereep11001zzz-sketch/livs/blob/49ce0392684bcc30716764b8d6722511ab791ac5/docs/design/world-parallel-readiness-r22/README.md) ／ [保存・再取得・実行監査](https://github.com/mereep11001zzz-sketch/livs/blob/49ce0392684bcc30716764b8d6722511ab791ac5/docs/design/world-parallel-readiness-r22/FINAL-VERIFICATION.json)。
+- 観測経路から身体代理が支持点へ移動、手代理が実接触した同一物体の荷重・共同成果を比較。未知の経路は保留。最新の検証と残課題は上の固定版から進める。実人体・全球気候・実供給・全世界・製品未成立。
 - 下記の2027-01-01設計復旧は**採用済み設計・原本への基準入口**であって、最新実行結果の代替ではない。旧レビュー・mainの初期履歴を現行仕様に戻さない。
-
 
 - [現行設計・採用判断・全回収原本・検証資料の入口](docs/design/world-design-recovery-2027-01-01/README.md)
 - [32章・詳細度の採用監査](docs/design/world-player-experience-depth-r01/audit.md) / [18共通基盤](docs/design/world-experience-foundations-r01/README.md) / [LIVSスキル原本・評価](docs/design/world-design-recovery-2027-01-01/SKILL-INDEX.md)
