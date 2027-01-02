@@ -1,0 +1,120 @@
+#include "approach_bridge.h"
+#include <algorithm>
+#include <array>
+#include <cmath>
+#include <cstring>
+#include <cstdint>
+#include <new>
+#include <vector>
+namespace {
+constexpr double g=9.81,W=120,m=W/g,bench=.72,bodyR=.15,handR=.035,reach=.60,shoulder=1.05;
+struct R{double x0,z0,x1,z1;};
+struct V{double x,y,z;};
+struct S{std::array<double,40> a{};std::vector<R> rects;};
+double norm(V a){return std::sqrt(a.x*a.x+a.y*a.y+a.z*a.z);}
+V add(V a,V b){return {a.x+b.x,a.y+b.y,a.z+b.z};}
+V sub(V a,V b){return {a.x-b.x,a.y-b.y,a.z-b.z};}
+V mul(V a,double b){return {a.x*b,a.y*b,a.z*b};}
+bool slab(double a,double b,double lo,double hi,double& t0,double& t1){
+ double d=b-a;if(std::abs(d)<1e-15)return a>=lo&&a<=hi;
+ double l=(lo-a)/d,h=(hi-a)/d;if(l>h)std::swap(l,h);t0=std::max(t0,l);t1=std::min(t1,h);return t0<=t1;
+}
+bool hit(V a,V b,R r,double rad){double lo=0,hi=1;return slab(a.x,b.x,r.x0-rad,r.x1+rad,lo,hi)&&slab(a.z,b.z,r.z0-rad,r.z1+rad,lo,hi);}
+bool clear(S const&s,V a,V b,double rad,bool feet=false){
+ for(auto r:s.rects)if(hit(a,b,r,rad))return false;
+ if(feet&&hit(a,b,{0,-.04,1,.04},rad))return false;
+ return true;
+}
+bool arm_clear(S const&s,V s0,V s1,V h0,V h1){
+ // Conservative AABB of swept shoulder-to-hand segment. Detect intermediate contacts, may reject safe corner near miss.
+ for(auto r:s.rects){
+  double x0=std::min({s0.x,s1.x,h0.x,h1.x})-handR,x1=std::max({s0.x,s1.x,h0.x,h1.x})+handR;
+  double z0=std::min({s0.z,s1.z,h0.z,h1.z})-handR,z1=std::max({s0.z,s1.z,h0.z,h1.z})+handR;
+  if(x0<=r.x1&&x1>=r.x0&&z0<=r.z1&&z1>=r.z0)return false;
+ }
+ return true;
+}
+int ix(int actor){return actor?25:16;}
+V feet(S const&s,int i){int j=ix(i);return {s.a[j],0,s.a[j+1]};}
+V hand(S const&s,int i){int j=ix(i);return {s.a[j+2],s.a[j+3],s.a[j+4]};}
+V sh(V f){f.y=shoulder;return f;}
+void setfeet(S&s,int i,V v){int j=ix(i);s.a[j]=v.x;s.a[j+1]=v.z;}
+void sethand(S&s,int i,V v){int j=ix(i);s.a[j+2]=v.x;s.a[j+3]=v.y;s.a[j+4]=v.z;}
+double inertia(S const&s){double d=.5-s.a[34];return m*(1./12.+d*d);}
+V point(S const&s,double x){double r=x-s.a[34];return {s.a[34]+r*std::cos(s.a[2]),s.a[1]+r*std::sin(s.a[2]),0};}
+double hdist(S const&s,int i,double x){auto p=point(s,x),h=hand(s,i);return std::hypot(p.x-h.x,h.z);}
+bool geom(S const&s,int actor,double x){
+ auto p=point(s,x),h=hand(s,actor);
+ return hdist(s,actor,x)<=.0200000001&&h.y>=p.y-.015&&h.y<=p.y+.025&&norm(sub(h,sh(feet(s,actor))))<=reach+1e-10&&clear(s,h,h,handR);
+}
+double support(S const&s,int i,double x,double cap){
+ if(cap<=0||!geom(s,i,x))return 0;
+ auto p=point(s,x),h=hand(s,i);double d=h.y-p.y;
+ if(d<=0)return 0;
+ double r=x-s.a[34],v=s.a[3]+r*std::cos(s.a[2])*s.a[4];
+ return std::clamp(10000*d-240*v,0.,cap);
+}
+double benchforce(S const&s,double x){
+ auto p=point(s,x);double d=bench-p.y;if(d<=0)return 0;
+ return std::clamp(40000*d-420*(s.a[3]+(x-s.a[34])*std::cos(s.a[2])*s.a[4]),0.,100000.);
+}
+std::array<double,4> forces(S const&s,const double*c){return {support(s,0,c[2],c[5]),support(s,1,c[8],c[11]),benchforce(s,0),benchforce(s,1)};}
+double energy(S const&s){return .5*m*s.a[3]*s.a[3]+.5*inertia(s)*s.a[4]*s.a[4]+W*s.a[1];}
+double segdist(V a,V b){V v=sub(b,a);double q=v.x*v.x+v.z*v.z;double t=q?std::clamp(-(a.x*v.x+a.z*v.z)/q,0.,1.):0;auto p=add(a,mul(v,t));return std::hypot(p.x,p.z);}
+bool beam_cross(S const&s,V h0,V h1){
+ // Do not move from above to below through the beam span in its narrow z band.
+ // Conservative sampled endpoint plus intersection with z-band, using linear interpolation.
+ double l=0,u=1;auto p0=point(s,0),p1=point(s,1);if(!slab(h0.x,h1.x,std::min(p0.x,p1.x),std::max(p0.x,p1.x),l,u)||!slab(h0.z,h1.z,-.025,.025,l,u))return false;
+ auto a=add(h0,mul(sub(h1,h0),l)),b=add(h0,mul(sub(h1,h0),u));
+ auto by=[&](double x){double dx=p1.x-p0.x;return std::abs(dx)<1e-8?s.a[1]:p0.y+(x-p0.x)*(p1.y-p0.y)/dx;};
+ return a.y>=by(a.x)&&b.y<by(b.x);
+}
+bool valid(S const&s){for(double a:s.a)if(!std::isfinite(a))return false;return s.a[34]>=0&&s.a[34]<=1&&s.a[0]>=0&&s.a[35]==bench;}
+}
+extern "C" void* livs_r22_create(double cx,double ax,double az,double bx,double bz,const double*rects,size_t n){
+ if(!std::isfinite(cx)||cx<=0||cx>=1||n>64||(n&&!rects))return nullptr;
+ auto s=new(std::nothrow) S;if(!s)return nullptr;
+ s->a[1]=bench;s->a[34]=cx;s->a[35]=bench;s->a[36]=0;s->a[37]=1;s->a[15]=energy(*s);
+ for(size_t i=0;i<n;i++){R r{rects[4*i],rects[4*i+1],rects[4*i+2],rects[4*i+3]};if(!(r.x0<r.x1&&r.z0<r.z1)||!std::isfinite(r.x0+r.x1+r.z0+r.z1)){delete s;return nullptr;}s->rects.push_back(r);}
+ setfeet(*s,0,{ax,0,az});setfeet(*s,1,{bx,0,bz});sethand(*s,0,{ax,.85,az});sethand(*s,1,{bx,.85,bz});
+ if(!valid(*s)||!clear(*s,feet(*s,0),feet(*s,0),bodyR,true)||!clear(*s,feet(*s,1),feet(*s,1),bodyR,true)||std::hypot(ax-bx,az-bz)<2*bodyR){delete s;return nullptr;}
+ for(int i=0;i<2;i++){s->a[ix(i)+7]=hdist(*s,i,i);s->a[ix(i)+8]=norm(sub(hand(*s,i),sh(feet(*s,i))));}
+ return s;
+}
+extern "C" int livs_r22_step_n(void*p,const double*c,int n){
+ if(!p||!c||n<8||n>256)return 0;
+ for(int i=0;i<12;i++)if(!std::isfinite(c[i]))return 0;
+ for(int i=0;i<2;i++){int j=6*i;if(c[j+2]<0||c[j+2]>1||c[j+3]<.3||c[j+3]>1.5||std::abs(c[j+4])>3||c[j+5]<0||c[j+5]>10000)return 0;}if(c[2]>=c[8])return 0;
+ S s=*static_cast<S*>(p);double dt=1./(60*n);std::array<double,6> accum{};
+ for(int i=0;i<2;i++){s.a[ix(i)+5]=0;s.a[ix(i)+6]=0;}s.a[36]=c[2];s.a[37]=c[8];
+ for(int k=0;k<n;k++){
+  V oldf[2]={feet(s,0),feet(s,1)},nf[2],oldh[2]={hand(s,0),hand(s,1)},nh[2];
+  for(int i=0;i<2;i++){int j=6*i;V vel{c[j],0,c[j+1]};double speed=norm(vel);if(speed>1)vel=mul(vel,1/speed);nf[i]=add(oldf[i],mul(vel,dt));V moved=add(oldh[i],sub(nf[i],oldf[i]));if(!clear(s,oldf[i],nf[i],bodyR,true)||!clear(s,oldh[i],moved,handR)||!arm_clear(s,sh(oldf[i]),sh(nf[i]),oldh[i],moved)){nf[i]=oldf[i];s.a[ix(i)+5]=1;}}
+  if(segdist(sub(oldf[0],oldf[1]),sub(nf[0],nf[1]))<2*bodyR){nf[0]=oldf[0];nf[1]=oldf[1];s.a[21]=s.a[30]=1;}
+  for(int i=0;i<2;i++){
+   int j=6*i;setfeet(s,i,nf[i]);V moved=add(oldh[i],sub(nf[i],oldf[i]));auto pt=point(s,c[j+2]);V target{pt.x,c[j+3],c[j+4]};
+   // Reach ball and slow upward loading (not a teleport). Clip command target, not the current state.
+   V d=sub(target,sh(nf[i]));if(norm(d)>reach)target=add(sh(nf[i]),mul(d,reach/norm(d)));
+   if(std::hypot(moved.x-pt.x,moved.z)<.02&&moved.y<=pt.y+.025)target.y=std::min(target.y,pt.y+.018);
+   d=sub(target,moved);double len=norm(d);if(len>.45*dt)d=mul(d,.45*dt/len);
+   if(d.y>0.10*dt)d.y=.10*dt;
+   nh[i]=add(moved,d);
+   if(norm(sub(nh[i],sh(nf[i])))>reach+1e-9||!clear(s,moved,nh[i],handR)||!arm_clear(s,sh(nf[i]),sh(nf[i]),moved,nh[i])||beam_cross(s,moved,nh[i])){nh[i]=moved;s.a[ix(i)+6]=1;}
+   sethand(s,i,nh[i]);
+  }
+  auto f=forces(s,c);double all=f[0]+f[1]+f[2]+f[3],cx=s.a[34];
+  double tau=std::cos(s.a[2])*((c[2]-cx)*f[0]+(c[8]-cx)*f[1]-cx*f[2]+(1-cx)*f[3]);
+  for(int j=0;j<4;j++)accum[j]+=f[j];
+  accum[4]+=(f[0]>0);accum[5]+=(f[1]>0);
+  s.a[3]+=dt*(all-W)/m;s.a[4]+=dt*tau/inertia(s);s.a[1]+=dt*s.a[3];s.a[2]+=dt*s.a[4];
+ }
+ s.a[0]++;for(int j=0;j<4;j++)s.a[5+j]=accum[j]/n;auto f=forces(s,c);for(int j=0;j<4;j++)s.a[9+j]=f[j];s.a[13]=accum[4]/n;s.a[14]=accum[5]/n;s.a[15]=energy(s);
+ for(int i=0;i<2;i++){int j=ix(i);s.a[j+7]=hdist(s,i,c[6*i+2]);s.a[j+8]=norm(sub(hand(s,i),sh(feet(s,i))));s.a[38+i]=geom(s,i,c[6*i+2]);}
+ if(!valid(s))return 0;
+ *static_cast<S*>(p)=std::move(s);return 1;
+}
+extern "C" int livs_r22_step(void*p,const double*c){return livs_r22_step_n(p,c,32);}
+extern "C" int livs_r22_state(void*p,double*out){if(!p||!out)return 0;std::memcpy(out,static_cast<S*>(p)->a.data(),40*sizeof(double));return 1;}
+extern "C" size_t livs_r22_save(void*p,void*dst,size_t cap){if(!p)return 0;auto&s=*static_cast<S*>(p);size_t n=40*sizeof(double)+sizeof(uint64_t)+s.rects.size()*4*sizeof(double);if(dst&&cap>=n){auto b=static_cast<unsigned char*>(dst);std::memcpy(b,s.a.data(),320);uint64_t k=s.rects.size();std::memcpy(b+320,&k,8);for(size_t i=0;i<k;i++)std::memcpy(b+328+i*32,&s.rects[i],32);}return n;}
+extern "C" void* livs_r22_load(const void*src,size_t len){if(!src||len<328)return nullptr;auto b=static_cast<const unsigned char*>(src);uint64_t k;std::memcpy(&k,b+320,8);if(k>64||len!=328+k*32)return nullptr;auto s=new(std::nothrow) S;if(!s)return nullptr;std::memcpy(s->a.data(),b,320);for(size_t i=0;i<k;i++){R r;std::memcpy(&r,b+328+i*32,32);if(!(r.x0<r.x1&&r.z0<r.z1)||!std::isfinite(r.x0+r.x1+r.z0+r.z1)){delete s;return nullptr;}s->rects.push_back(r);}if(!valid(*s)){delete s;return nullptr;}return s;}
+extern "C" void livs_r22_destroy(void*p){delete static_cast<S*>(p);}
