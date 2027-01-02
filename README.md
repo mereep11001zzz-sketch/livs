@@ -2,9 +2,10 @@
 
 **通常の開発継続ブランチ: `codex/livs-native-engine`。**
 
-## 最新完了検証：R25（2027-01-03 JST）
-- **現在地：03 世界成立＋04 代表実証／7系統。** [R25の統合報告・原本索引](https://github.com/mereep11001zzz-sketch/livs/blob/2b4de3fba63c8aeebd24ede5665a6192a7e2fcbe/docs/design/world-parallel-readiness-r25/README.md) ／ [保存・再取得・実行監査](https://github.com/mereep11001zzz-sketch/livs/blob/2b4de3fba63c8aeebd24ede5665a6192a7e2fcbe/docs/design/world-parallel-readiness-r25/FINAL-VERIFICATION.json)。
-- 運搬中の支持容量、実接触、保護制動と降下、再判断を実計算で比較。停止状態だけで安全を認めず、衝撃・権限・負荷の履歴を別に保持する。最新の検証と残課題は上の固定版から進める。実人体・全球気候・実供給・全世界・製品未成立。
+## 最新完了検証：R26（2027-01-03 JST）
+- **現在地：03 世界成立＋04 代表実証／7系統。** [R26の統合報告・原本索引](https://github.com/mereep11001zzz-sketch/livs/blob/b51b977a29155708ba7f1bc90b38fbd07cbffa77/docs/design/world-parallel-readiness-r26/README.md) ／ [保存・再取得・実行監査](https://github.com/mereep11001zzz-sketch/livs/blob/b51b977a29155708ba7f1bc90b38fbd07cbffa77/docs/design/world-parallel-readiness-r26/FINAL-VERIFICATION.json)。
+- 再接触、衝撃、荷重移行、保護停止と再判断を実計算で比較。停止状態だけで安全を認めず、衝撃・権限・負荷の履歴を別に保持する。最新の検証と残課題は上の固定版から進める。実人体・全球気候・実供給・全世界・製品未成立。
+- **追加決定：全領域の規模・品質研究。** [大規模世界・画質保持の共通研究規格](https://github.com/mereep11001zzz-sketch/livs/blob/b51b977a29155708ba7f1bc90b38fbd07cbffa77/docs/design/world-parallel-readiness-r26/root/scale-research/README.md)。世界人口5億の設計を維持し、全領域の精度・性能・品質を同条件で研究する。合成500万状態の比較だけは実測、全世界・製品品質の成立は別。
 - 下記の2027-01-01設計復旧は**採用済み設計・原本への基準入口**であって、最新実行結果の代替ではない。旧レビュー・mainの初期履歴を現行仕様に戻さない。
 
 - [現行設計・採用判断・全回収原本・検証資料の入口](docs/design/world-design-recovery-2027-01-01/README.md)
