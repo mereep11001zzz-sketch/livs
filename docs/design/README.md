@@ -1,6 +1,6 @@
 # LIVS｜2027-01-01 JST 現行の設計・原本索引
 
-最新の統合索引は [世界設計復旧統合](world-design-recovery-2027-01-01/README.md)。既存の資料集・各原本は引き続き有効な範囲で参照する。採用判断の新旧・未採用試作は [DECISIONS](world-design-recovery-2027-01-01/DECISIONS.md) と [対応台帳](world-design-recovery-2027-01-01/DECISION-ROUTING.tsv) で区別。現在の進行は03世界成立＋04代表実証の7系統。最新報告は [R24](world-parallel-readiness-r24/README.md)、[監査証明](world-parallel-readiness-r24/FINAL-VERIFICATION.json)。気候連成はこのうちの1系統。
+最新の統合索引は [世界設計復旧統合](world-design-recovery-2027-01-01/README.md)。既存の資料集・各原本は引き続き有効な範囲で参照する。採用判断の新旧・未採用試作は [DECISIONS](world-design-recovery-2027-01-01/DECISIONS.md) と [対応台帳](world-design-recovery-2027-01-01/DECISION-ROUTING.tsv) で区別。現在の進行は03世界成立＋04代表実証の7系統。最新報告は [R25](world-parallel-readiness-r25/README.md)、[監査証明](world-parallel-readiness-r25/FINAL-VERIFICATION.json)。気候連成はこのうちの1系統。
 
 ---
 
@@ -432,4 +432,4 @@
 
 - [R21：荷重分担・途中離脱・再判断／7系統](world-parallel-readiness-r21/README.md) — 物体の位置・荷重と有限力を同時に照合する代理支持、別セッションの再判断・保存、世界成立と代表実証の継続。既存32章・18共通基盤・暦は維持、実人体・全世界・製品は別判定。
 
-- [R22：身体・支持位置への移動・共同操作／7系統](world-parallel-readiness-r24/README.md) — 観測経路と実際の身体代理の移動、手の到達・接触、有限反力、同期共同成果を接続。新しい配置で比較し、見えていない経路は保留。人体・全世界・製品の正式成立とは別。
+- [R22：身体・支持位置への移動・共同操作／7系統](world-parallel-readiness-r25/README.md) — 観測経路と実際の身体代理の移動、手の到達・接触、有限反力、同期共同成果を接続。新しい配置で比較し、見えていない経路は保留。人体・全世界・製品の正式成立とは別。

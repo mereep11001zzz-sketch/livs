@@ -1,0 +1,1369 @@
+{
+  "rows": [
+    {
+      "n": 120,
+      "steps": 1680,
+      "completed": true,
+      "hold": true,
+      "terminal": true,
+      "events": [
+        {
+          "phase": "releaseLift",
+          "k": 6,
+          "time_s": 0.13999999999999999,
+          "type": "release",
+          "mode": [],
+          "position_reset": 0
+        },
+        {
+          "phase": "lowerRecontact",
+          "k": 99,
+          "time_s": 2.0,
+          "type": "activation",
+          "mode": [
+            3
+          ],
+          "position_reset": 0
+        },
+        {
+          "phase": "releaseFinal",
+          "k": 6,
+          "time_s": 0.13999999999999999,
+          "type": "release",
+          "mode": [],
+          "position_reset": 0
+        }
+      ],
+      "max_gap_m": 9.881573337366945e-11,
+      "max_alignment_m": 7.571320890365635e-05,
+      "stage_stop_m": 0.02421875,
+      "stage_stop_velocity": 0.0,
+      "hover_min_gap_m": 0.024913925935609482,
+      "hover_active_count": 0,
+      "reloaded_palm_N": 4.002415221489946,
+      "reloaded_feet_N": 309.91758280590216,
+      "q": [
+        0.6246749720230163,
+        0.5720001253618476,
+        0.20000360782803112,
+        0.7039999091824719,
+        0.04,
+        0.1275089418995248,
+        0.7120000339041813,
+        0.04,
+        0.27250669584084813,
+        1.7148911560017432,
+        -1.8699823974552265,
+        -5.0105709061228275e-08,
+        6.534029773443456e-08,
+        -0.00013289142542414922,
+        7.410824915146462e-07
+      ],
+      "palm": [
+        0.8000048598225666,
+        0.7600046695155717,
+        0.3800036078280311
+      ],
+      "audit": {
+        "n": 120,
+        "case": "move",
+        "checks": 36357,
+        "passes": 36357,
+        "failed": [],
+        "worst": {
+          "exact initial q": 0.0,
+          "exact initial v": 0.0,
+          "integration": 1.1102230246251565e-16,
+          "force": 8.971824172476772e-09,
+          "moment": 3.126388037344441e-13,
+          "per contact forces": 0.0,
+          "friction": 4.8315068336922775e-08,
+          "normal": 0.0,
+          "forward": 1.7053025658242404e-13,
+          "internal": 5.684341886080802e-14,
+          "translation corrections": 2.509878675113245e-10,
+          "angular corrections": 0.006877857191549924,
+          "tangent work": 1.1236401413215284e-09,
+          "real wrist moment": 3.963919192884191e-10,
+          "real roll moment": 4.219929961024604e-12,
+          "normal cap": 0.0,
+          "recorded point": 0.0,
+          "alignment ledger": 0.0,
+          "active edge actual gap": 9.881573337366945e-11,
+          "actual edge tangent drift": 1.2713141650522175e-10,
+          "inactive corner force": 0.0,
+          "independent force": 0.0,
+          "independent moment": 0.0,
+          "continuous static geometry": 0.0,
+          "continuous stage geometry": 0.0,
+          "fixed world target alignment": 7.571306981142209e-05,
+          "endpoint": 0.0,
+          "strict terminal 15mm clearance": 0.0
+        },
+        "continuous_intervals": 6720,
+        "strict_full_pass": true
+      },
+      "load": {
+        "case": "move",
+        "n": 120,
+        "checks": 6998,
+        "passes": 6998,
+        "failures": [],
+        "worst": {
+          "global force direct": 8.112124305625912e-09,
+          "global torque direct": 3.126388037344441e-13,
+          "distal direct recursive wrench": 4.263256414560601e-14,
+          "body local force": 2.842170943040401e-14,
+          "body local moment": 1.5987211554602254e-14,
+          "joint equal opposite force": 0,
+          "joint equal opposite torque": 0,
+          "torso all four chains force": 8.112124305625912e-09,
+          "torso all four chains moment": 2.8421709430404007e-13,
+          "fixture equal opposite external force": 0,
+          "fixture equal opposite moment": 0,
+          "hold quasi-static weight": 4.0582324345450616e-06
+        },
+        "sampled_states": 106,
+        "holds": [
+          {
+            "phase": "holdStop",
+            "palm_N": 8.002502287068005,
+            "feet_N": 305.91750177116444,
+            "sum_N": 313.92000405823245,
+            "weight_error_N": 4.0582324345450616e-06,
+            "arm_wrist_force_N": [
+              0.0026322813338030926,
+              -6.531002180876683,
+              0.0015670341479259962
+            ],
+            "arm_wrist_moment_Nm": [
+              0.156262984229258,
+              -3.4903296643503735e-05,
+              -0.40444156678745813
+            ],
+            "arm_shoulder_force_N": [
+              0.0026320109351344193,
+              5.731498110152181,
+              0.0015672088381479196
+            ],
+            "arm_shoulder_moment_Nm": [
+              0.1560087590730097,
+              -0.00034754820225909526,
+              -0.16769402595358596
+            ],
+            "leg_hip_moments_Nm": [
+              [
+                4.211463249984625,
+                -3.214782003310956e-06,
+                0.8434822475834167
+              ],
+              [
+                -5.808455289012647,
+                -0.0001231740939701899,
+                -0.6380869301860628
+              ]
+            ],
+            "fixture_ground_normal_N": null
+          },
+          {
+            "phase": "hold4",
+            "palm_N": 4.002415221489946,
+            "feet_N": 309.91758280590216,
+            "sum_N": 313.9199980273921,
+            "weight_error_N": 1.9726078903659072e-06,
+            "arm_wrist_force_N": [
+              0.00248786477159421,
+              -2.530915179780422,
+              0.0015193427241850749
+            ],
+            "arm_wrist_moment_Nm": [
+              0.07812773358129554,
+              -3.510383593828342e-05,
+              -0.18410573700921073
+            ],
+            "arm_shoulder_force_N": [
+              0.002487517942341742,
+              9.731585042968426,
+              0.0015191693080650692
+            ],
+            "arm_shoulder_moment_Nm": [
+              0.0778812457456004,
+              -0.000338233658346526,
+              0.8506301065532522
+            ],
+            "leg_hip_moments_Nm": [
+              [
+                4.260515182138988,
+                -2.183662500441309e-06,
+                0.7688648762475481
+              ],
+              [
+                -5.059347716500515,
+                -0.00010754319902750158,
+                -1.5818439588022883
+              ]
+            ],
+            "fixture_ground_normal_N": null
+          }
+        ],
+        "scope": "individual link Newton-Euler direct and recursive wrench ledger at sampled actual states; dynamic stage ground ledger independent energy.py; no measured muscle, tissue or fixture capacity"
+      },
+      "energy": {
+        "n": 120,
+        "case": "move",
+        "checks": 16805,
+        "passes": 16805,
+        "failures": [],
+        "worst": {
+          "independent kinetic potential": 5.059064278611913e-12,
+          "strict opposite contact work": 3.395075591091277e-08,
+          "sustained/free pair work": 7.907790624203834e-10,
+          "guided support feasible": 0.0,
+          "stage direct force": 5.684341886080802e-14,
+          "stage direct moment at COM": 6.117328865684613e-14,
+          "body-stage combined force": 8.971767329057911e-09,
+          "body-stage combined moment": 3.126388037344441e-13,
+          "stage velocity continuous": 1.0755285551056204e-16,
+          "stage discrete work accounting": 8.673617379884035e-19,
+          "activation no positive contact work": 0.0,
+          "activation gap prior": 0.0,
+          "activation exact closing gap": 3.4627856138058632e-12,
+          "impulse independent momentum change": 7.623465931878154e-16,
+          "impulse kinetic difference closure": 2.2611809224749565e-20,
+          "palm impulse including prescribed stage work nonpositive": 0.0
+        },
+        "impacts": [
+          {
+            "phase": "lowerRecontact",
+            "k": 99,
+            "old_gap_m": 0.00012701213258115018,
+            "actual_contact_work_J": -3.395075591091277e-08,
+            "delta_kinetic_J": 4.819193670287797e-07,
+            "correction_work_J": 5.164606674729021e-07,
+            "foot_impulse_work_J": 1.2343626469298588e-21,
+            "palm_impulse_work_J": -3.4541300444146247e-08,
+            "stage_impulse_work_J": -0.0,
+            "relative_palm_impulse_work_J": -3.4541300444146247e-08,
+            "free_normal_velocity_m_s": -0.006408188563014442,
+            "constrained_normal_velocity_m_s": -0.006350412816846772
+          }
+        ],
+        "body_energy_residual_J": -0.0001912385223951374,
+        "stage_energy_residual_J": 8.673617379884035e-19,
+        "stage_instant_work_quadrature_error_J": -0.00018384749153021757,
+        "strict_work_failures": 0
+      },
+      "terminal_body_delta_m": 8.254169741483963e-06,
+      "terminal_angular_delta_rad": 4.26979399695528e-05,
+      "terminal_palm_delta_m": 4.007600950262091e-06,
+      "all_path_error_vs480": [
+        4.5939718923887485e-05,
+        0.001148014062356928,
+        7.346420525133901e-05
+      ],
+      "peak_angular_location": {
+        "phase": "lowerRecontact",
+        "k": 114,
+        "dof": 13,
+        "signed_error_rad": -0.001148014062356928
+      }
+    },
+    {
+      "n": 240,
+      "steps": 3360,
+      "completed": true,
+      "hold": true,
+      "terminal": true,
+      "events": [
+        {
+          "phase": "releaseLift",
+          "k": 11,
+          "time_s": 0.12,
+          "type": "release",
+          "mode": [],
+          "position_reset": 0
+        },
+        {
+          "phase": "lowerRecontact",
+          "k": 199,
+          "time_s": 2.0,
+          "type": "activation",
+          "mode": [
+            3
+          ],
+          "position_reset": 0
+        },
+        {
+          "phase": "releaseFinal",
+          "k": 11,
+          "time_s": 0.12,
+          "type": "release",
+          "mode": [],
+          "position_reset": 0
+        }
+      ],
+      "max_gap_m": 9.89088810854355e-11,
+      "max_alignment_m": 6.93495517477237e-05,
+      "stage_stop_m": 0.02421875,
+      "stage_stop_velocity": 0.0,
+      "hover_min_gap_m": 0.024956775650781027,
+      "hover_active_count": 0,
+      "reloaded_palm_N": 4.002433004809725,
+      "reloaded_feet_N": 309.9175743383172,
+      "q": [
+        0.6246749596832232,
+        0.5720000916510474,
+        0.2000009175607607,
+        0.703999950774881,
+        0.04,
+        0.12750344344647344,
+        0.7120000054053077,
+        0.04,
+        0.27250162152280577,
+        1.714880298210058,
+        -1.8699801656762254,
+        -3.804002088669678e-08,
+        4.960380139399412e-08,
+        -0.00010427964551642854,
+        2.851624933796879e-07
+      ],
+      "palm": [
+        0.8000035941577569,
+        0.7600036567999271,
+        0.3800009175607607
+      ],
+      "audit": {
+        "n": 240,
+        "case": "move",
+        "checks": 72617,
+        "passes": 72617,
+        "failed": [],
+        "worst": {
+          "exact initial q": 0.0,
+          "exact initial v": 0.0,
+          "integration": 1.1102230246251565e-16,
+          "force": 8.11274958323338e-09,
+          "moment": 2.5579538487363607e-13,
+          "per contact forces": 0.0,
+          "friction": 9.868282021222878e-08,
+          "normal": 0.0,
+          "forward": 1.7053025658242404e-13,
+          "internal": 5.684341886080802e-14,
+          "translation corrections": 8.160899039877375e-10,
+          "angular corrections": 0.00669413963178509,
+          "tangent work": 2.9287848610882434e-10,
+          "real wrist moment": 4.2894787721792227e-10,
+          "real roll moment": 5.057870788860441e-12,
+          "normal cap": 0.0,
+          "recorded point": 0.0,
+          "alignment ledger": 0.0,
+          "active edge actual gap": 9.89088810854355e-11,
+          "actual edge tangent drift": 1.7187784528971406e-10,
+          "inactive corner force": 0.0,
+          "independent force": 0.0,
+          "independent moment": 0.0,
+          "continuous static geometry": 0.0,
+          "continuous stage geometry": 0.0,
+          "fixed world target alignment": 6.934909003126696e-05,
+          "endpoint": 0.0,
+          "strict terminal 15mm clearance": 0.0
+        },
+        "continuous_intervals": 13440,
+        "strict_full_pass": true
+      },
+      "load": {
+        "case": "move",
+        "n": 240,
+        "checks": 6932,
+        "passes": 6932,
+        "failures": [],
+        "worst": {
+          "global force direct": 8.112124305625912e-09,
+          "global torque direct": 1.671228259947366e-13,
+          "distal direct recursive wrench": 4.263256414560601e-14,
+          "body local force": 2.4868995751603507e-14,
+          "body local moment": 1.5987211554602254e-14,
+          "joint equal opposite force": 0,
+          "joint equal opposite torque": 0,
+          "torso all four chains force": 8.112152727335342e-09,
+          "torso all four chains moment": 1.6712294351171754e-13,
+          "fixture equal opposite external force": 0,
+          "fixture equal opposite moment": 0,
+          "hold quasi-static weight": 7.475942254586698e-06
+        },
+        "sampled_states": 105,
+        "holds": [
+          {
+            "phase": "holdStop",
+            "palm_N": 8.002503571642492,
+            "feet_N": 305.9175039042998,
+            "sum_N": 313.92000747594227,
+            "weight_error_N": 7.475942254586698e-06,
+            "arm_wrist_force_N": [
+              0.002634471622750674,
+              -6.531003666567362,
+              0.001567798405535417
+            ],
+            "arm_wrist_moment_Nm": [
+              0.1562625103244537,
+              -3.490594613401229e-05,
+              -0.404441359136972
+            ],
+            "arm_shoulder_force_N": [
+              0.0026346811794870618,
+              5.731495651965211,
+              0.0015677986903940878
+            ],
+            "arm_shoulder_moment_Nm": [
+              0.15600816499693915,
+              -0.0003476808233951222,
+              -0.1676922789010451
+            ],
+            "leg_hip_moments_Nm": [
+              [
+                4.2108377415317335,
+                -2.935849477371256e-06,
+                0.8434813876502218
+              ],
+              [
+                -5.807829767612539,
+                -0.0001236651096676358,
+                -0.6380870325438224
+              ]
+            ],
+            "fixture_ground_normal_N": null
+          },
+          {
+            "phase": "hold4",
+            "palm_N": 4.002433004809725,
+            "feet_N": 309.9175743383172,
+            "sum_N": 313.92000734312694,
+            "weight_error_N": 7.343126924297394e-06,
+            "arm_wrist_force_N": [
+              0.0025173451645085533,
+              -2.530933088048412,
+              0.0015291255870926565
+            ],
+            "arm_wrist_moment_Nm": [
+              0.07812784139269158,
+              -3.5065304630981984e-05,
+              -0.1841033900882456
+            ],
+            "arm_shoulder_force_N": [
+              0.0025175672588814107,
+              9.731566218318147,
+              0.0015291256173897104
+            ],
+            "arm_shoulder_moment_Nm": [
+              0.07787976429630739,
+              -0.0003401600371761383,
+              0.8506345085621128
+            ],
+            "leg_hip_moments_Nm": [
+              [
+                4.2598849465878565,
+                -2.29255187232106e-06,
+                0.7688566344709216
+              ],
+              [
+                -5.058722583366496,
+                -0.00011072796813257145,
+                -1.5818296652277724
+              ]
+            ],
+            "fixture_ground_normal_N": null
+          }
+        ],
+        "scope": "individual link Newton-Euler direct and recursive wrench ledger at sampled actual states; dynamic stage ground ledger independent energy.py; no measured muscle, tissue or fixture capacity"
+      },
+      "energy": {
+        "n": 240,
+        "case": "move",
+        "checks": 33605,
+        "passes": 33605,
+        "failures": [],
+        "worst": {
+          "independent kinetic potential": 4.746425474877469e-12,
+          "strict opposite contact work": 7.297561111062726e-07,
+          "sustained/free pair work": 7.829127702069261e-10,
+          "guided support feasible": 0.0,
+          "stage direct force": 5.684341886080802e-14,
+          "stage direct moment at COM": 6.17284001691587e-14,
+          "body-stage combined force": 8.11274958323338e-09,
+          "body-stage combined moment": 2.5579538487363607e-13,
+          "stage velocity continuous": 1.0755285551056204e-16,
+          "stage discrete work accounting": 0.0,
+          "activation no positive contact work": 0.0,
+          "activation gap prior": 0.0,
+          "activation exact closing gap": 4.406364162434784e-12,
+          "impulse independent momentum change": 9.297711255421004e-17,
+          "impulse kinetic difference closure": 1.9058241313221758e-21,
+          "palm impulse including prescribed stage work nonpositive": 0.0
+        },
+        "impacts": [
+          {
+            "phase": "lowerRecontact",
+            "k": 199,
+            "old_gap_m": 2.8198388347666636e-05,
+            "actual_contact_work_J": -7.297561111062726e-07,
+            "delta_kinetic_J": -2.6695673819712173e-06,
+            "correction_work_J": -1.5024359170889607e-06,
+            "foot_impulse_work_J": -7.543380704571225e-21,
+            "palm_impulse_work_J": -1.167131464882247e-06,
+            "stage_impulse_work_J": 0.0,
+            "relative_palm_impulse_work_J": -1.167131464882247e-06,
+            "free_normal_velocity_m_s": -0.006363086597877771,
+            "constrained_normal_velocity_m_s": -0.0028205883457865736
+          }
+        ],
+        "body_energy_residual_J": -9.602477207586169e-05,
+        "stage_energy_residual_J": 0.0,
+        "stage_instant_work_quadrature_error_J": -9.187160666346717e-05,
+        "strict_work_failures": 0
+      },
+      "terminal_body_delta_m": 2.7557166901170937e-06,
+      "terminal_angular_delta_rad": 1.4086160061832116e-05,
+      "terminal_palm_delta_m": 1.3173336798621982e-06,
+      "all_path_error_vs480": [
+        1.534236474351469e-05,
+        0.00038847878711428807,
+        2.448427346979365e-05
+      ],
+      "peak_angular_location": {
+        "phase": "lowerRecontact",
+        "k": 229,
+        "dof": 13,
+        "signed_error_rad": -0.00038847878711428807
+      }
+    },
+    {
+      "n": 480,
+      "steps": 6720,
+      "completed": true,
+      "hold": true,
+      "terminal": true,
+      "events": [
+        {
+          "phase": "releaseLift",
+          "k": 22,
+          "time_s": 0.115,
+          "type": "release",
+          "mode": [],
+          "position_reset": 0
+        },
+        {
+          "phase": "lowerRecontact",
+          "k": 398,
+          "time_s": 1.9949999999999999,
+          "type": "activation",
+          "mode": [
+            3
+          ],
+          "position_reset": 0
+        },
+        {
+          "phase": "releaseFinal",
+          "k": 22,
+          "time_s": 0.115,
+          "type": "release",
+          "mode": [],
+          "position_reset": 0
+        }
+      ],
+      "max_gap_m": 9.936984568525986e-11,
+      "max_alignment_m": 6.826026892214898e-05,
+      "stage_stop_m": 0.02421875,
+      "stage_stop_velocity": 0.0,
+      "hover_min_gap_m": 0.024978682229542803,
+      "hover_active_count": 0,
+      "reloaded_palm_N": 4.002436050400448,
+      "reloaded_feet_N": 309.9175712763242,
+      "q": [
+        0.624674504705942,
+        0.5720000343233759,
+        0.19999960022708085,
+        0.7039999754626053,
+        0.04,
+        0.12750068772978332,
+        0.7119999981553238,
+        0.04,
+        0.2724991066348353,
+        1.714875624387549,
+        -1.8699769546132312,
+        -3.310883424540068e-08,
+        4.31705273149876e-08,
+        -9.019348545459643e-05,
+        1.2164401799183567e-07
+      ],
+      "palm": [
+        0.8000029998738216,
+        0.7600031597294169,
+        0.37999960022708085
+      ],
+      "audit": {
+        "n": 480,
+        "case": "move",
+        "checks": 145146,
+        "passes": 145146,
+        "failed": [],
+        "worst": {
+          "exact initial q": 0.0,
+          "exact initial v": 0.0,
+          "integration": 1.1102230246251565e-16,
+          "force": 8.112863270071102e-09,
+          "moment": 1.732372509350165e-12,
+          "per contact forces": 0.0,
+          "friction": 1.9822820757845458e-07,
+          "normal": 0.0,
+          "forward": 1.7053025658242404e-13,
+          "internal": 5.684341886080802e-14,
+          "translation corrections": 3.519798547820109e-12,
+          "angular corrections": 0.016080632229500236,
+          "tangent work": 1.39814585492823e-10,
+          "real wrist moment": 4.3148062900399964e-10,
+          "real roll moment": 4.980876822102687e-12,
+          "normal cap": 0.0,
+          "recorded point": 0.0,
+          "alignment ledger": 0.0,
+          "active edge actual gap": 9.936984568525986e-11,
+          "actual edge tangent drift": 1.6743251229911493e-10,
+          "inactive corner force": 0.0,
+          "independent force": 0.0,
+          "independent moment": 0.0,
+          "continuous static geometry": 0.0,
+          "continuous stage geometry": 0.0,
+          "fixed world target alignment": 6.826023435997294e-05,
+          "endpoint": 0.0,
+          "strict terminal 15mm clearance": 0.0
+        },
+        "continuous_intervals": 26880,
+        "strict_full_pass": true
+      },
+      "load": {
+        "case": "move",
+        "n": 480,
+        "checks": 7130,
+        "passes": 7130,
+        "failures": [],
+        "worst": {
+          "global force direct": 7.828589332348201e-09,
+          "global torque direct": 6.062994357566539e-13,
+          "distal direct recursive wrench": 3.552713678800501e-14,
+          "body local force": 2.4868995751603507e-14,
+          "body local moment": 1.4210854715202004e-14,
+          "joint equal opposite force": 0,
+          "joint equal opposite torque": 0,
+          "torso all four chains force": 7.82853248892934e-09,
+          "torso all four chains moment": 6.062994353331374e-13,
+          "fixture equal opposite external force": 0,
+          "fixture equal opposite moment": 0,
+          "hold quasi-static weight": 7.32672464209827e-06
+        },
+        "sampled_states": 108,
+        "holds": [
+          {
+            "phase": "holdStop",
+            "palm_N": 8.002507222947628,
+            "feet_N": 305.9174924497114,
+            "sum_N": 313.91999967265906,
+            "weight_error_N": 3.2734095611886005e-07,
+            "arm_wrist_force_N": [
+              0.0026404136500072835,
+              -6.531007189901517,
+              0.0015698558233272378
+            ],
+            "arm_wrist_moment_Nm": [
+              0.15626235331286464,
+              -3.490089059816567e-05,
+              -0.4044404379931992
+            ],
+            "arm_shoulder_force_N": [
+              0.0026405295577821668,
+              5.7314927273585266,
+              0.0015700292237817146
+            ],
+            "arm_shoulder_moment_Nm": [
+              0.15600767098961388,
+              -0.00034810681653329306,
+              -0.1676880792990305
+            ],
+            "leg_hip_moments_Nm": [
+              [
+                4.210528204190204,
+                -3.1571069777234432e-06,
+                0.8434216568513548
+              ],
+              [
+                -5.807521301605853,
+                -0.00012369487584171348,
+                -0.6380294153691608
+              ]
+            ],
+            "fixture_ground_normal_N": null
+          },
+          {
+            "phase": "hold4",
+            "palm_N": 4.002436050400448,
+            "feet_N": 309.9175712763242,
+            "sum_N": 313.92000732672466,
+            "weight_error_N": 7.32672464209827e-06,
+            "arm_wrist_force_N": [
+              0.002522393885802175,
+              -2.530936092020355,
+              0.0015308182261095022
+            ],
+            "arm_wrist_moment_Nm": [
+              0.07812785977597914,
+              -3.505912926674476e-05,
+              -0.1841029884148777
+            ],
+            "arm_shoulder_force_N": [
+              0.0025223939157247846,
+              9.731562742372468,
+              0.0015309917183195753
+            ],
+            "arm_shoulder_moment_Nm": [
+              0.07787950478435102,
+              -0.00034051253784554876,
+              0.850635080324313
+            ],
+            "leg_hip_moments_Nm": [
+              [
+                4.2595704185092025,
+                -2.4263397818429818e-06,
+                0.7687973767983323
+              ],
+              [
+                -5.058409187967147,
+                -0.00011085285486907653,
+                -1.581769239752397
+              ]
+            ],
+            "fixture_ground_normal_N": null
+          }
+        ],
+        "scope": "individual link Newton-Euler direct and recursive wrench ledger at sampled actual states; dynamic stage ground ledger independent energy.py; no measured muscle, tissue or fixture capacity"
+      },
+      "energy": {
+        "n": 480,
+        "case": "move",
+        "checks": 67205,
+        "passes": 67205,
+        "failures": [],
+        "worst": {
+          "independent kinetic potential": 5.4285465012071654e-12,
+          "strict opposite contact work": 6.948647186515426e-07,
+          "sustained/free pair work": 7.952171663658251e-10,
+          "guided support feasible": 0.0,
+          "stage direct force": 5.684341886080802e-14,
+          "stage direct moment at COM": 5.81756864903582e-14,
+          "body-stage combined force": 8.112863270071102e-09,
+          "body-stage combined moment": 1.732372509350165e-12,
+          "stage velocity continuous": 1.0755285551056204e-16,
+          "stage discrete work accounting": 0.0,
+          "activation no positive contact work": 0.0,
+          "activation gap prior": 0.0,
+          "activation exact closing gap": 8.575362642204709e-13,
+          "impulse independent momentum change": 4.355782227960514e-17,
+          "impulse kinetic difference closure": 1.2705494208814505e-20,
+          "palm impulse including prescribed stage work nonpositive": 0.0
+        },
+        "impacts": [
+          {
+            "phase": "lowerRecontact",
+            "k": 398,
+            "old_gap_m": 1.1382528063430541e-05,
+            "actual_contact_work_J": -6.948647186515426e-07,
+            "delta_kinetic_J": -3.0896075165586426e-06,
+            "correction_work_J": -1.7806909315755858e-06,
+            "foot_impulse_work_J": -2.5575998724629906e-21,
+            "palm_impulse_work_J": -1.3089165849830416e-06,
+            "stage_impulse_work_J": 0.0,
+            "relative_palm_impulse_work_J": -1.3089165849830416e-06,
+            "free_normal_velocity_m_s": -0.006466576024840436,
+            "constrained_normal_velocity_m_s": -0.0022770346796319144
+          }
+        ],
+        "body_energy_residual_J": -4.904605900143966e-05,
+        "stage_energy_residual_J": 0.0,
+        "stage_instant_work_quadrature_error_J": -4.5921007411844125e-05,
+        "strict_work_failures": 0
+      },
+      "terminal_body_delta_m": 0.0,
+      "terminal_angular_delta_rad": 0.0,
+      "terminal_palm_delta_m": 0.0,
+      "all_path_error_vs480": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "peak_angular_location": {
+        "phase": "stop",
+        "k": 0,
+        "dof": 9,
+        "signed_error_rad": 0.0
+      }
+    }
+  ],
+  "full_path_reference_magnitude_gate": false,
+  "impact_total_energy_sign_consistent": false,
+  "convergence_prior_gates": true,
+  "energy_residual_decreasing": true,
+  "stage_kinematics": [
+    {
+      "n": 120,
+      "checks": 8404,
+      "passes": 8404,
+      "failures": [],
+      "worst": {
+        "exact prior midpoint q": 0,
+        "exact prior midpoint v": 0,
+        "exact prior midpoint dx": 0,
+        "analytic x": 7.398599860205819e-17,
+        "analytic v": 8.738669510233166e-17,
+        "analytic accel": 1.3877787807814457e-16,
+        "position continuity": 7.632783294297951e-17,
+        "velocity continuity": 1.0755285551056204e-16,
+        "terminal table x/v": 0
+      },
+      "phases": [
+        {
+          "phase": "stop",
+          "x_end": 0.02421875,
+          "v_end": 0.0
+        },
+        {
+          "phase": "holdStop",
+          "x_end": 0.02421875,
+          "v_end": 0.0
+        },
+        {
+          "phase": "unload",
+          "x_end": 0.02421875,
+          "v_end": 0.0
+        },
+        {
+          "phase": "releaseLift",
+          "x_end": 0.02421875,
+          "v_end": 0.0
+        },
+        {
+          "phase": "hover",
+          "x_end": 0.02421875,
+          "v_end": 0.0
+        },
+        {
+          "phase": "lowerRecontact",
+          "x_end": 0.02421875,
+          "v_end": 0.0
+        },
+        {
+          "phase": "reload4",
+          "x_end": 0.02421875,
+          "v_end": 0.0
+        },
+        {
+          "phase": "hold4",
+          "x_end": 0.02421875,
+          "v_end": 0.0
+        },
+        {
+          "phase": "returnLoaded",
+          "x_end": 0.0,
+          "v_end": -0.0
+        },
+        {
+          "phase": "unloadFinal",
+          "x_end": 0.0,
+          "v_end": 0.0
+        },
+        {
+          "phase": "releaseFinal",
+          "x_end": 0.0,
+          "v_end": 0.0
+        },
+        {
+          "phase": "level",
+          "x_end": 0.0,
+          "v_end": 0.0
+        },
+        {
+          "phase": "return",
+          "x_end": 0.0,
+          "v_end": 0.0
+        },
+        {
+          "phase": "terminal",
+          "x_end": 0.0,
+          "v_end": 0.0
+        }
+      ],
+      "stage_initial_speed_m_s": 0.01953125,
+      "stage_stop_x_m": 0.02421875,
+      "stage_mass_kinetic_J": 0.003814697265625
+    },
+    {
+      "n": 240,
+      "checks": 16804,
+      "passes": 16804,
+      "failures": [],
+      "worst": {
+        "exact prior midpoint q": 0,
+        "exact prior midpoint v": 0,
+        "exact prior midpoint dx": 0,
+        "analytic x": 7.866987904213765e-17,
+        "analytic v": 8.738669510233166e-17,
+        "analytic accel": 1.3877787807814457e-16,
+        "position continuity": 8.673617379884035e-17,
+        "velocity continuity": 1.0755285551056204e-16,
+        "terminal table x/v": 0
+      },
+      "phases": [
+        {
+          "phase": "stop",
+          "x_end": 0.02421875,
+          "v_end": 0.0
+        },
+        {
+          "phase": "holdStop",
+          "x_end": 0.02421875,
+          "v_end": 0.0
+        },
+        {
+          "phase": "unload",
+          "x_end": 0.02421875,
+          "v_end": 0.0
+        },
+        {
+          "phase": "releaseLift",
+          "x_end": 0.02421875,
+          "v_end": 0.0
+        },
+        {
+          "phase": "hover",
+          "x_end": 0.02421875,
+          "v_end": 0.0
+        },
+        {
+          "phase": "lowerRecontact",
+          "x_end": 0.02421875,
+          "v_end": 0.0
+        },
+        {
+          "phase": "reload4",
+          "x_end": 0.02421875,
+          "v_end": 0.0
+        },
+        {
+          "phase": "hold4",
+          "x_end": 0.02421875,
+          "v_end": 0.0
+        },
+        {
+          "phase": "returnLoaded",
+          "x_end": 0.0,
+          "v_end": -0.0
+        },
+        {
+          "phase": "unloadFinal",
+          "x_end": 0.0,
+          "v_end": 0.0
+        },
+        {
+          "phase": "releaseFinal",
+          "x_end": 0.0,
+          "v_end": 0.0
+        },
+        {
+          "phase": "level",
+          "x_end": 0.0,
+          "v_end": 0.0
+        },
+        {
+          "phase": "return",
+          "x_end": 0.0,
+          "v_end": 0.0
+        },
+        {
+          "phase": "terminal",
+          "x_end": 0.0,
+          "v_end": 0.0
+        }
+      ],
+      "stage_initial_speed_m_s": 0.01953125,
+      "stage_stop_x_m": 0.02421875,
+      "stage_mass_kinetic_J": 0.003814697265625
+    },
+    {
+      "n": 480,
+      "checks": 33604,
+      "passes": 33604,
+      "failures": [],
+      "worst": {
+        "exact prior midpoint q": 0,
+        "exact prior midpoint v": 0,
+        "exact prior midpoint dx": 0,
+        "analytic x": 7.866987904213765e-17,
+        "analytic v": 8.738669510233166e-17,
+        "analytic accel": 1.3877787807814457e-16,
+        "position continuity": 8.673617379884035e-17,
+        "velocity continuity": 1.0755285551056204e-16,
+        "terminal table x/v": 0
+      },
+      "phases": [
+        {
+          "phase": "stop",
+          "x_end": 0.02421875,
+          "v_end": 0.0
+        },
+        {
+          "phase": "holdStop",
+          "x_end": 0.02421875,
+          "v_end": 0.0
+        },
+        {
+          "phase": "unload",
+          "x_end": 0.02421875,
+          "v_end": 0.0
+        },
+        {
+          "phase": "releaseLift",
+          "x_end": 0.02421875,
+          "v_end": 0.0
+        },
+        {
+          "phase": "hover",
+          "x_end": 0.02421875,
+          "v_end": 0.0
+        },
+        {
+          "phase": "lowerRecontact",
+          "x_end": 0.02421875,
+          "v_end": 0.0
+        },
+        {
+          "phase": "reload4",
+          "x_end": 0.02421875,
+          "v_end": 0.0
+        },
+        {
+          "phase": "hold4",
+          "x_end": 0.02421875,
+          "v_end": 0.0
+        },
+        {
+          "phase": "returnLoaded",
+          "x_end": 0.0,
+          "v_end": -0.0
+        },
+        {
+          "phase": "unloadFinal",
+          "x_end": 0.0,
+          "v_end": 0.0
+        },
+        {
+          "phase": "releaseFinal",
+          "x_end": 0.0,
+          "v_end": 0.0
+        },
+        {
+          "phase": "level",
+          "x_end": 0.0,
+          "v_end": 0.0
+        },
+        {
+          "phase": "return",
+          "x_end": 0.0,
+          "v_end": 0.0
+        },
+        {
+          "phase": "terminal",
+          "x_end": 0.0,
+          "v_end": 0.0
+        }
+      ],
+      "stage_initial_speed_m_s": 0.01953125,
+      "stage_stop_x_m": 0.02421875,
+      "stage_mass_kinetic_J": 0.003814697265625
+    }
+  ],
+  "impact_review": [
+    {
+      "n": 120,
+      "case": "move",
+      "impacts": [
+        {
+          "phase": "lowerRecontact",
+          "k": 99,
+          "old_gap_m": 0.00012701213258115018,
+          "actual_contact_work_J": -3.395075591091277e-08,
+          "delta_kinetic_J": 4.819193670287797e-07,
+          "correction_work_J": 5.164606674729021e-07,
+          "foot_impulse_work_J": 1.2343626469298588e-21,
+          "palm_impulse_work_J": -3.4541300444146247e-08,
+          "stage_impulse_work_J": -0.0,
+          "relative_palm_impulse_work_J": -3.4541300444146247e-08,
+          "free_normal_velocity_m_s": -0.006408188563014442,
+          "constrained_normal_velocity_m_s": -0.006350412816846772,
+          "relative_palm_dissipative": true,
+          "passive_total_kinetic_nonincrease": false,
+          "zero_normal_velocity_at_frozen_contact": false,
+          "correction_energy_injection_J": 5.164606674729021e-07
+        }
+      ],
+      "passive_impact_proof": false,
+      "prior_R24_strict_work_gate": false
+    },
+    {
+      "n": 120,
+      "case": "overload",
+      "impacts": [
+        {
+          "phase": "lowerRecontact",
+          "k": 99,
+          "old_gap_m": 0.00012701213258115018,
+          "actual_contact_work_J": -3.395075591091277e-08,
+          "delta_kinetic_J": 4.819193670287797e-07,
+          "correction_work_J": 5.164606674729021e-07,
+          "foot_impulse_work_J": 1.2343626469298588e-21,
+          "palm_impulse_work_J": -3.4541300444146247e-08,
+          "stage_impulse_work_J": -0.0,
+          "relative_palm_impulse_work_J": -3.4541300444146247e-08,
+          "free_normal_velocity_m_s": -0.006408188563014442,
+          "constrained_normal_velocity_m_s": -0.006350412816846772,
+          "relative_palm_dissipative": true,
+          "passive_total_kinetic_nonincrease": false,
+          "zero_normal_velocity_at_frozen_contact": false,
+          "correction_energy_injection_J": 5.164606674729021e-07
+        }
+      ],
+      "passive_impact_proof": false,
+      "prior_R24_strict_work_gate": false
+    },
+    {
+      "n": 120,
+      "case": "withdrawal",
+      "impacts": [],
+      "passive_impact_proof": false,
+      "prior_R24_strict_work_gate": false
+    },
+    {
+      "n": 240,
+      "case": "move",
+      "impacts": [
+        {
+          "phase": "lowerRecontact",
+          "k": 199,
+          "old_gap_m": 2.8198388347666636e-05,
+          "actual_contact_work_J": -7.297561111062726e-07,
+          "delta_kinetic_J": -2.6695673819712173e-06,
+          "correction_work_J": -1.5024359170889607e-06,
+          "foot_impulse_work_J": -7.543380704571225e-21,
+          "palm_impulse_work_J": -1.167131464882247e-06,
+          "stage_impulse_work_J": 0.0,
+          "relative_palm_impulse_work_J": -1.167131464882247e-06,
+          "free_normal_velocity_m_s": -0.006363086597877771,
+          "constrained_normal_velocity_m_s": -0.0028205883457865736,
+          "relative_palm_dissipative": true,
+          "passive_total_kinetic_nonincrease": true,
+          "zero_normal_velocity_at_frozen_contact": false,
+          "correction_energy_injection_J": 0
+        }
+      ],
+      "passive_impact_proof": false,
+      "prior_R24_strict_work_gate": false
+    },
+    {
+      "n": 480,
+      "case": "move",
+      "impacts": [
+        {
+          "phase": "lowerRecontact",
+          "k": 398,
+          "old_gap_m": 1.1382528063430541e-05,
+          "actual_contact_work_J": -6.948647186515426e-07,
+          "delta_kinetic_J": -3.0896075165586426e-06,
+          "correction_work_J": -1.7806909315755858e-06,
+          "foot_impulse_work_J": -2.5575998724629906e-21,
+          "palm_impulse_work_J": -1.3089165849830416e-06,
+          "stage_impulse_work_J": 0.0,
+          "relative_palm_impulse_work_J": -1.3089165849830416e-06,
+          "free_normal_velocity_m_s": -0.006466576024840436,
+          "constrained_normal_velocity_m_s": -0.0022770346796319144,
+          "relative_palm_dissipative": true,
+          "passive_total_kinetic_nonincrease": true,
+          "zero_normal_velocity_at_frozen_contact": false,
+          "correction_energy_injection_J": 0
+        }
+      ],
+      "passive_impact_proof": false,
+      "prior_R24_strict_work_gate": false
+    }
+  ],
+  "stop_balance": [
+    {
+      "n": 120,
+      "stop_duration_s": 1.2,
+      "actual_terminal_stage_v_m_s": 0.0,
+      "net_stage_impulse_Ns": -0.3905978732638889,
+      "analytic_left_rectangle_impulse_Ns": -0.3905978732638889,
+      "analytic_exact_impulse_Ns": -0.390625,
+      "independent_impulse_error_Ns": 0.0,
+      "time_quadrature_impulse_error_Ns": 2.7126736111104943e-05,
+      "drive_minus_palm_work_J": -0.0037762875910464927,
+      "exact_kinetic_change_J": -0.003814697265625,
+      "time_quadrature_work_error_J": 3.84096745785073e-05,
+      "peak_abs_drive_N": 0.4906521302384214,
+      "actual_palm_normal_range_N": [
+        8.002345649135487,
+        8.002545033662308
+      ],
+      "pass_": true
+    },
+    {
+      "n": 240,
+      "stop_duration_s": 1.2,
+      "actual_terminal_stage_v_m_s": 0.0,
+      "net_stage_impulse_Ns": -0.3906182183159722,
+      "analytic_left_rectangle_impulse_Ns": -0.39061821831597227,
+      "analytic_exact_impulse_Ns": -0.390625,
+      "independent_impulse_error_Ns": 5.551115123125783e-17,
+      "time_quadrature_impulse_error_Ns": 6.781684027790114e-06,
+      "drive_minus_palm_work_J": -0.0037955578278621484,
+      "exact_kinetic_change_J": -0.003814697265625,
+      "time_quadrature_work_error_J": 1.9139437762851624e-05,
+      "peak_abs_drive_N": 0.4907920727127733,
+      "actual_palm_normal_range_N": [
+        8.002364075465058,
+        8.002543591893255
+      ],
+      "pass_": true
+    },
+    {
+      "n": 480,
+      "stop_duration_s": 1.2,
+      "actual_terminal_stage_v_m_s": 0.0,
+      "net_stage_impulse_Ns": -0.390623304578993,
+      "analytic_left_rectangle_impulse_Ns": -0.3906233045789931,
+      "analytic_exact_impulse_Ns": -0.390625,
+      "independent_impulse_error_Ns": 5.551115123125783e-17,
+      "time_quadrature_impulse_error_Ns": 1.695421006975284e-06,
+      "drive_minus_palm_work_J": -0.0038051440001085567,
+      "exact_kinetic_change_J": -0.003814697265625,
+      "time_quadrature_work_error_J": 9.553265516443286e-06,
+      "peak_abs_drive_N": 0.4908670091797412,
+      "actual_palm_normal_range_N": [
+        8.002369608252453,
+        8.002544784217259
+      ],
+      "pass_": true
+    }
+  ],
+  "passive_impact_proof": false,
+  "negative": [
+    {
+      "case": "overload",
+      "accepted_steps": 1009,
+      "completed": false,
+      "prefix_exact": true,
+      "reason": {
+        "k": 49,
+        "reason": "NO_FEASIBLE_EDGE_MODE",
+        "q": [
+          0.624678242925002,
+          0.5720010215742527,
+          0.21546983278298906,
+          0.7039999091824719,
+          0.04,
+          0.12750894187523032,
+          0.7120000339041817,
+          0.04,
+          0.2725066957923485,
+          1.6625240701103523,
+          -1.5500957605841559,
+          -2.4046284601164026e-05,
+          3.130857309655769e-05,
+          -0.1603893763816045,
+          0.23996963346761074
+        ],
+        "v": [
+          8.628388878033355e-05,
+          5.4860201864376235e-05,
+          0.00015883726873487224,
+          4.440892098500626e-16,
+          0.0,
+          -6.938893903907228e-18,
+          0.0,
+          2.220446049250313e-16,
+          0.0,
+          -0.03586808022928739,
+          0.007290130147339553,
+          -0.0006329952393923088,
+          0.0008241592876094828,
+          0.12829283384056112,
+          0.006261445208807004
+        ],
+        "actual_gaps_m": [
+          0.022910313669047278,
+          0.011179181827468132,
+          0.011731131843030762,
+          1.4516166046973922e-12
+        ]
+      }
+    },
+    {
+      "case": "withdrawal",
+      "accepted_steps": 242,
+      "completed": false,
+      "prefix_exact": true,
+      "reason": {
+        "k": 2,
+        "reason": "NO_FEASIBLE_EDGE_MODE",
+        "q": [
+          0.6247225925649402,
+          0.5719849805833456,
+          0.21546690818353284,
+          0.7039999091824719,
+          0.039999999999999994,
+          0.12750894187523032,
+          0.7120000339041817,
+          0.04000000000000001,
+          0.27250669579234776,
+          1.6140288985938134,
+          -1.5322218914808055,
+          -0.00034988830877492763,
+          0.0004560756230896888,
+          1.4904744105592727e-14,
+          0.23985015777883115
+        ],
+        "v": [
+          0.00035228018428117014,
+          -0.0032370485504923836,
+          1.3557802634058154e-05,
+          5.551115123125783e-16,
+          -6.661338147750939e-16,
+          4.5102810375396984e-17,
+          4.440892098500626e-16,
+          2.220446049250313e-16,
+          3.8163916471489756e-17,
+          -1.204014166175834,
+          0.53197352786276,
+          -0.0026088679462350495,
+          0.0034230592324941966,
+          3.9072987187286827,
+          0.0005344810147249746
+        ],
+        "actual_gaps_m": [
+          0.011877853824761586,
+          8.787082173000726e-12,
+          0.011877853824762696,
+          8.788192396025352e-12
+        ]
+      }
+    }
+  ],
+  "r24_strict_new_work_gate": false,
+  "actual_human": 0,
+  "actual_same_Liv": 0,
+  "production_authorization": false
+}
