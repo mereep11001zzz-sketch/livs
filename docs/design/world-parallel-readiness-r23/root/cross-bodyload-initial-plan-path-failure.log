@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/b46886e90ef6/parallel-r23/root/cross_bodyload.py", line 88, in <module>
+    a,b,c=map(plan,['general-open23','general-blocked23','grazing-hidden23'])
+    ^^^^^
+  File "/workspace/scratch/b46886e90ef6/parallel-r23/root/cross_bodyload.py", line 87, in plan
+    def plan(n):return json.loads((R/'contract/evidence'/n/'plan-22001.json').read_text())
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/workspace/scratch/b46886e90ef6/parallel-r23/contract/evidence/general-open23/plan-22001.json'

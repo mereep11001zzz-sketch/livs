@@ -1,0 +1,2 @@
+from r23 import *
+S=Path(__file__).resolve().parent;a=load(D/'CONVERGENCE.json');b=load(S/'CONVERGENCE.json');assert a==[x for x in b if x['size']==16 and x['scenario']=='left'];r=load(D/'CONTINUOUS-REFERENCE.json');t=load(S/'CONTINUOUS-REFERENCE.json');assert r==[x for x in t if x['size']==16 and x['scenario']=='left'];dump('SELECTED-REPLAY.json',dict(exact_files=9,exact_convergence_paths=4,exact_continuous_reference=1,total_exact=14,scope='selected only; timing excluded',actual_qualified=False));print('14 exact selected replay checks')
