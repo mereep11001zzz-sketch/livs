@@ -1,0 +1,464 @@
+{
+  "archive_sha256": "17e0c5a96cc0c06f6ab8c56e3f83f347e3d02949fe6aa49f52d3fbd08dcfc2e2",
+  "coordinator_source_sha256": "b81761f79668587f08020d4f7c78d99e3b56b54584765ff9a49878a75f02c852",
+  "external_compute_used": false,
+  "gaps_closed": 0,
+  "initial_fixed_sweep_checks": 1077,
+  "initial_revised_on_old_expected_diff": 247,
+  "legacy_regression_pass": 325,
+  "matched_checks": 36,
+  "native_cases": {
+    "A-auto-cross": {
+      "Ren_held_while_Aya_pending_ticks": 0,
+      "checks": 3510,
+      "concurrent_physical_ticks": 0,
+      "final_clock": [
+        1,
+        390,
+        5832828960,
+        5832819600
+      ],
+      "max_physical_step_mm": 10.190010070800781,
+      "receipts": [],
+      "slot_sha256": "3cb642c20804febf6832ee32f0bc42a3774a40779c4fa84d1457b395aa29483b",
+      "trace_sha256": "9d1d764158285210173a39c57a4990cf83affa6dfa8f66f342909ba28c7cfaa6"
+    },
+    "A-coop": {
+      "actual_drive_ticks": 140,
+      "checks": 2979,
+      "contribution_receipts": [
+        {
+          "actor": 1,
+          "qualified_steps": 127,
+          "receipt": 200041,
+          "session": 20001,
+          "tick": 240
+        },
+        {
+          "actor": 2,
+          "qualified_steps": 127,
+          "receipt": 200042,
+          "session": 20001,
+          "tick": 240
+        }
+      ],
+      "coop_sha256": "a7a343263e19215b547eeaa47f1a12dadc45c9bca6edc388ca1c3e72b692b35f",
+      "credits": [
+        127,
+        127
+      ],
+      "final_group": [
+        20001,
+        2,
+        2,
+        2,
+        2,
+        2,
+        0,
+        2,
+        20011,
+        200050,
+        0,
+        2
+      ],
+      "outcomes": [
+        {
+          "baseline_mm": [
+            499.9983608722687,
+            399.9998867511749,
+            1100.0001430511475
+          ],
+          "displacement_mm": 1154.135197570695,
+          "pose_mm": [
+            1654.1335582733154,
+            399.99958872795105,
+            1100.019931793213
+          ],
+          "receipt": 200050,
+          "session": 20001,
+          "tick": 240
+        }
+      ],
+      "trace_sha256": "eca1c013adf3d26aa15e32acb71e4df3cce662937c290f3d2138e96ecef3d12f"
+    },
+    "A-coop-no-consent": {
+      "actual_drive_ticks": 0,
+      "checks": 2490,
+      "contribution_receipts": [],
+      "coop_sha256": "06318a1a66401a649419d941a9c98f454512694dcf40fa23686b9a46afd022a0",
+      "credits": [
+        0,
+        0
+      ],
+      "final_group": [
+        20001,
+        2,
+        2,
+        2,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "outcomes": [],
+      "trace_sha256": "455a285920c6e257ebb7d6fa4d089e95a4ba86d08b83fdc05753ac5fb68522aa"
+    },
+    "A-coop-one": {
+      "actual_drive_ticks": 140,
+      "checks": 2825,
+      "contribution_receipts": [
+        {
+          "actor": 1,
+          "qualified_steps": 127,
+          "receipt": 200041,
+          "session": 20001,
+          "tick": 240
+        }
+      ],
+      "coop_sha256": "d72dd7361ea2c7d8b58e6f2fa754e5b9172132653e03db73b2a8459312538ee5",
+      "credits": [
+        127,
+        0
+      ],
+      "final_group": [
+        20001,
+        2,
+        2,
+        2,
+        2,
+        2,
+        0,
+        1,
+        20011,
+        0,
+        1,
+        2
+      ],
+      "outcomes": [],
+      "trace_sha256": "5b48d667fb541a2bf107f328294ca74465942398b19819550859cc88dd12aa55"
+    },
+    "A-cross-control": {
+      "Ren_held_while_Aya_pending_ticks": 0,
+      "checks": 3510,
+      "concurrent_physical_ticks": 0,
+      "final_clock": [
+        1,
+        390,
+        5832828960,
+        5832819600
+      ],
+      "max_physical_step_mm": 10.189980268478394,
+      "receipts": [],
+      "slot_sha256": "3cb642c20804febf6832ee32f0bc42a3774a40779c4fa84d1457b395aa29483b",
+      "trace_sha256": "6bd846f8f5c7904eb5f98e466094d8382188bce32ecb4167de0f8d14ad263612"
+    },
+    "A-handoff": {
+      "Ren_held_while_Aya_pending_ticks": 0,
+      "checks": 6662,
+      "concurrent_physical_ticks": 240,
+      "final_clock": [
+        1,
+        691,
+        5832836184,
+        5832819600
+      ],
+      "max_physical_step_mm": 10.190021246671677,
+      "receipts": [
+        {
+          "actor": 1,
+          "contact": 127,
+          "delta_mm": 1032.3975980282105,
+          "object": 101,
+          "receipt": 190031,
+          "tick": 240
+        },
+        {
+          "actor": 2,
+          "contact": 127,
+          "delta_mm": 1032.3968827724611,
+          "object": 102,
+          "receipt": 190033,
+          "tick": 240
+        },
+        {
+          "actor": 2,
+          "contact": 130,
+          "delta_mm": 1041.3013696670805,
+          "object": 101,
+          "receipt": 200031,
+          "tick": 661
+        }
+      ],
+      "slot_sha256": "8bf1ca72bcef04780a8427475806a13335479f9023f7ebc9ccca12c497138358",
+      "trace_sha256": "bf7f0557d848af68f50c3a0192c3f57b0150a0f0abc51d7ced1d051ca9266ffa"
+    },
+    "A-handoff-nodrive": {
+      "Ren_held_while_Aya_pending_ticks": 0,
+      "checks": 6654,
+      "concurrent_physical_ticks": 240,
+      "final_clock": [
+        1,
+        691,
+        5832836184,
+        5832819600
+      ],
+      "max_physical_step_mm": 10.190021246671677,
+      "receipts": [
+        {
+          "actor": 1,
+          "contact": 127,
+          "delta_mm": 1032.3975980282105,
+          "object": 101,
+          "receipt": 190031,
+          "tick": 240
+        },
+        {
+          "actor": 2,
+          "contact": 127,
+          "delta_mm": 1032.3968827724611,
+          "object": 102,
+          "receipt": 190033,
+          "tick": 240
+        }
+      ],
+      "slot_sha256": "8bf1ca72bcef04780a8427475806a13335479f9023f7ebc9ccca12c497138358",
+      "trace_sha256": "df5527d19d0418b80df3c18095bf5eb1f93283b42035d311fc5f5a01e9c68652"
+    },
+    "B-other": {
+      "actual_drive_ticks": 0,
+      "checks": 44,
+      "contribution_receipts": [],
+      "coop_sha256": "c55c0999941489b556b454179e668d9c9a251c87a6511abc7335dfa6f046f5d4",
+      "credits": [
+        0,
+        0
+      ],
+      "final_group": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "outcomes": [],
+      "trace_sha256": "e285b43480f931d63b7b1b58f91945d9c1d7a13f54cc8340038d0ed0a0390e33"
+    },
+    "MATCHED": {
+      "checks": 36,
+      "cooperative": {
+        "A-coop": {
+          "credits": [
+            127,
+            127
+          ],
+          "members": [
+            [
+              1,
+              20101,
+              1,
+              5832843600,
+              1,
+              1,
+              0,
+              127,
+              200041,
+              20011,
+              240,
+              1
+            ],
+            [
+              2,
+              20102,
+              1,
+              5832843600,
+              1,
+              1,
+              0,
+              127,
+              200042,
+              20011,
+              240,
+              1
+            ]
+          ],
+          "object_displacement_mm": 1154.135197570695,
+          "outcome": 200050
+        },
+        "A-coop-no-consent": {
+          "credits": [
+            0,
+            0
+          ],
+          "members": [
+            [
+              1,
+              20101,
+              1,
+              5832843600,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              2,
+              20102,
+              1,
+              5832843600,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "object_displacement_mm": 0.0,
+          "outcome": 0
+        },
+        "A-coop-one": {
+          "credits": [
+            127,
+            0
+          ],
+          "members": [
+            [
+              1,
+              20101,
+              1,
+              5832843600,
+              1,
+              1,
+              0,
+              127,
+              200041,
+              20011,
+              240,
+              1
+            ],
+            [
+              2,
+              20102,
+              1,
+              5832843600,
+              1,
+              1,
+              0,
+              0,
+              0,
+              20011,
+              0,
+              1
+            ]
+          ],
+          "object_displacement_mm": 1028.1937638358045,
+          "outcome": 0
+        }
+      },
+      "crossing": {
+        "A-auto-cross20": {
+          "final_poses": [
+            [
+              971.5143442153931,
+              699.9999284744263,
+              1100.000023841858
+            ],
+            [
+              -976.6805171966553,
+              699.9999284744263,
+              1780.127763748169
+            ]
+          ],
+          "gap_mm": 680.1610985002601,
+          "last_auto_mode": 2,
+          "peer_contact_ticks": 0
+        },
+        "A-cross-control20": {
+          "final_poses": [
+            [
+              -150.00000596046448,
+              699.999988079071,
+              1100.000023841858
+            ],
+            [
+              150.00000596046448,
+              699.9999284744263,
+              1100.000023841858
+            ]
+          ],
+          "gap_mm": 300.00001192092896,
+          "last_auto_mode": null,
+          "peer_contact_ticks": 301
+        },
+        "initial-A-auto-cross": {
+          "final_poses": [
+            [
+              -375.98636746406555,
+              699.999988079071,
+              1100.000023841858
+            ],
+            [
+              366.17526412010193,
+              699.9999284744263,
+              1546.1643934249878
+            ]
+          ],
+          "gap_mm": 745.794395954965,
+          "last_auto_mode": 1,
+          "peer_contact_ticks": 0
+        }
+      }
+    },
+    "cross-sweep": {
+      "checks": 1077,
+      "final_poses": [
+        [
+          971.5143442153931,
+          699.9999284744263,
+          1100.000023841858
+        ],
+        [
+          -976.6805171966553,
+          699.9999284744263,
+          1780.127763748169
+        ]
+      ],
+      "min_actual_gap_mm": 680.1610985002601,
+      "sweep_queries": 71,
+      "switch_events": [
+        {
+          "negative": "clear",
+          "positive": "clear",
+          "side": 1,
+          "tick": 67
+        }
+      ],
+      "trace_sha256": "9d1d764158285210173a39c57a4990cf83affa6dfa8f66f342909ba28c7cfaa6"
+    }
+  },
+  "native_checks": 29751,
+  "new_coop_pass": 78,
+  "new_qualified_skills": 0,
+  "production_authorization": false,
+  "scope": "explicit cooperative consent and unique object outcome, independent actor evidence; exclusive handoff and local observed/swept crossing",
+  "synthetic_fail": 0,
+  "synthetic_pass": 403,
+  "track": "R20-E1"
+}

@@ -1,0 +1,572 @@
+{
+  "scope": "R20 CPU Jolt same R19 ABI; two capsule proxies and two boxes",
+  "control_checks": 21,
+  "control_fail": 0,
+  "control_rows": 14704,
+  "control_cuts": 68,
+  "control_restore_rows": 104636,
+  "native_checks": 49,
+  "native_fail": 0,
+  "native_rows": 11940,
+  "native_cuts": 82,
+  "native_restore_rows": 76180,
+  "cross_checks": 498,
+  "cross_fail": 0,
+  "calendar_checks": 273,
+  "native_cases": {
+    "A-handoff20": {
+      "ticks": 691,
+      "pose_error": 0.0,
+      "contacts_mismatch": 0,
+      "actual_drive_error": 0.0,
+      "overlap_direct_contact_and_drive": 0,
+      "overlap_first_last": [],
+      "min_actor_separation_mm": 410.07507319864925,
+      "cuts": 18,
+      "committed": [
+        {
+          "actor": 1,
+          "receipt": 190031,
+          "tick": 240
+        },
+        {
+          "actor": 2,
+          "receipt": 190033,
+          "tick": 240
+        },
+        {
+          "actor": 2,
+          "receipt": 200031,
+          "tick": 661
+        }
+      ]
+    },
+    "A-handoff-nodrive20": {
+      "ticks": 691,
+      "pose_error": 0.0,
+      "contacts_mismatch": 0,
+      "actual_drive_error": 0.0,
+      "overlap_direct_contact_and_drive": 0,
+      "overlap_first_last": [],
+      "min_actor_separation_mm": 467.17917919256274,
+      "cuts": 18,
+      "committed": [
+        {
+          "actor": 1,
+          "receipt": 190031,
+          "tick": 240
+        },
+        {
+          "actor": 2,
+          "receipt": 190033,
+          "tick": 240
+        }
+      ]
+    },
+    "A-coop20": {
+      "ticks": 270,
+      "pose_error": 0.0,
+      "contacts_mismatch": 0,
+      "actual_drive_error": 0.0,
+      "overlap_direct_contact_and_drive": 127,
+      "overlap_first_last": [
+        114,
+        240
+      ],
+      "min_actor_separation_mm": 359.99995470046997,
+      "cuts": 11,
+      "committed": []
+    },
+    "A-coop-one20": {
+      "ticks": 270,
+      "pose_error": 0.0,
+      "contacts_mismatch": 0,
+      "actual_drive_error": 0.0,
+      "overlap_direct_contact_and_drive": 0,
+      "overlap_first_last": [],
+      "min_actor_separation_mm": 359.99995470046997,
+      "cuts": 11,
+      "committed": []
+    },
+    "A-coop-no-consent20": {
+      "ticks": 270,
+      "pose_error": 0.0,
+      "contacts_mismatch": 0,
+      "actual_drive_error": 0.0,
+      "overlap_direct_contact_and_drive": 0,
+      "overlap_first_last": [],
+      "min_actor_separation_mm": 359.99995470046997,
+      "cuts": 11,
+      "committed": []
+    },
+    "A-auto-cross20": {
+      "ticks": 390,
+      "pose_error": 0.0,
+      "contacts_mismatch": 0,
+      "actual_drive_error": 0.0,
+      "overlap_direct_contact_and_drive": 0,
+      "overlap_first_last": [],
+      "min_actor_separation_mm": 680.1610985002601,
+      "cuts": 5,
+      "committed": []
+    },
+    "A-cross-control20": {
+      "ticks": 390,
+      "pose_error": 0.0,
+      "contacts_mismatch": 0,
+      "actual_drive_error": 0.0,
+      "overlap_direct_contact_and_drive": 0,
+      "overlap_first_last": [],
+      "min_actor_separation_mm": 300.00001192092896,
+      "cuts": 5,
+      "committed": []
+    },
+    "B-other20": {
+      "ticks": 5,
+      "pose_error": 0.0,
+      "contacts_mismatch": 0,
+      "actual_drive_error": 0.0,
+      "overlap_direct_contact_and_drive": 0,
+      "overlap_first_last": [],
+      "min_actor_separation_mm": 2100.000023841858,
+      "cuts": 3,
+      "committed": []
+    }
+  },
+  "cross_metrics": {
+    "A-handoff20": {
+      "ticks": 691,
+      "exclusive_receipts": [
+        {
+          "actor": 1,
+          "object": 101,
+          "token": 1,
+          "receipt": 190031,
+          "delta_mm": 1032.3975980282105,
+          "contact_drive_ticks": 127
+        },
+        {
+          "actor": 2,
+          "object": 102,
+          "token": 2,
+          "receipt": 190033,
+          "delta_mm": 1032.3968827724611,
+          "contact_drive_ticks": 127
+        },
+        {
+          "actor": 2,
+          "object": 101,
+          "token": 3,
+          "receipt": 200031,
+          "delta_mm": 1041.3013696670805,
+          "contact_drive_ticks": 130
+        }
+      ],
+      "coop_contributions": [
+        0,
+        0
+      ],
+      "coop_outcome": 0,
+      "coop_member_receipts": [
+        0,
+        0
+      ],
+      "coop_overlap_ticks": 0
+    },
+    "A-handoff-nodrive20": {
+      "ticks": 691,
+      "exclusive_receipts": [
+        {
+          "actor": 1,
+          "object": 101,
+          "token": 1,
+          "receipt": 190031,
+          "delta_mm": 1032.3975980282105,
+          "contact_drive_ticks": 127
+        },
+        {
+          "actor": 2,
+          "object": 102,
+          "token": 2,
+          "receipt": 190033,
+          "delta_mm": 1032.3968827724611,
+          "contact_drive_ticks": 127
+        }
+      ],
+      "coop_contributions": [
+        0,
+        0
+      ],
+      "coop_outcome": 0,
+      "coop_member_receipts": [
+        0,
+        0
+      ],
+      "coop_overlap_ticks": 0
+    },
+    "A-coop20": {
+      "ticks": 270,
+      "exclusive_receipts": [],
+      "coop_contributions": [
+        127,
+        127
+      ],
+      "coop_outcome": 200050,
+      "coop_member_receipts": [
+        200041,
+        200042
+      ],
+      "coop_overlap_ticks": 127
+    },
+    "A-coop-one20": {
+      "ticks": 270,
+      "exclusive_receipts": [],
+      "coop_contributions": [
+        127,
+        0
+      ],
+      "coop_outcome": 0,
+      "coop_member_receipts": [
+        200041,
+        0
+      ],
+      "coop_overlap_ticks": 0
+    },
+    "A-coop-no-consent20": {
+      "ticks": 270,
+      "exclusive_receipts": [],
+      "coop_contributions": [
+        0,
+        0
+      ],
+      "coop_outcome": 0,
+      "coop_member_receipts": [
+        0,
+        0
+      ],
+      "coop_overlap_ticks": 0
+    },
+    "A-auto-cross20": {
+      "ticks": 390,
+      "exclusive_receipts": [],
+      "coop_contributions": [
+        0,
+        0
+      ],
+      "coop_outcome": 0,
+      "coop_member_receipts": [
+        0,
+        0
+      ],
+      "coop_overlap_ticks": 0,
+      "contact_callbacks": 0,
+      "min_actor_gap_mm": 680.1610985002601,
+      "side_values": [
+        0,
+        1
+      ]
+    },
+    "A-cross-control20": {
+      "ticks": 390,
+      "exclusive_receipts": [],
+      "coop_contributions": [
+        0,
+        0
+      ],
+      "coop_outcome": 0,
+      "coop_member_receipts": [
+        0,
+        0
+      ],
+      "coop_overlap_ticks": 0,
+      "contact_callbacks": 601,
+      "min_actor_gap_mm": 300.00001192092896
+    },
+    "B-other20": {
+      "ticks": 5,
+      "exclusive_receipts": [],
+      "coop_contributions": [
+        0,
+        0
+      ],
+      "coop_outcome": 0,
+      "coop_member_receipts": [
+        0,
+        0
+      ],
+      "coop_overlap_ticks": 0
+    }
+  },
+  "controls": {
+    "co_aya_only": {
+      "ticks": 420,
+      "final_poses": [
+        [
+          1146.2314128875732,
+          699.9999284744263,
+          919.2917943000793
+        ],
+        [
+          -1000.0,
+          699.999988079071,
+          1279.9999713897705
+        ],
+        [
+          1550.9687662124634,
+          399.9992907047272,
+          1105.30686378479
+        ],
+        [
+          2499.9983310699463,
+          399.9998867511749,
+          -999.9999403953552
+        ]
+      ],
+      "displacements_mm": [
+        2146.231529738659,
+        0.0,
+        1050.9821645036793,
+        0.0016742434388623403
+      ],
+      "pair_contacts": {
+        "ar": 0,
+        "aa": 614,
+        "ab": 0,
+        "ra": 0,
+        "rb": 0,
+        "boxes": 0
+      }
+    },
+    "co_both": {
+      "ticks": 420,
+      "final_poses": [
+        [
+          1270.7599401474,
+          699.9999284744263,
+          919.9610948562622
+        ],
+        [
+          1270.7666158676147,
+          699.9999284744263,
+          1280.036449432373
+        ],
+        [
+          1682.9862594604492,
+          399.9989628791809,
+          1100.0245809555054
+        ],
+        [
+          2499.9983310699463,
+          399.9998867511749,
+          -999.9999403953552
+        ]
+      ],
+      "displacements_mm": [
+        2270.7599404809694,
+        2270.7666161606107,
+        1182.9862597157944,
+        0.0016742434388623403
+      ],
+      "pair_contacts": {
+        "ar": 0,
+        "aa": 614,
+        "ab": 0,
+        "ra": 614,
+        "rb": 0,
+        "boxes": 0
+      },
+      "overlap_contact_drive_ticks": 127,
+      "overlap_first_last": [
+        114,
+        240
+      ]
+    },
+    "co_none": {
+      "ticks": 420,
+      "final_poses": [
+        [
+          -1000.0,
+          699.9999284744263,
+          920.0000166893005
+        ],
+        [
+          -1000.0,
+          699.999988079071,
+          1279.9999713897705
+        ],
+        [
+          499.9983608722687,
+          399.9998867511749,
+          1100.0001430511475
+        ],
+        [
+          2499.9983310699463,
+          399.9998867511749,
+          -999.9999403953552
+        ]
+      ],
+      "displacements_mm": [
+        5.9604644775390625e-05,
+        0.0,
+        0.0016477746900056703,
+        0.0016742434388623403
+      ],
+      "pair_contacts": {
+        "ar": 0,
+        "aa": 0,
+        "ab": 0,
+        "ra": 0,
+        "rb": 0,
+        "boxes": 0
+      }
+    },
+    "co_ren_only": {
+      "ticks": 420,
+      "final_poses": [
+        [
+          -1000.0,
+          699.9999284744263,
+          920.0000166893005
+        ],
+        [
+          1146.228551864624,
+          699.9999284744263,
+          1280.706763267517
+        ],
+        [
+          1551.1512756347656,
+          399.9992907047272,
+          1094.95210647583
+        ],
+        [
+          2499.9983310699463,
+          399.9998867511749,
+          -999.9999403953552
+        ]
+      ],
+      "displacements_mm": [
+        5.9604644775390625e-05,
+        2146.228668244296,
+        1051.1633963085096,
+        0.0016742434388623403
+      ],
+      "pair_contacts": {
+        "ar": 0,
+        "aa": 0,
+        "ab": 0,
+        "ra": 614,
+        "rb": 0,
+        "boxes": 0
+      }
+    },
+    "handoff_drive": {
+      "ticks": 995,
+      "final_poses": [
+        [
+          -28.21168303489685,
+          699.9999284744263,
+          1100.000023841858
+        ],
+        [
+          1988.8362884521484,
+          699.9999284744263,
+          953.8618922233582
+        ],
+        [
+          2395.8873748779297,
+          399.99866485595703,
+          1103.136420249939
+        ],
+        [
+          2499.9983310699463,
+          399.9998867511749,
+          -999.9999403953552
+        ]
+      ],
+      "displacements_mm": [
+        971.788316965105,
+        3570.8148444089143,
+        1895.8899691716697,
+        0.0016742434388623403
+      ],
+      "pair_contacts": {
+        "ar": 0,
+        "aa": 322,
+        "ab": 0,
+        "ra": 252,
+        "rb": 0,
+        "boxes": 0
+      },
+      "fresh_baseline_tick": 851,
+      "fresh_A_baseline": [
+        1555.1862716674805,
+        399.9992609024048,
+        1100.005030632019
+      ],
+      "Ren_baseline": [
+        1015.4640674591064,
+        699.9999284744263,
+        954.2561769485474
+      ],
+      "baseline_horizontal_gap_mm": 559.0552620855937,
+      "fresh_A_delta_mm": 840.706934990167,
+      "Ren_new_direct_contact_callbacks": 252
+    },
+    "handoff_no_drive": {
+      "ticks": 995,
+      "final_poses": [
+        [
+          -28.21168303489685,
+          699.9999284744263,
+          1100.000023841858
+        ],
+        [
+          1015.4640674591064,
+          699.9999284744263,
+          954.2561769485474
+        ],
+        [
+          1555.1862716674805,
+          399.9992609024048,
+          1100.005030632019
+        ],
+        [
+          2499.9983310699463,
+          399.9998867511749,
+          -999.9999403953552
+        ]
+      ],
+      "displacements_mm": [
+        971.788316965105,
+        2807.3497488486114,
+        1055.186271679622,
+        0.0016742434388623403
+      ],
+      "pair_contacts": {
+        "ar": 0,
+        "aa": 322,
+        "ab": 0,
+        "ra": 0,
+        "rb": 0,
+        "boxes": 0
+      },
+      "fresh_baseline_tick": 851,
+      "fresh_A_baseline": [
+        1555.1862716674805,
+        399.9992609024048,
+        1100.005030632019
+      ],
+      "Ren_baseline": [
+        1015.4640674591064,
+        699.9999284744263,
+        954.2561769485474
+      ],
+      "baseline_horizontal_gap_mm": 559.0552620855937,
+      "fresh_A_delta_mm": 0.0,
+      "Ren_new_direct_contact_callbacks": 0
+    }
+  },
+  "production_authorization": false,
+  "full_anatomy": false,
+  "external_gpu": false
+}

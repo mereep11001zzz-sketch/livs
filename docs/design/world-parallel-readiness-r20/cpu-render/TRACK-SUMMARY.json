@@ -1,0 +1,103 @@
+{
+  "track": "R20-E2",
+  "scope": "same actual renderer, two Livs same physical object sequential/cooperative, independent silhouette/occlusion and native replay",
+  "header_sha256": "9951e949ca584e48e2e0035d2cea3caaa2d00dd886fc1ef57e0c4d914bb2b44b",
+  "native": {
+    "profiles": 14,
+    "validated_frames": 3799,
+    "render_differences": 0,
+    "ledger_rows": 4611,
+    "trace_rows": 4749,
+    "causal_compares": 73,
+    "same_tick_authority_pose_checks": 68,
+    "handoff_receipts": [
+      190031,
+      200031
+    ],
+    "coop_outcome": 200050,
+    "one_actor_no_consent_outcomes": [
+      0,
+      0
+    ],
+    "cross_min_gap_mm": [
+      680.1610985002601,
+      300.000011920929
+    ]
+  },
+  "independent": {
+    "heldout_R19_raw": 6675,
+    "coop_raw": 6675,
+    "handoff_raw": 17034,
+    "coop_regions": 3252,
+    "handoff_regions": 8304,
+    "cross_regions": 4692,
+    "region_errors": 0,
+    "occlusion": {
+      "heldout": {
+        "silhouette_pixels": 1612747,
+        "visible": 1371925,
+        "occluded": 240822,
+        "environment_occluded": 101965,
+        "dynamic_occluded": 138857,
+        "depth_tie": 0,
+        "errors": 0
+      },
+      "coop": {
+        "silhouette_pixels": 1614638,
+        "visible": 966961,
+        "occluded": 647677,
+        "environment_occluded": 500338,
+        "dynamic_occluded": 147339,
+        "depth_tie": 0,
+        "errors": 0
+      },
+      "handoff": {
+        "silhouette_pixels": 4126189,
+        "visible": 3517287,
+        "occluded": 608902,
+        "environment_occluded": 151929,
+        "dynamic_occluded": 456973,
+        "depth_tie": 0,
+        "errors": 0
+      },
+      "cross": {
+        "silhouette_pixels": 2329428,
+        "visible": 1586159,
+        "occluded": 743269,
+        "environment_occluded": 721815,
+        "dynamic_occluded": 21454,
+        "depth_tie": 0,
+        "errors": 0
+      }
+    },
+    "negative_ledger_rejections": 7,
+    "native_inputs": 288,
+    "native_outputs_exact": 168,
+    "paired_outputs_exact": 80,
+    "cut_outputs_exact": 100,
+    "recovered_reports_exact": 7
+  },
+  "performance": {
+    "order": [
+      "adaptive",
+      "rank",
+      "duplicate",
+      "full"
+    ],
+    "paired_physical_cpu_mean_ms": [
+      0.6879462963,
+      0.7426296296,
+      0.5626185185,
+      1.335887037
+    ],
+    "negative_results_retained": true,
+    "universal_speed_claim": false
+  },
+  "limitations": [
+    "mesh silhouette raster classification not Liv perception/LOS",
+    "no image-derived receipt or rights",
+    "capsule ideal envelope not exact analytic sphere depth",
+    "cross region-only raw full sweep not run",
+    "no product FPS Windows GPU nonAVX2 test"
+  ]
+}

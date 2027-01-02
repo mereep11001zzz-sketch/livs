@@ -1,0 +1,17 @@
+sole diagnosis 120 {'force_only': True, 'roll_only': True, 'yaw_only': False, 'pitch_only': True, 'roll_yaw': False, 'roll_pitch': True, 'yaw_pitch': False, 'all': False} 10.61470820349265 [0.0, 10.61470820349265, 1.7763568394002505e-15]
+sole diagnosis 240 {'force_only': True, 'roll_only': True, 'yaw_only': False, 'pitch_only': True, 'roll_yaw': False, 'roll_pitch': True, 'yaw_pitch': False, 'all': False} 8.244951138702113 [0.0, 8.244951138702113, 0.0]
+120 wrong-edge tilt 120 0 0 None
+120 wrong-edge approach 112 0 0 {'k': 112, 'reason': 'NO_FEASIBLE_EDGE_MODE', 'q': [0.6246757571035388, 0.5720006887728921, 0.20000338287028263, 0.7039999091824624, 0.04, 0.12750894181527828, 0.7120000339041817, 0.039999999999999994, 0.27250669638955577, 1.5647220150911878, -1.72641192170634, -5.809681968678088e-06, 7.564383695713693e-06, -0.23191613259079774], 'v': [7.261530296093222e-07, 5.19006716364484e-07, -7.496260315334187e-13, 0.0, 1.1102230246251565e-16, -1.6940658945086007e-21, 1.1102230246251565e-16, -3.3306690738754696e-16, -1.6940658945086007e-21, -0.0051220423568692774, 0.004510120096912873, -5.3272139314275435e-06, 6.936044708805156e-06, 0.016799263844137102], 'actual_gaps_m': [0.016088996341871886, 0.016088996341871886, 1.896666490530663e-09, 1.896666490530663e-09]}
+120 inclined tilt 120 0 0 None
+120 inclined approach 120 8 0 None
+120 inclined preload 120 120 0 None
+120 inclined hold 120 120 0 None
+120 inclined release 51 44 0 {'k': 51, 'reason': 'NO_FEASIBLE_EDGE_MODE', 'q': [0.6257306278493879, 0.5717957113535242, 0.200003380989694, 0.7039999091824624, 0.04, 0.12750894181162087, 0.7120000339041817, 0.039999999999999994, 0.27250669586845455, 1.3630203259845404, -1.9060214135576854, -0.007754640686130532, 0.010107370697372192, 2.8227339085931647e-16], 'v': [0.011455677203249595, -0.0038998039501381525, -2.1607705073489246e-08, 2.220446049250313e-16, 0.0, 1.0655674476459098e-18, 1.1102230246251565e-16, 1.1102230246251565e-16, -4.2351647362715017e-20, -2.0050101180896927, -2.0761460797225806, -0.08419508380643836, 0.1097869894192558, -7.105427357601002e-15], 'actual_gaps_m': [0.0005554133179420662, 0.0005554133179420662, 0.0005554133179420662, 0.0005554133179420662]}
+Traceback (most recent call last):
+  File "/workspace/scratch/b46886e90ef6/r20-science-replay.UDMFBS/parallel-r20/body/replay.py", line 6, in <module>
+    m=importlib.import_module(mod);expected=hashlib.sha256(p.read_bytes()).hexdigest();r=m.trial(120,case);actual=hashlib.sha256((json.dumps(r,indent=2,default=lambda x:x.item())+'\n').encode()).hexdigest();out.append(dict(case=case,expected=expected,actual=actual,match=actual==expected))
+                                                                                         ^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/b46886e90ef6/r20-science-replay.UDMFBS/parallel-r20/body/run_unload.py", line 11, in trial
+    rr=json.load(open(O20/f'R20-balanced-{n}.json'));rows=rr['phases'][:4];assert all(x['completed'] for x in rows);q=np.array(rows[-1]['endpoint']);v=np.array(rows[-1]['velocity']);prev=rows[-1]['history'][-1]['mode'];events=[x for x in rr['events'] if x['phase'] in ('tilt','approach','preload','hold')];phases=[('unload',2.4,touch,touch,8,0),('release',2.4,touch,hover,0,0),('level',2.4,hover,base,0,0),('terminal',2.4,base,base,0,0)]
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/workspace/scratch/b46886e90ef6/r20-science-replay.UDMFBS/parallel-r20/body/R20-balanced-120.json'
