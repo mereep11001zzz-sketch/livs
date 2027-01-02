@@ -1,0 +1,84 @@
+{
+  "track": "R19-E2",
+  "scope": "two actual Liv capsules and distinct same-design instances, CPU renderer geometry/identity/depth and display causality",
+  "header_sha256": "9951e949ca584e48e2e0035d2cea3caaa2d00dd886fc1ef57e0c4d914bb2b44b",
+  "native": {
+    "profiles": 12,
+    "validated_frames": 2181,
+    "diff": 0,
+    "common_main_contention_rows": 271,
+    "contention_states": 272,
+    "main_states": 271,
+    "endpoint_ppm_exact": true,
+    "authority_state_different": true,
+    "ledger_rows": 2993,
+    "trace_rows": 3095,
+    "causal_compares": 66,
+    "cadence_0_1_2": [
+      2,
+      271,
+      541
+    ],
+    "cues_exact": 29,
+    "cues_visible": 14,
+    "cues_hidden": 15,
+    "visible_other_near": 0
+  },
+  "independent": {
+    "actual_raw_frame_comparisons": 6675,
+    "actual_errors": 0,
+    "region_checks": 3252,
+    "visible_each": 813,
+    "changed_pixels": {
+      "A": 507189,
+      "B": 508593,
+      "Aya": 227566,
+      "Ren": 128577
+    },
+    "region_errors": 0,
+    "identity_swap_controls": 7,
+    "negative_ledger_rejections": 7,
+    "heldout_R18_raw_comparisons": 28569,
+    "heldout_region_checks": 6966,
+    "native_inputs": 243,
+    "native_outputs_exact": 132,
+    "paired_outputs_exact": 80,
+    "cut_outputs_exact": 69,
+    "recovered_reports_exact": 5
+  },
+  "performance": {
+    "policy_order": [
+      "adaptive",
+      "rank",
+      "duplicate",
+      "full"
+    ],
+    "paired_physical_cpu_mean_ms": [
+      1.0041407407,
+      0.5019222222,
+      0.4640981481,
+      1.3179537037
+    ],
+    "paired_render_ms": [
+      0.8332833333,
+      0.4154259259,
+      0.4170018519,
+      1.2325407407
+    ],
+    "paired_wall_p95_ms": [
+      2.654677,
+      0.6962159,
+      0.626384175,
+      1.63209375
+    ],
+    "negative_results_retained": true,
+    "universal_speed_claim": false
+  },
+  "limitations": [
+    "distance-based cue only, no LOS positive other proximity unavailable",
+    "no image-derived receipt or rights",
+    "no product FPS, Windows, GPU or non-AVX2 claim",
+    "capsule ideal envelope check, not exact analytic sphere depth for polygon mesh",
+    "small representative scene"
+  ]
+}
