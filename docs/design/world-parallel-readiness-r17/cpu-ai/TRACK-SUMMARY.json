@@ -1,0 +1,474 @@
+{
+  "B_authorization_negative": {
+    "checks": 53,
+    "failures": [],
+    "final_clock": [
+      1,
+      10,
+      5832819840,
+      5832819600
+    ],
+    "final_schedule": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "route_sha256": "d1ae8ff2f5d67159b1d10976f62c6853162481e92e48b1dfddb601b0117ce3b7",
+    "trace_sha256": "82bf0e926af90a463307e3986a0b58887285ee280db7fc54247ef31af1858ebe"
+  },
+  "aligned_boundary_tick": 350,
+  "archive_sha256": "9a5f5aef8348cad64d982899c858a156643ae33ad165181794a8598b75c3aff9",
+  "civil_roundtrip_cases": 7300,
+  "clock_quantum_seconds": "1/185",
+  "external_compute_used": false,
+  "gaps_closed": 0,
+  "legacy_regression_pass": 202,
+  "matched_policy_display": {
+    "checks": 12,
+    "failures": [],
+    "first_future_decision_tick": 39,
+    "matched_physical_prefix_ticks": 350,
+    "tests": [
+      {
+        "pass": true,
+        "test": "strict vs finish exact physical/route/time through tick350"
+      },
+      {
+        "pass": true,
+        "test": "revoke vs finish exact physical/route/time through tick350"
+      },
+      {
+        "pass": true,
+        "test": "at tick350 same execution amount but strict releases and finish holds"
+      },
+      {
+        "pass": true,
+        "test": "postclose only finish policy continues authorized physical effect"
+      },
+      {
+        "pass": true,
+        "test": "revoke in grace releases reservation and new revision not admitted"
+      },
+      {
+        "pass": true,
+        "test": "late-start has no physical admission or receipt"
+      },
+      {
+        "pass": true,
+        "test": "future first route exactly tick39"
+      },
+      {
+        "pass": true,
+        "test": "viewer only changes display fields"
+      },
+      {
+        "pass": true,
+        "test": "viewer display independent at every row"
+      },
+      {
+        "pass": true,
+        "test": "viewer offset leaves route.bin exact"
+      },
+      {
+        "pass": true,
+        "test": "viewer offset leaves physics10.bin exact"
+      },
+      {
+        "pass": true,
+        "test": "viewer offset leaves physics12.bin exact"
+      }
+    ],
+    "viewer_route_sha256": "970f53ab595792e5baed31fe0f02ad40d87499a7e86942999b3168f53e04b755",
+    "viewer_trace_sha256": "5b5d99948de7c2f14680acccb6d5f87943a37952279779089313bbcf85032b52"
+  },
+  "native_cases": {
+    "finish": {
+      "checks": 6512,
+      "decisions": 30,
+      "effect_commits": [
+        {
+          "delta_mm": 487.73884773254395,
+          "duration_q": 2880,
+          "id": 17001,
+          "receipt": 170031,
+          "tick": 409
+        }
+      ],
+      "final_clock": [
+        1,
+        439,
+        5832830136,
+        5832819600
+      ],
+      "final_effect": [
+        1,
+        1,
+        3,
+        1,
+        170031,
+        408
+      ],
+      "final_occurrence": [
+        170001,
+        1,
+        1,
+        5832805800,
+        5832828000,
+        1,
+        2880,
+        1
+      ],
+      "final_window": [
+        5832805800,
+        5832828000,
+        1440,
+        71,
+        0,
+        5832826344,
+        2880,
+        407
+      ],
+      "route_sha256": "970f53ab595792e5baed31fe0f02ad40d87499a7e86942999b3168f53e04b755",
+      "venue_boundary": [
+        {
+          "after": [
+            2302,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "before": [
+            2301,
+            12,
+            31,
+            23,
+            59,
+            59,
+            161
+          ],
+          "tick": 350,
+          "viewer": [
+            2301,
+            12,
+            31,
+            19,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "future": {
+      "checks": 4760,
+      "decisions": 30,
+      "effect_commits": [],
+      "final_clock": [
+        1,
+        332,
+        5832835043,
+        5832827075
+      ],
+      "final_effect": [
+        1,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "final_occurrence": [
+        170002,
+        1,
+        1,
+        5832828000,
+        5832850200,
+        0,
+        0,
+        0
+      ],
+      "final_window": [
+        5832828000,
+        5832850200,
+        1440,
+        71,
+        0,
+        0,
+        0,
+        0
+      ],
+      "route_sha256": "fa2986564ccc6f68313ee66933d55510c0646a3d8a2f1f254399f02c9cd2deac",
+      "venue_boundary": [
+        {
+          "after": [
+            2302,
+            1,
+            1,
+            0,
+            0,
+            0,
+            11
+          ],
+          "before": [
+            2301,
+            12,
+            31,
+            23,
+            59,
+            59,
+            172
+          ],
+          "tick": 39,
+          "viewer": [
+            2301,
+            12,
+            31,
+            19,
+            0,
+            0,
+            11
+          ]
+        }
+      ]
+    },
+    "late-start": {
+      "checks": 5242,
+      "decisions": 30,
+      "effect_commits": [],
+      "final_clock": [
+        1,
+        372,
+        5832828528,
+        5832819600
+      ],
+      "final_effect": [
+        1,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "final_occurrence": [
+        170001,
+        1,
+        1,
+        5832805800,
+        5832828000,
+        1,
+        2880,
+        0
+      ],
+      "final_window": [
+        5832805800,
+        5832828000,
+        1440,
+        71,
+        0,
+        0,
+        0,
+        0
+      ],
+      "route_sha256": "3350112b705fb23b47b706829930104ad68a55ea3c026235c1b184e8503126a5",
+      "venue_boundary": [
+        {
+          "after": [
+            2302,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "before": [
+            2301,
+            12,
+            31,
+            23,
+            59,
+            59,
+            161
+          ],
+          "tick": 350,
+          "viewer": [
+            2301,
+            12,
+            31,
+            19,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "revoke": {
+      "checks": 6380,
+      "decisions": 30,
+      "effect_commits": [],
+      "final_clock": [
+        1,
+        439,
+        5832830136,
+        5832819600
+      ],
+      "final_effect": [
+        1,
+        0,
+        4,
+        0,
+        0,
+        0
+      ],
+      "final_occurrence": [
+        170001,
+        1,
+        1,
+        5832805800,
+        5832828000,
+        1,
+        2880,
+        1
+      ],
+      "final_window": [
+        5832805800,
+        5832828000,
+        1440,
+        71,
+        0,
+        5832826344,
+        1488,
+        349
+      ],
+      "route_sha256": "7a2dc7ec95a41422e8e9b5e191421fdd2a0b75a6559d470fb0c0096f8c64f02c",
+      "venue_boundary": [
+        {
+          "after": [
+            2302,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "before": [
+            2301,
+            12,
+            31,
+            23,
+            59,
+            59,
+            161
+          ],
+          "tick": 350,
+          "viewer": [
+            2301,
+            12,
+            31,
+            19,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "strict": {
+      "checks": 6380,
+      "decisions": 30,
+      "effect_commits": [],
+      "final_clock": [
+        1,
+        439,
+        5832830136,
+        5832819600
+      ],
+      "final_effect": [
+        1,
+        1,
+        3,
+        0,
+        0,
+        0
+      ],
+      "final_occurrence": [
+        170001,
+        1,
+        1,
+        5832805800,
+        5832828000,
+        0,
+        0,
+        1
+      ],
+      "final_window": [
+        5832805800,
+        5832828000,
+        1440,
+        71,
+        0,
+        5832826344,
+        1488,
+        349
+      ],
+      "route_sha256": "ce6452e631ea685cc8dfc83e5ade303ce27c8e0b9414e8882d50af9e0aca0c8d",
+      "venue_boundary": [
+        {
+          "after": [
+            2302,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "before": [
+            2301,
+            12,
+            31,
+            23,
+            59,
+            59,
+            161
+          ],
+          "tick": 350,
+          "viewer": [
+            2301,
+            12,
+            31,
+            19,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  },
+  "native_checks": 29274,
+  "native_decisions": 150,
+  "native_geometry_cells": 3748500,
+  "native_geometry_mismatches": 0,
+  "new_occurrence_pass": 35,
+  "new_qualified_skills": 0,
+  "nonaligned_first_post_tick": 39,
+  "physical_tick_quantum": 24,
+  "production_authorization": false,
+  "scope": "civil occurrence authority / exact world clock / explicit existing reservation exception candidate",
+  "source_sha256": "e66edb03cd22bcf345ab01ca8f3d343db3a1b421185165f86241f587e9ea02f1",
+  "synthetic_fail": 0,
+  "synthetic_pass": 237,
+  "track": "R17-E1",
+  "venue_boundary_q": 5832828000
+}

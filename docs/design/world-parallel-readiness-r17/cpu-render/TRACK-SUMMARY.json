@@ -1,0 +1,71 @@
+{
+  "track": "R17-E2",
+  "scope": "CPU-only actual W142 native rendering and continuous-origin observation, heldout geometry, calendar/display independence; no product FPS claim",
+  "headers": {
+    "render": "b5c49491537076ec4192a283d4ad6c9c6812051aee41896ec1925a3eb842d513",
+    "observation": "7b777b0722fc71a5e307c95968079568cea90182a5f453c4ef8402f89362439d"
+  },
+  "actual_native": {
+    "profiles": 20,
+    "validated_frames": 4238,
+    "RGB_depth_native_differences": 0,
+    "observation_grid_files_exact": 31,
+    "cadence_0_1_2_frames": [
+      2,
+      440,
+      879
+    ]
+  },
+  "calendar": {
+    "ledger_rows": 8197,
+    "trace_rows": 8308,
+    "canonical_comparisons_exact": 126,
+    "venue_year_crossing_tick": 350,
+    "final_tick": 439,
+    "final_q": 5832830136
+  },
+  "independent": {
+    "heldout_input_cases": 30,
+    "R17_query_bytes_exact": 749700,
+    "R16_each_raw_comparisons": 10560,
+    "R17_each_raw_comparisons": 10560,
+    "native_input_hashes": 347,
+    "native_repeat_files_exact": 260,
+    "paired_repeat_files_exact": 288,
+    "cut_and_rerender_checks_exact": 99
+  },
+  "performance": {
+    "paired_median_fixed_total_cpu_ms": [
+      1.125,
+      1.259,
+      1.257
+    ],
+    "paired_median_short_total_cpu_ms": [
+      1.303,
+      1.389,
+      1.496
+    ],
+    "policy_order": [
+      "adaptive",
+      "rank_unique",
+      "duplicate"
+    ],
+    "paired_observation_ms_fast_reference": [
+      0.0291,
+      0.0624
+    ],
+    "normal_adaptive_policy": "all duplicate",
+    "stress_switches": 1,
+    "rank_unique_restore_reduction_fraction": 0.206,
+    "negative_results_retained": true,
+    "universal_speed_claim": false
+  },
+  "limitations": [
+    "no production HUD",
+    "no full gameplay performance claim",
+    "no Windows or non-AVX2 performance claim",
+    "adaptive normal gain cannot be attributed to mode switching",
+    "full native total observation regressions retained",
+    "stress geometry is non-authoritative render-only view"
+  ]
+}
