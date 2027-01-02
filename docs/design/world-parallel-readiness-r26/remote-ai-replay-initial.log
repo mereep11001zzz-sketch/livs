@@ -1,0 +1,92 @@
+6521 0 []
+6541 0 []
+verify_binding.py
+[]
+verify_carry.py
+[]
+verify_carry_oracle.py
+[]
+verify_clock.py
+[]
+verify_coop.py
+[]
+verify_frontier_r24.py
+{"pass": 63, "fail": 0, "failed": []}
+verify_grasp.py
+[]
+verify_grounded.py
+[]
+verify_los.py
+[]
+verify_occurrence.py
+[]
+verify_scheduler.py
+[]
+verify_slot.py
+[]
+verify_sync.py
+[]
+verify_task_r24.py
+{"pass": 33, "fail": 0, "failed": []}
+verify_temporal_r24.py
+{"pass": 20, "fail": 0, "failed": []}
+exact BINDING-TESTS.json
+exact CARRY-ORACLE-TESTS.json
+exact CARRY-TESTS.json
+exact CLOCK-TESTS.json
+exact COOP-TESTS.json
+exact GRASP-TESTS.json
+exact GROUNDED-TESTS.json
+exact LOS-TESTS.json
+exact OCCURRENCE-TESTS.json
+exact SCHEDULER-TESTS.json
+exact SLOT-TESTS.json
+exact SYNC-TESTS.json
+exact TASK-TESTS.json
+exact TEMPORAL-TESTS.json
+exact TEST-RESULTS.json
+R25 new and R24 regression byte exact
+R26 new and R25/R24 regression byte exact
+Recovered exact liblivs_gate_r26.a
+Recovered exact liblivs_gate_r26.so
+Recovered exact GATE-TESTS.json
+main26 81083 0 []
+Recovered exact NATIVE-main.json
+diagonal26 81083 0 []
+Recovered exact NATIVE-diagonal.json
+protect26 125461 0 []
+Recovered exact NATIVE-protect.json
+early-recontact26 125467 0 []
+Recovered exact NATIVE-early-recontact.json
+withdraw26 84492 0 []
+Recovered exact NATIVE-withdraw.json
+no-consent26 81079 0 []
+Recovered exact NATIVE-no-consent.json
+hold-only26 81079 0 []
+Recovered exact NATIVE-hold-only.json
+protect-no-command26 122493 0 []
+Recovered exact NATIVE-protect-no-command.json
+blocked26 81079 0 []
+Recovered exact NATIVE-blocked.json
+weak26 81079 0 []
+Recovered exact NATIVE-weak.json
+Traceback (most recent call last):
+  File "/tmp/tmp.pWlQ2ZYFck/parallel-r26/cpu-ai/audit_native.py", line 269, in <module>
+    if __name__=='__main__':raise SystemExit(main())
+                                             ^^^^^^
+  File "/tmp/tmp.pWlQ2ZYFck/parallel-r26/cpu-ai/audit_native.py", line 268, in main
+    a=argparse.ArgumentParser();a.add_argument('--directory',type=pathlib.Path,required=True);a.add_argument('--command',type=pathlib.Path,required=True);a.add_argument('--out',type=pathlib.Path,required=True);a.add_argument('--stage',choices=['initial','second','third','final'],default='final');o=a.parse_args();x=audit(o.directory,o.command,o.stage);o.out.write_text(json.dumps(x,indent=2,sort_keys=True)+'\n');print(o.directory.name,x['checks'],len(x['failures']),x['failures'][:3]);return bool(x['failures'])
+                                                                                                                                                                                                                                                                                                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/tmp.pWlQ2ZYFck/parallel-r26/cpu-ai/audit_native.py", line 36, in audit
+    rows=[json.loads(x) for x in (d/'trace.jsonl').read_text().splitlines()];commands=expand(command);assert len(rows)==len(commands)
+                                                                                      ^^^^^^^^^^^^^^^
+  File "/tmp/tmp.pWlQ2ZYFck/parallel-r26/cpu-ai/audit_native.py", line 16, in expand
+    for l in path.read_text().splitlines():
+             ^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '../engine/input/strict-onset-r26.txt'
