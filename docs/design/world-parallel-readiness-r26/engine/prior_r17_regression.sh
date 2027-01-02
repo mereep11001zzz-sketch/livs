@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+set -euo pipefail
+here="$(cd "$(dirname "$0")" && pwd)"
+tmp="$(mktemp -d)";trap 'rm -rf "$tmp"' EXIT
+cd "$tmp";mkdir -p w142-r17 build evidence
+cp "$here/build/livs_w142_r18" build/livs_w142_r17
+cp -a "$here/input" .
+cp "$here/w142-r18/"{test.py,standard.txt,FX01-original.glb} w142-r17
+cp "$here/"{verify*.py,prior_regression.sh,prior_r09_regression.sh,prior_r10_regression.sh,prior_r11_regression.sh,prior_r12_regression.sh,prior_r13_regression.sh,prior_r14_regression.sh,prior_r15_regression.sh,prior_r16_regression.sh,run15.sh,run16.sh,run17.sh} .
+cp -a "$here/legacy-evidence" .
+bash prior_r16_regression.sh
+bash run17.sh
+cp evidence/{w142-regression.json,r07-regression.json,r08-regression.json,r09-results.json,r10-results.json,r11-results.json,r12-results.json,r13-results.json,r14-results.json,r15-results.json,r16-results.json,r17-results.json} "$here/evidence/"

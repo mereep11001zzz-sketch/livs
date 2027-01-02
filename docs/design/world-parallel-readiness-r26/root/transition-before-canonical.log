@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/b46886e90ef6/parallel-r26/root/verify_transition.py", line 10, in <module>
+    cases={n:rows(n)for n in names}
+             ^^^^^^^
+  File "/workspace/scratch/b46886e90ef6/parallel-r26/root/verify_transition.py", line 5, in rows
+    def rows(name):return [json.loads(x)for x in (R/name/'trace.jsonl').open()]
+                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/workspace/scratch/b46886e90ef6/parallel-r26/engine/evidence/hold-only26/trace.jsonl'
