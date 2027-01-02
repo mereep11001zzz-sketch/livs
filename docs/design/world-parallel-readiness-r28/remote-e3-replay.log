@@ -1,0 +1,741 @@
+Exact 27 benchmark trajectories, independent property results, checkpoint suffix, and negatives
+{
+  "library_sha256": "34a79e8d7ace51aeea8dcc02ad3f154675e7551cd843c1a729ac06f13f453113",
+  "scope": "Replays actual native ABI from immutable R27 physical state, no anatomical or authorization claim",
+  "cases": [
+    {
+      "case": "normal",
+      "trace_sha256": "04a3c2e52ad11cbbcb43fe09cb8a21631e0732c318964f1b1a42954bf28d984d",
+      "checkpoint_sha256": {
+        "101": "7d6e67c42c5649108778e7f074f952f922cdc179dd252563fc484f068bc6fd02",
+        "102": "1f0c6ad29966eeb560dc164540d651f49e797a732a2b2c16799b5d8914026d64"
+      },
+      "fields_checked": 180880,
+      "steps": 1330,
+      "mismatch": 0,
+      "first_errors": [],
+      "zones": {
+        "101": {
+          "start_tick": 2047.0,
+          "started_force_N": [
+            49.0,
+            91.0
+          ],
+          "peak_bench_N": 140.31110041237667,
+          "peak_abs_vertical_speed_m_s": 0.039541889507820886,
+          "peak_substep_vertical_speed_m_s": 0.051756232283309556,
+          "peak_hand_N": [
+            60.0,
+            100.0
+          ],
+          "max_state_difference": 0.0,
+          "physical_steps": 665,
+          "settled_ticks": 234,
+          "zero_hand_grounded_ticks": 226,
+          "end_tick": 2712.0,
+          "end_hand_force_N": [
+            0.0,
+            0.0
+          ],
+          "end_bench_force_N": [
+            54.99999999999999,
+            85.0
+          ],
+          "end_contact": [
+            0.0,
+            0.0
+          ],
+          "end_bench_contact": [
+            1.0,
+            1.0
+          ],
+          "end_vertical_speed_m_s": 3.579443998442155e-14
+        },
+        "102": {
+          "start_tick": 1927.0,
+          "started_force_N": [
+            49.0,
+            91.0
+          ],
+          "peak_bench_N": 140.31110041237667,
+          "peak_abs_vertical_speed_m_s": 0.039541889507820886,
+          "peak_substep_vertical_speed_m_s": 0.051756232283309556,
+          "peak_hand_N": [
+            60.0,
+            100.0
+          ],
+          "max_state_difference": 0.0,
+          "physical_steps": 665,
+          "settled_ticks": 234,
+          "zero_hand_grounded_ticks": 226,
+          "end_tick": 2592.0,
+          "end_hand_force_N": [
+            0.0,
+            0.0
+          ],
+          "end_bench_force_N": [
+            54.99999999999999,
+            85.0
+          ],
+          "end_contact": [
+            0.0,
+            0.0
+          ],
+          "end_bench_contact": [
+            1.0,
+            1.0
+          ],
+          "end_vertical_speed_m_s": 3.579443998442155e-14
+        }
+      }
+    },
+    {
+      "case": "partial-consent",
+      "trace_sha256": "6554404b6d841a56de6d57b1aa38bf9f5df1595fe376e4ac8ff4ea3cde36e8c3",
+      "checkpoint_sha256": {
+        "101": "7d6e67c42c5649108778e7f074f952f922cdc179dd252563fc484f068bc6fd02",
+        "102": "1f0c6ad29966eeb560dc164540d651f49e797a732a2b2c16799b5d8914026d64"
+      },
+      "fields_checked": 188360,
+      "steps": 1385,
+      "mismatch": 0,
+      "first_errors": [],
+      "zones": {
+        "101": {
+          "start_tick": 2047.0,
+          "started_force_N": [
+            49.0,
+            91.0
+          ],
+          "peak_bench_N": 2001.0216134581638,
+          "peak_abs_vertical_speed_m_s": 1.9619999999999052,
+          "peak_substep_vertical_speed_m_s": 2.0795156249999045,
+          "peak_hand_N": [
+            0.0,
+            0.0
+          ],
+          "max_state_difference": 0.0,
+          "physical_steps": 720,
+          "settled_ticks": 654,
+          "zero_hand_grounded_ticks": 704,
+          "end_tick": 2767.0,
+          "end_hand_force_N": [
+            0.0,
+            0.0
+          ],
+          "end_bench_force_N": [
+            54.999999999999986,
+            85.0
+          ],
+          "end_contact": [
+            0.0,
+            0.0
+          ],
+          "end_bench_contact": [
+            1.0,
+            1.0
+          ],
+          "end_vertical_speed_m_s": 8.873500883269193e-14
+        },
+        "102": {
+          "start_tick": 1927.0,
+          "started_force_N": [
+            49.0,
+            91.0
+          ],
+          "peak_bench_N": 140.31110041237667,
+          "peak_abs_vertical_speed_m_s": 0.039541889507820886,
+          "peak_substep_vertical_speed_m_s": 0.051756232283309556,
+          "peak_hand_N": [
+            60.0,
+            100.0
+          ],
+          "max_state_difference": 0.0,
+          "physical_steps": 665,
+          "settled_ticks": 234,
+          "zero_hand_grounded_ticks": 226,
+          "end_tick": 2592.0,
+          "end_hand_force_N": [
+            0.0,
+            0.0
+          ],
+          "end_bench_force_N": [
+            54.99999999999999,
+            85.0
+          ],
+          "end_contact": [
+            0.0,
+            0.0
+          ],
+          "end_bench_contact": [
+            1.0,
+            1.0
+          ],
+          "end_vertical_speed_m_s": 3.579443998442155e-14
+        }
+      }
+    },
+    {
+      "case": "disconnect",
+      "trace_sha256": "16ee1bace998054581a134666c403718fa13689673c6b8a351d64a00bd8205da",
+      "checkpoint_sha256": {
+        "101": "7d6e67c42c5649108778e7f074f952f922cdc179dd252563fc484f068bc6fd02",
+        "102": "1f0c6ad29966eeb560dc164540d651f49e797a732a2b2c16799b5d8914026d64"
+      },
+      "fields_checked": 188360,
+      "steps": 1385,
+      "mismatch": 0,
+      "first_errors": [],
+      "zones": {
+        "101": {
+          "start_tick": 2047.0,
+          "started_force_N": [
+            49.0,
+            91.0
+          ],
+          "peak_bench_N": 1837.3284034182109,
+          "peak_abs_vertical_speed_m_s": 1.826956264706648,
+          "peak_substep_vertical_speed_m_s": 1.9035968897066475,
+          "peak_hand_N": [
+            58.941545081351094,
+            100.0
+          ],
+          "max_state_difference": 0.0,
+          "physical_steps": 720,
+          "settled_ticks": 598,
+          "zero_hand_grounded_ticks": 646,
+          "end_tick": 2767.0,
+          "end_hand_force_N": [
+            0.0,
+            0.0
+          ],
+          "end_bench_force_N": [
+            54.99999999999999,
+            85.0
+          ],
+          "end_contact": [
+            0.0,
+            0.0
+          ],
+          "end_bench_contact": [
+            1.0,
+            1.0
+          ],
+          "end_vertical_speed_m_s": 9.927692617421166e-14
+        },
+        "102": {
+          "start_tick": 1927.0,
+          "started_force_N": [
+            49.0,
+            91.0
+          ],
+          "peak_bench_N": 140.31110041237667,
+          "peak_abs_vertical_speed_m_s": 0.039541889507820886,
+          "peak_substep_vertical_speed_m_s": 0.051756232283309556,
+          "peak_hand_N": [
+            60.0,
+            100.0
+          ],
+          "max_state_difference": 0.0,
+          "physical_steps": 665,
+          "settled_ticks": 234,
+          "zero_hand_grounded_ticks": 226,
+          "end_tick": 2592.0,
+          "end_hand_force_N": [
+            0.0,
+            0.0
+          ],
+          "end_bench_force_N": [
+            54.99999999999999,
+            85.0
+          ],
+          "end_contact": [
+            0.0,
+            0.0
+          ],
+          "end_bench_contact": [
+            1.0,
+            1.0
+          ],
+          "end_vertical_speed_m_s": 3.579443998442155e-14
+        }
+      }
+    },
+    {
+      "case": "unsupported",
+      "trace_sha256": "ce867b05e1d9580b0ef43ce48526d008556ef838b27045918e316f2f22e4a086",
+      "checkpoint_sha256": {
+        "101": "7d6e67c42c5649108778e7f074f952f922cdc179dd252563fc484f068bc6fd02",
+        "102": "1f0c6ad29966eeb560dc164540d651f49e797a732a2b2c16799b5d8914026d64"
+      },
+      "fields_checked": 188360,
+      "steps": 1385,
+      "mismatch": 0,
+      "first_errors": [],
+      "zones": {
+        "101": {
+          "start_tick": 2047.0,
+          "started_force_N": [
+            49.0,
+            91.0
+          ],
+          "peak_bench_N": 2001.0216134581638,
+          "peak_abs_vertical_speed_m_s": 1.9619999999999052,
+          "peak_substep_vertical_speed_m_s": 2.0795156249999045,
+          "peak_hand_N": [
+            0.0,
+            0.0
+          ],
+          "max_state_difference": 0.0,
+          "physical_steps": 720,
+          "settled_ticks": 654,
+          "zero_hand_grounded_ticks": 704,
+          "end_tick": 2767.0,
+          "end_hand_force_N": [
+            0.0,
+            0.0
+          ],
+          "end_bench_force_N": [
+            54.999999999999986,
+            85.0
+          ],
+          "end_contact": [
+            0.0,
+            0.0
+          ],
+          "end_bench_contact": [
+            1.0,
+            1.0
+          ],
+          "end_vertical_speed_m_s": 8.873500883269193e-14
+        },
+        "102": {
+          "start_tick": 1927.0,
+          "started_force_N": [
+            49.0,
+            91.0
+          ],
+          "peak_bench_N": 140.31110041237667,
+          "peak_abs_vertical_speed_m_s": 0.039541889507820886,
+          "peak_substep_vertical_speed_m_s": 0.051756232283309556,
+          "peak_hand_N": [
+            60.0,
+            100.0
+          ],
+          "max_state_difference": 0.0,
+          "physical_steps": 665,
+          "settled_ticks": 234,
+          "zero_hand_grounded_ticks": 226,
+          "end_tick": 2592.0,
+          "end_hand_force_N": [
+            0.0,
+            0.0
+          ],
+          "end_bench_force_N": [
+            54.99999999999999,
+            85.0
+          ],
+          "end_contact": [
+            0.0,
+            0.0
+          ],
+          "end_bench_contact": [
+            1.0,
+            1.0
+          ],
+          "end_vertical_speed_m_s": 3.579443998442155e-14
+        }
+      }
+    },
+    {
+      "case": "expired",
+      "trace_sha256": "2fd2bb4d6219386fcefa8ac04ffcb839927563adf905c6bbe5ec8b07e9b34073",
+      "checkpoint_sha256": {
+        "101": "7d6e67c42c5649108778e7f074f952f922cdc179dd252563fc484f068bc6fd02",
+        "102": "1f0c6ad29966eeb560dc164540d651f49e797a732a2b2c16799b5d8914026d64"
+      },
+      "fields_checked": 188360,
+      "steps": 1385,
+      "mismatch": 0,
+      "first_errors": [],
+      "zones": {
+        "101": {
+          "start_tick": 2047.0,
+          "started_force_N": [
+            49.0,
+            91.0
+          ],
+          "peak_bench_N": 1827.4209755965273,
+          "peak_abs_vertical_speed_m_s": 1.8269558326755855,
+          "peak_substep_vertical_speed_m_s": 1.903596457675585,
+          "peak_hand_N": [
+            58.941545081351094,
+            100.0
+          ],
+          "max_state_difference": 0.0,
+          "physical_steps": 720,
+          "settled_ticks": 597,
+          "zero_hand_grounded_ticks": 645,
+          "end_tick": 2767.0,
+          "end_hand_force_N": [
+            0.0,
+            0.0
+          ],
+          "end_bench_force_N": [
+            55.000000000000014,
+            85.0
+          ],
+          "end_contact": [
+            0.0,
+            0.0
+          ],
+          "end_bench_contact": [
+            1.0,
+            1.0
+          ],
+          "end_vertical_speed_m_s": 9.927765852436743e-14
+        },
+        "102": {
+          "start_tick": 1927.0,
+          "started_force_N": [
+            49.0,
+            91.0
+          ],
+          "peak_bench_N": 140.31110041237667,
+          "peak_abs_vertical_speed_m_s": 0.039541889507820886,
+          "peak_substep_vertical_speed_m_s": 0.051756232283309556,
+          "peak_hand_N": [
+            60.0,
+            100.0
+          ],
+          "max_state_difference": 0.0,
+          "physical_steps": 665,
+          "settled_ticks": 234,
+          "zero_hand_grounded_ticks": 226,
+          "end_tick": 2592.0,
+          "end_hand_force_N": [
+            0.0,
+            0.0
+          ],
+          "end_bench_force_N": [
+            54.99999999999999,
+            85.0
+          ],
+          "end_contact": [
+            0.0,
+            0.0
+          ],
+          "end_bench_contact": [
+            1.0,
+            1.0
+          ],
+          "end_vertical_speed_m_s": 3.579443998442155e-14
+        }
+      }
+    }
+  ],
+  "mismatch": 0
+}
+{
+  "cases": {
+    "normal": {
+      "checks": 9632,
+      "failed": 0,
+      "failure_examples": [],
+      "counts": {
+        "actual contiguous local physics": 1330,
+        "shared absolute clock": 1330,
+        "same physical identities": 1330,
+        "finite 136 physical and 17 command": 1330,
+        "no transport mode after outcome": 1330,
+        "old outcome immutable": 1330,
+        "all independent authorization gates approved": 812,
+        "completion actual bench and no hand contact": 418,
+        "completed no active command or hand load": 418,
+        "at most two distinct release receipts": 2,
+        "two receipts, no duplicate effect": 2
+      },
+      "zones": {
+        "101": {
+          "final_complete": true,
+          "final_phase": 6,
+          "final_safety": 4,
+          "final_gate": 6,
+          "release_count": 2,
+          "steps": 665,
+          "protected_steps": 406,
+          "peak_bench_N": 140.31110041237667,
+          "peak_step_vertical_speed_m_s": 0.051756232283309556,
+          "final_bench_force_N": 140.0,
+          "final_hand_forces": [
+            0,
+            0
+          ],
+          "final_quiet": 60
+        },
+        "102": {
+          "final_complete": true,
+          "final_phase": 6,
+          "final_safety": 4,
+          "final_gate": 6,
+          "release_count": 2,
+          "steps": 665,
+          "protected_steps": 406,
+          "peak_bench_N": 140.31110041237667,
+          "peak_step_vertical_speed_m_s": 0.051756232283309556,
+          "final_bench_force_N": 140.0,
+          "final_hand_forces": [
+            0,
+            0
+          ],
+          "final_quiet": 60
+        }
+      }
+    },
+    "partial-consent": {
+      "checks": 9137,
+      "failed": 0,
+      "failure_examples": [],
+      "counts": {
+        "actual contiguous local physics": 1385,
+        "shared absolute clock": 1385,
+        "same physical identities": 1385,
+        "finite 136 physical and 17 command": 1385,
+        "no transport mode after outcome": 1385,
+        "old outcome immutable": 1385,
+        "all independent authorization gates approved": 406,
+        "completion actual bench and no hand contact": 209,
+        "completed no active command or hand load": 209,
+        "at most two distinct release receipts": 2,
+        "two receipts, no duplicate effect": 1
+      },
+      "zones": {
+        "101": {
+          "final_complete": false,
+          "final_phase": 7,
+          "final_safety": 5,
+          "final_gate": 7,
+          "release_count": 0,
+          "steps": 720,
+          "protected_steps": 0,
+          "peak_bench_N": 2001.0216134581638,
+          "peak_step_vertical_speed_m_s": 2.0795156249999045,
+          "final_bench_force_N": 140.0,
+          "final_hand_forces": [
+            0,
+            0
+          ],
+          "final_quiet": 0
+        },
+        "102": {
+          "final_complete": true,
+          "final_phase": 6,
+          "final_safety": 4,
+          "final_gate": 6,
+          "release_count": 2,
+          "steps": 665,
+          "protected_steps": 406,
+          "peak_bench_N": 140.31110041237667,
+          "peak_step_vertical_speed_m_s": 0.051756232283309556,
+          "final_bench_force_N": 140.0,
+          "final_hand_forces": [
+            0,
+            0
+          ],
+          "final_quiet": 60
+        }
+      }
+    },
+    "disconnect": {
+      "checks": 9196,
+      "failed": 0,
+      "failure_examples": [],
+      "counts": {
+        "actual contiguous local physics": 1385,
+        "shared absolute clock": 1385,
+        "same physical identities": 1385,
+        "finite 136 physical and 17 command": 1385,
+        "no transport mode after outcome": 1385,
+        "old outcome immutable": 1385,
+        "all independent authorization gates approved": 465,
+        "completion actual bench and no hand contact": 209,
+        "completed no active command or hand load": 209,
+        "at most two distinct release receipts": 2,
+        "two receipts, no duplicate effect": 1
+      },
+      "zones": {
+        "101": {
+          "final_complete": false,
+          "final_phase": 7,
+          "final_safety": 5,
+          "final_gate": 7,
+          "release_count": 0,
+          "steps": 720,
+          "protected_steps": 59,
+          "peak_bench_N": 1837.3284034182109,
+          "peak_step_vertical_speed_m_s": 1.9035968897066475,
+          "final_bench_force_N": 140.0,
+          "final_hand_forces": [
+            0,
+            0
+          ],
+          "final_quiet": 0
+        },
+        "102": {
+          "final_complete": true,
+          "final_phase": 6,
+          "final_safety": 4,
+          "final_gate": 6,
+          "release_count": 2,
+          "steps": 665,
+          "protected_steps": 406,
+          "peak_bench_N": 140.31110041237667,
+          "peak_step_vertical_speed_m_s": 0.051756232283309556,
+          "final_bench_force_N": 140.0,
+          "final_hand_forces": [
+            0,
+            0
+          ],
+          "final_quiet": 60
+        }
+      }
+    },
+    "unsupported": {
+      "checks": 9137,
+      "failed": 0,
+      "failure_examples": [],
+      "counts": {
+        "actual contiguous local physics": 1385,
+        "shared absolute clock": 1385,
+        "same physical identities": 1385,
+        "finite 136 physical and 17 command": 1385,
+        "no transport mode after outcome": 1385,
+        "old outcome immutable": 1385,
+        "all independent authorization gates approved": 406,
+        "completion actual bench and no hand contact": 209,
+        "completed no active command or hand load": 209,
+        "at most two distinct release receipts": 2,
+        "two receipts, no duplicate effect": 1
+      },
+      "zones": {
+        "101": {
+          "final_complete": false,
+          "final_phase": 7,
+          "final_safety": 5,
+          "final_gate": 7,
+          "release_count": 0,
+          "steps": 720,
+          "protected_steps": 0,
+          "peak_bench_N": 2001.0216134581638,
+          "peak_step_vertical_speed_m_s": 2.0795156249999045,
+          "final_bench_force_N": 140.0,
+          "final_hand_forces": [
+            0,
+            0
+          ],
+          "final_quiet": 0
+        },
+        "102": {
+          "final_complete": true,
+          "final_phase": 6,
+          "final_safety": 4,
+          "final_gate": 6,
+          "release_count": 2,
+          "steps": 665,
+          "protected_steps": 406,
+          "peak_bench_N": 140.31110041237667,
+          "peak_step_vertical_speed_m_s": 0.051756232283309556,
+          "final_bench_force_N": 140.0,
+          "final_hand_forces": [
+            0,
+            0
+          ],
+          "final_quiet": 60
+        }
+      }
+    },
+    "expired": {
+      "checks": 9197,
+      "failed": 0,
+      "failure_examples": [],
+      "counts": {
+        "actual contiguous local physics": 1385,
+        "shared absolute clock": 1385,
+        "same physical identities": 1385,
+        "finite 136 physical and 17 command": 1385,
+        "no transport mode after outcome": 1385,
+        "old outcome immutable": 1385,
+        "all independent authorization gates approved": 466,
+        "completion actual bench and no hand contact": 209,
+        "completed no active command or hand load": 209,
+        "at most two distinct release receipts": 2,
+        "two receipts, no duplicate effect": 1
+      },
+      "zones": {
+        "101": {
+          "final_complete": false,
+          "final_phase": 7,
+          "final_safety": 5,
+          "final_gate": 7,
+          "release_count": 0,
+          "steps": 720,
+          "protected_steps": 60,
+          "peak_bench_N": 1827.4209755965273,
+          "peak_step_vertical_speed_m_s": 1.903596457675585,
+          "final_bench_force_N": 140.0,
+          "final_hand_forces": [
+            0,
+            0
+          ],
+          "final_quiet": 0
+        },
+        "102": {
+          "final_complete": true,
+          "final_phase": 6,
+          "final_safety": 4,
+          "final_gate": 6,
+          "release_count": 2,
+          "steps": 665,
+          "protected_steps": 406,
+          "peak_bench_N": 140.31110041237667,
+          "peak_step_vertical_speed_m_s": 0.051756232283309556,
+          "final_bench_force_N": 140.0,
+          "final_hand_forces": [
+            0,
+            0
+          ],
+          "final_quiet": 60
+        }
+      }
+    }
+  },
+  "checks": 46299,
+  "failed": 0,
+  "scope": "State/authority findings from actual finite disjoint proxy zones. Separate physical replay required; no human/product safety claim."
+}
+{
+  "scope": "10s dense continuation exact frozen physical model after release; not proof for externally disturbed world or real human",
+  "zones": [
+    {
+      "zone": 101,
+      "eligible": true,
+      "ticks": 600,
+      "max_pose_drift": 7.032494138144127e-13,
+      "max_speed": 8.969659883205064e-12,
+      "max_bench_balance_error_N": 0.0,
+      "max_hand_signal": 0.0,
+      "within_prototype_rest_limits": true
+    },
+    {
+      "zone": 102,
+      "eligible": true,
+      "ticks": 600,
+      "max_pose_drift": 7.032494138144127e-13,
+      "max_speed": 8.969659883205064e-12,
+      "max_bench_balance_error_N": 0.0,
+      "max_hand_signal": 0.0,
+      "within_prototype_rest_limits": true
+    }
+  ]
+}
+Exact recovered independent native support physical and release authority audit
