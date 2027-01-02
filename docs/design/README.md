@@ -408,3 +408,7 @@
 ### 世界成立・代表実証 R13 ＋ 動的障害・再計画・操作連携（2027-01-02 JST）
 - [7系統の原本](world-parallel-readiness-r13/README.md)／[現在地](world-parallel-readiness-r13/status/LIVS-R13-roadmap.png)／[実経路比較](world-parallel-readiness-r13/status/R13-dynamic-route.png)／[実物理比較](world-parallel-readiness-r13/status/R13-physical-contact.png)／[再取得照合](world-parallel-readiness-r13/FINAL-VERIFICATION.json)。
 - 270 tick操作と自律見回しで障害の通行条件変化を実観測して到着288tick、249移動。120/260負例、実閉扉拒否・未知真値を遮断する対照、同分類再観測の部品負例を保持。気候・供給・身体・CPU描画を並行。世界人口5億（500,000,000）・都市目標3.5億（350,000,000）固定。全99不足束の正式閉鎖0、AUTHなし。
+
+### 世界成立・代表実証 R14 ＋ 探索判断・再開・身体の連続操作（2027-01-02 JST）
+- [7系統原本](world-parallel-readiness-r14/README.md)／[現在地](world-parallel-readiness-r14/status/LIVS-R14-roadmap.png)／[実経路比較](world-parallel-readiness-r14/status/R14-dynamic-route.png)／[実物理比較](world-parallel-readiness-r14/status/R14-physical-contact.png)／[再取得照合](world-parallel-readiness-r14/FINAL-VERIFICATION.json)。
+- 目標の探索と無進展を区別し、同一リヴ・同一タスクの探索停止→許可された代替目的地への移動→直接再観測後1回再開→元目標到着を実nativeで確認。期限・許可・隠れ情報を分離。身体連続移行、平均PV・地形不確かさ、AVX2描画、物理停止/再開を並行。全99不足束閉鎖0・AUTHなし。
