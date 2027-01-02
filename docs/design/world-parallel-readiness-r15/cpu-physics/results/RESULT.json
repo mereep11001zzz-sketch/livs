@@ -1,0 +1,199 @@
+{
+  "checks": [
+    {
+      "detail": null,
+      "name": "all scheduled cases and full replay",
+      "passed": true
+    },
+    {
+      "detail": 60,
+      "name": "all restore rows exact",
+      "passed": true
+    },
+    {
+      "detail": null,
+      "name": "all physical values finite",
+      "passed": true
+    },
+    {
+      "detail": null,
+      "name": "step displacement <=20mm",
+      "passed": true
+    },
+    {
+      "detail": null,
+      "name": "support heights",
+      "passed": true
+    },
+    {
+      "detail": null,
+      "name": "orientation norm",
+      "passed": true
+    },
+    {
+      "detail": null,
+      "name": "input schedule exact",
+      "passed": true
+    },
+    {
+      "detail": null,
+      "name": "no requested input at rest/revoked",
+      "passed": true
+    },
+    {
+      "detail": 529.6307802461464,
+      "name": "routine positive moves object >100mm",
+      "passed": true
+    },
+    {
+      "detail": 0.0019119995751792718,
+      "name": "denied control physical displacement <0.1mm",
+      "passed": true
+    },
+    {
+      "detail": null,
+      "name": "static box unchanged under actuation",
+      "passed": true
+    },
+    {
+      "detail": null,
+      "name": "regrant delayed actuation same end geometry",
+      "passed": true
+    },
+    {
+      "detail": null,
+      "name": "interruption common state exact until renewed input",
+      "passed": true
+    },
+    {
+      "detail": [
+        81.76666499440435,
+        89.250981962678
+      ],
+      "name": "revoke during already moving: coast not teleport",
+      "passed": true
+    },
+    {
+      "detail": null,
+      "name": "interruption without regrant cannot meet 100mm",
+      "passed": true
+    },
+    {
+      "detail": null,
+      "name": "interruption with new authorized input physically moves",
+      "passed": true
+    },
+    {
+      "detail": null,
+      "name": "duplicate-input negative: second input causes extra motion if not deduped",
+      "passed": true
+    },
+    {
+      "detail": null,
+      "name": "native bridge source library retains R14 hash",
+      "passed": true
+    },
+    {
+      "detail": null,
+      "name": "denied residual terminal horizontal speed <.01mm/s",
+      "passed": true
+    },
+    {
+      "detail": null,
+      "name": "allowed residual terminal horizontal speed <.01mm/s",
+      "passed": true
+    },
+    {
+      "detail": null,
+      "name": "regrant residual terminal horizontal speed <.01mm/s",
+      "passed": true
+    },
+    {
+      "detail": null,
+      "name": "interrupted residual terminal horizontal speed <.01mm/s",
+      "passed": true
+    },
+    {
+      "detail": null,
+      "name": "interrupted-no-regrant residual terminal horizontal speed <.01mm/s",
+      "passed": true
+    },
+    {
+      "detail": null,
+      "name": "stationary residual terminal horizontal speed <.01mm/s",
+      "passed": true
+    },
+    {
+      "detail": null,
+      "name": "duplicate-input-negative residual terminal horizontal speed <.01mm/s",
+      "passed": true
+    }
+  ],
+  "checks_fail": 0,
+  "checks_pass": 25,
+  "continuous_rows": 10094,
+  "metrics": {
+    "allowed": {
+      "box_displacement_mm": 529.6307802461464,
+      "end_box_z": 1429.6307563781738,
+      "first_100mm_tick": 94,
+      "first_contact_tick": 70,
+      "proxy_displacement_mm": 577.2928595592172,
+      "ticks": 720
+    },
+    "denied": {
+      "box_displacement_mm": 0.0019119995751792718,
+      "end_box_z": 900.0000357627869,
+      "first_100mm_tick": null,
+      "first_contact_tick": null,
+      "proxy_displacement_mm": 0.0,
+      "ticks": 720
+    },
+    "duplicate-input-negative": {
+      "box_displacement_mm": 1086.3246918145383,
+      "end_box_z": 1986.324667930603,
+      "first_100mm_tick": 94,
+      "first_contact_tick": 70,
+      "proxy_displacement_mm": 1133.987009527807,
+      "ticks": 720
+    },
+    "interrupted": {
+      "box_displacement_mm": 499.1474152527083,
+      "end_box_z": 1399.147391319275,
+      "first_100mm_tick": 247,
+      "first_contact_tick": 70,
+      "proxy_displacement_mm": 546.8100905470374,
+      "ticks": 720
+    },
+    "interrupted-no-regrant": {
+      "box_displacement_mm": 89.250981962678,
+      "end_box_z": 989.2509579658508,
+      "first_100mm_tick": null,
+      "first_contact_tick": 70,
+      "proxy_displacement_mm": 136.95716859985382,
+      "ticks": 720
+    },
+    "regrant": {
+      "box_displacement_mm": 529.6307802461464,
+      "end_box_z": 1429.6307563781738,
+      "first_100mm_tick": 274,
+      "first_contact_tick": 250,
+      "proxy_displacement_mm": 577.2928595592172,
+      "ticks": 720
+    },
+    "stationary": {
+      "box_displacement_mm": 0.0,
+      "end_box_z": 899.9999761581421,
+      "first_100mm_tick": null,
+      "first_contact_tick": 70,
+      "proxy_displacement_mm": 49.99998211860657,
+      "ticks": 720
+    }
+  },
+  "pose_sha256": "8e88d4b837864a3d2368e4604bb12d0cf043ce07e38bd67d9c8eb6846862749f",
+  "production_authorization": false,
+  "replay_rows": 10094,
+  "restore_cuts": 60,
+  "restore_rows": 60188,
+  "scope": "independent finite-force translation proxy, not articulated Liv or permission/receipt authority"
+}

@@ -412,3 +412,6 @@
 ### 世界成立・代表実証 R14 ＋ 探索判断・再開・身体の連続操作（2027-01-02 JST）
 - [7系統原本](world-parallel-readiness-r14/README.md)／[現在地](world-parallel-readiness-r14/status/LIVS-R14-roadmap.png)／[実経路比較](world-parallel-readiness-r14/status/R14-dynamic-route.png)／[実物理比較](world-parallel-readiness-r14/status/R14-physical-contact.png)／[再取得照合](world-parallel-readiness-r14/FINAL-VERIFICATION.json)。
 - 目標の探索と無進展を区別し、同一リヴ・同一タスクの探索停止→許可された代替目的地への移動→直接再観測後1回再開→元目標到着を実nativeで確認。期限・許可・隠れ情報を分離。身体連続移行、平均PV・地形不確かさ、AVX2描画、物理停止/再開を並行。全99不足束閉鎖0・AUTHなし。
+
+### R15｜7系統：複数予定・優先順位・生活動作との接続
+- [R15の検証原本・結果](world-parallel-readiness-r15/README.md)。R14は固定版を維持。F08の本人決定では日常的な予定の衝突はリヴが自律調整し、重要な約束の変更だけプレイヤーに相談する。到着、物理動作、結果確定は別の判定。世界・身体・供給・描画は並行して検証し、99不足作業束の正式閉鎖や製品全体の完成を先取りしない。
